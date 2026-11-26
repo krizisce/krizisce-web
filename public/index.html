@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Križišče – Skupaj odkrivamo pot</title>
+<meta name="description" content="Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi. Skupaj odkrivamo, kako Jezusove besede in njegov način življenja spreminjajo naše odnose in kraje, v katerih živimo.">
+<link rel="canonical" href="https://krizisce.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F9F3E7">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krizisce.com/">
+<meta property="og:site_name" content="Križišče">
+<meta property="og:title" content="Križišče – Skupaj odkrivamo pot">
+<meta property="og:description" content="Skupaj odkrivamo, kako Jezusove besede in njegov način življenja spreminjajo naše odnose, naš vsakdan in kraje, v katerih živimo.">
+<meta property="og:image" content="https://krizisce.com/og.png">
+<meta property="og:locale" content="sl_SI">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/shapes.css">
+<style>
+/* Layout: D's editorial grid on ivory; F's people and questions; one signature scroll sequence that zooms from a table of three to the map of Slovenia (E's navy drama). */
+:root{
+  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --ochre:#E9A009; --sky:#8FB3D1;
+  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15); --rule-d:rgba(249,243,231,.16);
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --gut:max(24px, env(safe-area-inset-left, 0px)); --gutr:max(24px, env(safe-area-inset-right, 0px));
+  --hdr:100px; --r:20px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}p{margin:0}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1 em,h2 em,h3 em,blockquote em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.label .kz-s{width:11px;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--ivory)}
+.btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
+.ph-tag{position:absolute;top:12px;left:12px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:rgba(249,243,231,.88);color:var(--navy);padding:6px 8px;border-radius:999px}
+
+/* photo placeholders: art direction for real photography */
+.photo{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;margin:0;max-width:100%}
+.photo::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at var(--lx,30%) var(--ly,30%),rgba(255,240,210,.75),transparent 70%),radial-gradient(55% 50% at 80% 90%,var(--deep,rgba(6,37,65,.55)),transparent 70%),linear-gradient(160deg,var(--a,#e8c58a),var(--b,#9a6a43))}
+.photo::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;font:500 12.5px/1.35 var(--sans);color:var(--ivory);text-shadow:0 1px 8px rgba(6,37,65,.4)}
+.photo .who{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:6%;padding:0 12%;z-index:-1;opacity:.5}
+.photo .who i{display:block;width:30%;aspect-ratio:.75;border-radius:50% 50% 12px 12px / 38% 38% 12px 12px;background:rgba(6,37,65,.45)}
+.photo .who i::before{content:"";display:block;width:48%;aspect-ratio:1;border-radius:50%;margin:-40% auto 0;background:inherit}
+.t-warm{--a:#EBC88C;--b:#B9773F;--deep:rgba(6,37,65,.45)}
+.t-dusk{--a:#9DB3C6;--b:#235D80;--deep:rgba(6,37,65,.6);--lx:70%;--ly:20%}
+.t-ember{--a:#E2A26A;--b:#7B4426;--deep:rgba(6,37,65,.5);--lx:60%;--ly:40%}
+.t-day{--a:#E9DEC6;--b:#9AAA9C;--deep:rgba(16,65,103,.45);--lx:20%;--ly:15%}
+.t-night{--a:#3F5F80;--b:#062541;--deep:rgba(208,105,17,.35);--lx:40%;--ly:30%}
+
+/* header (appears on scroll) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--ivory)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--ivory);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--rule),0 12px 30px -24px rgba(6,37,65,.4)}
+.top{position:sticky}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--hdr)}
+.top img{height:46px;width:auto;display:block}
+.top nav{display:flex;gap:26px;align-items:center;font-size:15px}
+.top nav a:not(.btn){text-decoration:none;position:relative}
+.top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--orange);transition:right .35s}
+.top nav a:not(.btn):hover::after{right:0}
+.top .btn{padding:12px 18px}
+.menu-btn{display:none;align-items:center;gap:8px;background:none;border:0;font:500 15px var(--sans);color:var(--navy);padding:10px 4px;cursor:pointer}
+.menu-btn i{display:grid;gap:4px}.menu-btn i::before,.menu-btn i::after{content:"";width:18px;height:1.5px;background:currentColor;transition:transform .3s}
+.menu-btn[aria-expanded=true] i::before{transform:translateY(2.75px) rotate(45deg)}.menu-btn[aria-expanded=true] i::after{transform:translateY(-2.75px) rotate(-45deg)}
+.top .mnav{display:none}
+@media (max-width:880px){.top{--hdr:76px}.menu-btn{display:inline-flex}.top .right{display:flex;align-items:center;gap:12px}
+  .top .mnav{position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 18px 30px -24px rgba(6,37,65,.5);border-top:1px solid var(--rule);padding:6px var(--gutr) 18px var(--gut)}
+  .top .mnav.open{display:grid}
+  .top .mnav a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font:600 18px var(--display);letter-spacing:-.02em}
+  .top .mnav a:not(.btn):last-child{border-bottom:0}}
+@media (max-width:880px){.top nav a:not(.btn){display:none}.top img{height:34px}.top .btn{padding:10px 14px;font-size:14px;white-space:nowrap}.top nav{gap:10px}}
+
+/* hero */
+.hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px);overflow:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,5.6vw,86px);line-height:1;letter-spacing:-.04em;font-weight:800;white-space:nowrap}
+.hero .rot{display:block;margin-top:.2em;font:300 clamp(30px,3.5vw,52px)/1.1 var(--serif);font-style:italic;letter-spacing:-.02em;min-height:1.2em}
+.hero .rot .pre{color:var(--ink-soft);font-style:normal}
+.hero .kz-quote{margin-top:18px;display:flex;gap:12px;align-items:baseline;max-width:34em}
+.hero .kz-quote q{font:400 18px/1.45 var(--serif);color:var(--ink-soft);quotes:"»" "«"}
+.hero .kz-quote cite{font:500 13px var(--sans);font-style:normal;color:var(--mid);white-space:nowrap}
+.hero .lead{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule);font-size:18.5px;line-height:1.6;max-width:33em}
+.hero .ctas{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .kz-stage{order:-1;width:min(62vw,280px);margin:0 auto}.hero h1{white-space:normal}.hero .rot{min-height:2.3em}.hero .kz-quote{flex-direction:column;gap:4px}}
+.break{padding-block:clamp(20px,3vw,40px)}
+
+/* section heads */
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;margin-bottom:clamp(32px,5vw,60px)}
+.head .label{grid-column:1/4;padding-top:.9em;align-self:start}
+.head h2{grid-column:4/-1;font-size:clamp(32px,4vw,56px);line-height:1.04}
+.head p{grid-column:4/11;color:var(--ink-soft);font-size:18px}
+@media (max-width:860px){.head>*{grid-column:1/-1!important}}
+
+/* questions */
+.questions{padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,96px)}
+.qs{border-top:1px solid var(--navy)}
+.qs details{border-bottom:1px solid var(--rule)}
+.qs summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr) auto;gap:16px 24px;align-items:center;padding:18px 0;transition:padding .35s}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary:hover{padding-left:8px}
+.qs .lab{display:flex;gap:10px;align-items:center;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.qs .lab .kz-s{width:12px;color:var(--c);transform:rotate(90deg)}
+.qs .qq{font:600 clamp(19px,1.9vw,25px)/1.25 var(--display);letter-spacing:-.02em;transition:color .25s}
+.qs summary:hover .qq{color:var(--orange)}
+.qs .pm{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;display:grid;place-items:center;transition:transform .35s,background .25s}
+.qs .pm svg{width:13px;height:13px}
+.qs details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
+.qs .a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr) 40px;gap:18px 24px;padding:0 0 32px}
+.qs .jw{grid-column:2;font:italic 400 22px/1.38 var(--serif);color:var(--navy)}
+.qs .jw cite{display:block;font:500 13px var(--sans);font-style:normal;color:var(--mid);margin-top:10px}
+.qs .ours{grid-column:3;color:var(--ink-soft);display:grid;gap:14px;align-content:start}
+.qs .ours a{font-weight:500;color:var(--navy);text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+@media (max-width:800px){.qs summary{grid-template-columns:1fr auto}.qs .lab{grid-column:1/-1}.qs .a{grid-template-columns:1fr}.qs .jw,.qs .ours{grid-column:1}}
+.together{margin-top:28px;color:var(--ink-soft);font-size:16px;display:flex;gap:10px;align-items:baseline}
+.together .kz-s{width:11px;color:var(--orange);transform:rotate(90deg)}
+
+/* simple: what a group looks like */
+.simple{background:var(--paper);padding-block:clamp(56px,7vw,104px);overflow:hidden}
+.sgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,5vw,80px);align-items:center}
+.simple h2{font-size:clamp(38px,4.6vw,66px);line-height:1.02;margin:14px 0 22px}
+.simple .big{font:400 clamp(21px,2vw,26px)/1.4 var(--serif);font-style:italic;color:var(--navy)}
+.simple .body{margin-top:18px;color:var(--ink-soft);font-size:17.5px;max-width:32em}
+.simple .where{margin-top:18px;font-size:15.5px;color:var(--mid);display:flex;gap:10px;align-items:baseline}
+.simple .where .kz-s{width:11px;color:var(--orange);transform:rotate(90deg)}
+.simple .go{margin-top:26px}
+.sphotos{display:grid;grid-template-columns:7fr 5fr;grid-template-rows:auto auto;gap:14px}
+.sphotos .photo{border-radius:18px}
+.sphotos .p1{grid-row:1/3;aspect-ratio:4/5}
+.sphotos .p2{aspect-ratio:1/1;margin-top:18%}
+.sphotos .p3{aspect-ratio:4/3;margin-right:-12%}
+@media (max-width:860px){.sgrid{grid-template-columns:1fr}.sphotos{grid-template-columns:3fr 2fr}.sphotos .p3{margin-right:0}}
+
+/* multiplication: people, not logos */
+.seq{padding-block:clamp(56px,7vw,104px)}
+.seq h2{font-size:clamp(34px,4.4vw,62px);line-height:1;margin-top:14px}
+.seqgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(24px,4vw,64px);align-items:center;margin-top:clamp(20px,3vw,36px)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.steps li{padding:16px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:24px 1fr;gap:4px 12px}
+.steps .kz-s{width:15px;color:var(--c);transform:rotate(90deg);margin-top:7px;opacity:.3;transition:opacity .4s,transform .4s}
+.steps li.on .kz-s{opacity:1;transform:rotate(90deg) translateY(-3px)}
+.steps b{font:700 clamp(20px,1.8vw,25px)/1.15 var(--display);letter-spacing:-.025em}
+.steps span{grid-column:2;font-size:15.5px;color:var(--ink-soft);max-width:30em}
+.netwrap{position:relative}
+.netwrap svg{width:100%;height:auto;display:block;overflow:visible}
+.replay{position:absolute;right:0;bottom:0;font:500 13px var(--sans);background:none;border:0;color:var(--mid);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.seqgrid{grid-template-columns:1fr}.netwrap{order:-1}}
+
+/* map */
+.mapsec{background:var(--navy);color:var(--ivory);padding-block:clamp(64px,8vw,112px);overflow:hidden}
+.mapsec .label{color:var(--ochre)}
+.mapsec .label .kz-s{color:var(--ochre)}
+.maphead{text-align:center;max-width:860px;margin:0 auto}
+.mapsec h2{font-size:clamp(36px,4.8vw,68px);line-height:1.02;margin:16px 0 16px}
+.mapsec h2 em{color:var(--ochre)}
+.maphead p{color:rgba(249,243,231,.78);font-size:18px;max-width:40em;margin:0 auto}
+.finder{margin:30px auto 0;max-width:560px;display:flex;gap:8px;background:var(--ivory);border-radius:999px;padding:6px}
+.finder input{flex:1;min-width:0;border:0;background:transparent;font:400 17px var(--sans);color:var(--ink);padding:10px 16px}
+.finder input:focus{outline:none}
+.finder:focus-within{box-shadow:0 0 0 2px var(--ochre)}
+.mapstage{position:relative;margin-top:clamp(28px,4vw,48px)}
+.gmap svg{width:100%;height:auto;display:block;overflow:visible}
+.gmap .ob{fill:#1A3656;stroke:var(--navy);stroke-width:.8;stroke-linejoin:round;transition:fill .25s;cursor:pointer}
+.gmap .ob:hover{fill:#24486F}
+.gmap .ob.sel{fill:#2E5A86}
+.gmap .pt{pointer-events:none}
+.gmap .pt .rise{transform-box:fill-box;transform-origin:center bottom;opacity:0;transform:translateY(10px) scale(.5);transition:transform .8s cubic-bezier(.3,1.4,.5,1),opacity .5s}
+.gmap .pt.in .rise{opacity:1;transform:none}
+.gmap .pt.v path{fill:none;stroke:rgba(143,179,209,.55);stroke-width:12}
+.gmap .pt.f path{fill:var(--ochre)}
+.gmap .pt.e path{fill:var(--ivory)}
+.gmap .pt.f.in .rise{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.gmap .pt.sel .rise{transform:scale(1.9)}
+.gmap .ring{fill:none;stroke:var(--ochre);stroke-width:2;opacity:0}
+.gmap .pt.sel .ring{animation:kzpulse 1.6s ease-out infinite}
+.gmap .pt.ping .ring{animation:kzpulse 1.3s ease-out 1}
+.gmap .tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--ivory);color:var(--navy);font:600 13px/1 var(--sans);padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .15s}
+.gmap .tip.on{opacity:1}
+.mcard{position:absolute;right:0;bottom:0;width:min(340px,100%);background:var(--ivory);color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:10px;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.mcard[hidden]{display:none}
+.mcard .st{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.mcard .st .kz-s{width:12px}
+.mcard b{font:700 24px/1.15 var(--display)}
+.mcard p{color:var(--ink-soft);font-size:15.5px}
+.mcard .btn{justify-self:start;padding:13px 18px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 32px;margin-top:26px;font-size:15px;color:rgba(249,243,231,.85)}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend b{font-variant-numeric:tabular-nums;color:var(--ivory);font-weight:600}
+.legend svg{width:14px;height:14px;overflow:visible}
+.demo{margin:18px auto 0;width:fit-content;max-width:100%;font-size:13px;color:var(--ochre);border:1px dashed rgba(233,160,9,.6);border-radius:999px;padding:7px 14px;text-align:center}
+@media (max-width:760px){.mcard{position:static;margin-top:16px;width:100%}}
+
+/* stories */
+.stories{padding-block:clamp(56px,7vw,100px);overflow:hidden}
+.stories .top-row{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:36px}
+.stories h2{font-size:clamp(32px,4vw,56px);line-height:1.04;margin-top:14px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.arrows button:hover{background:var(--navy);color:var(--ivory)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,360px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none;padding-left:var(--gut);padding-right:var(--gutr);scroll-padding-left:var(--gut)}
+@media (min-width:1280px){.rail{padding-left:calc((100vw - 1240px)/2 + 24px);scroll-padding-left:calc((100vw - 1240px)/2 + 24px)}}
+.rail::-webkit-scrollbar{display:none}
+.story{scroll-snap-align:start;display:grid;gap:14px;align-content:start}
+.story .photo{aspect-ratio:4/5}
+.story .kind{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.story blockquote{margin:0;font:400 22px/1.32 var(--serif)}
+.story cite{font:500 14px var(--sans);font-style:normal;color:var(--mid)}
+
+/* about */
+.about{background:var(--paper);padding-block:clamp(56px,7vw,96px)}
+.about .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:30px 24px}
+.about .label{grid-column:1/4;padding-top:.9em;align-self:start}
+.about blockquote{grid-column:4/-1;margin:0;font:700 clamp(28px,3.4vw,46px)/1.12 var(--display);letter-spacing:-.03em}
+.about blockquote em{color:var(--orange)}
+.about .cols{grid-column:4/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px 48px;color:var(--ink-soft)}
+@media (max-width:860px){.about .grid>*{grid-column:1/-1}.about .cols{grid-template-columns:1fr}}
+
+/* pathways */
+.paths{padding-block:clamp(56px,7vw,100px) clamp(32px,4vw,48px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pw{border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;gap:18px;align-content:start;background:var(--paper);position:relative;overflow:hidden}
+.pw .lead-s{position:absolute;right:-18px;top:-22px;width:120px;color:var(--c);opacity:.9;transform:rotate(var(--rot))}
+.pw h3{font-weight:600;font-size:clamp(28px,2.9vw,40px);line-height:1.02;letter-spacing:-.025em;max-width:10em;position:relative}
+.pw p{color:var(--ink-soft);max-width:30em;position:relative}
+.pw ul{list-style:none;margin:4px 0 6px;padding:0;display:grid;gap:10px;position:relative}
+.pw li{display:flex;gap:12px;align-items:baseline}
+.pw li .kz-s{width:11px;color:var(--c);transform:rotate(90deg) translateX(-1px)}
+.pw .ctas{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+
+.contact{padding-block:clamp(24px,3vw,40px) clamp(80px,10vw,130px)}
+.form-card{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(32px,5vw,72px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.form-card h2{font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin:16px 0 16px}
+.form-card .side p{color:var(--ink-soft)}
+.form-card .direct{margin-top:22px;display:grid;gap:4px;font-weight:500}
+form.f{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0}
+legend{font:600 14px var(--sans);margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{display:grid;gap:4px;height:100%;padding:15px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer;transition:.2s}
+.choice label b{font:600 16px/1.25 var(--display)}
+.choice label span{font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+.choice input:checked+label{box-shadow:inset 0 0 0 2px var(--navy);background:#fff9ef}
+.choice input:focus-visible+label{outline:2px solid var(--orange);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font:600 14px var(--sans)}
+.field input,.field textarea{font:400 16px var(--sans);color:var(--ink);background:#fffaf1;border:0;box-shadow:inset 0 0 0 1px var(--rule);border-radius:14px;padding:13px 15px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--navy)}
+.thanks{display:grid;gap:10px;padding:28px;border-radius:20px;background:var(--paper);font-size:17px}
+.thanks b{font:700 24px/1.2 var(--display)}
+@media (max-width:860px){.form-card{grid-template-columns:1fr}.choices,.row{grid-template-columns:1fr}}
+
+/* partners */
+.partners{padding-block:0 clamp(72px,9vw,120px)}
+.partners .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px 24px;padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.partners .label{grid-column:1/4;padding-top:.6em;align-self:start}
+.partners h2{grid-column:4/11;font-size:clamp(30px,3.4vw,46px);line-height:1.08}
+.partners p{grid-column:4/10;color:var(--ink-soft)}
+.partners .cta{grid-column:4/-1}
+@media (max-width:860px){.partners .in>*{grid-column:1/-1!important}}
+
+footer{padding-block:0 40px;font-size:15px;color:var(--ink-soft)}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px 24px;padding-top:36px}
+footer img{height:40px;width:auto;margin-bottom:18px}
+footer h4{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:6px 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:var(--orange)}
+footer .legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+@media (max-width:760px){footer .grid{grid-template-columns:1fr 1fr}footer .grid>div:first-child{grid-column:1/-1}}
+
+/* I: hero hierarchy (serif tagline, Poppins continuation) and a logo that always rests assembled */
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,76px);line-height:.95;letter-spacing:-.035em;white-space:nowrap}
+.hero h1 .dot{transition:opacity .4s}.hero.cont h1 .dot{opacity:0}
+.hero .rot{font:300 clamp(28px,3.1vw,46px)/1.15 var(--serif);font-style:italic;letter-spacing:-.02em;margin-top:.2em;min-height:1.2em}
+.hero .rot .pre{font-weight:400;font-style:normal;color:var(--ink-soft)}
+.hero .rot,.hero .kz-quote{transition:opacity .45s}
+.hero:not(.cont) .rot,.hero:not(.cont) .kz-quote{opacity:0}
+.hero .kz-quote{min-height:2.9em;align-items:flex-start}
+.hero .kz-stage .kz-t{transform:translate(calc(var(--ux)*(var(--g)*170px + var(--push)*34px)),calc(var(--uy)*(var(--g)*170px + var(--push)*34px))) rotate(calc(var(--g)*-70deg))!important;transition:transform 1.4s cubic-bezier(.65,0,.2,1)!important;opacity:1!important}
+.hero .kz-stage .kz-t path{opacity:1!important}
+.hero .kz-stage .kz-t{cursor:pointer;outline:none}
+.hero .kz-stage .kz-t:focus-visible path{stroke:var(--navy);stroke-width:10}
+.hero .kz-stage .kz-t:hover{--push:.45}
+/* lane for the side arrow on tablets */
+@media (min-width:700px) and (max-width:1340px){html:root{--gut:max(46px, env(safe-area-inset-left, 0px));--gutr:max(46px, env(safe-area-inset-right, 0px))}}
+@media (max-width:440px){.menu-btn{font-size:0;gap:0;padding:10px 2px}.top img{height:30px}.top .btn{padding:9px 13px;font-size:13.5px}}
+@media (max-width:860px){.hero h1{white-space:normal}.hero .rot{min-height:2.4em}.hero .kz-quote{min-height:5.4em}}
+
+/* N: language */
+.lang-hint{margin-top:18px;font-size:15px;color:var(--ink-soft)}
+.lang-hint[hidden]{display:none}
+.lang-hint button,.langs button{all:unset;cursor:pointer;color:var(--navy);font-weight:500;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.lang-hint button:focus-visible,.langs button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.langs{margin-top:18px;font-size:14px;display:flex;gap:10px;align-items:center}
+.langs button[aria-pressed=true]{text-decoration:none;font-weight:600;cursor:default}
+html[lang=en] .hero h1{font-size:clamp(38px,4.6vw,70px)}
+html[lang=en] q{quotes:"\201C" "\201D"!important}
+
+/* launch: brand illustration, contact options */
+.gather{margin:0;display:grid;gap:22px;justify-items:center;text-align:center;background:var(--ivory);border-radius:24px;padding:clamp(28px,4vw,48px)}
+.gather svg{width:min(240px,60%);height:auto;overflow:visible}
+.gather blockquote{margin:0;max-width:26em}
+.gather blockquote p{font:italic 400 clamp(20px,2vw,26px)/1.35 var(--serif);color:var(--navy)}
+.gather cite{display:block;margin-top:10px;font:500 13px var(--sans);font-style:normal;color:var(--mid)}
+.reach{display:grid;gap:10px;align-content:start}
+.reach-q{font:600 14px var(--sans);margin-bottom:2px}
+.reach-a{display:grid;gap:2px;padding:16px 18px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);text-decoration:none;transition:box-shadow .2s,transform .2s}
+.reach-a:hover{box-shadow:inset 0 0 0 2px var(--navy);transform:translateY(-1px)}
+.reach-a b{font:600 17px/1.25 var(--display)}
+.reach-a span{font-size:14px;color:var(--ink-soft)}
+.reach-note{font-size:14px;color:var(--ink-soft);margin-top:4px}
+footer a[href^="mailto"],footer a[href^="tel"]{text-decoration:none}
+[data-todo]{background:#ffe9a8;color:#5a3d00;padding:0 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" aria-label="Križišče – na začetek"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <nav aria-label="Glavna navigacija">
+      <a href="#odkrij">Odkrij</a>
+      <a href="#skupine">Skupine</a>
+      <a href="#o-nas">O nas</a>
+      <a class="btn" href="#poti">Začni skupino</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Meni"><i aria-hidden="true"></i>Meni</button>
+    </nav>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Meni">
+    <a href="#odkrij">Vprašanja</a><a href="#skupine">Srečanja</a><a href="#obcine">Tvoja občina</a><a href="#o-nas">O nas</a><a href="#" id="mLang" data-lang-toggle lang="en">English</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" data-flow="l" data-flow-start="140">
+    <div class="wrap">
+      <div>
+        <h1>Skupaj odkrivamo pot</h1>
+        <p class="rot" aria-live="polite"><span class="pre">do </span><span class="kz-word" id="word" style="--c:var(--blue)">boljših odnosov.</span></p>
+        <p class="kz-quote" id="quote"><q>Ljubi svojega bližnjega kakor samega sebe.</q><cite>Jezus, Mr 12,31</cite></p>
+        <p class="lead">Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi. Skupaj odkrivamo, kako Jezusove besede in njegov način življenja spreminjajo naše odnose, naš vsakdan in kraje, v katerih živimo.</p>
+        <div class="ctas"><a class="btn warm" href="#odkrij">Odkrij več</a><a class="btn ghost" href="#poti">Začni skupino</a></div>
+        <p class="lang-hint" id="langHint" lang="en" hidden>Prefer English? <button type="button" data-lang="en">Read this page in English →</button></p>
+      </div>
+      <div class="kz-stage" id="stage"><svg viewBox="-260 -250 520 500" role="group" aria-label="Izberi del znaka za drugo misel"><g id="mark"></g></svg></div>
+    </div>
+  </section>
+
+  <div class="wrap break"><div class="kz-break"></div></div>
+
+  <!-- QUESTIONS -->
+  <section class="questions" id="odkrij" data-flow="l">
+    <div class="wrap">
+      <div class="head">
+        <p class="label"><i class="kz-s kz-s-ochre"></i>Odkrij</p>
+        <h2>Velika vprašanja so čisto vsakdanja.</h2>
+        <p>Postavljamo si jih ob jutranji kavi, po prepiru, v bolnišnični čakalnici. Ne ponujamo hitrih odgovorov. Ponujamo prostor, kjer jih lahko skupaj premišljujemo ob tem, kar je rekel in živel Jezus.</p>
+      </div>
+      <div class="qs">
+        <details open style="--c:var(--blue)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Odnosi</span><span class="qq">Kako graditi boljše odnose?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»To je moja zapoved, da se ljubite med seboj, kakor sem vas jaz ljubil.«<cite>Jezus, Jn 15,12</cite></p><div class="ours"><p>Jezus ljubezni ni opisoval kot občutka, ampak kot odločitev, da ostaneš, poslušaš in daješ prostor drugemu. To se učimo počasi in drug ob drugem – doma, v partnerstvu, med prijatelji.</p><a href="#skupine">Kako poteka srečanje</a></div></div></details>
+        <details style="--c:var(--orange)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Sprava</span><span class="qq">Kako odpustiti nekomu, ki me je prizadel?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»Odpuščajte in odpuščeno vam bo.«<cite>Jezus, Lk 6,37</cite></p><div class="ours"><p>Odpuščanje ne pomeni pozabiti ali reči, da je bilo prav. Pogosto je pot in ne trenutek. Lažje jo prehodimo, če nismo sami in če smo tudi sami izkusili, kaj pomeni dobiti novo priložnost.</p><a href="#poti">Pogovorimo se o tem</a></div></div></details>
+        <details style="--c:var(--mid)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Mir</span><span class="qq">Kje najti mir, ko se vse podira?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»Mir vam zapuščam, svoj mir vam dajem.«<cite>Jezus, Jn 14,27</cite></p><div class="ours"><p>Jezus ni obljubil življenja brez viharjev. Obljubil je mir, ki ni odvisen od tega, ali je vse urejeno. Mnogi med nami so ga začeli odkrivati prav v najtežjih obdobjih.</p><a href="#kontakt">Pogovorimo se o tem</a></div></div></details>
+        <details style="--c:var(--ochre)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Veselje</span><span class="qq">Kako najti veselje tudi v težkih trenutkih?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»To sem vam povedal, da bo moje veselje v vas in da bo vaše veselje popolno.«<cite>Jezus, Jn 15,11</cite></p><div class="ours"><p>Veselje, o katerem govori Jezus, ni nasmeh na silo. Raste iz povezanosti z Bogom in z ljudmi, ki ti stojijo ob strani. Tudi takrat, ko ni razloga za praznovanje.</p><a href="#poti">Poišči ljudi za pogovor</a></div></div></details>
+        <details style="--c:var(--blue)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Smisel</span><span class="qq">Kako najti globlji smisel življenja?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»Jaz sem prišel, da bi imeli življenje in ga imeli v obilju.«<cite>Jezus, Jn 10,10</cite></p><div class="ours"><p>Smisla pogosto ne najdemo z razmišljanjem v samoti, ampak ko začnemo živeti tudi za druge. Jezus ne ponuja recepta, temveč povabilo: hodi z mano in poglej.</p><a href="#poti">Spoznajmo se</a></div></div></details>
+        <details style="--c:var(--navy)"><summary><span class="lab"><i class="kz-s kz-s-ochre"></i>Jezus</span><span class="qq">Kdo je pravzaprav Jezus?</span><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary>
+          <div class="a"><p class="jw">»Kaj pa vi pravite, kdo sem jaz?«<cite>Jezus, Mt 16,15</cite></p><div class="ours"><p>Isto vprašanje je Jezus postavil svojim prijateljem. Mnogi ga poznamo iz praznikov ali otroštva, redko pa smo o njem brali sami. Predlagamo preprosto: preberimo skupaj nekaj zgodb iz evangelijev in si ustvarimo svoje mnenje.</p><a href="#poti">Pridruži se branju</a></div></div></details>
+      </div>
+      <p class="together"><i class="kz-s kz-s-ochre"></i>Nobeno od teh vprašanj ni rešeno z enim stavkom. Zato jih raziskujemo skupaj.</p>
+    </div>
+  </section>
+
+  <!-- WHAT IT LOOKS LIKE -->
+  <section class="simple" id="skupine" data-flow="l">
+    <div class="wrap sgrid">
+      <div>
+        <p class="label"><i class="kz-s kz-s-ochre"></i>Kako poteka srečanje</p>
+        <h2>Začne se preprosto.</h2>
+        <p class="big">Nekaj prijateljev. Skodelica kave. Iskren pogovor o življenju.</p>
+        <p class="body">Skupaj preberemo kratek odlomek iz Svetega pisma in se pogovorimo o tem, kaj nam razkriva o Bogu in o nas samih. Razmišljamo, kako lahko to, kar odkrijemo, zaživimo v vsakdanu in s kom bi to lahko delili.</p>
+        <p class="where"><i class="kz-s kz-s-ochre"></i>Za kuhinjsko mizo, med malico, ob kavi ali na sprehodu. S prijatelji, sosedi ali sodelavci.</p>
+        <p class="go"><a class="btn ghost" href="#kontakt" data-form="odkrivam">Zanima me</a></p>
+      </div>
+      <figure class="gather">
+        <svg id="gatherArt" viewBox="-150 -150 300 300" aria-hidden="true" focusable="false"></svg>
+        <blockquote><p>»Kjer sta namreč dva ali so trije zbrani v mojem imenu, tam sem jaz sredi med njimi.«</p><cite>Jezus, Mt 18,20</cite></blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- MULTIPLICATION -->
+  <section class="seq" id="naprej" data-flow="l">
+    <div class="wrap">
+      <p class="label"><i class="kz-s kz-s-ochre"></i>Od človeka do človeka</p>
+      <h2>Kar odkrijemo, <em>podarimo naprej.</em></h2>
+      <div class="seqgrid">
+        <ol class="steps" id="steps">
+          <li style="--c:var(--blue)"><i class="kz-s kz-s-ochre"></i><b>Zberemo se.</b><span>Z ljudmi, ki so nam blizu, ustvarimo prostor za iskren pogovor in skupno odkrivanje.</span></li>
+          <li style="--c:var(--orange)"><i class="kz-s kz-s-ochre"></i><b>Odkrijemo.</b><span>Ob Svetem pismu skupaj odkrivamo Jezusa in se učimo živeti po njegovem zgledu.</span></li>
+          <li style="--c:var(--ochre)"><i class="kz-s kz-s-ochre"></i><b>Delimo naprej.</b><span>Kar odkrijemo, delimo z drugimi. Ti pa lahko povabijo svoje prijatelje in začnejo nove skupine.</span></li>
+        </ol>
+        <div class="netwrap"><svg id="net" viewBox="-480 -300 960 625" role="img" aria-label="Pet ljudi se zbere v znak Križišča in skupaj odkrivajo. Trije gredo k drugim ljudem in nastanejo nove skupine. Nato nekateri od na novo povabljenih začnejo še naslednje skupine. V vsaki skupini ostanejo vsaj trije."></svg><button class="replay" id="replayNet" type="button">Ponovi</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="mapsec" id="obcine">
+    <div class="wrap">
+      <div class="maphead">
+        <p class="label"><i class="kz-s kz-s-ochre"></i>212 občin</p>
+        <h2>Kaj bi se zgodilo, če bi začeli <em>v tvoji občini?</em></h2>
+        <p>Želimo si, da bi v vsaki slovenski občini nastajale skupnosti ljudi, ki skupaj odkrivajo Jezusa, živijo po njegovem zgledu in prinašajo dobro v svoje okolje. Vse se začne z nekaj ljudmi.</p>
+        <form class="finder" id="finder" autocomplete="off"><label for="obcina" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Tvoja občina</label><input id="obcina" list="obcine-list" placeholder="Vpiši svojo občino, npr. Kamnik"><datalist id="obcine-list"></datalist><button class="btn" type="submit">Poišči</button></form>
+      </div>
+      <div class="mapstage">
+        <div class="gmap" id="gmap"></div>
+        <div class="mcard" id="mcard" hidden role="status"><span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p><a class="btn warm" href="#poti" id="mBtn"></a></div>
+      </div>
+      <div class="legend">
+        <span><svg viewBox="-80 -70 160 140"><path id="lg1" fill="#F9F3E7"/></svg><b id="nE">0</b> skupina že obstaja</span>
+        <span><svg viewBox="-80 -70 160 140"><path id="lg2" fill="#E9A009"/></svg><b id="nF">0</b> skupina se oblikuje</span>
+        <span><svg viewBox="-80 -70 160 140"><path id="lg3" fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> tukaj se lahko začne nekaj novega</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="o-nas" data-flow="l" data-flow-break>
+    <div class="wrap grid">
+      <p class="label"><i class="kz-s kz-s-ochre"></i>O nas</p>
+      <blockquote>Na križišču se poti srečajo. Potem gremo naprej, vsak v svojo smer – <em>a ne več sam.</em></blockquote>
+      <div class="cols">
+        <p>Križišče je novo ime društva, ki so ga mnogi poznali kot Krščansko društvo Novo življenje. Verjamemo, da nam Jezus s svojim življenjem in nauki kaže pot do pristnejših odnosov, globljega smisla in skupnosti, v katerih lahko rastemo.</p>
+        <p>Ljudem pomagamo, da skupaj s prijatelji, sosedi in sodelavci odkrivajo Jezusa ter tudi drugim pomagajo narediti enako.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATHWAYS -->
+  <section class="paths" id="poti" data-flow="l">
+    <div class="wrap">
+      <div class="head">
+        <p class="label"><i class="kz-s kz-s-ochre"></i>Kje si zdaj na poti?</p>
+        <h2>Vsaka pot se začne s prvim korakom.</h2>
+      </div>
+      <div class="two">
+        <article class="pw" style="--c:var(--blue);--rot:200deg">
+          <i class="kz-s kz-s-blue lead-s" aria-hidden="true"></i>
+          <p class="label" style="color:var(--blue)">Raziskujem</p>
+          <h3>Želim odkriti več</h3>
+          <p>Za vse, ki se sprašujejo o življenju, odnosih, veri ali Jezusu.</p>
+          <ul>
+            <li><i class="kz-s kz-s-ochre"></i>Ni ti treba imeti vsega razčiščenega.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Vprašanja so dobrodošla, tudi dvomi.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Dobimo se na kavi ali poiščemo skupino v tvoji bližini.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Brez pritiska, da bi bilo treba kar koli verjeti ali se kamor koli vpisati.</li>
+          </ul>
+          <div class="ctas"><a class="btn" href="#kontakt" data-form="odkrivam">Spoznajmo se</a><a class="btn ghost" href="#obcine">Poišči skupino</a></div>
+        </article>
+        <article class="pw" style="--c:var(--orange);--rot:20deg">
+          <i class="kz-s kz-s-orange lead-s" aria-hidden="true"></i>
+          <p class="label" style="color:var(--orange)">Začenjam</p>
+          <h3>Želim začeti skupino</h3>
+          <p>Za vse, ki bi radi pomagali drugim odkriti Jezusa.</p>
+          <ul>
+            <li><i class="kz-s kz-s-ochre"></i>Ni ti treba biti teolog ali poklicni voditelj.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Začneš lahko z ljudmi, ki so že v tvojem življenju.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Praktično usposabljanje, preprosta gradiva, mentor in mreža, ki spodbuja.</li>
+            <li><i class="kz-s kz-s-ochre"></i>Pomagamo ti začeti skupino, ki lahko navdihne in podpre nastanek novih skupin.</li>
+          </ul>
+          <div class="ctas"><a class="btn warm" href="#kontakt" data-form="zacenjam">Začni skupino</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt" data-flow="l">
+    <div class="wrap">
+      <div class="form-card">
+        <div class="side">
+          <p class="label"><i class="kz-s kz-s-ochre"></i>Stik</p>
+          <h2>Spoznajmo se.</h2>
+          <p>Odgovorimo v 24 urah. Če želiš začeti skupino, te povežemo z nekom, ki je to že naredil in bo šel s tabo.</p>
+          <div class="direct"><span>info@krizisce.com</span><span>+386 40 640 699</span></div>
+        </div>
+        <div class="reach">
+          <p class="reach-q">Kaj te zanima?</p>
+          <a class="reach-a" href="#" data-form="odkrivam"><b>Želim odkriti več</b><span>pogovor, skupina, vprašanja</span></a>
+          <a class="reach-a" href="#" data-form="zacenjam"><b>Želim začeti skupino</b><span>usposabljanje in mentor</span></a>
+          <a class="reach-a" href="#" data-form="partner"><b>Predstavljam organizacijo</b><span>občina, društvo, pobuda</span></a>
+          <p class="reach-note">Kratek obrazec se odpre v novem zavihku. Lahko nam tudi pišeš ali pokličeš.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partners" id="sodelujmo" data-flow="l">
+    <div class="wrap in">
+      <p class="label"><i class="kz-s kz-s-ochre"></i>Za občine in organizacije</p>
+      <h2>Boljši odnosi so dobri za ves kraj.</h2>
+      <p>Radi sodelujemo z občinami, društvi in pobudami, ki jim je mar za zaupanje med ljudmi, za družine in za bolj povezane skupnosti. Sodelujemo z ljudmi ne glede na njihovo prepričanje – in odkrito povemo, da nas pri tem vodi Jezus.</p>
+      <p class="cta"><a class="btn ghost" href="#kontakt" data-form="partner">Sodelujmo</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="kz-break" style="margin-bottom:12px"></div>
+    <div class="grid">
+      <div><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"><p style="max-width:24em">Odkrivamo pot do boljših odnosov, zdravih skupnosti in življenja po Jezusovem zgledu.</p><p class="langs" aria-label="Jezik / Language"><button type="button" data-lang="sl" lang="sl">Slovenščina</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en">English</button></p></div>
+      <div><h4>Društvo</h4><ul><li><a href="#o-nas">O nas</a></li><li><a href="#sodelujmo">Partnerstva</a></li><li><a href="zasebnost.html">Zasebnost</a></li></ul></div>
+      <div><h4>Uradni podatki</h4><ul><li>Krščansko društvo Novo življenje</li><li>Funtkova ulica 32, 1000 Ljubljana</li><li>Matična številka: 1205978000</li><li>Davčna številka: 15039552</li></ul></div>
+      <div><h4>Stik</h4><ul><li><a href="mailto:info@krizisce.com">info@krizisce.com</a></li><li><a href="tel:+38640640699">+386 40 640 699</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Križišče · prej Krščansko društvo Novo življenje</span><span>Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije. Zemljevid: geoBoundaries (CC BY 4.0).</span></div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/groups.js"></script>
+<script src="assets/brand.js"></script>
+<script src="assets/slovenia.js"></script>
+<script src="assets/kit.js"></script>
+<script>
+(function(){
+  var reduce=KZ.reduce, NS='http://www.w3.org/2000/svg';
+  KZ.header(document.getElementById('top'));
+  var hero=document.querySelector('.hero'), mark=document.getElementById('mark');
+  mark.innerHTML=KZ.svg().replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  var htris=mark.querySelectorAll('.kz-t'), hword=document.getElementById('word'), hq=document.querySelector('#quote q'), hc=document.querySelector('#quote cite');
+  var PH=[null,
+    ['boljših odnosov.','var(--blue)',1,'Ljubi svojega bližnjega kakor samega sebe.','Jezus, Mr 12,31'],
+    ['globljega smisla.','var(--mid)',2,'Jaz sem pot, resnica in življenje.','Jezus, Jn 14,6'],
+    ['zdravih skupnosti.','#B98207',4,'Kjer sta namreč dva ali so trije zbrani v mojem imenu, tam sem jaz sredi med njimi.','Jezus, Mt 18,20'],
+    ['odpuščanja, ki osvobaja.','var(--orange)',3,'Odpuščajte in odpuščeno vam bo.','Jezus, Lk 6,37'],
+    ['miru sredi nemira.','var(--navy)',0,'Mir vam zapuščam, svoj mir vam dajem.','Jezus, Jn 14,27']];
+  // gather (as in D) → rest as the complete logo → cycle the phrases; tap a piece to choose its phrase
+  function slide(k){ htris.forEach(function(t,j){ t.style.setProperty('--push', j===k?1:0); }); }
+  function hshow(n){ var p=(KZ.lang==='en'?KZ.DYN.PH:PH)[n];
+    if(!p){ hero.classList.remove('cont'); slide(-1); return; }
+    hword.textContent=p[0]; hword.style.setProperty('--c',p[1]); hq.textContent=p[3]; hc.textContent=p[4]; hero.classList.add('cont'); slide(p[2]); }
+  var hn=0, htimer=0, hpause=0;
+  function go(n){ hero.classList.remove('cont'); setTimeout(function(){ hn=n; hshow(n); }, hero.classList.contains('cont')?0:0); }
+  function swap(n){ if(hero.classList.contains('cont')){ hero.classList.remove('cont'); setTimeout(function(){ hn=n; hshow(n); },380); } else { hn=n; hshow(n); } }
+  function loop(delay){ clearTimeout(htimer); htimer=setTimeout(function(){ if(!document.hidden&&Date.now()>hpause) swap((hn+1)%PH.length); loop(2900); }, delay); }
+  KZ.heroLang=function(){ var P=KZ.lang==='en'?KZ.DYN.PH:PH; htris.forEach(function(t,k){ var n=PH.findIndex(function(p){ return p&&p[2]===k; }); t.setAttribute('aria-label',(KZ.lang==='en'?'to ':'do ')+P[n][0]); }); if(hero.classList.contains('cont')) hshow(hn); else { hword.textContent=P[1][0]; hq.textContent=P[1][3]; hc.textContent=P[1][4]; } };
+  htris.forEach(function(t,k){ var n=PH.findIndex(function(p){ return p&&p[2]===k; });
+    t.setAttribute('tabindex','0'); t.setAttribute('role','button'); t.setAttribute('aria-label','do '+PH[n][0]);
+    function pick(){ hpause=Date.now()+9000; swap(n); }
+    t.addEventListener('click',pick); t.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }); });
+  if(!reduce){
+    htris.forEach(function(t){ t.style.setProperty('--g',1); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ htris.forEach(function(t){ t.style.setProperty('--g',0); }); }); });
+    loop(3200);
+  }
+  KZ.breaks();
+
+  /* ---------- questions: one open at a time ---------- */
+  var ds=[].slice.call(document.querySelectorAll('.qs details'));
+  ds.forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open) ds.forEach(function(o){ if(o!==d) o.open=false; }); }); });
+
+  /* ---------- multiplication: five gather into the symbol; then people (not logos) gather in organic groups ---------- */
+  var M=KZMAP;
+  function seeded(n){ var s=n*9301+49297; return function(){ s=(s*16807)%2147483647; return s/2147483647; }; }
+  var net=document.getElementById('net'), steps=[].slice.call(document.querySelectorAll('#steps li'));
+  function cl(v){return v<0?0:v>1?1:v}
+  function ease(v){ v=cl(v); return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2; }
+  var S=.24, D2R=Math.PI/180, PAL=['#104167','#D06911','#E9A009','#235D80','#062541'], rnd=seeded(4);
+  function dir(a){ return [Math.cos(a*D2R),Math.sin(a*D2R)]; }
+  function angTo(a,b){ return Math.atan2(b[1]-a[1],b[0]-a[0])/D2R; }
+  var T=KZ.tris.map(function(t){ return {t:t,nat:Math.atan2(-t.cy,-t.cx)/D2R}; }); // natural pointing direction of each logo piece
+  function group(c,n,from,tp){ var g={c:c,n:n,R:131*S*({3:.72,4:.8,5:.9}[n])+(rnd()-.5)*2,tp:tp,angs:[]}, base=from?angTo(c,from):rnd()*360;
+    for(var k=0;k<n;k++) g.angs.push(base+360/n*k+(k?(rnd()-.5)*(n===3?44:18):0)); return g; }
+  function pulse(g,t){ return g.tp&&t>g.tp&&t<g.tp+.8 ? Math.sin(Math.PI*(t-g.tp)/.8) : 0; }
+  var people=[];
+  function person(shape,k,color){ var g=document.createElementNS(NS,'g'), p=document.createElementNS(NS,'path'); p.setAttribute('d',shape==='tri'?T[k].t.d:KZ.runner); p.setAttribute('fill',color); g.appendChild(p); net.appendChild(g); var o={shape:shape,k:k,el:g,st:[],spin:(rnd()-.5)*160,far:150+rnd()*70}; people.push(o); return o; }
+  function at(st,t){ var g=st.g, pl=pulse(g,t);
+    if(st.home){ var tt=T[st.k].t, f=1-.12*pl; return {x:g.c[0]+tt.cx*S*f, y:g.c[1]+tt.cy*S*f, f:T[st.k].nat}; }
+    var d=dir(st.ang), r=g.R-2*pl; return {x:g.c[0]+d[0]*r, y:g.c[1]+d[1]*r, f:st.ang+180}; }
+  // generation 1: the five pieces of the symbol
+  var G0=group([0,-20],5,null,1.95), G0p={c:[0,-20],R:131*S*.72,tp:0};
+  var five=T.map(function(x,k){ var p=person('tri',k,x.t.color); p.st.push({g:G0,home:true,k:k,mode:'in',t0:.1*k,t1:1.3+.1*k}); return p; });
+  // the two who stay keep meeting; three go out to different places
+  five[0].st.push({g:G0p,ang:195,mode:'arc',t0:3.2,t1:4.3}); five[2].st.push({g:G0p,ang:345,mode:'arc',t0:3.2,t1:4.3});
+  person('run',0,'#E9A009').st.push({g:G0p,ang:97,mode:'in',t0:3.4,t1:4.5}); // someone new joins the first group too
+  var gen2=[{k:1,c:[-265,-150],n:4},{k:3,c:[262,8],n:5},{k:4,c:[-35,205],n:4}];
+  var gen3=[{from:0,m:2,c:[-405,48],n:4},{from:1,m:1,c:[398,-188],n:3},{from:1,m:3,c:[395,200],n:5},{from:2,m:2,c:[180,238],n:4}];
+  var ci=0; function nextCol(not){ var c; do{ c=PAL[ci++%5]; }while(c===not); return c; }
+  gen2.forEach(function(d,j){ var g=group(d.c,d.n,G0.c,4.75); d.g=g; d.members=[];
+    five[d.k].st.push({g:g,ang:g.angs[0],mode:'arc',t0:2.9+.1*j,t1:4.4+.1*j});
+    for(var m=1;m<d.n;m++){ var p=person('run',0,nextCol(T[d.k].t.color)); p.st.push({g:g,ang:g.angs[m],mode:'in',t0:3.4+.07*m,t1:4.55+.07*m}); d.members[m]=p; } });
+  gen3.forEach(function(d,j){ var src=gen2[d.from], g=group(d.c,d.n,src.c,7.05), starter=src.members[d.m];
+    starter.st.push({g:g,ang:g.angs[0],mode:'arc',t0:5.3+.08*j,t1:6.75+.08*j});
+    for(var m=1;m<d.n;m++){ var p=person('run',0,nextCol(starter.el.firstChild.getAttribute('fill'))); p.st.push({g:g,ang:g.angs[m],mode:'in',t0:5.85+.06*m,t1:6.95+.06*m}); } });
+  function place(p,t){
+    var i=-1; for(var n=0;n<p.st.length;n++) if(p.st[n].t0<=t) i=n;
+    if(i<0) return null;
+    var st=p.st[i], E=at(st,t), u=ease((t-st.t0)/(st.t1-st.t0));
+    if(u>=1) return {x:E.x,y:E.y,f:E.f,op:1};
+    if(st.mode==='in'){ var d=st.home?[T[st.k].t.cx,T[st.k].t.cy]:dir(st.ang), L=Math.hypot(d[0],d[1]), far=st.home?330:p.far;
+      var sx=st.g.c[0]+d[0]/L*far, sy=st.g.c[1]+d[1]/L*far*.8;
+      return {x:sx+(E.x-sx)*u, y:sy+(E.y-sy)*u, f:E.f+p.spin*(1-u), op:cl(u*2.2)}; }
+    var P=at(p.st[i-1],t), dx=E.x-P.x, dy=E.y-P.y, C=[(P.x+E.x)/2-dy*.3,(P.y+E.y)/2+dx*.3], w=1-u;
+    var x=w*w*P.x+2*w*u*C[0]+u*u*E.x, y=w*w*P.y+2*w*u*C[1]+u*u*E.y;
+    var ft=Math.atan2(2*w*(C[1]-P.y)+2*u*(E.y-C[1]), 2*w*(C[0]-P.x)+2*u*(E.x-C[0]))/D2R;
+    var f0=P.f+((ft-P.f)%360+540)%360-180; // ease from the old facing into the direction of travel, then settle
+    var f=u<.25? P.f+(f0-P.f)*(u/.25) : ft+(((E.f-ft)%360+540)%360-180)*cl((u-.65)/.35);
+    return {x:x,y:y,f:f,op:1};
+  }
+  var END=7.9;
+  function frame(t){
+    steps.forEach(function(s,i){ s.classList.toggle('on', i===(t<1.75?0:t<2.9?1:2)); });
+    people.forEach(function(p){ var q=place(p,t); if(!q){ p.el.setAttribute('opacity',0); return; }
+      var tr = p.shape==='tri' ? 'translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+(q.f-T[p.k].nat).toFixed(1)+') scale('+S+') translate('+(-T[p.k].t.cx)+' '+(-T[p.k].t.cy)+')'
+                               : 'translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+(q.f+90).toFixed(1)+') scale('+S+')';
+      p.el.setAttribute('transform',tr); p.el.setAttribute('opacity',q.op.toFixed(2)); });
+  }
+  var playing=0;
+  function play(){ var t0=performance.now(); cancelAnimationFrame(playing); (function step(now){ var t=(now-t0)/1000; frame(Math.min(t,END)); if(t<END) playing=requestAnimationFrame(step); })(t0); }
+  frame(END);
+  if(!reduce){
+    if('IntersectionObserver' in window){ var nio=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ play(); nio.disconnect(); } },{threshold:.55}); nio.observe(net); }
+    document.getElementById('replayNet').addEventListener('click',play);
+  } else document.getElementById('replayNet').hidden=true;
+
+  /* ---------- mobile menu ---------- */
+  var mb=document.getElementById('menuBtn'), mn=document.getElementById('mnav');
+  mb.addEventListener('click',function(){ var o=mn.classList.toggle('open'); mb.setAttribute('aria-expanded',o); });
+  mn.addEventListener('click',function(e){ if(e.target.tagName==='A'){ mn.classList.remove('open'); mb.setAttribute('aria-expanded',false); } });
+
+  /* ---------- map with three honest states ---------- */
+  var G=window.KZ_GROUPS||{}, EXIST=(G.existing||[]).slice(), FORM=(G.forming||[]).slice();
+  EXIST.concat(FORM).forEach(function(n){ if(M.o.every(function(m){return m.n!==n})) console.warn('groups.js: unknown municipality "'+n+'" – check the spelling against the list in the README'); });
+  var names=M.o.map(function(m){return m.n});
+  var state=names.map(function(n){ return EXIST.indexOf(n)>=0?'e':FORM.indexOf(n)>=0?'f':'v'; });
+  var gm=document.getElementById('gmap');
+  var h='<svg viewBox="-10 -10 '+(M.w+20)+' '+(M.h+20)+'" role="img" aria-label="Zemljevid 212 slovenskih občin"><g>';
+  M.o.forEach(function(m,i){ h+='<path class="ob" data-i="'+i+'" d="'+m.d+'"><title>'+m.n+'</title></path>'; });
+  h+='</g><g>';
+  M.o.forEach(function(m,i){ var sc=state[i]==='v'?.07:.1; h+='<g class="pt '+state[i]+'" data-i="'+i+'" transform="translate('+m.x+' '+m.y+')"><circle class="ring" r="4"/><g class="rise"><g transform="scale('+sc+')"><path d="'+KZ.runner+'"/></g></g></g>'; });
+  h+='</g></svg><div class="tip" aria-hidden="true"></div>';
+  gm.innerHTML=h;
+  ['lg1','lg2','lg3'].forEach(function(id){ document.getElementById(id).setAttribute('d',KZ.runner); });
+  var pts=gm.querySelectorAll('.pt'), obs=gm.querySelectorAll('.ob'), tip=gm.querySelector('.tip');
+  var cnt={e:0,f:0,v:0}; function setC(){ document.getElementById('nE').textContent=cnt.e; document.getElementById('nF').textContent=cnt.f; document.getElementById('nV').textContent=cnt.v; }
+  KZ.show=function(i){ if(pts[i].classList.contains('in')) return; pts[i].classList.add('in'); cnt[state[i]]++; setC(); };
+  function reveal(instant){
+    var order=[]; pts.forEach(function(p,i){ order.push(i); });
+    var rnd=seeded(5); order.sort(function(){ return rnd()-.5; });
+    var vis=order.filter(function(i){return state[i]==='v'}), fo=order.filter(function(i){return state[i]==='f'}), ex=order.filter(function(i){return state[i]==='e'});
+    function show(i){ KZ.show(i); }
+    if(instant){ order.forEach(show); return; }
+    vis.forEach(function(i,n){ setTimeout(function(){show(i)}, n*11); });
+    var t0=vis.length*11+300;
+    fo.forEach(function(i,n){ setTimeout(function(){show(i)}, t0+n*90); });
+    ex.forEach(function(i,n){ setTimeout(function(){show(i)}, t0+fo.length*90+200+n*120); });
+  }
+  var revealed=false; function startReveal(){ if(revealed) return; revealed=true; reveal(false); }
+  if(reduce||!('IntersectionObserver' in window)) { revealed=true; reveal(true); }
+  else { var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ setTimeout(startReveal,1200); io.disconnect(); } },{threshold:.5}); io.observe(gm); }
+  // the side arrow launches into the map and the municipalities start lighting up where it lands
+  var flying=false;
+  KZ.launch=function(p){
+    if(flying) return; flying=true;
+    var lay=document.createElementNS(NS,'svg'); lay.setAttribute('aria-hidden','true'); lay.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:25;overflow:visible';
+    document.body.appendChild(lay);
+    function arrow(c){ var a=document.createElementNS(NS,'path'); a.setAttribute('d',KZ.runner); a.setAttribute('fill',c); lay.appendChild(a); return a; }
+    function bez(a,c,b,e){ var w=1-e; return [w*w*a[0]+2*w*e*c[0]+e*e*b[0], w*w*a[1]+2*w*e*c[1]+e*e*b[1], 2*w*(c[0]-a[0])+2*e*(b[0]-c[0]), 2*w*(c[1]-a[1])+2*e*(b[1]-c[1])]; }
+    function put(a,q,sc,op){ a.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+') rotate('+(Math.atan2(q[3],q[2])*180/Math.PI+90).toFixed(1)+') scale('+sc.toFixed(3)+')'); a.setAttribute('opacity',op.toFixed(2)); }
+    function ptPos(i){ var r=pts[i].getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
+    var LAND=EXIST.concat(FORM,['Ljubljana','Maribor','Koper','Novo mesto','Murska Sobota']).filter(function(n,i,a){ return a.indexOf(n)===i && names.indexOf(n)>=0; }).slice(0,5).map(function(n){ return names.indexOf(n); });
+    var COLS=['#E9A009','#D06911','#235D80','#F9F3E7','#104167'];
+    var main=arrow(p.color), kids=LAND.map(function(_,k){ return arrow(COLS[k]); });
+    var t0=performance.now(), T1=750, T2=1500, start=[p.x,p.y];
+    (function step(now){ var t=now-t0, r=gm.getBoundingClientRect(), split=[r.left+r.width*.46, r.top-24];
+      if(t<T1){ var e=t/T1; e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
+        put(main,bez(start,[start[0]+60,Math.min(start[1],split[1])-140],split,e),(17+8*e)/131,1); kids.forEach(function(k){ k.setAttribute('opacity',0); }); }
+      else { main.setAttribute('opacity',0); var u=Math.min(1,(t-T1)/T2), e=1-Math.pow(1-u,3);
+        kids.forEach(function(k,n){ var to=ptPos(LAND[n]), c=[(split[0]+to[0])/2+(to[0]-split[0])*.15, Math.min(split[1],to[1])-90-n*12];
+          put(k,bez(split,c,to,e),(25-12*e)/131, u>.9?(1-u)/.1:1);
+          if(u>.96&&!k._landed){ k._landed=1; KZ.show(LAND[n]); var pt=pts[LAND[n]]; pt.classList.remove('ping'); void pt.getBoundingClientRect(); pt.classList.add('ping'); setTimeout(function(){ pt.classList.remove('ping'); },1400); } }); }
+      if(t<T1+T2) requestAnimationFrame(step); else { lay.remove(); flying=false; startReveal(); }
+    })(t0);
+  };
+  gm.addEventListener('pointermove',function(e){ var p=e.target.closest('.ob'); if(!p){ tip.classList.remove('on'); return; } var r=gm.getBoundingClientRect(); tip.textContent=names[+p.dataset.i]; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.classList.add('on'); });
+  gm.addEventListener('pointerleave',function(){ tip.classList.remove('on'); });
+  gm.addEventListener('click',function(e){ var p=e.target.closest('.ob'); if(p) pick(+p.dataset.i); });
+  var dl=document.getElementById('obcine-list'); names.forEach(function(n){ var o=document.createElement('option'); o.value=n; dl.appendChild(o); });
+  var card=document.getElementById('mcard'), mBtn=document.getElementById('mBtn');
+  var COPY={
+    e:['Skupina že obstaja','V tej občini se ljudje že srečujejo in skupaj odkrivajo Jezusovo pot. Radi te povežemo z njimi.','Spoznajmo se','odkrivam','#F9F3E7'],
+    f:['Skupina se oblikuje','Tukaj se skupina ravno začenja. Lahko se pridružiš od samega začetka.','Pridruži se začetku','odkrivam','#E9A009'],
+    v:['Tukaj se lahko začne nekaj novega','V tej občini še ni skupine. Morda se bo začela s tabo – z nekaj prijatelji in našo podporo.','Začni skupino','zacenjam','#8FB3D1']
+  };
+  var lastPick=null; KZ.mapLang=function(){ if(lastPick!==null&&!card.hidden) pick(lastPick); };
+  function pick(i){ lastPick=i;
+    obs.forEach(function(o){o.classList.remove('sel')}); pts.forEach(function(p){p.classList.remove('sel')});
+    if(i<0){ card.hidden=false; document.getElementById('mSt').textContent=''; document.getElementById('mName').textContent=KZ.lang==='en'?KZ.DYN.notfound[0]:'Te občine ne najdemo'; document.getElementById('mText').textContent=KZ.lang==='en'?KZ.DYN.notfound[1]:'Preveri zapis ali izberi občino na zemljevidu.'; mBtn.hidden=true; return; }
+    obs[i].classList.add('sel'); pts[i].classList.add('sel','in'); pts[i].parentNode.appendChild(pts[i]);
+    var c=COPY[state[i]].slice(); if(KZ.lang==='en'){ var ce=KZ.DYN.COPY[state[i]]; c[0]=ce[0]; c[1]=ce[1]; c[2]=ce[2]; } card.hidden=false; mBtn.hidden=false;
+    document.getElementById('mSt').innerHTML='<i class="kz-s kz-s-ochre" style="color:'+(state[i]==='e'?'#062541':c[4])+'"></i>'+c[0];
+    document.getElementById('mName').textContent=names[i]; document.getElementById('mText').textContent=c[1];
+    mBtn.textContent=c[2]; mBtn.dataset.form=c[3]; mBtn.dataset.obcina=names[i]; KZ.formLink(mBtn);
+    document.getElementById('obcina').value=names[i]; document.getElementById('obc2').value=names[i];
+  }
+  document.getElementById('finder').addEventListener('submit',function(e){ e.preventDefault(); var q=document.getElementById('obcina').value.trim().toLowerCase(); var i=names.findIndex(function(n){return n.toLowerCase()===q}); if(i<0&&q) i=names.findIndex(function(n){return n.toLowerCase().indexOf(q)===0}); pick(q?i:-1); });
+
+  /* ---------- pathways preselect the form ---------- */
+/* ---------- contact: Tally form if configured, otherwise email ---------- */
+  var SITE=window.KZ_SITE||{};
+  KZ.formLink=function(a){ var k=a.dataset.form, o=a.dataset.obcina||'';
+    if(SITE.formUrl){ a.href=SITE.formUrl+(SITE.formUrl.indexOf('?')<0?'?':'&')+'interes='+encodeURIComponent(k)+(o?'&obcina='+encodeURIComponent(o):'')+'&jezik='+(KZ.lang||'sl'); a.target='_blank'; a.rel='noopener'; }
+    else { var subj=(KZ.lang==='en'?{odkrivam:'I want to discover more',zacenjam:'I want to start a group',partner:'Working together'}:{odkrivam:'Želim odkriti več',zacenjam:'Želim začeti skupino',partner:'Sodelovanje'})[k]+(o?' – '+o:''); a.href='mailto:'+(SITE.email||'info@krizisce.com')+'?subject='+encodeURIComponent(subj); a.removeAttribute('target'); } };
+  document.querySelectorAll('[data-form]').forEach(KZ.formLink);
+  addEventListener('kz-lang',function(){ document.querySelectorAll('[data-form]').forEach(KZ.formLink); });
+
+  /* ---------- a small gathering for the group section ---------- */
+  (function(){ var svg=document.getElementById('gatherArt'); if(!svg) return; var S=.5, R=131*S*.74;
+    // three people gathered (uneven, organic) and one more on the way to join
+    [[-95,'#104167',R,1],[25,'#D06911',R,1],[140,'#E9A009',R,1],[205,'#235D80',R*2.15,.35]].forEach(function(d){ var r=d[0]*Math.PI/180, p=document.createElementNS(NS,'path');
+      p.setAttribute('d',KZ.runner); p.setAttribute('fill',d[1]); p.setAttribute('opacity',d[3]); p.setAttribute('transform','translate('+(Math.cos(r)*d[2]).toFixed(1)+' '+(Math.sin(r)*d[2]).toFixed(1)+') rotate('+(d[0]+270)+') scale('+S+')'); svg.appendChild(p); }); })();
+
+  KZ.flow2({onLaunch:function(p){ if(KZ.launch) KZ.launch(p); },minLane:26,colors:['#104167','#D06911','#235D80','#E9A009','#D06911','#104167','#E9A009','#235D80','#D06911','#104167'],base:'rgba(35,93,128,.2)',size:17});
+})();
+</script>
+<script>
+/* Language: Slovene by default; English on request. Static text is swapped in place, dynamic text reads KZ.lang. */
+(function(){
+  var EN={"Odkrij": "Discover", "Skupine": "Groups", "Zgodbe": "Stories", "O nas": "About", "Začni skupino": "Start a group", "Meni": "Menu", "Vprašanja": "Questions", "Srečanja": "Gatherings", "Tvoja občina": "Your municipality", "Skupaj odkrivamo pot": "We're discovering the way", "do": "to", "Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi. Skupaj odkrivamo, kako Jezusove besede in njegov način življenja spreminjajo naše odnose, naš vsakdan in kraje, v katerih živimo.": "We meet around kitchen tables, on walks and over coffee. Together we're discovering how Jesus' words and his way of life change our relationships, our everyday lives and the places we live.", "Odkrij več": "Discover more", "Velika vprašanja so čisto vsakdanja.": "The big questions are everyday questions.", "Postavljamo si jih ob jutranji kavi, po prepiru, v bolnišnični čakalnici. Ne ponujamo hitrih odgovorov. Ponujamo prostor, kjer jih lahko skupaj premišljujemo ob tem, kar je rekel in živel Jezus.": "We ask them over morning coffee, after an argument, in a hospital waiting room. We don't offer quick answers. We offer a place to think them through together, in light of what Jesus said and how he lived.", "Odnosi": "Relationships", "Kako graditi boljše odnose?": "How do we build better relationships?", "»To je moja zapoved, da se ljubite med seboj, kakor sem vas jaz ljubil.«": "“This is my commandment, that you love one another as I have loved you.”", "Jezus, Jn 15,12": "Jesus, John 15:12", "Jezus ljubezni ni opisoval kot občutka, ampak kot odločitev, da ostaneš, poslušaš in daješ prostor drugemu. To se učimo počasi in drug ob drugem – doma, v partnerstvu, med prijatelji.": "Jesus didn't describe love as a feeling but as a choice to stay, to listen and to make room for the other person. We learn it slowly and side by side – at home, in marriage, among friends.", "Kako poteka srečanje": "What a gathering looks like", "Sprava": "Reconciliation", "Kako odpustiti nekomu, ki me je prizadel?": "How do I forgive someone who hurt me?", "»Odpuščajte in odpuščeno vam bo.«": "“Forgive, and you will be forgiven.”", "Jezus, Lk 6,37": "Jesus, Luke 6:37", "Odpuščanje ne pomeni pozabiti ali reči, da je bilo prav. Pogosto je pot in ne trenutek. Lažje jo prehodimo, če nismo sami in če smo tudi sami izkusili, kaj pomeni dobiti novo priložnost.": "Forgiving doesn't mean forgetting or saying it was all right. It's often a journey rather than a moment – and an easier one when we're not alone, and when we've known what it is to be given a second chance ourselves.", "Pogovorimo se o tem": "Let's talk about it", "Mir": "Peace", "Kje najti mir, ko se vse podira?": "Where do I find peace when everything falls apart?", "»Mir vam zapuščam, svoj mir vam dajem.«": "“Peace I leave with you; my peace I give to you.”", "Jezus, Jn 14,27": "Jesus, John 14:27", "Jezus ni obljubil življenja brez viharjev. Obljubil je mir, ki ni odvisen od tega, ali je vse urejeno. Mnogi med nami so ga začeli odkrivati prav v najtežjih obdobjih.": "Jesus never promised a life without storms. He promised a peace that doesn't depend on everything being in order. Many of us began to find it in our hardest seasons.", "Preberi zgodbe": "Read the stories", "Veselje": "Joy", "Kako najti veselje tudi v težkih trenutkih?": "How do I find joy, even in hard times?", "»To sem vam povedal, da bo moje veselje v vas in da bo vaše veselje popolno.«": "“These things I have spoken to you, that my joy may be in you, and that your joy may be full.”", "Jezus, Jn 15,11": "Jesus, John 15:11", "Veselje, o katerem govori Jezus, ni nasmeh na silo. Raste iz povezanosti z Bogom in z ljudmi, ki ti stojijo ob strani. Tudi takrat, ko ni razloga za praznovanje.": "The joy Jesus talks about isn't a forced smile. It grows from being connected to God and to people who stand by you – even when there's nothing to celebrate.", "Poišči ljudi za pogovor": "Find people to talk with", "Smisel": "Meaning", "Kako najti globlji smisel življenja?": "How do I find deeper meaning in life?", "»Jaz sem prišel, da bi imeli življenje in ga imeli v obilju.«": "“I came that they may have life and have it abundantly.”", "Jezus, Jn 10,10": "Jesus, John 10:10", "Smisla pogosto ne najdemo z razmišljanjem v samoti, ampak ko začnemo živeti tudi za druge. Jezus ne ponuja recepta, temveč povabilo: hodi z mano in poglej.": "We rarely find meaning by thinking alone. More often we find it when we begin to live for others too. Jesus doesn't offer a formula but an invitation: walk with me and see.", "Spoznajmo se": "Let's meet", "Spoznajmo se.": "Let's meet.", "Jezus": "Jesus", "Kdo je pravzaprav Jezus?": "Who is Jesus, really?", "»Kaj pa vi pravite, kdo sem jaz?«": "“But who do you say that I am?”", "Jezus, Mt 16,15": "Jesus, Matthew 16:15", "Isto vprašanje je Jezus postavil svojim prijateljem. Mnogi ga poznamo iz praznikov ali otroštva, redko pa smo o njem brali sami. Predlagamo preprosto: preberimo skupaj nekaj zgodb iz evangelijev in si ustvarimo svoje mnenje.": "Jesus asked his friends the same question. Many of us know him from holidays or childhood, but few of us have read about him for ourselves. Our suggestion is simple: let's read a few stories from the Gospels together and make up our own minds.", "Pridruži se branju": "Join the reading", "Nobeno od teh vprašanj ni rešeno z enim stavkom. Zato jih raziskujemo skupaj.": "None of these questions is settled in a sentence. That's why we explore them together.", "Kako je videti skupina": "What a group looks like", "Začne se preprosto.": "It starts simply.", "Nekaj prijateljev. Skodelica kave. Iskren pogovor o življenju.": "A few friends. A cup of coffee. An honest conversation about life.", "Skupaj preberemo kratek odlomek iz Svetega pisma in se pogovorimo o tem, kaj nam razkriva o Bogu in o nas samih. Razmišljamo, kako lahko to, kar odkrijemo, zaživimo v vsakdanu in s kom bi to lahko delili.": "Together we read a short passage from the Bible and talk about what it shows us about God and about ourselves. We think about how to live out what we discover in everyday life, and who we could share it with.", "Za kuhinjsko mizo, med malico, ob kavi ali na sprehodu. S prijatelji, sosedi ali sodelavci.": "Around a kitchen table, on a lunch break, over coffee or on a walk. With friends, neighbours or co-workers.", "Zanima me": "I'm interested", "Ponazoritev": "Placeholder", "Četrtek zvečer, kuhinja v Šiški.": "Thursday evening, a kitchen in Šiška.", "Med malico, Celje.": "Lunch break, Celje.", "Sprehod ob Savi.": "A walk along the Sava.", "Od človeka do človeka": "From person to person", "Kar odkrijemo,": "What we discover,", "podarimo naprej.": "we pass on.", "Zberemo se.": "We gather.", "Z ljudmi, ki so nam blizu, ustvarimo prostor za iskren pogovor in skupno odkrivanje.": "With people close to us, we make room for honest conversation and discovering together.", "Odkrijemo.": "We discover.", "Ob Svetem pismu skupaj odkrivamo Jezusa in se učimo živeti po njegovem zgledu.": "Reading the Bible together, we discover Jesus and learn to live the way he lived.", "Delimo naprej.": "We pass it on.", "Kar odkrijemo, delimo z drugimi. Ti pa lahko povabijo svoje prijatelje in začnejo nove skupine.": "We share what we discover with others. They can invite their own friends and start new groups.", "Ponovi": "Replay", "212 občin": "212 municipalities", "Kaj bi se zgodilo, če bi začeli": "What would happen if we started", "v tvoji občini?": "in your municipality?", "Želimo si, da bi v vsaki slovenski občini nastajale skupnosti ljudi, ki skupaj odkrivajo Jezusa, živijo po njegovem zgledu in prinašajo dobro v svoje okolje. Vse se začne z nekaj ljudmi.": "We long to see communities in every Slovenian municipality – people discovering Jesus together, living the way he lived and bringing good to the places around them. It all starts with a few people.", "Poišči": "Search", "skupina že obstaja": "a group already meets here", "skupina se oblikuje": "a group is forming", "tukaj se lahko začne nekaj novega": "something new could start here", "Prototip: stanja skupin na zemljevidu so izmišljena za prikaz. Prava stran bo kazala le dejanske skupine.": "Prototype: the group states on this map are invented for illustration. The real site will show only actual groups.", "Zgodbe s poti": "Stories from the way", "Življenja, ki so se začela spreminjati.": "Lives that began to change.", "Prvo srečanje z Jezusom": "Meeting Jesus for the first time", "»Nikoli nisem hodil v cerkev. Evangelij sem prvič bral pri štiridesetih, za kuhinjsko mizo pri sosedu.«": "“I never went to church. I first read a Gospel at forty, at my neighbour's kitchen table.”", "Obnovljen odnos": "A relationship restored", "»Po letih molka sva s sestro spet za isto mizo. Začelo se je z enim pogovorom o odpuščanju.«": "“After years of silence, my sister and I sit at the same table again. It started with one conversation about forgiveness.”", "Upanje in pripadnost": "Hope and belonging", "»Po selitvi nisem poznala nikogar. Danes imam ljudi, ki me pokličejo, ko jih potrebujem – in ki jih pokličem jaz.«": "“After moving here I didn't know anyone. Now I have people who call me when I need them – and people I call.”", "Nova skupina": "A new group", "»Nisem teolog. Povabil sem tri sodelavce na malico in vprašal, ali bi skupaj prebrali eno zgodbo.«": "“I'm no theologian. I invited three co-workers to lunch and asked if they'd read one story together.”", "Za vso sosesko": "For the whole neighbourhood", "»Naša skupina je začela pomagati starejšim v bloku. Zdaj se na dvorišču spet pogovarjamo.«": "“Our group started helping the older people in our building. Now neighbours talk in the courtyard again.”", "Na križišču se poti srečajo. Potem gremo naprej, vsak v svojo smer –": "At a crossroads, paths meet. Then we go on, each in our own direction –", "a ne več sam.": "but no longer alone.", "Križišče je novo ime društva, ki so ga mnogi poznali kot Krščansko društvo Novo življenje. Verjamemo, da nam Jezus s svojim življenjem in nauki kaže pot do pristnejših odnosov, globljega smisla in skupnosti, v katerih lahko rastemo.": "Križišče (Slovene for “crossroads”) is the new name of the association many knew as Krščansko društvo Novo življenje. We believe that through his life and teaching, Jesus shows us the way to more genuine relationships, deeper meaning and communities where we can grow.", "Ljudem pomagamo, da skupaj s prijatelji, sosedi in sodelavci odkrivajo Jezusa ter tudi drugim pomagajo narediti enako.": "We help people discover Jesus together with their friends, neighbours and co-workers – and help others do the same.", "Kje si zdaj na poti?": "Where are you on the way?", "Vsaka pot se začne s prvim korakom.": "Every journey starts with a first step.", "Raziskujem": "Exploring", "Želim odkriti več": "I want to discover more", "Za vse, ki se sprašujejo o življenju, odnosih, veri ali Jezusu.": "For anyone with questions about life, relationships, faith or Jesus.", "Ni ti treba imeti vsega razčiščenega.": "You don't need to have it all figured out.", "Vprašanja so dobrodošla, tudi dvomi.": "Questions are welcome – doubts too.", "Dobimo se na kavi ali poiščemo skupino v tvoji bližini.": "We can meet for coffee or find a group near you.", "Brez pritiska, da bi bilo treba kar koli verjeti ali se kamor koli vpisati.": "No pressure to believe anything or sign up for anything.", "Poišči skupino": "Find a group", "Začenjam": "Starting", "Želim začeti skupino": "I want to start a group", "Za vse, ki bi radi pomagali drugim odkriti Jezusa.": "For anyone who'd like to help others discover Jesus.", "Ni ti treba biti teolog ali poklicni voditelj.": "You don't need to be a theologian or a professional leader.", "Začneš lahko z ljudmi, ki so že v tvojem življenju.": "You can start with people already in your life.", "Praktično usposabljanje, preprosta gradiva, mentor in mreža, ki spodbuja.": "Practical training, simple resources, a mentor and an encouraging network.", "Pomagamo ti začeti skupino, ki lahko navdihne in podpre nastanek novih skupin.": "We'll help you start a group that can inspire and support new groups.", "Kako začeti skupino": "How to start a group", "Stik": "Contact", "Kaj te zanima?": "What are you interested in?", "pogovor, skupina, vprašanja": "conversation, a group, questions", "usposabljanje in mentor": "training and a mentor", "Predstavljam organizacijo": "I represent an organisation", "občina, društvo, pobuda": "municipality, association, initiative", "Ime": "Name", "E-pošta": "Email", "Občina": "Municipality", "Sporočilo": "Message", "(neobvezno)": "(optional)", "Pošlji sporočilo": "Send message", "Za občine in organizacije": "For municipalities and organisations", "Boljši odnosi so dobri za ves kraj.": "Better relationships are good for the whole town.", "Radi sodelujemo z občinami, društvi in pobudami, ki jim je mar za zaupanje med ljudmi, za družine in za bolj povezane skupnosti. Sodelujemo z ljudmi ne glede na njihovo prepričanje – in odkrito povemo, da nas pri tem vodi Jezus.": "We love working with municipalities, associations and initiatives that care about trust between people, about families and about more connected communities. We work with people whatever their beliefs – and we're open about the fact that Jesus is what guides us.", "Sodelujmo": "Let's work together", "Odkrivamo pot do boljših odnosov, zdravih skupnosti in življenja po Jezusovem zgledu.": "Discovering the way to better relationships, healthy communities and a life that follows Jesus.", "Za tiste, ki začenjajo skupine": "For group starters", "Usposabljanja": "Training", "Mentorstvo": "Mentoring", "Gradiva": "Resources", "Društvo": "Association", "Partnerstva": "Partnerships", "Podpri nas": "Support us", "© 2026 Križišče · prej Krščansko društvo Novo življenje": "© 2026 Križišče · formerly Krščansko društvo Novo življenje", "Fotografije, zgodbe in stanja skupin so ponazoritve. Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije. Zemljevid: geoBoundaries (CC BY 4.0).": "Photos, stories and group states are placeholders. Map: geoBoundaries (CC BY 4.0). Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.", "Križišče – na začetek": "Križišče – home", "Glavna navigacija": "Main navigation", "Izberi del znaka za drugo misel": "Choose a piece of the symbol for another thought", "Pet ljudi se zbere v znak Križišča in skupaj odkrivajo. Trije gredo k drugim ljudem in nastanejo nove skupine. Nato nekateri od na novo povabljenih začnejo še naslednje skupine. V vsaki skupini ostanejo vsaj trije.": "Five people gather into the Križišče symbol and discover together. Three go to other people and new groups form. Then some of the newly invited start further groups. Every group keeps at least three people.", "Vpiši svojo občino, npr. Kamnik": "Type your municipality, e.g. Kamnik", "Zemljevid 212 slovenskih občin": "Map of Slovenia's 212 municipalities", "Prejšnja zgodba": "Previous story", "Naslednja zgodba": "Next story", "Kje živiš?": "Where do you live?", "Utrinki iz srečanj": "Moments from gatherings", "Nina in Luka · Koper": "Nina and Luka · Koper", "»Kjer sta namreč dva ali so trije zbrani v mojem imenu, tam sem jaz sredi med njimi.«": "“For where two or three are gathered in my name, there am I among them.”", "Jezus, Mt 18,20": "Jesus, Matthew 18:20", "Kratek obrazec se odpre v novem zavihku. Lahko nam tudi pišeš ali pokličeš.": "A short form opens in a new tab. You can also email or call us.", "Uradni podatki": "Official details", "Zasebnost": "Privacy", "Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije. Zemljevid: geoBoundaries (CC BY 4.0).": "Map: geoBoundaries (CC BY 4.0). Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.", "Odgovorimo v 24 urah. Če želiš začeti skupino, te povežemo z nekom, ki je to že naredil in bo šel s tabo.": "We reply within 24 hours. If you'd like to start a group, we'll connect you with someone who has done it and will walk with you.", "Matična številka: 1205978000": "Registration no.: 1205978000", "Davčna številka: 15039552": "Tax no.: 15039552"}; KZ.DYN={"PH": [null, ["better relationships.", "var(--blue)", 1, "You shall love your neighbor as yourself.", "Jesus, Mark 12:31"], ["deeper meaning.", "var(--mid)", 2, "I am the way, and the truth, and the life.", "Jesus, John 14:6"], ["healthy communities.", "#B98207", 4, "For where two or three are gathered in my name, there am I among them.", "Jesus, Matthew 18:20"], ["forgiveness that sets us free.", "var(--orange)", 3, "Forgive, and you will be forgiven.", "Jesus, Luke 6:37"], ["peace in the midst of unrest.", "var(--navy)", 0, "Peace I leave with you; my peace I give to you.", "Jesus, John 14:27"]], "COPY": {"e": ["A group already meets here", "People here already meet to discover the way of Jesus together. We'd love to connect you with them.", "Let's meet"], "f": ["A group is forming", "A group is just getting started here. You can join from the very beginning.", "Join the start"], "v": ["Something new could start here", "There's no group here yet. Maybe it starts with you – a few friends and our support.", "Start a group"]}, "notfound": ["We can't find that municipality", "Check the spelling or choose a municipality on the map."], "thanks": ["Thank you", "We'll suggest a gathering or a group {near}.", "in {obc}", "near you", "We'll connect you with a mentor{for} and send you upcoming training dates.", " for {obc}", "Someone from our team will be in touch about working together.", "This is a prototype: your message wasn't actually sent."]}; KZ.lang='sl';
+  var SKIP='script,style,#gmap,#net,.kz-flow,nav[aria-label=Koncepti],#word,#quote,[data-lang],[data-lang-toggle],.lang-hint';
+  function texts(){ var out=[], w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
+    while(n=w.nextNode()){ var p=n.parentElement; if(!p||p.closest(SKIP)) continue; if(n.__sl===undefined){ if(!n.nodeValue.trim()) continue; n.__sl=n.nodeValue; } out.push(n); } return out; }
+  function set(l){
+    KZ.lang=l; document.documentElement.lang=l;
+    texts().forEach(function(n){ var o=n.__sl, k=o.trim(); if(l==='en'&&EN[k]!==undefined) n.nodeValue=o.replace(k,EN[k]); else n.nodeValue=o; });
+    document.querySelectorAll('[placeholder],[aria-label]').forEach(function(e){ if(e.closest('nav[aria-label=Koncepti],#gmap .ob,.kz-stage .kz-t')) return; ['placeholder','aria-label'].forEach(function(a){ if(!e.hasAttribute(a)) return; var key='data-sl-'+a; if(!e.hasAttribute(key)) e.setAttribute(key,e.getAttribute(a)); var o=e.getAttribute(key); e.setAttribute(a, l==='en'&&EN[o]!==undefined?EN[o]:o); }); });
+    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===l); });
+    var m=document.getElementById('mLang'); m.textContent=l==='en'?'Slovenščina':'English'; m.lang=l==='en'?'sl':'en';
+    var hint=document.getElementById('langHint'); if(l==='en') hint.hidden=true;
+    if(KZ.heroLang) KZ.heroLang(); if(KZ.mapLang) KZ.mapLang();
+    try{ localStorage.setItem('kz-lang',l); }catch(e){}
+    dispatchEvent(new Event('resize')); dispatchEvent(new Event('kz-lang')); // let the side line re-measure the new text lengths
+  }
+  KZ.setLang=set;
+  document.addEventListener('click',function(e){ var b=e.target.closest('[data-lang]'); if(b){ e.preventDefault(); set(b.dataset.lang); return; }
+    var t=e.target.closest('[data-lang-toggle]'); if(t){ e.preventDefault(); set(KZ.lang==='en'?'sl':'en'); } });
+  var saved=null; try{ saved=localStorage.getItem('kz-lang'); }catch(e){}
+  if(location.hash==='#en') saved='en';
+  if(saved==='en') set('en');
+  else { var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).join(',').toLowerCase();
+    if(!/(^|,)sl/.test(langs)) document.getElementById('langHint').hidden=false; }
+})();
+</script>
+</body>
+</html>
