@@ -22,7 +22,7 @@ Static website for Križišče (Krščansko društvo Novo življenje). No build 
 
 1. **GitHub**: create a private repository (e.g. `krizisce-web`) and upload the contents of this folder (README, the `public` folder and the email draft). Only `public/` is published.
 2. **Cloudflare**: Workers & Pages → Create → Pages → *Connect to Git* → choose the repository.
-   Deployed as a Cloudflare **Worker** with static assets (`wrangler.jsonc` points to `public/`). Build command: empty · Deploy command: `npx wrangler deploy` · Preview command: `npx wrangler versions upload`. The Worker name must be `krizisce` (as in `wrangler.jsonc`).
+   Deployed as a Cloudflare **Worker** with static assets (`wrangler.jsonc` points to `public/`). Build command: empty · Deploy command: `npx wrangler deploy` · Preview command: `npx wrangler versions upload`. The Worker name must be `krizisce-web` (as in `wrangler.jsonc`).
 3. **Domain**: in the Pages project → Custom domains → add `krizisce.com` and `www.krizisce.com`.
    The root domain requires Cloudflare to run the DNS for krizisce.com (the registrar can stay Domenca):
    - Add the site to Cloudflare first. It imports existing DNS records. **Before switching nameservers, compare the imported list with Domenca's and make sure these exist:**

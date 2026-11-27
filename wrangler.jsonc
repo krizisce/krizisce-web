@@ -1,6 +1,6 @@
 // Cloudflare Workers config: serves the static site in /public (no build step).
 {
-  "name": "krizisce",
+  "name": "krizisce-web",
   "compatibility_date": "2025-11-01",
   "assets": {
     "directory": "./public",
