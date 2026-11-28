@@ -182,6 +182,17 @@ section{padding-block:clamp(48px,6vw,88px)}
 .special li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--ink-soft);font-size:17.5px}
 .special .kz-s{width:15px;margin-top:6px;color:var(--ochre);transform:rotate(90deg)}
 
+/* signup */
+.signup{background:var(--paper)}
+.signup .cols{align-items:start}
+.signup .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
+.signup .next{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--ivory);color:var(--ink-soft);font-size:16.5px}
+.signup .next b{color:var(--navy);font-family:var(--display);font-weight:600}
+.formbox{background:var(--ivory);border-radius:var(--r);padding:clamp(12px,2vw,24px);min-height:320px}
+.formbox iframe{display:block;width:100%;border:0}
+.formbox .fallback{padding:clamp(16px,3vw,28px);color:var(--ink-soft)}
+.formbox .fallback .btn{margin-top:16px}
+
 .close{background:var(--navy);color:var(--ivory);text-align:center}
 .close .wrap{max-width:820px}
 .close p.big{font:italic 300 clamp(26px,3.2vw,40px)/1.3 var(--serif);text-wrap:balance}
@@ -359,6 +370,24 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
+  <!-- SIGNUP -->
+  <section class="signup" id="prijava">
+    <div class="wrap cols">
+      <div>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Prijava</span>
+        <h2>Pridruži se <em>nam</em></h2>
+        <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 preko Zooma.</p>
+        <p class="next"><b>Kaj sledi?</b> Po prijavi ti bomo poslali podatke za plačilo (20 €) in te prosili za naslov, kamor ti pošljemo tiskan delovni zvezek.</p>
+      </div>
+      <div class="formbox" id="formbox">
+        <div class="fallback" id="fallback">
+          <p>Prijava je kmalu na voljo. Do takrat nam piši in te zapišemo.</p>
+          <a class="btn warm" href="mailto:info@krizisce.com?subject=ITGM%20prijava">Piši nam</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CLOSE -->
   <section class="close">
     <div class="wrap">
@@ -377,6 +406,21 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
+<script>
+// Signup form: paste your Tally link here (e.g. "https://tally.so/r/abc123"). Leave "" to show the email fallback.
+var ITGM_FORM = "";
+(function(){
+  if(!ITGM_FORM) return;
+  var box=document.getElementById('formbox');
+  box.innerHTML='<iframe data-tally-src="'+ITGM_FORM+'?transparentBackground=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM"></iframe>';
+  var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';
+  sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};
+  sc.onerror=function(){box.innerHTML='<div class="fallback"><p>Obrazca ni bilo mogoče naložiti.</p><a class="btn warm" href="'+ITGM_FORM+'">Odpri prijavo</a></div>'};
+  document.body.appendChild(sc);
+  // point every contact button at the form
+  [].forEach.call(document.querySelectorAll('a[href^="mailto:info@krizisce.com?subject=ITGM"]'),function(a){a.setAttribute('href','#prijava')});
+})();
+</script>
 <script>
 (function(){
   var fig=document.getElementById('cycle'), svg=fig.querySelector('svg');
