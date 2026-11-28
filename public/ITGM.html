@@ -188,6 +188,8 @@ section{padding-block:clamp(48px,6vw,88px)}
 .signup .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
 .signup .next{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--ivory);color:var(--ink-soft);font-size:16.5px}
 .signup .next b{color:var(--navy);font-family:var(--display);font-weight:600}
+.signup .more{margin-top:18px;color:var(--ink-soft);font-size:16.5px}
+.signup .more a{color:var(--navy);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
 .formbox{background:var(--ivory);border-radius:var(--r);padding:clamp(12px,2vw,24px);min-height:320px}
 .formbox iframe{display:block;width:100%;border:0}
 .formbox .fallback{padding:clamp(16px,3vw,28px);color:var(--ink-soft)}
@@ -212,7 +214,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 <header class="top">
   <div class="wrap">
     <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
-    <a class="btn" href="mailto:info@krizisce.com?subject=ITGM">Piši nam</a>
+    <a class="btn" href="#prijava">Prijavi se</a>
   </div>
 </header>
 
@@ -226,7 +228,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p class="q">Si želiš rasti v delanju učencev tam, kjer živiš, delaš in preživljaš svoj prosti čas?</p>
         <p class="lead">Vabimo te, da se nam pridružiš na devettedenskem programu, ki nam pomaga bolj zavestno delati učence in se pridružiti Bogu pri tem, kar že dela v življenjih ljudi okoli nas.</p>
         <div class="ctas">
-          <a class="btn warm" href="mailto:info@krizisce.com?subject=ITGM">Piši nam</a>
+          <a class="btn warm" href="#prijava">Prijavi se</a>
           <a class="btn ghost" href="#zemljevid">Poglej pot</a>
         </div>
       </div>
@@ -378,6 +380,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2>Pridruži se <em>nam</em></h2>
         <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 preko Zooma.</p>
         <p class="next"><b>Kaj sledi?</b> Po prijavi ti bomo poslali podatke za plačilo (20 €) in te prosili za naslov, kamor ti pošljemo tiskan delovni zvezek.</p>
+        <p class="more">Imaš vprašanja? <a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Piši nam</a>.</p>
       </div>
       <div class="formbox" id="formbox">
         <div class="fallback" id="fallback">
@@ -393,8 +396,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
       <p class="big">Naša želja je, da to ne bi bil le še en tečaj, ampak priložnost, da razvijamo navade poslušanja Boga, namerne ljubezni do ljudi in preprostih korakov, ki lahko vodijo do množenja učencev v naših skupnostih.</p>
-      <p class="small">Te zanima? Piši nam! Veseli bomo, če se nam pridružiš.</p>
-      <div class="ctas"><a class="btn warm" href="mailto:info@krizisce.com?subject=ITGM">Piši nam</a></div>
+      <p class="small">Te zanima? Veseli bomo, če se nam pridružiš.</p>
+      <div class="ctas"><a class="btn warm" href="#prijava">Prijavi se</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imaš vprašanja? Piši nam</a></div>
     </div>
   </section>
 </main>
@@ -417,8 +420,6 @@ var ITGM_FORM = "https://tally.so/r/9NQolY";
   sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};
   sc.onerror=function(){box.innerHTML='<div class="fallback"><p>Obrazca ni bilo mogoče naložiti.</p><a class="btn warm" href="'+ITGM_FORM+'">Odpri prijavo</a></div>'};
   document.body.appendChild(sc);
-  // point every contact button at the form
-  [].forEach.call(document.querySelectorAll('a[href^="mailto:info@krizisce.com?subject=ITGM"]'),function(a){a.setAttribute('href','#prijava')});
 })();
 </script>
 <script>
