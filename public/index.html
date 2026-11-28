@@ -728,7 +728,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     document.getElementById('mSt').innerHTML='<i class="kz-s kz-s-ochre" style="color:'+(state[i]==='e'?'#062541':c[4])+'"></i>'+c[0];
     document.getElementById('mName').textContent=names[i]; document.getElementById('mText').textContent=c[1];
     mBtn.textContent=c[2]; mBtn.dataset.form=c[3]; mBtn.dataset.obcina=names[i]; KZ.formLink(mBtn);
-    document.getElementById('obcina').value=names[i]; document.getElementById('obc2').value=names[i];
+    document.getElementById('obcina').value=names[i]; var o2=document.getElementById('obc2'); if(o2) o2.value=names[i];
   }
   document.getElementById('finder').addEventListener('submit',function(e){ e.preventDefault(); var q=document.getElementById('obcina').value.trim().toLowerCase(); var i=names.findIndex(function(n){return n.toLowerCase()===q}); if(i<0&&q) i=names.findIndex(function(n){return n.toLowerCase().indexOf(q)===0}); pick(q?i:-1); });
 
@@ -764,9 +764,11 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
       var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting})){ io.disconnect(); if(!frame) mount(); } },{rootMargin:'400px'});
       io.observe(sec);
     } else mount();
-    document.querySelectorAll('a[data-form]').forEach(function(a){
-      if(reach.contains(a)) return;
-      a.addEventListener('click',function(e){ e.preventDefault(); mount(a.dataset.form,a.dataset.obcina||''); sec.scrollIntoView({behavior:'smooth'}); });
+    /* delegated, so the map card button (data-form is set when an občina is picked) works too */
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[data-form]');
+      if(!a||reach.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault(); mount(a.dataset.form,a.dataset.obcina||''); sec.scrollIntoView({behavior:'smooth'});
     });
   })();
 
