@@ -408,11 +408,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
 <script>
 // Signup form: paste your Tally link here (e.g. "https://tally.so/r/abc123"). Leave "" to show the email fallback.
-var ITGM_FORM = "";
+var ITGM_FORM = "https://tally.so/r/9NQolY";
 (function(){
   if(!ITGM_FORM) return;
   var box=document.getElementById('formbox');
-  box.innerHTML='<iframe data-tally-src="'+ITGM_FORM+'?transparentBackground=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM"></iframe>';
+  box.innerHTML='<iframe data-tally-src="'+ITGM_FORM.replace('/r/','/embed/')+'?alignLeft=1&transparentBackground=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM"></iframe>';
   var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';
   sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};
   sc.onerror=function(){box.innerHTML='<div class="fallback"><p>Obrazca ni bilo mogoče naložiti.</p><a class="btn warm" href="'+ITGM_FORM+'">Odpri prijavo</a></div>'};
