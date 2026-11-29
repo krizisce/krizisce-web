@@ -79,26 +79,28 @@ section{padding-block:clamp(48px,6vw,88px)}
 .vision{display:none;text-align:center;font:italic 400 19px/1.4 var(--serif);color:var(--navy);margin:2px auto 18px;max-width:22em}
 
 /* cloud colours (from the artwork) */
-:root{--sage:#9fab97;--clay:#9a715b;--slate:#7b8790;--grey:#99999a;--silver:#d8d8d8}
-.cycle .st0{fill:#9fab97}
-.cycle .st1{fill:#070707}
-.cycle .st2{fill:#9faa97}
-.cycle .st3{fill:#111}
-.cycle .st4{fill:#353436}
-.cycle .st5{fill:#7b8790}
-.cycle .st6{fill:#d8d8d8}
-.cycle .st7{fill:#3d3d3d}
-.cycle .st8{fill:#303030}
-.cycle .st9{fill:#99999a}
-.cycle .st10{fill:#9a715b}
-.cycle .st11{fill:#bbb}
-.cycle .st12{fill:#f8f8f8}
-.cycle .st13{fill:#0c0c0c}
-.cycle .st14{fill:#eee}
-.cycle .st15{fill:#fdfdfd}
+/* blend of the artwork's earthy tones (sage, clay, slate, grey, silver) with the site palette (blue, orange, navy, ochre) */
+:root{--sage:#6D8C8E;--clay:#B56D36;--slate:#4B647B;--grey:#415365;--silver:#E0BC70}
+.cycle .st0{fill:var(--sage)}
+.cycle .st1{fill:var(--navy)}
+.cycle .st2{fill:var(--sage)}
+.cycle .st3{fill:var(--navy)}
+.cycle .st4{fill:#1D3249}
+.cycle .st5{fill:var(--slate)}
+.cycle .st6{fill:var(--silver)}
+.cycle .st7{fill:#2A3D52}
+.cycle .st8{fill:#1D3249}
+.cycle .st9{fill:var(--grey)}
+.cycle .st10{fill:var(--clay)}
+.cycle .st11{fill:#C9CBC8}
+.cycle .st12{fill:var(--ivory)}
+.cycle .st13{fill:var(--navy)}
+.cycle .st14{fill:#EFE6D2}
+.cycle .st15{fill:var(--ivory)}
 .node{cursor:pointer;outline:none}
 .node .halo{fill:transparent;stroke:var(--orange);stroke-width:9;stroke-opacity:0;transition:stroke-opacity .35s;pointer-events:all}
 .node.on .halo,.node:focus-visible .halo{stroke-opacity:1}
+.node.n1 .halo,.node.n4 .halo{stroke:var(--navy)}
 .node .body{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
 .node.on .body{transform:scale(1.06)}
 .capg{transition:opacity .4s;pointer-events:none}
@@ -277,12 +279,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 </svg>
 
         <ol class="steps" id="steps">
-          <li data-i="0" style="--c:var(--sage);--tc:var(--navy)"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
+          <li data-i="0" style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
           <li data-i="1" style="--c:var(--clay);--tc:#fff"><b>Molimo</b><span>Pogovarjajmo se z Bogom in prisluhnimo njegovim navodilom.</span></li>
           <li data-i="2" style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b><span>Približajmo se ranjenim in izgubljenim.</span></li>
-          <li data-i="3" style="--c:var(--sage);--tc:var(--navy)"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
+          <li data-i="3" style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
           <li data-i="4" style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b><span>Delajmo učence, ki delajo učence.</span></li>
-          <li data-i="5" style="--c:var(--grey);--tc:var(--navy)"><b>Ponovimo</b><span>Ustanovimo nove ekipe.</span></li>
+          <li data-i="5" style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Ustanovimo nove ekipe.</span></li>
         </ol>
         <p class="hint">Dotakni se koraka ali pa pusti, da te popelje krog.</p>
       </figure>
