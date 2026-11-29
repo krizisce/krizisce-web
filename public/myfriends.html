@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyFriends – način življenja učenca, ki dela učence – Križišče</title>
+<meta name="description" content="MyFriends ni program, ampak način življenja: ljubiti ljudi okoli sebe, moliti zanje, deliti svojo izkušnjo z Bogom in skupaj z njimi odkrivati Jezusa. Glavna načela in povabilo k usposabljanju.">
+<link rel="canonical" href="https://krizisce.com/myfriends">
+<meta name="theme-color" content="#F9F3E7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Križišče">
+<meta property="og:title" content="MyFriends – odkrijte Boga s svojimi prijatelji">
+<meta property="og:description" content="Način življenja učenca, ki dela učence. Osem korakov, ki jih lahko začneš še ta teden.">
+<meta property="og:image" content="https://krizisce.com/og.png">
+<meta property="og:url" content="https://krizisce.com/myfriends">
+<meta property="og:locale" content="sl_SI">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/shapes.css">
+<style>
+:root{
+  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --ochre:#E9A009; --sky:#8FB3D1;
+  --sage:#6D8C8E; --clay:#B56D36; --slate:#4B647B;
+  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15);
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}p{margin:0}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.label .kz-s{width:11px;color:var(--orange)}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--ivory)}
+.btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
+section{padding-block:clamp(48px,6vw,88px)}
+.head{max-width:46em;margin-bottom:clamp(20px,3vw,40px)}
+.head h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px}
+.top img{height:40px;width:auto;display:block}
+.top .btn{padding:12px 18px}
+@media (max-width:640px){.top .wrap{height:72px}.top img{height:32px}.top .btn{padding:10px 14px;font-size:14px}}
+
+/* hero */
+.hero{padding-block:clamp(20px,4vw,56px) clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:36px clamp(28px,5vw,80px);align-items:start}
+.hero h1{font-size:clamp(40px,5.4vw,78px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero .q{margin-top:22px;font:italic 400 clamp(22px,2.3vw,30px)/1.3 var(--serif);color:var(--navy);text-wrap:balance}
+.hero .lead{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule);font-size:18.5px;max-width:34em;color:var(--ink-soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.stat{background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center}
+.stat .pie{width:132px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--orange) 0 83%,var(--ivory) 83% 100%);position:relative}
+.stat .pie::after{content:"83 %";position:absolute;inset:22px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font:800 24px var(--display);letter-spacing:-.03em;color:var(--ivory)}
+.stat p{font:500 17px/1.45 var(--sans);color:rgba(249,243,231,.92)}
+.stat small{display:block;margin-top:10px;font:400 13.5px/1.45 var(--sans);color:var(--sky)}
+@media (max-width:480px){.stat{grid-template-columns:1fr;justify-items:start}}
+
+/* principles */
+.principles{background:var(--paper)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc{background:var(--ivory);border-radius:var(--r);padding:26px 26px 28px}
+.pc .n{font:800 clamp(40px,4.4vw,56px)/1 var(--display);letter-spacing:-.05em;color:var(--clay)}
+.pc:nth-child(3n+2) .n{color:var(--slate)}.pc:nth-child(3n) .n{color:var(--sage)}
+.pc h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+.pc p{color:var(--ink-soft);font-size:16.5px}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* the path */
+.path .diagram{max-width:760px;margin:0 auto clamp(24px,3vw,40px)}
+.path svg{display:block;width:100%;height:auto;overflow:visible}
+.ring{fill:none;stroke-width:30;opacity:.9;transition:opacity .3s,stroke-width .3s}
+.rg.dim .ring{opacity:.22}
+.ringlabel{font:700 15px var(--display);letter-spacing:-.01em;text-anchor:middle;fill:var(--navy);pointer-events:none}
+.ringsub{font:500 12px var(--sans);text-anchor:middle;fill:var(--ink-soft);pointer-events:none}
+.dot{cursor:pointer;outline:none}
+.dot circle{fill:var(--navy);stroke:var(--ivory);stroke-width:3;transition:r .25s,fill .25s}
+.dot text{font:700 13px var(--display);fill:var(--ivory);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.dot:hover circle,.dot:focus-visible circle,.dot.on circle{fill:var(--orange);r:21}
+.dot:focus-visible circle{stroke:var(--navy)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.grp h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:4px}
+.grp .sub{color:var(--ink-soft);font-size:15.5px;margin:8px 0 12px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:2px 14px;padding:14px 16px;margin-top:10px;border-radius:16px;background:var(--paper);cursor:pointer;transition:box-shadow .25s,background .25s}
+.step::before{content:attr(data-n);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--tc,#fff);font:700 14px var(--display)}
+.step b{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
+.step span{color:var(--ink-soft);font-size:15.5px;line-height:1.5}
+.step em{grid-column:2;display:block;margin-top:6px;font:italic 400 14.5px/1.4 var(--serif);color:var(--mid)}
+.step.on{box-shadow:inset 0 0 0 2px var(--orange);background:#F6EAD0}
+@media (max-width:980px){.groups{grid-template-columns:1fr}}
+
+/* two-column blocks */
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,80px)}
+.cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
+.cols .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.body p+p{margin-top:16px}
+.body{color:var(--ink-soft);font-size:18px;max-width:36em}
+.note{margin-top:26px;padding:20px 24px;border-radius:var(--r);background:var(--paper);color:var(--navy);font:italic 400 21px/1.4 var(--serif)}
+.note b{font-style:normal;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--mid);display:block;margin-top:8px;letter-spacing:0}
+
+.oikos{position:relative;aspect-ratio:1;max-width:380px;margin:0 auto;width:100%}
+.oikos i{position:absolute;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 13px/1.2 var(--display);color:#fff;font-style:normal;letter-spacing:-.01em;padding:4px}
+.oikos .me{left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);background:var(--orange);font-size:15px}
+.oikos .a{left:50%;top:50%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:inset 0 0 0 2px var(--mid);background:transparent}
+.oikos .b{left:50%;top:50%;width:100%;aspect-ratio:1;transform:translate(-50%,-50%);box-shadow:inset 0 0 0 2px var(--rule);background:transparent}
+.oikos .p{width:21%;aspect-ratio:1;color:#fff}
+.oikos .p1{left:39%;top:4%;background:var(--clay)}
+.oikos .p2{left:70%;top:25%;background:var(--slate)}
+.oikos .p3{left:68%;top:64%;background:var(--sage)}
+.oikos .p4{left:11%;top:64%;background:var(--navy)}
+.oikos .p5{left:8%;top:25%;background:var(--blue)}
+
+.dbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.dbs div{border-top:2px solid var(--navy);padding-top:12px}
+.dbs b{display:block;font:600 17px var(--display);letter-spacing:-.015em;margin-bottom:6px}
+.dbs ul{list-style:none;margin:0;padding:0;color:var(--ink-soft);font-size:15.5px;line-height:1.45;display:grid;gap:6px}
+@media (max-width:760px){.dbs{grid-template-columns:1fr}}
+
+/* multiplication */
+.mult{background:var(--paper)}
+.gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3vw,36px)}
+.gen{background:var(--ivory);border-radius:var(--r);padding:20px 22px 22px;position:relative}
+.gen small{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.gen b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;margin:6px 0 12px}
+.gen .dots{display:flex;flex-wrap:wrap;gap:5px;min-height:20px}
+.gen .dots i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.gen:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--ivory);display:grid;place-items:center;font:600 14px var(--sans)}
+@media (max-width:900px){.gens{grid-template-columns:1fr 1fr}.gen:nth-child(2)::after{display:none}}
+@media (max-width:480px){.gens{grid-template-columns:1fr}.gen::after{display:none}}
+.figwrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px clamp(28px,4vw,64px);align-items:center}
+.figwrap .head{max-width:none}
+.fig{margin:0;background:#fff;border-radius:var(--r);padding:clamp(12px,2vw,22px)}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink-soft);margin-top:8px}
+.figwrap .body{max-width:none}
+@media (max-width:860px){.figwrap{grid-template-columns:1fr}}
+.dna{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
+.dna div{border-top:2px solid var(--navy);padding-top:14px}
+.dna b{display:block;font:600 18px var(--display);letter-spacing:-.015em;margin-bottom:4px}
+.dna span{color:var(--ink-soft);font-size:16px}
+@media (max-width:760px){.dna{grid-template-columns:1fr}}
+
+/* training CTA */
+.training{background:var(--navy);color:var(--ivory)}
+.training .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,5vw,80px);align-items:center}
+.training .label{color:var(--sky)}
+.training h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px;color:var(--ivory)}
+.training h2 em{color:var(--ochre)}
+.training p.big{margin-top:18px;font:italic 300 clamp(21px,2.3vw,28px)/1.35 var(--serif);text-wrap:balance}
+.training .ctas{margin-top:28px}
+.training .box{background:rgba(249,243,231,.07);border-radius:var(--r);padding:clamp(22px,3vw,32px)}
+.training .box h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin-bottom:12px}
+.training .box ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.training .box li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:rgba(249,243,231,.9);font-size:16.5px;line-height:1.45}
+.training .kz-s{width:14px;margin-top:6px;color:var(--ochre);transform:rotate(90deg)}
+.training .small{margin-top:16px;color:rgba(249,243,231,.7);font-size:14.5px}
+@media (max-width:860px){.training .wrap{grid-template-columns:1fr}}
+
+footer{padding-block:36px 48px;color:var(--ink-soft);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer img{height:30px;width:auto;display:block}
+footer p{max-width:46em;line-height:1.5}
+footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <a class="btn" href="#usposabljanje">Gostimo usposabljanje</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>MyFriends</span>
+        <h1>Odkrijte Boga s <em>svojimi prijatelji</em></h1>
+        <p class="q">Kaj, če bi delanje učencev ne bilo program, ampak način življenja?</p>
+        <p class="lead">MyFriends je preprost način življenja, ki ga lahko začneš tam, kjer že si: doma, v službi, v soseski, v telovadnici. Ljubimo ljudi okoli sebe, molimo zanje, delimo, kaj je Jezus naredil v našem življenju, in skupaj z njimi odkrivamo, kdo je.</p>
+        <div class="ctas">
+          <a class="btn warm" href="#nacela">Glavna načela</a>
+          <a class="btn ghost" href="#usposabljanje">Gostimo usposabljanje</a>
+        </div>
+      </div>
+      <aside class="stat" aria-label="Podatek o mladih v Sloveniji">
+        <div class="pie" role="img" aria-label="83 odstotkov"></div>
+        <div>
+          <p>83 % mladih med 16 in 27 let komajda kdaj, če sploh kdaj, stopi v cerkev.</p>
+          <small>Vir: podatki, navedeni v delovnem zvezku MyFriends (od leta 2020). Zato Jezusa ne čakamo v stavbi, ampak ga pokažemo tam, kjer ljudje so.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="principles" id="nacela">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Glavna načela</span>
+        <h2>Šest stvari, ki jih <em>vsak lahko živi</em></h2>
+        <p>Ni treba biti strokovnjak. Vsak od nas ima svoj krog ljudi, in prav tam lahko Jezusa predstavi drugim.</p>
+      </div>
+      <div class="pgrid">
+        <div class="pc"><div class="n">1</div><h3>Način življenja, ne program</h3><p>Biti učenec ni individualni šport. Učimo se ga v skupinah, v vsakdanjem življenju, s ponavljajočim se ritmom.</p></div>
+        <div class="pc"><div class="n">2</div><h3>Začne se z ljubeznijo</h3><p>Prejemamo Očetovo ljubezen in jo nosimo naprej. Brez ljubezni je vse drugo samo hrup (1 Kor 13).</p></div>
+        <div class="pc"><div class="n">3</div><h3>Molitev in skrb</h3><p>Prisluhnemo Bogu, molimo za ljudi po imenu in jim praktično pokažemo skrb: z objemom, obrokom, prevozom, pogovorom.</p></div>
+        <div class="pc"><div class="n">4</div><h3>Naši ljudje so naš Oikos</h3><p>Družina, prijatelji, sodelavci, sosedje: ljudi, ki nam jih je Bog že postavil v življenje. Začnemo tam.</p></div>
+        <div class="pc"><div class="n">5</div><h3>Skupaj beremo Sveto pismo</h3><p>Prijatelji ne potrebujejo predavanja. Dovolj je preprost pogovor ob besedilu: kaj nas uči o Bogu, kaj o ljudeh, kaj bom naredil.</p></div>
+        <div class="pc"><div class="n">6</div><h3>Množimo se</h3><p>Učenec dela učence, ki delajo učence. Zato vse, kar počnemo, ostane dovolj preprosto, da ga lahko poda naprej.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PATH -->
+  <section class="path" id="pot">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pot</span>
+        <h2>Osem korakov, <em>trije krogi</em></h2>
+        <p>Temelj so ljubezen, molitev in skrb. Na njem prvi štirje koraki potekajo ob prijatelju, drugi štirje pa skupaj, v skupini. Dotakni se kroga ali koraka.</p>
+      </div>
+
+      <figure class="diagram" style="margin-inline:auto;margin-block-start:0">
+        <svg id="dia" viewBox="0 0 700 520" role="group" aria-label="Trije prepleteni krogi: Temelj (ljubezen, molitev, skrb), koraki 1 do 4 in koraki 5 do 8"></svg>
+      </figure>
+
+      <div class="groups">
+        <div class="grp" data-g="0">
+          <h3>Temelj</h3>
+          <p class="sub">Brez tega se nič ne zgodi.</p>
+          <div class="step" data-k="L" data-n="♥" style="--c:var(--navy)" tabindex="0"><b>Ljubezen</b><span>Ljubezen je motiv delanja učencev. Ko ljubimo druge, kot nam je naročil Jezus, jim pokažemo Božjo ljubezen.</span><em>1 Korinčanom 13</em></div>
+          <div class="step" data-k="M" data-n="M" style="--c:var(--clay)" tabindex="0"><b>Molitev</b><span>Molitev poslušanja in molitveni sprehod: prosimo, iščemo, trkamo in poslušamo, kaj Bog želi.</span><em>Luka 11,9–13</em></div>
+          <div class="step" data-k="S" data-n="S" style="--c:var(--sage)" tabindex="0"><b>Skrb</b><span>Praktično skrbimo za ljudi okoli sebe: fizično, praktično, čustveno in duševno.</span><em>Matej 25,34–36</em></div>
+        </div>
+        <div class="grp" data-g="1">
+          <h3>Koraki 1–4 · ob prijatelju</h3>
+          <p class="sub">Preprosto, kratko, brez pritiska.</p>
+          <div class="step" data-k="1" data-n="1" style="--c:var(--orange)" tabindex="0"><b>Delimo</b><span>Svojo izkušnjo z Jezusom povemo v 30 sekundah: prej, srečanje z Jezusom, potem.</span><em>Marko 5,15–19</em></div>
+          <div class="step" data-k="2" data-n="2" style="--c:var(--ochre);--tc:var(--navy)" tabindex="0"><b>Izkusimo</b><span>Ponudimo molitev za prijatelja: kratko, z odprtimi očmi, v vsakdanjem jeziku. Izkušnje z Bogom odpirajo srce.</span><em>Luka 17,11–19</em></div>
+          <div class="step" data-k="3" data-n="3" style="--c:var(--slate)" tabindex="0"><b>Povežimo</b><span>Prijatelja povežemo z Jezusom. Vprašamo: »Ali želiš spoznati, kdo je Jezus?«</span><em>Apostolska dela 14,8–15</em></div>
+          <div class="step" data-k="4" data-n="4" style="--c:var(--blue)" tabindex="0"><b>Pošljimo</b><span>Prijatelja pošljemo v njegov Oikos, da tudi on deli, kar je izkusil, namesto da ga vlečemo v svojo skupino.</span><em>Janez 4,28–42</em></div>
+        </div>
+        <div class="grp" data-g="2">
+          <h3>Koraki 5–8 · skupaj</h3>
+          <p class="sub">Ko prijatelji želijo več, nastane skupina.</p>
+          <div class="step" data-k="5" data-n="5" style="--c:var(--clay)" tabindex="0"><b>Zbirajmo se</b><span>Skupina 3–5 ljudi med naravnimi odnosi, kjer skupaj beremo Sveto pismo in odkrivamo Jezusa.</span><em>Janez 1,38–42</em></div>
+          <div class="step" data-k="6" data-n="6" style="--c:var(--sage)" tabindex="0"><b>Odkrijmo</b><span>Od Geneze do Jezusa: skupaj odkrivamo bistvo Svetega pisma in kaj pomeni slediti Jezusu.</span><em>Luka 14,27–33</em></div>
+          <div class="step" data-k="7" data-n="7" style="--c:var(--silver,#C79A3D);--tc:var(--navy)" tabindex="0"><b>Praznujmo</b><span>Ko se nekdo odloči slediti Jezusu, to praznujemo s prijatelji, javno in z veseljem.</span><em>Luka 5,27–29</em></div>
+          <div class="step" data-k="8" data-n="8" style="--c:var(--navy)" tabindex="0"><b>Posvetimo se</b><span>Živimo skupaj kot Božja družina: z duhovnimi starši, ob Besedi, v molitvi, v skupnem življenju.</span><em>Apostolska dela 2,42–47</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OIKOS + BIBLE DISCOVERY -->
+  <section style="padding-top:0">
+    <div class="wrap cols">
+      <div>
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Oikos</span>
+        <h2>Najprej: <em>kdo je v tvojem krogu?</em></h2>
+        <p class="intro">»Oikos« je grška beseda za svet odnosov: ljudi, ki jih je Bog postavil v naše življenje.</p>
+        <div class="oikos" role="img" aria-label="Zemljevid Oikos: v sredini ti, okoli tebe krogi ljudi" style="margin-top:28px">
+          <i class="b"></i><i class="a"></i>
+          <i class="p p1">družina</i><i class="p p2">prijatelji</i><i class="p p3">sodelavci</i><i class="p p4">sosedje</i><i class="p p5">hobiji</i>
+          <i class="me">ti</i>
+        </div>
+      </div>
+      <div class="body">
+        <p>V delovnem zvezku MyFriends vsak nariše svoj Zemljevid Oikos: na sredino zapiše svoje ime in okoli njega krog za krogom ljudi, s katerimi se srečuje. Ta zemljevid postane molitveni seznam in načrt: za koga bom molil, komu bom tega tedna pokazal skrb, s kom bom delil svojo zgodbo.</p>
+        <p>Ni treba iskati tujcev. Vsakdo že ima ljudi, ki jih Bog ljubi in jih poznamo po imenu.</p>
+        <h3 style="font-size:22px;margin:34px 0 4px;color:var(--navy)">Raziskovanje Svetega pisma</h3>
+        <p>Ko prijatelji želijo več, jih ne poučujemo. Skupaj preberemo odlomek in odgovorimo na isti preprost krog vprašanj. Vodi ga lahko vsak, saj ne potrebuje teološke izobrazbe: Sveti Duh vodi skupino skozi besedilo.</p>
+        <div class="dbs">
+          <div><b>Pogled nazaj</b><ul><li>Za kaj si hvaležen/-na ta teden?</li><li>Ali imaš ti ali nekdo v tvojem življenju kakšno potrebo ali izziv? Kako lahko pri tem pomagamo?</li><li>Kako si doživel/-a Boga ta teden? Povej kakšno izkušnjo z Njim.</li><li>Kako ti je šel izziv »Jaz bom …« v praksi?</li><li>Kako ti je šlo, ko si podelil svojo izkušnjo ali odlomek z nekom?</li></ul></div>
+          <div><b>Pogled gor</b><ul><li>Kdo bo naslednji odlomek prebral naglas?</li><li>Kdo ga bo prebral še enkrat?</li><li>Kdo bo še enkrat povedal zgodbo s svojimi besedami?</li><li>Kaj nam odlomek pove o Bogu?</li><li>Kaj nam odlomek pove o ljudeh?</li><li>Kaj ti je še izstopalo iz odlomka?</li></ul></div>
+          <div><b>Pogled naprej</b><ul><li>Kakšen korak ali dejanje boš naredil/-a kot odziv na ta odlomek v naslednjem tednu? Začni z: »Jaz bom …«.</li><li>S kom se boš pogovarjal/-a o svoji nedavni izkušnji z Bogom ali odlomku?</li><li>Kdaj se spet dobimo?</li></ul></div>
+        </div>
+        <p style="margin-top:18px;font-size:16px"><b style="color:var(--navy)">Predlogi za pogovor:</b> držite se samo odlomka in ne uporabljajte drugih referenc; dopustite drugačna mnenja; k Jezusu pristopite z odprtimi vprašanji.</p>
+        <p style="margin-top:14px"><a class="btn ghost" href="assets/myfriends/raziskovanje-svetega-pisma.jpg" download>Prenesi list za Raziskovanje Svetega pisma</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTIPLICATION -->
+  <section class="mult" id="mnozenje">
+    <div class="wrap">
+      <div class="figwrap">
+        <div class="head" style="margin-bottom:0">
+          <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Množenje</span>
+          <h2>Učenec, ki dela učence, <em>ki delajo učence</em></h2>
+          <p>Jezusovo poslanstvo (Matej 28,18–20) je preveliko, da bi ga opravili sami. Zato je množenje ključ, in zato vse ostane tako preprosto, da ga lahko vsak poda naprej. Pavel je to povedal Timoteju: kar si slišal od mene, zaupaj zvestim ljudem, ki bodo zmožni poučiti še druge (2 Timoteju 2,2).</p>
+        </div>
+        <figure class="fig">
+          <img src="assets/myfriends/pavel-timotej.webp" width="560" height="520" loading="lazy" alt="Pavel uči Tita, Timoteja in Epafra. Ti učijo zveste može, ti pa druge.">
+          <figcaption>Pavel → Tit, Timotej, Epafra → zvesti možje → drugi.</figcaption>
+        </figure>
+      </div>
+      <div class="gens" aria-label="Štiri generacije učencev">
+        <div class="gen" style="--c:var(--orange)"><small>1. generacija</small><b>Ti</b><div class="dots"><i></i></div></div>
+        <div class="gen" style="--c:var(--clay)"><small>2. generacija</small><b>Tvoji prijatelji</b><div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="gen" style="--c:var(--slate)"><small>3. generacija</small><b>Njihovi prijatelji</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="gen" style="--c:var(--sage)"><small>4. generacija</small><b>In naprej …</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="dna">
+        <div><b>Duhovna resnica</b><span>Prisotnost Jezusovega Duha in njegove Besede.</span></div>
+        <div><b>Negovan odnos</b><span>Skupno življenje po vzoru »drug drugega« iz Nove zaveze.</span></div>
+        <div><b>Klic od Boga</b><span>Biti poslan nazaj v žetev: ljubiti, moliti, skrbeti in pomagati drugim izkusiti Jezusa.</span></div>
+      </div>
+      <div class="figwrap" style="margin-top:clamp(36px,4vw,64px)">
+        <figure class="fig">
+          <img src="assets/myfriends/gore.webp" width="1420" height="720" loading="lazy" alt="Sedem gora družbe: mediji, izobraževanje, posel, umetnost in zabava, religija, politika, družina.">
+        </figure>
+        <div class="body">
+          <h3 style="font-size:24px;margin-bottom:10px;color:var(--navy)">Kvas v vseh gorah</h3>
+          <p>Družba ima svoje »gore«: medije, izobraževanje, posel, umetnost in zabavo, religijo, politiko in družino. Če učence delamo tam, kjer lahko kot kvas prežamejo celo področje, bodo dosegli ljudi, ki jih sami ne bi mogli (Matej 13,33).</p>
+          <p>Molimo, da bi Gospod poklical delavce v vsako od teh gor.</p>
+        </div>
+      </div>
+
+      <div class="figwrap" style="margin-top:clamp(36px,4vw,64px)">
+        <div class="body">
+          <h3 style="font-size:24px;margin-bottom:10px;color:var(--navy)">Modri graditelj: poveljnik, pastir, starš</h3>
+          <p>Ko začne novo življenje, naši učenci ne potrebujejo samo učiteljev, ampak starše (1 Korinčanom 4,14–15). Poveljnik stoji nad ljudmi, pastir je v njihovem središču, starš pa je pod njimi in jih dviguje navzgor.</p>
+          <p>Če želimo videti generacije, ki množijo učence, moramo postaviti temelje, na katerih bodo drugi zidali naprej (1 Korinčanom 3,10).</p>
+        </div>
+        <figure class="fig">
+          <img src="assets/myfriends/graditelj.webp" width="1400" height="585" loading="lazy" alt="Trije načini vodenja: poveljnik (trikotnik), pastir (krog), starš (puščica navzgor).">
+        </figure>
+      </div>
+
+      <div class="note" style="max-width:46em;margin-top:clamp(36px,4vw,64px)">Vizija je, da bi v vsaki od 212 slovenskih občin tedensko obstajala skupnost ljudi, ki berejo Sveto pismo, so poslušni Božjim zapovedim in delijo Kristusovo ljubezen.<b>Glej tudi <a href="/">zemljevid občin na naslovnici</a>.</b></div>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="training" id="usposabljanje">
+    <div class="wrap">
+      <div>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Usposabljanje</span>
+        <h2>Želiš gostiti <em>MyFriends usposabljanje?</em></h2>
+        <p class="big">Če si z drugimi, ki želijo delati učence, pripravljen sedeti skupaj in te korake začeti živeti, nam piši. Pridemo k vam in se dogovorimo.</p>
+        <div class="ctas">
+          <a class="btn warm" id="mail1" href="mailto:info@krizisce.com?subject=MyFriends%20povpra%C5%A1evanje">Piši nam</a>
+          <a class="btn light" href="#nacela">Še enkrat poglej načela</a>
+        </div>
+      </div>
+      <aside class="box">
+        <h3>V pismo napiši</h3>
+        <ul>
+          <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>kdo ste (skupina, cerkev, prijatelji, sodelavci);</span></li>
+          <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>iz katere občine ali kraja;</span></li>
+          <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>približno, koliko vas je;</span></li>
+          <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>in kdaj bi vam najbolj ustrezalo.</span></li>
+        </ul>
+        <p class="small">Odpre se e-pošta na info@krizisce.com z zadevo »MyFriends povpraševanje«.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <p>Vsebina temelji na delovnem zvezku MyFriends. · <a href="/zasebnost">Zasebnost</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Hand the visitor a ready-to-fill email (the plain link above works without JS).
+  var body="Pozdravljeni,\n\nradi bi gostili MyFriends usposabljanje.\n\nKdo smo (skupina, cerkev, prijatelji):\nObčina / kraj:\nPribližno koliko nas je:\nKdaj bi nam ustrezalo:\n";
+  var a=document.getElementById('mail1');
+  if(a) a.href="mailto:info@krizisce.com?subject="+encodeURIComponent("MyFriends povpraševanje")+"&body="+encodeURIComponent(body);
+
+  // Three interlocking rings, with a dot per step.
+  var NS="http://www.w3.org/2000/svg", svg=document.getElementById('dia');
+  var rings=[
+    {cx:210,cy:270,r:140,col:"#6D8C8E",t:"Temelj",s:"ljubezen · molitev · skrb",steps:["L","M","S"],ang:[250,180,110],tx:212,ty:272},
+    {cx:430,cy:170,r:140,col:"#D06911",t:"Koraki 1–4",s:"ob prijatelju",steps:["1","2","3","4"],ang:[250,292,334,376],tx:430,ty:170},
+    {cx:430,cy:370,r:140,col:"#B56D36",t:"Koraki 5–8",s:"skupaj v skupini",steps:["5","6","7","8"],ang:[0,40,80,120],tx:430,ty:370}
+  ];
+  function el(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);(p||svg).appendChild(e);return e}
+  var dots={}, groups=[];
+  rings.forEach(function(g,gi){
+    var grp=el('g',{'class':'rg','data-g':gi}); groups.push(grp);
+    el('circle',{'class':'ring',cx:g.cx,cy:g.cy,r:g.r,stroke:g.col},grp);
+    var t=el('text',{'class':'ringlabel',x:g.tx,y:g.ty-2},grp); t.textContent=g.t;
+    var s=el('text',{'class':'ringsub',x:g.tx,y:g.ty+16},grp); s.textContent=g.s;
+    g.steps.forEach(function(k,i){
+      var ang=g.ang[i]*Math.PI/180;
+      var x=g.cx+g.r*Math.cos(ang), y=g.cy+g.r*Math.sin(ang);
+      var d=el('g',{'class':'dot',tabindex:0,role:'button','aria-label':k,'data-k':k,transform:'translate('+x.toFixed(1)+','+y.toFixed(1)+')'},grp);
+      el('circle',{r:18},d); var tt=el('text',{},d); tt.textContent=k; dots[k]=d;
+    });
+  });
+
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  function show(k){
+    steps.forEach(function(s){s.classList.toggle('on',s.dataset.k===k)});
+    Object.keys(dots).forEach(function(x){dots[x].classList.toggle('on',x===k)});
+    var gi=null; steps.forEach(function(s){if(s.dataset.k===k)gi=+s.parentNode.dataset.g});
+    groups.forEach(function(g,i){g.classList.toggle('dim',gi!==null&&i!==gi)});
+  }
+  steps.forEach(function(s){
+    s.addEventListener('click',function(){show(s.dataset.k)});
+    s.addEventListener('focus',function(){show(s.dataset.k)});
+    s.addEventListener('mouseenter',function(){show(s.dataset.k)});
+  });
+  Object.keys(dots).forEach(function(k){
+    var d=dots[k];
+    d.addEventListener('click',function(){show(k)});
+    d.addEventListener('mouseenter',function(){show(k)});
+    d.addEventListener('focus',function(){show(k)});
+    d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(k)}});
+  });
+  // Label for screen readers: use the step name rather than the bare letter/number.
+  steps.forEach(function(s){var d=dots[s.dataset.k]; if(d) d.setAttribute('aria-label',s.querySelector('b').textContent)});
+  show('1');
+})();
+</script>
+</body>
+</html>
