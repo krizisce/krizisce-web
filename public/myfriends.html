@@ -152,43 +152,45 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
 
 /* morse */
 .morse{background:var(--paper)}
+.mf{--red-l:#F0545C}
 .mf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2vw,24px)}
 .mf-tabs button{font:500 14.5px/1 var(--sans);padding:11px 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy);cursor:pointer;min-height:44px}
 .mf-tabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:none}
-.mf-stage{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2.4vw,30px) clamp(14px,2.4vw,30px) clamp(12px,2vw,22px)}
+.mf-stage{background:var(--navy);border-radius:var(--r);padding:clamp(18px,3vw,40px) clamp(16px,3vw,40px) clamp(14px,2.2vw,26px)}
 .mf-stage svg{display:block;width:100%;height:auto;overflow:visible}
-.mf-who{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.mf-who{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+@media (max-width:520px){.mf-who{font-size:10.5px;letter-spacing:.08em}}
 .mf-cap{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(18px,2.4vw,28px)}
 .mf-cap>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}
 .mf[data-s="a"] .c-a,.mf[data-s="b"] .c-b{opacity:1;visibility:visible}
 .mf-cap p{font:600 clamp(20px,2.2vw,26px)/1.3 var(--display);letter-spacing:-.02em;max-width:34em}
 .mf-cap small{display:block;margin-top:10px;color:var(--ink-soft);font:400 16.5px/1.5 var(--sans);max-width:44em}
 .mf-cap em{font-family:var(--serif);color:var(--mid)}
-.pic .ink{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pic .ink.thin{stroke-width:1.4}
-.pic .ink.faint{stroke:var(--rule);stroke-width:2.6}
-.pic .pu{fill:var(--navy)}
-.pic .ring{fill:none;stroke:var(--sky);stroke-width:2;stroke-dasharray:3 4;transition:stroke .5s}
-.pic .got{fill:var(--red);transform-box:fill-box;transform-origin:center;transform:scale(0)}
-.pic .bub rect,.pic .bub path.t{fill:var(--paper);stroke:var(--navy);stroke-width:2;stroke-linejoin:round}
-.pic .bub path.x{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
-.pic .lever{transform-box:view-box;transform-origin:122px 236px}
-.mf[data-s="b"] .pu,.mf[data-s="b"] .lever-anim{display:none}
-.mf[data-s="a"] .bub{display:none}
-.mf[data-s="b"] .ring{stroke:var(--red);stroke-dasharray:none}
-.pu{animation:mfpulse 3.6s linear infinite;animation-delay:var(--d)}
-.bub{animation:mfbub 4.2s ease-in-out infinite;animation-delay:var(--d)}
-.mf[data-s="a"] .lever{animation:mftap .9s steps(1) infinite}
-.mf[data-s="b"] .got{animation:mfgot 1.4s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes mfpulse{0%{transform:translateX(0);opacity:0}8%{opacity:1}72%{opacity:1}100%{transform:translateX(318px);opacity:0}}
-@keyframes mfbub{0%{transform:translate(0,0);opacity:0}8%{opacity:1}25%{transform:translate(80px,-16px)}50%{transform:translate(160px,0)}75%{transform:translate(240px,-16px)}92%{opacity:1}100%{transform:translate(316px,-4px);opacity:0}}
-@keyframes mftap{0%{transform:rotate(0)}50%{transform:rotate(7deg)}}
-@keyframes mfgot{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+.pic .ln{fill:none;stroke:var(--ivory);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic .ln.dim{stroke:rgba(249,243,231,.28)}
+.pic .ln.fill{fill:rgba(249,243,231,.08)}
+.pic .pu{fill:var(--ivory)}
+.pic .msg{font:italic 400 36px var(--serif);fill:var(--ivory)}
+.pic .ring{fill:none;stroke:rgba(249,243,231,.4);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;transition:stroke .5s}
+.pic .got{fill:var(--red-l);transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.pic .lever{transform-box:view-box;transform-origin:131px 182px}
+.mf[data-s="b"] .pu{display:none}
+.mf[data-s="a"] .msg,.mf[data-s="a"] .msgline{display:none}
+.mf[data-s="b"] .ring{stroke:var(--red-l);stroke-dasharray:none}
+.pu{animation:mfpulse 4.6s linear infinite;animation-delay:var(--d)}
+.msg,.msgline{animation:mfmsg 6.4s ease-in-out infinite}
+.mf[data-s="a"] .lever{animation:mftap 3.2s steps(1) infinite}
+.mf[data-s="b"] .lever{animation:mftap 3.2s steps(1) infinite}
+.mf[data-s="b"] .got{animation:mfgot 6.4s ease-in-out infinite}
+@keyframes mfpulse{0%{transform:translateX(0);opacity:0}5%{opacity:1}100%{transform:translateX(450px);opacity:0}}
+@keyframes mfmsg{0%{transform:translateX(0);opacity:0}12%{opacity:1}62%{transform:translateX(150px);opacity:1}92%{transform:translateX(150px);opacity:1}100%{transform:translateX(150px);opacity:0}}
+@keyframes mfgot{0%,58%{transform:scale(0)}68%{transform:scale(1.25)}78%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes mftap{0%{transform:rotate(0)}4%{transform:rotate(5deg)}10%{transform:rotate(0)}16%{transform:rotate(5deg)}34%{transform:rotate(0)}38%{transform:rotate(5deg)}52%{transform:rotate(0)}56%{transform:rotate(5deg)}62%{transform:rotate(0)}}
 @media (prefers-reduced-motion:reduce){
-  .pu,.bub,.lever,.got{animation:none!important}
-  .pu{transform:translateX(var(--sx))!important;opacity:1}
-  .bub{transform:translateX(var(--sx))!important;opacity:1}
-  .got{transform:scale(.8)!important}
+  .pu,.msg,.msgline,.lever,.got{animation:none!important}
+  .pu{transform:translateX(var(--sx))!important;opacity:var(--o)!important}
+  .msg,.msgline{transform:translateX(150px)!important;opacity:1!important}
+  .got{transform:scale(1)!important}
 }
 /* the path: original diagram */
 .diag{max-width:560px;margin:0 auto}
@@ -319,8 +321,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
           <button type="button" data-s="b" aria-pressed="false">Isto sporočilo, njihov jezik</button>
         </div>
         <div class="mf-stage">
-          <svg class="pic" viewBox="0 146 640 136" role="img" aria-label="Skupina kristjanov oddaja sporočilo v morsejevi abecedi proti skupini prijateljev, ki nimajo sprejemnika. Ko isto sporočilo oddajo v jeziku, ki ga prijatelji razumejo, ga prejmejo."><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rough)"><path class="ink faint" d="M20 262H620"/><circle class="ink " cx="48" cy="206" r="8"/><path class="ink " d="M48 214V236M48 236L40 262M48 236L56 262M48 223l14 -4M48 223l-10 12"/><circle class="ink " cx="90" cy="206" r="8"/><path class="ink " d="M90 214V236M90 236L82 262M90 236L98 262M90 223l24 12M90 223l-9 12"/><path class="ink" d="M116 262V246H160V262M116 246H160"/><g class="lever-anim"><path class="ink lever" d="M122 236L154 232"/></g><circle class="ink " cx="500" cy="206" r="8"/><path class="ink " d="M500 214V236M500 236L492 262M500 236L508 262M500 223l-8 12M500 223l8 12"/><circle class="ink " cx="545" cy="206" r="8"/><path class="ink " d="M545 214V236M545 236L537 262M545 236L553 262M545 223l-8 12M545 223l8 12"/><circle class="ink " cx="590" cy="206" r="8"/><path class="ink " d="M590 214V236M590 236L582 262M590 236L598 262M590 223l-8 12M590 223l8 12"/><circle class="ring" cx="500" cy="174" r="10"/><circle class="got" style="--d:0.0s" cx="500" cy="174" r="5"/><circle class="ring" cx="545" cy="174" r="10"/><circle class="got" style="--d:0.3s" cx="545" cy="174" r="5"/><circle class="ring" cx="590" cy="174" r="10"/><circle class="got" style="--d:0.6s" cx="590" cy="174" r="5"/><circle class="pu" style="--d:0.0s;--sx:40px" cx="176" cy="226" r="4.5"/><rect class="pu" style="--d:0.5s;--sx:80px" x="166" y="222" width="20" height="9" rx="4.5"/><circle class="pu" style="--d:1.0s;--sx:120px" cx="176" cy="226" r="4.5"/><circle class="pu" style="--d:1.5s;--sx:160px" cx="176" cy="226" r="4.5"/><rect class="pu" style="--d:2.0s;--sx:200px" x="166" y="222" width="20" height="9" rx="4.5"/><rect class="pu" style="--d:2.5s;--sx:240px" x="166" y="222" width="20" height="9" rx="4.5"/><circle class="pu" style="--d:3.0s;--sx:280px" cx="176" cy="226" r="4.5"/><g class="bub" style="--d:0.0s;--sx:60px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g><g class="bub" style="--d:1.4s;--sx:160px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g><g class="bub" style="--d:2.8s;--sx:260px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g></g></svg>
-          <div class="mf-who"><span>Mi, ki oddajamo</span><span>Naši prijatelji</span></div>
+          <svg class="pic" viewBox="0 120 800 114" role="img" aria-label="Telegrafski tipkalnik oddaja pike in črte v morsejevi abecedi. Signal bledi in izgine, še preden doseže ljudi. Isto sporočilo, napisano z besedami, ki jih razumejo, prispe."><path class="ln dim" d="M20 222H780"/><rect class="ln fill" x="44" y="206" width="196" height="16" rx="3"/><path class="ln" d="M70 206V198H104V206M158 206V196H214V206"/><rect class="ln fill" x="116" y="186" width="30" height="20" rx="3"/><path class="ln" d="M131 196v0"/><circle class="ln" cx="131" cy="182" r="3.5"/><g class="lever"><path class="ln" d="M82 188L214 170"/><path class="ln" d="M214 170v-8"/><ellipse class="ln fill" cx="214" cy="156" rx="16" ry="8"/></g><path class="ln" d="M196 206v-12"/><circle class="pu" style="--d:0.0s;--sx:40px;--o:0.91" cx="266" cy="174" r="4"/><rect class="pu" style="--d:0.5s;--sx:86px;--o:0.82" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:1.0s;--sx:132px;--o:0.72" cx="266" cy="174" r="4"/><circle class="pu" style="--d:1.5s;--sx:178px;--o:0.62" cx="266" cy="174" r="4"/><rect class="pu" style="--d:2.0s;--sx:224px;--o:0.52" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:2.5s;--sx:270px;--o:0.43" cx="266" cy="174" r="4"/><rect class="pu" style="--d:3.0s;--sx:316px;--o:0.33" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:3.5s;--sx:362px;--o:0.23" cx="266" cy="174" r="4"/><circle class="pu" style="--d:4.0s;--sx:408px;--o:0.13" cx="266" cy="174" r="4"/><text class="msg" x="290" y="184">Bog te ima rad.</text><path class="ln msgline" style="stroke:var(--red-l)" d="M292 196H470"/><circle class="ring" cx="728" cy="174" r="22"/><circle class="got" cx="728" cy="174" r="8"/></svg>
+          <div class="mf-who"><span>Mi, ki oddajamo</span><span>Ljudje okoli nas</span></div>
         </div>
         <div class="mf-cap">
           <div class="c-a"><p>Pika, črta, pika: pravilno sporočilo, ki ga nihče ne prebere.</p><small>Cerkveni izrazi, programi in dogodki so nam domači. Ljudem okoli nas so pogosto neprebojen kod.</small></div>
