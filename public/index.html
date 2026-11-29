@@ -329,6 +329,7 @@ html[lang=en] q{quotes:"\201C" "\201D"!important}
 .reach-a b{font:600 17px/1.25 var(--display)}
 .reach-a span{font-size:14px;color:var(--ink-soft)}
 .reach-note{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.reach-embed iframe{display:block;width:100%;min-height:360px;border:0}
 footer a[href^="mailto"],footer a[href^="tel"]{text-decoration:none}
 footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}html[lang=en] footer .bib{display:none}
 [data-todo]{background:#ffe9a8;color:#5a3d00;padding:0 4px;border-radius:3px}
@@ -508,7 +509,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
           <p>Odgovorimo v 24 urah. Če želiš začeti skupino, te povežemo z nekom, ki je to že naredil in bo šel s tabo.</p>
           <div class="direct"><span>info@krizisce.com</span><span>+386 40 640 699</span></div>
         </div>
-        <div class="reach">
+        <div class="reach" id="reach">
           <p class="reach-q">Kaj te zanima?</p>
           <a class="reach-a" href="#" data-form="odkrivam"><b>Želim odkriti več</b><span>pogovor, skupina, vprašanja</span></a>
           <a class="reach-a" href="#" data-form="zacenjam"><b>Želim začeti skupino</b><span>usposabljanje in mentor</span></a>
@@ -727,7 +728,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     document.getElementById('mSt').innerHTML='<i class="kz-s kz-s-ochre" style="color:'+(state[i]==='e'?'#062541':c[4])+'"></i>'+c[0];
     document.getElementById('mName').textContent=names[i]; document.getElementById('mText').textContent=c[1];
     mBtn.textContent=c[2]; mBtn.dataset.form=c[3]; mBtn.dataset.obcina=names[i]; KZ.formLink(mBtn);
-    document.getElementById('obcina').value=names[i]; document.getElementById('obc2').value=names[i];
+    document.getElementById('obcina').value=names[i]; var o2=document.getElementById('obc2'); if(o2) o2.value=names[i];
   }
   document.getElementById('finder').addEventListener('submit',function(e){ e.preventDefault(); var q=document.getElementById('obcina').value.trim().toLowerCase(); var i=names.findIndex(function(n){return n.toLowerCase()===q}); if(i<0&&q) i=names.findIndex(function(n){return n.toLowerCase().indexOf(q)===0}); pick(q?i:-1); });
 
@@ -739,6 +740,37 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     else { var subj=(KZ.lang==='en'?{odkrivam:'I want to discover more',zacenjam:'I want to start a group',partner:'Working together'}:{odkrivam:'Želim odkriti več',zacenjam:'Želim začeti skupino',partner:'Sodelovanje'})[k]+(o?' – '+o:''); a.href='mailto:'+(SITE.email||'info@krizisce.com')+'?subject='+encodeURIComponent(subj); a.removeAttribute('target'); } };
   document.querySelectorAll('[data-form]').forEach(KZ.formLink);
   addEventListener('kz-lang',function(){ document.querySelectorAll('[data-form]').forEach(KZ.formLink); });
+
+  /* ---------- embed the Tally form inline in #kontakt (falls back to links/email if it can't load) ---------- */
+  (function(){
+    if(!SITE.formUrl) return;
+    var reach=document.getElementById('reach'); if(!reach) return;
+    var base=SITE.formUrl.replace('/r/','/embed/'), frame=null, loaded=false;
+    function src(k,o){ return base+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1'+(k?'&interes='+encodeURIComponent(k):'')+(o?'&obcina='+encodeURIComponent(o):'')+'&jezik='+(KZ.lang||'sl'); }
+    function mount(k,o){
+      if(!frame){
+        reach.classList.add('reach-embed');
+        reach.innerHTML='<iframe data-tally-src="'+src(k,o)+'" loading="lazy" width="100%" height="360" title="Obrazec za stik"></iframe>';
+        frame=reach.firstChild;
+      } else { frame.src=src(k,o); }
+      if(loaded){ if(window.Tally) Tally.loadEmbeds(); return; }
+      var sc=document.createElement('script'); sc.src='https://tally.so/widgets/embed.js';
+      sc.onload=function(){ loaded=true; if(window.Tally) Tally.loadEmbeds(); };
+      sc.onerror=function(){ frame.src=src(k,o); };
+      document.body.appendChild(sc);
+    }
+    var sec=document.getElementById('kontakt');
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting})){ io.disconnect(); if(!frame) mount(); } },{rootMargin:'400px'});
+      io.observe(sec);
+    } else mount();
+    /* delegated, so the map card button (data-form is set when an občina is picked) works too */
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[data-form]');
+      if(!a||reach.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey) return;
+      e.preventDefault(); mount(a.dataset.form,a.dataset.obcina||''); sec.scrollIntoView({behavior:'smooth'});
+    });
+  })();
 
 
 
