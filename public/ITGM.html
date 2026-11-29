@@ -174,6 +174,11 @@ section{padding-block:clamp(48px,6vw,88px)}
 .daily b{display:block;font:600 17px var(--display);letter-spacing:-.015em;margin-bottom:4px}
 .daily span{color:var(--ink-soft);font-size:16px}
 .content h3.sub{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-top:clamp(28px,3vw,44px)}
+.weeks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;counter-reset:w}
+.weeks li{counter-increment:w;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:var(--ivory)}
+.weeks li::before{content:counter(w);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--tc);font:700 15px var(--display)}
+.weeks li b{font:600 16.5px/1.25 var(--display);letter-spacing:-.015em}
+@media (max-width:760px){.weeks{grid-template-columns:1fr}}
 @media (max-width:760px){.tiles,.daily{grid-template-columns:1fr}}
 
 .history .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--navy)}
@@ -337,6 +342,18 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <div class="tile"><div class="n">5</div><h3>dnevnih razmišljanj</h3><p>V vsakem delovnem zvezku.</p></div>
         <div class="tile"><div class="n">30–45</div><h3>minut na dan</h3><p>Toliko časa si vzameš za vsako razmišljanje.</p></div>
       </div>
+      <h3 class="sub">Devet tednov</h3>
+      <ol class="weeks">
+        <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b></li>
+        <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b></li>
+        <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b></li>
+        <li style="--c:var(--clay);--tc:#fff"><b>Molimo</b></li>
+        <li style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b></li>
+        <li style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b></li>
+        <li style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b></li>
+        <li style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b></li>
+        <li style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b></li>
+      </ol>
       <h3 class="sub">Vsakodnevno razmišljanje vključuje</h3>
       <div class="daily">
         <div><b>Kratek videoposnetek</b><span>2–3 minute.</span></div>
