@@ -150,22 +150,46 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
 .then li b{font:700 14px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);padding-top:3px}
 @media (max-width:860px){.world .pm{grid-template-columns:1fr}.then{grid-template-columns:1fr}.then li{grid-template-columns:1fr}}
 
-/* the roof */
-.roof{background:var(--paper)}
-.scenes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.scene{background:var(--ivory);border-radius:var(--r);padding:clamp(16px,2.4vw,28px)}
-.scene svg{display:block;width:100%;height:auto}
-.scene h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin:6px 0 6px}
-.scene p{font:600 clamp(19px,2vw,23px)/1.3 var(--display);letter-spacing:-.02em}
-.scene small{display:block;margin-top:8px;color:var(--ink-soft);font:400 15.5px/1.5 var(--sans)}
+/* morse */
+.morse{background:var(--paper)}
+.mf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2vw,24px)}
+.mf-tabs button{font:500 14.5px/1 var(--sans);padding:11px 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy);cursor:pointer;min-height:44px}
+.mf-tabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:none}
+.mf-stage{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2.4vw,30px) clamp(14px,2.4vw,30px) clamp(12px,2vw,22px)}
+.mf-stage svg{display:block;width:100%;height:auto;overflow:visible}
+.mf-who{display:flex;justify-content:space-between;gap:16px;margin-top:6px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.mf-cap{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(18px,2.4vw,28px)}
+.mf-cap>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}
+.mf[data-s="a"] .c-a,.mf[data-s="b"] .c-b{opacity:1;visibility:visible}
+.mf-cap p{font:600 clamp(20px,2.2vw,26px)/1.3 var(--display);letter-spacing:-.02em;max-width:34em}
+.mf-cap small{display:block;margin-top:10px;color:var(--ink-soft);font:400 16.5px/1.5 var(--sans);max-width:44em}
+.mf-cap em{font-family:var(--serif);color:var(--mid)}
 .pic .ink{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .pic .ink.thin{stroke-width:1.4}
 .pic .ink.faint{stroke:var(--rule);stroke-width:2.6}
-.pic .ink.red{stroke:var(--red)}
-@media (max-width:760px){.scenes{grid-template-columns:1fr}}
-.roofnote{max-width:44em;margin-top:clamp(24px,3vw,36px);font-size:18px;color:var(--ink-soft)}
-.roofnote b{color:var(--navy)}
-
+.pic .pu{fill:var(--navy)}
+.pic .ring{fill:none;stroke:var(--sky);stroke-width:2;stroke-dasharray:3 4;transition:stroke .5s}
+.pic .got{fill:var(--red);transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.pic .bub rect,.pic .bub path.t{fill:var(--paper);stroke:var(--navy);stroke-width:2;stroke-linejoin:round}
+.pic .bub path.x{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.pic .lever{transform-box:view-box;transform-origin:122px 236px}
+.mf[data-s="b"] .pu,.mf[data-s="b"] .lever-anim{display:none}
+.mf[data-s="a"] .bub{display:none}
+.mf[data-s="b"] .ring{stroke:var(--red);stroke-dasharray:none}
+.pu{animation:mfpulse 3.6s linear infinite;animation-delay:var(--d)}
+.bub{animation:mfbub 4.2s ease-in-out infinite;animation-delay:var(--d)}
+.mf[data-s="a"] .lever{animation:mftap .9s steps(1) infinite}
+.mf[data-s="b"] .got{animation:mfgot 1.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes mfpulse{0%{transform:translateX(0);opacity:0}8%{opacity:1}72%{opacity:1}100%{transform:translateX(318px);opacity:0}}
+@keyframes mfbub{0%{transform:translate(0,0);opacity:0}8%{opacity:1}25%{transform:translate(80px,-16px)}50%{transform:translate(160px,0)}75%{transform:translate(240px,-16px)}92%{opacity:1}100%{transform:translate(316px,-4px);opacity:0}}
+@keyframes mftap{0%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+@keyframes mfgot{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  .pu,.bub,.lever,.got{animation:none!important}
+  .pu{transform:translateX(var(--sx))!important;opacity:1}
+  .bub{transform:translateX(var(--sx))!important;opacity:1}
+  .got{transform:scale(.8)!important}
+}
 /* the path: original diagram */
 .diag{max-width:560px;margin:0 auto}
 .stack{position:relative;aspect-ratio:1;mix-blend-mode:multiply}
@@ -281,28 +305,28 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
     </div>
   </section>
 
-  <!-- THE ROOF -->
-  <section class="roof" id="streha">
+  <!-- MORSE -->
+  <section class="morse" id="morse">
     <div class="wrap">
       <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Skozi streho</span>
-        <h2>Nekoč so prijatelji spustili ohromelega skozi streho. <em>Danes spuščamo Jezusa v domove prijateljev.</em></h2>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Jezik</span>
+        <h2>Morsejeva abeceda <em>za ljudi brez sprejemnika</em></h2>
+        <p>Predstavljaj si, da veliko kristjanov z vsem srcem oddaja pravo sporočilo, a v morsejevi abecedi. Okolica nima sprejemnika, zato signal ne pride do ciljev. Težava ni v sporočilu.</p>
       </div>
-      <div class="scenes">
-        <div class="scene">
-          <svg class="pic" viewBox="0 0 400 290" role="img" aria-label="Štirje prijatelji na strehi spuščajo ohromelega človeka na nosilih skozi odprtino v strehi, v hišo, kjer je Jezus."><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rough)"><path class="ink faint" d="M24 262H376"/><path class="ink" d="M44 120H165M235 120H356M70 128V262M330 128V262"/><path class="ink thin" d="M58 129H165M235 129H342"/><circle class="ink " cx="100" cy="75" r="7"/><path class="ink " d="M100 82V98M100 98L93 120M100 98L107 120M100 90l12 6M100 90l-9 12"/><circle class="ink " cx="142" cy="75" r="7"/><path class="ink " d="M142 82V98M142 98L135 120M142 98L149 120M142 90l16 10M142 90l-9 12"/><circle class="ink " cx="258" cy="75" r="7"/><path class="ink " d="M258 82V98M258 98L251 120M258 98L265 120M258 90l-16 10M258 90l9 12"/><circle class="ink " cx="300" cy="75" r="7"/><path class="ink " d="M300 82V98M300 98L293 120M300 98L307 120M300 90l-12 6M300 90l9 12"/><path class="ink thin" d="M158 100L172 177M242 100L228 177"/><path class="ink" d="M170 180Q200 186 230 180"/><circle class="ink" cx="182" cy="170" r="6"/><path class="ink" d="M188 172H224M224 172l8 -5"/><circle class="ink red" cx="288" cy="217" r="7"/><path class="ink red" d="M288 224V240M288 240L281 262M288 240L295 262M288 232l-20 -6M288 232l10 12"/></g></svg>
-          <h3>Nekoč</h3>
-          <p>Prijatelji so prinesli človeka k Jezusu.</p>
-          <small>Marko 2,1–12 · Luka 5,17–26</small>
+      <div class="mf" id="mf" data-s="a">
+        <div class="mf-tabs" id="mftabs">
+          <button type="button" data-s="a" aria-pressed="true">Oddajamo v morsejevi abecedi</button>
+          <button type="button" data-s="b" aria-pressed="false">Isto sporočilo, njihov jezik</button>
         </div>
-        <div class="scene">
-          <svg class="pic" viewBox="0 0 400 290" role="img" aria-label="Prijatelja na strehi spuščata Jezusa, prikazanega z rdečim križem, skozi streho v dom prijatelja, ki stoji spodaj."><g filter="url(#rough)"><path class="ink faint" d="M24 262H376"/><path class="ink" d="M44 120H165M235 120H356M70 128V262M330 128V262"/><path class="ink thin" d="M58 129H165M235 129H342"/><circle class="ink " cx="100" cy="75" r="7"/><path class="ink " d="M100 82V98M100 98L93 120M100 98L107 120M100 90l12 6M100 90l-9 12"/><circle class="ink " cx="142" cy="75" r="7"/><path class="ink " d="M142 82V98M142 98L135 120M142 98L149 120M142 90l16 10M142 90l-9 12"/><circle class="ink " cx="258" cy="75" r="7"/><path class="ink " d="M258 82V98M258 98L251 120M258 98L265 120M258 90l-16 10M258 90l9 12"/><circle class="ink " cx="300" cy="75" r="7"/><path class="ink " d="M300 82V98M300 98L293 120M300 98L307 120M300 90l-12 6M300 90l9 12"/><path class="ink thin" d="M158 100L200 152M242 100L200 152"/><path class="ink red" d="M200 152V206M184 170H216"/><path class="ink red thin" d="M170 160l-8 -6M230 160l8 -6M166 184l-9 2M234 184l9 2"/><circle class="ink " cx="288" cy="217" r="7"/><path class="ink " d="M288 224V240M288 240L281 262M288 240L295 262M288 232l-14 -14M288 232l12 -10"/></g></svg>
-          <h3>Danes</h3>
-          <p>Mi prinašamo Jezusa k človeku: v njegov dom, službo, kavarno, pogovor.</p>
-          <small>Z ljubeznijo, molitvijo, svojo zgodbo in skupnim branjem Svetega pisma.</small>
+        <div class="mf-stage">
+          <svg class="pic" viewBox="0 146 640 136" role="img" aria-label="Skupina kristjanov oddaja sporočilo v morsejevi abecedi proti skupini prijateljev, ki nimajo sprejemnika. Ko isto sporočilo oddajo v jeziku, ki ga prijatelji razumejo, ga prejmejo."><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rough)"><path class="ink faint" d="M20 262H620"/><circle class="ink " cx="48" cy="206" r="8"/><path class="ink " d="M48 214V236M48 236L40 262M48 236L56 262M48 223l14 -4M48 223l-10 12"/><circle class="ink " cx="90" cy="206" r="8"/><path class="ink " d="M90 214V236M90 236L82 262M90 236L98 262M90 223l24 12M90 223l-9 12"/><path class="ink" d="M116 262V246H160V262M116 246H160"/><g class="lever-anim"><path class="ink lever" d="M122 236L154 232"/></g><circle class="ink " cx="500" cy="206" r="8"/><path class="ink " d="M500 214V236M500 236L492 262M500 236L508 262M500 223l-8 12M500 223l8 12"/><circle class="ink " cx="545" cy="206" r="8"/><path class="ink " d="M545 214V236M545 236L537 262M545 236L553 262M545 223l-8 12M545 223l8 12"/><circle class="ink " cx="590" cy="206" r="8"/><path class="ink " d="M590 214V236M590 236L582 262M590 236L598 262M590 223l-8 12M590 223l8 12"/><circle class="ring" cx="500" cy="174" r="10"/><circle class="got" style="--d:0.0s" cx="500" cy="174" r="5"/><circle class="ring" cx="545" cy="174" r="10"/><circle class="got" style="--d:0.3s" cx="545" cy="174" r="5"/><circle class="ring" cx="590" cy="174" r="10"/><circle class="got" style="--d:0.6s" cx="590" cy="174" r="5"/><circle class="pu" style="--d:0.0s;--sx:40px" cx="176" cy="226" r="4.5"/><rect class="pu" style="--d:0.5s;--sx:80px" x="166" y="222" width="20" height="9" rx="4.5"/><circle class="pu" style="--d:1.0s;--sx:120px" cx="176" cy="226" r="4.5"/><circle class="pu" style="--d:1.5s;--sx:160px" cx="176" cy="226" r="4.5"/><rect class="pu" style="--d:2.0s;--sx:200px" x="166" y="222" width="20" height="9" rx="4.5"/><rect class="pu" style="--d:2.5s;--sx:240px" x="166" y="222" width="20" height="9" rx="4.5"/><circle class="pu" style="--d:3.0s;--sx:280px" cx="176" cy="226" r="4.5"/><g class="bub" style="--d:0.0s;--sx:60px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g><g class="bub" style="--d:1.4s;--sx:160px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g><g class="bub" style="--d:2.8s;--sx:260px"><rect x="160" y="196" width="38" height="26" rx="8"/><path class="t" d="M168 221L164 232L177 221z"/><path class="x" d="M179 200v19M172 206h14"/></g></g></svg>
+          <div class="mf-who"><span>Mi, ki oddajamo</span><span>Naši prijatelji</span></div>
+        </div>
+        <div class="mf-cap">
+          <div class="c-a"><p>Pika, črta, pika: pravilno sporočilo, ki ga nihče ne prebere.</p><small>Cerkveni izrazi, programi in dogodki so nam domači. Ljudem okoli nas so pogosto neprebojen kod.</small></div>
+          <div class="c-b"><p>Sporočila ne spreminjamo. Spremenimo jezik.</p><small>Osebna zgodba, prijateljstvo, skrb, molitev in skupen pogovor ob besedilu. Ko govorimo jezik, ki ga razumejo, sporočilo prispe. <em>Pavel je postal vsem vse, da bi nekatere rešil (1 Korinčanom 9,19–23).</em></small></div>
         </div>
       </div>
-      <p class="roofnote">Štirje prijatelji niso mogli skozi vrata, zato so našli drugo pot. Jezus je <b>videl njihovo vero</b> (Marko 2,5). Tudi mi ne čakamo, da bodo prijatelji prišli v cerkev. Jezusa prinesemo tja, kjer so, in tega ne počnemo sami, ampak skupaj.</p>
     </div>
   </section>
 
@@ -451,6 +475,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
   var body="Pozdravljeni,\n\nradi bi gostili MyFriends usposabljanje.\n\nKdo smo (skupina, cerkev, prijatelji):\nObčina / kraj:\nPribližno koliko nas je:\nKdaj bi nam ustrezalo:\n";
   var a=document.getElementById('mail1');
   if(a) a.href="mailto:info@krizisce.com?subject="+encodeURIComponent("MyFriends povpraševanje")+"&body="+encodeURIComponent(body);
+
+  // Morse illustration: two states, auto-alternating until the visitor picks one.
+  var mf=document.getElementById('mf'), mt=[].slice.call(document.querySelectorAll('#mftabs button')), picked=false;
+  function setS(v){mf.dataset.s=v;mt.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.s===v?'true':'false')})}
+  mt.forEach(function(t){t.addEventListener('click',function(){picked=true;setS(t.dataset.s)})});
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    setInterval(function(){if(!picked&&!document.hidden)setS(mf.dataset.s==='a'?'b':'a')},9000);
+  }
 
   // Original ring diagram: switch between the all-red view and each highlighted ring.
   var imgs=[].slice.call(document.querySelectorAll('#stack img')),
