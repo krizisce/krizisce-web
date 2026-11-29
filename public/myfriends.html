@@ -158,12 +158,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
 .scene h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin:6px 0 6px}
 .scene p{font:600 clamp(19px,2vw,23px)/1.3 var(--display);letter-spacing:-.02em}
 .scene small{display:block;margin-top:8px;color:var(--ink-soft);font:400 15.5px/1.5 var(--sans)}
-.pic .l{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.pic .rope{fill:none;stroke:var(--navy);stroke-width:2;stroke-dasharray:1 5;stroke-linecap:round}
-.pic .p{fill:var(--navy)}.pic .pl{stroke:var(--navy);stroke-width:4;stroke-linecap:round;fill:none}
-.pic .j{fill:var(--red)}.pic .jl{stroke:var(--red);stroke-width:4;stroke-linecap:round;fill:none}
-.pic .halo{fill:none;stroke:var(--red);stroke-width:2;opacity:.45}
-.pic .ground{stroke:var(--rule);stroke-width:3;stroke-linecap:round}
+.pic .ink{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pic .ink.thin{stroke-width:1.4}
+.pic .ink.faint{stroke:var(--rule);stroke-width:2.6}
+.pic .ink.red{stroke:var(--red)}
 @media (max-width:760px){.scenes{grid-template-columns:1fr}}
 .roofnote{max-width:44em;margin-top:clamp(24px,3vw,36px);font-size:18px;color:var(--ink-soft)}
 .roofnote b{color:var(--navy)}
@@ -292,33 +290,13 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       </div>
       <div class="scenes">
         <div class="scene">
-          <svg class="pic" viewBox="0 0 360 260" role="img" aria-label="Štirje prijatelji na strehi spuščajo ohromelega človeka na nosilih skozi odprtino v strehi, v hišo, kjer je Jezus.">
-            <path class="ground" d="M10 240H350"/>
-            <path class="l" d="M20 130L140 70M220 70L340 130M40 130V240H320V130"/>
-            <circle class="halo" cx="92" cy="200" r="30"/>
-            <circle class="j" cx="92" cy="178" r="10"/><path class="jl" d="M92 190V222M92 200L76 212M92 200L108 212M92 222L80 240M92 222L104 240"/>
-            <path class="rope" d="M152 72V150M208 72V150"/>
-            <path class="l" d="M146 152H214" /><circle class="p" cx="158" cy="144" r="7"/><path class="pl" d="M164 148H204"/>
-            <circle class="p" cx="108" cy="72" r="6"/><path class="pl" d="M108 80V94M108 86L98 92M108 86L120 78"/>
-            <circle class="p" cx="126" cy="62" r="6"/><path class="pl" d="M126 70V84M126 76L140 70"/>
-            <circle class="p" cx="234" cy="62" r="6"/><path class="pl" d="M234 70V84M234 76L220 70"/>
-            <circle class="p" cx="252" cy="72" r="6"/><path class="pl" d="M252 80V94M252 86L262 92M252 86L240 78"/>
-          </svg>
+          <svg class="pic" viewBox="0 0 400 290" role="img" aria-label="Štirje prijatelji na strehi spuščajo ohromelega človeka na nosilih skozi odprtino v strehi, v hišo, kjer je Jezus."><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g filter="url(#rough)"><path class="ink faint" d="M24 262H376"/><path class="ink" d="M44 120H165M235 120H356M70 128V262M330 128V262"/><path class="ink thin" d="M58 129H165M235 129H342"/><circle class="ink " cx="100" cy="75" r="7"/><path class="ink " d="M100 82V98M100 98L93 120M100 98L107 120M100 90l12 6M100 90l-9 12"/><circle class="ink " cx="142" cy="75" r="7"/><path class="ink " d="M142 82V98M142 98L135 120M142 98L149 120M142 90l16 10M142 90l-9 12"/><circle class="ink " cx="258" cy="75" r="7"/><path class="ink " d="M258 82V98M258 98L251 120M258 98L265 120M258 90l-16 10M258 90l9 12"/><circle class="ink " cx="300" cy="75" r="7"/><path class="ink " d="M300 82V98M300 98L293 120M300 98L307 120M300 90l-12 6M300 90l9 12"/><path class="ink thin" d="M158 100L172 177M242 100L228 177"/><path class="ink" d="M170 180Q200 186 230 180"/><circle class="ink" cx="182" cy="170" r="6"/><path class="ink" d="M188 172H224M224 172l8 -5"/><circle class="ink red" cx="288" cy="217" r="7"/><path class="ink red" d="M288 224V240M288 240L281 262M288 240L295 262M288 232l-20 -6M288 232l10 12"/></g></svg>
           <h3>Nekoč</h3>
           <p>Prijatelji so prinesli človeka k Jezusu.</p>
           <small>Marko 2,1–12 · Luka 5,17–26</small>
         </div>
         <div class="scene">
-          <svg class="pic" viewBox="0 0 360 260" role="img" aria-label="Prijatelja na strehi spuščata Jezusa, prikazanega z rdečim križem, skozi streho v dom prijatelja, ki stoji spodaj.">
-            <path class="ground" d="M10 240H350"/>
-            <path class="l" d="M20 130L140 70M220 70L340 130M40 130V240H320V130"/>
-            <circle class="p" cx="268" cy="178" r="10"/><path class="pl" d="M268 190V222M268 200L252 190M268 200L284 212M268 222L256 240M268 222L280 240"/>
-            <path class="rope" d="M152 72V146M208 72V146"/>
-            <circle class="halo" cx="180" cy="172" r="32"/>
-            <circle class="j" cx="180" cy="172" r="22"/><path d="M180 160V184M170 170H190" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <circle class="p" cx="116" cy="66" r="6"/><path class="pl" d="M116 74V88M116 80L102 88M116 80L132 72"/>
-            <circle class="p" cx="244" cy="66" r="6"/><path class="pl" d="M244 74V88M244 80L228 72M244 80L258 88"/>
-          </svg>
+          <svg class="pic" viewBox="0 0 400 290" role="img" aria-label="Prijatelja na strehi spuščata Jezusa, prikazanega z rdečim križem, skozi streho v dom prijatelja, ki stoji spodaj."><g filter="url(#rough)"><path class="ink faint" d="M24 262H376"/><path class="ink" d="M44 120H165M235 120H356M70 128V262M330 128V262"/><path class="ink thin" d="M58 129H165M235 129H342"/><circle class="ink " cx="100" cy="75" r="7"/><path class="ink " d="M100 82V98M100 98L93 120M100 98L107 120M100 90l12 6M100 90l-9 12"/><circle class="ink " cx="142" cy="75" r="7"/><path class="ink " d="M142 82V98M142 98L135 120M142 98L149 120M142 90l16 10M142 90l-9 12"/><circle class="ink " cx="258" cy="75" r="7"/><path class="ink " d="M258 82V98M258 98L251 120M258 98L265 120M258 90l-16 10M258 90l9 12"/><circle class="ink " cx="300" cy="75" r="7"/><path class="ink " d="M300 82V98M300 98L293 120M300 98L307 120M300 90l-12 6M300 90l9 12"/><path class="ink thin" d="M158 100L200 152M242 100L200 152"/><path class="ink red" d="M200 152V206M184 170H216"/><path class="ink red thin" d="M170 160l-8 -6M230 160l8 -6M166 184l-9 2M234 184l9 2"/><circle class="ink " cx="288" cy="217" r="7"/><path class="ink " d="M288 224V240M288 240L281 262M288 240L295 262M288 232l-14 -14M288 232l12 -10"/></g></svg>
           <h3>Danes</h3>
           <p>Mi prinašamo Jezusa k človeku: v njegov dom, službo, kavarno, pogovor.</p>
           <small>Z ljubeznijo, molitvijo, svojo zgodbo in skupnim branjem Svetega pisma.</small>
