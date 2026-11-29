@@ -107,10 +107,6 @@ section{padding-block:clamp(48px,6vw,88px)}
 .gen:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--ivory);display:grid;place-items:center;font:600 14px var(--sans)}
 @media (max-width:900px){.gens{grid-template-columns:1fr 1fr}.gen:nth-child(2)::after{display:none}}
 @media (max-width:480px){.gens{grid-template-columns:1fr}.gen::after{display:none}}
-.dna{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
-.dna div{border-top:2px solid var(--navy);padding-top:14px}
-.dna b{display:block;font:600 18px var(--display);letter-spacing:-.015em;margin-bottom:4px}
-.dna span{color:var(--ink-soft);font-size:16px}
 @media (max-width:760px){.dna{grid-template-columns:1fr}}
 
 /* training CTA */
@@ -216,16 +212,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
 .look{border-top:3px solid var(--red);padding-top:16px}
 .look small{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .look h3{font-size:24px;margin:6px 0 4px}
+.disc .looks{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.disc .looks{grid-template-columns:1fr}}
+.path-note{margin-top:clamp(22px,3vw,34px);text-align:center;font:italic 400 clamp(19px,2vw,23px)/1.4 var(--serif);color:var(--mid)}
 .look .ask{font:italic 400 18px/1.35 var(--serif);color:var(--ink-soft);margin-bottom:12px}
-.look ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--ink-soft);font-size:16.5px;line-height:1.45}
-.look li{display:grid;grid-template-columns:18px 1fr;gap:8px}
-.look li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:8px}
-.rules{margin-top:clamp(28px,3vw,44px);background:var(--paper);border-radius:var(--r);padding:clamp(22px,3vw,34px)}
-.rules h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:14px}
-.rules ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;color:var(--ink-soft);font-size:16.5px;line-height:1.45}
-.rules li{display:grid;grid-template-columns:18px 1fr;gap:8px}
-.rules li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy);margin-top:8px}
-@media (max-width:900px){.disc .looks{grid-template-columns:1fr}.rules ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -321,7 +311,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
           <button type="button" data-s="b" aria-pressed="false">Isto sporočilo, njihov jezik</button>
         </div>
         <div class="mf-stage">
-          <svg class="pic" viewBox="0 120 800 114" role="img" aria-label="Telegrafski tipkalnik oddaja pike in črte v morsejevi abecedi. Signal bledi in izgine, še preden doseže ljudi. Isto sporočilo, napisano z besedami, ki jih razumejo, prispe."><path class="ln dim" d="M20 222H780"/><rect class="ln fill" x="44" y="206" width="196" height="16" rx="3"/><path class="ln" d="M70 206V198H104V206M158 206V196H214V206"/><rect class="ln fill" x="116" y="186" width="30" height="20" rx="3"/><path class="ln" d="M131 196v0"/><circle class="ln" cx="131" cy="182" r="3.5"/><g class="lever"><path class="ln" d="M82 188L214 170"/><path class="ln" d="M214 170v-8"/><ellipse class="ln fill" cx="214" cy="156" rx="16" ry="8"/></g><path class="ln" d="M196 206v-12"/><circle class="pu" style="--d:0.0s;--sx:40px;--o:0.91" cx="266" cy="174" r="4"/><rect class="pu" style="--d:0.5s;--sx:86px;--o:0.82" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:1.0s;--sx:132px;--o:0.72" cx="266" cy="174" r="4"/><circle class="pu" style="--d:1.5s;--sx:178px;--o:0.62" cx="266" cy="174" r="4"/><rect class="pu" style="--d:2.0s;--sx:224px;--o:0.52" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:2.5s;--sx:270px;--o:0.43" cx="266" cy="174" r="4"/><rect class="pu" style="--d:3.0s;--sx:316px;--o:0.33" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:3.5s;--sx:362px;--o:0.23" cx="266" cy="174" r="4"/><circle class="pu" style="--d:4.0s;--sx:408px;--o:0.13" cx="266" cy="174" r="4"/><text class="msg" x="290" y="184">Bog te ima rad.</text><path class="ln msgline" style="stroke:var(--red-l)" d="M292 196H470"/><circle class="ring" cx="728" cy="174" r="22"/><circle class="got" cx="728" cy="174" r="8"/></svg>
+          <svg class="pic" viewBox="0 120 800 114" role="img" aria-label="Telegrafski tipkalnik oddaja pike in črte v morsejevi abecedi. Signal bledi in izgine, še preden doseže ljudi. Isto sporočilo, napisano z besedami, ki jih razumejo, prispe."><path class="ln dim" d="M20 222H780"/><rect class="ln fill" x="44" y="206" width="196" height="16" rx="3"/><path class="ln" d="M70 206V198H104V206M158 206V196H214V206"/><rect class="ln fill" x="116" y="186" width="30" height="20" rx="3"/><path class="ln" d="M131 196v0"/><circle class="ln" cx="131" cy="182" r="3.5"/><g class="lever"><path class="ln" d="M82 188L214 170"/><path class="ln" d="M214 170v-8"/><ellipse class="ln fill" cx="214" cy="156" rx="16" ry="8"/></g><path class="ln" d="M196 206v-12"/><circle class="pu" style="--d:0.0s;--sx:40px;--o:0.91" cx="266" cy="174" r="4"/><rect class="pu" style="--d:0.5s;--sx:86px;--o:0.82" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:1.0s;--sx:132px;--o:0.72" cx="266" cy="174" r="4"/><circle class="pu" style="--d:1.5s;--sx:178px;--o:0.62" cx="266" cy="174" r="4"/><rect class="pu" style="--d:2.0s;--sx:224px;--o:0.52" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:2.5s;--sx:270px;--o:0.43" cx="266" cy="174" r="4"/><rect class="pu" style="--d:3.0s;--sx:316px;--o:0.33" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:3.5s;--sx:362px;--o:0.23" cx="266" cy="174" r="4"/><circle class="pu" style="--d:4.0s;--sx:408px;--o:0.13" cx="266" cy="174" r="4"/><text class="msg" x="290" y="184">Jezus te ima rad.</text><path class="ln msgline" style="stroke:var(--red-l)" d="M292 196H470"/><circle class="ring" cx="728" cy="174" r="22"/><circle class="got" cx="728" cy="174" r="8"/></svg>
           <div class="mf-who"><span>Mi, ki oddajamo</span><span>Ljudje okoli nas</span></div>
         </div>
         <div class="mf-cap">
@@ -338,7 +328,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       <div class="head">
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pot</span>
         <h2>Osem korakov, <em>trije krogi</em></h2>
-        <p>Temelj so ljubezen, molitev in skrb. Na njem prvi štirje koraki potekajo ob prijatelju, drugi štirje pa skupaj, v skupini. Izberi krog.</p>
+        <p>Temelj je ljubezen. Nanj se naslonita štirje koraki ob prijatelju in štirje skupaj. Izberi krog.</p>
       </div>
       <div class="tabs" id="tabs">
         <button type="button" data-g="all" aria-pressed="true">Vsi trije</button>
@@ -356,30 +346,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       </figure>
 
       <div class="groups">
-        <div class="grp" data-g="0">
-          <h3>Temelj</h3>
-          <p class="sub">Brez tega se nič ne zgodi.</p>
-          <div class="step" data-n="♥"><b>Ljubezen</b><span>Ljubezen je motiv delanja učencev. Ko ljubimo druge, kot nam je naročil Jezus, jim pokažemo Božjo ljubezen.</span><em>1 Korinčanom 13</em></div>
-          <div class="step" data-n="M"><b>Molitev</b><span>Molitev poslušanja in molitveni sprehod: prosimo, iščemo, trkamo in poslušamo, kaj Bog želi.</span><em>Luka 11,9–13</em></div>
-          <div class="step" data-n="S"><b>Skrb</b><span>Praktično skrbimo za ljudi okoli sebe: fizično, praktično, čustveno in duševno.</span><em>Matej 25,34–36</em></div>
-        </div>
-        <div class="grp" data-g="1">
-          <h3>Koraki 1–4 · ob prijatelju</h3>
-          <p class="sub">Preprosto, kratko, brez pritiska.</p>
-          <div class="step" data-n="1"><b>Delimo</b><span>Svojo izkušnjo z Jezusom povemo v 30 sekundah: prej, srečanje z Jezusom, potem.</span><em>Marko 5,15–19</em></div>
-          <div class="step" data-n="2"><b>Izkusimo</b><span>Ponudimo molitev za prijatelja: kratko, z odprtimi očmi, v vsakdanjem jeziku. Izkušnje z Bogom odpirajo srce.</span><em>Luka 17,11–19</em></div>
-          <div class="step" data-n="3"><b>Povežimo</b><span>Prijatelja povežemo z Jezusom. Vprašamo: »Ali želiš spoznati, kdo je Jezus?«</span><em>Apostolska dela 14,8–15</em></div>
-          <div class="step" data-n="4"><b>Pošljimo</b><span>Prijatelja pošljemo k njegovim ljudem, da tudi on deli, kar je izkusil, namesto da ga vlečemo v svojo skupino.</span><em>Janez 4,28–42</em></div>
-        </div>
-        <div class="grp" data-g="2">
-          <h3>Koraki 5–8 · skupaj</h3>
-          <p class="sub">Ko prijatelji želijo več, nastane skupina.</p>
-          <div class="step" data-n="5"><b>Zbirajmo se</b><span>Skupina 3–5 ljudi med naravnimi odnosi, kjer skupaj beremo Sveto pismo in odkrivamo Jezusa.</span><em>Janez 1,38–42</em></div>
-          <div class="step" data-n="6"><b>Odkrijmo</b><span>Od Geneze do Jezusa: skupaj odkrivamo bistvo Svetega pisma in kaj pomeni slediti Jezusu.</span><em>Luka 14,27–33</em></div>
-          <div class="step" data-n="7"><b>Praznujmo</b><span>Ko se nekdo odloči slediti Jezusu, to praznujemo s prijatelji, javno in z veseljem.</span><em>Luka 5,27–29</em></div>
-          <div class="step" data-n="8"><b>Posvetimo se</b><span>Živimo skupaj kot Božja družina: z duhovnimi starši, ob Besedi, v molitvi, v skupnem življenju.</span><em>Apostolska dela 2,42–47</em></div>
-        </div>
+        <div class="grp" data-g="0"><h3>Temelj</h3><div class="step" data-n="♥"><b>Ljubezen</b><span>Vse se začne pri Očetovi ljubezni.</span></div><div class="step" data-n="M"><b>Molitev</b><span>Prisluhnemo in molimo za ljudi po imenu.</span></div><div class="step" data-n="S"><b>Skrb</b><span>Praktično, z dejanji.</span></div></div>
+        <div class="grp" data-g="1"><h3>Koraki 1–4 · ob prijatelju</h3><div class="step" data-n="1"><b>Delimo</b><span>Svojo zgodbo z Jezusom, v 30 sekundah.</span></div><div class="step" data-n="2"><b>Izkusimo</b><span>Ponudimo molitev za prijatelja.</span></div><div class="step" data-n="3"><b>Povežimo</b><span>Pomagamo mu spoznati Jezusa.</span></div><div class="step" data-n="4"><b>Pošljimo</b><span>Tudi on deli naprej.</span></div></div>
+        <div class="grp" data-g="2"><h3>Koraki 5–8 · skupaj</h3><div class="step" data-n="5"><b>Zbirajmo se</b><span>Majhna skupina prijateljev.</span></div><div class="step" data-n="6"><b>Odkrijmo</b><span>Skupaj odkrivamo Sveto pismo.</span></div><div class="step" data-n="7"><b>Praznujmo</b><span>Ko se nekdo odloči slediti Jezusu.</span></div><div class="step" data-n="8"><b>Posvetimo se</b><span>Živimo kot Božja družina.</span></div></div>
       </div>
+      <p class="path-note">Kako vsak korak izgleda v praksi, pokažemo na usposabljanju.</p>
     </div>
   </section>
 
@@ -388,29 +359,13 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
     <div class="wrap">
       <div class="head">
         <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Odkrivanje Svetega pisma</span>
-        <h2>Sveto pismo <em>odkrivamo skupaj</em></h2>
-        <p>Prijateljev ne poučujemo. Skupaj preberemo en odlomek in se o njem pogovorimo. Ni treba biti teolog: skupino lahko vodi vsak, saj odkriva Sveti Duh. Vsako srečanje ima isti ritem, tako da ga lahko vsak poda naprej.</p>
+        <h2>Brez predavanj. <em>Skupaj odkrivamo.</em></h2>
+        <p>Prijatelji skupaj preberejo en odlomek in se pogovorijo. Vodi lahko vsak, ritem pa je vedno isti.</p>
       </div>
       <div class="looks">
-        <div class="look"><small>1 · Pogled nazaj</small><h3>Kaj se je zgodilo?</h3><p class="ask">Pogovor začnemo z življenjem.</p>
-          <ul><li>Za kaj si ta teden hvaležen/-na?</li><li>Kdo ima potrebo ali izziv in kako mu lahko pomagamo?</li><li>Kako si doživel/-a Boga in kako ti je šel korak »Jaz bom …«?</li></ul></div>
-        <div class="look"><small>2 · Pogled gor</small><h3>Kaj pravi besedilo?</h3><p class="ask">Odlomek preberemo naglas, nato ga eden z lastnimi besedami ponovno pove.</p>
-          <ul><li>Kaj nam odlomek pove o Bogu?</li><li>Kaj nam pove o ljudeh?</li><li>Kaj ti je še izstopalo?</li></ul></div>
-        <div class="look"><small>3 · Pogled naprej</small><h3>Kaj bomo naredili?</h3><p class="ask">Vsak odgovori z enim korakom: »Jaz bom …«</p>
-          <ul><li>Kaj bom v naslednjem tednu naredil/-a kot odziv na odlomek?</li><li>S kom bom delil/-a, kar sem odkril/-a?</li><li>Kdaj se spet dobimo?</li></ul></div>
-      </div>
-      <div class="rules">
-        <h3>Dogovori skupine</h3>
-        <ul>
-          <li>Skupina ima 3 do 5 ljudi.</li>
-          <li>Vodenje se menja: voditelj skrbi za čas in da spregovorijo vsi, ne za poučevanje.</li>
-          <li>Pogovor o osebnem življenju traja največ tretjino srečanja.</li>
-          <li>Držimo se odlomka in ne vlečemo drugih besedil.</li>
-          <li>Vsak sme povedati svoje misli, tudi drugačne.</li>
-          <li>Pred koncem vsak izreče »Jaz bom …« in po srečanju to tudi naredi.</li>
-          <li>Ko je težko, skupaj prosimo Jezusa za pomoč.</li>
-          <li>Za začetek imamo odlomke od Geneze do Jezusa in o življenjskih načelih.</li>
-        </ul>
+        <div class="look"><small>1</small><h3>Pogled nazaj</h3><p class="ask">Kaj se je zgodilo od zadnjič?</p></div>
+        <div class="look"><small>2</small><h3>Pogled gor</h3><p class="ask">Kaj pravi besedilo?</p></div>
+        <div class="look"><small>3</small><h3>Pogled naprej</h3><p class="ask">Kaj bomo naredili?</p></div>
       </div>
     </div>
   </section>
@@ -421,7 +376,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       <div class="head">
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Množenje</span>
         <h2>Učenec, ki dela učence, <em>ki delajo učence</em></h2>
-        <p>Jezusovo poslanstvo (Matej 28,18–20) je preveliko, da bi ga opravili sami. Zato je množenje ključ, in zato vse ostane tako preprosto, da ga lahko vsak poda naprej. Pavel je to povedal Timoteju: kar si slišal od mene, zaupaj zvestim ljudem, ki bodo zmožni poučiti še druge (2 Timoteju 2,2).</p>
+        <p>Jezusovo poslanstvo je preveliko za enega človeka. Zato vse ostane dovolj preprosto, da ga lahko vsak poda naprej (2 Timoteju 2,2).</p>
       </div>
       <div class="gens" aria-label="Štiri generacije učencev">
         <div class="gen" style="--c:var(--orange)"><small>1. generacija</small><b>Ti</b><div class="dots"><i></i></div></div>
@@ -429,12 +384,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
         <div class="gen" style="--c:var(--slate)"><small>3. generacija</small><b>Njihovi prijatelji</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="gen" style="--c:var(--sage)"><small>4. generacija</small><b>In naprej …</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
-      <div class="dna">
-        <div><b>Duhovna resnica</b><span>Prisotnost Jezusovega Duha in njegove Besede.</span></div>
-        <div><b>Negovan odnos</b><span>Skupno življenje po vzoru »drug drugega« iz Nove zaveze.</span></div>
-        <div><b>Klic od Boga</b><span>Biti poslan nazaj v žetev: ljubiti, moliti, skrbeti in pomagati drugim izkusiti Jezusa.</span></div>
-      </div>
-      <div class="note" style="max-width:46em;margin-top:clamp(32px,4vw,56px)">Vizija je, da bi v vsaki od 212 slovenskih občin tedensko obstajala skupnost ljudi, ki berejo Sveto pismo, so poslušni Božjim zapovedim in delijo Kristusovo ljubezen.<b>Glej tudi <a href="/">zemljevid občin na naslovnici</a>.</b></div>
+      <div class="note" style="max-width:40em;margin-top:clamp(28px,3.5vw,48px)">Vizija: v vsaki od 212 slovenskih občin skupnost ljudi, ki berejo Sveto pismo in živijo Kristusovo ljubezen.<b><a href="/">Poglej zemljevid na naslovnici</a></b></div>
     </div>
   </section>
 
@@ -444,7 +394,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       <div>
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Usposabljanje</span>
         <h2>Želiš gostiti <em>MyFriends usposabljanje?</em></h2>
-        <p class="big">Če si z drugimi, ki želijo delati učence, pripravljen sedeti skupaj in te korake začeti živeti, nam piši. Pridemo k vam in se dogovorimo.</p>
+        <p class="big">Si z drugimi, ki želijo delati učence, pripravljen te korake začeti živeti? Piši nam in pridemo k vam.</p>
         <div class="ctas">
           <a class="btn warm" id="mail1" href="mailto:info@krizisce.com?subject=MyFriends%20povpra%C5%A1evanje">Piši nam</a>
           <a class="btn light" href="#nacela">Še enkrat poglej načela</a>
