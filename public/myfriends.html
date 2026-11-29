@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyFriends – način življenja učenca, ki dela učence – Križišče</title>
+<meta name="description" content="MyFriends ni program, ampak način življenja: ljubiti ljudi okoli sebe, moliti zanje, deliti svojo izkušnjo z Bogom in skupaj z njimi odkrivati Jezusa. Glavna načela in povabilo k usposabljanju.">
+<!-- Hidden page: not linked from the site, not in the sitemap, and kept out of search engines. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F9F3E7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Križišče">
+<meta property="og:title" content="MyFriends – odkrijte Boga s svojimi prijatelji">
+<meta property="og:description" content="Način življenja učenca, ki dela učence. Osem korakov, ki jih lahko začneš še ta teden.">
+<meta property="og:image" content="https://krizisce.com/og.png">
+<meta property="og:locale" content="sl_SI">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/shapes.css">
+<style>
+:root{
+  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --red:#D52029; --ochre:#E9A009; --sky:#8FB3D1;
+  --sage:#6D8C8E; --clay:#B56D36; --slate:#4B647B;
+  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15);
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.label .kz-s{width:11px;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.warm{background:var(--red)}.btn.warm:hover{background:#A9171F}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--ivory)}
+.btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
+section{padding-block:clamp(36px,4.6vw,64px)}
+.head{max-width:46em;margin-bottom:clamp(16px,2.4vw,30px)}
+.head h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px}
+.top img{height:40px;width:auto;display:block}
+.top .btn{padding:12px 18px}
+@media (max-width:640px){.top .wrap{height:72px}.top img{height:32px}.top .btn{padding:10px 14px;font-size:14px}}
+
+/* hero */
+.hero{padding-block:clamp(20px,4vw,56px) clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:36px clamp(28px,5vw,80px);align-items:start}
+.hero h1{font-size:clamp(40px,5.4vw,78px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero .q{margin-top:22px;font:italic 400 clamp(22px,2.3vw,30px)/1.3 var(--serif);color:var(--navy);text-wrap:balance}
+.hero .lead{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule);font-size:18.5px;max-width:34em;color:var(--ink-soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.stat{background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:center}
+.stat .pie{width:132px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--red) 0 83%,var(--ivory) 83% 100%);position:relative}
+.stat .pie::after{content:"83 %";position:absolute;inset:22px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font:800 24px var(--display);letter-spacing:-.03em;color:var(--ivory)}
+.stat p{font:500 17px/1.45 var(--sans);color:rgba(249,243,231,.92)}
+.stat small{display:block;margin-top:10px;font:400 13.5px/1.45 var(--sans);color:var(--sky)}
+@media (max-width:480px){.stat{grid-template-columns:1fr;justify-items:start}}
+
+/* principles */
+.principles{background:var(--paper)}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pc{background:var(--ivory);border-radius:var(--r);padding:22px 22px 24px}
+.pc .n{font:800 clamp(40px,4.4vw,56px)/1 var(--display);letter-spacing:-.05em;color:var(--red)}
+
+.pc h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
+.pc p{color:var(--ink-soft);font-size:16.5px}
+@media (max-width:980px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.pgrid{grid-template-columns:1fr}}
+
+/* the path */
+
+/* two-column blocks */
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,80px)}
+.cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
+.cols .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.body p+p{margin-top:16px}
+.body{color:var(--ink-soft);font-size:18px;max-width:36em}
+.note{margin-top:26px;padding:20px 24px;border-radius:var(--r);background:var(--paper);color:var(--navy);font:italic 400 21px/1.4 var(--serif)}
+.note b{font-style:normal;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--mid);display:block;margin-top:8px;letter-spacing:0}
+
+
+
+/* multiplication */
+.mult{background:var(--paper)}
+.gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(20px,3vw,36px)}
+.gen{background:var(--ivory);border-radius:var(--r);padding:20px 22px 22px;position:relative}
+.gen small{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.gen b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;margin:6px 0 12px}
+.gen .dots{display:flex;flex-wrap:wrap;gap:5px;min-height:20px}
+.gen .dots i{width:14px;height:14px;border-radius:50%;background:var(--red)}
+.gen:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--ivory);display:grid;place-items:center;font:600 14px var(--sans)}
+@media (max-width:900px){.gens{grid-template-columns:1fr 1fr}.gen:nth-child(2)::after{display:none}}
+@media (max-width:480px){.gens{grid-template-columns:1fr}.gen::after{display:none}}
+@media (max-width:760px){.dna{grid-template-columns:1fr}}
+
+/* training CTA */
+.training{background:var(--navy);color:var(--ivory)}
+.training .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(32px,5vw,80px);align-items:center}
+.training .label{color:var(--sky)}
+.training h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px;color:var(--ivory)}
+.training h2 em{color:var(--ochre)}
+.training p.big{margin-top:18px;font:italic 300 clamp(21px,2.3vw,28px)/1.35 var(--serif);text-wrap:balance}
+.training .ctas{margin-top:28px}
+.training .box{background:rgba(249,243,231,.07);border-radius:var(--r);padding:clamp(22px,3vw,32px)}
+.training .box h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);margin-bottom:12px}
+.training .box ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.training .box li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:rgba(249,243,231,.9);font-size:16.5px;line-height:1.45}
+.training .kz-s{width:14px;margin-top:6px;color:var(--ochre);transform:rotate(90deg)}
+.training .small{margin-top:16px;color:rgba(249,243,231,.7);font-size:14.5px}
+@media (max-width:860px){.training .wrap{grid-template-columns:1fr}}
+
+footer{padding-block:36px 48px;color:var(--ink-soft);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer img{height:30px;width:auto;display:block}
+footer p{max-width:46em;line-height:1.5}
+footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* postmodern world */
+.world .pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(20px,3vw,36px)}
+.pm div{background:var(--paper);border-radius:var(--r);padding:22px 24px 24px}
+.pm small{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.pm b{display:block;font:700 clamp(20px,2.1vw,25px)/1.2 var(--display);letter-spacing:-.025em;margin:8px 0 0}
+.pm b s{text-decoration:none;color:var(--ink-soft);font-weight:500;opacity:.8}
+.pm p{color:var(--ink-soft);font-size:16.5px}
+.then{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(32px,5vw,80px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.then h3{font:italic 400 clamp(24px,2.6vw,32px)/1.2 var(--serif);letter-spacing:-.01em;color:var(--navy)}
+.then ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--navy)}
+.then li{display:grid;grid-template-columns:96px 1fr;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:17.5px;color:var(--ink-soft)}
+.then li b{font:700 14px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--red);padding-top:3px}
+@media (max-width:860px){.world .pm{grid-template-columns:1fr}.then{grid-template-columns:1fr}.then li{grid-template-columns:1fr}}
+
+/* morse */
+.morse{background:var(--paper)}
+.mf{--red-l:#F0545C}
+.mf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(16px,2vw,24px)}
+.mf-tabs button{font:500 14.5px/1 var(--sans);padding:11px 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy);cursor:pointer;min-height:44px}
+.mf-tabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:none}
+.mf-stage{background:var(--navy);border-radius:var(--r);padding:clamp(18px,3vw,40px) clamp(16px,3vw,40px) clamp(14px,2.2vw,26px)}
+.mf-stage svg{display:block;width:100%;height:auto;overflow:visible}
+.mf-who{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+@media (max-width:520px){.mf-who{font-size:10.5px;letter-spacing:.08em}}
+.mf-cap{display:grid;grid-template-columns:minmax(0,1fr);margin-top:clamp(18px,2.4vw,28px)}
+.mf-cap>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .4s}
+.mf[data-s="a"] .c-a,.mf[data-s="b"] .c-b{opacity:1;visibility:visible}
+.mf-cap p{font:600 clamp(20px,2.2vw,26px)/1.3 var(--display);letter-spacing:-.02em;max-width:34em}
+.mf-cap small{display:block;margin-top:10px;color:var(--ink-soft);font:400 16.5px/1.5 var(--sans);max-width:44em}
+.mf-cap em{font-family:var(--serif);color:var(--mid)}
+.pic .ln{fill:none;stroke:var(--ivory);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pic .ln.dim{stroke:rgba(249,243,231,.28)}
+.pic .ln.fill{fill:rgba(249,243,231,.08)}
+.pic .pu{fill:var(--ivory)}
+.pic .msg{font:italic 400 36px var(--serif);fill:var(--ivory)}
+.pic .ring{fill:none;stroke:rgba(249,243,231,.4);stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round;transition:stroke .5s}
+.pic .got{fill:var(--red-l);transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.pic .lever{transform-box:view-box;transform-origin:131px 182px}
+.mf[data-s="b"] .pu{display:none}
+.mf[data-s="a"] .msg,.mf[data-s="a"] .msgline{display:none}
+.mf[data-s="b"] .ring{stroke:var(--red-l);stroke-dasharray:none}
+.pu{animation:mfpulse 4.6s linear infinite;animation-delay:var(--d)}
+.msg,.msgline{animation:mfmsg 6.4s ease-in-out infinite}
+.mf[data-s="a"] .lever{animation:mftap 3.2s steps(1) infinite}
+.mf[data-s="b"] .lever{animation:mftap 3.2s steps(1) infinite}
+.mf[data-s="b"] .got{animation:mfgot 6.4s ease-in-out infinite}
+@keyframes mfpulse{0%{transform:translateX(0);opacity:0}5%{opacity:1}100%{transform:translateX(450px);opacity:0}}
+@keyframes mfmsg{0%{transform:translateX(0);opacity:0}12%{opacity:1}62%{transform:translateX(150px);opacity:1}92%{transform:translateX(150px);opacity:1}100%{transform:translateX(150px);opacity:0}}
+@keyframes mfgot{0%,58%{transform:scale(0)}68%{transform:scale(1.25)}78%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes mftap{0%{transform:rotate(0)}4%{transform:rotate(5deg)}10%{transform:rotate(0)}16%{transform:rotate(5deg)}34%{transform:rotate(0)}38%{transform:rotate(5deg)}52%{transform:rotate(0)}56%{transform:rotate(5deg)}62%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  .pu,.msg,.msgline,.lever,.got{animation:none!important}
+  .pu{transform:translateX(var(--sx))!important;opacity:var(--o)!important}
+  .msg,.msgline{transform:translateX(150px)!important;opacity:1!important}
+  .got{transform:scale(1)!important}
+}
+/* the path: original diagram */
+.diag{max-width:430px;margin:0 auto}
+.stack{position:relative;aspect-ratio:1;mix-blend-mode:multiply}
+.stack img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .35s}
+.stack img.on{opacity:1}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 18px}
+.tabs button{font:500 14.5px/1 var(--sans);padding:11px 16px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy);cursor:pointer;min-height:44px}
+.tabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:none}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;margin-top:clamp(20px,3vw,36px)}
+.grp h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);padding-bottom:10px;border-bottom:1px solid var(--navy);margin-bottom:4px;transition:color .25s,border-color .25s}
+.grp.on h3{color:var(--red);border-color:var(--red)}
+.grp .sub{color:var(--ink-soft);font-size:15.5px;margin:8px 0 12px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:0 14px;padding:11px 14px;margin-top:8px;align-items:center;border-radius:16px;background:var(--paper)}
+.step::before{content:attr(data-n);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:700 14px var(--display)}
+.step b{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
+.step span{color:var(--ink-soft);font-size:15.5px;line-height:1.5}
+.step em{grid-column:2;display:block;margin-top:6px;font:italic 400 14.5px/1.4 var(--serif);color:var(--mid)}
+@media (max-width:980px){.groups{grid-template-columns:1fr}}
+
+/* discovering scripture */
+.disc .looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(20px,3vw,36px)}
+.look{border-top:3px solid var(--red);padding-top:16px}
+.look small{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.look h3{font-size:24px;margin:6px 0 4px}
+.disc .looks{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.disc .looks{grid-template-columns:1fr}}
+.path-note{margin-top:clamp(22px,3vw,34px);text-align:center;font:italic 400 clamp(19px,2vw,23px)/1.4 var(--serif);color:var(--mid)}
+.look .ask{font:italic 400 18px/1.35 var(--serif);color:var(--ink-soft);margin-bottom:12px}
+.pm-line{margin-top:clamp(20px,2.6vw,32px);max-width:36em;font:italic 400 clamp(21px,2.3vw,28px)/1.35 var(--serif);color:var(--navy)}
+.training .wrap{grid-template-columns:1fr!important;max-width:820px;text-align:center}
+.training .ctas{justify-content:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <a class="btn" href="#usposabljanje">Gostimo usposabljanje</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>MyFriends</span>
+        <h1>Odkrijte Boga s <em>svojimi prijatelji</em></h1>
+        <p class="q">Kaj, če bi delanje učencev ne bilo program, ampak način življenja?</p>
+        <p class="lead">Ljubiš ljudi okoli sebe, moliš zanje, deliš svojo zgodbo in skupaj z njimi odkrivaš Jezusa. Tam, kjer že si.</p>
+        <div class="ctas">
+          <a class="btn warm" href="#usposabljanje">Gostimo usposabljanje</a>
+          <a class="btn ghost" href="#pot">Poglej pot</a>
+        </div>
+      </div>
+      <aside class="stat" aria-label="Podatek o mladih v Sloveniji">
+        <div class="pie" role="img" aria-label="83 odstotkov"></div>
+        <div>
+          <p>83 % mladih (16–27 let) komajda kdaj stopi v cerkev.</p>
+          <small>Vir: delovni zvezek MyFriends. Zato Jezusa ne čakamo v stavbi.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="principles" id="nacela">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Načela</span>
+        <h2>Štiri stvari, <em>ki jih vsak lahko živi</em></h2>
+      </div>
+      <div class="pgrid">
+        <div class="pc"><div class="n">1</div><h3>Način življenja</h3><p>Ne program. Začnemo tam, kjer smo, pri ljudeh, ki jih poznamo.</p></div>
+        <div class="pc"><div class="n">2</div><h3>Ljubezen pred argumentom</h3><p>Prijateljstvo, molitev, skrb.</p></div>
+        <div class="pc"><div class="n">3</div><h3>Skupaj odkrivamo</h3><p>Jezus govori sam, brez predavanj.</p></div>
+        <div class="pc"><div class="n">4</div><h3>Množimo se</h3><p>Kar prejmemo, damo naprej.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POSTMODERN WORLD -->
+  <section class="world" id="svet">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Kontekst</span>
+        <h2>Svet, v katerem <em>živijo naši prijatelji</em></h2>
+        <p>Resnica je zanje osebna, avtoritetam ne zaupajo. Zato ni pomembno le, kaj povemo, ampak kako.</p>
+      </div>
+      <div class="pm">
+        <div><small>Iščejo</small><b>Raje izkušnje <s>kot razumevanje</s></b></div>
+        <div><small>Iščejo</small><b>Raje odnose <s>kot dogodke</s></b></div>
+        <div><small>Iščejo</small><b>Raje odkrivanje <s>kot poučevanje</s></b></div>
+      </div>
+      <p class="pm-line">»Jaz sem pot, resnica in življenje« (Janez 14,6). Ni teorija, ampak oseba, ki jo lahko spoznajo.</p>
+    </div>
+  </section>
+
+  <!-- MORSE -->
+  <section class="morse" id="morse">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Jezik</span>
+        <h2>Morsejeva abeceda <em>za ljudi brez sprejemnika</em></h2>
+        <p>Veliko kristjanov z vsem srcem oddaja pravo sporočilo, a v kodu, ki ga okolica ne bere.</p>
+      </div>
+      <div class="mf" id="mf" data-s="a">
+        <div class="mf-tabs" id="mftabs">
+          <button type="button" data-s="a" aria-pressed="true">Oddajamo v morsejevi abecedi</button>
+          <button type="button" data-s="b" aria-pressed="false">Isto sporočilo, njihov jezik</button>
+        </div>
+        <div class="mf-stage">
+          <svg class="pic" viewBox="0 120 800 114" role="img" aria-label="Telegrafski tipkalnik oddaja pike in črte v morsejevi abecedi. Signal bledi in izgine, še preden doseže ljudi. Isto sporočilo, napisano z besedami, ki jih razumejo, prispe."><path class="ln dim" d="M20 222H780"/><rect class="ln fill" x="44" y="206" width="196" height="16" rx="3"/><path class="ln" d="M70 206V198H104V206M158 206V196H214V206"/><rect class="ln fill" x="116" y="186" width="30" height="20" rx="3"/><path class="ln" d="M131 196v0"/><circle class="ln" cx="131" cy="182" r="3.5"/><g class="lever"><path class="ln" d="M82 188L214 170"/><path class="ln" d="M214 170v-8"/><ellipse class="ln fill" cx="214" cy="156" rx="16" ry="8"/></g><path class="ln" d="M196 206v-12"/><circle class="pu" style="--d:0.0s;--sx:40px;--o:0.91" cx="266" cy="174" r="4"/><rect class="pu" style="--d:0.5s;--sx:86px;--o:0.82" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:1.0s;--sx:132px;--o:0.72" cx="266" cy="174" r="4"/><circle class="pu" style="--d:1.5s;--sx:178px;--o:0.62" cx="266" cy="174" r="4"/><rect class="pu" style="--d:2.0s;--sx:224px;--o:0.52" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:2.5s;--sx:270px;--o:0.43" cx="266" cy="174" r="4"/><rect class="pu" style="--d:3.0s;--sx:316px;--o:0.33" x="256" y="170" width="22" height="8" rx="4"/><circle class="pu" style="--d:3.5s;--sx:362px;--o:0.23" cx="266" cy="174" r="4"/><circle class="pu" style="--d:4.0s;--sx:408px;--o:0.13" cx="266" cy="174" r="4"/><text class="msg" x="290" y="184">Jezus te ima rad.</text><path class="ln msgline" style="stroke:var(--red-l)" d="M292 196H470"/><circle class="ring" cx="728" cy="174" r="22"/><circle class="got" cx="728" cy="174" r="8"/></svg>
+          <div class="mf-who"><span>Mi, ki oddajamo</span><span>Ljudje okoli nas</span></div>
+        </div>
+        <div class="mf-cap">
+          <div class="c-a"><p>Pravilno sporočilo, ki ga nihče ne prebere.</p></div>
+          <div class="c-b"><p>Sporočila ne spreminjamo. Spremenimo jezik.</p><small>Zgodba, prijateljstvo, skrb, molitev.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PATH -->
+  <section class="path" id="pot">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pot</span>
+        <h2>Osem korakov, <em>trije krogi</em></h2>
+        <p>Ljubezen je temelj. Nanjo se naslonijo štirje koraki ob prijatelju in štirje skupaj.</p>
+      </div>
+      <div class="tabs" id="tabs">
+        <button type="button" data-g="all" aria-pressed="true">Vsi trije</button>
+        <button type="button" data-g="0" aria-pressed="false">Temelj</button>
+        <button type="button" data-g="1" aria-pressed="false">Koraki 1–4</button>
+        <button type="button" data-g="2" aria-pressed="false">Koraki 5–8</button>
+      </div>
+      <figure class="diag" style="margin-block:0">
+        <div class="stack" id="stack">
+          <img class="on" data-g="all" src="assets/myfriends/krogi-all.webp" width="1000" height="1000" alt="Trije prepleteni rdeči krogi MyFriends: Ljubezen, Molitev, Skrb; koraki 1 do 4 (Delimo, Izkusimo, Povežimo, Pošljimo); koraki 5 do 8 (Zbirajmo se, Odkrijmo, Praznujmo, Posvetimo se).">
+          <img data-g="0" src="assets/myfriends/krogi-g0.webp" width="1000" height="1000" alt="Poudarjen krog Temelj: Ljubezen, Molitev, Skrb." loading="lazy">
+          <img data-g="1" src="assets/myfriends/krogi-g1.webp" width="1000" height="1000" alt="Poudarjen krog korakov 1 do 4: Delimo, Izkusimo, Povežimo, Pošljimo." loading="lazy">
+          <img data-g="2" src="assets/myfriends/krogi-g2.webp" width="1000" height="1000" alt="Poudarjen krog korakov 5 do 8: Zbirajmo se, Odkrijmo, Praznujmo, Posvetimo se." loading="lazy">
+        </div>
+      </figure>
+
+      <div class="groups">
+        <div class="grp" data-g="0"><h3>Temelj</h3><div class="step" data-n="♥"><b>Ljubezen</b><span>Očetova ljubezen.</span></div><div class="step" data-n="M"><b>Molitev</b><span>Za ljudi po imenu.</span></div><div class="step" data-n="S"><b>Skrb</b><span>Z dejanji.</span></div></div>
+        <div class="grp" data-g="1"><h3>Koraki 1–4 · ob prijatelju</h3><div class="step" data-n="1"><b>Delimo</b><span>Svojo zgodbo.</span></div><div class="step" data-n="2"><b>Izkusimo</b><span>Molitev za prijatelja.</span></div><div class="step" data-n="3"><b>Povežimo</b><span>Z Jezusom.</span></div><div class="step" data-n="4"><b>Pošljimo</b><span>Naprej k njegovim ljudem.</span></div></div>
+        <div class="grp" data-g="2"><h3>Koraki 5–8 · skupaj</h3><div class="step" data-n="5"><b>Zbirajmo se</b><span>Majhna skupina.</span></div><div class="step" data-n="6"><b>Odkrijmo</b><span>Sveto pismo skupaj.</span></div><div class="step" data-n="7"><b>Praznujmo</b><span>Vsak korak.</span></div><div class="step" data-n="8"><b>Posvetimo se</b><span>Božja družina.</span></div></div>
+      </div>
+      <p class="path-note">Kako to izgleda v praksi, pokažemo na usposabljanju.</p>
+    </div>
+  </section>
+
+  <!-- DISCOVERING SCRIPTURE -->
+  <section class="disc" id="odkrivanje" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" style="margin-bottom:0">
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Odkrivanje Svetega pisma</span>
+        <h2>Brez predavanj. <em>Skupaj odkrivamo.</em></h2>
+      </div>
+      <div class="looks">
+        <div class="look"><h3>Nazaj</h3><p class="ask">Kaj se je zgodilo?</p></div>
+        <div class="look"><h3>Gor</h3><p class="ask">Kaj pravi besedilo?</p></div>
+        <div class="look"><h3>Naprej</h3><p class="ask">Kaj bomo naredili?</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTIPLICATION -->
+  <section class="mult" id="mnozenje">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Množenje</span>
+        <h2>Učenec, ki dela učence, <em>ki delajo učence</em></h2>
+        <p>Preveliko poslanstvo za enega. Zato ostane dovolj preprosto, da ga vsak poda naprej (2 Timoteju 2,2).</p>
+      </div>
+      <div class="gens" aria-label="Štiri generacije učencev">
+        <div class="gen" style="--c:var(--orange)"><small>1. generacija</small><b>Ti</b><div class="dots"><i></i></div></div>
+        <div class="gen" style="--c:var(--clay)"><small>2. generacija</small><b>Tvoji prijatelji</b><div class="dots"><i></i><i></i><i></i></div></div>
+        <div class="gen" style="--c:var(--slate)"><small>3. generacija</small><b>Njihovi prijatelji</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="gen" style="--c:var(--sage)"><small>4. generacija</small><b>In naprej …</b><div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="note" style="max-width:36em;margin-top:clamp(24px,3vw,40px)">V vsaki od 212 slovenskih občin skupnost, ki bere Sveto pismo in živi Kristusovo ljubezen.<b><a href="/">Poglej zemljevid</a></b></div>
+    </div>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="training" id="usposabljanje">
+    <div class="wrap">
+      <div>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Usposabljanje</span>
+        <h2>Želiš gostiti <em>MyFriends usposabljanje?</em></h2>
+        <p class="big">Piši nam, kdo ste, od kod in koliko vas je. Pridemo k vam.</p>
+        <div class="ctas">
+          <a class="btn warm" id="mail1" href="mailto:info@krizisce.com?subject=MyFriends%20povpra%C5%A1evanje">Piši nam</a>
+        </div>
+        <p class="small" style="margin-top:14px">info@krizisce.com</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <p>Vsebina temelji na delovnem zvezku MyFriends. · <a href="/zasebnost">Zasebnost</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Hand the visitor a ready-to-fill email (the plain link above works without JS).
+  var body="Pozdravljeni,\n\nradi bi gostili MyFriends usposabljanje.\n\nKdo smo (skupina, cerkev, prijatelji):\nObčina / kraj:\nPribližno koliko nas je:\nKdaj bi nam ustrezalo:\n";
+  var a=document.getElementById('mail1');
+  if(a) a.href="mailto:info@krizisce.com?subject="+encodeURIComponent("MyFriends povpraševanje")+"&body="+encodeURIComponent(body);
+
+  // Morse illustration: two states, auto-alternating until the visitor picks one.
+  var mf=document.getElementById('mf'), mt=[].slice.call(document.querySelectorAll('#mftabs button')), picked=false;
+  function setS(v){mf.dataset.s=v;mt.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.s===v?'true':'false')})}
+  mt.forEach(function(t){t.addEventListener('click',function(){picked=true;setS(t.dataset.s)})});
+  if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    setInterval(function(){if(!picked&&!document.hidden)setS(mf.dataset.s==='a'?'b':'a')},9000);
+  }
+
+  // Original ring diagram: switch between the all-red view and each highlighted ring.
+  var imgs=[].slice.call(document.querySelectorAll('#stack img')),
+      tabs=[].slice.call(document.querySelectorAll('#tabs button')),
+      grps=[].slice.call(document.querySelectorAll('.grp'));
+  function show(g){
+    imgs.forEach(function(i){i.classList.toggle('on',i.dataset.g===g)});
+    tabs.forEach(function(t){t.setAttribute('aria-pressed',t.dataset.g===g?'true':'false')});
+    grps.forEach(function(x){x.classList.toggle('on',x.dataset.g===g)});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.g)})});
+  grps.forEach(function(x){
+    x.addEventListener('mouseenter',function(){show(x.dataset.g)});
+    x.addEventListener('click',function(){show(x.dataset.g)});
+  });
+  show('all');
+})();
+</script>
+</body>
+</html>
