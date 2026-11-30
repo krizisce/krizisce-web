@@ -1,0 +1,163 @@
+{
+ "id": "zemljevid-oikos",
+ "slug": {
+  "sl": "zemljevid-oikos",
+  "en": "oikos-map"
+ },
+ "pdf": {
+  "sl": "zemljevid-oikos.pdf",
+  "en": "oikos-map.pdf"
+ },
+ "sl": {
+  "title_plain": "Zemljevid oikos",
+  "title_html": "Zemljevid <em>oikos</em>",
+  "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+  "og_desc": "Kdo so ljudje, ki jih je Bog postavil okoli vas?",
+  "kicker": "Orodje · Sejmo",
+  "category": "Sejmo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Oikos je grška beseda za naš svet odnosov – ljudi, ki jih je Bog postavil v naše življenje. Zemljevid oikos nam pomaga prepoznati te odnose, opaziti, kje Bog morda že deluje, in presoditi naslednji zvesti korak v odnosih z ljudmi okoli nas."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "Pet minut",
+    "heading_html": "Sestavite svoj <em>zemljevid oikos.</em>",
+    "lead": "Vzemite si pet minut in sestavite svoj zemljevid oikos:",
+    "items": [
+     {
+      "h": "Molite.",
+      "t": "Prosite Boga, naj vas spomni na ljudi, ki jih je postavil okoli vas."
+     },
+     {
+      "h": "Zapišite imena.",
+      "t": "Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: prijatelje, sorodnike, sosede, sodelavce ali sošolce."
+     },
+     {
+      "h": "Razmišljajte širše.",
+      "t": "Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo skupni interesi, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska."
+     },
+     {
+      "h": "Presojajte.",
+      "t": "Vprašajte se: Kam me je Bog že postavil ali poslal? Do katerih ljudi ali krogov odnosov mi daje posebno ljubezen? Za katere mi zaupa odgovornost?"
+     },
+     {
+      "h": "Narišite zemljevid.",
+      "t": "Na list papirja napišite svoje ime na sredino in narišite kroge, ki vas povezujejo z ljudmi, na katere ste se spomnili."
+     }
+    ]
+   },
+   {
+    "type": "chips",
+    "label": "Skupine ljudi",
+    "heading_html": "Na koga <em>pomisliti?</em>",
+    "lead": "Te skupine vam lahko pomagajo, da se spomnite ljudi:",
+    "items": [
+     "Prijatelji",
+     "Sorodniki",
+     "Ljudje s skupnimi interesi",
+     "Sosedje",
+     "Sodelavci / sošolci",
+     "Ljudje iz prejšnjih obdobij življenja"
+    ]
+   },
+   {
+    "type": "list",
+    "paper": true,
+    "label": "Množenje",
+    "heading_html": "Poglejte z mislijo <em>na množenje.</em>",
+    "lead": "Ko sestavite svoj zemljevid, ob molitvi razmislite:",
+    "items": [
+     "Kateri ljudje uživajo zaupanje drugih, imajo naraven vpliv ali odnose, ki segajo dlje od vaših?",
+     "Kdo se zdi duhovno odprt in odziven na Jezusa? Kdo začenja deliti osebne izkušnje z njim ali vabiti druge k njemu?",
+     "Kje bi zavestno vlaganje lahko komu pomagalo rasti in odprlo pot drugim do srečanja z Jezusom?"
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Vaš naslednji korak",
+    "text": "Izberite nekoga, v kogar boste bolj zavestno vlagali, in zapišite naslednji zvesti korak, ki bi ga lahko naredili ta teden. Redno se vračajte k svojemu zemljevidu, ko odnosi rastejo in se odpirajo nove priložnosti."
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Oikos Map",
+  "title_html": "Oikos <em>Map</em>",
+  "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+  "og_desc": "Who has God placed around you?",
+  "kicker": "Tool · Sow",
+  "category": "Sow",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Oikos is a Greek word that refers to our relational world—the people God has placed in our lives. An Oikos Map helps us recognize these relationships, notice where God may already be at work, and discern the next faithful step with the people around us."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "Five minutes",
+    "heading_html": "Build your <em>Oikos Map.</em>",
+    "lead": "Take five minutes to build your Oikos Map:",
+    "items": [
+     {
+      "h": "Pray.",
+      "t": "Ask God to bring to mind the people He has placed around you."
+     },
+     {
+      "h": "Write names.",
+      "t": "Think especially about people who do not yet follow Jesus: friends, relatives, neighbors, coworkers or classmates."
+     },
+     {
+      "h": "Think wider.",
+      "t": "Your oikos includes both close relationships and wider networks in everyday life. Include your affinities—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood."
+     },
+     {
+      "h": "Discern.",
+      "t": "Ask: Where has God already placed or sent me? Which people or relational spaces is He giving me particular love or responsibility for?"
+     },
+     {
+      "h": "Map it.",
+      "t": "On a sheet of paper, place your name in the center and draw circles connecting you to the people you identified."
+     }
+    ]
+   },
+   {
+    "type": "chips",
+    "label": "Groups of people",
+    "heading_html": "Who <em>to think of?</em>",
+    "lead": "These groups can help you remember people:",
+    "items": [
+     "Friends",
+     "Relatives",
+     "Affinities",
+     "Neighbors",
+     "Coworkers / Classmates",
+     "People from Earlier in Life"
+    ]
+   },
+   {
+    "type": "list",
+    "paper": true,
+    "label": "Multiplication",
+    "heading_html": "Look toward <em>multiplication.</em>",
+    "lead": "Once you have your map, prayerfully consider:",
+    "items": [
+     "Which people have the trust of others, natural influence, or relationships that reach beyond your own?",
+     "Who seems spiritually open and responsive to Jesus? Who is beginning to share personal experiences of Him or invite others toward Him?",
+     "Where could intentional investment help someone grow and open the way for others to encounter Jesus?"
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Your next step",
+    "text": "Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge."
+   }
+  ]
+ }
+}

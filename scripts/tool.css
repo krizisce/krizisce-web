@@ -108,3 +108,29 @@ footer a{text-underline-offset:3px}
   .voice,.hand,.paper{background:#fff}
   .voice,.truths li,.qs li{break-inside:avoid}
 }
+
+/* block types added for the library */
+.step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
+.step-list{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
+.step .n{grid-row:span 4;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.step h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
+.step p{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:6px}
+.step ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:17px;line-height:1.55}
+.step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
+.step li ul{margin-top:4px}
+.step b{color:var(--navy);font-weight:600}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
+@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
+.blist{border-top:1px solid var(--navy)}
+.blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
+.blist li b{color:var(--navy);font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.group li span{color:var(--mid);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
+.attr{color:var(--ink-soft)}
+@media print{.step,.group{break-inside:avoid;background:#fff}}

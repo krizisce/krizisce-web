@@ -131,6 +131,32 @@ footer a{text-underline-offset:3px}
   .voice,.truths li,.qs li{break-inside:avoid}
 }
 
+/* block types added for the library */
+.step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
+.step-list{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
+.step .n{grid-row:span 4;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.step h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
+.step p{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:6px}
+.step ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:17px;line-height:1.55}
+.step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
+.step li ul{margin-top:4px}
+.step b{color:var(--navy);font-weight:600}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
+@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
+.blist{border-top:1px solid var(--navy)}
+.blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
+.blist li b{color:var(--navy);font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
+.group li span{color:var(--mid);font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
+.attr{color:var(--ink-soft)}
+@media print{.step,.group{break-inside:avoid;background:#fff}}
+
 </style>
 </head>
 <body>
@@ -145,63 +171,22 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Vodenje skupaj</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Orodje</span>
+      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Žetev</p>
+      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Orodje · Žetev</span>
       <h1 data-key="title">Pet <em>služb</em></h1>
       <div class="ctas">
         <a class="btn" href="/viri/pdf/pet-sluzb.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Prenesi PDF</a>
         <button class="tlink" type="button" onclick="window.print()">Natisni to stran</button>
       </div>
       <p class="meta">Slovensko · 1 stran · PDF 77 KB</p>
-
-      <figure class="verse">
-        <blockquote><p data-key="verse">In on je dal, da so nekateri apostoli, drugi preroki, spet drugi evangelisti, spet drugi pastirji in učitelji, da se sveti usposobijo za delo služenja, za izgrajevanje Kristusovega telesa, dokler vsi ne pridemo do edinosti vere in do spoznanja Božjega Sina, do popolnega človeka, do mere doraslosti Kristusove polnosti …</p></blockquote>
-        <figcaption>Efežanom 4,11–13 (SSP)</figcaption>
-      </figure>
+      <figure class="verse"><blockquote><p data-key="verse">In on je dal, da so nekateri apostoli, drugi preroki, spet drugi evangelisti, spet drugi pastirji in učitelji, da se sveti usposobijo za delo služenja, za izgrajevanje Kristusovega telesa, dokler vsi ne pridemo do edinosti vere in do spoznanja Božjega Sina, do popolnega človeka, do mere doraslosti Kristusove polnosti …</p></blockquote><figcaption>Efežanom 4,11–13 (SSP)</figcaption></figure>
     </div>
   </section>
 
-  <section class="intro">
-    <div class="wrap">
-      <p data-key="intro1">Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo <b>Pet služb</b>: Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost.</p><p data-key="intro2">Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse.</p>
-    </div>
-  </section>
-
-  <section class="paper">
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Kako ti glasovi služijo</span>
-        <h2 data-key="truths-h">Pet glasov krepi Kristusovo telo <em>na različne načine.</em></h2>
-      </div>
-      <ul class="truths"><li><b data-key="t1-h">Potrebnih je vseh pet.</b><span data-key="t1">Noben glas sam po sebi ni dovolj.</span></li><li><b data-key="t2-h">Opremljajo druge.</b><span data-key="t2">Niso dani zato, da nekaj obdarjenih ljudi opravi vse služenje.</span></li><li><b data-key="t3-h">Delujejo skupaj.</b><span data-key="t3">Zdrave duhovne družine, lokalne ekipe in mreže potrebujejo zrele glasove, ki usklajeno služijo.</span></li></ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pet glasov</span>
-        <h2 data-key="voices-h">Pet <em>glasov.</em></h2>
-        <p data-key="voices-p">Teh pet glasov si lahko zapomnite s prsti svoje roke.</p>
-      </div>
-      <ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolski <small>Palec</small></h3><div><p data-key="v1">Odpira nova področja, gradi preproste poti in pomaga skupnostim težiti k množenju.</p><p class="finger" data-key="v1f">Kakor palec podpira vse druge in sodeluje z njimi.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Preroški <small>Kazalec</small></h3><div><p data-key="v2">Pomaga ljudem, da slišijo Boga, ostajajo usklajeni z njegovim srcem in se odzivajo na njegovo vodstvo.</p><p class="finger" data-key="v2f">Kakor kazalec kaže smer in pomaga pri usklajevanju.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistični <small>Sredinec</small></h3><div><p data-key="v3">Gradi mostove, naravno deli evangelij in pomaga novim ljudem približati se Jezusu.</p><p class="finger" data-key="v3f">Kakor sredinec sega najdlje.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Pastirski <small>Prstanec</small></h3><div><p data-key="v4">Gradi pripadnost, skrb in varnost v duhovni družini.</p><p class="finger" data-key="v4f">Kakor prstanec odseva skrb, ki izvira iz zaveze, in predane odnose.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Učiteljski <small>Mezinec</small></h3><div><p data-key="v5">Skupnost ukoreninja v Svetem pismu, pojasnjuje resnico in krepi zdrave temelje.</p><p class="finger" data-key="v5f">Kakor mezinec pomaga očistiti uho, učiteljski glas prinaša razumevanje in jasnost.</p></div></li></ol>
-    </div>
-  </section>
-
-  <section class="paper">
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Razmislek</span>
-        <h2 data-key="disc-h">Odkrijte, kje lahko <em>največ prispevate.</em></h2>
-        <p data-key="disc-p">Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.</p>
-      </div>
-      <ol class="qs"><li data-key="q1">Katera potreba vas običajno najprej nagovori?</li><li data-key="q2">Kaj vam je Bog položil na srce, česar ne morete prezreti?</li><li data-key="q3">Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?</li><li data-key="q4">Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?</li><li data-key="q5">Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?</li><li class="wide" data-key="q6">Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže.</li></ol>
-      <div class="next">
-        <small>Vaš naslednji korak</small>
-        <span data-key="next">O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.</span>
-      </div>
-    </div>
-  </section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo <b>Pet služb</b>: Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost.</p><p data-key="b1.2">Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse.</p></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Kako ti glasovi služijo</span><h2 data-key="b2-h">Pet glasov krepi Kristusovo telo <em>na različne načine.</em></h2></div><ul class="truths"><li><b data-key="b2.1-h">Potrebnih je vseh pet.</b><span data-key="b2.1">Noben glas sam po sebi ni dovolj.</span></li><li><b data-key="b2.2-h">Opremljajo druge.</b><span data-key="b2.2">Niso dani zato, da nekaj obdarjenih ljudi opravi vse služenje.</span></li><li><b data-key="b2.3-h">Delujejo skupaj.</b><span data-key="b2.3">Zdrave duhovne družine, lokalne ekipe in mreže potrebujejo zrele glasove, ki usklajeno služijo.</span></li></ul></div></section>
+  <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pet glasov</span><h2 data-key="b3-h">Pet <em>glasov.</em></h2><p data-key="b3-p">Teh pet glasov si lahko zapomnite s prsti svoje roke.</p></div><ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolski <small>Palec</small></h3><div><p data-key="b3.1">Odpira nova področja, gradi preproste poti in pomaga skupnostim težiti k množenju.</p><p class="finger" data-key="b3.1f">Kakor palec podpira vse druge in sodeluje z njimi.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Preroški <small>Kazalec</small></h3><div><p data-key="b3.2">Pomaga ljudem, da slišijo Boga, ostajajo usklajeni z njegovim srcem in se odzivajo na njegovo vodstvo.</p><p class="finger" data-key="b3.2f">Kakor kazalec kaže smer in pomaga pri usklajevanju.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistični <small>Sredinec</small></h3><div><p data-key="b3.3">Gradi mostove, naravno deli evangelij in pomaga novim ljudem približati se Jezusu.</p><p class="finger" data-key="b3.3f">Kakor sredinec sega najdlje.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Pastirski <small>Prstanec</small></h3><div><p data-key="b3.4">Gradi pripadnost, skrb in varnost v duhovni družini.</p><p class="finger" data-key="b3.4f">Kakor prstanec odseva skrb, ki izvira iz zaveze, in predane odnose.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Učiteljski <small>Mezinec</small></h3><div><p data-key="b3.5">Skupnost ukoreninja v Svetem pismu, pojasnjuje resnico in krepi zdrave temelje.</p><p class="finger" data-key="b3.5f">Kakor mezinec pomaga očistiti uho, učiteljski glas prinaša razumevanje in jasnost.</p></div></li></ol></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Razmislek</span><h2 data-key="b4-h">Odkrijte, kje lahko <em>največ prispevate.</em></h2><p data-key="b4-p">Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.</p></div><ol class="qs"><li data-key="b4.1">Katera potreba vas običajno najprej nagovori?</li><li data-key="b4.2">Kaj vam je Bog položil na srce, česar ne morete prezreti?</li><li data-key="b4.3">Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?</li><li data-key="b4.4">Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?</li><li data-key="b4.5">Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?</li><li class="wide" data-key="b4.6">Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže.</li></ol><div class="next"><small>Vaš naslednji korak</small><span data-key="b4-next">O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.</span></div></div></section>
 
   <section class="more">
     <div class="wrap">
