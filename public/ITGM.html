@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Povabilo v Božje gibanje (ITGM) – Križišče</title>
-<meta name="description" content="Devetteden program, ki ti pomaga delati Jezusove učence tam, kjer živiš, delaš in preživljaš svoj prosti čas. Začetek: 8. februar 2027.">
+<meta name="description" content="Devetteden program za vse, ki želijo razvijati vizijo in navade za množenje učencev ter nastajanje novih skupnosti vere v svoji skupnosti. Začetek: 8. februar 2027.">
 <!-- Hidden page: not linked from the site, not in the sitemap, and kept out of search engines. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F9F3E7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Križišče">
 <meta property="og:title" content="Povabilo v Božje gibanje (ITGM)">
-<meta property="og:description" content="Devetteden program za delanje učencev tam, kjer živiš. Začetek: 8. februar 2027, vsak ponedeljek ob 20.15 preko Zooma.">
+<meta property="og:description" content="Devetteden program za delanje učencev, ki se množijo, in nove skupnosti vere. Začetek: 8. februar 2027, vsak ponedeljek ob 20.15 preko Zooma.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="sl_SI">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -146,6 +146,31 @@ section{padding-block:clamp(48px,6vw,88px)}
   .cycle .hint{display:none}
 }
 
+/* vision */
+.vis{background:var(--paper)}
+.vis .head{max-width:46em}
+.vis h2{font-size:clamp(30px,4vw,54px);line-height:1.06;margin-top:14px}
+.vis .head p{margin-top:16px;color:var(--ink-soft);font-size:18.5px;max-width:36em}
+.grow{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:g}
+.grow li{counter-increment:g;background:var(--ivory);border-radius:var(--r);padding:22px 22px 24px;border-top:4px solid var(--c)}
+.grow li::before{content:counter(g);display:block;font:800 34px/1 var(--display);letter-spacing:-.04em;color:var(--c);margin-bottom:10px}
+.grow b{display:block;font:600 19px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:6px}
+.grow span{color:var(--ink-soft);font-size:16px;line-height:1.5}
+@media (max-width:960px){.grow{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grow{grid-template-columns:1fr}}
+.reassure{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--navy);font:italic 400 20px/1.4 var(--serif)}
+.pair{background:var(--paper);border-radius:var(--r);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(24px,4vw,60px);align-items:center}
+.pair h2{font-size:clamp(26px,3vw,38px);line-height:1.1;margin-top:12px}
+.pair p{color:var(--ink-soft);font-size:17.5px}
+.pair p+p{margin-top:12px}
+.pair .btn{margin-top:20px}
+@media (max-width:860px){.pair{grid-template-columns:1fr}}
+.nine .why{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:34em}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
 /* content blocks */
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,80px)}
 .cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
@@ -232,8 +257,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div>
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>ITGM · Invitation to God’s Movement</span>
         <h1>Povabilo v <em>Božje gibanje</em></h1>
-        <p class="q">Si želiš rasti v delanju učencev tam, kjer živiš, delaš in preživljaš svoj prosti čas?</p>
-        <p class="lead">Vabimo te, da se nam pridružiš na devettedenskem programu, ki nam pomaga bolj zavestno delati učence in se pridružiti Bogu pri tem, kar že dela v življenjih ljudi okoli nas.</p>
+        <p class="q">Kaj, če bi Bog skozi tebe in nekaj drugih ljudi začel nekaj, kar bi doseglo tvojo celotno skupnost?</p>
+        <p class="lead">V devetih tednih razmišljanja, praktične poslušnosti in skupnega učenja bomo raziskovali svetopisemska načela gibanj delanja učencev ter oblikovali navade, ki nam pomagajo pridružiti se Bogu pri tem, kar že dela v naših skupnostih.</p>
         <div class="ctas">
           <a class="btn warm" href="#prijava">Prijavi se</a>
           <a class="btn ghost" href="#zemljevid">Poglej pot</a>
@@ -252,13 +277,31 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
+  <!-- BIGGER PICTURE -->
+  <section class="vis" id="vizija">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Večja slika</span>
+        <h2>Kaj, če bi se Božje kraljestvo širilo <em>od človeka do človeka, od skupnosti do skupnosti?</em></h2>
+        <p>Predstavljaj si svoj kraj, svojo četrt ali skupnost čez nekaj let. Ljudje, ki spoznavajo Jezusa. Majhne skupine, kjer se ljudje družijo, molijo in berejo Božjo besedo. Učenci, ki pomagajo drugim, da postanejo učenci. Nove ekipe, ki nadaljujejo delo še drugje.</p>
+        <p>Delanje učencev ni omejeno na posamezne duhovne pogovore. Bog želi delovati skozi običajne ljudi, v običajnih krajih, in nas vabi, da mu zaupamo in naredimo naslednji korak. Ne obljubljamo števil, ampak si želimo, da bi se naučili vztrajno hoditi za njim.</p>
+      </div>
+      <ol class="grow" aria-label="Kako se kraljestvo širi">
+        <li style="--c:var(--orange)"><b>Učenci</b><span>Ljudje se učijo hoditi za Jezusom.</span></li>
+        <li style="--c:var(--mid)"><b>Učenci, ki delajo učence</b><span>Tisti, ki so našli, pomagajo najti druge.</span></li>
+        <li style="--c:var(--ochre)"><b>Nove skupnosti vere</b><span>Nastajajo skupine, kjer ljudje skupaj molijo, se učijo in rastejo.</span></li>
+        <li style="--c:var(--clay)"><b>Nove ekipe</b><span>Delo se nadaljuje še v drugih soseskah in mestih.</span></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- THE MAP -->
   <section class="map" id="zemljevid">
     <div class="wrap">
       <div class="head">
-        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Zemljevid poti</span>
-        <h2>Premislimo, kako delati učence <em>tam, kjer smo</em></h2>
-        <p>Začnemo z uvodom, nato si drugače zamislimo, kako Božje kraljestvo prihaja v naš kraj, in zaženemo. Potem vadimo ritem, ki se ponavlja: molimo, se povezujemo, iščemo ljudi, ki jih je Bog pripravil, delamo učence, zbiramo skupnosti in ustanavljamo nove ekipe. Tako se učimo delati učence tam, kjer živimo, delamo in preživljamo prosti čas.</p>
+        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Ritem gibanja</span>
+        <h2>Ne le devet lekcij, ampak ritem, ki ga <em>lahko ponavljaš</em></h2>
+        <p>Začnemo z uvodom, nato si drugače zamislimo, kako Božje kraljestvo prihaja v naš kraj, in zaženemo. Potem vadimo ritem pridruževanja Bogu pri njegovem delu: molimo, se povezujemo z ljudmi, iščemo tiste, ki jih je Bog pripravil, delamo učence, zbiramo skupnosti in oblikujemo nove ekipe. Ko krog obhodimo, ga začnemo znova, tokrat z novimi ljudmi in novimi ekipami. Množenje ni poseben dodatek, ampak naraven sad ponavljanja.</p>
       </div>
 
       <figure class="cycle" id="cycle">
@@ -295,7 +338,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <li data-i="3" style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
           <li data-i="4" style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b><span>Delajmo učence, ki delajo učence.</span></li>
           <li data-i="0" style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
-          <li data-i="5" style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Ustanovimo nove ekipe.</span></li>
+          <li data-i="5" style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Oblikujmo nove ekipe in začnimo znova, drugje.</span></li>
         </ol>
         <p class="hint">Dotakni se koraka ali pa pusti, da te popelje krog.</p>
       </figure>
@@ -307,56 +350,59 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap cols">
       <div>
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Za koga je</span>
-        <h2>ITGM je namenjen vsem, ki:</h2>
+        <h2>ITGM je še posebej za tiste, ki:</h2>
+        <p class="intro">Ni ti treba biti izkušen voditelj, pastor ali strokovnjak za delanje učencev. Primeren je za začetnike in za tiste, ki to počnejo že dolgo.</p>
       </div>
       <ul class="ticks">
-        <li><i class="kz-s kz-s-orange" aria-hidden="true"></i><span>želijo delati Jezusove učence v vsakdanjem življenju, tam, kjer živijo, delajo in preživljajo svoj prosti čas.</span></li>
-        <li><i class="kz-s kz-s-mid" aria-hidden="true"></i><span>želijo bolje prepoznavati, kje je Bog že na delu, in narediti konkretne korake, da se mu pri tem pridružijo.</span></li>
-        <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>so pripravljeni vsak dan nameniti nekaj časa razmišljanju in praktičnim nalogam ter se enkrat tedensko pridružiti pogovoru z drugimi, ki delajo učence, preko Zooma.</span></li>
+        <li><i class="kz-s kz-s-orange" aria-hidden="true"></i><span>si želijo videti, kako Bog deluje v njihovi skupnosti.</span></li>
+        <li><i class="kz-s kz-s-mid" aria-hidden="true"></i><span>želijo razvijati namerne navade delanja učencev.</span></li>
+        <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>želijo odkrivati, kako učenci lahko delajo nove učence.</span></li>
+        <li><i class="kz-s kz-s-orange" aria-hidden="true"></i><span>razmišljajo o nastajanju novih skupnosti vere in ekip.</span></li>
+        <li><i class="kz-s kz-s-mid" aria-hidden="true"></i><span>so pripravljeni redno prisluhniti Bogu, narediti praktične korake in se učiti skupaj z drugimi.</span></li>
       </ul>
     </div>
   </section>
 
-  <!-- NINE WEEKS -->
-  <section class="nine" style="padding-top:0">
+  <!-- EXPERIENCE -->
+  <section class="nine">
     <div class="wrap cols">
       <div>
-        <span class="label"><i class="kz-s kz-s-blue" aria-hidden="true"></i>9 tednov</span>
-        <h2>Skupaj <em>odkrivamo</em></h2>
+        <span class="label"><i class="kz-s kz-s-blue" aria-hidden="true"></i>Kako poteka</span>
+        <h2>Vodeno <em>odkrivanje</em> in praktična poslušnost</h2>
       </div>
       <div>
-        <p class="body">V devetih tednih bomo skupaj odkrivali svetopisemska načela delanja učencev, razmišljali o tem, kaj Bog dela okoli nas, delali praktične korake poslušnosti in se učili iz izkušenj drug drugega.</p>
-        <p class="note">Ni treba, da si strokovnjak za delanje učencev!<b>Če si že sodeloval pri MyFriends, je ITGM odlična priložnost, da nadgradiš to, kar si se naučil. Prav tako pa je primeren za vsakogar, ki si želi rasti v delanju učencev, ne glede na to, ali šele začenja ali pa to počne že več let.</b></p>
+        <p class="body">ITGM je vodeno potovanje osebnega odkrivanja in praktične poslušnosti. Vsak teden ga dopolni spletni pogovor z drugimi, ki si prizadevajo delati učence, kjer delimo, kaj smo videli, se česa naučili in kje smo se spotaknili.</p>
+        <p class="why">Dnevna razmišljanja so pomembna, ker ustvarijo prostor, da prisluhnemo Bogu, ponovno premislimo svoje predpostavke in svetopisemska načela spremenimo v konkretna dejanja. Zato ni dovolj, da o njih le slišiš.</p>
       </div>
     </div>
-  </section>
-
-  <!-- CONTENT -->
-  <section class="content">
     <div class="wrap">
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Vsebina</span>
       <div class="tiles">
         <div class="tile"><div class="n">9</div><h3>tedenskih srečanj</h3><p>Uvod in 8 tem za pogovor, vsaka s svojim delovnim zvezkom.</p></div>
         <div class="tile"><div class="n">5</div><h3>dnevnih razmišljanj</h3><p>V vsakem delovnem zvezku.</p></div>
         <div class="tile"><div class="n">30–45</div><h3>minut na dan</h3><p>Toliko časa si vzameš za vsako razmišljanje.</p></div>
       </div>
-      <h3 class="sub">Devet tednov</h3>
-      <ol class="weeks">
-        <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b></li>
-        <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b></li>
-        <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b></li>
-        <li style="--c:var(--clay);--tc:#fff"><b>Molimo</b></li>
-        <li style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b></li>
-        <li style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b></li>
-        <li style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b></li>
-        <li style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b></li>
-        <li style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b></li>
-      </ol>
-      <h3 class="sub">Vsakodnevno razmišljanje vključuje</h3>
+      <h3 class="sub" style="font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin:clamp(28px,3vw,44px) 0 0">Vsakodnevno razmišljanje vključuje</h3>
       <div class="daily">
         <div><b>Kratek videoposnetek</b><span>2–3 minute.</span></div>
         <div><b>Vprašanja za razmislek</b><span>Za osebni razmislek.</span></div>
         <div><b>Kratke praktične naloge</b><span>O katerih se pogovorimo na tedenskem srečanju.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MYFRIENDS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="pair">
+        <div>
+          <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>ITGM in MyFriends</span>
+          <h2>Dva programa, <em>ki se dopolnjujeta</em></h2>
+        </div>
+        <div>
+          <p>MyFriends ponuja praktična orodja za delanje učencev v odnosih, ki jih že imaš. ITGM pa ti pomaga razvijati širšo vizijo in navade za množenje učencev in nastajanje novih skupnosti vere.</p>
+          <p>V ITGM se lahko pridružiš ne glede na to, ali si MyFriends že opravil.</p>
+          <a class="btn ghost" href="/myfriends">Spoznaj MyFriends</a>
+        </div>
       </div>
     </div>
   </section>
@@ -367,7 +413,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div>
         <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Zgodovina</span>
         <h2>Kako je <em>nastalo</em></h2>
-        <p class="intro">ITGM je niz razmišljanj, nalog in pogovorov, ki ti pomagajo začeti gibanje delanja Jezusovih učencev v mestu, kjer živiš, delaš in preživljaš svoj prosti čas.</p>
+        <p class="intro">Program sta oblikovala raziskovanje in izkušnje delanja učencev v mestih po svetu. Vsebino pripravlja Two Four Eight.</p>
       </div>
       <div>
         <ol class="tl">
@@ -383,7 +429,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
             <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Vključuje uveljavljena načela gibanj delanja učencev.</span></li>
             <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Povezuje jih z izkušnjami in s spoznanji iz različnih mest po vsem svetu.</span></li>
             <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Spodbuja nas, da skozi molitev, premišljevanje in osebni razmislek prisluhnemo Svetemu Duhu.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Uporablja pristope učenja odraslih in obrnjenega učenja, kjer se najprej sami poglobiš v temo, nato pa se z drugimi pogovorite o svojih spoznanjih in izkušnjah.</span></li>
+            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Najprej se sam poglobiš v temo, nato pa se z drugimi pogovorite o spoznanjih in izkušnjah.</span></li>
           </ul>
         </div>
       </div>
@@ -413,8 +459,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="close">
     <div class="wrap">
       <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
-      <p class="big">Naša želja je, da to ne bi bil le še en tečaj, ampak priložnost, da razvijamo navade poslušanja Boga, namerne ljubezni do ljudi in preprostih korakov, ki lahko vodijo do množenja učencev v naših skupnostih.</p>
-      <p class="small">Te zanima? Veseli bomo, če se nam pridružiš.</p>
+      <p class="big">ITGM ni le še en tečaj. Je povabilo, da razvijemo način življenja: poslušamo Boga, naredimo korak poslušnosti in pomagamo učencem, da se množijo po naših skupnostih.</p>
+      <p class="small">Devet tednov se konča. Kaj Bog začne skozi tvoje navade, pa se lahko šele začne. Veseli bomo, če se nam pridružiš.</p>
       <div class="ctas"><a class="btn warm" href="#prijava">Prijavi se</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imaš vprašanja? Piši nam</a></div>
     </div>
   </section>
@@ -433,10 +479,14 @@ var ITGM_FORM = "https://tally.so/r/9NQolY";
 (function(){
   if(!ITGM_FORM) return;
   var box=document.getElementById('formbox');
-  box.innerHTML='<iframe data-tally-src="'+ITGM_FORM.replace('/r/','/embed/')+'?alignLeft=1&transparentBackground=1&hideTitle=1&dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM"></iframe>';
-  var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';
+  var src=ITGM_FORM.replace('/r/','/embed/')+'?alignLeft=1&transparentBackground=1&hideTitle=1&dynamicHeight=1';
+  var link='<p class="more" style="margin-top:12px;font-size:15px">Če se obrazec ne prikaže, <a href="'+ITGM_FORM+'">odpri prijavo v novem oknu</a>.</p>';
+  var fr=document.createElement('iframe');
+  fr.src=src; fr.loading='lazy'; fr.width='100%'; fr.height='480'; fr.title='Prijava na ITGM';
+  box.innerHTML=''; box.appendChild(fr); box.insertAdjacentHTML('beforeend',link);
+  // The Tally script only resizes the form to its content; the form works without it.
+  var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.async=true;
   sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};
-  sc.onerror=function(){box.innerHTML='<div class="fallback"><p>Obrazca ni bilo mogoče naložiti.</p><a class="btn warm" href="'+ITGM_FORM+'">Odpri prijavo</a></div>'};
   document.body.appendChild(sc);
 })();
 </script>
