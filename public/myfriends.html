@@ -72,7 +72,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .wrap.fw2{display:block}
 .verse{margin:0;position:relative;overflow:hidden;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.4vw,48px)}
-.verse::before{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(233,160,9,.34),rgba(233,160,9,0) 68%)}
 .verse .setup{position:relative;font:italic 400 clamp(19px,1.9vw,24px)/1.4 var(--serif);color:var(--sky);padding-bottom:22px;border-bottom:1px solid rgba(249,243,231,.2)}
 .verse blockquote{position:relative;margin:24px 0 0;padding:0}
 .verse blockquote p{font:italic 400 clamp(26px,3vw,40px)/1.22 var(--serif);text-wrap:balance}
@@ -131,24 +130,28 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 @media (max-width:980px){.outs{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.outs{grid-template-columns:1fr}}
 
-/* training rhythm */
-.rhythm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px clamp(28px,5vw,72px);align-items:center}
-.ring4{max-width:360px;margin-inline:auto;width:100%}
-.ring4 svg{display:block;width:100%;height:auto}
-.ring4 .sp{fill:none;stroke:rgba(6,37,65,.14);stroke-width:34;stroke-linecap:butt;transition:stroke .4s}
-.ring4 .sh{fill:rgba(6,37,65,.14);transition:fill .4s}
-.ring4 .sn{font:700 15px var(--display);fill:var(--navy);text-anchor:middle;dominant-baseline:central;transition:fill .4s}
-.ring4 .seg{cursor:pointer}
-.ring4 .seg.on .sp{stroke:var(--red)}.ring4 .seg.on .sh{fill:var(--red)}.ring4 .seg.on .sn{fill:#fff}
-.ring4 .cw{font:600 19px var(--display);fill:var(--navy);text-anchor:middle;letter-spacing:-.02em}
-.rlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.rlist button{display:grid;grid-template-columns:36px 1fr;gap:2px 14px;align-items:center;width:100%;text-align:left;padding:14px 16px;border:0;border-radius:16px;background:var(--ivory);color:var(--ink);cursor:pointer;font:inherit;transition:box-shadow .3s,background .3s}
-.rlist button i{font:700 14px var(--display);font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(6,37,65,.12);color:var(--navy);grid-row:1/3;transition:background .3s,color .3s}
-.rlist button b{font:600 18px/1.25 var(--display);letter-spacing:-.02em}
-.rlist button span{color:var(--ink-soft);font-size:15.5px;line-height:1.4}
-.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--red);background:#FBF4EA}
+/* training rhythm: four linked boxes */
+.rhythm{display:block}
+.rlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.rlist li{position:relative;display:flex}
+.rlist li:not(:last-child)::after{content:"";position:absolute;right:-1px;top:50%;width:2px;height:2px}
+.rlist button{position:relative;display:grid;grid-template-columns:1fr;align-content:start;gap:6px;width:calc(100% - 34px);text-align:left;padding:20px 20px 22px;border:0;border-radius:16px;background:var(--ivory);color:var(--ink);cursor:pointer;font:inherit;box-shadow:inset 0 0 0 2px rgba(6,37,65,.12);transition:box-shadow .35s,background .35s,transform .35s}
+.rlist button i{font:700 14px var(--display);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(6,37,65,.12);color:var(--navy);transition:background .35s,color .35s}
+.rlist button b{font:600 19px/1.25 var(--display);letter-spacing:-.02em;margin-top:6px}
+.rlist button span{color:var(--ink-soft);font-size:15.5px;line-height:1.45}
+.rlist li:not(:last-child) button::after{content:"";position:absolute;left:100%;top:50%;width:34px;height:2px;background:rgba(6,37,65,.25);transition:background .35s}
+.rlist li:not(:last-child) button::before{content:"";position:absolute;left:calc(100% + 24px);top:calc(50% - 5px);width:10px;height:10px;border-top:2px solid rgba(6,37,65,.25);border-right:2px solid rgba(6,37,65,.25);transform:rotate(45deg);transition:border-color .35s}
+.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--red);background:#FBF4EA;transform:translateY(-3px)}
 .rlist button[aria-pressed="true"] i{background:var(--red);color:#fff}
-@media (max-width:860px){.rhythm{grid-template-columns:1fr}.ring4{max-width:280px}}
+.rlist button[aria-pressed="true"]::after{background:var(--red)}
+.rlist button[aria-pressed="true"]::before{border-color:var(--red)}
+@media (max-width:860px){
+  .rlist{grid-template-columns:1fr;gap:34px}
+  .rlist button{width:100%}
+  .rlist li:not(:last-child) button::after{left:34px;top:100%;width:2px;height:34px}
+  .rlist li:not(:last-child) button::before{left:calc(34px - 4px);top:calc(100% + 24px)}
+  .rlist li:not(:last-child) button::before{transform:rotate(135deg)}
+}
 .bigq{font:italic 400 clamp(30px,4.4vw,58px)/1.15 var(--serif);color:var(--navy);max-width:20em;text-wrap:balance}
 .bigq .yr{font-style:normal;font-weight:700;font-family:var(--display);letter-spacing:-.03em;color:var(--red)}
 .howp{margin:18px 0 clamp(28px,4vw,48px);max-width:34em;color:var(--ink-soft);font-size:18px}
@@ -400,7 +403,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
       <p class="bigq rv">Kako v Sloveniji leta <span class="yr">2026</span> zvesto živeti tako, kot bi živel Jezus?</p>
       <p class="howp rv">Ne gre za učenje snovi ali poslušanje predavanj. Dvanajst tednov po dve uri skupaj odkrivamo, se pogovarjamo in vadimo, že prvi teden pa začnemo živeti, kar smo odkrili.</p>
       <div class="rhythm">
-        <div class="ring4" id="ring4"><svg viewBox="0 0 320 320" aria-hidden="true" focusable="false"><g class="seg" data-i="0"><path class="sp" d="M173.6 48.8A112 112 0 0 1 264.6 119.9"/><polygon class="sh" points="282.3,113.1 246.8,126.7 271.4,148.3"/><text x="229.0" y="71.7" class="sn">1</text></g><g class="seg" data-i="1"><path class="sp" d="M271.2 173.6A112 112 0 0 1 200.1 264.6"/><polygon class="sh" points="206.9,282.3 193.3,246.8 171.7,271.4"/><text x="248.3" y="229.0" class="sn">2</text></g><g class="seg" data-i="2"><path class="sp" d="M146.4 271.2A112 112 0 0 1 55.4 200.1"/><polygon class="sh" points="37.7,206.9 73.2,193.3 48.6,171.7"/><text x="91.0" y="248.3" class="sn">3</text></g><g class="seg" data-i="3"><path class="sp" d="M48.8 146.4A112 112 0 0 1 119.9 55.4"/><polygon class="sh" points="113.1,37.7 126.7,73.2 148.3,48.6"/><text x="71.7" y="91.0" class="sn">4</text></g><text x="160" y="154" class="cw">Vsak</text><text x="160" y="178" class="cw">teden</text></svg></div>
         <ul class="rlist" id="rlist">
           <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><b>Odkrivamo</b><span>Skupaj beremo Sveto pismo in se pogovorimo.</span></button></li>
           <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><b>Vadimo</b><span>Preizkusimo praktična orodja.</span></button></li>
@@ -499,12 +501,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--red)}
 
 
   // weekly rhythm
-  var segs=$$('#ring4 .seg'), rb=$$('#rlist button'), cur=0, rpick=false, rtimer=null, rin=false;
+  var segs=[], rb=$$('#rlist button'), cur=0, rpick=false, rtimer=null, rin=false;
   function setR(i){cur=i;segs.forEach(function(s){s.classList.toggle('on',+s.dataset.i===i)});rb.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false')})}
   rb.forEach(function(b){b.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+b.dataset.i)})});
   segs.forEach(function(s){s.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+s.dataset.i)})});
   setR(0);
-  once($('#ring4'),function(){ if(RM)return; rtimer=setInterval(function(){if(!rpick&&!document.hidden)setR((cur+1)%4)},3200) });
+  once($('#rlist'),function(){ if(RM)return; rtimer=setInterval(function(){if(!rpick&&!document.hidden)setR((cur+1)%4)},3200) });
 
 })();
 </script>
