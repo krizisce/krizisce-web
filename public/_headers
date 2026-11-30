@@ -10,5 +10,8 @@
 /myfriends
   X-Robots-Tag: noindex, nofollow
 
+/viri/*
+  X-Robots-Tag: noindex, nofollow
+
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
