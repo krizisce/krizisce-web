@@ -1,0 +1,333 @@
+{
+ "id": "cas-z-bogom",
+ "slug": {
+  "sl": "cas-z-bogom",
+  "en": "time-with-god"
+ },
+ "pdf": {
+  "sl": "cas-z-bogom.pdf",
+  "en": "time-with-god.pdf"
+ },
+ "sl": {
+  "title_plain": "Čas z Bogom",
+  "title_html": "Čas z <em>Bogom</em>",
+  "desc": "Preprost ritem za 15–30 minut z Bogom: umirite se, preberite odlomek, odzovite se in molite. Z začetnim sklopom odlomkov.",
+  "og_desc": "Preprost vsakdanji ritem branja Svetega pisma, molitve in poslušnosti.",
+  "kicker": "Orodje · Prebivajmo",
+  "category": "Prebivajmo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Čas z Bogom je preprost način, kako razviti vsakdanji ritem branja Svetega pisma, molitve, odzivanja v poslušnosti in življenja v poslanstvu. Cilj ni le vprašati: »Kaj sem se naučil?«, ampak tudi: »Kaj mi Bog govori in h komu me danes vodi?«",
+     "Izberite kratek svetopisemski odlomek in po en odlomek naenkrat berite enega od evangelijev ali drugo svetopisemsko knjigo."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "Ritem",
+    "heading_html": "15–30 minut <em>z Bogom.</em>",
+    "lead": "Uporabite ta preprost ritem za 15–30 minut z Bogom:",
+    "items": [
+     {
+      "h": "Umirite se",
+      "bullets": [
+       "Umirite svoje misli pred Bogom. Prosite ga, naj odpre vaše srce in vam pomaga poslušati.",
+       "Kaj mi želiš danes pokazati v tem odlomku?"
+      ]
+     },
+     {
+      "h": "Preberite odlomek",
+      "bullets": [
+       "Odlomek preberite dvakrat, če je mogoče, na glas. Berite počasi in ne obupajte, če vsake podrobnosti ne razumete takoj.",
+       "**Kaj pravi odlomek?** Povzemite ga s svojimi besedami.",
+       {
+        "t": "**Kaj odlomek pomeni?** Zastavite vprašanja, kot so:",
+        "sub": [
+         "Kaj nas uči o Bogu?",
+         "Kaj nas uči o ljudeh?",
+         "Kaj vam izstopa?",
+         "Kaj vam je všeč in kaj vam ni?"
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Odzovite se",
+      "bullets": [
+       {
+        "t": "**ODZIV** vam lahko pomaga razmisliti o odlomku in prepoznati, kako vas Bog morda kliče, da se odzovete v poslušnosti.",
+        "sub": [
+         "**O** – Odkrijte resnico o Bogu: Kaj vam ta odlomek pokaže o Božjem značaju, srcu ali delovanju?",
+         "**D** – Držite se zapovedi: Kaj Bog želi, da storite?",
+         "**Z** – Zgledu sledite: Kateri pozitiven zgled vidite?",
+         "**I** – Izogibajte se grehu: Pred katerimi držami ali dejanji nas odlomek svari? Kaj bi morali priznati?",
+         "**V** – Verjemite obljubam / molite: Katero obljubo Bog daje tukaj? Kako bi lahko molili?"
+        ]
+       },
+       "**Kaj bom storil kot odziv na to, kar mi Bog kaže?** Zapišite preprost, jasen in izvedljiv korak »Jaz bom …« za ta dan."
+      ]
+     },
+     {
+      "h": "Molite in pojdite",
+      "bullets": [
+       "**Gospod, koga mi danes prinašaš v misli?** Molite po imenu za 1–3 ljudi iz svojega oikosa. Prosite Boga za odprta vrata, da jih blagoslovite, jim služite, jih spodbudite ali z njimi delite, kako deluje v vašem življenju."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "groups",
+    "label": "Začetni svetopisemski sklop",
+    "heading_html": "Začnimo <em>z Jezusom.</em>",
+    "lead": "Ti odlomki vam bodo pomagali vzpostaviti reden ritem preživljanja časa z Bogom, ob tem pa boste odkrivali Jezusov značaj in se učili hoditi za njim. Vsak dan preberite en odlomek in sledite korakom Časa z Bogom. Vzemite si čas, da prisluhnete, se odzovete in to, kar vam govori, prenesete v svoje vsakdanje življenje. Pri enem odlomku se lahko ustavite tudi več dni.",
+    "groups": [
+     {
+      "h": "Spoznavanje Jezusa",
+      "items": [
+       {
+        "t": "Jezus nas vabi, naj hodimo za njim",
+        "ref": "Luka 5,1–11"
+       },
+       {
+        "t": "Jezus sprejema grešnike",
+        "ref": "Luka 5,27–32"
+       },
+       {
+        "t": "Jezus odpušča in obnavlja",
+        "ref": "Luka 7,36–50"
+       },
+       {
+        "t": "Oče nas sprejme domov",
+        "ref": "Luka 15,11–24"
+       }
+      ]
+     },
+     {
+      "h": "Učenje prebivanja",
+      "items": [
+       {
+        "t": "Poslušanje Jezusa",
+        "ref": "Luka 10,38–42"
+       },
+       {
+        "t": "Učenje molitve",
+        "ref": "Matej 6,5–15"
+       },
+       {
+        "t": "Zaupanje v Očetovo skrb",
+        "ref": "Matej 6,25–34"
+       },
+       {
+        "t": "Prebivanje v Jezusovi ljubezni",
+        "ref": "Janez 15,1–17"
+       }
+      ]
+     },
+     {
+      "h": "Hoja po njegovi poti",
+      "items": [
+       {
+        "t": "Poslušanje in uresničevanje",
+        "ref": "Luka 6,43–49"
+       },
+       {
+        "t": "Ljubezen do bližnjega",
+        "ref": "Luka 10,25–37"
+       },
+       {
+        "t": "Služenje po Jezusovem zgledu",
+        "ref": "Janez 13,1–17"
+       },
+       {
+        "t": "Pripovedovanje o tem, kar je Jezus storil",
+        "ref": "Marko 5,1–20"
+       }
+      ]
+     },
+     {
+      "h": "Njegova smrt in vstajenje",
+      "items": [
+       {
+        "t": "Jezus daje svoje življenje",
+        "ref": "Luka 23,32–49"
+       },
+       {
+        "t": "Jezus je vstal",
+        "ref": "Luka 24,1–12"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "paper": true,
+    "label": "Nadaljujte",
+    "text": "Ko končate ta sklop, začnite brati Evangelij po Marku, po en kratek odlomek naenkrat. Sledite odstavkom ali razdelkom v svojem Svetem pismu in nadaljujte v istem ritmu: preberite, odzovite se na to, kar vam Bog želi povedati, in se o tem pogovorite z njim v molitvi."
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Time with God",
+  "title_html": "Time with <em>God</em>",
+  "desc": "A simple rhythm for 15–30 minutes with God: be still, read the passage, respond and pray. Includes a starting set of passages.",
+  "og_desc": "A simple daily rhythm of Scripture, prayer and obedience.",
+  "kicker": "Tool · Abide",
+  "category": "Abide",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Time With God is a simple way to build a daily rhythm of reading Scripture, praying, responding in obedience, and living on mission. The goal is not only to ask, “What did I learn?” but also, “What is God saying to me, and who is He leading me toward today?”",
+     "Choose a short Bible passage, working through a Gospel or another book of the Bible a passage at a time."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "The rhythm",
+    "heading_html": "15–30 minutes <em>with God.</em>",
+    "lead": "Use this simple rhythm to spend 15–30 minutes with God:",
+    "items": [
+     {
+      "h": "Be still",
+      "bullets": [
+       "Quiet your mind before God. Ask Him to open your heart and help you listen.",
+       "What do You want to show me in this passage today?"
+      ]
+     },
+     {
+      "h": "Read the passage",
+      "bullets": [
+       "Read the passage twice, out loud if possible. Read slowly, and do not be discouraged if you do not understand every detail right away.",
+       "**What does the passage say?** Summarize it in your own words.",
+       {
+        "t": "**What does the passage mean?** Ask questions like:",
+        "sub": [
+         "What does it teach about God?",
+         "What does it teach about people?",
+         "What stands out to you?",
+         "What do you like or what don't you like?"
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Respond",
+      "bullets": [
+       {
+        "t": "**SPECK** can help you reflect on the passage and discern how God may be calling you to respond in obedience.",
+        "sub": [
+         "**S** — Sins to avoid: What attitudes or actions does this passage warn against? What may need to be confessed?",
+         "**P** — Promises to claim / Prayers to pray: What promise does God give here? What prayer could you pray?",
+         "**E** — Examples to follow: What positive example do you see?",
+         "**C** — Commands to obey: What is God asking you to do?",
+         "**K** — Knowledge about God: What does this passage show you about God's character, heart, or ways?"
+        ]
+       },
+       "**What will I do in response to what God is showing me?** Write a simple, clear, and realistic “I will” step for that day."
+      ]
+     },
+     {
+      "h": "Pray and go",
+      "bullets": [
+       "**Lord, who are You bringing to mind today?** Pray for 1–3 people by name from your oikos. Ask God for an open door to bless, serve, encourage, or share with them how He is at work in your life."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "groups",
+    "label": "Starting Scripture set",
+    "heading_html": "Beginning <em>with Jesus.</em>",
+    "lead": "These passages will help you begin a regular rhythm of spending time with God while discovering Jesus' character and learning to follow Him. Read one passage each day using the Time With God rhythm. Take time to listen, respond, and put what you discover into practice. You can spend more than one day with a passage.",
+    "groups": [
+     {
+      "h": "Knowing Jesus",
+      "items": [
+       {
+        "t": "Jesus Invites Us to Follow",
+        "ref": "Luke 5:1–11"
+       },
+       {
+        "t": "Jesus Welcomes Sinners",
+        "ref": "Luke 5:27–32"
+       },
+       {
+        "t": "Jesus Forgives and Restores",
+        "ref": "Luke 7:36–50"
+       },
+       {
+        "t": "The Father Welcomes Us Home",
+        "ref": "Luke 15:11–24"
+       }
+      ]
+     },
+     {
+      "h": "Learning to Abide",
+      "items": [
+       {
+        "t": "Listening to Jesus",
+        "ref": "Luke 10:38–42"
+       },
+       {
+        "t": "Learning to Pray",
+        "ref": "Matthew 6:5–15"
+       },
+       {
+        "t": "Trusting the Father's Care",
+        "ref": "Matthew 6:25–34"
+       },
+       {
+        "t": "Abiding in Jesus' Love",
+        "ref": "John 15:1–17"
+       }
+      ]
+     },
+     {
+      "h": "Following His Way",
+      "items": [
+       {
+        "t": "Hearing and Doing",
+        "ref": "Luke 6:43–49"
+       },
+       {
+        "t": "Loving Our Neighbor",
+        "ref": "Luke 10:25–37"
+       },
+       {
+        "t": "Serving Like Jesus",
+        "ref": "John 13:1–17"
+       },
+       {
+        "t": "Sharing What Jesus Has Done",
+        "ref": "Mark 5:1–20"
+       }
+      ]
+     },
+     {
+      "h": "His Death and Resurrection",
+      "items": [
+       {
+        "t": "Jesus Gives His Life",
+        "ref": "Luke 23:32–49"
+       },
+       {
+        "t": "Jesus Is Risen",
+        "ref": "Luke 24:1–12"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "paper": true,
+    "label": "Keep going",
+    "text": "After completing this set, begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer."
+   }
+  ]
+ }
+}

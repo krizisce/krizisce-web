@@ -3,8 +3,9 @@
 Usage (repo root):  python3 scripts/build_tool.py            # all tools
                     python3 scripts/build_tool.py pet-sluzb  # one tool
 Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
-Every text element gets a data-key so it can later be matched to a Google Sheet row."""
-import sys, json, re, html, pathlib
+Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
+so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
+import sys, json, re, html, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -12,41 +13,104 @@ esc = html.escape
 
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
-            download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", page="stran", priv="Zasebnost",
-            credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije.",
-            site="Križišče"),
+            download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
+            credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
-            download="Download PDF", print="Print this page", lang_name="English", page="page", priv="Privacy",
-            credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.",
-            site="Križišče"),
+            download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
+            credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
+KZ = '<i class="kz-s kz-s-orange" aria-hidden="true"></i>'
 
 def rich(t):  # **bold** only; everything else escaped
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
     return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % tool["pdf"][lang]
-def pdf_kb(tool, lang):
+def pdf_info(tool, lang):
     p = ROOT / "public" / pdf_url(tool, lang).lstrip("/")
-    return "%d KB" % round(p.stat().st_size / 1024)
+    kb = "%d KB" % round(p.stat().st_size / 1024)
+    try:
+        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout).group(1))
+    except Exception:
+        n = 1
+    return n, kb
+def pages_word(n, lang):
+    if lang == "sl": return "%d %s" % (n, "stran" if n == 1 else "strani")
+    return "%d %s" % (n, "page" if n == 1 else "pages")
+
+# ---------- blocks ----------
+def head(b, key):
+    out = '<div class="head">'
+    if b.get("label"): out += '<span class="label">%s%s</span>' % (KZ, esc(b["label"]))
+    if b.get("heading_html"): out += '<h2 data-key="%s-h">%s</h2>' % (key, b["heading_html"])
+    if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
+    return out + "</div>"
+def section(b, inner, cls=""):
+    c = (cls + (" paper" if b.get("paper") else "")).strip()
+    return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
+
+def li_html(item, key):
+    if isinstance(item, str): return "<li data-key=\"%s\">%s</li>" % (key, rich(item))
+    sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
+    return '<li data-key="%s">%s%s</li>' % (key, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+
+def b_text(b, k):
+    return section(b, "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1)), "intro")
+def b_triplet(b, k):
+    items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
+    return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
+def b_cards(b, k):
+    items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
+                    % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))
+    return section(b, head(b, k) + '<ol class="voices">%s</ol>' % items)
+def b_steps(b, k):
+    out = []
+    for i, s in enumerate(b["items"], 1):
+        body = ""
+        if s.get("t"): body += '<p data-key="%s.%d">%s</p>' % (k, i, rich(s["t"]))
+        if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
+        if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
+        out.append('<li class="step"><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (i, k, i, rich(s["h"]), body))
+    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
+def b_list(b, k):
+    return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
+def b_groups(b, k):
+    gs = []
+    for gi, g in enumerate(b["groups"], 1):
+        rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
+        gs.append('<div class="group"><h3 data-key="%s.%d-h">%s</h3><ul style="list-style:none;margin:0;padding:0">%s</ul></div>' % (k, gi, esc(g["h"]), rows))
+    return section(b, head(b, k) + '<div class="groups">%s</div>' % "".join(gs))
+def b_chips(b, k):
+    return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
+def b_questions(b, k):
+    qs = b["items"]
+    qli = "".join('<li%s data-key="%s.%d">%s</li>' % (' class="wide"' if (b.get("wide_last") and i == len(qs)) else "", k, i, rich(q)) for i, q in enumerate(qs, 1))
+    nxt = ""
+    if b.get("next"):
+        nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
+    return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
+def b_callout(b, k):
+    return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
-    sl_url, en_url = url(tool, "sl"), url(tool, "en")
+    sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
+    en_url = url(tool, "en") if "en" in tool else "/viri/en/"
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
               % (sl_url, ' aria-current="page"' if lang == "sl" else "", en_url, ' aria-current="page"' if lang == "en" else ""))
-    page = "1 " + u["page"]
-    truths = "".join('<li><b data-key="t%d-h">%s</b><span data-key="t%d">%s</span></li>' % (i, esc(x["h"]), i, esc(x["t"])) for i, x in enumerate(c["truths"]["items"], 1))
-    voices = "".join(
-        '<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="v%d">%s</p><p class="finger" data-key="v%df">%s</p></div></li>'
-        % (i, esc(v["name"]), esc(v["sub"]), i, esc(v["text"]), i, esc(v["note"])) for i, v in enumerate(c["voices"]["items"], 1))
-    qs = c["reflect"]["questions"]
-    qli = "".join('<li%s data-key="q%d">%s</li>' % (' class="wide"' if i == len(qs) else "", i, esc(q)) for i, q in enumerate(qs, 1))
-    intro = "".join('<p data-key="intro%d">%s</p>' % (i, rich(t)) for i, t in enumerate(c["intro"], 1))
+    alt = "".join('<link rel="alternate" hreflang="%s" href="https://krizisce.com%s">\n' % (l, url(tool, l)) for l in ("sl", "en") if l in tool)
+    n, kb = pdf_info(tool, lang)
+    meta = "%s · %s · PDF %s" % (u["lang_name"], pages_word(n, lang), kb)
+    if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
+    verse = ""
+    if c.get("verse"):
+        verse = '<figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
+    body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -63,9 +127,7 @@ def build(tool, lang):
 <meta property="og:description" content="{esc(c['og_desc'])}">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="{u['locale']}">
-<link rel="alternate" hreflang="sl" href="https://krizisce.com{sl_url}">
-<link rel="alternate" hreflang="en" href="https://krizisce.com{en_url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{alt}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <style>
@@ -85,62 +147,18 @@ def build(tool, lang):
   <section class="hero">
     <div class="wrap">
       <p class="crumb"><a href="{u['index']}">{esc(u['index_name'])}</a> &nbsp;/&nbsp; {esc(c['category'])}</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(c['kicker'])}</span>
+      <span class="label">{KZ}{esc(c['kicker'])}</span>
       <h1 data-key="title">{c['title_html']}</h1>
       <div class="ctas">
         <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(u['download'])}</a>
         <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
       </div>
-      <p class="meta">{esc(u['lang_name'])} · {page} · PDF {pdf_kb(tool, lang)}</p>
-
-      <figure class="verse">
-        <blockquote><p data-key="verse">{esc(c['verse']['text'])}</p></blockquote>
-        <figcaption>{esc(c['verse']['ref'])}</figcaption>
-      </figure>
+      <p class="meta">{meta}</p>
+      {verse}
     </div>
   </section>
 
-  <section class="intro">
-    <div class="wrap">
-      {intro}
-    </div>
-  </section>
-
-  <section class="paper">
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(c['truths']['label'])}</span>
-        <h2 data-key="truths-h">{c['truths']['heading_html']}</h2>
-      </div>
-      <ul class="truths">{truths}</ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(c['voices']['label'])}</span>
-        <h2 data-key="voices-h">{c['voices']['heading_html']}</h2>
-        <p data-key="voices-p">{esc(c['voices']['lead'])}</p>
-      </div>
-      <ol class="voices">{voices}</ol>
-    </div>
-  </section>
-
-  <section class="paper">
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(c['reflect']['label'])}</span>
-        <h2 data-key="disc-h">{c['reflect']['heading_html']}</h2>
-        <p data-key="disc-p">{esc(c['reflect']['lead'])}</p>
-      </div>
-      <ol class="qs">{qli}</ol>
-      <div class="next">
-        <small>{esc(c['reflect']['next_label'])}</small>
-        <span data-key="next">{esc(c['reflect']['next'])}</span>
-      </div>
-    </div>
-  </section>
+  {body}
 
   <section class="more">
     <div class="wrap">
@@ -165,8 +183,8 @@ def main():
     for i in ids:
         tool = json.load(open(ROOT / "content/tools" / (i + ".json"), encoding="utf-8"))
         for lang in ("sl", "en"):
-            out = ROOT / "public" / url(tool, lang).lstrip("/")
-            out = out.with_suffix(".html")
+            if lang not in tool: continue
+            out = (ROOT / "public" / url(tool, lang).lstrip("/")).with_suffix(".html")
             out.write_text(build(tool, lang), encoding="utf-8")
             print("wrote", out.relative_to(ROOT))
 main()
