@@ -203,7 +203,8 @@
    "ring": null,
    "kind": null,
    "notes": "English page built at /viri/en/fivefold-ministry",
-   "status": "en built"
+   "status": "en built",
+   "url_en": "/viri/en/fivefold-ministry"
   },
   {
    "slug_sl": "zdrave-ekipe",
