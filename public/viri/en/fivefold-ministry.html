@@ -14,6 +14,7 @@
 <meta property="og:description" content="Five voices, one Body. A short tool for discerning your contribution.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="en_US">
+<link rel="alternate" hreflang="en" href="https://krizisce.com/viri/en/fivefold-ministry">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
@@ -50,6 +51,11 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* header */
+.top .lang{display:flex;gap:4px;font:600 13px/1 var(--sans);letter-spacing:.08em}
+.top .lang a{padding:9px 11px;border-radius:999px;text-decoration:none;color:var(--ink-soft)}
+.top .lang a:hover{color:var(--navy)}
+.top .lang a[aria-current="page"]{background:var(--navy);color:var(--ivory)}
+
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px}
 .top img{height:40px;width:auto;display:block}
 .top nav a{font:500 15px/1 var(--sans);text-decoration:none;color:var(--ink-soft)}
@@ -130,6 +136,7 @@ footer a{text-underline-offset:3px}
 <header class="top">
   <div class="wrap">
     <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <nav class="lang" aria-label="Jezik / Language"><a href="/viri/" lang="sl" hreflang="sl">SL</a><a href="/viri/en/" lang="en" hreflang="en" aria-current="page">EN</a></nav>
   </div>
 </header>
 
@@ -137,11 +144,11 @@ footer a{text-underline-offset:3px}
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Leading together</p>
+      <p class="crumb"><a href="/viri/en/">Resources</a> &nbsp;/&nbsp; Leading together</p>
       <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Tool · APEST</span>
       <h1 data-key="title">The Fivefold <em>Ministry</em></h1>
       <div class="ctas">
-        <a class="btn" href="/viri/pdf/fivefold-ministry-en.pdf" download data-pdf="fivefold-ministry-en">
+        <a class="btn" href="/viri/en/pdf/fivefold-ministry.pdf" download data-pdf="fivefold-ministry">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF
         </a>
         <button class="tlink" type="button" onclick="window.print()">Print this page</button>
@@ -257,7 +264,7 @@ footer a{text-underline-offset:3px}
   <!-- MORE -->
   <section class="more">
     <div class="wrap">
-      <a class="btn" href="/viri/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
     </div>
   </section>
 </main>
