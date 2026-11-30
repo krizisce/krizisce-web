@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Fivefold Ministry | Križišče Materials</title>
+<meta name="description" content="Five gifts Jesus gives His Body: apostolic, prophetic, evangelistic, shepherding and teaching. A short tool for discerning your contribution. Read it here or download the PDF.">
+<!-- Hidden proof-of-concept page: not linked from the site, not in the sitemap, kept out of search engines. See the /materials block in _headers. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F9F3E7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Križišče">
+<meta property="og:title" content="The Fivefold Ministry">
+<meta property="og:description" content="Five voices, one Body. A short tool for discerning your contribution.">
+<meta property="og:image" content="https://krizisce.com/og.png">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/shapes.css">
+<style>
+:root{
+  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --red:#D52029; --ochre:#E9A009; --sky:#8FB3D1;
+  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15);
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}p{margin:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1000px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.label .kz-s{width:11px;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
+.btn:hover{background:var(--blue);transform:translateY(-1px)}
+.btn.warm{background:var(--red)}.btn.warm:hover{background:#A9171F}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:var(--ivory)}
+.btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section{padding-block:clamp(40px,5vw,72px)}
+.paper{background:var(--paper)}
+.head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
+.head h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+
+/* header */
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px}
+.top img{height:40px;width:auto;display:block}
+.top nav a{font:500 15px/1 var(--sans);text-decoration:none;color:var(--ink-soft)}
+.top nav a:hover{color:var(--red)}
+@media (max-width:640px){.top .wrap{height:72px}.top img{height:32px}}
+
+/* hero */
+.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
+.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
+.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.crumb a:hover{color:var(--red);border-color:var(--red)}
+.hero h1{font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero .lead{margin-top:20px;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--ink-soft)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+
+/* verse */
+.verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
+.verse blockquote{margin:0;padding:0}
+.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+
+/* intro */
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+.intro p+p{margin-top:16px}
+.intro b{font-weight:600;color:var(--red)}
+
+/* five voices */
+.voices{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.voice{display:grid;grid-template-columns:76px 1fr;gap:6px 22px;background:var(--ivory);border-radius:var(--r);padding:22px 24px 24px;align-items:start}
+.voice .n{font:800 44px/1 var(--display);letter-spacing:-.05em;color:var(--red);grid-row:span 2}
+.voice h3{font-size:clamp(21px,2.2vw,26px);letter-spacing:-.02em}
+.voice h3 small{display:block;margin-top:2px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.voice p{color:var(--ink-soft);font-size:17px;line-height:1.55}
+.voice .finger{margin-top:8px;font:italic 400 17px/1.45 var(--serif);color:var(--navy)}
+@media (max-width:560px){.voice{grid-template-columns:1fr}.voice .n{grid-row:auto;font-size:36px}}
+.hand{margin-top:clamp(20px,3vw,32px);padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink-soft);font-size:16.5px}
+.hand b{color:var(--navy)}
+.paper .hand{background:var(--ivory)}
+
+/* three truths */
+.truths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.truths li{border-top:3px solid var(--red);padding-top:16px}
+.truths b{display:block;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
+.truths span{display:block;margin-top:8px;color:var(--ink-soft);font-size:16.5px;line-height:1.5}
+@media (max-width:760px){.truths{grid-template-columns:1fr}}
+
+/* reflection */
+.qs{list-style:none;margin:0;padding:0;counter-reset:q;border-top:1px solid var(--navy)}
+.qs li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule);font:500 clamp(18px,1.7vw,21px)/1.4 var(--display);letter-spacing:-.01em}
+.qs li::before{content:counter(q);font:800 22px/1.2 var(--display);color:var(--red)}
+.qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
+.next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
+.next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+
+/* download band */
+.dl{text-align:center}
+.dl h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+.dl p{margin:12px auto 0;max-width:30em;color:var(--ink-soft)}
+.dl .ctas{justify-content:center}
+
+footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
+footer .wrap{display:grid;gap:14px}
+footer img{height:30px;width:auto;display:block}
+footer small{font-size:13.5px;line-height:1.5;color:var(--ink-soft);max-width:46em}
+footer a{text-underline-offset:3px}
+
+/* print: print the page or use the PDF */
+@media print{
+  body{background:#fff;font-size:11pt}
+  .top,.ctas,.dl,.crumb,footer img{display:none!important}
+  section{padding-block:14pt}
+  .verse,.next{background:#fff;color:#000;border:1px solid #000}
+  .verse figcaption,.next small{color:#000}
+  .voice,.hand,.paper{background:#fff}
+  .voice,.truths li,.qs li{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumb">Križišče Materials &nbsp;/&nbsp; Leading together</p>
+      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Tool · APEST</span>
+      <h1 data-key="title">The Fivefold <em>Ministry</em></h1>
+      <p class="lead" data-key="lead">Five gifts Jesus gives His Body, so that no one has to carry the harvest alone. Read the tool here, share the link, or download the PDF to print.</p>
+      <div class="ctas">
+        <a class="btn warm" href="/materials/pdf/fivefold-ministry-en.pdf" download data-pdf="fivefold-ministry-en">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF
+        </a>
+        <button class="btn ghost" type="button" id="share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg><span id="sharel">Copy link</span>
+        </button>
+        <button class="btn ghost" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>Print
+        </button>
+      </div>
+      <p class="meta">English · 1 page · PDF <span id="pdfsize">62 KB</span></p>
+
+      <figure class="verse">
+        <blockquote><p data-key="verse">And He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry, for building up the body of Christ, until we all attain to the unity of the faith and of the knowledge of the Son of God, to mature manhood, to the measure of the stature of the fullness of Christ.</p></blockquote>
+        <figcaption>Ephesians 4:11–13 (ESV)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <div class="wrap">
+      <p data-key="intro1">Jesus builds His Church through what is often called the fivefold ministry, or <b>APEST</b>: Apostle, Prophet, Evangelist, Shepherd and Teacher. These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ.</p>
+      <p data-key="intro2">As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything.</p>
+    </div>
+  </section>
+
+  <!-- THREE TRUTHS -->
+  <section class="paper">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>How these voices serve</span>
+        <h2 data-key="truths-h">Five voices strengthen the Body <em>in different ways.</em></h2>
+      </div>
+      <ul class="truths">
+        <li><b data-key="t1-h">All five are needed.</b><span data-key="t1">No one voice is enough on its own.</span></li>
+        <li><b data-key="t2-h">They equip others.</b><span data-key="t2">They are not given so that a few gifted people do all the ministry.</span></li>
+        <li><b data-key="t3-h">They work together.</b><span data-key="t3">Healthy Spiritual Families, Local Teams, and networks need the voices to mature and serve in harmony.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FIVE VOICES -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>The five voices</span>
+        <h2 data-key="voices-h">Use the fingers <em>of your hand.</em></h2>
+        <p data-key="voices-p">A helpful way to remember these five voices is to use the fingers of your hand.</p>
+      </div>
+      <ol class="voices">
+        <li class="voice">
+          <span class="n" aria-hidden="true">1</span>
+          <h3>Apostolic <small>The thumb</small></h3>
+          <div>
+            <p data-key="v1">Opens new ground, builds simple pathways, and helps communities pursue multiplication.</p>
+            <p class="finger" data-key="v1f">Like the thumb, it supports and works with all the others.</p>
+          </div>
+        </li>
+        <li class="voice">
+          <span class="n" aria-hidden="true">2</span>
+          <h3>Prophetic <small>The index finger</small></h3>
+          <div>
+            <p data-key="v2">Helps people hear God, stay aligned with His heart, and respond to His direction.</p>
+            <p class="finger" data-key="v2f">Like the index finger, it points and brings alignment.</p>
+          </div>
+        </li>
+        <li class="voice">
+          <span class="n" aria-hidden="true">3</span>
+          <h3>Evangelistic <small>The middle finger</small></h3>
+          <div>
+            <p data-key="v3">Builds bridges, shares the gospel naturally, and helps new people move toward Jesus.</p>
+            <p class="finger" data-key="v3f">Like the middle finger, it reaches farthest.</p>
+          </div>
+        </li>
+        <li class="voice">
+          <span class="n" aria-hidden="true">4</span>
+          <h3>Shepherding <small>The ring finger</small></h3>
+          <div>
+            <p data-key="v4">Builds belonging, care, and safety within a Spiritual Family.</p>
+            <p class="finger" data-key="v4f">Like the ring finger, it reflects covenant care and committed relationships.</p>
+          </div>
+        </li>
+        <li class="voice">
+          <span class="n" aria-hidden="true">5</span>
+          <h3>Teaching <small>The little finger</small></h3>
+          <div>
+            <p data-key="v5">Grounds the community in Scripture, clarifies truth, and strengthens healthy foundations.</p>
+            <p class="finger" data-key="v5f">Like the little finger helping clear the ear, the teaching voice helps bring understanding and clarity.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DISCERNING -->
+  <section class="paper">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Reflect</span>
+        <h2 data-key="disc-h">Discerning your <em>contribution.</em></h2>
+        <p data-key="disc-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p>
+      </div>
+      <ol class="qs">
+        <li data-key="q1">What burden do you tend to notice first?</li>
+        <li data-key="q2">What has God put on your heart that you cannot ignore?</li>
+        <li data-key="q3">Where has God consistently used you to bless others and bear fruit?</li>
+        <li data-key="q4">What do trusted followers of Jesus affirm in you?</li>
+        <li data-key="q5">What ministry work are you willing to keep doing, even when costly?</li>
+        <li class="wide" data-key="q6">Which one or two voices seem most evident in your life, and what examples support that?</li>
+      </ol>
+      <div class="next">
+        <small>Your next step</small>
+        <span data-key="next">Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="dl">
+    <div class="wrap">
+      <h2>Take it with you.</h2>
+      <p>A one-page PDF you can print, share or use in your group.</p>
+      <div class="ctas">
+        <a class="btn warm" href="/materials/pdf/fivefold-ministry-en.pdf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <small>Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</small>
+    <small><a href="/zasebnost">Privacy</a></small>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('share'), lab=document.getElementById('sharel');
+  btn.addEventListener('click',function(){
+    var url=location.href.split('#')[0];
+    if(navigator.share){navigator.share({title:document.title,url:url}).catch(function(){});return}
+    function done(){lab.textContent='Link copied';setTimeout(function(){lab.textContent='Copy link'},2200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('Copy this link',url)})}
+    else{prompt('Copy this link',url)}
+  });
+})();
+</script>
+</body>
+</html>
