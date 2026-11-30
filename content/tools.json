@@ -202,9 +202,10 @@
    "movement": "harvest",
    "ring": null,
    "kind": null,
-   "notes": "English page built at /viri/en/fivefold-ministry",
-   "status": "en built",
-   "url_en": "/viri/en/fivefold-ministry"
+   "notes": "Built from content/tools/pet-sluzb.json via scripts/build_tool.py",
+   "status": "built (sl + en)",
+   "url_en": "/viri/en/fivefold-ministry",
+   "url_sl": "/viri/pet-sluzb"
   },
   {
    "slug_sl": "zdrave-ekipe",

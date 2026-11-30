@@ -76,3 +76,5 @@ Ajdovščina, Ankaran, Apače, Beltinci, Benedikt, Bistrica ob Sotli, Bled, Blok
 ## Resources pages (/viri, hidden for now)
 
 `/viri/` (Slovene) and `/viri/en/` (English) are generated from `content/tools.json` (the tool list and which part of the Disciple-Making Pathway each belongs to). After editing that file run `python3 scripts/build_viri.py` and commit the result. Tool pages (e.g. `public/viri/en/fivefold-ministry.html`) are hand-built for now. All of `/viri/*` is noindex (see `public/_headers`) and not linked from the site.
+
+Tool pages: `content/tools/<id>.json` holds the Slovene and English text of one tool. `python3 scripts/build_tool.py <id>` writes both pages (`public/viri/<slug>.html` and `public/viri/en/<slug>.html`) and `python3 scripts/build_viri.py` refreshes the two index pages. Put each tool's PDFs in `public/viri/pdf/` (SL) and `public/viri/en/pdf/` (EN).
