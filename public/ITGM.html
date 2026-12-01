@@ -112,7 +112,11 @@ section{padding-block:clamp(48px,6vw,88px)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:2px 14px;align-content:start;padding:14px 16px;border-radius:16px;background:var(--paper);transition:background .3s,box-shadow .3s}
 .steps li:not(:has(span)){align-content:center}
 .steps li::before{content:counter(s);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--tc,var(--ivory));font:700 15px var(--display)}
-.steps li b{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
+.steps li b,.steps li button{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
+.cycle-controls{margin-top:12px;text-align:center}
+.steps li.on{box-shadow:inset 0 0 0 2px var(--orange)}
+.steps li button{border:0;background:none;color:inherit;padding:0;text-align:left;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.steps li button:disabled{cursor:default;text-decoration:none}
 .steps li span{color:var(--ink-soft);font-size:15.5px;line-height:1.45}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
@@ -186,7 +190,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .sample{max-width:66ch;margin-top:24px;padding:20px 24px;border-radius:var(--r);background:var(--paper)}
 .cycle-disclosure{margin-top:22px;border:1px solid var(--rule);border-radius:var(--r);padding-inline:18px}
 .cycle-disclosure summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
-.cycle-disclosure .cycle,.cycle-disclosure .tl{margin-block:12px 18px}
+.cycle-disclosure .tl{margin-block:12px 18px}
 .form-link{margin-block:0 12px;font-weight:600}
 .formbox{min-height:0}
 .formbox iframe[hidden],#play-cycle[hidden]{display:none}
@@ -267,20 +271,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p>Najprej bomo odkrivali, kako bi lahko bilo videti naše mesto, če bi v njem vse več ljudi sledilo Jezusu. Nato bomo naredili konkretne korake: molili, gradili odnose, iskali ljudi, ki jih Bog že pripravlja, delali učence, oblikovali nove skupnosti vere in ustanavljali nove ekipe. Ko krog obhodimo, ga začnemo znova, z novimi ljudmi in novimi ekipami.</p>
       </div>
 
-      <ol class="steps" aria-label="Teden za tednom">
-          <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b><span>Sanjajmo o tem, kaj lahko Bog stori po nas, ko stopamo v veri.</span></li>
-          <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b><span>Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</span></li>
-          <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b><span>Zavežimo se, da se pridružimo Bogu pri tem, kar dela okoli nas, in povabimo druge, naj se nam pridružijo.</span></li>
-          <li style="--c:var(--clay);--tc:#fff"><b>Molimo</b><span>Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.</span></li>
-          <li style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b><span>Približajmo se ranjenim in izgubljenim.</span></li>
-          <li style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
-          <li style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b><span>Delajmo učence, ki delajo učence.</span></li>
-          <li style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
-          <li style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Oblikujmo nove ekipe in začnimo znova, drugje.</span></li>
-      </ol>
-      <details class="cycle-disclosure">
-        <summary>Poglej zemljevid</summary>
-        <button class="btn ghost" type="button" id="play-cycle" hidden>Zaženi animacijo</button>
       <figure class="cycle" id="cycle">
         <p class="vision">Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</p>
         <svg class="cloudsvg" viewBox="250 290 2300 1530" role="group" aria-label="Naša pot skozi devet tednov: Zamislimo si drugače. Zbirajmo se, Molimo, Povežimo se, Poiščimo, Delajmo učence. V sredini: Ponovimo.">
@@ -307,7 +297,18 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 </svg>
 
       </figure>
-      </details>
+      <p class="cycle-controls"><button class="btn ghost" type="button" id="play-cycle" hidden>Zaženi animacijo</button></p>
+      <ol class="steps" aria-label="Teden za tednom">
+          <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b><span>Sanjajmo o tem, kaj lahko Bog stori po nas, ko stopamo v veri.</span></li>
+          <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b><span>Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</span></li>
+          <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b><span>Zavežimo se, da se pridružimo Bogu pri tem, kar dela okoli nas, in povabimo druge, naj se nam pridružijo.</span></li>
+          <li style="--c:var(--clay);--tc:#fff"><button type="button" data-i="1" aria-pressed="false" disabled>Molimo</button><span>Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.</span></li>
+          <li style="--c:var(--slate);--tc:#fff"><button type="button" data-i="2" aria-pressed="false" disabled>Povežimo se</button><span>Približajmo se ranjenim in izgubljenim.</span></li>
+          <li style="--c:var(--sage);--tc:#fff"><button type="button" data-i="3" aria-pressed="false" disabled>Poiščimo</button><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
+          <li style="--c:var(--silver);--tc:var(--navy)"><button type="button" data-i="4" aria-pressed="false" disabled>Delajmo učence</button><span>Delajmo učence, ki delajo učence.</span></li>
+          <li style="--c:var(--sage);--tc:#fff"><button type="button" data-i="0" aria-pressed="false" disabled>Zbirajmo se</button><span>Negujmo nove skupnosti vere.</span></li>
+          <li style="--c:var(--grey);--tc:#fff"><button type="button" data-i="5" aria-pressed="false" disabled>Ponovimo</button><span>Oblikujmo nove ekipe in začnimo znova, drugje.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -387,9 +388,9 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   iframe.hidden = false;
 
   const cycle = document.querySelector('#cycle');
-  const disclosure = cycle.closest('details');
   const play = document.querySelector('#play-cycle');
   const nodes = [...cycle.querySelectorAll('.node')];
+  const weekButtons = [...document.querySelectorAll('.steps button')];
   const captions = [...cycle.querySelectorAll('.capg')];
   const order = [1, 2, 3, 4, 0, 5];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -401,6 +402,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     cycle.classList.add('running');
     for (const element of [...nodes, ...captions]) {
       element.classList.toggle('on', Number(element.dataset.i) === index);
+    }
+    for (const button of weekButtons) {
+      const selected = Number(button.dataset.i) === index;
+      button.setAttribute('aria-pressed', String(selected));
+      button.closest('li').classList.toggle('on', selected);
+    }
+    for (const node of nodes) {
+      node.setAttribute('aria-pressed', String(Number(node.dataset.i) === index));
     }
   }
 
@@ -419,11 +428,19 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     if (motion.matches) stop();
   }
 
+  function pickStep(element) {
+    stop();
+    select(Number(element.dataset.i));
+  }
+
+  for (const button of weekButtons) {
+    button.disabled = false;
+    button.addEventListener('click', () => pickStep(button));
+  }
+
   for (const node of nodes) {
-    const pick = () => {
-      stop();
-      select(Number(node.dataset.i));
-    };
+    node.setAttribute('aria-pressed', 'false');
+    const pick = () => pickStep(node);
     node.addEventListener('click', pick);
     node.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
@@ -441,9 +458,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     next();
     timer = setInterval(next, 2800);
     play.textContent = 'Ustavi animacijo';
-  });
-  disclosure.addEventListener('toggle', () => {
-    if (!disclosure.open) stop();
   });
   motion.addEventListener('change', syncMotion);
   syncMotion();
