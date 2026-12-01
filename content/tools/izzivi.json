@@ -455,9 +455,9 @@
         "resources": [
          {
           "title": "Time with God",
-          "desc": "A simple rhythm for 15–30 minutes with God: be still, read the passage, respond and pray. Includes a starting set of passages.",
-          "href": "/viri/en/time-with-god",
-          "label": "Open the Time with God guide"
+          "desc": "Read a passage, pray in response, and choose one thing to put into practice.",
+          "href": "/viri/en/disciple-making-pathway#time-with-god",
+          "label": "Try a short rhythm for listening and responding to God"
          },
          {
           "title": "Holy Spirit & Listening",
@@ -585,9 +585,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow",
-          "label": "Explore ways to share your faith"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
+          "label": "Practice sharing a short story about Jesus"
          }
         ],
         "action": "Invite a friend to do something you both enjoy. Ask how they are doing and make time to listen.",
@@ -599,9 +599,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow",
-          "label": "Explore ways to share your faith"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
+          "label": "Practice sharing a short story about Jesus"
          }
         ],
         "action": "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share briefly and give them room to respond.",
@@ -613,9 +613,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow",
-          "label": "Explore ways to share your faith"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
+          "label": "Practice sharing a short story about Jesus"
          }
         ],
         "action": "Finish the sentence “Recently, Jesus helped me…” in your own words. Think of one person you could share it with if it fits the conversation.",
@@ -627,9 +627,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow",
-          "label": "Explore ways to share your faith"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#offer-to-pray",
+          "label": "Learn how to offer prayer in the moment"
          }
         ],
         "action": "When a friend shares a need, ask, “Would you like me to pray with you right now?” If they say yes, keep your prayer brief and specific.",
@@ -641,9 +641,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow",
-          "label": "Explore ways to share your faith"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#offer-to-pray",
+          "label": "Learn how to offer prayer in the moment"
          }
         ],
         "action": "When you pray with a friend, invite them to tell Jesus in their own words what they are hoping for or wondering about.",
@@ -744,9 +744,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root",
-          "label": "Explore ways to read Scripture together"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#invite-to-read-scripture",
+          "label": "Practice inviting someone to read Scripture together"
          }
         ],
         "action": "Ask, “Would you like to explore a Bible story about that together? Who else might be interested?” If they say yes, agree on a time.",
@@ -772,9 +772,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root",
-          "label": "Explore ways to read Scripture together"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#invite-to-read-scripture",
+          "label": "Practice inviting someone to read Scripture together"
          }
         ],
         "action": "Ask your friend if they’d like to explore a story with you and someone they already know.",
@@ -820,9 +820,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root",
-          "label": "Explore ways to read Scripture together"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#choose-an-i-will-step",
+          "label": "Help your group choose an “I will” step"
          }
         ],
         "action": "Before you finish, ask everyone to name one thing they will do this week in response to the passage. Make time to check in next time.",
@@ -841,9 +841,9 @@
         "resources": [
          {
           "title": "Disciple-Making Pathway",
-          "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#grow",
-          "label": "Explore ways to grow as a spiritual family"
+          "desc": "A short practice from the Disciple-Making Pathway.",
+          "href": "/viri/en/disciple-making-pathway#care-as-a-group",
+          "label": "Practice care beyond your gathering"
          }
         ],
         "action": "Invite someone from the group to share a meal this week and ask how you can support each other.",

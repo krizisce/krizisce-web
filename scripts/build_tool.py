@@ -195,6 +195,21 @@ def overview_nav(groups, label):
     return f'<div class="wrap"><nav class="overview-nav" aria-label="{esc(label)}">{links}</nav></div>'
 
 
+def pathway_skill(skill):
+    anchor = esc(skill["id"])
+    steps = "".join(f'<li>{esc(step)}</li>' for step in skill["steps"])
+    guide = overview_links([skill["guide"]]) if skill.get("guide") else ""
+    return (f'<article class="pathway-skill" aria-labelledby="{anchor}">'
+            f'<h3 id="{anchor}" tabindex="-1">{esc(skill["title"])}</h3>'
+            f'<p>{esc(skill["when"])}</p><ol>{steps}</ol>'
+            f'<div class="pathway-skill-links">{guide}'
+            '<a href="#pathway-overview">See the full pathway</a>'
+            f'<button type="button" class="tlink pathway-copy" data-anchor="{anchor}" '
+            f'aria-label="Copy link to {esc(skill["title"])}" hidden>Copy link</button></div>'
+            '<input class="pathway-copy-url" aria-label="Link to this skill" readonly hidden>'
+            '<p class="pathway-copy-status" role="status"></p></article>')
+
+
 def b_pathway_overview(b, k):
     from build_viri import SL, EN, diagram
 
@@ -203,6 +218,22 @@ def b_pathway_overview(b, k):
     ids = {group["id"] for group in groups}
     art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
                  lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
+    if "map_context" in b:
+        context = "".join(f'<p>{rich(p)}</p>' for p in b["map_context"])
+        content = (f'<div id="pathway-overview" tabindex="-1">{overview_nav(groups, b["nav_label"])}</div>'
+                   '<div class="wrap pathway-map"><details><summary>See how the movements fit together</summary>'
+                   f'<div class="overview-diagram">{art}</div><div class="pathway-context">{context}</div>'
+                   '</details></div>')
+        for i, group in enumerate(groups, 1):
+            heading = head(dict(heading_html=esc(group["title"])), f"{k}-group-{i}")
+            skills = "".join(pathway_skill(skill) for skill in group["skills"])
+            links = overview_links(group["tools"])
+            background = "".join(f'<p>{rich(p)}</p>' for p in group["paragraphs"])
+            content += (f'<section class="overview-section pathway-movement" id="{esc(group["id"])}">'
+                        f'<div class="wrap">{heading}<p class="pathway-movement-lead">{esc(group["summary"])}</p>'
+                        f'{skills}<details class="pathway-resources"><summary>More resources for this movement</summary>'
+                        f'{background}<div class="overview-tools">{links}</div></details></div></section>')
+        return content + '<script src="/viri/pathway-skills.js" defer></script>'
     content = section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
     for i, group in enumerate(groups, 1):
         key = f"{k}-group-{i}"
@@ -310,6 +341,13 @@ def build(tool, lang):
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
         print_section = ('  <section class="finder-print"><div class="wrap">\n'
+                         + print_controls + '  </div></section>\n')
+    if c.get("pathway_lead"):
+        css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
+        page_class = ' class="pathway-skills"'
+        hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
+        hero_kicker = ""
+        print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
     return f"""<!doctype html>
 <html lang="{lang}">

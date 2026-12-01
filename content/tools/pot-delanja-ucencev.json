@@ -160,19 +160,11 @@
  "en": {
   "title_plain": "The Disciple-Making Pathway",
   "title_html": "The Disciple-Making <em>Pathway</em>",
-  "desc": "Explore the five movements of the Disciple-Making Pathway and the tools that support them.",
-  "og_desc": "Explore the five movements of the Disciple-Making Pathway and the tools that support them.",
+  "desc": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today.",
+  "og_desc": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today.",
   "category": "Start here",
   "kicker": "Start here",
   "blocks": [
-   {
-    "type": "text",
-    "paragraphs": [
-     "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to \"come and see,\" challenged them to \"follow me,\" called them to \"repent and believe,\" formed them to become \"fishers of men,\" and sent them to \"go and bear fruit.\" In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God's Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.",
-     "These five movements give us a simple map—not a rigid sequence—for the disciple-making lifestyle. People grow at different speeds, and the movements overlap. Like a trellis in a vineyard, the pathway supports growth; it is not the fruit and should never become the focus. We continue practicing all five movements as we mature.",
-     "The pathway helps us recognize how people are responding to Jesus and discern a faithful next step toward deeper trust, surrender, obedience, mission, and fruitfulness. It becomes real through ordinary choices: making time to pray, offering care, opening Scripture, obeying what Jesus shows us, and helping someone else do the same. We learn together, and the life we receive becomes a life we can pass on."
-    ]
-   },
    {
     "type": "pathway_overview",
     "lang": "en",
@@ -195,6 +187,24 @@
        {
         "title": "Transformational Prayer",
         "href": "/viri/en/transformational-prayer"
+       }
+      ],
+      "topic": "Make time with God",
+      "summary": "Receiving the Father’s love and depending on the Holy Spirit shapes every part of making disciples.",
+      "skills": [
+       {
+        "id": "time-with-god",
+        "title": "Make time to listen and respond to God",
+        "when": "Try this when you want to make space for God in an ordinary day.",
+        "steps": [
+         "Set aside a few minutes today and read a short Bible passage slowly.",
+         "Ask, “What do I notice about God here?”",
+         "Pray in response and choose one thing to put into practice."
+        ],
+        "guide": {
+         "title": "Open the Time with God guide",
+         "href": "/viri/en/time-with-god"
+        }
        }
       ]
      },
@@ -225,6 +235,30 @@
         "title": "Prayer Calendar",
         "href": "/viri/en/prayer-calendar"
        }
+      ],
+      "topic": "Care for and talk with friends",
+      "summary": "Everyday relationships give us room to show care and share how we’ve experienced Jesus.",
+      "skills": [
+       {
+        "id": "share-a-short-story",
+        "title": "Share a short story about Jesus",
+        "when": "Try this when you want to talk about Jesus naturally in a conversation with a friend.",
+        "steps": [
+         "Think of one specific way Jesus has helped you recently.",
+         "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share it in a sentence or two.",
+         "Pause and give them room to respond. Let their response guide what you do next."
+        ]
+       },
+       {
+        "id": "offer-to-pray",
+        "title": "Offer to pray with a friend",
+        "when": "Try this when a friend tells you about something difficult or asks for support.",
+        "steps": [
+         "Listen to what they’re going through. Ask, “Would you like me to pray with you right now?”",
+         "If they say yes, pray briefly for the need they shared. Give them room to pray in their own words if they’d like.",
+         "Check in later to see how they’re doing."
+        ]
+       }
       ]
      },
      {
@@ -245,6 +279,38 @@
        {
         "title": "3 Circles",
         "href": "/viri/en/3-circles"
+       }
+      ],
+      "topic": "Explore Scripture together",
+      "summary": "Opening Scripture together gives people space to discover Jesus and respond to what they read.",
+      "skills": [
+       {
+        "id": "invite-to-read-scripture",
+        "title": "Invite someone to read Scripture together",
+        "when": "Try this when a friend is open to talking about faith or brings up a question a Bible story speaks to.",
+        "steps": [
+         "Ask, “Would you like to read a short Bible story together this week?”",
+         "If they’re interested, ask who else they’d like to invite and agree on a time and place.",
+         "Choose a short passage and use the guide below to prepare."
+        ],
+        "guide": {
+         "title": "Open the Discovery Bible Study guide",
+         "href": "/viri/en/discovery-bible-study"
+        }
+       },
+       {
+        "id": "choose-an-i-will-step",
+        "title": "Turn a Bible discussion into one action",
+        "when": "Try this when your group has good conversations and wants to put Scripture into practice during the week.",
+        "steps": [
+         "Before you finish, ask, “What’s one thing you’ll do this week in response to what we read?”",
+         "Invite each person to name a specific “I will” step.",
+         "Make time to check in next time. Ask how it went and what helped."
+        ],
+        "guide": {
+         "title": "Use the Discovery Bible Study bookmark",
+         "href": "/viri/en/dbs-bookmark"
+        }
        }
       ]
      },
@@ -271,6 +337,23 @@
         "title": "Mentor Coaching",
         "href": "/viri/en/mentor-coaching"
        }
+      ],
+      "topic": "Share life as a spiritual family",
+      "summary": "Spiritual families worship, care for one another, and live on mission together beyond their gatherings.",
+      "skills": [
+       {
+        "id": "care-as-a-group",
+        "title": "Practice care beyond your gathering",
+        "when": "Try this when your group meets regularly and wants to share more of everyday life.",
+        "steps": [
+         "Ask at your next gathering, “What’s one practical way we could support someone this week?”",
+         "Agree on one concrete action, such as sharing a meal or helping with an errand. Check with the person about what would help."
+        ],
+        "guide": {
+         "title": "Open the Family Table guide",
+         "href": "/viri/en/family-table"
+        }
+       }
       ]
      },
      {
@@ -292,18 +375,37 @@
         "title": "Rest & Renewal",
         "href": "/viri/en/rest-and-renewal"
        }
+      ],
+      "topic": "Help someone else lead",
+      "summary": "As others learn to lead, they can help new groups grow in their own circles of relationships.",
+      "skills": [
+       {
+        "id": "help-someone-lead",
+        "title": "Help someone else lead",
+        "when": "Try this when you’re carrying most of the responsibility for your group or someone is ready to try leading.",
+        "steps": [
+         "Invite someone to lead one part of your next gathering.",
+         "Practice it together beforehand, then give them room to lead.",
+         "Ask how it went and what support would help them take another step."
+        ],
+        "guide": {
+         "title": "Explore how to model, assist, watch, and leave",
+         "href": "/viri/en/freedom-prayer-and-mawl"
+        }
+       }
       ]
      }
     ],
     "related_href": "/viri/en/leadership-pathway",
-    "nav_label": "Disciple-Making Pathway"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "nav_label": "Where would you like to start?",
+    "map_context": [
+     "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to \"come and see,\" challenged them to \"follow me,\" called them to \"repent and believe,\" formed them to become \"fishers of men,\" and sent them to \"go and bear fruit.\" In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God's Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.",
+     "These five movements give us a simple map—not a rigid sequence—for the disciple-making lifestyle. People grow at different speeds, and the movements overlap. Like a trellis in a vineyard, the pathway supports growth; it is not the fruit and should never become the focus. We continue practicing all five movements as we mature.",
+     "The pathway helps us recognize how people are responding to Jesus and discern a faithful next step toward deeper trust, surrender, obedience, mission, and fruitfulness. It becomes real through ordinary choices: making time to pray, offering care, opening Scripture, obeying what Jesus shows us, and helping someone else do the same. We learn together, and the life we receive becomes a life we can pass on.",
      "This is the heart of the Disciple-Making Lifestyle: ordinary followers of Jesus living His way in everyday life so the people around them can encounter Him where they are. As people are reconciled to God and learn to live His way together, we join Him in seeing His Kingdom come near—person by person, household by household, and community by community."
     ]
    }
-  ]
+  ],
+  "pathway_lead": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today."
  }
 }
