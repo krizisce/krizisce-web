@@ -58,7 +58,8 @@ def li_html(item, key):
     return '<li data-key="%s">%s%s</li>' % (key, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
 
 def b_text(b, k):
-    return section(b, "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1)), "intro")
+    paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
+    return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
 def b_triplet(b, k):
     items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
     return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
@@ -111,7 +112,8 @@ def b_municipalities(b, k):
 def b_dbs(b, k):
     stages = b["stages"]
     links = [(f"{k}-stage-{i}", stage["title"]) for i, stage in enumerate(stages, 1)]
-    links.append((f"{k}-passages", b["passages_title"]))
+    if b.get("passages"):
+        links.append((f"{k}-passages", b["passages_title"]))
     jumps = "".join(f'<a href="#{target}" data-key="{k}-nav-{i}">{esc(label)}</a>'
                     for i, (target, label) in enumerate(links, 1))
     if b.get("related"):
@@ -135,13 +137,17 @@ def b_dbs(b, k):
                 intro = f'<p data-key="{k}-notes-intro">{rich(b["notes_intro"])}</p>'
             notes = (f'<details class="dbs-notes"><summary data-key="{key}-summary">'
                      f'{esc(b["notes_title"])}</summary>{intro}<dl>{entries}</dl></details>')
+        lead = f'<p class="dbs-context" data-key="{key}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
+        closing = f'<p class="dbs-context" data-key="{key}-closing">{rich(stage["closing"])}</p>' if stage.get("closing") else ""
         out.append(f'<section class="dbs-stage" id="{key}"><div class="wrap"><div class="dbs-card">'
                    f'<h2 data-key="{key}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
-                   f'<ol class="dbs-prompts">{prompts}</ol>{notes}</div></div></section>')
-    out.append(b_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{k}-tips"))
-    passages = b_groups(dict(heading_html=esc(b["passages_title"]), lead=b.get("passages_intro"),
-                             groups=b["passages"]), f"{k}-sets")
-    out.append(f'<div id="{k}-passages" class="dbs-passages">{passages}</div>')
+                   f'{lead}<ol class="dbs-prompts">{prompts}</ol>{closing}{notes}</div></div></section>')
+    if b.get("tips"):
+        out.append(b_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{k}-tips"))
+    if b.get("passages"):
+        passages = b_groups(dict(heading_html=esc(b["passages_title"]), lead=b.get("passages_intro"),
+                                 groups=b["passages"]), f"{k}-sets")
+        out.append(f'<div id="{k}-passages" class="dbs-passages">{passages}</div>')
     if b.get("group_tips"):
         out.append(b_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"]),
                           f"{k}-group-tips"))
@@ -177,6 +183,9 @@ def build(tool, lang):
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
+    if any(stage.get("lead") or stage.get("closing")
+           for block in c["blocks"] for stage in block.get("stages", [])):
+        css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
     body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     return f"""<!doctype html>
 <html lang="{lang}">
