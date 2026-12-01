@@ -134,8 +134,10 @@
    "movement": "root",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/odkrivanje-svetega-pisma.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/odkrivanje-svetega-pisma",
+   "url_en": "/viri/en/discovery-bible-study"
   },
   {
    "slug_sl": "dbs-zaznamek",

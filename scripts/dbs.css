@@ -1,0 +1,31 @@
+
+/* Discovery Bible Study and its bookmark */
+.dbs-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.dbs-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--rule);border-radius:999px;color:var(--navy);font:600 15px/1.25 var(--sans);text-decoration:none}
+.dbs-nav a:hover,.dbs-nav a:focus-visible{border-color:var(--navy);background:var(--paper)}
+.dbs-stage{padding-block:12px;scroll-margin-top:16px}
+.dbs-card{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--paper)}
+.dbs-card h2{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);background:var(--navy);color:var(--ivory);font-size:clamp(23px,3vw,32px);line-height:1.2}
+.dbs-card h2 span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ochre);color:var(--navy);font-size:18px}
+.dbs-prompts{margin:0;padding:4px clamp(16px,3vw,30px) 4px calc(clamp(16px,3vw,30px) + 32px)}
+.dbs-prompts li{padding:14px 0;font:500 clamp(17px,2vw,20px)/1.45 var(--sans)}
+.dbs-prompts li+li{border-top:1px solid var(--rule)}
+.dbs-prompts li::marker{font-weight:700;color:var(--mid)}
+.dbs-notes{border-top:1px solid var(--rule);padding-inline:clamp(16px,3vw,30px)}
+.dbs-notes summary{padding-block:14px;cursor:pointer;color:var(--navy);font-weight:600}
+.dbs-notes p{margin:0;max-width:70ch;color:var(--ink-soft)}
+.dbs-notes dl{margin:0;padding:0 0 20px;max-width:70ch}
+.dbs-notes dt{margin-top:16px;font-weight:700}
+.dbs-notes dd{margin:5px 0 0}
+.dbs-passages{scroll-margin-top:16px}
+.dbs-passages .group li{gap:4px 12px;flex-wrap:wrap}
+.dbs-passages .group li span{white-space:normal;text-align:start}
+@media (max-width:520px){
+  .dbs-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dbs-nav a{justify-content:center;text-align:center;padding-inline:8px}
+}
+@media print{
+  .dbs-nav,.dbs-notes{display:none}
+  .dbs-card{break-inside:avoid}
+  .dbs-card h2{background:none;color:#000}
+}

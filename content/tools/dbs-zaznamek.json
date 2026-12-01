@@ -17,8 +17,41 @@
   "category": "Ukoreninimo se",
   "blocks": [
    {
-    "type": "groups",
-    "groups": [
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "passages_title": "Svetopisemski odlomki",
+    "stages": [
+     {
+      "title": "Pogled nazaj",
+      "prompts": [
+       "Za kaj si hvaležen/-na ta teden?",
+       "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
+       "Na kakšen način si ta teden doživel/-a Boga?",
+       "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
+       "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?"
+      ]
+     },
+     {
+      "title": "Pogled navzgor",
+      "prompts": [
+       "Kdo bo na glas prebral naslednji odlomek?",
+       "Kdo ga bo prebral še enkrat?",
+       "Kdo bo odlomek obnovil s svojimi besedami?",
+       "Kaj nas ta odlomek uči o Bogu?",
+       "Kaj nas ta odlomek uči o ljudeh?",
+       "Kaj ti je v odlomku še posebej izstopalo?"
+      ]
+     },
+     {
+      "title": "Pogled naprej",
+      "prompts": [
+       "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
+       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "Kdaj se spet dobimo?"
+      ]
+     }
+    ],
+    "passages": [
      {
       "h": "Življenjska načela",
       "items": [
@@ -213,48 +246,17 @@
        }
       ]
      }
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Pogled nazaj",
-    "items": [
-     "Za kaj si hvaležen/-na ta teden?",
-     "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
-     "Na kakšen način si ta teden doživel/-a Boga?",
-     "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
-     "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Pogled navzgor",
-    "items": [
-     "Kdo bo na glas prebral naslednji odlomek?",
-     "Kdo ga bo prebral še enkrat?",
-     "Kdo bo odlomek obnovil s svojimi besedami?",
-     "Kaj nas ta odlomek uči o Bogu?",
-     "Kaj nas ta odlomek uči o ljudeh?",
-     "Kaj ti je v odlomku še posebej izstopalo?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Pogled naprej",
-    "items": [
-     "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-     "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
-     "Kdaj se spet dobimo?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Nasveti za pogovor",
-    "items": [
+    ],
+    "tips_title": "Nasveti za pogovor",
+    "tips": [
      "Ostanite pri tem svetopisemskem odlomku.",
      "Dovolite različne poglede, ki izhajajo iz besedila.",
      "Vprašanja prinesite pred Jezusa."
-    ]
+    ],
+    "related": {
+     "url": "/viri/odkrivanje-svetega-pisma",
+     "label": "Odprite celoten vodnik"
+    }
    }
   ]
  },
@@ -267,8 +269,41 @@
   "category": "Root",
   "blocks": [
    {
-    "type": "groups",
-    "groups": [
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "passages_title": "Bible passages",
+    "stages": [
+     {
+      "title": "Looking Back",
+      "prompts": [
+       "What is something you are thankful for this week?",
+       "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
+       "How have you experienced God this week?",
+       "How did it go with the \"I will\" step you shared last time?",
+       "How did it go when you shared with someone how you experienced God or a passage?"
+      ]
+     },
+     {
+      "title": "Looking Up",
+      "prompts": [
+       "Who will read the next passage out loud?",
+       "Who will read it again?",
+       "Who will retell the passage in your own words?",
+       "What does this passage teach us about God?",
+       "What does this passage teach us about people?",
+       "What else stands out to you in the passage?"
+      ]
+     },
+     {
+      "title": "Looking Forward",
+      "prompts": [
+       "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
+       "With whom will you share how you experienced God or this passage?",
+       "When are we meeting next?"
+      ]
+     }
+    ],
+    "passages": [
      {
       "h": "Life Principles",
       "items": [
@@ -463,48 +498,17 @@
        }
       ]
      }
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Looking Back",
-    "items": [
-     "What is something you are thankful for this week?",
-     "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
-     "How have you experienced God this week?",
-     "How did it go with the \"I will\" step you shared last time?",
-     "How did it go when you shared with someone how you experienced God or a passage?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Looking Up",
-    "items": [
-     "Who will read the next passage out loud?",
-     "Who will read it again?",
-     "Who will retell the passage in your own words?",
-     "What does this passage teach us about God?",
-     "What does this passage teach us about people?",
-     "What else stands out to you in the passage?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Looking Forward",
-    "items": [
-     "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-     "With whom will you share how you experienced God or this passage?",
-     "When are we meeting next?"
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Conversation tips",
-    "items": [
+    ],
+    "tips_title": "Conversation tips",
+    "tips": [
      "Stay within the Bible passage.",
      "Allow different perspectives from the text.",
      "Bring questions to Jesus."
-    ]
+    ],
+    "related": {
+     "url": "/viri/en/discovery-bible-study",
+     "label": "Open the full guide"
+    }
    }
   ]
  }
