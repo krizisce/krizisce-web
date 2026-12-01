@@ -1,0 +1,193 @@
+{
+ "id": "zdrave-ekipe",
+ "slug": {
+  "sl": "zdrave-ekipe",
+  "en": "healthy-teams"
+ },
+ "pdf": {
+  "sl": "zdrave-ekipe.pdf",
+  "en": "healthy-teams.pdf"
+ },
+ "sl": {
+  "title_plain": "Zdrave ekipe",
+  "title_html": "Zdrave <em>ekipe</em>",
+  "desc": "Dogovori, vprašanja in načini odločanja za ekipe, ki si delijo voditeljstvo.",
+  "og_desc": "Dogovori, vprašanja in načini odločanja za ekipe, ki si delijo voditeljstvo.",
+  "category": "Žetev",
+  "kicker": "Orodje · Žetev",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Zdrave ekipe si delijo voditeljstvo, ne da bi moral vsak nositi vsako odgovornost ali sprejemati vsako odločitev. Sveto pismo opisuje eno telo z različnimi darovi, pri čemer vsak prispeva za skupno dobro (1 Korinčanom 12,4–7.12–27; Efežanom 4,11–16). Ko voditelji poslušajo Jezusa in drug drugega, različni pogledi krepijo presojanje in odnose. Zdrave ekipe niso le učinkovite; uživajo tudi v tem, da so skupaj. Ob molitvi, delu in skupnem poslanstvu namenite prostor tudi skupnim obrokom, smehu, praznovanju in zabavi."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Dogovori v ekipi",
+    "lead": "Tudi skupno vodenje potrebuje jasnost. Preprosti dogovori ljudem pomagajo, da delujejo svobodno, obenem pa ostajajo povezani in odgovorni. Cilj ni vsega formalizirati, temveč razjasniti pomembne stvari.",
+    "items": [
+     "Namen: Kaj je Bog zaupal tej ekipi? Komu služimo in kakšna je naša odgovornost? Kaj sodi k tej ekipi in kaj ne?",
+     "Ljudje: Katere odgovornosti in darove Petih služb prinaša vsak posameznik? Kateri glasovi so močni, tihi ali manjkajo? Kdo potrebuje več zaupanja ali priložnosti za vodenje?",
+     "Ritmi: Kdaj in kako bomo molili, se srečevali, komunicirali in delili pomembne informacije? Kdaj mora sodelovati celotna ekipa?",
+     "Odnosi: Kako bomo skrbeli drug za drugega, dajali iskrene povratne informacije, izražali skrbi in reševali spore?",
+     "Odločitve: O čem lahko posamezniki odločajo v okviru svoje odgovornosti? Kaj potrebuje širši prispevek ali odločitev ekipe? Kaj presega pristojnost ekipe?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Dogovor naj bo dovolj preprost za uporabo. Znova ga preglejte, ko se ekipa spremeni, odgovornosti zrastejo ali način dela ne služi več dobro poslanstvu."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Prisluhnite celotni ekipi",
+    "lead": "Pet služb lahko ekipi pomaga slišati poglede, ki bi jih sicer spregledala. Pri načrtovanju, reševanju težave ali presojanju pomembne odločitve upoštevajte vsak glas:",
+    "items": [
+     "Pastir: Kako bo to vplivalo na ljudi in kako lahko dobro poskrbimo zanje?",
+     "Prerok: Kam nas Bog vodi in kaj je treba znova uskladiti z njim?",
+     "Učitelj: Kaj pravi Sveto pismo in kaj smo spregledali?",
+     "Evangelist: Koga želimo doseči in kako lahko vzpostavimo stik?",
+     "Apostol: Kateri je naslednji zvesti korak k množenju?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Zaporedje je orodje, ne formula. Tudi kadar neki dar ni močno zastopan, postavite njegovo vprašanje. Bodite pozorni na spregledane glasove in ne dovolite, da prevlada en dar, osebnost ali položaj."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Odločajte jasno",
+    "lead": "Pred pomembno odločitvijo razjasnite, o čem odločate, kdo nosi odgovornost in čigav prispevek potrebujete. Vsaka odločitev ne potrebuje celotne ekipe.",
+    "items": [
+     "Zaupane odločitve: Kadar nekaj sodi v dogovorjeno odgovornost posameznika, naj običajno odloči ta oseba. Poiščite nasvet pri ljudeh, na katere bo odločitev vplivala ali imajo ustrezno modrost, nato se odločite in odločitev sporočite.",
+     "Odločitve ekipe: Kadar odločitev pomembno vpliva na skupno smer, odnose, odgovornosti ali vire, jo presojajte skupaj. Iščite enotnost in razjasnite, kdo bo sprejel končno odločitev, če se ne boste uskladili.",
+     "Širše odločitve: Kadar gre za skupni nauk ali DNK, zaščito ljudi, pomembno pravno ali finančno odgovornost ali zadeve zunaj pristojnosti ekipe, razširite krog podpore na ustrezne voditelje širše mreže."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Odločitve sprejemajte čim bližje delu, kolikor to odgovornost dopušča. Lokalna odgovornost ne pomeni izolacije in širše vodenje naj ne prevzema odločitev, ki sodijo na lokalno raven."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Ko prisluhnete ustreznim glasovom, jasno opredelite izid: Kaj smo se odločili? Kdo je odgovoren za naslednji korak? Kdo mora biti obveščen? Pomembne odločitve zapišite, da jih lahko ekipa uresniči in se iz njih uči.",
+     "Pri manjših odločitvah naredite zvesti korak, se učite in prilagajajte. Kadar so posledice pomembne ali jih je težko spremeniti, se upočasnite, poiščite širši nasvet in jasno določite odgovornost.",
+     "Ekipe se ne bodo strinjale pri vsaki osebni izbiri ali metodi. Ponižno poslušajte, ločujte svetopisemska prepričanja in skupni DNK od osebnih želja ter pomembna nesoglasja rešujte s spravo in po potrebi z ustrezno zunanjo pomočjo."
+    ],
+    "heading_html": "Odločite se, ukrepajte in se učite"
+   },
+   {
+    "type": "list",
+    "heading_html": "Občasno se vprašajte",
+    "items": [
+     "Ali jasno razumemo svoj namen in svoje odgovornosti?",
+     "Ali uživamo v družbi drug drugega in delamo prostor za praznovanje in zabavo?",
+     "Ali si delimo odgovornosti in zaupamo novim voditeljem?",
+     "Ali slišimo vse glasove?",
+     "Ali ljudje vedo, o čem lahko svobodno odločajo?",
+     "Ali se skupaj učimo in prilagajamo?",
+     "Ali naš način dela ljudem pomaga, da ostajajo zdravi, si delijo odgovornost in množijo učence?"
+    ]
+   }
+  ],
+  "attribution": "Prirejeno po KC Underground"
+ },
+ "en": {
+  "title_plain": "Healthy Teams",
+  "title_html": "Healthy <em>Teams</em>",
+  "desc": "Team agreements, reflection prompts, and ways to make decisions in shared leadership.",
+  "og_desc": "Team agreements, reflection prompts, and ways to make decisions in shared leadership.",
+  "category": "Harvest",
+  "kicker": "Tool · Harvest",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Healthy teams share leadership without requiring every person to carry every responsibility or make every decision. Scripture describes one Body with different gifts, each contributing to the good of the whole (1 Corinthians 12:4–7, 12–27; Ephesians 4:11–16). As leaders listen to Jesus and one another, different perspectives strengthen discernment and relationships. Healthy teams are not only effective; they enjoy being together. Make room for meals, laughter, celebration, and fun alongside prayer, work, and shared mission."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Team Agreements",
+    "lead": "Shared leadership still needs clarity. Simple agreements help people act with freedom while remaining connected and accountable. The goal is not to formalize everything, but to make the important things clear.",
+    "items": [
+     "Purpose: What has God entrusted to this team? Who are we serving, and what is our responsibility? What belongs to this team, and what does not?",
+     "People: What responsibilities and APEST gifts does each person bring? Which voices are strong, quiet, or missing? Who needs greater trust or opportunity to lead?",
+     "Rhythms: When and how will we pray, meet, communicate, and share important information? What requires the whole team?",
+     "Relationships: How will we care for one another, give honest feedback, raise concerns, and address conflict?",
+     "Decisions: What can people decide within their responsibility? What needs wider input or a team decision? What is beyond the team?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Keep the agreement simple enough to use. Revisit it when the team changes, responsibilities grow, or the way you are working no longer serves the mission well."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Listen to the Whole Team",
+    "lead": "APEST can help a team hear perspectives it might otherwise miss. When planning, solving a problem, or discerning an important decision, consider each voice:",
+    "items": [
+     "Shepherd: How will this affect people, and how can we care well?",
+     "Prophet: Where is God leading, and what needs to realign?",
+     "Teacher: What does Scripture say, and what are we missing?",
+     "Evangelist: Who are we trying to reach, and how can we connect?",
+     "Apostle: What is the faithful next step toward multiplication?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "The sequence is a tool, not a formula. Even when a gift is not strongly represented, ask its question. Pay attention to overlooked voices, and do not let one gifting, personality, or position dominate."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Make Decisions Clearly",
+    "lead": "Before a significant decision, clarify what is being decided, who carries responsibility, and whose input is needed. Not every decision needs the whole team.",
+    "items": [
+     "Entrusted Decisions: When something falls within a person's agreed responsibility, that person should normally decide. Seek advice from those affected or with relevant wisdom, then decide and communicate.",
+     "Team Decisions: When a decision significantly affects shared direction, relationships, responsibilities, or resources, discern it together. Seek unity and clarify who will make the final decision if agreement does not emerge.",
+     "Wider Decisions: When something concerns shared doctrine or DNA, safeguarding, significant legal or financial responsibility, or matters beyond the team's authority, widen the circle of support to the appropriate wider leaders."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Make decisions as close to the work as responsibly possible. Local ownership does not mean isolation, and wider leadership should not take over decisions that belong locally."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Once the right voices have been heard, make the outcome clear: What did we decide? Who owns the next step? Who needs to know? Record significant decisions so the team can follow through and learn from them.",
+     "For smaller decisions, take a faithful step, learn, and adjust. When consequences are significant or difficult to reverse, slow down, seek wider counsel, and make responsibility clear.",
+     "Teams will not agree on every preference or method. Listen humbly, distinguish biblical convictions and shared DNA from personal preference, and address significant disagreement through reconciliation and, when needed, appropriate outside help."
+    ],
+    "heading_html": "Decide, Act, and Learn"
+   },
+   {
+    "type": "list",
+    "heading_html": "Periodically ask",
+    "items": [
+     "Are we clear about our purpose and responsibilities?",
+     "Are we enjoying one another and making room for celebration and fun?",
+     "Are responsibilities being shared and new leaders trusted?",
+     "Are all voices being heard?",
+     "Do people know what they are free to decide?",
+     "Are we learning and adjusting together?",
+     "Is the way we work helping people remain healthy, share responsibility, and multiply disciples?"
+    ]
+   }
+  ],
+  "attribution": "Adapted from KC Underground"
+ }
+}

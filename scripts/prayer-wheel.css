@@ -1,0 +1,21 @@
+
+.prayer-wheel-block{padding-block:20px}
+.prayer-wheel-block+section{padding-top:24px}
+.prayer-wheel{display:block;width:min(100%,390px);height:auto;margin-inline:auto}
+.prayer-wheel a{fill:#255b82}
+.prayer-wheel a:nth-of-type(even){fill:var(--navy)}
+.prayer-wheel a:hover,.prayer-wheel a:focus-visible{fill:#315f81;outline:none}
+.prayer-wheel a:focus-visible path{stroke:var(--ochre);stroke-width:4}
+.prayer-wheel path{stroke:var(--ivory);stroke-width:2}
+.prayer-wheel text{font:700 19px var(--sans);text-anchor:middle;dominant-baseline:central;fill:var(--ivory);pointer-events:none}
+.prayer-wheel .prayer-wheel-start{fill:var(--navy);font-size:13px}
+.prayer-wheel circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2;pointer-events:none}
+.prayer-wheel .prayer-wheel-time{fill:var(--navy);font-size:21px}
+.step[id]{scroll-margin-top:24px}
+.step:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:4px}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .prayer-wheel a{animation:wheel-reveal linear both;animation-timeline:view();animation-range:entry calc(var(--step) * 4%) entry calc(25% + var(--step) * 4%)}
+    @keyframes wheel-reveal{from{opacity:.55}to{opacity:1}}
+  }
+}

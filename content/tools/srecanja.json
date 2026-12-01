@@ -1,0 +1,355 @@
+{
+ "id": "srecanja",
+ "slug": {
+  "sl": "srecanja",
+  "en": "gatherings"
+ },
+ "pdf": {
+  "sl": "srecanja.pdf",
+  "en": "gatherings.pdf"
+ },
+ "sl": {
+  "title_plain": "Srečanja",
+  "title_html": "<em>Srečanja</em>",
+  "desc": "Načrtujte preprosto in gostoljubno srečanje ter izberite enega od petih poudarkov.",
+  "og_desc": "Načrtujte preprosto in gostoljubno srečanje ter izberite enega od petih poudarkov.",
+  "category": "Služimo",
+  "kicker": "Orodje · Služimo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanja so preprosta in gostoljubna druženja, ki jih lahko regionalne ekipe organizirajo, kadar se pokaže primerna priložnost, da se ljudje zberejo. Učenci, ki delajo učence, skupine odkrivanja, duhovne družine, mikrocerkve in lokalne ekipe lahko povabijo prijatelje, sosede in ljudi iz svojega oikosa, da izkusijo skupnost, gostoljubje, molitev, služenje, zgodbe o Božjem delovanju in okus življenja v Božjem kraljestvu.",
+     "Srečanja so občasna, dostopna vstopna priložnost v širši mreži. Imajo jasnejši namen kot zabava, vendar so manj strukturirana kot Mestna cerkev, Družinska miza ali celotno Odkrivanje Svetega pisma. Niso še en obvezen ritem ali program in naj ne tekmujejo z vsakdanjim delanjem učencev, življenjem duhovne družine ali Mestno cerkvijo. Uporabite jih, kadar imate dovolj zmožnosti in jasen namen.",
+     "S hrano, pogovorom, praktično skrbjo, preprostim svetopisemskim odlomkom, molitvijo in skupno dejavnostjo srečanja pomagajo ljudem izkusiti Jezusovo ljubezen in narediti ustrezen naslednji korak k njemu in njegovemu ljudstvu."
+    ]
+   },
+   {
+    "type": "steps",
+    "heading_html": "Osnovni elementi srečanja",
+    "lead": "",
+    "items": [
+     {
+      "h": "Dobrodošlica in hrana / kava / dejavnost",
+      "t": "Začnite s prostorom, kjer lahko ljudje pridejo, jedo, pijejo kavo, se igrajo, pogovarjajo in se sprostijo. To ni zgolj zapolnjevanje časa. Cilj je, da izkusijo toplino, običajno prijateljstvo, gostoljubje in skupnost, v kateri so dobrodošli."
+     },
+     {
+      "h": "Glavni poudarek",
+      "t": "Izberite eno obliko srečanja: vizija, skupnost, slavljenje, negovanje ali poslanstvo. Ne poskušajte vključiti vseh petih. Izberite en jasen poudarek in ga dobro uresničite."
+     },
+     {
+      "h": "Opora v Svetem pismu",
+      "t": "Vključite kratek svetopisemski odlomek, ki srečanje zasidra v Božji besedi. To je lahko ena vrstica ali kratek odlomek."
+     },
+     {
+      "h": "Pogovor ali dejavnost",
+      "t": "Izberite nekaj vprašanj ali načrtujte dejavnost, ki ustreza izbrani obliki. Prizadevajte si za odprt, smiseln pogovor, ki gradi odnose in je povezan z Božjim kraljestvom. Vključite vsaj eno vprašanje, usmerjeno navzven: o drugih, vašem oikosu, soseski ali občini."
+     },
+     {
+      "h": "Zaključek in naslednji korak",
+      "t": "Zaključite z jasnim sklepnim trenutkom, da ljudje vedo, da je strukturirani del končan in lahko odidejo. Kadar je primerno, vključite en jasen naslednji korak: naslednje srečanje, priložnost za služenje, povabilo v skupino odkrivanja ali ponudbo molitve z nekom."
+     }
+    ]
+   },
+   {
+    "type": "steps",
+    "heading_html": "Načrtovanje srečanja",
+    "lead": "S spodnjimi koraki načrtujte preprosto, gostoljubno srečanje, ki vključuje vse. Kraj, obliko in dejavnosti prilagodite ljudem, ki jih želite zbrati.",
+    "items": [
+     {
+      "h": "Načrtujte kraj in gostoljubje",
+      "t": "Odločite se, kje bo srečanje in kako bodo ljudje sprejeti. Uskladite hrano, kavo, dejavnosti, igre in druge praktične podrobnosti. Posebej pomislite na otroke, družine ter ljudi, ki so morda novi ali daleč od Boga. Vprašajte se: Kaj bo ljudem pomagalo, da se ob prihodu počutijo sproščeno?"
+     },
+     {
+      "h": "Izberite obliko",
+      "t": "Med oblikami srečanj spodaj izberite en glavni poudarek, ki ustreza ljudem in namenu tega srečanja."
+     },
+     {
+      "h": "Pripravite pogovor ali dejavnost",
+      "t": "Izberite nekaj vprašanj ali načrtujte dejavnost, ki ustreza izbrani obliki. Vprašanja v tem priročniku so primeri, ne scenarij. Prizadevajte si za odprt, smiseln pogovor, ki gradi odnose in v katerega se ljudje z duhovno radovednostjo zlahka vključijo."
+     },
+     {
+      "h": "Razjasnite zaključek in naslednji korak",
+      "t": "Načrtujte preprost sklepni trenutek, da ljudje vedo, kdaj je strukturirani del končan in ali so vabljeni, da ostanejo. Kadar je primerno, ponudite en jasen naslednji korak, ki ustreza temu, kje so ljudje: molitev z nekom, povabilo v skupino odkrivanja, priložnost za služenje, povabilo na naslednje srečanje ali preprost izziv, naj ta teden nekoga blagoslovijo."
+     },
+     {
+      "h": "Ohranite srečanje povezano z našim DNK",
+      "t": "Preden dokončno oblikujete načrt, preverite, ali je DNK prisoten v tem času. Ni treba, da njegovi deli postanejo formalne točke dnevnega reda. Naj ostanejo preprosti in naravni. Razmislite:",
+      "bullets": [
+       "Duhovna resnica – Kako bomo z Božjo besedo in molitvijo usmerili pozornost k Jezusu, prisluhnili, kje Bog deluje, in se mu odzvali?",
+       "Negovalni odnosi – Kako bodo ljudje doživeli sprejetost, povezanost, spodbudo in praktično skrb?",
+       "Kraljevsko poslanstvo – Kako bomo opazili, kje Bog deluje zunaj našega kroga, in se obrnili navzven z molitvijo, s skrbjo, služenjem, povabilom ali deljenjem dobre novice?"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanje za vizijo pomaga ljudem videti svojo skupnost, občino, regijo ali narod v luči Božjega kraljestva. Pogovarjajte se o tem, kaj je dobro, kaj je zlomljeno in kje Bog morda že deluje, ter se vprašajte, kako se mu lahko pridružite.",
+     "Možni svetopisemski odlomki: Matej 9,36–38; 5,14–16; Jeremija 29,7; Apostolska dela 17,26–27; Habakuk 2,14; 1 Tesaloničanom 1,6–8"
+    ],
+    "heading_html": "Srečanje za vizijo",
+    "label": "Oblike srečanj"
+   },
+   {
+    "type": "list",
+    "heading_html": "Možna vprašanja",
+    "items": [
+     "Kaj dobrega vidiš v naši skupnosti?",
+     "S katero potrebo ali izzivom se soočajo ljudje okoli nas?",
+     "Kje Bog morda že deluje?",
+     "Kako bi lahko na en preprost način prinesli upanje ali blagoslov?",
+     "Bi kdo želel molitev za kaj konkretnega?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanje za skupnost ustvarja sproščen prostor za odnose in pripadnost. S hrano, z igrami, s piknikom, pohodom ali drugo preprosto dejavnostjo pomagajte ljudem uživati v družbi drug drugega ter izkusiti toplino in skrb zdrave duhovne družine.",
+     "Možni svetopisemski odlomki: Apostolska dela 2,42–47; Janez 13,34–35; Rimljanom 12,9–18; Galačanom 6,2; 1 Peter 4,8–10; Hebrejcem 10,24–25"
+    ],
+    "heading_html": "Srečanje za skupnost"
+   },
+   {
+    "type": "list",
+    "heading_html": "Možna vprašanja",
+    "items": [
+     "Kako si – zares?",
+     "Kaj ti je v zadnjem času prineslo veselje ali spodbudo?",
+     "Kje ljudje okoli nas doživljajo osamljenost ali nepovezanost?",
+     "Kako smo lahko skupnost, kjer se ljudje čutijo opažene in deležne skrbi?",
+     "Koga bi lahko naravno sprejeli v svoje skupno življenje?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanje za slavljenje pomaga ljudem usmeriti pozornost k Bogu s petjem, Svetim pismom, molitvijo, zahvaljevanjem, pričevanjem ali razmislekom. Naj bo preprosto in dostopno, da lahko ljudje svobodno opazujejo ali sodelujejo. Možni svetopisemski odlomki: Psalm 23; 34,1–8; 46,1–11; 100; Luka 17,11–19; Janez 4,23–24; Kološanom 3,16–17; Razodetje 5,9–13"
+    ],
+    "heading_html": "Srečanje za slavljenje"
+   },
+   {
+    "type": "list",
+    "heading_html": "Možna vprašanja",
+    "items": [
+     "Za kaj si zdaj hvaležen/-na?",
+     "Kako si v zadnjem času doživel/-a Boga, mir, pomoč ali upanje?",
+     "Kaj nosiš v sebi, kar bi rad/-a prinesel/-la pred Boga?",
+     "Bi kdo želel molitev za kaj konkretnega?",
+     "Ali nam Bog med molitvijo ali slavljenjem prikliče v misli koga, ki naj ga spodbudimo, mu služimo ali zanj molimo?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanje za negovanje pomaga ljudem srečati Boga v njegovi besedi. Preberite kratek, dostopen odlomek in uporabite nekaj preprostih vprašanj, da ljudem pomagate odkriti, kaj govori, in se osebno odzvati.",
+     "Možni svetopisemski odlomki: Življenjska načela"
+    ],
+    "heading_html": "Srečanje za negovanje"
+   },
+   {
+    "type": "list",
+    "heading_html": "Možna vprašanja",
+    "items": [
+     "Kaj nas ta odlomek uči o Bogu?",
+     "Kaj nas uči o ljudeh?",
+     "Kaj te nagovori?",
+     "Kateri korak bi lahko naredil/-a kot odziv?",
+     "Ali je kdo, s komer bi lahko delil/-a ta odlomek?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Srečanje za poslanstvo povezuje ljudi, da praktično služijo drugim in jih blagoslovijo. To je lahko čiščenje lokalnega parka, pomoč nekomu s praktično potrebo, služenje šoli ali priprava nečesa za ljudi v stiski. Dejavnost naj bo preprosta, nato pa premislite, kaj ste opazili, kje Bog morda že deluje in kako bi lahko nadaljevali služenje.",
+     "Možni svetopisemski odlomki: Luka 10,1–9; Matej 25,34–40; 5,14–16; Jakob 2,14–17; Luka 10,25–37; Tit 3,14; 1 Janez 3,16–18"
+    ],
+    "heading_html": "Srečanje za poslanstvo"
+   },
+   {
+    "type": "list",
+    "heading_html": "Možna vprašanja",
+    "items": [
+     "Kaj si opazil/-a, ko smo služili?",
+     "Katere potrebe ali priložnosti smo videli?",
+     "Kje Bog morda že deluje tukaj?",
+     "Ali je kdo, za kogar naj molimo ali z njim ohranimo stik?",
+     "Kateri preprost naslednji korak bi lahko naredili skupaj?"
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Gatherings",
+  "title_html": "<em>Gatherings</em>",
+  "desc": "Plan a simple, welcoming gathering and choose from five models with Scripture and discussion prompts.",
+  "og_desc": "Plan a simple, welcoming gathering and choose from five models with Scripture and discussion prompts.",
+  "category": "Serve",
+  "kicker": "Tool · Serve",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Gatherings are simple, welcoming spaces that Regional Teams may convene when there is a helpful opportunity to bring people together. Disciple-Makers, Discovery Groups, Spiritual Families, microchurches, and Local Teams can invite friends, neighbors, and people from their oikos to experience community, hospitality, prayer, service, stories of God at work, and a taste of life in God's Kingdom.",
+     "Gatherings are an occasional low-barrier entry space in the wider network. They are more intentional than a party, but less structured than City Church, Family Table, or a full Discovery Bible Study. They are not another required rhythm or program, and should not compete with everyday disciple-making, Spiritual Family life, or City Church. Use them when there is capacity and a clear purpose.",
+     "Through food, conversation, practical care, simple Scripture, prayer, and shared activity, Gatherings help people experience the love of Jesus and take an appropriate next step toward Him and His people."
+    ]
+   },
+   {
+    "type": "steps",
+    "heading_html": "Basic Elements of a Gathering",
+    "lead": "",
+    "items": [
+     {
+      "h": "Welcome and Food / Coffee / Activity",
+      "t": "Begin with space for people to arrive, eat, drink coffee, play, talk, and settle in. This is not filler. The goal is to help people experience warmth, normal friendship, hospitality, and a community where they feel welcome."
+     },
+     {
+      "h": "Main Focus",
+      "t": "Choose one model for the Gathering: Vision, Community, Worship, Nurture, or Mission. Do not try to do all five. Choose one clear focus and do it well."
+     },
+     {
+      "h": "Scripture Anchor",
+      "t": "Include a short Scripture that tethers the Gathering to God's Word. This may be one verse, or a short passage."
+     },
+     {
+      "h": "Discussion or Activity",
+      "t": "Choose a few questions or plan an activity that fits the model. Aim for conversation that is open, meaningful, relational, and connected to God's Kingdom. Include at least one outward-facing question about others, your oikos, your neighborhood, or your občina."
+     },
+     {
+      "h": "Close and Next Step",
+      "t": "End with a clear closing moment so people know the structured part is finished and are free to leave. Include one clear next step when appropriate, such as the next Gathering, a service opportunity, an invitation to a Discovery Group, or an offer to pray with someone."
+     }
+    ]
+   },
+   {
+    "type": "steps",
+    "heading_html": "Planning a Gathering",
+    "lead": "Use the steps below to plan a Gathering that is simple, welcoming, and participatory. Adapt the place, format, and activities to the people you hope to gather.",
+    "items": [
+     {
+      "h": "Plan the Place and Hospitality",
+      "t": "Decide where the Gathering will happen and how people will be welcomed. Coordinate food, coffee, activities, games, or other practical details. Think especially about children, families, and people who may be new or far from God. Ask: What will help people feel comfortable when they arrive?"
+     },
+     {
+      "h": "Choose the Model",
+      "t": "Select one primary focus from the Gathering Models below that fits the people and purpose of this Gathering."
+     },
+     {
+      "h": "Prepare the Discussion or Activity",
+      "t": "Choose a few questions or plan an activity that fits the model. The questions in this guide are examples, not a script. Aim for conversation that is open, meaningful, relational, and easy for spiritually curious people to enter."
+     },
+     {
+      "h": "Clarify the Close and Next Step",
+      "t": "Plan a simple closing moment so people know when the structured part is finished and whether they are welcome to stay. When appropriate, offer one clear next step that fits where people are: pray with someone, invite that person to a Discovery Group, offer a service opportunity, invite people to the next Gathering, or give a simple challenge to bless someone that week."
+     },
+     {
+      "h": "Keep the Gathering Connected to Our DNA",
+      "t": "Before finalizing the plan, ensure the DNA is present in the time. These do not need to become formal agenda items. Keep them simple and natural. Consider:",
+      "bullets": [
+       "Divine Truth — How will we turn attention toward Jesus through God's Word and prayer, listen for where God is at work, and respond to Him?",
+       "Nurturing Relationships — How will people experience welcome, connection, encouragement, and practical care?",
+       "Apostolic Mission — How will we notice where God is at work beyond ourselves and turn outward through prayer, care, service, invitation, or sharing the good news?"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "A Vision Gathering helps people see their community, občina, region, or nation through the lens of God's Kingdom. Talk about what is good, what is broken, and where God may already be at work, asking how we can join Him.",
+     "Scripture Options: Matthew 9:36–38; Matthew 5:14–16; Jeremiah 29:7; Acts 17:26–27; Habakkuk 2:14; 1 Thessalonians 1:6–8"
+    ],
+    "heading_html": "Vision Gathering",
+    "label": "Gathering Models"
+   },
+   {
+    "type": "list",
+    "heading_html": "Possible Questions",
+    "items": [
+     "What is something good you see in our community?",
+     "What is one need or challenge people around us are facing?",
+     "Where might God already be at work?",
+     "What is one simple way we could bring hope or blessing?",
+     "Would anyone like prayer for something specific?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "A Community Gathering creates a relaxed space for relationship and belonging. Use food, games, a picnic, a hike, or another simple activity to help people enjoy one another and experience the warmth and care of a healthy Spiritual Family.",
+     "Scripture Options: Acts 2:42–47; John 13:34–35; Romans 12:9–18; Galatians 6:2; 1 Peter 4:8–10; Hebrews 10:24–25"
+    ],
+    "heading_html": "Community Gathering"
+   },
+   {
+    "type": "list",
+    "heading_html": "Possible Questions",
+    "items": [
+     "How are you doing—really?",
+     "What has brought you joy or encouragement recently?",
+     "Where do people around us experience loneliness or disconnection?",
+     "How can we be a community where people feel seen and cared for?",
+     "Who could we naturally welcome into our life together?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "A Worship Gathering helps people turn their attention toward God through singing, Scripture, prayer, thanksgiving, testimony, or reflection. Keep it simple and accessible, allowing people to observe or participate freely. Scripture Options: Psalm 23; Psalm 34:1–8; Psalm 46:1–11; Psalm 100; Luke 17:11–19; John 4:23–24; Colossians 3:16–17; Revelation 5:9–13"
+    ],
+    "heading_html": "Worship Gathering"
+   },
+   {
+    "type": "list",
+    "heading_html": "Possible Questions",
+    "items": [
+     "What are you thankful for right now?",
+     "How have you experienced God, peace, help, or hope recently?",
+     "What are you carrying that you would like to bring before God?",
+     "Would anyone like prayer for something specific?",
+     "As we pray or worship, is God bringing someone to mind whom we should encourage, serve, or pray for?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "A Nurture Gathering helps people encounter God through His Word. Read a short, accessible passage and use a few simple questions to help people discover what it says and respond for themselves.",
+     "Scripture Options: Life Principles"
+    ],
+    "heading_html": "Nurture Gathering"
+   },
+   {
+    "type": "list",
+    "heading_html": "Possible Questions",
+    "items": [
+     "What does this passage teach us about God?",
+     "What does it teach us about people?",
+     "What stands out to you?",
+     "What is one step you could take in response?",
+     "Is there someone you could share this passage with?"
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "A Mission Gathering brings people together to serve and bless others in a practical way. This might include cleaning a local park, helping someone with a practical need, serving a school, or preparing something for people in need. Keep the activity simple, then reflect on what you noticed, where God may already be at work, and how you could continue serving.",
+     "Scripture Options: Luke 10:1–9; Matthew 25:34–40; Matthew 5:14–16; James 2:14–17; Luke 10:25–37; Titus 3:14; 1 John 3:16–18"
+    ],
+    "heading_html": "Mission Gathering"
+   },
+   {
+    "type": "list",
+    "heading_html": "Possible Questions",
+    "items": [
+     "What did you notice as we served?",
+     "What needs or opportunities did we see?",
+     "Where might God already be at work here?",
+     "Is there someone we should pray for or follow up with?",
+     "What is one simple next step we could take together?"
+    ]
+   }
+  ]
+ }
+}

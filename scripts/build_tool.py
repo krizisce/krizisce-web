@@ -5,7 +5,7 @@ Usage (repo root):  python3 scripts/build_tool.py            # all tools
 Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
-import sys, json, re, html, pathlib, subprocess
+import sys, json, re, html, pathlib, subprocess, math
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -74,7 +74,8 @@ def b_steps(b, k):
         if s.get("t"): body += '<p data-key="%s.%d">%s</p>' % (k, i, rich(s["t"]))
         if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
-        out.append('<li class="step"><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (i, k, i, rich(s["h"]), body))
+        anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
+        out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
 def b_list(b, k):
     return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
@@ -163,7 +164,28 @@ def b_three_circles(b, k):
                       '<script src="/viri/three-circles.js" defer></script>')
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles)
+def b_prayer_wheel(b, k):
+    items = b["items"]
+    sectors = []
+    for i, item in enumerate(items):
+        start = i * 2 * math.pi / len(items) - math.pi / 2
+        end = start + 2 * math.pi / len(items)
+        mid = (start + end) / 2
+        x1, y1 = 160 + 138 * math.cos(start), 160 + 138 * math.sin(start)
+        x2, y2 = 160 + 138 * math.cos(end), 160 + 138 * math.sin(end)
+        x, y = 160 + 105 * math.cos(mid), 160 + 105 * math.sin(mid)
+        path = f"M160 160L{x1:.2f} {y1:.2f}A138 138 0 0 1 {x2:.2f} {y2:.2f}Z"
+        label = f'{i + 1}. {item["h"]}'
+        sectors.append(f'<a href="#{k}-step-{i + 1}" aria-label="{esc(label)}" style="--step:{i}">'
+                       f'<title>{esc(label)}</title><path d="{path}"/><text x="{x:.2f}" y="{y:.2f}">{i + 1}</text></a>')
+    wheel = (f'<svg class="prayer-wheel" viewBox="0 0 320 320" aria-label="{esc(b["wheel_title"])}">'
+             f'<text class="prayer-wheel-start" x="160" y="12" data-key="{k}-start">{esc(b["start"])}</text>'
+             f'{"".join(sectors)}<circle cx="160" cy="160" r="48"/>'
+             f'<text class="prayer-wheel-time" x="160" y="160" data-key="{k}-minutes">{esc(b["time"])}</text></svg>')
+    return section(b, wheel, "prayer-wheel-block") + b_steps(dict(b, anchors=True), k)
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -180,7 +202,8 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
-    for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css")):
+    for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
+                                   ("prayer_wheel", "prayer-wheel.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")

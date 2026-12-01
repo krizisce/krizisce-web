@@ -1,0 +1,217 @@
+{
+ "id": "skupni-cas-molitve",
+ "slug": {
+  "sl": "skupni-cas-molitve",
+  "en": "prayer-times"
+ },
+ "pdf": {
+  "sl": "skupni-cas-molitve.pdf",
+  "en": "prayer-times.pdf"
+ },
+ "sl": {
+  "title_plain": "Skupni čas molitve",
+  "title_html": "Skupni čas <em>molitve</em>",
+  "desc": "Molite skupaj z Molitvenim kolesom in dvanajstimi koraki po približno pet minut.",
+  "og_desc": "Molite skupaj z Molitvenim kolesom in dvanajstimi koraki po približno pet minut.",
+  "category": "Služimo",
+  "kicker": "Orodje · Služimo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Skupni čas molitve pomaga Jezusovim sledilcem po vsej mreži skupaj iskati Boga in se zanašati nanj pri delu delanja učencev po Sloveniji. Poslušamo, kje že deluje, posredujemo za ljudi in kraje ter ga prosimo, naj širi svoje kraljestvo in obudi delavce za žetev.",
+     "Skupni čas molitve naj ostane preprost, prilagodljiv in ponovljiv. Regionalne ekipe ga lahko skličejo, kadar imajo dovolj zmožnosti in jasno priložnost za krepitev molitve po regiji. Ne bi smel zahtevati zapletenega načrtovanja ali dovršenega programa. Običajni Jezusovi sledilci naj se zberejo, molijo, poslušajo in se skupaj odzovejo Bogu.",
+     "Ena preprosta oblika Skupnega časa molitve je lahko Molitveno kolo."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Molitveno kolo je preprosto orodje za molitev. Uporabljate ga lahko sami, z molitvenim partnerjem ali v skupini. V dvanajstih korakih, vsakem dolgem približno pet minut, vas vodi skozi dvanajst svetopisemskih vrst molitve. Mnogi so presenečeni, kako hitro mine ura, ko ima molitev strukturo."
+    ],
+    "heading_html": "Molitveno kolo"
+   },
+   {
+    "type": "list",
+    "heading_html": "",
+    "lead": "Molitveno kolo vam pomaga:",
+    "items": [
+     "živeti uravnoteženo molitveno življenje, ne le ene vrste molitve;",
+     "sčasoma graditi vztrajnost v molitvi;",
+     "moliti v skupnosti z drugimi."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Opombe za skupine",
+    "items": [
+     "V skupini določite nekoga, ki spremlja čas, in naj bodo molitve kratke, da lahko sodelujejo vsi.",
+     "Pri koraku Prisluhnite zapišite preprost korak »Jaz bom …«, če Bog kaj izpostavi.",
+     "Če nekaj zaznate za drugo osebo, to ohranite v ponižnosti, pretehtajte ob Svetem pismu in tega nikoli ne uporabite za pritisk ali nadzor nad njo."
+    ]
+   },
+   {
+    "type": "prayer_wheel",
+    "heading_html": "Dvanajst korakov – vsak po približno pet minut",
+    "lead": "",
+    "items": [
+     {
+      "h": "Hvalite",
+      "t": "Hvalite Gospoda za to, kdo je in kaj je storil."
+     },
+     {
+      "h": "Počakajte in priznajte grehe",
+      "t": "Prosite Svetega Duha, naj preišče vaše srce. Brez odlašanja priznajte greh in prejmite odpuščanje."
+     },
+     {
+      "h": "Berite Besedo",
+      "t": "Na glas berite Sveto pismo, zlasti odlomke, ki oblikujejo vero, spreobrnjenje, poslušnost ali poslanstvo."
+     },
+     {
+      "h": "Zahvaljujte se",
+      "t": "Zahvalite se Bogu za njegovo dobroto, oskrbo, zvestobo in uslišane molitve."
+     },
+     {
+      "h": "Prosite – Za tiste, ki so daleč od Boga",
+      "t": "Molite za ljudi po Sloveniji, ki so daleč od Boga."
+     },
+     {
+      "h": "Prosite – Za delavce in Jezusove sledilce",
+      "t": "Molite za okrepitev Jezusovih sledilcev, da Bog obudi delavce za žetev, za zdravje njegove Cerkve in za vizijo 212 po Sloveniji."
+     },
+     {
+      "h": "Posredujte – Za potrebe okoli sebe",
+      "t": "Molite za potrebe okoli sebe: za družino, oikos, skupnosti in občine."
+     },
+     {
+      "h": "Posredujte – Za osebne potrebe",
+      "t": "Prinesite svoje potrebe pred Gospoda in molite za druge, ki so z vami."
+     },
+     {
+      "h": "Slavite",
+      "t": "Slavite Gospoda s pesmijo ali molite oziroma recitirajte psalm."
+     },
+     {
+      "h": "Molite Besedo",
+      "t": "Delite psalm, obljubo ali molitveni odlomek, ki ga lahko skupaj molite."
+     },
+     {
+      "h": "Prisluhnite",
+      "t": "Prosite Boga, naj spregovori, nato tiho počakajte. Zapišite, kaj zaznavate, in morebitni naslednji korak, h kateremu vas vabi."
+     },
+     {
+      "h": "Hvalite",
+      "t": "Zaključite s hvalo in počastite Božjo svetost, slavo in vrednost."
+     }
+    ],
+    "wheel_title": "Molitveno kolo",
+    "time": "5 min",
+    "start": "Začetek"
+   }
+  ],
+  "attribution": "Prirejeno po Biglife"
+ },
+ "en": {
+  "title_plain": "Prayer Times",
+  "title_html": "Prayer <em>Times</em>",
+  "desc": "Use the Prayer Wheel to pray together through twelve steps of about five minutes each.",
+  "og_desc": "Use the Prayer Wheel to pray together through twelve steps of about five minutes each.",
+  "category": "Serve",
+  "kicker": "Tool · Serve",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Prayer Times help followers of Jesus across the network seek God together in dependence on Him for the work of disciple-making across Slovenia. We listen for where He is already at work, intercede for people and places, and ask Him to advance His Kingdom and raise up laborers for the harvest.",
+     "Prayer Times should remain simple, flexible, and reproducible. Regional Teams may convene them when there is capacity and a clear opportunity to strengthen prayer across the region. They should not require complicated planning or a polished program. Ordinary followers of Jesus should be able to gather, pray, listen, and respond to God together.",
+     "One simple form a Prayer Time could take is the Prayer Wheel."
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "The Prayer Wheel is a simple tool for practicing prayer. You can use it on your own, with a prayer partner, or in a group. In twelve steps, about five minutes each, it guides you through twelve biblical categories of prayer. Many people are surprised how quickly an hour passes when prayer has structure."
+    ],
+    "heading_html": "The Prayer Wheel"
+   },
+   {
+    "type": "list",
+    "heading_html": "",
+    "lead": "The Prayer Wheel helps you:",
+    "items": [
+     "practice a balanced prayer life, not just one kind of prayer;",
+     "build endurance in prayer over time;",
+     "pray as a community with others."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Notes for Groups",
+    "items": [
+     "In a group, assign a timekeeper and keep prayers short so everyone can participate.",
+     "When you reach the Listen step, write a simple \"I will...\" action if God highlights something.",
+     "If you sense something for someone else, hold it humbly, weigh it against Scripture, and never use it to pressure or control that person."
+    ]
+   },
+   {
+    "type": "prayer_wheel",
+    "heading_html": "Twelve steps — about five minutes each",
+    "lead": "",
+    "items": [
+     {
+      "h": "Praise",
+      "t": "Praise the Lord for who He is and for what He has done."
+     },
+     {
+      "h": "Wait and Confess",
+      "t": "Ask the Holy Spirit to search your heart. Confess sin quickly and receive forgiveness."
+     },
+     {
+      "h": "Read the Word",
+      "t": "Read Scripture aloud, especially passages that shape faith, repentance, obedience, or mission."
+     },
+     {
+      "h": "Thanksgiving",
+      "t": "Thank God for His goodness, provision, faithfulness, and answered prayer."
+     },
+     {
+      "h": "Ask — Those Far From God",
+      "t": "Pray for people across Slovenia who are far from God."
+     },
+     {
+      "h": "Ask — Laborers and Followers of Jesus",
+      "t": "Pray for followers of Jesus to be strengthened, for God to raise up workers for the harvest, for the health of His Church, and for the 212 vision across Slovenia."
+     },
+     {
+      "h": "Intercession — Needs Around You",
+      "t": "Pray for needs around you: family, oikos, communities, and občine."
+     },
+     {
+      "h": "Intercession — Personal Needs",
+      "t": "Bring your own needs to the Lord and pray for others with you."
+     },
+     {
+      "h": "Worship",
+      "t": "Worship the Lord in song, or pray or recite a Psalm."
+     },
+     {
+      "h": "Pray the Word",
+      "t": "Share a Psalm, promise, or prayer passage that you can pray together."
+     },
+     {
+      "h": "Listen",
+      "t": "Ask God to speak, then wait quietly. Write down what you sense and any next step He may be inviting you to take."
+     },
+     {
+      "h": "Praise",
+      "t": "End with praise, honoring God's holiness, glory, and worth."
+     }
+    ],
+    "wheel_title": "The Prayer Wheel",
+    "time": "5 min",
+    "start": "Start"
+   }
+  ],
+  "attribution": "Adapted from Biglife"
+ }
+}
