@@ -1,0 +1,257 @@
+{
+ "id": "kolegialni-coaching",
+ "slug": {
+  "sl": "kolegialni-coaching",
+  "en": "peer-coaching"
+ },
+ "pdf": {
+  "sl": "kolegialni-coaching.pdf",
+  "en": "peer-coaching.pdf"
+ },
+ "sl": {
+  "title_plain": "Kolegialni coaching",
+  "title_html": "Kolegialni <em>coaching</em>",
+  "desc": "Vprašanja in opombe za kolegialni coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+  "og_desc": "Vprašanja in opombe za kolegialni coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+  "category": "Oskrbujmo",
+  "kicker": "Orodje · Oskrbujmo",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "notes_title": "Opombe za moderatorja",
+    "stages": [
+     {
+      "title": "Povežimo",
+      "prompts": [
+       "Vsak naj v eni povedi pove: Kateri je trenutno tvoj največji izziv?",
+       "Zdaj skupaj izberimo: Na kateri izziv se bomo danes osredotočili?",
+       "Povej nam malo več o tem, s čim se soočaš. Kaj bi nam pomagalo jasneje razumeti tvojo situacijo?"
+      ],
+      "notes": [
+       {
+        "prompt": "Vsak naj v eni povedi pove: Kateri je trenutno tvoj največji izziv?",
+        "text": "Vsak udeleženec pove eno poved. Tako skupina ostaja osredotočena in lažje izbere eno jasno temo za coaching."
+       },
+       {
+        "prompt": "Zdaj skupaj izberimo: Na kateri izziv se bomo danes osredotočili?",
+        "text": "Skupina izbere en izziv za raziskovanje, bodisi soglasno bodisi po odločitvi moderatorja. Kolegialni coaching najbolje deluje, ko se ekipa osredotoči na eno osebo in eno zadevo naenkrat. Moderator naj izbere izziv, ki je aktualen, primeren za coaching in primeren za skupino. Nekatere zadeve lahko namesto skupinskega coachinga zahtevajo pastoralno skrb, strokovno svetovanje, ukrepe za zaščito ljudi ali zaseben nadaljnji pogovor."
+       },
+       {
+        "prompt": "Povej nam malo več o tem, s čim se soočaš. Kaj bi nam pomagalo jasneje razumeti tvojo situacijo?",
+        "text": "Oseba, ki prejema coaching, pove dovolj ozadja, da skupina razume, kaj se dogaja, ne da bi zašla v dolgo pripoved."
+       }
+      ]
+     },
+     {
+      "title": "Podprimo",
+      "prompts": [
+       "Zdaj bo vsak postavil eno kratko pojasnjevalno vprašanje, da bomo bolje razumeli situacijo.",
+       "Zdaj bo vsak delil eno kratko opažanje o tem, kar je slišal ali opazil.",
+       "Kaj ti je izstopalo iz tega, kar si doslej slišal/-a? Kaj začenjaš opažati?",
+       "Kaj zdaj najbolj potrebuješ od tega pogovora coachinga?",
+       "Zdaj bo vsak postavil eno odprto vprašanje z največ desetimi besedami. Med poslušanjem še ne odgovarjaj.",
+       "Kaj ta vprašanja prebujajo v tebi? Kaj postaja jasnejše in kaj lahko odneseš iz pogovora?"
+      ],
+      "notes": [
+       {
+        "prompt": "Zdaj bo vsak postavil eno kratko pojasnjevalno vprašanje, da bomo bolje razumeli situacijo.",
+        "text": "Vsak poslušalec postavi eno kratko, premišljeno vprašanje, da bolje razume dogajanje. Ta vprašanja so namenjena razumevanju, ne popravljanju. Moderator naj poskrbi, da so vprašanja kratka in osredotočena na dejstva, občutke, vzorce in odnose, ne na rešitve."
+       },
+       {
+        "prompt": "Zdaj bo vsak delil eno kratko opažanje o tem, kar je slišal ali opazil.",
+        "text": "Vsak poslušalec deli eno kratko opažanje na podlagi tega, kar je slišal ali opazil. To je lahko ponavljajoča se tema, napetost, moč, predpostavka, čustvo ali vzorec, ki osebi pomaga jasneje videti situacijo. Opažanja delite ponižno, brez razlaganja motivov ali navodil, kaj naj oseba naredi."
+       },
+       {
+        "prompt": "Kaj ti je izstopalo iz tega, kar si doslej slišal/-a? Kaj začenjaš opažati?",
+        "text": "Oseba, ki prejema coaching, pove, kaj jo nagovarja, kaj se ji zdi pomembno in kakšen uvid se pojavlja. To je trenutek za razmislek, ne za zagovarjanje ali pojasnjevanje."
+       },
+       {
+        "prompt": "Kaj zdaj najbolj potrebuješ od tega pogovora coachinga?",
+        "text": "To pomaga skupini preostali čas usmeriti k temu, kar bi bilo najkoristnejše. Oseba, ki prejema coaching, morda potrebuje jasnost, pogum, tolažbo, razločevanje, spodbudo ali praktičen naslednji korak."
+       },
+       {
+        "prompt": "Zdaj bo vsak postavil eno odprto vprašanje z največ desetimi besedami. Med poslušanjem še ne odgovarjaj.",
+        "text": "Vsak poslušalec postavi eno kratko odprto vprašanje. Oseba, ki prejema coaching, samo posluša in še ne odgovarja. Tako skupina ostaja pri odkrivanju in pogosto prepozna globljo težavo pod tisto, ki je bila najprej predstavljena. Če čas dopušča, naredite še en krog z enim novim vprašanjem vsakega posameznika. Dosledno upoštevajte omejitev desetih besed in ohranjajte tekoč tempo."
+       },
+       {
+        "prompt": "Kaj ta vprašanja prebujajo v tebi? Kaj postaja jasnejše in kaj lahko odneseš iz pogovora?",
+        "text": "Oseba, ki prejema coaching, pove ključne uvide in to, kar postaja jasno."
+       }
+      ]
+     },
+     {
+      "title": "Pošljimo",
+      "prompts": [
+       "Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.",
+       "Zdaj bo vsak delil eno spodbudno opažanje – nekaj, kar vidi v tvojem značaju, darovih, pogumu, zvestobi ali rasti.",
+       "Kako lahko molimo zate in za korak, ki ga delaš?"
+      ],
+      "notes": [
+       {
+        "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.",
+        "text": "Oseba, ki prejema coaching, opredeli en jasen in konkreten naslednji korak kot odziv na Božje vodstvo. Naj bo realen, povezan s poslušnostjo in dovolj konkreten, da ga lahko uresniči v tem tednu."
+       },
+       {
+        "prompt": "Zdaj bo vsak delil eno spodbudno opažanje – nekaj, kar vidi v tvojem značaju, darovih, pogumu, zvestobi ali rasti.",
+        "text": "Vsak poslušalec deli eno spodbudno opažanje o osebi, ki prejema coaching. Lahko izpostavi značaj, darove, pogum, zvestobo, ponižnost, jasnost, vztrajnost ali drug znak Božjega delovanja v njenem življenju. Spodbuda naj bo iskrena in konkretna, da oseba odide tako spodbujena kot izzvana."
+       },
+       {
+        "prompt": "Kako lahko molimo zate in za korak, ki ga delaš?",
+        "text": "Na kratko molite za osebo, njen korak »Jaz bom …« ter vključene ljudi ali situacijo. Izid zaupajte Bogu in prosite Svetega Duha za modrost, pogum in zvestobo."
+       }
+      ]
+     }
+    ],
+    "notes_intro": "Opombe za moderatorja so namenjene temu, da moderator pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da razumete namen vsakega vprašanja, ohranjate tok pogovora in pomagate osebi, ki prejema coaching, oditi s spodbudo, z jasnostjo in naslednjim korakom."
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Kolegialni coaching je preprost proces, ki voditelju pomaga pridobiti jasnost, širši pogled in zagon, ne da bi skupino spremenil v prostor za dajanje nasvetov ali reševanje težav. Krepi samostojno prevzemanje odgovornosti, izostri presojanje in gradi spodbudo v ekipi.",
+     "Kolegialni coaching je posebej koristen za regionalne ekipe, državno ekipo in srečanja partnerjev mreže, kjer morajo voditelji dobro poslušati, skupaj razločevati in drug drugega spodbujati k zvesti poslušnosti.",
+     "Kolegialni coaching povezuje voditelje s podobno stopnjo odgovornosti, da se učijo drug od drugega. V nasprotju z mentorskim coachingom nihče ne usmerja pogovora s položaja večje izkušenosti.",
+     "Vsak pogovor coachinga se osredotoča na eno osebo in en izziv. Ta oseba odkrito deli, posluša vprašanja in opažanja skupine ter ohranja odgovornost za naslednji korak. Vsi drugi poslušajo z radovednostjo, postavljajo vprašanja, delijo opažanja in spodbudo ter ne prevzemajo reševanja težave. Sčasoma izmenjujte osebe, ki prejemajo coaching, da ima vsak priložnost dobiti podporo.",
+     "Cilj ni, da skupina reši težavo namesto osebe, ki prejema coaching. Cilj je ustvariti osredotočen prostor, v katerem lahko ta oseba posluša Boga, jasneje vidi situacijo, se uči iz pogledov drugih in prepozna naslednji zvesti korak, pri tem pa ohrani odgovornost za odločitev."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Osnovna pravila",
+    "lead": "",
+    "items": [
+     "Poslušajte z radovednostjo, da pomagate prepoznati in razumeti, kaj se dogaja.",
+     "Ohranjajte ton vere in spodbude. Izogibajte se sramotenju, cinizmu ali pritisku.",
+     "Uprite se dajanju nasvetov ali reševanju težave namesto osebe, ki prejema coaching. Z vprašanji in opažanji ji pomagajte pridobiti uvid, poslušati Boga in presojati naslednji korak.",
+     "Naj govori le ena oseba naenkrat. To ohranja osredotočenost in izkazuje spoštovanje osebi, ki prejema coaching.",
+     "Pogovor obravnavajte kot zaupen, razen kadar skrb za varnost zahteva ustrezno nadaljnje ukrepanje.",
+     "Izberite moderatorja pogovora. Moderator skrbi za čas, obliko in ton."
+    ]
+   }
+  ],
+  "attribution": "Prirejeno po Two Four Eight"
+ },
+ "en": {
+  "title_plain": "Peer Coaching",
+  "title_html": "Peer <em>Coaching</em>",
+  "desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+  "og_desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+  "category": "Steward",
+  "kicker": "Tool · Steward",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "notes_title": "Facilitator’s notes",
+    "stages": [
+     {
+      "title": "Connect",
+      "prompts": [
+       "Let's each share, in one sentence: What is your biggest challenge right now?",
+       "Now let's choose together: Which challenge should we focus on today?",
+       "Tell us a little more about what you are facing. What would help us understand your situation more clearly?"
+      ],
+      "notes": [
+       {
+        "prompt": "Let's each share, in one sentence: What is your biggest challenge right now?",
+        "text": "Each participant shares one sentence. This keeps the group focused and makes it easier to choose one clear coaching topic."
+       },
+       {
+        "prompt": "Now let's choose together: Which challenge should we focus on today?",
+        "text": "The group selects one challenge to explore, either by consensus or by the facilitator's decision. Peer Coaching works best when the team focuses on one person and one issue at a time. The facilitator should choose a challenge that is timely, coachable, and appropriate for the group. Some issues may require pastoral care, professional counseling, safeguarding action, or private follow-up rather than group coaching."
+       },
+       {
+        "prompt": "Tell us a little more about what you are facing. What would help us understand your situation more clearly?",
+        "text": "The person being coached gives enough background to help the group understand what is happening without drifting into a long story."
+       }
+      ]
+     },
+     {
+      "title": "Coach",
+      "prompts": [
+       "Now we'll each ask one concise clarifying question to better understand the situation.",
+       "Now we'll each share one brief observation from what we heard or noticed.",
+       "What stood out to you from what you heard so far? What are you beginning to notice?",
+       "What do you need most from this coaching conversation right now?",
+       "Now we'll each ask one open question of ten words or fewer. As you listen, don't answer yet.",
+       "What are these questions stirring in you? What is becoming clearer, and what are you taking away from the conversation?"
+      ],
+      "notes": [
+       {
+        "prompt": "Now we'll each ask one concise clarifying question to better understand the situation.",
+        "text": "Each listener asks one concise, thoughtful question to better understand what is happening. These questions are for understanding, not fixing. The facilitator should keep the questions short and focused on facts, feelings, patterns, and relationships rather than solutions."
+       },
+       {
+        "prompt": "Now we'll each share one brief observation from what we heard or noticed.",
+        "text": "Listeners each share one brief observation based on what they heard or noticed. This may include a repeated theme, tension, strength, assumption, emotion, or pattern that could help the person see the situation more clearly. Offer observations humbly and without interpreting motives or telling the person what to do."
+       },
+       {
+        "prompt": "What stood out to you from what you heard so far? What are you beginning to notice?",
+        "text": "The person being coached shares what is landing, what feels important, and any emerging insight. This is a moment for reflection, not defense or explanation."
+       },
+       {
+        "prompt": "What do you need most from this coaching conversation right now?",
+        "text": "This helps the group aim the remaining time toward what would be most helpful. The person being coached may need clarity, courage, comfort, discernment, encouragement, or a practical next step."
+       },
+       {
+        "prompt": "Now we'll each ask one open question of ten words or fewer. As you listen, don't answer yet.",
+        "text": "Each listener asks one short, open question. The person being coached only listens and does not answer yet. This keeps the group in discovery and often helps surface the deeper issue beneath the presenting problem. If time allows, go around a second time with one new question from each person. Enforce the ten-word limit and keep the pace moving."
+       },
+       {
+        "prompt": "What are these questions stirring in you? What is becoming clearer, and what are you taking away from the conversation?",
+        "text": "The person being coached shares key takeaways and what is becoming clear."
+       }
+      ]
+     },
+     {
+      "title": "Commission",
+      "prompts": [
+       "What step will you take this week to respond to what God is showing you? Begin your statement with \"I will...\"",
+       "Now we'll each share one affirming observation—something we see in your character, gifting, courage, faithfulness, or growth.",
+       "How can we pray for you and the step you are taking?"
+      ],
+      "notes": [
+       {
+        "prompt": "What step will you take this week to respond to what God is showing you? Begin your statement with \"I will...\"",
+        "text": "The person being coached names one clear and specific next step in response to God's leading. It should be realistic, connected to obedience, and specific enough to act on this week."
+       },
+       {
+        "prompt": "Now we'll each share one affirming observation—something we see in your character, gifting, courage, faithfulness, or growth.",
+        "text": "Listeners each share one affirming observation about the person being coached. This may name character, gifting, courage, faithfulness, humility, clarity, perseverance, or another sign of God's work in that person's life. Keep the affirmation sincere and specific so the person leaves encouraged as well as challenged."
+       },
+       {
+        "prompt": "How can we pray for you and the step you are taking?",
+        "text": "Pray briefly for the person, the person's \"I will\" step, and the people or situation involved. Entrust the outcome to God and ask the Holy Spirit for wisdom, courage, and faithfulness."
+       }
+      ]
+     }
+    ],
+    "notes_intro": "Facilitator notes are meant to help the facilitator lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to understand the purpose of each question, keep the conversation moving, and help the person being coached leave with encouragement, clarity, and a faithful next step."
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Peer Coaching is a simple process that helps a leader gain clarity, perspective, and momentum without turning the group into advice-giving or problem- solving. It strengthens ownership, sharpens discernment, and builds encouragement within a team.",
+     "Peer Coaching is especially useful for Regional Teams, the National Team, and Network Partner spaces where leaders need to listen well, discern together, and encourage one another toward faithful obedience.",
+     "Peer Coaching brings together leaders with similar levels of responsibility to learn from one another. Unlike Mentor Coaching, no one person guides the conversation from a more experienced position.",
+     "Each coaching conversation focuses on one person and one challenge. That person shares openly, listens to the questions and observations of the group, and retains ownership of the next step. Everyone else listens with curiosity, asks questions, offers observations and encouragement, and avoids taking over the problem. Over time, rotate who receives coaching so everyone has an opportunity to be supported.",
+     "The goal is not for the group to solve the problem for the person being coached. The goal is to create focused space where that person can listen to God, see the situation more clearly, learn from the perspective of others, and identify a faithful next step while retaining ownership of the decision."
+    ]
+   },
+   {
+    "type": "list",
+    "heading_html": "Ground Rules",
+    "lead": "",
+    "items": [
+     "Listen with curiosity in order to draw out awareness and insight.",
+     "Keep the tone faith-filled and encouraging. Avoid shame, cynicism, or pressure.",
+     "Resist giving advice or solving the problem for the person being coached. Use questions and observations to help the person gain awareness, listen to God, and discern a faithful next step.",
+     "Let one person speak at a time. This protects focus and honors the person being coached.",
+     "Assume confidentiality unless safety concerns require appropriate follow- up.",
+     "Choose a facilitator for the discussion. The facilitator protects the time, format, and tone."
+    ]
+   }
+  ],
+  "attribution": "Adapted from Two Four Eight"
+ }
+}

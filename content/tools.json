@@ -246,8 +246,10 @@
    "movement": "harvest",
    "ring": null,
    "kind": null,
-   "notes": "Also Serve",
-   "status": "not built"
+   "notes": "Built from content/tools/zdrave-ekipe.json. Also Serve",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/zdrave-ekipe",
+   "url_en": "/viri/en/healthy-teams"
   },
   {
    "slug_sl": "pocitek-in-obnova",
@@ -272,8 +274,10 @@
    "movement": null,
    "ring": "serve",
    "kind": null,
-   "notes": "Convened by Regional Teams",
-   "status": "not built"
+   "notes": "Built from content/tools/srecanja.json. Convened by Regional Teams",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/srecanja",
+   "url_en": "/viri/en/gatherings"
   },
   {
    "slug_sl": "skupni-cas-molitve",
@@ -284,8 +288,10 @@
    "movement": null,
    "ring": "serve",
    "kind": null,
-   "notes": "Convened by Regional Teams",
-   "status": "not built"
+   "notes": "Built from content/tools/skupni-cas-molitve.json. Convened by Regional Teams",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/skupni-cas-molitve",
+   "url_en": "/viri/en/prayer-times"
   },
   {
    "slug_sl": "kolegialni-coaching",
@@ -296,8 +302,10 @@
    "movement": null,
    "ring": "steward",
    "kind": null,
-   "notes": "Also Collaborate (Network Partner spaces)",
-   "status": "not built"
+   "notes": "Built from content/tools/kolegialni-coaching.json. Also Collaborate (Network Partner spaces)",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/kolegialni-coaching",
+   "url_en": "/viri/en/peer-coaching"
   },
   {
    "slug_sl": "pot-delanja-ucencev",

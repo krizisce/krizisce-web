@@ -93,3 +93,9 @@ Do one batch per branch/PR so each can be reviewed and previewed (branch preview
 ## 7. Source PDFs
 
 The source PDFs are **not in this repo**. The Slovene set and the English set (Drive folder "ENG") are in Google Drive; the filenames are in `content/tools.json` (`file_sl`, `file_en`). Ask Jordan to drop the batch you are working on into a local folder (outside `public/`) before you start, then copy the finished PDFs to the paths in section 3.1. Do not guess content from titles alone.
+
+## 8. Roadmap after Batch 4
+
+- [ ] Three Circles: revisit the name, animation, and overall flow in Slovene and English.
+- [ ] Discovery Bible Study: review and update the guide in both languages once the requested changes are confirmed.
+- [ ] DBS Bookmark: remove duplication with the full DBS guide across the Slovene and English web pages while keeping the printable bookmark easy to find.
