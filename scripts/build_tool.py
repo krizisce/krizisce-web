@@ -6,6 +6,7 @@ Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
 import sys, json, re, html, pathlib, subprocess, math
+from dbs_lead import render as render_dbs_lead
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -267,7 +268,14 @@ def build(tool, lang):
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
-    body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+    lead_dbs = tool["id"] == "odkrivanje-svetega-pisma"
+    if lead_dbs:
+        bookmark = json.loads((ROOT / "content/tools/dbs-zaznamek.json").read_text(encoding="utf-8"))
+        body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list)
+        css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
+    else:
+        body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+    page_class = ' class="dbs-resource"' if lead_dbs else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -291,7 +299,7 @@ def build(tool, lang):
 {css}
 </style>
 </head>
-<body>
+<body{page_class}>
 
 <header class="top">
   <div class="wrap">

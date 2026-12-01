@@ -51,6 +51,10 @@
         "prompt": "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?",
         "text": "Po potrebi si vzemite čas za molitev za ljudi, s katerimi delite, da bi tudi oni spoznali Boga."
        }
+      ],
+      "returning_prompts": [
+       4,
+       5
       ]
      },
      {
@@ -66,7 +70,8 @@
       "notes": [
        {
         "prompt": "Kdo bo na glas prebral naslednji odlomek? Kdo ga bo prebral še enkrat? Kdo bo odlomek obnovil s svojimi besedami?",
-        "text": "Oseba, ki obnavlja odlomek, naj ga povzame po spominu in ga ne razlaga. Ni ji treba vključiti vsake podrobnosti. Po obnovi lahko vsakega v skupini vprašate: Katere podrobnosti bi še dodal/-a?"
+        "text": "Oseba, ki obnavlja odlomek, naj ga povzame po spominu in ga ne razlaga. Ni ji treba vključiti vsake podrobnosti. Po obnovi lahko vsakega v skupini vprašate: Katere podrobnosti bi še dodal/-a?",
+        "anchor_prompt": 3
        },
        {
         "prompt": "Kaj nas ta odlomek uči o Bogu?",
@@ -154,6 +159,10 @@
         "ref": "Marko 12,41–44"
        },
        {
+        "t": "Bodite pripravljeni",
+        "ref": "Marko 13,32–37"
+       },
+       {
         "t": "Sovražniki",
         "ref": "Luka 6,27–36"
        },
@@ -188,6 +197,10 @@
        {
         "t": "Pot",
         "ref": "Janez 14,1–14"
+       },
+       {
+        "t": "Rojevanje sadu",
+        "ref": "Janez 15,1–11"
        }
       ]
      },
@@ -350,6 +363,10 @@
         "prompt": "How did it go when you shared with someone how you experienced God or a passage?",
         "text": "As appropriate, take time to pray for the people you are sharing with, that they would also come to know God."
        }
+      ],
+      "returning_prompts": [
+       4,
+       5
       ]
      },
      {
@@ -365,7 +382,8 @@
       "notes": [
        {
         "prompt": "Who will read the next passage out loud? Who will read it again? Who will retell the passage in your own words?",
-        "text": "The person retelling the passage should paraphrase it from memory, not interpret it, and should feel no pressure to include every detail. After the retelling, you can ask the group: What other details would you add?"
+        "text": "The person retelling the passage should paraphrase it from memory, not interpret it, and should feel no pressure to include every detail. After the retelling, you can ask the group: What other details would you add?",
+        "anchor_prompt": 3
        },
        {
         "prompt": "What does this passage teach us about God?",
@@ -453,6 +471,10 @@
         "ref": "Mark 12:41–44"
        },
        {
+        "t": "Be Prepared",
+        "ref": "Mark 13:32–37"
+       },
+       {
         "t": "Enemies",
         "ref": "Luke 6:27–36"
        },
@@ -487,6 +509,10 @@
        {
         "t": "The Way",
         "ref": "John 14:1–14"
+       },
+       {
+        "t": "Bearing Fruit",
+        "ref": "John 15:1–11"
        }
       ]
      },
