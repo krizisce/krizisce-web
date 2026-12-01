@@ -1,0 +1,109 @@
+{
+ "id": "vizija",
+ "slug": {
+  "sl": "vizija",
+  "en": "vision"
+ },
+ "pdf": {
+  "sl": "vizija.pdf",
+  "en": "vision.pdf"
+ },
+ "sl": {
+  "title_plain": "Vizija",
+  "title_html": "<em>Vizija</em>",
+  "desc": "Preberite o skupni viziji za vseh 212 občin in ubesedite, kaj si želite, da bi Bog storil med ljudmi okoli vas.",
+  "og_desc": "Preberite o skupni viziji za vseh 212 občin in ubesedite, kaj si želite, da bi Bog storil med ljudmi okoli vas.",
+  "kicker": "Orodje · Sejmo",
+  "category": "Sejmo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Verjamemo, da si Bog želi, da vsak človek v Sloveniji spozna Očetovo ljubezen, se po Jezusu spravi z njim, hodi v moči Svetega Duha in raste kot učenec v skupnosti njegovega ljudstva. Jezus s svojo smrtjo in vstajenjem odpira pot v to življenje. Kot Gospod pošilja svojo Cerkev delat učence iz vseh narodov in jih učit izpolnjevati vse, kar je zapovedal.",
+     "Naša vizija je, da bi vsak človek v Sloveniji poznal nekoga, ki resnično sledi Jezusu, ter imel vedno nove priložnosti, da izve dobro novico in se odzove nanjo.",
+     "Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.",
+     "Ko se ljudje spravijo z Bogom in se skupaj učijo živeti na Jezusov način, verjamemo, da bo evangelij obrodil viden sad tam, kjer živijo: v spravljenih odnosih, praktični skrbi, radodarnosti, miru in upanju."
+    ]
+   },
+   {
+    "type": "municipalities",
+    "title": "Zemljevid Slovenije z mejami vseh 212 občin",
+    "credit": "Zemljevid: geoBoundaries (CC BY 4.0)."
+   },
+   {
+    "type": "list",
+    "items": [
+     "**Ljudje in kraji:** Koga vam je Bog položil na srce? Pomislite na svoj oikos, sosesko, delovno mesto, ljudi s skupnimi interesi ali občino.",
+     "**Sad kraljestva:** Katere spremembe želite videti, ko ti ljudje srečujejo Jezusa in se učijo hoditi za njim? Kako bi izgledalo, če bi njegova ljubezen in kraljestvo tam postala vidna?",
+     "**Božje delovanje:** Kje že opažate duhovno odprtost, poglabljanje odnosov ali priložnosti za služenje?",
+     "**Vaš prispevek:** Kako bi Bog lahko uporabil vaše darove, izkušnje in odnose? H kakšni vlogi vas morda vabi?",
+     "**Množenje:** Kako bi izgledalo, če bi tudi ti ljudje pomagali drugim srečati Jezusa in hoditi za njim?"
+    ],
+    "heading_html": "Kaj si želite, da bi Bog <em>storil?</em>",
+    "lead": "Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Vzemite si čas za molitev, poslušanje in razmislek:"
+   },
+   {
+    "type": "callout",
+    "label": "Ubesedite svojo vizijo",
+    "text": "V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«"
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "**Naredite naslednji zvesti korak**",
+     "Svojo nastajajočo vizijo delite z Jezusovim sledilcem, ki mu zaupate, in skupaj molite zanjo. S kom bi lahko začeli hoditi skupaj in kateri praktičen korak bi lahko naredili ta teden? Zapišite izjavo »Jaz bom …«.",
+     "Preden začnete, vam ni treba videti celotne slike. Svojo vizijo še naprej prinašajte pred Boga, jo preverjajte v luči Svetega pisma in jo izpopolnjujte, ko se učite skozi poslušnost."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Vision",
+  "title_html": "<em>Vision</em>",
+  "desc": "Explore the shared vision for all 212 Slovenian municipalities and put into words what you long to see God do.",
+  "og_desc": "Explore the shared vision for all 212 Slovenian municipalities and put into words what you long to see God do.",
+  "kicker": "Tool · Sow",
+  "category": "Sow",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "We believe God's heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life. As Lord, He sends His Church to make disciples of all nations, teaching them to obey everything He commanded.",
+     "Our vision is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.",
+     "We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God's Word.",
+     "As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through reconciled relationships, practical care, generosity, peace, and hope."
+    ]
+   },
+   {
+    "type": "municipalities",
+    "title": "Map of Slovenia showing the boundaries of all 212 municipalities",
+    "credit": "Map: geoBoundaries (CC BY 4.0)."
+   },
+   {
+    "type": "list",
+    "items": [
+     "**People and places:** Who has God placed on your heart? Consider your oikos, neighborhood, workplace, affinity, or municipality.",
+     "**Kingdom fruit:** What do you long to see change as these people encounter Jesus and learn to follow Him? What would His love and Kingdom becoming visible look like there?",
+     "**God's work:** Where do you already see spiritual openness, relationships deepening, or opportunities to serve?",
+     "**Your contribution:** How might God use your gifts, experiences, and relationships? What part might He be inviting you to play?",
+     "**Multiplication:** What could it look like for these people to help others encounter and follow Jesus too?"
+    ],
+    "heading_html": "What Do You Long to See God <em>Do?</em>",
+    "lead": "Our shared vision takes shape as ordinary people respond to Jesus among the people and places He has entrusted to them. Take time to pray, listen, and consider:"
+   },
+   {
+    "type": "callout",
+    "label": "Put Your Vision into Words",
+    "text": "Write one or two sentences describing what you long to see God do. You could begin: \"I am trusting God to see...\""
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "**Take a Faithful Next Step**",
+     "Share your emerging vision with a trusted follower of Jesus and pray about it together. Who could you begin walking with, and what is one practical step you could take this week? Write an \"I will...\" statement.",
+     "You do not need to see the whole picture before beginning. Keep bringing your vision before God, weighing it against Scripture, and refining it as you learn through obedience."
+    ]
+   }
+  ]
+ }
+}
