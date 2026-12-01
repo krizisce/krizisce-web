@@ -1,0 +1,85 @@
+{
+ "id": "moji-naslednji-koraki",
+ "slug": {
+  "sl": "moji-naslednji-koraki",
+  "en": "my-next-steps"
+ },
+ "pdf": {
+  "sl": "moji-naslednji-koraki.pdf",
+  "en": "my-next-steps.pdf"
+ },
+ "sl": {
+  "title_plain": "Moji naslednji koraki",
+  "title_html": "Moji naslednji <em>koraki</em>",
+  "desc": "Štiri vprašanja za razmislek in zapis naslednjega zvestega koraka.",
+  "og_desc": "Štiri vprašanja za razmislek in zapis naslednjega zvestega koraka.",
+  "category": "Začni tukaj",
+  "kicker": "Začni tukaj",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Vzemite si čas za molitev in razmislek o tem, kar vam je Bog kazal ta konec tedna. Zapišite svoje naslednje zveste korake."
+    ]
+   },
+   {
+    "type": "reflection_form",
+    "items": [
+     {
+      "title": "Kdo: Koga mi Bog polaga na srce?",
+      "prompt": "Prepoznajte osebo ali skupino, v katero bi lahko bolj zavestno vlagali."
+     },
+     {
+      "title": "Kaj: Kateri je moj naslednji korak poslušnosti?",
+      "prompt": "Zapišite preprost, jasen in izvedljiv korak \"Jaz bom ...\", ki ga lahko naredite v naslednjih 7–14 dneh."
+     },
+     {
+      "title": "Kako: Kaj bi mi pomagalo narediti ta korak?",
+      "prompt": "Določite, katero orodje, usposabljanje, vir, molitev ali praktično pomoč potrebujete."
+     },
+     {
+      "title": "S kom: S kom bom hodil, ko naredim ta korak?",
+      "prompt": "Izberite nekoga, s komer boste delili svojo odločitev, skupaj molili in se znova povezali, da razmislite, kako je šlo."
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "My Next Steps",
+  "title_html": "My Next <em>Steps</em>",
+  "desc": "Four prompts to reflect on what God is showing you and write down a faithful next step.",
+  "og_desc": "Four prompts to reflect on what God is showing you and write down a faithful next step.",
+  "category": "Start here",
+  "kicker": "Start here",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Take time to pray and reflect on what God has been showing you this weekend. Write down your next faithful steps."
+    ]
+   },
+   {
+    "type": "reflection_form",
+    "items": [
+     {
+      "title": "Who: Who is God putting on my heart?",
+      "prompt": "Identify a person or group you could invest in more intentionally."
+     },
+     {
+      "title": "What: What is my next step of obedience?",
+      "prompt": "Write a simple, clear, and realistic \"I will...\" step you can take in the next 7–14 days."
+     },
+     {
+      "title": "How: What would help me take that step?",
+      "prompt": "Identify a tool, training, resource, prayer, or practical help you need."
+     },
+     {
+      "title": "With whom: Who will I walk with as I take this step?",
+      "prompt": "Choose someone to share your commitment with, pray with, and reconnect with to reflect on how it went."
+     }
+    ]
+   }
+  ]
+ }
+}

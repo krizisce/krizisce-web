@@ -1,0 +1,374 @@
+{
+ "id": "pot-voditeljstva",
+ "slug": {
+  "sl": "pot-voditeljstva",
+  "en": "leadership-pathway"
+ },
+ "pdf": {
+  "sl": "pot-voditeljstva.pdf",
+  "en": "leadership-pathway.pdf"
+ },
+ "sl": {
+  "title_plain": "Pot voditeljstva",
+  "title_html": "Pot <em>voditeljstva</em>",
+  "desc": "Vloge na Poti delanja učencev in trije krogi služenja v mreži.",
+  "og_desc": "Vloge na Poti delanja učencev in trije krogi služenja v mreži.",
+  "category": "Voditeljstvo in mreža",
+  "kicker": "Voditeljstvo in mreža",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Vodenje v naši mreži v Sloveniji prepoznavamo, ne prizadevamo si za položaje; te vloge niso lestev, po kateri bi se moral povzpeti vsak. Poleg dejavnosti opazujemo značaj, poslušnost, zvestobo, skrb, vpliv in sad, ki kažejo, kje Bog zaupa odgovornost. Voditelje prepoznamo in opremimo z oblastjo za dobro služenje, ob tem pa še naprej živijo lajfstajl delanja učencev.",
+     "Ko se prepoznavajo voditelji in se žetev množi, mreža zagotavlja odnose in podporo, da nihče ne služi sam. Kadar je mogoče, odgovornost ostaja pri ljudeh iz oikosa, skupnosti s skupnimi interesi, soseske ali občine, ki jo dosegamo. Lokalne ekipe povezujejo voditelje, po katerih se delo množi, z molitvijo, coachingom, skrbjo in skupnim poslanstvom. Nekaterim zrelim voditeljem zaupamo, da udejanjajo Služimo v regionalnih ekipah in Oskrbujmo v državni ekipi ter pri tem opremljajo voditelje, jim nudijo coaching in jih povezujejo po vsej mreži.",
+     "To so prekrivajoči se krogi služenja, ne hierarhija. Avtoriteto uporabljamo za služenje in krepitev drugih, ne za gospodovanje nad njimi (Matej 20,25–28). Voditelji lahko služijo v več krogih in pri tem še naprej živijo isti lajfstajl delanja učencev. Ob teh vlogah Sodelujmo opisuje, kako se cerkve, krščanske službe, voditelji, ekipe in organizacije pridružujejo skupnemu poslanstvu, pri tem pa ohranjajo svobodo glede svojih metod, struktur in jezika."
+    ]
+   },
+   {
+    "type": "pathway_overview",
+    "lang": "sl",
+    "groups": [
+     {
+      "id": "abide",
+      "title": "Prebivajmo – Udeleženec",
+      "paragraphs": [
+       "Udeleženec šele sprejema od Jezusa in se nanj odziva, ne da bi pri tem že načrtno pomagal drugim. Morda šele spoznava Jezusa in njegovo kraljestvo ali pa mu že sledi, vendar je delanje učencev zanj nekaj novega."
+      ],
+      "tools": [
+       {
+        "title": "Čas z Bogom",
+        "href": "/viri/cas-z-bogom"
+       },
+       {
+        "title": "Molitev: biti napolnjen s Svetim Duhom in poslušanje",
+        "href": "/viri/sveti-duh-poslusanje"
+       },
+       {
+        "title": "Molitev preobrazbe",
+        "href": "/viri/molitev-preobrazbe"
+       }
+      ]
+     },
+     {
+      "id": "sow",
+      "title": "Sejmo – Učenec, ki dela učence",
+      "paragraphs": [
+       "A Disciple-Maker responds to Jesus' invitation to \"follow me\" by sowing seeds of the Kingdom in everyday relationships—sharing how Jesus is at work, praying simply and expectantly so others can experience Him, connecting them with Jesus, and releasing them to share in their own oikos."
+      ],
+      "tools": [
+       {
+        "title": "Zemljevid oikos",
+        "href": "/viri/zemljevid-oikos"
+       },
+       {
+        "title": "Vizija",
+        "href": "/viri/vizija"
+       },
+       {
+        "title": "Molitveni sprehod in post",
+        "href": "/viri/molitveni-sprehod-post"
+       },
+       {
+        "title": "Duhovniška molitev",
+        "href": "/viri/duhovniska-molitev"
+       },
+       {
+        "title": "Molitveni koledar",
+        "href": "/viri/molitveni-koledar"
+       }
+      ],
+      "paragraph_lang": "en"
+     },
+     {
+      "id": "root",
+      "title": "Ukoreninimo se – Vodič odkrivanja",
+      "paragraphs": [
+       "Vodič odkrivanja zbere duhovno odprte ljudi iz svojega oikosa v skupino odkrivanja okoli Božje besede. Z Odkrivanjem Svetega pisma skupini pomaga brati, udejanjati in deliti Božjo besedo ter se pomikati proti spreobrnjenju, veri in predanosti Jezusu."
+      ],
+      "tools": [
+       {
+        "title": "Odkrivanje Svetega pisma",
+        "href": "/viri/odkrivanje-svetega-pisma"
+       },
+       {
+        "title": "Odkrivanje Svetega pisma: zaznamek",
+        "href": "/viri/dbs-zaznamek"
+       },
+       {
+        "title": "Diagram treh krogov",
+        "href": "/viri/diagram-treh-krogov"
+       }
+      ]
+     },
+     {
+      "id": "grow",
+      "title": "Rastimo – Duhovni starš",
+      "paragraphs": [
+       "Duhovni starš pomaga novim učencem posvetiti se skupnemu življenju in rasti v duhovno družino, ki skupaj slavi Boga, živi v skupnosti in ostaja dejavna v poslanstvu. Rast neguje z molitvijo, skrbjo, spodbudo, opominjanjem in zgledom ter vsakemu članu pomaga delati učence."
+      ],
+      "tools": [
+       {
+        "title": "Družinska miza",
+        "href": "/viri/druzinska-miza"
+       },
+       {
+        "title": "Mestna cerkev",
+        "href": "/viri/mestna-cerkev"
+       },
+       {
+        "title": "Molitev za svobodo & POUK",
+        "href": "/viri/molitev-za-svobodo"
+       },
+       {
+        "title": "Mentorski coaching",
+        "href": "/viri/mentorski-coaching"
+       }
+      ]
+     },
+     {
+      "id": "harvest",
+      "title": "Žetev – Voditelj lokalne ekipe",
+      "paragraphs": [
+       "Voditelj lokalne ekipe pomaga nastajajočim voditeljem, da ostajajo povezani z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom, da se lahko učenci, ki delajo učence, skupine odkrivanja in duhovne družine še naprej množijo v novih mrežah odnosov."
+      ],
+      "tools": [
+       {
+        "title": "Pet služb",
+        "href": "/viri/pet-sluzb"
+       },
+       {
+        "title": "Zdrave ekipe",
+        "href": "/viri/zdrave-ekipe"
+       },
+       {
+        "title": "Počitek in obnova",
+        "href": "/viri/pocitek-in-obnova"
+       }
+      ]
+     },
+     {
+      "id": "serve",
+      "title": "Služimo – Diakon",
+      "paragraphs": [
+       "Diakon je zrel voditelj, ki služi v regionalni ekipi z molitvijo, opremljanjem, coachingom, povezovanjem in praktično skrbjo. Krepi lokalne ekipe in voditelje ter še naprej osebno kaže zgled delanja učencev."
+      ],
+      "tools": [
+       {
+        "title": "Srečanja",
+        "href": "/viri/srecanja"
+       },
+       {
+        "title": "Skupni čas molitve",
+        "href": "/viri/skupni-cas-molitve"
+       }
+      ]
+     },
+     {
+      "id": "steward",
+      "title": "Oskrbujmo – Starešina",
+      "paragraphs": [
+       "Starešina je zrel voditelj, ki služi v državni ekipi. Pomaga oskrbovati edinost, nauk, vizijo in dolgoročno zdravje mreže, varovati njen skupni DNK ter ohranjati zdravo odgovornost in samostojnost na lokalni ravni."
+      ],
+      "tools": [
+       {
+        "title": "Kolegialni coaching",
+        "href": "/viri/kolegialni-coaching"
+       }
+      ]
+     },
+     {
+      "id": "collaborate",
+      "title": "Sodelujmo – Partner mreže",
+      "paragraphs": [
+       "Partner mreže je cerkev, krščanska služba, voditelj, ekipa ali organizacija, ki deli vizijo delanja učencev po vsej Sloveniji in sodeluje z mrežo, pri tem pa ohranja svobodo glede svojih metod, struktur in jezika."
+      ],
+      "tools": []
+     }
+    ],
+    "related_href": "/viri/pot-delanja-ucencev",
+    "nav_label": "Pot delanja učencev"
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Leadership Pathway",
+  "title_html": "Leadership <em>Pathway</em>",
+  "desc": "Explore disciple-making roles and the three circles of service in the network.",
+  "og_desc": "Explore disciple-making roles and the three circles of service in the network.",
+  "category": "Leadership and network",
+  "kicker": "Leadership and network",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Leadership throughout our network in Slovenia is recognized, not pursued; these roles are not a ladder everyone must climb. We look beyond activity to character, obedience, faithfulness, care, influence, and fruit that show where God is entrusting responsibility. We recognize and equip leaders with authority to serve well as they continue the disciple-making lifestyle.",
+     "As leaders emerge and the harvest multiplies, the network provides relationships and support so no one serves alone. Whenever possible, responsibility remains with people from the oikos, affinity, neighborhood, or občina being reached. Local Teams connect multiplying leaders through prayer, coaching, care, and shared mission. Some mature leaders are entrusted to Serve on Regional Teams and Steward on the National Team, equipping, coaching, and connecting leaders across the network.",
+     "These teams are overlapping circles of service, not a hierarchy; authority is exercised to serve and strengthen others, not lord over them (Matthew 20:25– 28). Leaders may serve in multiple circles while continuing the same disciple-making life. Alongside these roles, Collaborate describes how churches, ministries, leaders, teams, and organizations join the shared mission while remaining free in their own methods, structures, and language."
+    ]
+   },
+   {
+    "type": "pathway_overview",
+    "lang": "en",
+    "groups": [
+     {
+      "id": "abide",
+      "title": "Abide — Participant",
+      "paragraphs": [
+       "A Participant receives and responds to Jesus rather than intentionally helping others do the same. This person may be encountering Jesus and His Kingdom, or already following Him but new to disciple-making."
+      ],
+      "tools": [
+       {
+        "title": "Time with God",
+        "href": "/viri/en/time-with-god"
+       },
+       {
+        "title": "Holy Spirit & Listening",
+        "href": "/viri/en/holy-spirit-and-listening"
+       },
+       {
+        "title": "Transformational Prayer",
+        "href": "/viri/en/transformational-prayer"
+       }
+      ]
+     },
+     {
+      "id": "sow",
+      "title": "Sow — Disciple-Maker",
+      "paragraphs": [
+       "A Disciple-Maker responds to Jesus' invitation to \"follow me\" by sowing seeds of the Kingdom in everyday relationships—sharing how Jesus is at work, praying simply and expectantly so others can experience Him, connecting them with Jesus, and releasing them to share in their own oikos."
+      ],
+      "tools": [
+       {
+        "title": "Oikos Map",
+        "href": "/viri/en/oikos-map"
+       },
+       {
+        "title": "Vision",
+        "href": "/viri/en/vision"
+       },
+       {
+        "title": "Prayer Walking & Fasting",
+        "href": "/viri/en/prayer-walking-and-fasting"
+       },
+       {
+        "title": "Priestly Prayer",
+        "href": "/viri/en/priestly-prayer"
+       },
+       {
+        "title": "Prayer Calendar",
+        "href": "/viri/en/prayer-calendar"
+       }
+      ]
+     },
+     {
+      "id": "root",
+      "title": "Root — Discovery Guide",
+      "paragraphs": [
+       "A Discovery Guide gathers spiritually open people from the guide's own oikos into a Discovery Group around God's Word. Through Discovery Bible Study, the guide helps the group read, apply, and share God's Word while moving toward repentance, faith, and surrender to Jesus."
+      ],
+      "tools": [
+       {
+        "title": "Discovery Bible Study",
+        "href": "/viri/en/discovery-bible-study"
+       },
+       {
+        "title": "DBS Bookmark",
+        "href": "/viri/en/dbs-bookmark"
+       },
+       {
+        "title": "3 Circles",
+        "href": "/viri/en/3-circles"
+       }
+      ]
+     },
+     {
+      "id": "grow",
+      "title": "Grow — Spiritual Parent",
+      "paragraphs": [
+       "A Spiritual Parent helps new disciples commit to life together and grow into a Spiritual Family that worships, lives in community, and stays on mission together. The parent nurtures through prayer, care, encouragement, correction, and modeling, helping each member make disciples."
+      ],
+      "tools": [
+       {
+        "title": "Family Table",
+        "href": "/viri/en/family-table"
+       },
+       {
+        "title": "City Church",
+        "href": "/viri/en/city-church"
+       },
+       {
+        "title": "Freedom Prayer & MAWL",
+        "href": "/viri/en/freedom-prayer-and-mawl"
+       },
+       {
+        "title": "Mentor Coaching",
+        "href": "/viri/en/mentor-coaching"
+       }
+      ]
+     },
+     {
+      "id": "harvest",
+      "title": "Harvest — Local Team Leader",
+      "paragraphs": [
+       "A Local Team Leader helps emerging leaders stay connected through prayer, coaching, care, encouragement, and shared mission so Disciple-Makers, Discovery Groups, and Spiritual Families can continue multiplying into new relational networks."
+      ],
+      "tools": [
+       {
+        "title": "The Fivefold Ministry",
+        "href": "/viri/en/fivefold-ministry"
+       },
+       {
+        "title": "Healthy Teams",
+        "href": "/viri/en/healthy-teams"
+       },
+       {
+        "title": "Rest & Renewal",
+        "href": "/viri/en/rest-and-renewal"
+       }
+      ]
+     },
+     {
+      "id": "serve",
+      "title": "Serve — Deacon",
+      "paragraphs": [
+       "A Deacon is a mature leader who serves on a Regional Team through prayer, equipping, coaching, connection, and practical care, strengthening Local Teams and leaders while continuing to model disciple-making personally."
+      ],
+      "tools": [
+       {
+        "title": "Gatherings",
+        "href": "/viri/en/gatherings"
+       },
+       {
+        "title": "Prayer Times",
+        "href": "/viri/en/prayer-times"
+       }
+      ]
+     },
+     {
+      "id": "steward",
+      "title": "Steward — Elder",
+      "paragraphs": [
+       "An Elder is a mature leader who serves on the National Team, helping steward the unity, doctrine, vision, and long-term health of the network, guard the network's shared DNA, and protect healthy local ownership."
+      ],
+      "tools": [
+       {
+        "title": "Peer Coaching",
+        "href": "/viri/en/peer-coaching"
+       }
+      ]
+     },
+     {
+      "id": "collaborate",
+      "title": "Collaborate — Network Partner",
+      "paragraphs": [
+       "A Network Partner is a church, ministry, leader, team, or organization that shares the vision for disciple-making across Slovenia and works alongside the network while remaining free in its own methods, structures, and language."
+      ],
+      "tools": []
+     }
+    ],
+    "related_href": "/viri/en/disciple-making-pathway",
+    "nav_label": "Disciple-Making Pathway"
+   }
+  ]
+ }
+}

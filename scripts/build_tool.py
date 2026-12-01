@@ -185,7 +185,63 @@ def b_prayer_wheel(b, k):
     return section(b, wheel, "prayer-wheel-block") + b_steps(dict(b, anchors=True), k)
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel)
+def overview_links(links):
+    return "".join(f'<a href="{esc(link["href"])}">{esc(link["title"])}</a>' for link in links)
+
+
+def overview_nav(groups, label):
+    links = overview_links([dict(href="#" + group["id"], title=group["title"]) for group in groups])
+    return f'<div class="wrap"><nav class="overview-nav" aria-label="{esc(label)}">{links}</nav></div>'
+
+
+def b_pathway_overview(b, k):
+    from build_viri import SL, EN, diagram
+
+    groups = b["groups"]
+    art = diagram(SL if b["lang"] == "sl" else EN)
+    ids = {group["id"] for group in groups}
+    art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
+                 lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
+    content = section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
+    for i, group in enumerate(groups, 1):
+        key = f"{k}-group-{i}"
+        paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
+        paragraphs = "".join(f'<p{paragraph_lang} data-key="{key}-{j}">{rich(p)}</p>' for j, p in enumerate(group["paragraphs"], 1))
+        links = f'<div class="overview-tools">{overview_links(group["tools"])}</div>' if group.get("tools") else ""
+        content += (f'<section class="intro overview-section" id="{esc(group["id"])}"><div class="wrap">'
+                    f'{head(dict(heading_html=esc(group["title"])), key)}{paragraphs}{links}</div></section>')
+    return content
+
+
+def b_challenges(b, k):
+    content = overview_nav(b["groups"], b["nav_label"])
+    for i, group in enumerate(b["groups"], 1):
+        key = f"{k}-group-{i}"
+        cards = []
+        for j, item in enumerate(group["items"], 1):
+            item_key = f"{key}-{j}"
+            resources = "".join(
+                f'<a class="challenge-resource" href="{esc(resource["href"])}" data-key="{item_key}-resource-{n}">'
+                f'<b>{esc(resource["title"])}</b><span>{esc(resource["desc"])}</span></a>'
+                for n, resource in enumerate(item["resources"], 1))
+            cards.append(f'<details name="{k}-challenges" class="challenge"><summary data-key="{item_key}-prompt">'
+                         f'{esc(item["prompt"])}</summary><div class="challenge-preview">'
+                         f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
+                         f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>{resources}</div></details>')
+        content += (f'<section class="challenge-group" id="{esc(group["id"])}"><div class="wrap">'
+                    f'{head(dict(heading_html=esc(group["title"])), key)}{"".join(cards)}</div></section>')
+    return content + '<script src="/viri/challenges.js" defer></script>'
+
+
+def b_reflection_form(b, k):
+    items = "".join(
+        f'<article class="reflection-prompt"><h3 data-key="{k}-{i}-title">{esc(item["title"])}</h3>'
+        f'<p data-key="{k}-{i}-prompt">{rich(item["prompt"])}</p><div class="reflection-lines" aria-hidden="true"></div></article>'
+        for i, item in enumerate(b["items"], 1))
+    return section(b, f'<div class="reflection-prompts">{items}</div>')
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -206,6 +262,8 @@ def build(tool, lang):
                                    ("prayer_wheel", "prayer-wheel.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
+    if block_types & {"pathway_overview", "challenges", "reflection_form"}:
+        css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'

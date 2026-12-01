@@ -316,8 +316,10 @@
    "movement": null,
    "ring": null,
    "kind": "overview",
-   "notes": "Start-here page for the whole pathway",
-   "status": "not built"
+   "notes": "Built from content/tools/pot-delanja-ucencev.json. Start-here page for the whole pathway",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/pot-delanja-ucencev",
+   "url_en": "/viri/en/disciple-making-pathway"
   },
   {
    "slug_sl": "pot-voditeljstva",
@@ -328,8 +330,10 @@
    "movement": null,
    "ring": null,
    "kind": "overview",
-   "notes": "Explains the outer rings: Serve, Steward, Collaborate",
-   "status": "not built"
+   "notes": "Built from content/tools/pot-voditeljstva.json. Explains the outer rings: Serve, Steward, Collaborate",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/pot-voditeljstva",
+   "url_en": "/viri/en/leadership-pathway"
   },
   {
    "slug_sl": "izzivi",
@@ -340,8 +344,10 @@
    "movement": null,
    "ring": null,
    "kind": "finder",
-   "notes": "Situation to tool finder; basis for the 'next best resource' survey",
-   "status": "not built"
+   "notes": "Built from content/tools/izzivi.json. Situation to tool finder; basis for the 'next best resource' survey",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/izzivi",
+   "url_en": "/viri/en/challenges"
   },
   {
    "slug_sl": "moji-naslednji-koraki",
@@ -352,8 +358,10 @@
    "movement": null,
    "ring": null,
    "kind": "any",
-   "notes": "Closing reflection for weekend trainings",
-   "status": "not built"
+   "notes": "Built from content/tools/moji-naslednji-koraki.json. Closing reflection for weekend trainings",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/moji-naslednji-koraki",
+   "url_en": "/viri/en/my-next-steps"
   }
  ]
 }
