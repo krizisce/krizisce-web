@@ -146,8 +146,10 @@
    "movement": "root",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/dbs-zaznamek.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/dbs-zaznamek",
+   "url_en": "/viri/en/dbs-bookmark"
   },
   {
    "slug_sl": "diagram-treh-krogov",
