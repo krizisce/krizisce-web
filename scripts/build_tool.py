@@ -148,7 +148,16 @@ def b_dbs(b, k):
     return "".join(out)
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs)
+def b_three_circles(b, k):
+    template = (ROOT / "scripts/three-circles.svg").read_text(encoding="utf-8")
+    fields = {name: esc(b[name]) for name in ("title", "description", "design", "brokenness", "jesus")}
+    art = template.format(key=k, **fields)
+    replay = f'<button type="button" class="tlink circles-replay" data-key="{k}-replay" hidden>{esc(b["replay"])}</button>'
+    return section(b, f'<figure class="circles-figure">{art}{replay}</figure>'
+                      '<script src="/viri/three-circles.js" defer></script>')
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -164,8 +173,10 @@ def build(tool, lang):
     if c.get("verse"):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
-    if any(b["type"] == "dbs" for b in c["blocks"]):
-        css += (ROOT / "scripts/dbs.css").read_text(encoding="utf-8")
+    block_types = {b["type"] for b in c["blocks"]}
+    for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css")):
+        if block_type in block_types:
+            css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     return f"""<!doctype html>
 <html lang="{lang}">

@@ -1,0 +1,29 @@
+<svg class="circles-art" viewBox="0 0 640 495" role="img" aria-labelledby="{key}-title {key}-description">
+  <title id="{key}-title">{title}</title>
+  <desc id="{key}-description">{description}</desc>
+  <defs>
+    <marker id="{key}-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1L5 4 1 7" fill="none" stroke="#255b82" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g class="circles-node circles-origin" transform="translate(144 148)">
+    <circle r="105"/>
+    <path class="circles-heart" d="M0 22C-15 9-45-9-43-32C-41-55-13-61 0-40C13-61 41-55 43-32C45-9 15 9 0 22Z"/>
+    <text y="61" data-key="{key}-design">{design}</text>
+  </g>
+  <path class="circles-route circles-sin" pathLength="1" d="M258 142 Q320 111 382 142" marker-end="url(#{key}-arrow)"/>
+  <g class="circles-node circles-broken" transform="translate(496 148)">
+    <circle r="105"/>
+    <path class="circles-zigzag" d="M-50 7L-22-40-26 12 9-46 5 11 42-28 33 12 52-2"/>
+    <path class="circles-escape" d="M-47-94q-15-19 9-18t-4-20 M0-105q-18-15 0-20t6-19 M49-94q-9-20 11-18t11-15"/>
+    <text y="61" data-key="{key}-brokenness">{brokenness}</text>
+  </g>
+  <path class="circles-route circles-repent" pathLength="1" d="M482 263 Q465 328 426 359" marker-end="url(#{key}-arrow)"/>
+  <g class="circles-node circles-gospel" transform="translate(320 375)">
+    <circle r="105"/>
+    <path class="circles-crown" d="M-31-65L-35-88-13-77 0-103 13-77 35-88 31-65Z"/>
+    <path class="circles-cross" d="M0-38V15M-16-22H16 M-51 8V-26m-9 9 9-9 9 9 M51-26V8m-9-9 9 9 9-9"/>
+    <text y="61" data-key="{key}-jesus">{jesus}</text>
+  </g>
+  <path class="circles-route circles-return" pathLength="1" d="M211 359 Q173 330 158 263" marker-end="url(#{key}-arrow)"/>
+</svg>

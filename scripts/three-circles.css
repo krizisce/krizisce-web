@@ -1,0 +1,30 @@
+
+.circles-figure{margin:0;max-width:680px;background:var(--paper);border:1px solid var(--rule);border-radius:var(--r);padding:clamp(10px,2.5vw,25px)}
+.circles-art{width:100%;height:auto;display:block}
+.circles-node circle{fill:var(--ivory);stroke:var(--navy);stroke-width:3}
+.circles-art text{fill:var(--navy);text-anchor:middle;font:700 26px var(--sans)}
+.circles-art path:not(marker path){fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.circles-heart,.circles-cross{stroke:var(--blue)}
+.circles-zigzag,.circles-escape{stroke:var(--orange)}
+.circles-crown{stroke:var(--ochre)}
+.circles-route{stroke:#255b82}
+.circles-replay[hidden]{display:none}
+.circles-replay{margin:4px 0 0 8px}
+.circles-figure.is-playing .circles-route{stroke-dasharray:1;animation:draw-circles-route .5s ease-out both}
+.circles-figure.is-playing .circles-node{animation:reveal-circles-node .3s ease-out both}
+.circles-figure.is-playing .circles-sin{animation-delay:.15s}
+.circles-figure.is-playing .circles-broken{animation-delay:.5s}
+.circles-figure.is-playing .circles-repent{animation-delay:.65s}
+.circles-figure.is-playing .circles-gospel{animation-delay:1s}
+.circles-figure.is-playing .circles-return{animation-delay:1.15s}
+@keyframes reveal-circles-node{from{opacity:0}to{opacity:1}}
+@keyframes draw-circles-route{from{opacity:0;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  .circles-figure.is-playing .circles-route,.circles-figure.is-playing .circles-node{animation:none}
+  .circles-replay{display:none}
+}
+@media print{
+  .circles-figure{break-inside:avoid}
+  .circles-replay{display:none}
+  .circles-figure.is-playing .circles-route,.circles-figure.is-playing .circles-node{animation:none}
+}

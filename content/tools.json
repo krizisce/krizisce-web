@@ -162,8 +162,10 @@
    "movement": "root",
    "ring": null,
    "kind": null,
-   "notes": "Placed in Root (repent and believe); could be Sow",
-   "status": "not built"
+   "notes": "Built from content/tools/diagram-treh-krogov.json. Placed in Root (repent and believe); could be Sow.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/diagram-treh-krogov",
+   "url_en": "/viri/en/3-circles"
   },
   {
    "slug_sl": "druzinska-miza",
