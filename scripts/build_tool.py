@@ -95,7 +95,20 @@ def b_questions(b, k):
 def b_callout(b, k):
     return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout)
+def b_municipalities(b, k):
+    source = (ROOT / "public/assets/slovenia.js").read_text(encoding="utf-8")
+    geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().removesuffix(";"))
+    paths = "".join('<path d="%s"><title>%s</title></path>' % (esc(m["d"]), esc(m["n"]))
+                    for m in geometry["o"])
+    viewbox = f'-10 -10 {geometry["w"] + 20} {geometry["h"] + 20}'
+    map_svg = (f'<svg viewBox="{viewbox}" width="100%" role="img" aria-labelledby="{k}-map-title" '
+               'style="display:block;max-width:760px;height:auto">'
+               f'<title id="{k}-map-title" data-key="{k}-title">{esc(b["title"])}</title>'
+               f'<g fill="#1A3656" stroke="#F8F5ED" stroke-width=".8" stroke-linejoin="round">{paths}</g></svg>')
+    return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -109,7 +122,7 @@ def build(tool, lang):
     if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
     verse = ""
     if c.get("verse"):
-        verse = '<figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
+        verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -154,8 +167,7 @@ def build(tool, lang):
         <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
       </div>
       <p class="meta">{meta}</p>
-      {verse}
-    </div>
+{verse}    </div>
   </section>
 
   {body}

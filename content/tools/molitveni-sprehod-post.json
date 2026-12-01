@@ -1,0 +1,189 @@
+{
+ "id": "molitveni-sprehod-post",
+ "slug": {
+  "sl": "molitveni-sprehod-post",
+  "en": "prayer-walking-and-fasting"
+ },
+ "pdf": {
+  "sl": "molitveni-sprehod-post.pdf",
+  "en": "prayer-walking-and-fasting.pdf"
+ },
+ "sl": {
+  "title_plain": "Molitveni sprehod in post",
+  "title_html": "Molitveni sprehod in <em>post</em>",
+  "desc": "Molite za ljudi in kraje, kjer živite, ter načrtujte post z določenim namenom.",
+  "og_desc": "Molite za ljudi in kraje, kjer živite, ter načrtujte post z določenim namenom.",
+  "kicker": "Orodje · Sejmo",
+  "category": "Sejmo",
+  "blocks": [
+   {
+    "type": "steps",
+    "items": [
+     {
+      "h": "Molite za osebno zaščito",
+      "t": "Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito."
+     },
+     {
+      "h": "Stopite vmes",
+      "t": "Zavestno se odločite posredovati za kraj in njegove ljudi. Molite z duhovno oblastjo, ki jo Jezus daje svojemu ljudstvu."
+     },
+     {
+      "h": "Poslušajte / vprašajte",
+      "t": "Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«"
+     },
+     {
+      "h": "Odstranjujte plevel",
+      "t": "Prosite Boga, naj vam pokaže, kaj bi lahko v tem kraju oviralo duhovno življenje: strah, razdeljenost, krivica, čaščenje lažnih bogov ali zatiranje. Če vas Duh vodi, molite z Jezusovo oblastjo, naj tema izgubi vpliv, resnica in mir pa rasteta."
+     },
+     {
+      "h": "Sadite",
+      "t": "Med hojo blagoslavljajte, izrekajte mir in gradite kulturo Božjega kraljestva. Zavestno molite za:",
+      "bullets": [
+       "Ljudi: molite po imenu za določene ljudi, ki jih vidite ali vas Bog spomni nanje",
+       "Kraje: domove, šole, delovna mesta, skupnosti ljudi s skupnimi interesi in soseske",
+       "Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo"
+      ]
+     }
+    ],
+    "heading_html": "Molitveni <em>sprehod</em>",
+    "lead": "Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir."
+   },
+   {
+    "type": "callout",
+    "label": "Primer molitve za osebno zaščito",
+    "text": "Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen."
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "h": "Določite namen",
+      "t": "Post je več kot zgolj odpovedovanje. Določite, glede česa se želite posebej obrniti na Boga. Lahko se postite za modrost ali vodstvo, preboj v težki situaciji, globljo predanost Bogu ali za človeka, svoj oikos oziroma skupnost. Zapišite en stavek: »Postim se in prosim Boga za ______.«"
+     },
+     {
+      "h": "Izberite obliko in trajanje",
+      "t": "Začnite z majhnim korakom, na primer z enim obrokom ali enim dnem. Pogosta primera sta:",
+      "bullets": [
+       "Delni post (omejena prehrana, pogosto imenovan Danielov post)",
+       "Post ob vodi (brez hrane, samo voda)"
+      ]
+     },
+     {
+      "h": "Odločite se, ali bo post oseben ali skupen",
+      "t": "Če se postite z drugimi, se dogovorite o začetku in koncu, kako boste molili in kako boste ostajali v stiku."
+     },
+     {
+      "h": "Načrtujte molitev",
+      "t": "Odločite se, kako boste uporabili čas, ki ga običajno namenjate hranjenju ali dejavnosti, ki ste se ji odpovedali. Lahko berete Sveto pismo, slavite Boga, posredujete v molitvi, uporabite Molitev poslušanja ali se odpravite na Molitveni sprehod."
+     },
+     {
+      "h": "Odzovite se v poslušnosti",
+      "t": "Na koncu zapišite preprost korak »Jaz bom …«, povezan s tem, kar zaznavate, da Bog govori. Lahko določite, s kom boste stopili v stik, kateri pogovor boste začeli ali kateri naslednji korak k Odkrivanju Svetega pisma boste naredili."
+     }
+    ],
+    "heading_html": "<em>Post</em>",
+    "lead": "Post je prostovoljna odpoved hrani ali drugemu običajnemu delu življenja za določen duhovni namen. Pomaga nam, da se osredotočimo na molitev, izrazimo odvisnost od Boga in iščemo njegov preboj. Lakota ali praznina zaradi tega, čemur smo se odpovedali, nas spominja, naj molimo in pozornost obrnemo h Gospodu. Post se pojavlja skozi celo Sveto pismo. Jezus je o njem učil in prva cerkev se je postila. Lahko se postimo sami ali skupaj z drugimi."
+   },
+   {
+    "type": "list",
+    "items": [
+     "Ohranite duhovno zdrav post: iščite Boga, ne pozornosti, in naj cilj ne bo »doživeti nekaj posebnega«.",
+     "Če imate zdravstvene težave, post od hrane morda ni moder. Začnite z majhnim korakom in ravnajte modro.",
+     "Včasih lahko občutite odpor ali malodušje. Ostanite mirni, vztrajajte v molitvi in ohranite preprostost.",
+     "Če se postite za poslanstvo, vključite svoj oikos. Molite po imenu za ljudi, ki so daleč od Boga, in prosite za odprta vrata, da jih blagoslovite, z njimi delite in jim pomagate izkusiti Jezusa.",
+     "Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi."
+    ],
+    "heading_html": "<em>Opombe</em>"
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Prayer Walking & Fasting",
+  "title_html": "Prayer Walking &amp; <em>Fasting</em>",
+  "desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
+  "og_desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
+  "kicker": "Tool · Sow",
+  "category": "Sow",
+  "blocks": [
+   {
+    "type": "steps",
+    "items": [
+     {
+      "h": "Pray for Personal Covering",
+      "t": "Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below."
+     },
+     {
+      "h": "Stand in the Gap",
+      "t": "Choose to intercede intentionally for a place and its people. Pray with the spiritual authority Jesus gives His people."
+     },
+     {
+      "h": "Listen / Ask",
+      "t": "Pay attention to what is happening around you. Ask, \"Lord, what are You already doing here, and how should I pray or engage?\" Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, \"Today I am praying for our neighborhood and the people here. How can I pray for you?\""
+     },
+     {
+      "h": "Weed",
+      "t": "Ask God to show you what may be hindering spiritual life in this place: fear, division, injustice, false worship, or oppression. If the Spirit leads, pray with Jesus' authority for darkness to lose influence and for truth and peace to grow."
+     },
+     {
+      "h": "Plant",
+      "t": "Bless, speak peace, and build Kingdom culture as you walk. Pray intentionally for:",
+      "bullets": [
+       "People: pray for specific people by name, whether you see them or God brings them to mind",
+       "Places: homes, schools, workplaces, affinities, and neighborhoods",
+       "Peace: ask for God's presence, peace, and blessing to be experienced and multiplied"
+      ]
+     }
+    ],
+    "heading_html": "Prayer <em>Walking</em>",
+    "lead": "Prayer walking brings prayer into the actual places where we want to see God's Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace."
+   },
+   {
+    "type": "callout",
+    "label": "Sample Personal Covering Prayer",
+    "text": "Father, cover me in Jesus' name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen."
+   },
+   {
+    "type": "steps",
+    "items": [
+     {
+      "h": "Name the purpose",
+      "t": "Fasting is more than simply going without. Decide what you are specifically seeking God about. You might fast for wisdom or direction, breakthrough in a difficult situation, deeper surrender to God, or for a person, your oikos, or your community. Write one sentence: \"I am fasting to seek God for ______.\""
+     },
+     {
+      "h": "Choose the type and length",
+      "t": "Start small. You might begin with one meal or one day. Common examples include:",
+      "bullets": [
+       "Partial fast (a limited diet, often called a Daniel fast)",
+       "Water fast (no food, only water)"
+      ]
+     },
+     {
+      "h": "Decide whether it is personal or shared",
+      "t": "If you are fasting with others, agree on the start and end times, how you will pray, and how you will check in with one another."
+     },
+     {
+      "h": "Plan how you will pray",
+      "t": "Decide how you will use the time you would normally spend eating or engaging in what you are setting aside. You might consider reading Scripture, worship, intercession, Listening Prayer, or Prayer Walking."
+     },
+     {
+      "h": "Respond in obedience",
+      "t": "End by writing a simple \"I will\" step connected to what you sense God is saying, such as a person to engage, a conversation to begin, or a next step toward Discovery Bible Study."
+     }
+    ],
+    "heading_html": "<em>Fasting</em>",
+    "lead": "Fasting is the voluntary practice of going without food—or setting aside another normal part of life—for a specific spiritual purpose. It helps us give focused attention to prayer, express dependence on God, and seek His breakthrough. Hunger, or the absence created by what is missing, becomes a reminder to pray and turn your attention to the Lord. Fasting appears throughout Scripture, is taught by Jesus, and was practiced by the early church. It can be done privately or together with others."
+   },
+   {
+    "type": "list",
+    "items": [
+     "Keep fasting spiritually healthy: seek God, not attention, and do not make the goal \"having an experience.\"",
+     "If you have health concerns, fasting from food may not be wise. Start small and use wisdom.",
+     "At times you may feel resistance or discouragement. Stay calm, keep praying, and keep it simple.",
+     "If you are fasting for mission, include your oikos. Pray by name for people who are far from God, and ask God for open doors to bless, share, and help them experience Jesus.",
+     "Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others."
+    ],
+    "heading_html": "<em>Notes</em>"
+   }
+  ]
+ }
+}

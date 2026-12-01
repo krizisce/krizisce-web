@@ -36,8 +36,10 @@
    "movement": "abide",
    "ring": null,
    "kind": null,
-   "notes": "English counterpart unconfirmed (Spiritual Breathing / Listening Prayer?)",
-   "status": "not built"
+   "notes": "Built from content/tools/sveti-duh-poslusanje.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/sveti-duh-poslusanje",
+   "url_en": "/viri/en/holy-spirit-and-listening"
   },
   {
    "slug_sl": "molitev-preobrazbe",
@@ -48,8 +50,10 @@
    "movement": "abide",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/molitev-preobrazbe.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/molitev-preobrazbe",
+   "url_en": "/viri/en/transformational-prayer"
   },
   {
    "slug_sl": "zemljevid-oikos",
@@ -74,8 +78,10 @@
    "movement": "sow",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/vizija.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/vizija",
+   "url_en": "/viri/en/vision"
   },
   {
    "slug_sl": "molitveni-sprehod-post",
@@ -86,8 +92,10 @@
    "movement": "sow",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/molitveni-sprehod-post.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/molitveni-sprehod-post",
+   "url_en": "/viri/en/prayer-walking-and-fasting"
   },
   {
    "slug_sl": "duhovniska-molitev",
@@ -98,8 +106,10 @@
    "movement": "sow",
    "ring": null,
    "kind": null,
-   "notes": "Could be Abide",
-   "status": "not built"
+   "notes": "Built from content/tools/duhovniska-molitev.json. Could be Abide",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/duhovniska-molitev",
+   "url_en": "/viri/en/priestly-prayer"
   },
   {
    "slug_sl": "molitveni-koledar",
