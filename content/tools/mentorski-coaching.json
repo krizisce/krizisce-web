@@ -1,0 +1,209 @@
+{
+ "id": "mentorski-coaching",
+ "slug": {
+  "sl": "mentorski-coaching",
+  "en": "mentor-coaching"
+ },
+ "pdf": {
+  "sl": "mentorski-coaching.pdf",
+  "en": "mentor-coaching.pdf"
+ },
+ "sl": {
+  "title_plain": "Mentorski coaching",
+  "title_html": "Mentorski <em>coaching</em>",
+  "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+  "og_desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+  "category": "Rastimo",
+  "kicker": "Orodje · Rastimo",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "notes_title": "Opombe za moderatorja",
+    "stages": [
+     {
+      "title": "Povežimo",
+      "prompts": [
+       "Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?",
+       "Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?",
+       "Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?",
+       "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?"
+      ],
+      "notes": [
+       {
+        "prompt": "Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?",
+        "text": "Začnite s tem, kako je voditelj ali učenec, ki dela učence, kot oseba, ne le s tem, kako poteka njegovo služenje. Prisluhnite njegovemu življenju z Jezusom in tudi temu, kar je morda pod površjem: veselje, utrujenost, malodušje, spor, tesnobe, duhovni odpor ali drugi pritiski. Cilj ni vsega popraviti, temveč ustvariti prostor za iskrenost, okrepiti povezanost z Jezusom in graditi zaupanje. Zvestoba lahko včasih pomeni upočasnitev, počitek, delitev odgovornosti ali sprejemanje pomoči – ne zgolj več dela."
+       },
+       {
+        "prompt": "Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?",
+        "text": "Ustvarite prostor za praznovanje tega, kar je Bog naredil, in opazujte, kje so sadovi, moč ali zagon. Spodbujajte vsak korak poslušnosti, tudi majhne ali delne korake."
+       },
+       {
+        "prompt": "Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?",
+        "text": "Pomagajte učencu, ki dela učence, da se znova poveže z Jezusom, s poslanstvom in z Božjo vizijo za delo. Če je koristno, delite svetopisemski odlomek ali ga spomnite na vizijo, nato pa ga povabite, naj pove, kaj se mu zdaj zdi nujno, pomembno ali vodeno po Duhu."
+       },
+       {
+        "prompt": "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
+        "text": "Praznujte korake vere, ne da bi odgovornost spreminjali v legalizem. Če je korak narejen, se zahvalite in spodbudite poslušnost. Če ni, pomagajte učencu, ki dela učence, prepoznati, kaj se je zgodilo, kaj se je naučil in kakšna podpora ali prilagoditev bi mu lahko pomagala napredovati."
+       }
+      ]
+     },
+     {
+      "title": "Podprimo",
+      "prompts": [
+       "Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?",
+       "Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?"
+      ],
+      "notes": [
+       {
+        "prompt": "Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?",
+        "text": "Pomagajte učencu, ki dela učence, prepoznati eno glavno oviro, da pogovor ostane osredotočen. To je lahko strah, čas, napetost v odnosih, pomanjkanje jasnosti ali spretnosti, malodušje, duhovni odpor, spor ali kaj drugega. Izberite eno oviro in skupaj iščite rešitev. Koristna dodatna vprašanja so lahko: • Kaj misliš, da je v ozadju tega? • Kaj si že poskusil/-a? • Kako bi v tej situaciji izgledala zvestoba?"
+       },
+       {
+        "prompt": "Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?",
+        "text": "Izberite eno orodje ali svetopisemsko zgodbo, ki ustreza oviri ali naslednjemu koraku. To so lahko Zemljevid oikos, Molitveni koledar, Molitev poslušanja, deljenje tega, kako Jezus deluje, molitev z nekom ali drugo ustrezno orodje. Osredotočite se na zvestobo in pomagajte učencu, ki dela učence, prejeti nekaj praktičnega, kar lahko uresniči in po potrebi preda drugim. Kadar je mogoče, uporabite POUK: Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej."
+       }
+      ]
+     },
+     {
+      "title": "Pošljimo",
+      "prompts": [
+       "Kateri korakboš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.",
+       "Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?",
+       "Kaj prosimo Boga, naj ta teden naredi – v tebi, v ljudeh, ki jim služiš, in v žetvi?",
+       "Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?"
+      ],
+      "notes": [
+       {
+        "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.",
+        "text": "Pomagajte učencu, ki dela učence, da se zaveže k enemu jasnemu naslednjemu koraku. Korak naj bo preprost, konkreten, realen in izvedljiv pred naslednjim pogovorom coachinga. Če je prevelik ali preveč nedoločen, ga skupaj naredite manjšega in jasnejšega."
+       },
+       {
+        "prompt": "Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?",
+        "text": "Dogovorite se, kakšna podpora bi učencu, ki dela učence, pomagala narediti naslednji zvesti korak. To je lahko sporočilo, s katerim preverite, kako mu gre, molitev preko telefona, igra vlog, vaja z orodjem, razmislek o težki situaciji ali dogovor, kdaj bo poročal, kako je šlo. Cilj so spodbuda, odgovornost in vse večja samostojnost – ne odvisnost od coacha."
+       },
+       {
+        "prompt": "Kaj prosimo Boga, naj ta teden naredi – v tebi, v ljudeh, ki jim služiš, in v žetvi?",
+        "text": "Poimensko molite za ljudi, s katerimi je učenec v stiku, za pogum, odprta vrata, duhovno zaščito in jasno poslušnost. Molite tudi, da bo učenec, ki dela učence, okrepljen v ljubezni, veri, ponižnosti in vztrajnosti."
+       },
+       {
+        "prompt": "Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?",
+        "text": "Pomagajte učencu, ki dela učence, opaziti, kaj je Bog morda poudaril, in s to povratno informacijo izboljšajte naslednji coaching. Pred zaključkom ponovite korak »Jaz bom …« v eni jasni povedi in se, kadar je nadaljnji coaching smiseln, dogovorite, kdaj se bosta spet dobila."
+       }
+      ]
+     }
+    ],
+    "notes_intro": "Opombe za moderatorja so namenjene temu, da coach pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da učenec, ki dela učence, odide s spodbudo in z jasnostjo."
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Mentorski coaching pomaga voditeljem in učencem, ki delajo učence, rasti v zvestobi, duhovnem zdravju, spretnostih in množenju, ko se pridružujejo Jezusu v njegovem poslanstvu. Je preprost ritem coachinga, ki ga uporabljamo na celi Poti delanja učencev, da ljudem pomagamo opaziti, kaj Bog dela, se soočiti z resničnimi izzivi in narediti naslednji zvesti korak.",
+     "Odkrivanje Svetega pisma in mentorski coaching imata različna namena. Voditelji naj še naprej sodelujejo pri Odkrivanju Svetega pisma s svojimi duhovnimi družinami in skupinami, kjer se vsi zbirajo ob Božji besedi, ubogajo, kar jim govori, in to delijo z drugimi. Mentorski coaching ustvarja drugačen prostor, v katerem se voditelji lahko bolj neposredno osredotočijo na lastno rast, ovire, odnose, spretnosti in odgovornosti. Ker se coaching ukvarja s tem, kar se dejansko dogaja, namesto da bi sledil vnaprej določeni lekciji, lahko pospeši učenje, poslušnost in zdravo množenje.",
+     "Mentorski coaching običajno nudi nekdo, ki je že pridobil izkušnje v naslednjem delu poti in lahko drugi osebi pomaga rasti v tej smeri. Diakoni v regionalnih ekipah nudijo coaching voditeljem lokalnih ekip. Voditelji lokalnih ekip ga nudijo duhovnim staršem, vodičem odkrivanja, učencem, ki delajo učence, in drugim novim voditeljem. Coachu ni treba imeti vseh odgovorov ali prevzeti odgovornosti osebe, ki jo podpira. Posluša, postavlja dobra vprašanja, po potrebi deli izkušnje, skupaj vadi spretnosti in uporablja POUK, da osebi pomaga rasti v samostojnem prevzemanju odgovornosti in spretnostih.",
+     "Cilj ni nadzor ali upravljanje, temveč spodbuda, odgovornost, molitev, praktična podpora in razvoj. Dober coaching pomaga voditeljem, da ostajajo zdravi, prepoznajo, kdaj potrebujejo počitek, podporo ali prilagoditev, se učijo iz sadov in neuspehov, premagujejo ovire ter napredujejo v zvestobi in množenju.",
+     "Coach naj se pripravi vnaprej in po potrebi vodi preproste zapiske, da skozi čas spremlja napredek, ovire, molitvene potrebe in naslednje korake. Zapiski naj mu pomagajo dobro služiti osebi, ne pa ustvarjati pritiska ali jo po nepotrebnem nadzirati."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Mentor Coaching",
+  "title_html": "Mentor <em>Coaching</em>",
+  "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+  "og_desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+  "category": "Grow",
+  "kicker": "Tool · Grow",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "notes_title": "Facilitator’s notes",
+    "stages": [
+     {
+      "title": "Connect",
+      "prompts": [
+       "How are you really doing— personally, spiritually, and in the work God has given you?",
+       "Where have you seen God at work recently—in your own life, in others, or in the harvest?",
+       "Where do you sense God inviting you to join Him right now? What seems most important?",
+       "How did it go with the \"I will\" step you shared last time?"
+      ],
+      "notes": [
+       {
+        "prompt": "How are you really doing—personally, spiritually, and in the work God has given you?",
+        "text": "Begin by checking in on the Disciple-Maker or leader as a person, not just on ministry activity. Listen for the person's life with Jesus as well as what may be beneath the surface: joy, fatigue, discouragement, conflict, anxiety, spiritual resistance, or other pressures. The goal is not to fix everything, but to create space for honesty, strengthen connection with Jesus, and build trust. Faithfulness may sometimes mean slowing down, resting, sharing responsibility, or receiving help—not simply doing more."
+       },
+       {
+        "prompt": "Where have you seen God at work recently—in your own life, in others, or in the harvest?",
+        "text": "Create space to celebrate what God has done and notice where there is fruit, strength, or momentum. Encourage every step of obedience, even small or partial steps."
+       },
+       {
+        "prompt": "Where do you sense God inviting you to join Him right now? What seems most important?",
+        "text": "Reconnect the Disciple-Maker to Jesus, the mission, and God's vision for the work. If helpful, share a Scripture or vision reminder, then invite the Disciple-Maker to name what feels urgent, important, or Spirit-led now."
+       },
+       {
+        "prompt": "How did it go with the \"I will\" step you shared last time?",
+        "text": "Celebrate steps of faith without turning accountability into legalism. If the step was completed, give thanks and encourage obedience. If not, help the Disciple-Maker identify what happened, what was learned, and what support or adjustment could help with moving forward."
+       }
+      ]
+     },
+     {
+      "title": "Coach",
+      "prompts": [
+       "What is one of your biggest obstacles or challenges right now? What do you think is keeping you from moving forward?",
+       "What tool, habit, passage, or next step could help you respond faithfully? Would it help to practice something together now?"
+      ],
+      "notes": [
+       {
+        "prompt": "What is one of your biggest obstacles or challenges right now? What do you think is keeping you from moving forward?",
+        "text": "Help the Disciple-Maker identify one main barrier so the conversation stays focused. This may be fear, time, relational tension, lack of clarity, lack of skill, discouragement, spiritual resistance, conflict, or something else. Choose one obstacle and troubleshoot from there. Helpful follow-up questions may include: • What do you think is beneath that? • What have you already tried? • What would faithfulness look like in this situation?"
+       },
+       {
+        "prompt": "What tool, habit, passage, or next step could help you respond faithfully? Would it help to practice something together now?",
+        "text": "Choose one tool or Bible story that fits the obstacle or next step. This may include the Oikos Map, Prayer Calendar, Listening Prayer, sharing how Jesus is at work, praying with someone, or another relevant tool. Keep the focus on faithfulness and help the Disciple-Maker receive something practical to obey and, when appropriate, pass on to others. When possible, use MAWL: Model, Assist, Watch, and Leave."
+       }
+      ]
+     },
+     {
+      "title": "Commission",
+      "prompts": [
+       "What step will you take this week to respond to what God is showing you? Begin your statement with \"I will...\"",
+       "What support would help you take that step without becoming dependent on me?",
+       "What are we asking God to do this week—in you, in the people you are serving, and in the harvest?",
+       "Before we finish, what was most helpful today? What do you want to remember or carry with you?"
+      ],
+      "notes": [
+       {
+        "prompt": "What step will you take this week to respond to what God is showing you? Begin your statement with \"I will...\"",
+        "text": "Help the Disciple-Maker commit to one clear next step. The step should be simple, specific, realistic, and possible to act on before the next coaching conversation. If the step is too large or vague, make it smaller and clearer together."
+       },
+       {
+        "prompt": "What support would help you take that step without becoming dependent on me?",
+        "text": "Decide what support would help the Disciple-Maker take the next faithful step. This may include a check-in message, prayer call, role-play, practicing a tool, thinking through a difficult situation, or agreeing on a time to report back. The goal is encouragement, accountability, and growing ownership—not dependence on the coach."
+       },
+       {
+        "prompt": "What are we asking God to do this week—in you, in the people you are serving, and in the harvest?",
+        "text": "Pray by name for the people being engaged, for courage, open doors, spiritual protection, and clear obedience. Also pray for the Disciple-Maker to be strengthened in love, faith, humility, and perseverance."
+       },
+       {
+        "prompt": "Before we finish, what was most helpful today? What do you want to remember or carry with you?",
+        "text": "Help the Disciple-Maker notice what God may have emphasized, and use that feedback to coach better next time. Before ending, restate the \"I will\" step in one clear sentence and, where ongoing coaching is helpful, agree on when you will connect again."
+       }
+      ]
+     }
+    ],
+    "notes_intro": "Facilitator notes are meant to help the coach lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to help the Disciple-Maker leave with encouragement and clarity."
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Mentor Coaching helps Disciple-Makers and leaders grow in faithfulness, spiritual health, skill, and multiplication as they join Jesus in His mission. It is a simple coaching rhythm used throughout the Disciple-Making Pathway to help people notice what God is doing, work through real challenges, and take their next faithful step.",
+     "Discovery Bible Study and Mentor Coaching serve different purposes. Leaders should continue participating in DBS with their Spiritual Families and groups, where everyone gathers around God's Word, obeys what He says, and shares with others. Mentor Coaching creates a different kind of space where leaders can focus more directly on their own growth, obstacles, relationships, skills, and responsibilities. By addressing what is actually happening rather than following a set lesson, coaching can accelerate learning, obedience, and healthy multiplication.",
+     "Mentor Coaching is normally offered by someone who has already gained experience in the next part of the pathway and can help another person grow toward it. Deacons serving on Regional Teams coach Local Team Leaders. Local Team Leaders coach Spiritual Parents, Discovery Guides, Disciple- Makers, and other emerging leaders. The coach does not need to have every answer or take responsibility away from the person being coached. The coach listens, asks good questions, shares experience when helpful, practices skills together, and uses MAWL to help the person grow in ownership and skill.",
+     "The goal is not control or management, but encouragement, accountability, prayer, practical support, and development. Good coaching helps leaders remain healthy, recognize when rest, support, or adjustment is needed, learn from both fruit and failure, overcome obstacles, and keep moving toward greater faithfulness and multiplication.",
+     "The coach should prepare beforehand and, when appropriate, take simple notes to track progress, obstacles, prayer needs, and next steps over time. These notes should be used to serve the person well, not to create pressure or monitor the person unnecessarily."
+    ]
+   }
+  ]
+ }
+}

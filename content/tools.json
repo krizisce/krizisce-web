@@ -176,8 +176,10 @@
    "movement": "grow",
    "ring": null,
    "kind": null,
-   "notes": "",
-   "status": "not built"
+   "notes": "Built from content/tools/druzinska-miza.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/druzinska-miza",
+   "url_en": "/viri/en/family-table"
   },
   {
    "slug_sl": "mestna-cerkev",
@@ -188,8 +190,10 @@
    "movement": "grow",
    "ring": null,
    "kind": null,
-   "notes": "Could be Harvest",
-   "status": "not built"
+   "notes": "Built from content/tools/mestna-cerkev.json. Could be Harvest",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/mestna-cerkev",
+   "url_en": "/viri/en/city-church"
   },
   {
    "slug_sl": "molitev-za-svobodo",
@@ -200,8 +204,10 @@
    "movement": "grow",
    "ring": null,
    "kind": null,
-   "notes": "Moved to Grow by Jay's review",
-   "status": "not built"
+   "notes": "Built from content/tools/molitev-za-svobodo.json. Moved to Grow by Jay's review",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/molitev-za-svobodo",
+   "url_en": "/viri/en/freedom-prayer-and-mawl"
   },
   {
    "slug_sl": "mentorski-coaching",
@@ -212,8 +218,10 @@
    "movement": "grow",
    "ring": null,
    "kind": null,
-   "notes": "Moved to Grow by Jay's review; works across the whole pathway",
-   "status": "not built"
+   "notes": "Built from content/tools/mentorski-coaching.json. Moved to Grow by Jay's review; works across the whole pathway",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/mentorski-coaching",
+   "url_en": "/viri/en/mentor-coaching"
   },
   {
    "slug_sl": "pet-sluzb",

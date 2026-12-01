@@ -1,0 +1,137 @@
+{
+ "id": "mestna-cerkev",
+ "slug": {
+  "sl": "mestna-cerkev",
+  "en": "city-church"
+ },
+ "pdf": {
+  "sl": "mestna-cerkev.pdf",
+  "en": "city-church.pdf"
+ },
+ "sl": {
+  "title_plain": "Mestna cerkev",
+  "title_html": "Mestna <em>cerkev</em>",
+  "desc": "Potek mesečnega srečanja duhovnih družin za slavljenje, molitev, Sveto pismo in skupno poslanstvo.",
+  "og_desc": "Potek mesečnega srečanja duhovnih družin za slavljenje, molitev, Sveto pismo in skupno poslanstvo.",
+  "category": "Rastimo",
+  "kicker": "Orodje · Rastimo",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "notes_title": "Opombe za moderatorja",
+    "stages": [
+     {
+      "title": "Pogled nazaj",
+      "prompts": [
+       "Za kaj si hvaležen/-na ta teden?",
+       "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
+       "Na kakšen način si ta teden doživel/-a Boga?",
+       "Kako bomo danes skupaj slavili Jezusa: s pesmijo, branjem psalma ali molitvijo Očenaša?",
+       "Ali ima kdo zgodbo o tem, kako je Bog deloval ta mesec: skozi poslušnost, deljenje, molitev, služenje ali tako, da je nekdo doživel Jezusa?",
+       "Kaj želimo, da ljudje okoli nas doživijo prek naše skupnosti, in kako lahko s tem približamo Božje kraljestvo ljudem v našem oikosu, občini in državi?"
+      ],
+      "lead": "Začnite v večji skupini. Ni treba, da vsak odgovori na vsako vprašanje, vendar naredite prostor za vse, ki bi radi sodelovali.",
+      "closing": "Zdaj se razdelite v skupine po tri do pet ljudi, da lahko vsi sodelujejo. Kadar je mogoče, premešajte ljudi iz različnih mikrocerkva, namesto da ostanete skupaj."
+     },
+     {
+      "title": "Pogled navzgor",
+      "prompts": [
+       "Kdo bo na glas prebral naslednji odlomek?",
+       "Kdo ga bo prebral še enkrat?",
+       "Kdo bo odlomek obnovil s svojimi besedami?",
+       "Kaj nas ta odlomek uči o Bogu?",
+       "Kaj nas ta odlomek uči o ljudeh?",
+       "Kaj ti je v odlomku še posebej izstopalo?"
+      ]
+     },
+     {
+      "title": "Pogled naprej",
+      "prompts": [
+       "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
+       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "Ali lahko danes vadimo kakšno spretnost, orodje ali duhovni dar, ki nam bo pomagal zvesteje ubogati, deliti in množiti?",
+       "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
+       "Kdaj se spet dobimo?"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Mestna cerkev je mesečno srečanje več duhovnih družin, tudi mikrocerkva, na lokalnem območju ali v občini. Ustvarja prostor, kjer člani širše duhovne družine slavijo, delijo zgodbe, spodbujajo drug drugega, molijo, se preprosto opremljajo in ostajajo združeni v Jezusovem poslanstvu na tem območju.",
+     "Mikrocerkve so prave duhovne družine, vendar niso namenjene življenju v izolaciji. Mestna cerkev jih spominja, da pripadajo širšemu telesu in skupnemu poslanstvu. Ko se duhovne družine zberejo, praznujejo to, kar Bog dela, se učijo druga od druge in molijo druga za drugo ter se spominjajo širše vizije: videti učence in duhovne družine, ki se množijo po Sloveniji.",
+     "Ta redna povezanost pomaga voditeljem in družinam, da ne postanejo malodušni, nepovezani ali osredotočeni zgolj nase. Mestna cerkev ni namenjena nadomeščanju življenja mikrocerkve ali temu, da bi postala središče gibanja, temveč krepitvi delanja učencev in skupnega življenja, ki že potekata po domovih, soseskah, delovnih mestih, med ljudmi s skupnimi interesi in v občinah.",
+     "Mestna cerkev se lahko srečuje na katerem koli kraju, ki ustreza zbranim ljudem: doma, v najetem prostoru, kavarni, skupnostnem prostoru, parku ali drugem dostopnem kraju. Naj bo preprosta, vključujoča in ponovljiva ter naj daje prostor slavljenju, zgodbam, molitvi, Svetemu pismu, poslušnosti, preprostemu opremljanju in pošiljanju nazaj v vsakdanje življenje. Podobno kot Družinska miza lahko tudi Mestna cerkev poteka ob obroku; začnite s hrano in z vprašanji Pogleda nazaj. Je tudi naraven čas za skupno obhajanje Gospodove večerje.",
+     "Mestno cerkev začnite z vprašanji Pogleda nazaj, da lahko vsi sodelujejo pri veselju, potrebah in zgodbah širše skupnosti. Skupaj slavite, molite drug za drugega in praznujte, kako Bog deluje v različnih duhovnih družinah.",
+     "Za vprašanja Pogleda navzgor se razdelite v manjše skupine, da lahko vsi sodelujejo, opazujejo odlomek in se odzovejo na Božjo besedo. Skupine premešajte, namesto da vsaka mikrocerkev ostane skupaj, da ljudje gradijo odnose in se učijo v širši skupnosti.",
+     "V manjših skupinah odgovorite na prvi dve vprašanji Pogleda naprej. Nato se znova zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "City Church",
+  "title_html": "City <em>Church</em>",
+  "desc": "A monthly gathering of Spiritual Families for worship, prayer, Scripture, and shared mission.",
+  "og_desc": "A monthly gathering of Spiritual Families for worship, prayer, Scripture, and shared mission.",
+  "category": "Grow",
+  "kicker": "Tool · Grow",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "notes_title": "Facilitator’s notes",
+    "stages": [
+     {
+      "title": "Looking Back",
+      "prompts": [
+       "What is something you are thankful for this week?",
+       "What is a need or challenge you— or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
+       "How have you experienced God this week?",
+       "How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord's Prayer?",
+       "Does anyone have a story of how God has been at work this month—through obedience, sharing, prayer, service, or someone experiencing Jesus?",
+       "What do we want people around us to experience through our community, and how can that help bring God's Kingdom near in our oikos, občina, and nation?"
+      ],
+      "lead": "Begin as a larger group. Not everyone needs to answer every question, but make space for as many people to engage as would like to.",
+      "closing": "At this point, split into groups of 3–5 people so everyone can participate. When possible, mix people from different microchurches rather than staying together."
+     },
+     {
+      "title": "Looking Up",
+      "prompts": [
+       "Who will read the next passage out loud?",
+       "Who will read it again?",
+       "Who will retell the passage in your own words?",
+       "What does this passage teach us about God?",
+       "What does this passage teach us about people?",
+       "What else stands out to you in the passage?"
+      ]
+     },
+     {
+      "title": "Looking Forward",
+      "prompts": [
+       "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
+       "With whom will you share how you experienced God or this passage?",
+       "Is there a skill, tool, or spiritual gift we can practice today that will help us obey, share, and multiply more faithfully?",
+       "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
+       "When are we meeting next?"
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "City Church is a monthly gathering of multiple Spiritual Families, including microchurches, within a local area or občina. It creates space for the wider spiritual family to worship, share stories, encourage one another, pray, receive simple equipping, and stay united in the mission of Jesus across the area.",
+     "Microchurches are real Spiritual Families, but they are not meant to live in isolation. City Church reminds them that they belong to a wider body and shared mission. As Spiritual Families gather, they celebrate what God is doing, learn from and pray for one another, and remember the larger vision of seeing disciples and Spiritual Families multiply across Slovenia.",
+     "This regular connection helps leaders and families avoid becoming discouraged, disconnected, or inward-focused. City Church is not meant to replace the life of the microchurch or become the center of the movement, but to strengthen the disciple-making and shared life already happening in homes, neighborhoods, workplaces, affinities, and občine.",
+     "City Church can meet wherever it fits the people gathering: in a home, rented room, café, community space, park, or other accessible place. Keep it simple, participatory, and reproducible, while making space for worship, stories, prayer, Scripture, obedience, simple equipping, and commissioning back into everyday life. Like Family Table, City Church can be shared over a meal, beginning with food and the Looking Back questions. It is also a natural time to share the Lord's Supper together.",
+     "Begin City Church together with the Looking Back questions so everyone can share in the joys, needs, and stories of the wider community. Worship together, pray for one another, and celebrate how God is at work across the different Spiritual Families.",
+     "For the Looking Up questions, divide into smaller groups so everyone can participate, observe the passage, and respond to God's Word. Mix the groups rather than keeping each microchurch together so people build relationships and learn across the wider community. For a shared theme or series, use a Scripture set (starting on page 86).",
+     "In the smaller groups, complete the first 2 Looking Forward questions. Then gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting."
+    ]
+   }
+  ]
+ }
+}
