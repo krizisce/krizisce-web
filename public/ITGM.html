@@ -75,7 +75,6 @@ section{padding-block:clamp(48px,6vw,88px)}
 .map .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 .cycle{margin:0 auto;max-width:980px}
 .cycle svg{display:block;width:100%;height:auto;overflow:visible}
-.cycle .hint{text-align:center;font:500 13.5px/1.4 var(--sans);color:var(--mid);margin-top:6px;letter-spacing:.02em}
 .vision{display:none;text-align:center;font:italic 400 19px/1.4 var(--serif);color:var(--navy);margin:2px auto 18px;max-width:22em}
 
 /* cloud colours (from the artwork) */
@@ -107,43 +106,19 @@ section{padding-block:clamp(48px,6vw,88px)}
 .cycle.running .capg{opacity:.5}
 .cycle.running .capg.on{opacity:1}
 .arrow{pointer-events:none}
-.cycle .arrow.hot path,.cycle .arrow.hot polygon{fill:var(--orange);transition:fill .2s}
-.cycle .arrow path,.cycle .arrow polygon{transition:fill .8s}
-
-/* intro animation (only when JS is on and motion is allowed) */
-.anim .cloudg{clip-path:circle(0% at 50% 50%)}
-.anim .ttlg,.anim .vcap,.anim .node,.anim .capg{opacity:0}
-.anim .arrow{clip-path:inset(0 100% 0 0)}
-.anim .a2{clip-path:inset(0 0 100% 0)}.anim .a3,.anim .a4{clip-path:inset(0 0 0 100%)}.anim .a5{clip-path:inset(100% 0 0 0)}
-.anim .node .body{transform:scale(.3)}
-.anim.go .cloudg{animation:bloom 2.4s .1s cubic-bezier(.45,.1,.3,1) forwards}
-.anim.go .ttlg,.anim.go .vcap{animation:rise 1s .5s forwards}
-.anim.go .arrow{animation:wipe .8s calc(var(--d)*1s) ease-out forwards}
-.anim.go .node{animation:fade .5s calc(var(--d)*1s) forwards}
-.anim.go .node .body{transform:scale(1);transition:transform .8s calc(var(--d)*1s) cubic-bezier(.3,1.5,.5,1)}
-.anim.go .node.on .body{transform:scale(1.06);transition-delay:0s;transition-duration:.45s}
-.anim.go .capg{animation:fade .8s calc(var(--d)*1s + .25s) forwards}
-.anim.go.running .capg{animation:none;opacity:.5}.anim.go.running .capg.on{opacity:1}
-@keyframes bloom{to{clip-path:circle(75% at 50% 50%)}}
-@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
-@keyframes fade{to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* the path, week by week: cards with a short description */
 .steps{list-style:none;margin:clamp(20px,3vw,34px) 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:2px 14px;align-content:start;padding:14px 16px;border-radius:16px;background:var(--paper);transition:background .3s,box-shadow .3s}
-.steps li[data-i]{cursor:pointer}
 .steps li:not(:has(span)){align-content:center}
 .steps li::before{content:counter(s);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--tc,var(--ivory));font:700 15px var(--display)}
 .steps li b{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
 .steps li span{color:var(--ink-soft);font-size:15.5px;line-height:1.45}
-.steps li.on{box-shadow:inset 0 0 0 2px var(--orange)}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
   .steps{grid-template-columns:1fr;gap:10px}
   .capg,.vcap{display:none}
   .vision{display:block}
-  .cycle .hint{display:none}
 }
 
 /* vision */
@@ -158,14 +133,6 @@ section{padding-block:clamp(48px,6vw,88px)}
 .grow span{color:var(--ink-soft);font-size:16px;line-height:1.5}
 @media (max-width:960px){.grow{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.grow{grid-template-columns:1fr}}
-.reassure{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--navy);font:italic 400 20px/1.4 var(--serif)}
-.pair{background:var(--paper);border-radius:var(--r);padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px clamp(24px,4vw,60px);align-items:center}
-.pair h2{font-size:clamp(26px,3vw,38px);line-height:1.1;margin-top:12px}
-.pair p{color:var(--ink-soft);font-size:17.5px}
-.pair p+p{margin-top:12px}
-.pair .btn{margin-top:20px}
-@media (max-width:860px){.pair{grid-template-columns:1fr}}
-.nine .why{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:34em}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -176,43 +143,11 @@ section{padding-block:clamp(48px,6vw,88px)}
 .cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
 .cols .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
 @media (max-width:860px){.cols{grid-template-columns:1fr}}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--navy)}
-.ticks li{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--rule);font-size:18.5px;line-height:1.5}
-.ticks .kz-s{width:20px;margin-top:5px;transform:rotate(90deg)}
-.ticks li:nth-child(1) .kz-s{color:var(--orange)}.ticks li:nth-child(2) .kz-s{color:var(--mid)}.ticks li:nth-child(3) .kz-s{color:var(--ochre)}
-.nine p+p{margin-top:16px}
-.nine .body{color:var(--ink-soft);font-size:18px;max-width:34em}
-.nine .note{margin-top:26px;padding:20px 24px;border-radius:var(--r);background:var(--paper);color:var(--navy);font:italic 400 21px/1.4 var(--serif)}
-.nine .note b{font-style:normal;font-family:var(--sans);font-weight:600;font-size:16px;color:var(--mid);display:block;margin-top:8px;letter-spacing:0}
-
-.content{background:var(--paper)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(24px,3vw,40px)}
-.tile{background:var(--ivory);border-radius:var(--r);padding:26px 26px 28px}
-.tile .n{font:800 clamp(44px,5vw,66px)/1 var(--display);letter-spacing:-.05em;color:var(--clay)}
-.tile:nth-child(2) .n{color:var(--slate)}.tile:nth-child(3) .n{color:var(--sage)}
-.tile h3{font-size:20px;letter-spacing:-.02em;margin:10px 0 6px}
-.tile p{color:var(--ink-soft);font-size:16.5px}
-.daily{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.daily div{border-top:2px solid var(--navy);padding-top:14px}
-.daily b{display:block;font:600 17px var(--display);letter-spacing:-.015em;margin-bottom:4px}
-.daily span{color:var(--ink-soft);font-size:16px}
-.content h3.sub{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-top:clamp(28px,3vw,44px)}
-.weeks{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px;counter-reset:w}
-.weeks li{counter-increment:w;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:999px;background:var(--ivory)}
-.weeks li::before{content:counter(w);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--tc);font:700 15px var(--display)}
-.weeks li b{font:600 16.5px/1.25 var(--display);letter-spacing:-.015em}
-@media (max-width:760px){.weeks{grid-template-columns:1fr}}
-@media (max-width:760px){.tiles,.daily{grid-template-columns:1fr}}
 
 .history .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--navy)}
 .history .tl li{display:grid;grid-template-columns:5.5em 1fr;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:17.5px}
 .history .tl b{font:700 22px/1.2 var(--display);letter-spacing:-.03em;color:var(--clay)}
 .history .tl span{color:var(--ink-soft)}
-.special{margin-top:clamp(28px,3vw,44px)}
-.special h3{font:italic 400 clamp(24px,2.6vw,32px)/1.2 var(--serif);letter-spacing:-.01em;margin-bottom:6px;color:var(--navy)}
-.special ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
-.special li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--ink-soft);font-size:17.5px}
-.special .kz-s{width:15px;margin-top:6px;color:var(--ochre);transform:rotate(90deg)}
 
 /* signup */
 .signup{background:var(--paper)}
@@ -224,8 +159,6 @@ section{padding-block:clamp(48px,6vw,88px)}
 .signup .more a{color:var(--navy);font-weight:500;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
 .formbox{background:var(--ivory);border-radius:var(--r);padding:clamp(12px,2vw,24px);min-height:320px}
 .formbox iframe{display:block;width:100%;border:0}
-.formbox .fallback{padding:clamp(16px,3vw,28px);color:var(--ink-soft)}
-.formbox .fallback .btn{margin-top:16px}
 
 .close{background:var(--navy);color:var(--ivory);text-align:center}
 .close .wrap{max-width:820px}
@@ -239,6 +172,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 footer img{height:30px;width:auto;display:block}
 footer p{max-width:46em;line-height:1.5}
 footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
+
+.fit{padding-top:0}
+.fit h2,.history h2{margin-bottom:12px}
+.fit h3,.sample h3{margin-bottom:8px;font-size:clamp(20px,2.4vw,25px)}
+.fit p,.history p{max-width:62ch;color:var(--ink-soft)}
+.fit a,.history a,.form-link a{text-underline-offset:4px;text-decoration-thickness:2px}
+#en-teden,#zemljevid,#prijava{scroll-margin-top:16px}
+.week-rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-inline-start:24px;max-width:1000px}
+.week-rhythm li{padding-inline-end:12px;color:var(--ink-soft)}
+.week-rhythm li::marker{font-weight:700;color:var(--navy)}
+.week-rhythm b{display:block;color:var(--navy)}
+.sample{max-width:66ch;margin-top:24px;padding:20px 24px;border-radius:var(--r);background:var(--paper)}
+.cycle-disclosure{margin-top:22px;border:1px solid var(--rule);border-radius:var(--r);padding-inline:18px}
+.cycle-disclosure summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
+.cycle-disclosure .cycle,.cycle-disclosure .tl{margin-block:12px 18px}
+.form-link{margin-block:0 12px;font-weight:600}
+.formbox{min-height:0}
+.formbox iframe[hidden],#play-cycle[hidden]{display:none}
+@media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -246,7 +198,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 <header class="top">
   <div class="wrap">
     <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
-    <a class="btn" href="#prijava">Prijavi se</a>
+    <a class="btn" href="#prijava">Prijavi se na ITGM</a>
   </div>
 </header>
 
@@ -258,52 +210,77 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>ITGM · Invitation to God’s Movement</span>
         <h1>Povabilo v <em>Božje gibanje</em></h1>
         <p class="q">Kako bi bilo videti tvoje mesto, če bi v njem vse več ljudi sledilo Jezusu?</p>
-        <p class="lead">Vabimo te, da se nam pridružiš na devettedenskem usposabljanju, na katerem bomo skupaj odkrivali, kako prepoznati, kaj Bog že dela med ljudmi okoli nas, in kako se mu pri tem pridružiti. Skozi razmislek, praktične korake poslušnosti in skupno učenje bomo raziskovali svetopisemska načela gibanj delanja učencev.</p>
+        <p class="lead">V devetih tednih boš z drugimi raziskoval, kaj Bog že dela v tvojem kraju, in vsak teden naredil konkreten korak, da se mu pri tem pridružiš.</p>
         <div class="ctas">
-          <a class="btn warm" href="#prijava">Prijavi se</a>
-          <a class="btn ghost" href="#zemljevid">Odkrij, kaj te čaka</a>
+          <a class="btn warm" href="#prijava">Prijavi se na ITGM</a>
+          <a class="btn ghost" href="#en-teden">Poglej, kako poteka en teden</a>
         </div>
       </div>
       <aside class="facts" aria-label="Podrobnosti">
         <h2>Podrobnosti</h2>
         <dl>
-          <div class="row"><dt>Začetek</dt><dd>ponedeljek, 8. februar 2027<small>Prešernov dan!</small></dd></div>
+          <div class="row"><dt>Začetek</dt><dd>ponedeljek, 8. februar 2027</dd></div>
           <div class="row"><dt>Čas</dt><dd>vsak ponedeljek, 20.15–21.30<small>prek Zooma</small></dd></div>
           <div class="row"><dt>Trajanje</dt><dd>9 tednov</dd></div>
-          <div class="row"><dt>Vsak dan</dt><dd>30–45 minut<small>razmislek, kratki videoposnetki in praktične naloge</small></dd></div>
+          <div class="row"><dt>Priprava</dt><dd>5 razmislekov na teden<small>30–45 minut za vsak razmislek</small></dd></div>
           <div class="row"><dt>Cena</dt><dd>20 €<small>vključuje tiskan delovni zvezek, ki ti ga pošljemo po pošti</small></dd></div>
         </dl>
       </aside>
     </div>
   </section>
 
-  <!-- BIGGER PICTURE -->
-  <section class="vis" id="vizija">
-    <div class="wrap">
-      <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Večja slika</span>
-        <h2>Kaj, če bi se Božje kraljestvo širilo <em>od človeka do človeka, od skupnosti do skupnosti?</em></h2>
-        <p>Predstavljaj si svoje mesto ali kraj čez nekaj let. Vedno več ljudi spoznava Jezusa. Nastajajo majhne skupnosti, kjer se ljudje družijo, molijo in berejo Božjo besedo. Učenci pomagajo drugim, da postanejo učenci, nove ekipe pa delo nadaljujejo še drugje.</p>
-        <p>Delanje učencev ni omejeno na posamezne duhovne pogovore. Bog rad deluje po navadnih ljudeh na navadnih krajih in nas vabi, da mu zaupamo in storimo naslednji korak. Števil ne obljubljamo; želimo se le naučiti vztrajno hoditi za njim.</p>
+  <section class="fit" id="komu">
+    <div class="wrap cols">
+      <div>
+        <h2>Komu je <em>namenjen?</em></h2>
+        <p>ITGM je za vse, ki želijo skupaj z drugimi prepoznati Božje delovanje v svojem kraju in narediti praktične korake k množenju učencev in nastajanju novih skupnosti vere. Dobrodošel si, če šele začenjaš ali če že vodiš skupino.</p>
       </div>
-      <ol class="grow" aria-label="Kako se Božje kraljestvo širi">
-        <li style="--c:var(--orange)"><b>Učenci</b><span>Ljudje se učijo hoditi za Jezusom.</span></li>
-        <li style="--c:var(--mid)"><b>Učenci, ki delajo učence</b><span>Tisti, ki so našli, pomagajo najti druge.</span></li>
-        <li style="--c:var(--ochre)"><b>Nove skupnosti vere</b><span>Nastajajo skupine, kjer ljudje skupaj molijo, se učijo in rastejo.</span></li>
-        <li style="--c:var(--clay)"><b>Nove ekipe</b><span>Delo se nadaljuje še v drugih soseskah in mestih.</span></li>
-      </ol>
+      <div>
+        <h3>Kako se dopolnjujeta ITGM in MyFriends?</h3>
+        <p><a href="/myfriends">MyFriends</a> ti pomaga narediti praktične korake v odnosih, ki jih že imaš. ITGM ti pomaga pogledati širše in skupaj z drugimi razmišljati o svojem kraju, novih skupnostih vere in ekipah. Za udeležbo na ITGM izkušnje z MyFriends niso pogoj.</p>
+      </div>
     </div>
   </section>
 
-  <!-- THE MAP -->
+  <section class="nine" id="en-teden">
+    <div class="wrap">
+      <div class="head">
+        <h2>Kako poteka <em>en teden?</em></h2>
+        <p>Med tednom si vzameš čas za pet razmislekov, po 30–45 minut. Ob ponedeljkih se za 75 minut srečamo prek Zooma.</p>
+      </div>
+      <ol class="week-rhythm">
+        <li><b>Oglej si videoposnetek in razmisli.</b> Kratek, 2–3-minutni videoposnetek in vprašanja iz delovnega zvezka ti pomagajo prisluhniti Bogu.</li>
+        <li><b>Naredi praktičen korak.</b> Preizkusi nekaj iz razmisleka v svojih odnosih ali v kraju, kjer živiš.</li>
+        <li><b>Pogovori se z drugimi.</b> Na ponedeljkovem Zoomu si povemo, kaj smo opazili, česa smo se naučili in kje smo se zataknili.</li>
+      </ol>
+      <aside class="sample">
+        <h3>Poskusi danes</h3>
+        <p>Vzemi si pet minut za molitev za svoj kraj. Pomisli na prostor, kjer se ljudje redno srečujejo. Vprašaj Boga, kaj bi tam lahko opazil in komu bi lahko ta teden prisluhnil. Zapiši en korak, ki ga želiš narediti.</p>
+      </aside>
+    </div>
+  </section>
+
   <section class="map" id="zemljevid">
     <div class="wrap">
       <div class="head">
-        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Naša pot skozi devet tednov</span>
-        <h2>Ne le devet lekcij, temveč ritem, ki ga <em>lahko ponavljaš</em></h2>
+        <h2>Poglej vseh <em>devet tednov</em></h2>
         <p>Najprej bomo odkrivali, kako bi lahko bilo videti naše mesto, če bi v njem vse več ljudi sledilo Jezusu. Nato bomo naredili konkretne korake: molili, gradili odnose, iskali ljudi, ki jih Bog že pripravlja, delali učence, oblikovali nove skupnosti vere in ustanavljali nove ekipe. Ko krog obhodimo, ga začnemo znova, z novimi ljudmi in novimi ekipami.</p>
       </div>
 
+      <ol class="steps" aria-label="Teden za tednom">
+          <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b><span>Sanjajmo o tem, kaj lahko Bog stori po nas, ko stopamo v veri.</span></li>
+          <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b><span>Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</span></li>
+          <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b><span>Zavežimo se, da se pridružimo Bogu pri tem, kar dela okoli nas, in povabimo druge, naj se nam pridružijo.</span></li>
+          <li style="--c:var(--clay);--tc:#fff"><b>Molimo</b><span>Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.</span></li>
+          <li style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b><span>Približajmo se ranjenim in izgubljenim.</span></li>
+          <li style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
+          <li style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b><span>Delajmo učence, ki delajo učence.</span></li>
+          <li style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
+          <li style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Oblikujmo nove ekipe in začnimo znova, drugje.</span></li>
+      </ol>
+      <details class="cycle-disclosure">
+        <summary>Poglej zemljevid</summary>
+        <button class="btn ghost" type="button" id="play-cycle" hidden>Zaženi animacijo</button>
       <figure class="cycle" id="cycle">
         <p class="vision">Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</p>
         <svg class="cloudsvg" viewBox="250 290 2300 1530" role="group" aria-label="Naša pot skozi devet tednov: Zamislimo si drugače. Zbirajmo se, Molimo, Povežimo se, Poiščimo, Delajmo učence. V sredini: Ponovimo.">
@@ -329,114 +306,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 <g class="capg g5" data-i="5" style="--d:3.4"><path class="st3" d="M1418.2,1195.9c.7,1-2.1,2.8-3.2,2.6-1.7-.2-3.5-1.1-3.9-3.5l-1.8-11-6.7,11.5c-.8,1.4-2.1,2.1-3.5,2s-2.9-1.3-3.1-3.3l-.8-10c-7,6-8.5,17-12.1,15.2s-1.7-1.5-1.6-2.9l1.6-18.4c.1-.7,2.2-.8,2.8-.5,2.9,1.8.5,4.9,1.9,8.7l5.1-6.5c1-1.2,2.6-1.3,3.9-1s2.5,1.1,2.7,2.7l1.2,8.8,5.4-9.3c1.2-2,3.7-2.7,5.6-2C1416.3,1180.6,1412.8,1190,1418.2,1195.9Z"/><path class="st3" d="M1645,1183.5c-.8,9.3-10.8,18.8-17.3,14.5l-1.8,12.1c-.3,1.7-1.5,2.5-3,2.4s-2.5-1.8-2-3.8c2.9-10.2,3.6-20.3,4-30.8s3.1-1.8,3.9-1.2,1.4,2.8,1.3,5.5c3.5-.6,6.8-7.2,11.9-4.7S1645.3,1180.7,1645,1183.5ZM1639.6,1181.1c-7,2.6-12.5,12.3-9.3,13.9S1642.1,1188.3,1639.6,1181.1Z"/><path class="st3" d="M1231.6,1174c.2-1.9,1.8-3,2.7-3,1.8-.2,2.6,1.4,2.3,3.5l-1.6,13.7c-.7,6.5-5.3,10.9-11.7,11.8s-12.7-3.9-12.9-11.2l2.2-16.3c.2-1.3,1.6-2.1,2.5-2s2.4,1.4,2.2,3l-2.1,12.9c-.8,4.7,1.5,8.7,5.9,9.3s8.3-2.1,8.9-7.1L1231.6,1174Z"/><path class="st3" d="M1608.7,1196.4c.5,1.7-1.5,3.2-2.8,3.2s-3.7,0-5.1-1.5l-6.2-7.2c-3,3.5-.7,9.3-4.7,9.3s-2.6-1.6-2.3-3.7l3.8-28c.2-1.3,1.8-2.2,2.6-2.2,1.6,0,2.5,1.1,2.2,3.1l-2.7,17.7,10.6-8.9c1.1-.9,3.2-.7,3.7.3,1.9,3.4-5.4,5-9.3,9.8C1600.9,1192.1,1604,1195,1608.7,1196.4Z"/><path class="st3" d="M1323.4,1193.9c.7,2.2-2,4.2-4.3,4.2-5.7,0-3.5-7.4-6.4-14.4-7.8,6.2-8.7,16.6-12.2,15.2s-1.8-1.3-1.7-2.5l1.3-14.7c0-1.2.8-2.3,1.5-2.7s2.5-.4,2.7.3l1.9,5.2c1.9-3.2,5.8-6.7,9.6-4.2S1316.3,1194.7,1323.4,1193.9ZM1305.1,1184.5l-.5.5.5.5.5-.5L1305.1,1184.5Z"/><path class="st3" d="M1483.9,1194c.9,2.1-1.9,4.2-4,4.2-5.8-.2-3.6-7.5-6.5-14.4-8,6-8.9,17.8-12.8,14.9s-1.2-1.9-1.1-3.2l1.3-13.9c0-1,.7-1.8,1.1-2.2s2.7-1.4,3,0l1.2,6.6c1.6-4.1,6.1-8.5,10.5-5.6S1477.1,1194.3,1483.9,1194Z"/><path class="st3" d="M1291.2,1199.2c-2-1.1-2.1-3.6-2.7-6-4.1,4.6-9,7.6-12,4.8-6.5-5.8,7.2-24,13.6-20.5,8.3,4.6.2,10.1,4,17.6s1.9,1.7,1.3,2.8S1293.1,1200.2,1291.2,1199.2ZM1286.6,1181.5c-3.8,3.5-7.9,8.1-6.5,13.5C1292.1,1188.8,1289.8,1178.6,1286.6,1181.5Z"/><path class="st3" d="M1580.7,1192.2c1.1-1.6,4-2.1,3.9-.9-.6,5.3-6.4,8.1-11,8.2-4.4,0-7.1-2.9-7.2-7.1-.1-6.7,4-13.3,10.2-15.5s4.7,0,5.7,1.2,1.5,3.9.7,6c-2.1,4.6-6.5,6.9-12,8.5C1572.4,1197,1578.2,1195.8,1580.7,1192.2ZM1579.5,1182.8c.3-1.5-1.2-2.4-2.1-2-2.6,1.3-4.8,3.4-5.3,7.3C1575.6,1187.7,1577.8,1185.9,1579.5,1182.8Z"/><path class="st3" d="M1659.3,1194.8c2.4-1.3,3.5-3.8,7-4.4.2,6.5-8.1,10.7-14.3,8.4s-3.7-3.4-3.9-5.7c-.4-6.8,3.5-13.4,9.7-16s4.5-.4,5.8.7,2,3.8,1.1,6.2c-1.7,4.6-6.8,6.8-11.4,8.5C1652.8,1195,1656.3,1196.5,1659.3,1194.8ZM1661.1,1182.8c.6-1.1-.8-2.5-1.7-2.1-3,1.4-5.3,4.3-5.9,7.7C1656.7,1187.8,1659.6,1186,1661.1,1182.8Z"/><path class="st3" d="M1544.6,1192.1l1.5-1.4c.5-.5,2.5-.2,2.2.9-1.2,4.7-6.1,7.7-10.7,7.9s-7.3-2.3-7.6-6.6c-.6-6.8,3.9-14,10.6-16.1s4.8.5,5.8,2.2c3,5.2-3.6,11.2-12.3,14.1C1537.5,1197.3,1541.5,1195,1544.6,1192.1ZM1542.8,1183c1.8-3.7-5.2-3.1-7.5,5.3C1538.7,1188,1541.3,1186.1,1542.8,1183Z"/><path class="st3" d="M1263.2,1195.3c3.9.5,5.4-1.9,8.7-3.3.8,3.7-2.1,5.4-4.5,6.8s-6.3,1.8-8-1.2,0-9.4.7-13.7c-1.9-.5-3.2-.9-4-1.4s-1.1-2.7.4-3.2,3.6.2,4.5-.5c1.6-1.4.8-5.2,2.8-7.7s3-.9,3.4.7-.5,4.3-1.1,6.8l7.6-.3c1.2,0,1.4,2.3.3,2.8-2.5,1.3-5.4,1.3-8.7,1.9C1263.9,1186.7,1263.1,1190.4,1263.2,1195.3Z"/><path class="st3" d="M1494.9,1199.1c-2.6.9-4.9.3-6.5-.9-5.2-4.2-2.2-14.9,4.3-19.4s6.3-1.9,8.9,0,3.7,4.3,3.5,7.7C1504.6,1192.1,1500.7,1197.2,1494.9,1199.1ZM1500.2,1185.6c-.4-3.1-1.6-3.9-3.2-4.1-4-.5-9.2,11.2-5,13.3S1500.8,1189.5,1500.2,1185.6Z"/><path class="st3" d="M1429.9,1199.1c-2.6.9-4.9.3-6.5-.9-5.3-4-2.3-16,5.6-20,2.8-1.4,6.1-.9,8.2.9s3.1,4.2,2.9,7.4C1439.6,1192.1,1435.7,1197.2,1429.9,1199.1ZM1435.3,1185.6c-.4-3-1.7-4-3.2-4.1-4.1-.1-9,10.1-5.1,13.4C1431.2,1196.7,1435.8,1189.7,1435.3,1185.6Z"/><path class="st3" d="M1334,1199.2c-2.7.8-4.9.1-6.4-1.1-5.2-4.4-2-15.3,5-19.5s5.8-1.5,8.3,0,3.7,4.4,3.4,8C1343.9,1192.2,1339.8,1197.3,1334,1199.2ZM1339.6,1185.4c-.4-3-1.9-3.9-3.5-3.9-4.2,0-8.8,10.9-4.5,13.6C1336.1,1196.1,1340.1,1189.5,1339.6,1185.4Z"/><path class="st3" d="M1367.7,1182.1c-7.9,6.8-10.6,18.3-13.6,18.2s-2.4-1.7-2.9-3.4l-4.4-15.4c-.5-1.7.3-3.1,1.5-3.6,5.3-2.5,1.9,6.9,6.6,14.1,4.9-7.7,11-18.4,14.1-13.5S1369.2,1180.8,1367.7,1182.1Z"/><path class="st3" d="M1528.6,1182.1c-7.7,6.7-10.7,18.3-13.6,18.2s-2.2-1.2-2.6-2.7l-4.7-16.1c-.4-1.6.4-3.1,1.6-3.6,4.9-2.4,2.1,7.1,6.5,14.3,4.7-7.7,11-18.5,14.1-13.7S1530.1,1180.8,1528.6,1182.1Z"/><path class="st3" d="M1252.1,1197c-6.3,4.3-15.1,4-14.2,0s6.9.5,11.9-3.4l-7.1-4.3c-2.8-1.6-3.9-4.9-1.8-7.8s6.9-5.5,10.9-5.3,2.7,1.5,2.6,2.7c-.3,4-8.5-.8-9.8,6.3l7.1,4.1c1.5.9,2.4,2.4,2.5,3.7S1253.6,1196,1252.1,1197Z"/><path class="st3" d="M1376.9,1182c-3.5,10.9-1.5,15.9-2.4,17s-2.2,1.3-3,.9c-1.2-.6-1.9-2-1.7-3.5l2.1-15.7c.3-1.7,1.6-2.4,3.1-2.2S1377.6,1179.9,1376.9,1182Z"/><path class="st3" d="M1618.6,1182.7c-3.4,10.4-1.2,15.1-2.2,16.3s-2.3,1.4-3,1c-1.2-.7-2-2.1-1.8-3.6l2-14.9c.2-1.4.6-2.4,1.6-2.8s2-.4,3.1.4S1619.1,1181.2,1618.6,1182.7Z"/><path class="st3" d="M1618.9,1167.1c1.8-.3,3.2.8,3.4,2,.4,2-.9,3.5-2.6,4s-3.4-.5-3.8-2.3S1616.9,1167.5,1618.9,1167.1Z"/><path class="st3" d="M1375.1,1168c1.2-1,3.5-1,4.9.3s.6,2.9-.7,4-2.3,1.5-4.2.2S1373.1,1169.7,1375.1,1168Z"/><path class="st14" d="M1639.6,1181.1c2.5,7.2-6.1,15.5-9.3,13.9S1632.6,1183.7,1639.6,1181.1Z"/><rect class="st15" x="1304.7" y="1184.6" width=".7" height=".7" transform="translate(-455.651 1270.091) rotate(-45.006)"/><path class="st14" d="M1286.6,1181.5c3.2-2.9,5.5,7.3-6.5,13.5C1278.7,1189.6,1282.8,1185,1286.6,1181.5Z"/><path class="st6" d="M1579.5,1182.8c-1.7,3.1-3.9,4.9-7.4,5.3.5-3.9,2.7-6,5.3-7.3S1579.8,1181.3,1579.5,1182.8Z"/><path class="st6" d="M1661.1,1182.8c-1.5,3.2-4.4,5-7.6,5.6.6-3.4,2.9-6.3,5.9-7.7S1661.7,1181.7,1661.1,1182.8Z"/><path class="st14" d="M1542.8,1183c-1.5,3.1-4.1,5-7.5,5.3C1537.6,1179.9,1544.6,1179.3,1542.8,1183Z"/><path class="st14" d="M1500.2,1185.6c.6,3.9-4.1,11.3-8.2,9.2s1-13.8,5-13.3S1499.8,1182.5,1500.2,1185.6Z"/><path class="st14" d="M1435.3,1185.6c.5,4.1-4.1,11.1-8.3,9.3-3.9-3.3,1-13.5,5.1-13.4S1434.9,1182.6,1435.3,1185.6Z"/><path class="st14" d="M1339.6,1185.4c.5,4.1-3.5,10.7-8,9.7-4.3-2.7.3-13.5,4.5-13.6S1339.2,1182.4,1339.6,1185.4Z"/></g>
 </svg>
 
-        <ol class="steps" id="steps" aria-label="Teden za tednom">
-          <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b><span>Sanjajmo o tem, kaj lahko Bog stori po nas, ko stopamo v veri.</span></li>
-          <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b><span>Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</span></li>
-          <li style="--c:var(--ochre);--tc:var(--navy)"><b>Zaženimo</b><span>Zavežimo se, da se pridružimo Bogu pri tem, kar dela okoli nas, in povabimo druge, naj se nam pridružijo.</span></li>
-          <li data-i="1" style="--c:var(--clay);--tc:#fff"><b>Molimo</b><span>Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.</span></li>
-          <li data-i="2" style="--c:var(--slate);--tc:#fff"><b>Povežimo se</b><span>Približajmo se ranjenim in izgubljenim.</span></li>
-          <li data-i="3" style="--c:var(--sage);--tc:#fff"><b>Poiščimo</b><span>Poiščimo ljudi, ki jih je Bog pripravil.</span></li>
-          <li data-i="4" style="--c:var(--silver);--tc:var(--navy)"><b>Delajmo učence</b><span>Delajmo učence, ki delajo učence.</span></li>
-          <li data-i="0" style="--c:var(--sage);--tc:#fff"><b>Zbirajmo se</b><span>Negujmo nove skupnosti vere.</span></li>
-          <li data-i="5" style="--c:var(--grey);--tc:#fff"><b>Ponovimo</b><span>Oblikujmo nove ekipe in začnimo znova, drugje.</span></li>
-        </ol>
-        <p class="hint">Dotakni se koraka ali pa pusti, da te popelje krog.</p>
       </figure>
+      </details>
     </div>
   </section>
 
-  <!-- WHO IT IS FOR -->
-  <section>
-    <div class="wrap cols">
-      <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Komu je namenjen</span>
-        <h2>ITGM je namenjen še posebej tistim, ki:</h2>
-        <p class="intro">Ni treba, da imaš veliko izkušenj z delanjem učencev, niti da si voditelj ali pastor. Primeren je za začetnike in za tiste, ki to počnejo že vrsto let.</p>
-      </div>
-      <ul class="ticks">
-        <li><i class="kz-s kz-s-orange" aria-hidden="true"></i><span>si želijo videti, kako Bog deluje v njihovi skupnosti.</span></li>
-        <li><i class="kz-s kz-s-mid" aria-hidden="true"></i><span>želijo razvijati namerne navade delanja učencev.</span></li>
-        <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>želijo odkrivati, kako učenci lahko delajo nove učence.</span></li>
-        <li><i class="kz-s kz-s-orange" aria-hidden="true"></i><span>razmišljajo o nastajanju novih skupnosti vere in ekip.</span></li>
-        <li><i class="kz-s kz-s-mid" aria-hidden="true"></i><span>so pripravljeni redno prisluhniti Bogu, narediti praktične korake in se učiti skupaj z drugimi.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section class="nine">
-    <div class="wrap cols">
-      <div>
-        <span class="label"><i class="kz-s kz-s-blue" aria-hidden="true"></i>Kako poteka</span>
-        <h2>Vodeno <em>odkrivanje</em> in praktična poslušnost</h2>
-      </div>
-      <div>
-        <p class="body">ITGM je vodena pot osebnega odkrivanja in praktične poslušnosti. Vsak teden jo dopolni spletni pogovor z drugimi, ki delajo učence: tam delimo, kaj smo videli, česa smo se naučili in kje smo se zataknili.</p>
-        <p class="why">Dnevni razmisleki so pomembni, ker ustvarijo prostor, da prisluhnemo Bogu, znova premislimo svoje predpostavke in svetopisemska načela spremenimo v konkretna dejanja. Samo poslušati o njih ni dovolj.</p>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="tiles">
-        <div class="tile"><div class="n">9</div><h3>tedenskih srečanj</h3><p>Uvod in 8 tem za pogovor, vsaka s svojim delovnim zvezkom.</p></div>
-        <div class="tile"><div class="n">5</div><h3>razmislekov na teden</h3><p>V vsakem delovnem zvezku.</p></div>
-        <div class="tile"><div class="n">30–45</div><h3>minut na dan</h3><p>Toliko časa si vzameš za vsak razmislek.</p></div>
-      </div>
-      <h3 class="sub" style="font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin:clamp(28px,3vw,44px) 0 0">Vsakodnevne naloge vključujejo</h3>
-      <div class="daily">
-        <div><b>Kratek videoposnetek</b><span>2–3 minute.</span></div>
-        <div><b>Vprašanja za razmislek</b><span>Za osebni razmislek.</span></div>
-        <div><b>Kratke praktične naloge</b><span>O svojih izkušnjah se pogovorimo na tedenskem srečanju.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MYFRIENDS -->
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="pair">
-        <div>
-          <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>ITGM in MyFriends</span>
-          <h2>Dva programa, <em>ki se dopolnjujeta</em></h2>
-        </div>
-        <div>
-          <p><a href="https://krizisce.com/myfriends" style="font-weight:500;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px">MyFriends</a> ponuja praktična orodja za delanje učencev v odnosih, ki jih že imaš. ITGM pa ti pomaga razvijati širšo vizijo in navade za množenje učencev in nastajanje novih skupnosti vere.</p>
-          <p>Pridružiš se lahko ne glede na to, ali si <a href="https://krizisce.com/myfriends" style="font-weight:500;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px">MyFriends</a> že opravil.</p>
-          <a class="btn ghost" href="https://krizisce.com/myfriends">Spoznaj MyFriends</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HISTORY -->
-  <section class="history">
-    <div class="wrap cols">
-      <div>
-        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>Zgodovina</span>
-        <h2>Kako je <em>nastalo</em></h2>
-        <p class="intro">Program je zrasel iz raziskovanja in izkušenj delanja učencev v mestih po svetu. Vsebino pripravlja Two Four Eight.</p>
-      </div>
-      <div>
-        <ol class="tl">
-          <li><b>2010</b><span>Začetek raziskovanja gibanj v mestih po Afriki, Aziji, Evropi, Združenem kraljestvu in ZDA.</span></li>
-          <li><b>2020</b><span>Začetek programa ITGM med pandemijo covida-19: 60 mest, 7 jezikov.</span></li>
-          <li><b>2022</b><span>Mednarodna raziskava o tem, kako gibanja delujejo in se razvijajo v mestih.</span></li>
-          <li><b>2023</b><span>Razvoj programa spremljanja voditeljev gibanj.</span></li>
-          <li><b>2024</b><span>Prenova in ponoven začetek programa ITGM.</span></li>
-        </ol>
-        <div class="special">
-          <h3>Po čem se ITGM razlikuje?</h3>
-          <ul>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Temelji na uveljavljenih načelih gibanj delanja učencev.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Povezuje jih z izkušnjami in spoznanji iz mest po vsem svetu.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Spodbuja nas, da v molitvi, premišljevanju in osebnem razmisleku prisluhnemo Svetemu Duhu.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Pred vsakim srečanjem se samostojno poglobiš v temo, na skupnem srečanju pa si izmenjamo spoznanja in izkušnje ter se učimo drug od drugega.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIGNUP -->
   <section class="signup" id="prijava">
     <div class="wrap cols">
       <div>
@@ -444,14 +318,46 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2>Pridruži se <em>nam</em></h2>
         <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 prek Zooma.</p>
         <p class="next"><b>Kaj sledi?</b> Po prijavi ti bomo poslali podatke za plačilo (20 €) in te prosili za naslov, kamor ti pošljemo tiskan delovni zvezek.</p>
-        <p class="more">Imaš vprašanja? <a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Piši nam</a>.</p>
+        <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imaš vprašanje o udeležbi? Piši nam</a></p>
       </div>
-      <div class="formbox" id="formbox">
-        <div class="fallback" id="fallback">
-          <p>Prijava je kmalu na voljo. Do takrat nam piši in te zapišemo.</p>
-          <a class="btn warm" href="mailto:info@krizisce.com?subject=ITGM%20prijava">Piši nam</a>
-        </div>
+      <div class="formbox">
+        <p class="form-link"><a href="https://tally.so/r/9NQolY">Odpri prijavni obrazec</a></p>
+        <iframe data-tally-src="https://tally.so/embed/9NQolY?alignLeft=1&amp;transparentBackground=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM" hidden></iframe>
       </div>
+    </div>
+  </section>
+
+  <section class="vis" id="vizija">
+    <div class="wrap">
+      <div class="head">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Večja slika</span>
+        <h2>Kaj, če bi se Božje kraljestvo širilo <em>od človeka do človeka, od skupnosti do skupnosti?</em></h2>
+        <p>Predstavljaj si svoje mesto ali kraj čez nekaj let. Vedno več ljudi spoznava Jezusa. Nastajajo majhne skupnosti, kjer se ljudje družijo, molijo in berejo Božjo besedo. Učenci pomagajo drugim, da postanejo učenci, nove ekipe pa delo nadaljujejo še drugje.</p>
+        <p>Delanje učencev ni omejeno na posamezne duhovne pogovore. Bog rad deluje po navadnih ljudeh na navadnih krajih in nas vabi, da mu zaupamo in storimo naslednji korak. Števil ne obljubljamo; želimo se le naučiti vztrajno hoditi za njim.</p>
+      </div>
+      <ol class="grow" aria-label="Kako se Božje kraljestvo širi">
+        <li style="--c:var(--orange)"><b>Učenci</b><span>Ljudje se učijo hoditi za Jezusom.</span></li>
+        <li style="--c:var(--mid)"><b>Učenci, ki delajo učence</b><span>Tisti, ki so našli, pomagajo najti druge.</span></li>
+        <li style="--c:var(--ochre)"><b>Nove skupnosti vere</b><span>Nastajajo skupine, kjer ljudje skupaj molijo, se učijo in rastejo.</span></li>
+        <li style="--c:var(--clay)"><b>Nove ekipe</b><span>Delo se nadaljuje še v drugih soseskah in mestih.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="history">
+    <div class="wrap">
+      <h2>Kako je ITGM <em>nastal</em></h2>
+      <p>Program je zrasel iz raziskovanja in izkušenj delanja učencev v mestih po svetu. Vsebino pripravlja <a href="https://twofoureight.org">Two Four Eight</a>.</p>
+      <details class="cycle-disclosure">
+        <summary>Poglej zgodovino programa</summary>
+        <ol class="tl">
+          <li><b>2010</b><span>Začetek raziskovanja gibanj v mestih po Afriki, Aziji, Evropi, Združenem kraljestvu in ZDA.</span></li>
+          <li><b>2020</b><span>Začetek programa ITGM med pandemijo covida-19: 60 mest, 7 jezikov.</span></li>
+          <li><b>2022</b><span>Mednarodna raziskava o tem, kako gibanja delujejo in se razvijajo v mestih.</span></li>
+          <li><b>2023</b><span>Razvoj programa spremljanja voditeljev gibanj.</span></li>
+          <li><b>2024</b><span>Prenova in ponoven začetek programa ITGM.</span></li>
+        </ol>
+      </details>
     </div>
   </section>
 
@@ -461,7 +367,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
       <p class="big">Naša želja je, da ITGM ne bi bil le še eno usposabljanje, ampak začetek nečesa novega v tvojem kraju. Želimo se učiti prepoznavati Božje delovanje, graditi odnose z ljudmi in pomagati novim Jezusovim učencem, da tudi sami vodijo druge k njemu.</p>
       <p class="small">Devet tednov mine, a poslušanje Boga, koraki poslušnosti in množenje učencev lahko postanejo način življenja. Veseli bomo, če se nam pridružiš.</p>
-      <div class="ctas"><a class="btn warm" href="#prijava">Prijavi se</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imaš vprašanja? Piši nam</a></div>
+      <div class="ctas"><a class="btn warm" href="#prijava">Prijavi se na ITGM</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imaš vprašanja? Piši nam</a></div>
     </div>
   </section>
 </main>
@@ -473,71 +379,74 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
+<script src="https://tally.so/widgets/embed.js" async></script>
 <script>
-// Signup form: paste your Tally link here (e.g. "https://tally.so/r/abc123"). Leave "" to show the email fallback.
-var ITGM_FORM = "https://tally.so/r/9NQolY";
-(function(){
-  if(!ITGM_FORM) return;
-  var box=document.getElementById('formbox');
-  var src=ITGM_FORM.replace('/r/','/embed/')+'?alignLeft=1&transparentBackground=1&hideTitle=1&dynamicHeight=1';
-  var link='<p class="more" style="margin-top:12px;font-size:15px">Če se obrazec ne prikaže, <a href="'+ITGM_FORM+'">odpri prijavo v novem oknu</a>.</p>';
-  var fr=document.createElement('iframe');
-  fr.src=src; fr.loading='lazy'; fr.width='100%'; fr.height='480'; fr.title='Prijava na ITGM';
-  box.innerHTML=''; box.appendChild(fr); box.insertAdjacentHTML('beforeend',link);
-  // The Tally script only resizes the form to its content; the form works without it.
-  var sc=document.createElement('script');sc.src='https://tally.so/widgets/embed.js';sc.async=true;
-  sc.onload=function(){if(window.Tally)Tally.loadEmbeds()};
-  document.body.appendChild(sc);
-})();
-</script>
-<script>
-(function(){
-  var fig=document.getElementById('cycle'), svg=fig.querySelector('svg');
-  var nodes=[].slice.call(svg.querySelectorAll('.node')), caps=[].slice.call(svg.querySelectorAll('.capg'));
-  var steps=[].slice.call(document.querySelectorAll('#steps li'));
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cur=-1, timer=null, hold=false, started=false;
+(() => {
+  const iframe = document.querySelector('[data-tally-src]');
+  iframe.src = iframe.dataset.tallySrc;
+  iframe.hidden = false;
 
-  // Order of the loop: Zbirajmo → Molimo → Povežimo → Poiščimo → Delajmo → Ponovimo (centre) → …
-  function setActive(i){
-    cur=i;
-    nodes.forEach(function(n){n.classList.toggle('on',+n.dataset.i===i)});
-    caps.forEach(function(c){c.classList.toggle('on',+c.dataset.i===i)});
-    steps.forEach(function(s){s.classList.toggle('on',+s.dataset.i===i)});
-  }
-  function flash(i){
-    // the arrow that leads into step i lights up briefly
-    var a=svg.querySelectorAll('.arrow')[(i+4)%5];
-    if(reduce||!a||i===5) return;
-    a.classList.add('hot'); setTimeout(function(){a.classList.remove('hot')},1100);
-  }
-  var ORDER=[1,2,3,4,0,5];
-  function next(){ if(hold)return; var i=ORDER[(ORDER.indexOf(cur)+1)%6]; setActive(i); flash(i); }
-  function run(){ fig.classList.add('running'); clearInterval(timer); timer=setInterval(next,2800); next(); }
-  function stop(){ clearInterval(timer); timer=null; }
+  const cycle = document.querySelector('#cycle');
+  const disclosure = cycle.closest('details');
+  const play = document.querySelector('#play-cycle');
+  const nodes = [...cycle.querySelectorAll('.node')];
+  const captions = [...cycle.querySelectorAll('.capg')];
+  const order = [1, 2, 3, 4, 0, 5];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = -1;
+  let timer;
 
-  function pick(i){ hold=true; stop(); fig.classList.add('running'); setActive(i); }
-  nodes.concat(steps.filter(function(x){return x.dataset.i!==undefined})).forEach(function(el){
-    var i=+el.dataset.i;
-    el.addEventListener('click',function(){pick(i)});
-    el.addEventListener('focus',function(){pick(i)});
-    el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)} });
-  });
-  nodes.forEach(function(n){
-    n.addEventListener('mouseenter',function(){hold=true;stop();setActive(+n.dataset.i)});
-    n.addEventListener('mouseleave',function(){hold=false;if(started&&!reduce)run()});
-  });
-  fig.addEventListener('mouseleave',function(){hold=false;if(started&&!reduce&&!timer)run()});
-
-  if(reduce||!('IntersectionObserver' in window)){ return; }  // static, fully drawn
-  fig.classList.add('anim');
-  var io=new IntersectionObserver(function(es){
-    if(es[0].isIntersecting){
-      io.disconnect(); fig.classList.add('go');
-      setTimeout(function(){started=true; if(!hold)run();},4600);   // start the loop once everything has drawn in
+  function select(index) {
+    active = index;
+    cycle.classList.add('running');
+    for (const element of [...nodes, ...captions]) {
+      element.classList.toggle('on', Number(element.dataset.i) === index);
     }
-  },{threshold:.25});
-  io.observe(fig);
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = undefined;
+    play.textContent = 'Zaženi animacijo';
+  }
+
+  function next() {
+    select(order[(order.indexOf(active) + 1) % order.length]);
+  }
+
+  function syncMotion() {
+    play.hidden = motion.matches;
+    if (motion.matches) stop();
+  }
+
+  for (const node of nodes) {
+    const pick = () => {
+      stop();
+      select(Number(node.dataset.i));
+    };
+    node.addEventListener('click', pick);
+    node.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        pick();
+      }
+    });
+  }
+
+  play.addEventListener('click', () => {
+    if (timer) {
+      stop();
+      return;
+    }
+    next();
+    timer = setInterval(next, 2800);
+    play.textContent = 'Ustavi animacijo';
+  });
+  disclosure.addEventListener('toggle', () => {
+    if (!disclosure.open) stop();
+  });
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
 })();
 </script>
 </body>
