@@ -1,0 +1,515 @@
+{
+ "id": "dbs-zaznamek",
+ "slug": {
+  "sl": "dbs-zaznamek",
+  "en": "dbs-bookmark"
+ },
+ "pdf": {
+  "sl": "dbs-zaznamek.pdf",
+  "en": "dbs-bookmark.pdf"
+ },
+ "sl": {
+  "title_plain": "Odkrivanje Svetega pisma: zaznamek",
+  "title_html": "Odkrivanje Svetega pisma: <em>zaznamek</em>",
+  "desc": "Vprašanja za skupino Odkrivanja Svetega pisma ter dva sklopa svetopisemskih odlomkov.",
+  "og_desc": "Vprašanja za skupino Odkrivanja Svetega pisma ter dva sklopa svetopisemskih odlomkov.",
+  "kicker": "Orodje · Ukoreninimo se",
+  "category": "Ukoreninimo se",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "passages_title": "Svetopisemski odlomki",
+    "stages": [
+     {
+      "title": "Pogled nazaj",
+      "prompts": [
+       "Za kaj si hvaležen/-na ta teden?",
+       "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
+       "Na kakšen način si ta teden doživel/-a Boga?",
+       "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
+       "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?"
+      ]
+     },
+     {
+      "title": "Pogled navzgor",
+      "prompts": [
+       "Kdo bo na glas prebral naslednji odlomek?",
+       "Kdo ga bo prebral še enkrat?",
+       "Kdo bo odlomek obnovil s svojimi besedami?",
+       "Kaj nas ta odlomek uči o Bogu?",
+       "Kaj nas ta odlomek uči o ljudeh?",
+       "Kaj ti je v odlomku še posebej izstopalo?"
+      ]
+     },
+     {
+      "title": "Pogled naprej",
+      "prompts": [
+       "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
+       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "Kdaj se spet dobimo?"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "h": "Življenjska načela",
+      "items": [
+       {
+        "t": "Spor",
+        "ref": "Matej 5,21–26"
+       },
+       {
+        "t": "Prioritete",
+        "ref": "Matej 6,19–24"
+       },
+       {
+        "t": "Zaskrbljenost",
+        "ref": "Matej 6,25–34"
+       },
+       {
+        "t": "Modrost",
+        "ref": "Matej 7,24–27"
+       },
+       {
+        "t": "Sejanje",
+        "ref": "Matej 13,1–9"
+       },
+       {
+        "t": "Besede",
+        "ref": "Matej 15,1–20"
+       },
+       {
+        "t": "Odpuščanje",
+        "ref": "Matej 18,21–35"
+       },
+       {
+        "t": "Kako živeti",
+        "ref": "Matej 22,34–40"
+       },
+       {
+        "t": "Vlaganje",
+        "ref": "Matej 25,14–30"
+       },
+       {
+        "t": "Služenje",
+        "ref": "Matej 25,31–46"
+       },
+       {
+        "t": "Ponižnost",
+        "ref": "Marko 9,33–37"
+       },
+       {
+        "t": "Predanost",
+        "ref": "Marko 10,17–27"
+       },
+       {
+        "t": "Radodarnost",
+        "ref": "Marko 12,41–44"
+       },
+       {
+        "t": "Bodite pripravljeni",
+        "ref": "Marko 13,32–37"
+       },
+       {
+        "t": "Sovražniki",
+        "ref": "Luka 6,27–36"
+       },
+       {
+        "t": "Obsojanje drugih",
+        "ref": "Luka 6,37–42"
+       },
+       {
+        "t": "Usmiljenje",
+        "ref": "Luka 7,36–50"
+       },
+       {
+        "t": "Ljubezen do drugih",
+        "ref": "Luka 10,25–37"
+       },
+       {
+        "t": "Božja ljubezen",
+        "ref": "Luka 15,11–32"
+       },
+       {
+        "t": "Hvaležnost",
+        "ref": "Luka 17,11–19"
+       },
+       {
+        "t": "Napuh",
+        "ref": "Luka 18,9–14"
+       },
+       {
+        "t": "Večno življenje",
+        "ref": "Janez 3,16–21"
+       },
+       {
+        "t": "Pot",
+        "ref": "Janez 14,1–14"
+       },
+       {
+        "t": "Rojevanje sadu",
+        "ref": "Janez 15,1–11"
+       }
+      ]
+     },
+     {
+      "h": "Od geneze do jezusa",
+      "items": [
+       {
+        "t": "Stvarjenje",
+        "ref": "1 Mojzes 1,1–2,3"
+       },
+       {
+        "t": "Padec",
+        "ref": "1 Mojzes 2,15–3,24"
+       },
+       {
+        "t": "Potop",
+        "ref": "1 Mz 6,5–7,12; 8,6–17; 9,8–17"
+       },
+       {
+        "t": "Abraham",
+        "ref": "1 Mz 12,1–3; 15,1–18; 17,1–8"
+       },
+       {
+        "t": "Izak",
+        "ref": "1 Mojzes 22,1–19"
+       },
+       {
+        "t": "Zaveza",
+        "ref": "Jozue 24,1–28"
+       },
+       {
+        "t": "Nova zaveza",
+        "ref": "Jeremija 31,31–34"
+       },
+       {
+        "t": "Služabnik",
+        "ref": "Izaija 53"
+       },
+       {
+        "t": "Rojstvo",
+        "ref": "Luka 1,26–38; 2,1–20"
+       },
+       {
+        "t": "Krst",
+        "ref": "Matej 3; Janez 1,29–34"
+       },
+       {
+        "t": "Skušnjava",
+        "ref": "Matej 4,1–11"
+       },
+       {
+        "t": "Jezusovo služenje",
+        "ref": "Matej 4,17–25"
+       },
+       {
+        "t": "Molitev",
+        "ref": "Matej 6,5–15"
+       },
+       {
+        "t": "Samarijanka",
+        "ref": "Janez 4,5–30.39–42"
+       },
+       {
+        "t": "Hromi",
+        "ref": "Luka 5,17–26"
+       },
+       {
+        "t": "Obsedeni",
+        "ref": "Marko 5,1–20"
+       },
+       {
+        "t": "Izgubljeni sin",
+        "ref": "Luka 15,1–2.11–32"
+       },
+       {
+        "t": "Lazar",
+        "ref": "Janez 11,1–53"
+       },
+       {
+        "t": "Smrt",
+        "ref": "Marko 14,22–15,47"
+       },
+       {
+        "t": "Vstajenje",
+        "ref": "Luka 24,1–49"
+       },
+       {
+        "t": "Poslušnost",
+        "ref": "Mt 7,24–29; Jakob 1,22"
+       },
+       {
+        "t": "Nikodem",
+        "ref": "Janez 3,1–21"
+       }
+      ]
+     }
+    ],
+    "tips_title": "Nasveti za pogovor",
+    "tips": [
+     "Ostanite pri tem svetopisemskem odlomku.",
+     "Dovolite različne poglede, ki izhajajo iz besedila.",
+     "Vprašanja prinesite pred Jezusa."
+    ],
+    "related": {
+     "url": "/viri/odkrivanje-svetega-pisma",
+     "label": "Odprite celoten vodnik"
+    }
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "DBS Bookmark",
+  "title_html": "DBS <em>Bookmark</em>",
+  "desc": "Discovery Bible Study discussion prompts and two sets of Bible passages.",
+  "og_desc": "Discovery Bible Study discussion prompts and two sets of Bible passages.",
+  "kicker": "Tool · Root",
+  "category": "Root",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "passages_title": "Bible passages",
+    "stages": [
+     {
+      "title": "Looking Back",
+      "prompts": [
+       "What is something you are thankful for this week?",
+       "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
+       "How have you experienced God this week?",
+       "How did it go with the \"I will\" step you shared last time?",
+       "How did it go when you shared with someone how you experienced God or a passage?"
+      ]
+     },
+     {
+      "title": "Looking Up",
+      "prompts": [
+       "Who will read the next passage out loud?",
+       "Who will read it again?",
+       "Who will retell the passage in your own words?",
+       "What does this passage teach us about God?",
+       "What does this passage teach us about people?",
+       "What else stands out to you in the passage?"
+      ]
+     },
+     {
+      "title": "Looking Forward",
+      "prompts": [
+       "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
+       "With whom will you share how you experienced God or this passage?",
+       "When are we meeting next?"
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "h": "Life Principles",
+      "items": [
+       {
+        "t": "Conflict",
+        "ref": "Matthew 5:21–26"
+       },
+       {
+        "t": "Priorities",
+        "ref": "Matthew 6:19–24"
+       },
+       {
+        "t": "Anxiety",
+        "ref": "Matthew 6:25–34"
+       },
+       {
+        "t": "Wisdom",
+        "ref": "Matthew 7:24–27"
+       },
+       {
+        "t": "Sowing",
+        "ref": "Matthew 13:1–9"
+       },
+       {
+        "t": "Words",
+        "ref": "Matthew 15:1–20"
+       },
+       {
+        "t": "Forgiveness",
+        "ref": "Matthew 18:21–35"
+       },
+       {
+        "t": "How to Live",
+        "ref": "Matthew 22:34–40"
+       },
+       {
+        "t": "Investing",
+        "ref": "Matthew 25:14–30"
+       },
+       {
+        "t": "Serving",
+        "ref": "Matthew 25:31–46"
+       },
+       {
+        "t": "Humility",
+        "ref": "Mark 9:33–37"
+       },
+       {
+        "t": "Surrender",
+        "ref": "Mark 10:17–27"
+       },
+       {
+        "t": "Generosity",
+        "ref": "Mark 12:41–44"
+       },
+       {
+        "t": "Be Prepared",
+        "ref": "Mark 13:32–37"
+       },
+       {
+        "t": "Enemies",
+        "ref": "Luke 6:27–36"
+       },
+       {
+        "t": "Judging Others",
+        "ref": "Luke 6:37–42"
+       },
+       {
+        "t": "Mercy",
+        "ref": "Luke 7:36–50"
+       },
+       {
+        "t": "Loving Others",
+        "ref": "Luke 10:25–37"
+       },
+       {
+        "t": "God's Love",
+        "ref": "Luke 15:11–32"
+       },
+       {
+        "t": "Thankfulness",
+        "ref": "Luke 17:11–19"
+       },
+       {
+        "t": "Pride",
+        "ref": "Luke 18:9–14"
+       },
+       {
+        "t": "Eternal Life",
+        "ref": "John 3:16–21"
+       },
+       {
+        "t": "The Way",
+        "ref": "John 14:1–14"
+       },
+       {
+        "t": "Bearing Fruit",
+        "ref": "John 15:1–11"
+       }
+      ]
+     },
+     {
+      "h": "Genesis To Jesus",
+      "items": [
+       {
+        "t": "Creation",
+        "ref": "Genesis 1:1–2:3"
+       },
+       {
+        "t": "Fall",
+        "ref": "Genesis 2:15–3:24"
+       },
+       {
+        "t": "Flood",
+        "ref": "Gen. 6:5–7:12, 8:6–17, 9:8–17"
+       },
+       {
+        "t": "Abraham",
+        "ref": "Gen. 12:1–3, 15:1–18, 17:1–8"
+       },
+       {
+        "t": "Isaac",
+        "ref": "Genesis 22:1–19"
+       },
+       {
+        "t": "Covenant",
+        "ref": "Joshua 24:1–28"
+       },
+       {
+        "t": "New Covenant",
+        "ref": "Jeremiah 31:31–34"
+       },
+       {
+        "t": "The Servant",
+        "ref": "Isaiah 53"
+       },
+       {
+        "t": "Birth",
+        "ref": "Luke 1:26–38, 2:1–20"
+       },
+       {
+        "t": "Baptism",
+        "ref": "Matthew 3; John 1:29–34"
+       },
+       {
+        "t": "Temptation",
+        "ref": "Matthew 4:1–11"
+       },
+       {
+        "t": "Jesus' Ministry",
+        "ref": "Matthew 4:17–25"
+       },
+       {
+        "t": "Prayer",
+        "ref": "Matthew 6:5–15"
+       },
+       {
+        "t": "Samaritan",
+        "ref": "John 4:5–30, 39–42"
+       },
+       {
+        "t": "Paralytic",
+        "ref": "Luke 5:17–26"
+       },
+       {
+        "t": "Demoniac",
+        "ref": "Mark 5:1–20"
+       },
+       {
+        "t": "Prodigal Son",
+        "ref": "Luke 15:1–2, 11–32"
+       },
+       {
+        "t": "Lazarus",
+        "ref": "John 11:1–53"
+       },
+       {
+        "t": "Death",
+        "ref": "Mark 14:22–15:47"
+       },
+       {
+        "t": "Resurrection",
+        "ref": "Luke 24:1–49"
+       },
+       {
+        "t": "Obedience",
+        "ref": "Matt. 7:24–29; James 1:22"
+       },
+       {
+        "t": "Nicodemus",
+        "ref": "John 3:1–21"
+       }
+      ]
+     }
+    ],
+    "tips_title": "Conversation tips",
+    "tips": [
+     "Stay within the Bible passage.",
+     "Allow different perspectives from the text.",
+     "Bring questions to Jesus."
+    ],
+    "related": {
+     "url": "/viri/en/discovery-bible-study",
+     "label": "Open the full guide"
+    }
+   }
+  ]
+ }
+}

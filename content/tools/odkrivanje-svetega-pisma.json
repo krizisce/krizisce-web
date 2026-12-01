@@ -1,0 +1,609 @@
+{
+ "id": "odkrivanje-svetega-pisma",
+ "slug": {
+  "sl": "odkrivanje-svetega-pisma",
+  "en": "discovery-bible-study"
+ },
+ "pdf": {
+  "sl": "odkrivanje-svetega-pisma.pdf",
+  "en": "discovery-bible-study.pdf"
+ },
+ "sl": {
+  "title_plain": "Odkrivanje Svetega pisma",
+  "title_html": "Odkrivanje <em>Svetega pisma</em>",
+  "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+  "og_desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+  "category": "Ukoreninimo se",
+  "kicker": "Orodje · Ukoreninimo se",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Potek srečanja",
+    "passages_title": "Svetopisemski odlomki",
+    "stages": [
+     {
+      "title": "Pogled nazaj",
+      "prompts": [
+       "Za kaj si hvaležen/-na ta teden?",
+       "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
+       "Na kakšen način si ta teden doživel/-a Boga?",
+       "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
+       "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?"
+      ],
+      "notes": [
+       {
+        "prompt": "Za kaj si hvaležen/-na ta teden?",
+        "text": "Prvi dve vprašanji pomagata ljudem, da se povežejo, skrbijo drug za drugega in se pripravijo na globlje teme."
+       },
+       {
+        "prompt": "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
+        "text": "Pomagajte članom skupine povedati, kaj konkretno potrebujejo sami ali kdo, ki jim je blizu. Skupina se lahko po potrebi odloči pomagati pri eni ali več praktičnih potrebah. Lahko na primer moli z nekom, pomaga pri praktičnem opravilu ali se neposredno obrne na človeka v stiski."
+       },
+       {
+        "prompt": "Na kakšen način si ta teden doživel/-a Boga?",
+        "text": "Povabite vsakogar, naj deli nekaj konkretnega o tem, kako je tisti teden doživel Boga. Če kdo ni prepričan, kako je doživel Boga, je tudi to v redu. To ljudem pomaga rasti v prepoznavanju Božjega delovanja v vsakdanu in jih pripravlja na naravno deljenje z drugimi. Lahko si vzamete tudi čas, da se skupaj zahvalite Bogu."
+       },
+       {
+        "prompt": "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
+        "text": "Tega in naslednjega vprašanja prvi teden ne boste postavili. V naslednjih tednih pa sta pomembni za medsebojno odgovornost in rast. Poskrbite, da ima vsak priložnost deliti."
+       },
+       {
+        "prompt": "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?",
+        "text": "Po potrebi si vzemite čas za molitev za ljudi, s katerimi delite, da bi tudi oni spoznali Boga."
+       }
+      ]
+     },
+     {
+      "title": "Pogled navzgor",
+      "prompts": [
+       "Kdo bo na glas prebral naslednji odlomek?",
+       "Kdo ga bo prebral še enkrat?",
+       "Kdo bo odlomek obnovil s svojimi besedami?",
+       "Kaj nas ta odlomek uči o Bogu?",
+       "Kaj nas ta odlomek uči o ljudeh?",
+       "Kaj ti je v odlomku še posebej izstopalo?"
+      ],
+      "notes": [
+       {
+        "prompt": "Kdo bo na glas prebral naslednji odlomek? Kdo ga bo prebral še enkrat? Kdo bo odlomek obnovil s svojimi besedami?",
+        "text": "Oseba, ki obnavlja odlomek, naj ga povzame po spominu in ga ne razlaga. Ni ji treba vključiti vsake podrobnosti. Po obnovi lahko vsakega v skupini vprašate: Katere podrobnosti bi še dodal/-a?"
+       },
+       {
+        "prompt": "Kaj nas ta odlomek uči o Bogu?",
+        "text": "Pri naslednjih dveh vprašanjih pomagajte vsakomur deliti čim več. Odgovori naj bodo preprosta opažanja o tem, kar besedilo neposredno pove ali jasno podpira. Pogovor naj ostane osredotočen na odlomek, da lahko vsi enakovredno sodelujejo. Izogibajte se sklicevanju na druge odlomke. Le kadar je nujno, se lahko na kratko vrnete k odlomku, ki ga je skupina že obravnavala, ne sklicujte pa se na odlomke, ki jih še niste brali skupaj. Če se kaj zdi neskladno, se vrnite k besedilu in vprašajte: »Kje to vidiš v odlomku?« Zaupajte Jezusu in Svetemu Duhu, da vodita skupino. Pred nadaljevanjem vprašajte: »Je še kaj?«, da lahko vsak prispeva."
+       },
+       {
+        "prompt": "Kaj ti je v odlomku še posebej izstopalo?",
+        "text": "To je priložnost za pogovor o širših temah ali vprašanjih v odlomku, ki jih morda še niste obravnavali. Dovolite ljudem deliti, kaj jim je všeč, kaj jim ni in kaj jih moti ali zmede. Njihovi odgovori jim lahko pomagajo prepoznati pomembno misel ali temo za naslednje vprašanje."
+       }
+      ]
+     },
+     {
+      "title": "Pogled naprej",
+      "prompts": [
+       "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
+       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "Kdaj se spet dobimo?"
+      ],
+      "notes": [
+       {
+        "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
+        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. ODZIV je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili SMART: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen."
+       },
+       {
+        "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+        "text": "Cilj ni le osebno udejanjati Besedo, ampak jo tudi deliti z drugimi, po možnosti z ljudmi, ki še niso blizu Bogu. Lahko obnovite odlomek s svojimi besedami in jih vprašate za mnenje, delite nekaj, kar vam je Bog pokazal skozi zgodbo, ali svojo izkušnjo z njim. Ko zvesto nadaljujemo z deljenjem, ustvarjamo prostor za rast ali množenje skupine."
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "h": "Življenjska načela",
+      "items": [
+       {
+        "t": "Spor",
+        "ref": "Matej 5,21–26"
+       },
+       {
+        "t": "Prioritete",
+        "ref": "Matej 6,19–24"
+       },
+       {
+        "t": "Zaskrbljenost",
+        "ref": "Matej 6,25–34"
+       },
+       {
+        "t": "Modrost",
+        "ref": "Matej 7,24–27"
+       },
+       {
+        "t": "Sejanje",
+        "ref": "Matej 13,1–9"
+       },
+       {
+        "t": "Besede",
+        "ref": "Matej 15,1–20"
+       },
+       {
+        "t": "Odpuščanje",
+        "ref": "Matej 18,21–35"
+       },
+       {
+        "t": "Kako živeti",
+        "ref": "Matej 22,34–40"
+       },
+       {
+        "t": "Vlaganje",
+        "ref": "Matej 25,14–30"
+       },
+       {
+        "t": "Služenje",
+        "ref": "Matej 25,31–46"
+       },
+       {
+        "t": "Ponižnost",
+        "ref": "Marko 9,33–37"
+       },
+       {
+        "t": "Predanost",
+        "ref": "Marko 10,17–27"
+       },
+       {
+        "t": "Radodarnost",
+        "ref": "Marko 12,41–44"
+       },
+       {
+        "t": "Sovražniki",
+        "ref": "Luka 6,27–36"
+       },
+       {
+        "t": "Obsojanje drugih",
+        "ref": "Luka 6,37–42"
+       },
+       {
+        "t": "Usmiljenje",
+        "ref": "Luka 7,36–50"
+       },
+       {
+        "t": "Ljubezen do drugih",
+        "ref": "Luka 10,25–37"
+       },
+       {
+        "t": "Božja ljubezen",
+        "ref": "Luka 15,11–32"
+       },
+       {
+        "t": "Hvaležnost",
+        "ref": "Luka 17,11–19"
+       },
+       {
+        "t": "Napuh",
+        "ref": "Luka 18,9–14"
+       },
+       {
+        "t": "Večno življenje",
+        "ref": "Janez 3,16–21"
+       },
+       {
+        "t": "Pot",
+        "ref": "Janez 14,1–14"
+       }
+      ]
+     },
+     {
+      "h": "Od geneze do jezusa",
+      "items": [
+       {
+        "t": "Stvarjenje",
+        "ref": "1 Mojzes 1,1–2,3"
+       },
+       {
+        "t": "Padec",
+        "ref": "1 Mojzes 2,15–3,24"
+       },
+       {
+        "t": "Potop",
+        "ref": "1 Mz 6,5–7,12; 8,6–17; 9,8–17"
+       },
+       {
+        "t": "Abraham",
+        "ref": "1 Mz 12,1–3; 15,1–18; 17,1–8"
+       },
+       {
+        "t": "Izak",
+        "ref": "1 Mojzes 22,1–19"
+       },
+       {
+        "t": "Zaveza",
+        "ref": "Jozue 24,1–28"
+       },
+       {
+        "t": "Nova zaveza",
+        "ref": "Jeremija 31,31–34"
+       },
+       {
+        "t": "Služabnik",
+        "ref": "Izaija 53"
+       },
+       {
+        "t": "Rojstvo",
+        "ref": "Luka 1,26–38; 2,1–20"
+       },
+       {
+        "t": "Krst",
+        "ref": "Matej 3; Janez 1,29–34"
+       },
+       {
+        "t": "Skušnjava",
+        "ref": "Matej 4,1–11"
+       },
+       {
+        "t": "Jezusovo služenje",
+        "ref": "Matej 4,17–25"
+       },
+       {
+        "t": "Molitev",
+        "ref": "Matej 6,5–15"
+       },
+       {
+        "t": "Samarijanka",
+        "ref": "Janez 4,5–30.39–42"
+       },
+       {
+        "t": "Hromi",
+        "ref": "Luka 5,17–26"
+       },
+       {
+        "t": "Obsedeni",
+        "ref": "Marko 5,1–20"
+       },
+       {
+        "t": "Izgubljeni sin",
+        "ref": "Luka 15,1–2.11–32"
+       },
+       {
+        "t": "Lazar",
+        "ref": "Janez 11,1–53"
+       },
+       {
+        "t": "Smrt",
+        "ref": "Marko 14,22–15,47"
+       },
+       {
+        "t": "Vstajenje",
+        "ref": "Luka 24,1–49"
+       },
+       {
+        "t": "Poslušnost",
+        "ref": "Mt 7,24–29; Jakob 1,22"
+       },
+       {
+        "t": "Nikodem",
+        "ref": "Janez 3,1–21"
+       }
+      ]
+     }
+    ],
+    "tips_title": "Nasveti za pogovor",
+    "tips": [
+     "Ostanite pri tem svetopisemskem odlomku.",
+     "Dovolite različne poglede, ki izhajajo iz besedila.",
+     "Vprašanja prinesite pred Jezusa."
+    ],
+    "related": {
+     "url": "/viri/dbs-zaznamek",
+     "label": "Odprite zaznamek"
+    },
+    "notes_title": "Opombe za moderatorja",
+    "passages_intro": "Ti svetopisemski sklopi so dobro izhodišče za novo skupino. S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu. Ko se skupina redno srečuje in želi nadaljevati, lahko odkrivate sklop Od Geneze do Jezusa, da ljudje razumejo širšo zgodbo Svetega pisma in evangelij.",
+    "group_tips_title": "Nasveti za skupine",
+    "group_tips": [
+     "Primerna velikost skupine je 3–5 ljudi.",
+     "Za vsako srečanje izberite moderatorja, ki bo skrbel za čas in po potrebi pomagal, da pogovor teče naprej. Vsakemu članu skupine poskusite omogočiti priložnost za moderiranje. Naloga moderatorja ni poučevati, ampak pomagati skupini pri pogovoru in zaupati Svetemu Duhu, da bo skupini pomagal odkriti resnico ter se nanjo odzvati.",
+     "Ostanite pri svetopisemskem odlomku. Izogibajte se sklicevanju na druge odlomke, da bodo lahko ljudje z manj poznavanja Svetega pisma prispevali enako kot tisti z več izkušnjami. Naj odlomek govori sam zase."
+    ],
+    "notes_intro": "Naslednje opombe ob posameznih vprašanjih Odkrivanja Svetega pisma pomagajo moderatorju jasno in z zaupanjem opravljati svojo nalogo. Za moderiranje srečanja niso nujne, lahko pa ponudijo koristne smernice, če se skupina zatakne pri vprašanju ali potrebuje pomoč pri nadaljevanju."
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Discovery Bible Study",
+  "title_html": "Discovery <em>Bible Study</em>",
+  "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+  "og_desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+  "category": "Root",
+  "kicker": "Tool · Root",
+  "blocks": [
+   {
+    "type": "dbs",
+    "nav_label": "Meeting flow",
+    "passages_title": "Bible passages",
+    "stages": [
+     {
+      "title": "Looking Back",
+      "prompts": [
+       "What is something you are thankful for this week?",
+       "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
+       "How have you experienced God this week?",
+       "How did it go with the \"I will\" step you shared last time?",
+       "How did it go when you shared with someone how you experienced God or a passage?"
+      ],
+      "notes": [
+       {
+        "prompt": "What is something you are thankful for this week?",
+        "text": "These first two questions help people connect, care for one another, and prepare to move into deeper topics."
+       },
+       {
+        "prompt": "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
+        "text": "Help the group share specific needs for themselves or for someone close to them. As appropriate, the group can commit to helping with one or more of these practical needs. For example, the group might pray with someone, help with something practical, or reach out directly to someone who is struggling."
+       },
+       {
+        "prompt": "How have you experienced God this week?",
+        "text": "Invite everyone to share something specific about how they experienced God that week. If someone is unsure, that is okay. This helps people grow in noticing God's activity in everyday life and prepares them to share naturally with others. You can also take time to thank God together."
+       },
+       {
+        "prompt": "How did it go with the \"I will\" step you shared last time?",
+        "text": "You will not ask this question or the next one in the first week. In later weeks, they are important for accountability and growth. Make sure each person has an opportunity to share."
+       },
+       {
+        "prompt": "How did it go when you shared with someone how you experienced God or a passage?",
+        "text": "As appropriate, take time to pray for the people you are sharing with, that they would also come to know God."
+       }
+      ]
+     },
+     {
+      "title": "Looking Up",
+      "prompts": [
+       "Who will read the next passage out loud?",
+       "Who will read it again?",
+       "Who will retell the passage in your own words?",
+       "What does this passage teach us about God?",
+       "What does this passage teach us about people?",
+       "What else stands out to you in the passage?"
+      ],
+      "notes": [
+       {
+        "prompt": "Who will read the next passage out loud? Who will read it again? Who will retell the passage in your own words?",
+        "text": "The person retelling the passage should paraphrase it from memory, not interpret it, and should feel no pressure to include every detail. After the retelling, you can ask the group: What other details would you add?"
+       },
+       {
+        "prompt": "What does this passage teach us about God?",
+        "text": "For these next two questions, help everyone share as much as they can. Answers should be simple observations from the text—either stated directly or clearly supported by it. Keep the discussion centered on the passage so everyone can participate equally. Avoid referring to other passages. Only when necessary, you can briefly refer back to a passage the group has already discussed, but do not reference passages the group has not read together. If something seems inconsistent, return to the text and ask, \"Where do you see that in the passage?\" Trust Jesus and the Holy Spirit to guide the group. Before moving on, ask, \"Is there anything else?\" so everyone can contribute."
+       },
+       {
+        "prompt": "What else stands out to you in the passage?",
+        "text": "This is a chance to discuss larger themes or questions in the passage that may not have come up yet. Allow people to share what they like, what they do not like, or what bothers or confuses them. Their answers may help them identify an important idea or theme for the next question."
+       }
+      ]
+     },
+     {
+      "title": "Looking Forward",
+      "prompts": [
+       "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
+       "With whom will you share how you experienced God or this passage?",
+       "When are we meeting next?"
+      ],
+      "notes": [
+       {
+        "prompt": "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
+        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. SPECK can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use SMART language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound."
+       },
+       {
+        "prompt": "With whom will you share how you experienced God or this passage?",
+        "text": "The goal here is not only to apply the Word personally, but also to share it with others, ideally people who are not yet close to God. This might mean retelling the passage in your own words and asking for their thoughts, sharing something God showed you through the story, or sharing an experience you have had with God. As we continue to be faithful in sharing, this creates space for the group to grow or multiply."
+       }
+      ]
+     }
+    ],
+    "passages": [
+     {
+      "h": "Life Principles",
+      "items": [
+       {
+        "t": "Conflict",
+        "ref": "Matthew 5:21–26"
+       },
+       {
+        "t": "Priorities",
+        "ref": "Matthew 6:19–24"
+       },
+       {
+        "t": "Anxiety",
+        "ref": "Matthew 6:25–34"
+       },
+       {
+        "t": "Wisdom",
+        "ref": "Matthew 7:24–27"
+       },
+       {
+        "t": "Sowing",
+        "ref": "Matthew 13:1–9"
+       },
+       {
+        "t": "Words",
+        "ref": "Matthew 15:1–20"
+       },
+       {
+        "t": "Forgiveness",
+        "ref": "Matthew 18:21–35"
+       },
+       {
+        "t": "How to Live",
+        "ref": "Matthew 22:34–40"
+       },
+       {
+        "t": "Investing",
+        "ref": "Matthew 25:14–30"
+       },
+       {
+        "t": "Serving",
+        "ref": "Matthew 25:31–46"
+       },
+       {
+        "t": "Humility",
+        "ref": "Mark 9:33–37"
+       },
+       {
+        "t": "Surrender",
+        "ref": "Mark 10:17–27"
+       },
+       {
+        "t": "Generosity",
+        "ref": "Mark 12:41–44"
+       },
+       {
+        "t": "Enemies",
+        "ref": "Luke 6:27–36"
+       },
+       {
+        "t": "Judging Others",
+        "ref": "Luke 6:37–42"
+       },
+       {
+        "t": "Mercy",
+        "ref": "Luke 7:36–50"
+       },
+       {
+        "t": "Loving Others",
+        "ref": "Luke 10:25–37"
+       },
+       {
+        "t": "God's Love",
+        "ref": "Luke 15:11–32"
+       },
+       {
+        "t": "Thankfulness",
+        "ref": "Luke 17:11–19"
+       },
+       {
+        "t": "Pride",
+        "ref": "Luke 18:9–14"
+       },
+       {
+        "t": "Eternal Life",
+        "ref": "John 3:16–21"
+       },
+       {
+        "t": "The Way",
+        "ref": "John 14:1–14"
+       }
+      ]
+     },
+     {
+      "h": "Genesis To Jesus",
+      "items": [
+       {
+        "t": "Creation",
+        "ref": "Genesis 1:1–2:3"
+       },
+       {
+        "t": "Fall",
+        "ref": "Genesis 2:15–3:24"
+       },
+       {
+        "t": "Flood",
+        "ref": "Gen. 6:5–7:12, 8:6–17, 9:8–17"
+       },
+       {
+        "t": "Abraham",
+        "ref": "Gen. 12:1–3, 15:1–18, 17:1–8"
+       },
+       {
+        "t": "Isaac",
+        "ref": "Genesis 22:1–19"
+       },
+       {
+        "t": "Covenant",
+        "ref": "Joshua 24:1–28"
+       },
+       {
+        "t": "New Covenant",
+        "ref": "Jeremiah 31:31–34"
+       },
+       {
+        "t": "The Servant",
+        "ref": "Isaiah 53"
+       },
+       {
+        "t": "Birth",
+        "ref": "Luke 1:26–38, 2:1–20"
+       },
+       {
+        "t": "Baptism",
+        "ref": "Matthew 3; John 1:29–34"
+       },
+       {
+        "t": "Temptation",
+        "ref": "Matthew 4:1–11"
+       },
+       {
+        "t": "Jesus' Ministry",
+        "ref": "Matthew 4:17–25"
+       },
+       {
+        "t": "Prayer",
+        "ref": "Matthew 6:5–15"
+       },
+       {
+        "t": "Samaritan",
+        "ref": "John 4:5–30, 39–42"
+       },
+       {
+        "t": "Paralytic",
+        "ref": "Luke 5:17–26"
+       },
+       {
+        "t": "Demoniac",
+        "ref": "Mark 5:1–20"
+       },
+       {
+        "t": "Prodigal Son",
+        "ref": "Luke 15:1–2, 11–32"
+       },
+       {
+        "t": "Lazarus",
+        "ref": "John 11:1–53"
+       },
+       {
+        "t": "Death",
+        "ref": "Mark 14:22–15:47"
+       },
+       {
+        "t": "Resurrection",
+        "ref": "Luke 24:1–49"
+       },
+       {
+        "t": "Obedience",
+        "ref": "Matt. 7:24–29; James 1:22"
+       },
+       {
+        "t": "Nicodemus",
+        "ref": "John 3:1–21"
+       }
+      ]
+     }
+    ],
+    "tips_title": "Conversation tips",
+    "tips": [
+     "Stay within the Bible passage.",
+     "Allow different perspectives from the text.",
+     "Bring questions to Jesus."
+    ],
+    "related": {
+     "url": "/viri/en/dbs-bookmark",
+     "label": "Open the bookmark"
+    },
+    "notes_title": "Facilitator’s notes",
+    "passages_intro": "These Scripture sets are good places to begin with a new group. Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order. Once a group is meeting consistently and wants to continue, you can go through Genesis to Jesus together to help people understand the larger story of the Bible and the gospel.",
+    "group_tips_title": "Tips for groups",
+    "group_tips": [
+     "A good group size is 3–5 people.",
+     "Choose a facilitator for each meeting who can manage the time and help move the conversation forward when needed. Try to give each member of the group opportunities to facilitate. The facilitator's role is not to teach, but to guide the discussion and trust the Holy Spirit to help the group discover truth and respond to it.",
+     "Stay within the Bible passage. Avoid referring to other passages so that people with less Bible knowledge can contribute just as fully as those with more experience. Let the passage speak for itself."
+    ],
+    "notes_intro": "The following notes on each DBS question are meant to help the facilitator lead with clarity and confidence. These notes are not necessary in order to lead a DBS, but they may offer helpful insight if a group gets stuck on a question or needs help moving through the process."
+   }
+  ]
+ }
+}

@@ -108,7 +108,56 @@ def b_municipalities(b, k):
     return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities)
+def b_dbs(b, k):
+    stages = b["stages"]
+    links = [(f"{k}-stage-{i}", stage["title"]) for i, stage in enumerate(stages, 1)]
+    links.append((f"{k}-passages", b["passages_title"]))
+    jumps = "".join(f'<a href="#{target}" data-key="{k}-nav-{i}">{esc(label)}</a>'
+                    for i, (target, label) in enumerate(links, 1))
+    if b.get("related"):
+        related = b["related"]
+        jumps += (f'<a href="{esc(related["url"])}" data-key="{k}-related">'
+                  f'{esc(related["label"])}</a>')
+    out = [f'<div class="wrap"><nav class="dbs-nav" aria-label="{esc(b["nav_label"])}">{jumps}</nav></div>']
+    for i, stage in enumerate(stages, 1):
+        key = f"{k}-stage-{i}"
+        prompts = "".join(f'<li data-key="{key}-prompt-{j}">{rich(prompt)}</li>'
+                          for j, prompt in enumerate(stage["prompts"], 1))
+        notes = ""
+        if stage.get("notes"):
+            entries = "".join(
+                f'<dt data-key="{key}-topic-{j}">{rich(note["prompt"])}</dt>'
+                f'<dd data-key="{key}-note-{j}">{rich(note["text"])}</dd>'
+                for j, note in enumerate(stage["notes"], 1)
+            )
+            intro = ""
+            if i == 1 and b.get("notes_intro"):
+                intro = f'<p data-key="{k}-notes-intro">{rich(b["notes_intro"])}</p>'
+            notes = (f'<details class="dbs-notes"><summary data-key="{key}-summary">'
+                     f'{esc(b["notes_title"])}</summary>{intro}<dl>{entries}</dl></details>')
+        out.append(f'<section class="dbs-stage" id="{key}"><div class="wrap"><div class="dbs-card">'
+                   f'<h2 data-key="{key}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
+                   f'<ol class="dbs-prompts">{prompts}</ol>{notes}</div></div></section>')
+    out.append(b_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{k}-tips"))
+    passages = b_groups(dict(heading_html=esc(b["passages_title"]), lead=b.get("passages_intro"),
+                             groups=b["passages"]), f"{k}-sets")
+    out.append(f'<div id="{k}-passages" class="dbs-passages">{passages}</div>')
+    if b.get("group_tips"):
+        out.append(b_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"]),
+                          f"{k}-group-tips"))
+    return "".join(out)
+
+
+def b_three_circles(b, k):
+    template = (ROOT / "scripts/three-circles.svg").read_text(encoding="utf-8")
+    fields = {name: esc(b[name]) for name in ("title", "description", "design", "brokenness", "jesus")}
+    art = template.format(key=k, **fields)
+    replay = f'<button type="button" class="tlink circles-replay" data-key="{k}-replay" hidden>{esc(b["replay"])}</button>'
+    return section(b, f'<figure class="circles-figure">{art}{replay}</figure>'
+                      '<script src="/viri/three-circles.js" defer></script>')
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -123,6 +172,11 @@ def build(tool, lang):
     verse = ""
     if c.get("verse"):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
+    css = CSS
+    block_types = {b["type"] for b in c["blocks"]}
+    for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css")):
+        if block_type in block_types:
+            css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -144,7 +198,7 @@ def build(tool, lang):
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <style>
-{CSS}
+{css}
 </style>
 </head>
 <body>
