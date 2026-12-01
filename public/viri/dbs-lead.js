@@ -10,7 +10,7 @@
   const returning = page.querySelectorAll('[data-returning]');
   const nextButtons = page.querySelectorAll('.dbs-next');
   const passage = page.querySelector('.dbs-passage');
-  const recap = page.querySelector('.dbs-recap');
+  const responseTools = page.querySelector('.dbs-response-tools');
   const choose = passage.querySelector('button');
   const reference = passage.querySelector('strong');
   const passageLabel = passage.querySelector('span');
@@ -51,7 +51,7 @@
     nextButtons.forEach(button => { button.hidden = !leading; });
     dock.hidden = !leading;
     passage.hidden = !leading;
-    recap.hidden = !leading;
+    responseTools.hidden = !leading;
   }
 
   function showStage(id) {
@@ -164,7 +164,7 @@
     });
     const date = meeting.value.trim();
     const parts = [...people, date && label(meeting) + ': ' + date].filter(Boolean);
-    return parts.length ? [recap.querySelector('summary').textContent, ...parts].join('\n\n') : '';
+    return parts.length ? [recap.dataset.title, ...parts].join('\n\n') : '';
   }
 
   function updateActions() {

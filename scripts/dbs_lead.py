@@ -16,11 +16,13 @@ UI = {
 
 
 RECAP = {
-    "en": dict(title="Group recap", name="Name", step="I will…", person="Who I’ll share with",
+    "en": dict(title="Group recap", action="Record responses", info="About recording responses",
+               explanation="Record the group’s responses here so you can share them, follow up, and celebrate steps of faith together.", name="Name", step="I will…", person="Who I’ll share with",
                meeting="Next meeting", help="Add what people are comfortable sharing with the group.",
                add="Add a person", remove="Remove entry", copy="Copy recap", share="Share recap",
                copied="Recap copied.", fallback="Select and copy the recap below."),
-    "sl": dict(title="Povzetek srečanja", name="Ime", step="Jaz bom …", person="S kom bom delil/-a",
+    "sl": dict(title="Povzetek srečanja", action="Zapiši odgovore", info="O zapisovanju odgovorov",
+               explanation="Tu lahko zapišete odgovore skupine, da jih boste lažje delili, se k njim vrnili in se skupaj veselili korakov vere.", name="Ime", step="Jaz bom …", person="S kom bom delil/-a",
                meeting="Naslednje srečanje", help="Zapišite le tisto, kar želijo udeleženci deliti s skupino.",
                add="Dodaj osebo", remove="Odstrani vnos", copy="Kopiraj povzetek", share="Deli povzetek",
                copied="Povzetek je kopiran.", fallback="Označi in kopiraj spodnji povzetek."),
@@ -29,8 +31,9 @@ RECAP = {
 
 def render_recap(lang):
     u = RECAP[lang]
-    return (f'<details class="dbs-recap" hidden data-copied="{u["copied"]}" data-fallback="{u["fallback"]}">'
-            f'<summary>{u["title"]}</summary><div class="dbs-recap-body"><p>{u["help"]}</p>'
+    return ('<div class="dbs-response-tools" hidden>'
+            f'<details class="dbs-recap" data-title="{u["title"]}" data-copied="{u["copied"]}" data-fallback="{u["fallback"]}">'
+            f'<summary>{u["action"]}</summary><div class="dbs-recap-body"><p>{u["help"]}</p>'
             '<div class="dbs-entries"></div>'
             '<template><fieldset class="dbs-entry">'
             f'<label>{u["name"]}<input type="text" name="name" autocomplete="off"></label>'
@@ -42,7 +45,9 @@ def render_recap(lang):
             f'<div class="dbs-recap-actions"><button type="button" class="btn dbs-copy" disabled>{u["copy"]}</button>'
             f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button></div>'
             f'<p role="status"></p><textarea class="dbs-copy-text" aria-label="{u["title"]}" rows="5" readonly hidden>'
-            '</textarea></div></details>')
+            '</textarea></div></details>'
+            f'<details class="dbs-recap-info"><summary aria-label="{u["info"]}">'
+            f'<span aria-hidden="true">i</span></summary><p>{u["explanation"]}</p></details></div>')
 
 
 def render(b, key, lang, bookmark_pdf, rich, render_list):
