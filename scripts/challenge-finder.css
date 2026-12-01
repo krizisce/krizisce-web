@@ -1,0 +1,25 @@
+
+.challenge-finder .hero{padding-bottom:clamp(24px,4vw,48px)}
+.finder-lead{max-width:45ch;margin-top:16px;font-size:clamp(1.125rem,2vw,1.375rem);color:var(--ink-soft)}
+#challenge-finder{font-size:clamp(1.5rem,3vw,2.25rem);margin-bottom:14px;scroll-margin-top:16px}
+.challenge-finder .overview-nav a{background:#fff;font-weight:600;line-height:1.35}
+.finder-controls{margin-top:16px}
+.finder-controls a{text-underline-offset:4px}
+#finder-search{margin-top:24px}
+#finder-search label{display:block;font-weight:600;margin-bottom:6px}
+#challenge-search{width:min(100%,32rem);min-height:48px;padding:8px 12px;border:1px solid var(--mid);border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+#clear-search{min-height:44px;margin-inline-start:8px}
+#finder-status:not(:empty){margin-top:6px;color:var(--ink-soft)}
+.challenge-finder .challenge-group{padding-block:26px 8px}
+.challenge-finder .challenge-group .head{margin-bottom:14px}
+.challenge-finder .challenge-group .head h2{margin-top:0;font-size:clamp(1.4rem,3vw,2rem)}
+.challenge-finder .challenge-group .head p{font-size:1rem;margin-top:4px}
+.challenge-finder .challenge-preview{background:#fff;border-radius:0 0 14px 14px}
+.challenge-finder .challenge-action{font-weight:600;margin-bottom:12px}
+.challenge-finder .challenge-back{min-height:44px;margin-top:6px}
+.finder-print{padding-block:28px 8px}
+.finder-print .ctas{margin-top:0}
+@media print{
+  .challenge-finder .finder-controls,.challenge-finder .challenge-back,.finder-print{display:none!important}
+  .challenge-finder .challenge{break-inside:avoid}
+}

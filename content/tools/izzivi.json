@@ -433,25 +433,17 @@
   ]
  },
  "en": {
-  "title_plain": "Challenges",
-  "title_html": "<em>Challenges</em>",
-  "desc": "Choose a disciple-making challenge and preview tools for your next faithful step.",
-  "og_desc": "Choose a disciple-making challenge and preview tools for your next faithful step.",
+  "title_plain": "Take your next step",
+  "title_html": "Take your next <em>step</em>",
+  "desc": "Practical help for following Jesus and helping others follow him. Find a situation you recognize and choose one thing to try this week.",
+  "og_desc": "Practical help for following Jesus and helping others follow him. Find a situation you recognize and choose one thing to try this week.",
   "category": "Start here",
   "kicker": "Start here",
   "blocks": [
    {
-    "type": "text",
-    "heading_html": "Practical help for common disciple-making challenges",
-    "paragraphs": [
-     "Discerning and taking the next faithful step with each person in your oikos is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us. Pause to pray and reflect: Where do you see God at work? Where do you feel stuck?",
-     "Find a situation that fits, choose one tool or practice, and try it with someone. Reflect together on what you learn and take the next faithful step."
-    ]
-   },
-   {
     "type": "challenges",
-    "nav_label": "Choose a movement",
-    "preview_title": "Next step",
+    "nav_label": "What would you like help with?",
+    "preview_title": "Try this next",
     "groups": [
      {
       "id": "abide",
@@ -464,14 +456,18 @@
          {
           "title": "Time with God",
           "desc": "A simple rhythm for 15–30 minutes with God: be still, read the passage, respond and pray. Includes a starting set of passages.",
-          "href": "/viri/en/time-with-god"
+          "href": "/viri/en/time-with-god",
+          "label": "Open the Time with God guide"
          },
          {
           "title": "Holy Spirit & Listening",
           "desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
-          "href": "/viri/en/holy-spirit-and-listening"
+          "href": "/viri/en/holy-spirit-and-listening",
+          "label": "Open the Holy Spirit & Listening guide"
          }
-        ]
+        ],
+        "action": "Set aside a few minutes today. Read a short Bible passage, pray, and choose one way to respond.",
+        "search_terms": "devotional quiet time busy"
        },
        {
         "prompt": "I'm relying more on my own effort than on the Holy Spirit.",
@@ -480,9 +476,12 @@
          {
           "title": "Holy Spirit & Listening",
           "desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
-          "href": "/viri/en/holy-spirit-and-listening"
+          "href": "/viri/en/holy-spirit-and-listening",
+          "label": "Open the Holy Spirit & Listening guide"
          }
-        ]
+        ],
+        "action": "Pause once today and ask Jesus to help you let go of something you are trying to control.",
+        "search_terms": "self reliance surrender"
        },
        {
         "prompt": "I struggle to pray for people regularly and intentionally.",
@@ -491,14 +490,18 @@
          {
           "title": "Oikos Map",
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
-          "href": "/viri/en/oikos-map"
+          "href": "/viri/en/oikos-map",
+          "label": "Make a five-minute map of people to pray for"
          },
          {
           "title": "Prayer Calendar",
           "desc": "A simple tool to help you pray intentionally for specific people each day of the month. The 1–30 list is in the PDF.",
-          "href": "/viri/en/prayer-calendar"
+          "href": "/viri/en/prayer-calendar",
+          "label": "Open the Prayer Calendar guide"
          }
-        ]
+        ],
+        "action": "Write down the names of three people you see regularly. Pick one to pray for today.",
+        "search_terms": "prayer habit remember"
        },
        {
         "prompt": "Fear, shame, or recurring lies are holding me back.",
@@ -507,16 +510,21 @@
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          },
          {
           "title": "Transformational Prayer",
           "desc": "Begin with simple prayer and help a person bring recurring struggles to Jesus when they want to explore further.",
-          "href": "/viri/en/transformational-prayer"
+          "href": "/viri/en/transformational-prayer",
+          "label": "Open the Transformational Prayer guide"
          }
-        ]
+        ],
+        "action": "Ask a trusted follower of Jesus if you can talk and pray together about one thing that is weighing on you.",
+        "search_terms": "guilt shame lies fear"
        }
-      ]
+      ],
+      "topic": "Make time with God and pray"
      },
      {
       "id": "sow",
@@ -529,14 +537,19 @@
          {
           "title": "Vision",
           "desc": "Explore the shared vision for all 212 Slovenian municipalities and put into words what you long to see God do.",
-          "href": "/viri/en/vision"
+          "href": "/viri/en/vision",
+          "label": "Open the Vision guide"
          },
          {
           "title": "Oikos Map",
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
-          "href": "/viri/en/oikos-map"
+          "href": "/viri/en/oikos-map",
+          "label": "Make a five-minute map of people to pray for"
          }
-        ]
+        ],
+        "action": "Think of one person you already see regularly. Pray for them by name today and look for one small way to care for them this week.",
+        "search_terms": "begin beginner first step start",
+        "id": "getting-started"
        },
        {
         "prompt": "I want to help my friends follow Jesus, but I don't feel qualified.",
@@ -545,9 +558,12 @@
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          }
-        ]
+        ],
+        "action": "Think of one way Jesus has helped you recently. Practice describing it in a sentence you could share with a friend.",
+        "search_terms": "unqualified confidence nervous"
        },
        {
         "prompt": "My life is already full. How can I make time for disciple-making?",
@@ -556,9 +572,12 @@
          {
           "title": "Oikos Map",
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
-          "href": "/viri/en/oikos-map"
+          "href": "/viri/en/oikos-map",
+          "label": "Make a five-minute map of people to pray for"
          }
-        ]
+        ],
+        "action": "Pick one thing already on your calendar, like lunch or a walk, and invite someone to join you.",
+        "search_terms": "busy schedule no time"
        },
        {
         "prompt": "My friends aren't interested in church events. How else can I help them know Jesus?",
@@ -567,9 +586,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "Invite a friend to do something you both enjoy. Ask how they are doing and make time to listen.",
+        "search_terms": "church events invitation"
        },
        {
         "prompt": "I'm afraid talking about Jesus will damage my friendship.",
@@ -578,9 +600,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share briefly and give them room to respond.",
+        "search_terms": "scared nervous risk afraid friendship"
        },
        {
         "prompt": "I want to talk about Jesus with my friends, but I don't know how.",
@@ -589,9 +614,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "Finish the sentence “Recently, Jesus helped me…” in your own words. Think of one person you could share it with if it fits the conversation.",
+        "search_terms": "faith conversation what to say"
        },
        {
         "prompt": "People share their struggles with me, but I don't know how to bring Jesus into the conversation.",
@@ -600,9 +628,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "When a friend shares a need, ask, “Would you like me to pray with you right now?” If they say yes, keep your prayer brief and specific.",
+        "search_terms": "problems struggles offer prayer"
        },
        {
         "prompt": "I'm concerned that praying for my friends' needs will make Jesus seem like a vending machine.",
@@ -611,9 +642,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "When you pray with a friend, invite them to tell Jesus in their own words what they are hoping for or wondering about.",
+        "search_terms": "prayer answers demands"
        },
        {
         "prompt": "I've shared the gospel, but my friends don't seem interested.",
@@ -622,9 +656,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#sow"
+          "href": "/viri/en/disciple-making-pathway#sow",
+          "label": "Explore ways to share your faith"
          }
-        ]
+        ],
+        "action": "If a friend is willing to talk, ask what they thought about what you shared. Listen and give them room to decide if they want to explore further.",
+        "search_terms": "rejection uninterested gospel"
        },
        {
         "prompt": "I keep investing in the same people, but see little openness.",
@@ -633,9 +670,12 @@
          {
           "title": "Oikos Map",
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
-          "href": "/viri/en/oikos-map"
+          "href": "/viri/en/oikos-map",
+          "label": "Make a five-minute map of people to pray for"
          }
-        ]
+        ],
+        "action": "Think of one person beyond your usual circle and look for a natural chance to get to know them this week.",
+        "search_terms": "same people little openness"
        },
        {
         "prompt": "I want to meet more people who might be open to Jesus.",
@@ -644,14 +684,18 @@
          {
           "title": "Prayer Walking & Fasting",
           "desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
-          "href": "/viri/en/prayer-walking-and-fasting"
+          "href": "/viri/en/prayer-walking-and-fasting",
+          "label": "Open the Prayer Walking & Fasting guide"
          },
          {
           "title": "Priestly Prayer",
           "desc": "Intercede for people and places and pray for God’s blessing, freedom, and peace.",
-          "href": "/viri/en/priestly-prayer"
+          "href": "/viri/en/priestly-prayer",
+          "label": "Open the Priestly Prayer guide"
          }
-        ]
+        ],
+        "action": "Take a short walk through your neighborhood. Pray for the people you pass and notice one way you could connect or serve.",
+        "search_terms": "new people neighborhood prayer walk"
        },
        {
         "prompt": "I've been praying and taking steps, but I see little fruit and feel discouraged.",
@@ -660,16 +704,21 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching"
+          "href": "/viri/en/mentor-coaching",
+          "label": "Open the Mentor Coaching guide"
          },
          {
           "title": "Rest & Renewal",
           "desc": "Work and rest belong together. Rhythms of rest, designing your Sabbath, and a whole-person check-in for leaders.",
-          "href": "/viri/en/rest-and-renewal"
+          "href": "/viri/en/rest-and-renewal",
+          "label": "Open the Rest & Renewal guide"
          }
-        ]
+        ],
+        "action": "Ask someone you trust to help you reflect on one thing you have tried and decide whether to keep going, adjust, or rest.",
+        "search_terms": "discouragement burnout exhausted"
        }
-      ]
+      ],
+      "topic": "Pray for, care for, and talk with friends"
      },
      {
       "id": "root",
@@ -682,9 +731,12 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study"
+          "href": "/viri/en/discovery-bible-study",
+          "label": "Open the Discovery Bible Study guide"
          }
-        ]
+        ],
+        "action": "Ask your friend what comes to mind when they think of the Bible. Listen and, if they’re interested, offer a short story that connects with their questions.",
+        "search_terms": "skeptical scripture hesitation"
        },
        {
         "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
@@ -693,9 +745,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root"
+          "href": "/viri/en/disciple-making-pathway#root",
+          "label": "Explore ways to read Scripture together"
          }
-        ]
+        ],
+        "action": "Ask, “Would you like to explore a Bible story about that together? Who else might be interested?” If they say yes, agree on a time.",
+        "search_terms": "stuck conversations gather"
        },
        {
         "prompt": "Someone is open to Jesus. What could we do next?",
@@ -704,9 +759,12 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study"
+          "href": "/viri/en/discovery-bible-study",
+          "label": "Open the Discovery Bible Study guide"
          }
-        ]
+        ],
+        "action": "Ask, “Would you like to read a short Bible story together this week?” Use the guide below to choose a passage and prepare.",
+        "search_terms": "interested curious discovery dbs"
        },
        {
         "prompt": "My friends are curious but hesitant to join a Bible group.",
@@ -715,9 +773,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root"
+          "href": "/viri/en/disciple-making-pathway#root",
+          "label": "Explore ways to read Scripture together"
          }
-        ]
+        ],
+        "action": "Ask your friend if they’d like to explore a story with you and someone they already know.",
+        "search_terms": "hesitant group invite join"
        },
        {
         "prompt": "When someone misunderstands a passage, I feel responsible to explain everything.",
@@ -726,9 +787,12 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study"
+          "href": "/viri/en/discovery-bible-study",
+          "label": "Open the Discovery Bible Study guide"
          }
-        ]
+        ],
+        "action": "Ask, “Where do you see that in the passage?” Read it again together and give people time to respond.",
+        "search_terms": "misunderstanding teaching explain"
        },
        {
         "prompt": "One or two people do most of the talking in our Bible discussions.",
@@ -737,14 +801,18 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study"
+          "href": "/viri/en/discovery-bible-study",
+          "label": "Open the Discovery Bible Study guide"
          },
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          }
-        ]
+        ],
+        "action": "Invite someone who hasn’t spoken to share what they noticed, and make it clear that they can pass.",
+        "search_terms": "dominates dominant talks too much quiet facilitator"
        },
        {
         "prompt": "We have good Bible discussions, but little seems to change between meetings.",
@@ -753,11 +821,15 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#root"
+          "href": "/viri/en/disciple-making-pathway#root",
+          "label": "Explore ways to read Scripture together"
          }
-        ]
+        ],
+        "action": "Before you finish, ask everyone to name one thing they will do this week in response to the passage. Make time to check in next time.",
+        "search_terms": "application accountability follow through"
        }
-      ]
+      ],
+      "topic": "Explore the Bible with others"
      },
      {
       "id": "grow",
@@ -770,9 +842,12 @@
          {
           "title": "Disciple-Making Pathway",
           "desc": "Explore this movement and the tools that support it.",
-          "href": "/viri/en/disciple-making-pathway#grow"
+          "href": "/viri/en/disciple-making-pathway#grow",
+          "label": "Explore ways to grow as a spiritual family"
          }
-        ]
+        ],
+        "action": "Invite someone from the group to share a meal this week and ask how you can support each other.",
+        "search_terms": "community meals hospitality"
        },
        {
         "prompt": "Our group cares for one another, but we've lost our outward focus.",
@@ -781,11 +856,15 @@
          {
           "title": "Oikos Map",
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
-          "href": "/viri/en/oikos-map"
+          "href": "/viri/en/oikos-map",
+          "label": "Make a five-minute map of people to pray for"
          }
-        ]
+        ],
+        "action": "Ask the group to choose one person you could care for together this week and agree on something specific you can do.",
+        "search_terms": "outreach inward mission"
        }
-      ]
+      ],
+      "topic": "Grow together as a spiritual family"
      },
      {
       "id": "harvest",
@@ -798,14 +877,18 @@
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          },
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching"
+          "href": "/viri/en/mentor-coaching",
+          "label": "Open the Mentor Coaching guide"
          }
-        ]
+        ],
+        "action": "Invite someone to lead one part of the next gathering. Practice it together beforehand and ask how it went afterward.",
+        "search_terms": "delegate responsibility initiative ownership"
        },
        {
         "prompt": "People in our group are reaching new friends. Should we bring everyone into our group?",
@@ -814,9 +897,12 @@
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          }
-        ]
+        ],
+        "action": "Ask one person who is reaching new friends whether they would like help starting a gathering with those friends.",
+        "search_terms": "new group multiplication"
        },
        {
         "prompt": "I feel isolated or need help discerning my next steps.",
@@ -825,14 +911,18 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching"
+          "href": "/viri/en/mentor-coaching",
+          "label": "Open the Mentor Coaching guide"
          },
          {
           "title": "Peer Coaching",
           "desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/peer-coaching"
+          "href": "/viri/en/peer-coaching",
+          "label": "Open the Peer Coaching guide"
          }
-        ]
+        ],
+        "action": "Invite a trusted peer to talk through one decision with you. Bring a specific question you want help with.",
+        "search_terms": "alone lonely mentoring support"
        },
        {
         "prompt": "I know what to do, but I don't feel able to do it.",
@@ -841,18 +931,24 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching"
+          "href": "/viri/en/mentor-coaching",
+          "label": "Open the Mentor Coaching guide"
          },
          {
           "title": "Freedom Prayer & MAWL",
           "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
-          "href": "/viri/en/freedom-prayer-and-mawl"
+          "href": "/viri/en/freedom-prayer-and-mawl",
+          "label": "Open the Freedom Prayer & MAWL guide"
          }
-        ]
+        ],
+        "action": "Tell someone you trust what you want to do and what feels difficult. Ask them to practice the first step with you.",
+        "search_terms": "confidence stuck practice"
        }
-      ]
+      ],
+      "topic": "Help others lead and make disciples"
      }
-    ]
+    ],
+    "finder": true
    }
   ]
  }
