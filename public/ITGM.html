@@ -106,6 +106,9 @@ section{padding-block:clamp(48px,6vw,88px)}
 .cycle.running .capg{opacity:.5}
 .cycle.running .capg.on{opacity:1}
 .arrow{pointer-events:none}
+.cycle.revealing :is(.node,.capg,.arrow){opacity:0;visibility:hidden}
+.cycle.revealing .revealed{opacity:1;visibility:visible;animation:cycle-appear .4s ease-out}
+@keyframes cycle-appear{from{opacity:0}to{opacity:1}}
 
 /* the path, week by week: cards with a short description */
 .steps{list-style:none;margin:clamp(20px,3vw,34px) 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
@@ -392,14 +395,17 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   const nodes = [...cycle.querySelectorAll('.node')];
   const weekButtons = [...document.querySelectorAll('.steps button')];
   const captions = [...cycle.querySelectorAll('.capg')];
+  const arrows = [...cycle.querySelectorAll('.arrow')];
+  const parts = [...nodes, ...captions, ...arrows];
+  // Reveal each incoming arrow once both of its steps are visible.
+  const arrowSteps = [5, 2, 3, 4, 0];
   const order = [1, 2, 3, 4, 0, 5];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = -1;
+  let frame = 0;
   let timer;
 
   function select(index) {
-    active = index;
-    cycle.classList.add('running');
+    cycle.classList.toggle('running', index >= 0);
     for (const element of [...nodes, ...captions]) {
       element.classList.toggle('on', Number(element.dataset.i) === index);
     }
@@ -416,11 +422,24 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   function stop() {
     clearInterval(timer);
     timer = undefined;
+    cycle.classList.remove('revealing');
+    for (const part of parts) part.classList.remove('revealed');
     play.textContent = 'Zaženi animacijo';
   }
 
   function next() {
-    select(order[(order.indexOf(active) + 1) % order.length]);
+    if (frame === order.length) {
+      for (const part of parts) part.classList.remove('revealed');
+      frame = 0;
+      return;
+    }
+
+    const step = order[frame++];
+    for (const part of [...nodes, ...captions]) {
+      if (Number(part.dataset.i) === step) part.classList.add('revealed');
+    }
+    const arrow = arrows[arrowSteps.indexOf(step)];
+    if (arrow) arrow.classList.add('revealed');
   }
 
   function syncMotion() {
@@ -455,6 +474,9 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       stop();
       return;
     }
+    select(-1);
+    frame = 0;
+    cycle.classList.add('revealing');
     next();
     timer = setInterval(next, 2800);
     play.textContent = 'Ustavi animacijo';
