@@ -231,6 +231,7 @@ def page(L):
 </html>
 """
 
-(ROOT / "public/viri/index.html").write_text(page(SL), encoding="utf-8")
-(ROOT / "public/viri/en/index.html").write_text(page(EN), encoding="utf-8")
-print("built")
+if __name__ == "__main__":
+    (ROOT / "public/viri/index.html").write_text(page(SL), encoding="utf-8")
+    (ROOT / "public/viri/en/index.html").write_text(page(EN), encoding="utf-8")
+    print("built")

@@ -1,0 +1,46 @@
+
+.overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
+.pathway{display:block;width:100%;height:auto}
+.pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
+.pathway .m{fill:var(--navy);transition:fill .25s}.pathway .mt{fill:var(--ivory);font-size:19px}.pathway .mt.long{font-size:15px;letter-spacing:.02em}
+.pathway .seg:hover .m,.pathway .seg:focus-visible .m{fill:var(--mid)}
+.pathway .ring path{fill:var(--paper);stroke:var(--mid);stroke-width:2;transition:fill .25s}
+.pathway .ring text{fill:var(--mid);font-size:17px}
+.pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
+.pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
+.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
+.overview-section,.challenge-group{scroll-margin-top:16px}
+.overview-section+ .overview-section,.challenge-group+.challenge-group{padding-top:8px}
+.overview-nav{display:flex;flex-wrap:wrap;gap:8px}
+.overview-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
+.overview-nav a:hover,.overview-nav a:focus-visible{border-color:var(--navy)}
+.overview-tools{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px}
+.challenge{margin:0 0 8px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);scroll-margin-top:18px}
+.challenge summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;font-weight:600;cursor:pointer;min-height:48px;list-style:none}
+.challenge summary::-webkit-details-marker{display:none}
+.challenge summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.challenge[open] summary::after{transform:rotate(225deg)}
+.challenge[open]{border-color:var(--mid)}
+.challenge-preview{padding:16px 18px 20px;border-top:1px solid var(--rule)}
+.challenge-preview h3{margin-bottom:8px;font-size:19px}
+.challenge-preview p{max-width:65ch}
+.challenge-resource{display:block;margin-top:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--ivory);text-decoration:none}
+.challenge-resource:hover,.challenge-resource:focus-visible{border-color:var(--navy)}
+.challenge-resource span{display:block;color:var(--ink-soft);font-size:15px}
+@media (prefers-reduced-motion:no-preference){
+ .challenge[open] .challenge-preview{animation:challenge-in .24s ease-out both}
+ @keyframes challenge-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.challenge summary::after,.pathway path{transition:none}}
+.reflection-prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.reflection-prompt{border:1px solid var(--rule);border-radius:var(--r);padding:18px;background:var(--paper)}
+.reflection-prompt h3{font-size:22px;line-height:1.2}
+.reflection-prompt p{margin-block:8px 12px}
+.reflection-lines{height:5.25rem;background:repeating-linear-gradient(to bottom,transparent 0 calc(1.75rem - 1px),var(--rule) calc(1.75rem - 1px) 1.75rem)}
+@media print{
+ .overview-nav{display:none}
+ .reflection-prompt{break-inside:avoid}
+ .reflection-lines{background:none;border-block-end:1px solid #999}
+ .reflection-lines::before{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
+ .reflection-lines::after{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
+}

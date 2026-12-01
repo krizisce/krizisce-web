@@ -1,0 +1,859 @@
+{
+ "id": "izzivi",
+ "slug": {
+  "sl": "izzivi",
+  "en": "challenges"
+ },
+ "pdf": {
+  "sl": "izzivi.pdf",
+  "en": "challenges.pdf"
+ },
+ "sl": {
+  "title_plain": "Naredimo naslednji korak",
+  "title_html": "Naredimo naslednji <em>korak</em>",
+  "desc": "Izberite izziv pri delanju učencev in poiščite praktičen naslednji korak.",
+  "og_desc": "Izberite izziv pri delanju učencev in poiščite praktičen naslednji korak.",
+  "category": "Začni tukaj",
+  "kicker": "Začni tukaj",
+  "blocks": [
+   {
+    "type": "text",
+    "heading_html": "Praktična pomoč pri pogostih izzivih delanja učencev",
+    "paragraphs": [
+     "Presojanje in izvajanje naslednjega koraka z vsako osebo v vašem oikosu je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči. Ustavite se za molitev in razmislek: Kje vidite Božje delovanje? Kje se vam zdi, da ste obtičali?",
+     "Poiščite situacijo, ki ustreza vaši, izberite eno orodje ali prakso in izbrano preizkusite skupaj z nekom. Skupaj razmislite o tem, kaj ste se naučili, in naredite naslednji korak, da boste zvesto sledili Jezusu."
+    ]
+   },
+   {
+    "type": "challenges",
+    "nav_label": "Izberite gibanje",
+    "preview_title": "Naslednji korak",
+    "groups": [
+     {
+      "id": "abide",
+      "title": "Prebivajmo v Očetu",
+      "items": [
+       {
+        "prompt": "Želim si globljega odnosa z Bogom, vendar si težko vzamem čas zanj.",
+        "guidance": "Preizkusite Čas z Bogom: preberite kratek odlomek, prisluhnite, molite in se odzovite z enim jasnim korakom poslušnosti. Molitev poslušanja vam lahko pomaga, da se umirite in prisluhnete njegovemu vodstvu.",
+        "resources": [
+         {
+          "title": "Čas z Bogom",
+          "desc": "Preprost ritem za 15–30 minut z Bogom: umirite se, preberite odlomek, odzovite se in molite. Z začetnim sklopom odlomkov.",
+          "href": "/viri/cas-z-bogom"
+         },
+         {
+          "title": "Molitev: biti napolnjen s Svetim Duhom in poslušanje",
+          "desc": "Predajte se vodstvu Svetega Duha, vadite duhovno dihanje in si vzemite čas za molitev poslušanja.",
+          "href": "/viri/sveti-duh-poslusanje"
+         }
+        ]
+       },
+       {
+        "prompt": "Bolj se zanašam na svoj trud kot na Svetega Duha.",
+        "guidance": "Čez dan vadite Duhovno dihanje: priznajte greh, prepustite vodstvo Jezusu in se zanašajte na Duha, da vas vodi in opolnomoči.",
+        "resources": [
+         {
+          "title": "Molitev: biti napolnjen s Svetim Duhom in poslušanje",
+          "desc": "Predajte se vodstvu Svetega Duha, vadite duhovno dihanje in si vzemite čas za molitev poslušanja.",
+          "href": "/viri/sveti-duh-poslusanje"
+         }
+        ]
+       },
+       {
+        "prompt": "Težko redno in načrtno molim za ljudi.",
+        "guidance": "Uporabite Zemljevid oikos in zapišite ljudi, ki jih je Bog postavil okoli vas. Molitveni koledar vam lahko pomaga vztrajno moliti, spraševati po konkretnih potrebah in pozneje preveriti, kako jim gre.",
+        "resources": [
+         {
+          "title": "Zemljevid oikos",
+          "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+          "href": "/viri/zemljevid-oikos"
+         },
+         {
+          "title": "Molitveni koledar",
+          "desc": "Preprosto orodje, ki vam pomaga vsak dan v mesecu zavestno moliti za določene ljudi. Seznam 1–30 je v PDF-ju.",
+          "href": "/viri/molitveni-koledar"
+         }
+        ]
+       },
+       {
+        "prompt": "Ovirajo me strah, sram ali ponavljajoče se laži.",
+        "guidance": "Skupaj z Jezusovim učencem, ki mu zaupate, uporabite Molitev za svobodo, da prepoznate laži in jih nadomestite z Božjo resnico. Če globlje rane ali vzorci potrebujejo pozornost, poiščite pomoč v Molitvi preobrazbe in nadaljnji skrbi.",
+        "resources": [
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         },
+         {
+          "title": "Molitev preobrazbe",
+          "desc": "Začnite s preprosto molitvijo in osebi pomagajte prinesti ponavljajočo se stisko pred Jezusa, če si tega želi.",
+          "href": "/viri/molitev-preobrazbe"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sow",
+      "title": "Sejmo semena Božjega kraljestva",
+      "items": [
+       {
+        "prompt": "Želim delati učence, vendar ne vem, kako začeti.",
+        "guidance": "Uporabite Vizijo in svoj Zemljevid oikos, da v molitvi prepoznate ljudi in kraje, ki vam jih je Bog zaupal. Začnite z Ljubeznijo / Molitvijo / Skrbjo: prejemajte Očetovo ljubezen, molite za ljudi po imenu in si prizadevajte poskrbeti za njihove praktične potrebe.",
+        "resources": [
+         {
+          "title": "Vizija",
+          "desc": "Preberite o skupni viziji za vseh 212 občin in ubesedite, kaj si želite, da bi Bog storil med ljudmi okoli vas.",
+          "href": "/viri/vizija"
+         },
+         {
+          "title": "Zemljevid oikos",
+          "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+          "href": "/viri/zemljevid-oikos"
+         }
+        ]
+       },
+       {
+        "prompt": "Prijateljem želim pomagati slediti Jezusu, vendar se za to ne počutim usposobljenega.",
+        "guidance": "Začnite s tem, kar o Jezusu že veste in ste z njim doživeli. V koraku Delimo podelite nedavno doživetje ali svetopisemsko zgodbo in povabite k odzivu. V koraku Doživimo pomagajte prijateljem doživeti Jezusovo skrb tako, da z njimi molite za resnično potrebo. Prosite nekoga, naj vam s POUK-om – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – pomaga vaditi.",
+        "resources": [
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         }
+        ]
+       },
+       {
+        "prompt": "Že zdaj imam polno obveznosti. Kako naj najdem čas, da pomagam drugim postati Jezusovi učenci?",
+        "guidance": "Uporabite svoj Zemljevid oikos, da opazite ljudi, ki jih že srečujete v službi, šoli, pri obrokih, hobijih ali v soseski. V te ritme vključite Molitev / Skrb / Delimo / Doživimo. Izberite en način, kako boste ta teden naredili prostor za nekoga.",
+        "resources": [
+         {
+          "title": "Zemljevid oikos",
+          "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+          "href": "/viri/zemljevid-oikos"
+         }
+        ]
+       },
+       {
+        "prompt": "Mojih prijateljev cerkveni dogodki ne zanimajo. Kako jim lahko drugače pomagam spoznati Jezusa?",
+        "guidance": "Molitev / Skrb / Delimo / Doživimo udejanjajte tam, kjer že delite življenje z drugimi. Obrok, sprehod ali skupna dejavnost lahko ustvarijo prostor za smiseln pogovor in priložnosti za srečanje z Jezusom.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "Bojim se, da bi pogovor o Jezusu lahko pokvaril najino prijateljstvo.",
+        "guidance": "Skrb / Delimo udejanjajte z iskrenim zanimanjem za prijateljevo življenje. Iskreno spregovorite o svoji izkušnji, pustite prostor za odziv in spoštujte morebitne zadržke.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "S prijatelji želim govoriti o Jezusu, vendar ne vem, kako.",
+        "guidance": "Vadite korak Delimo v vsakdanjem jeziku: »V Svetem pismu sem prebral tole in me je spodbudilo k razmisleku o …« ali »Pred kratkim mi je Jezus pomagal …« Bodite kratki in nadaljujte z odprtim vprašanjem.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "Ljudje mi govorijo o svojih težavah, jaz pa ne vem, kako naj pogovor obrnem na Jezusa.",
+        "guidance": "Kadar je ustrezno, v koraku Delimo povejte, kako vam je Jezus pomagal v podobni situaciji. V koraku Doživimo pomagajte prijatelju doživeti njegovo skrb: vprašajte: »Ali lahko zdaj molim s teboj?« Molite kratko in konkretno ter izid zaupajte Jezusu. Pozneje vprašajte, kako je s to potrebo.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "Skrbi me, da bodo moji prijatelji, če bom molil za njihove potrebe, začeli dojemati Jezusa kot avtomat, ki samo izpolnjuje želje.",
+        "guidance": "Uporabite koraka Doživimo / Povežimo, da prijateljem pomagate doživeti Jezusovo skrb in začeti graditi oseben odnos z njim. Izid zaupajte njegovi ljubezni in modrosti. Povabite prijatelje, naj govorijo neposredno z Jezusom, mu prinesejo svoja vprašanja in se mu zahvalijo.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "Podelil sem evangelij, vendar se zdi, da mojih prijateljev ne zanima.",
+        "guidance": "Vsakemu prijatelju dobro prisluhnite, da boste razumeli, kaj se skriva za njegovim odzivom. Ima kakšno vprašanje, slabo izkušnjo, potrebuje konkretno pomoč ali ga trenutno preprosto ne zanima? Glede na to uporabite Molitev / Skrb / Delimo / Doživimo. Spoštujte njegov odziv in ga, če je odprt, povabite k naslednjemu koraku. Še naprej pa na široko sejte semena Božjega kraljestva med čim več ljudi.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "Vedno znova vlagam v iste ljudi, vendar opažam le malo odprtosti.",
+        "guidance": "Znova si oglejte svoj Zemljevid oikos. Še naprej imejte te ljudi radi, hkrati pa navezujte nove stike. Molite za modrost in presojanje ter bodite pozorni na to, kdo vas sprejema, išče vašo družbo, postavlja vprašanja ali kaže zanimanje.",
+        "resources": [
+         {
+          "title": "Zemljevid oikos",
+          "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+          "href": "/viri/zemljevid-oikos"
+         }
+        ]
+       },
+       {
+        "prompt": "Želim spoznati več ljudi, ki bi lahko bili odprti za Jezusa.",
+        "guidance": "Preizkusite Molitveni sprehod in Post, da si vzamete čas za poslušanje Boga, molitev za druge in prepoznavanje priložnosti, kako se povezati z ljudmi in jim pomagati. Duhovniška molitev vam lahko pomaga pri molitvi za ljudi in kraje. Gradite odnose z ljudmi, s katerimi imate skupne interese ali se redno srečujete pri različnih dejavnostih.",
+        "resources": [
+         {
+          "title": "Molitveni sprehod in post",
+          "desc": "Molite za ljudi in kraje, kjer živite, ter načrtujte post z določenim namenom.",
+          "href": "/viri/molitveni-sprehod-post"
+         },
+         {
+          "title": "Duhovniška molitev",
+          "desc": "Posredujte za ljudi in kraje ter molite za Božji blagoslov, svobodo in mir.",
+          "href": "/viri/duhovniska-molitev"
+         }
+        ]
+       },
+       {
+        "prompt": "Molim in delam korake, vendar vidim malo sadu in izgubljam pogum.",
+        "guidance": "Uporabite Mentorski coaching in razmislite, kaj ste do zdaj že poskusili. Bodite pozorni tudi na majhne znake, da Bog deluje, in razmislite, ali je bolje vztrajati ali kaj narediti drugače. Še naprej zvesto sejte in zaupajte Bogu, da bo poskrbel za rast. Če pa ste zaradi razočaranj že čisto brez moči, se vrnite k orodju Počitek in obnova in dovolite drugim, da vam pomagajo.",
+        "resources": [
+         {
+          "title": "Mentorski coaching",
+          "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+          "href": "/viri/mentorski-coaching"
+         },
+         {
+          "title": "Počitek in obnova",
+          "desc": "Delo in počitek sodita skupaj. Ritmi počitka, oblikovanje sobotnega počitka in pregled celotnega življenja za voditelje.",
+          "href": "/viri/pocitek-in-obnova"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "root",
+      "title": "Ukoreninimo se v Božji besedi",
+      "items": [
+       {
+        "prompt": "Moji prijatelji so odprti za duhovne pogovore, vendar jih Sveto pismo ne zanima.",
+        "guidance": "Vprašajte prijatelje, kaj si mislijo o Svetem pismu, in jim prisluhnite, da boste bolje razumeli, kaj jih morda moti ali zadržuje. Če so pripravljeni poslušati, v koraku Delimo z njimi delite kratko svetopisemsko zgodbo, ki se navezuje na njihova vprašanja ali na to, kar trenutno doživljajo. V svetopisemskem sklopu Življenjska načela boste našli praktične odlomke, ki jih lahko skupaj preberete in se o njih pogovorite.",
+        "resources": [
+         {
+          "title": "Odkrivanje Svetega pisma",
+          "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+          "href": "/viri/odkrivanje-svetega-pisma"
+         }
+        ]
+       },
+       {
+        "prompt": "Imamo dobre duhovne pogovore, vendar se zdi, da se nič ne premakne naprej.",
+        "guidance": "Uporabite korak Zbirajmo se, da prijatelju pomagate povabiti druge iz njegovega oikosa k skupnemu raziskovanju Svetega pisma. Vprašajte: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo? Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#root"
+         }
+        ]
+       },
+       {
+        "prompt": "Nekdo je odprt za Jezusa. Kaj bi lahko naredili kot naslednji korak?",
+        "guidance": "Začnite z Odkrivanjem Svetega pisma. Skupaj berite Božjo besedo, pogovarjajte se o tem, kako jo lahko prenesete v vsakdanje življenje, in to tudi udejanjajte. Z drugimi delite, kar ste odkrili. Za začetek uporabite svetopisemski sklop Življenjska načela. V koraku Pošljimo spodbudite prijatelja, naj tudi drugim pove, kaj je odkril in kaj je doživel z Jezusom.",
+        "resources": [
+         {
+          "title": "Odkrivanje Svetega pisma",
+          "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+          "href": "/viri/odkrivanje-svetega-pisma"
+         }
+        ]
+       },
+       {
+        "prompt": "Moje prijatelje zanima, kaj pravi Sveto pismo, ampak niso ravno prepričani, da bi se pridružili svetopisemski skupini.",
+        "guidance": "Morda ni najbolje, da se pridružijo že obstoječi skupini. Raje jim pomagajte, da oblikujejo svojo skupino. V koraku Zbirajmo se jih spodbudite, naj povabijo ljudi iz svojega oikosa. Gradite na odnosih, ki jih že imajo, in jim pomagajte, da bodo skupaj odkrivali Boga in se učili živeti po njegovi besedi.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#root"
+         }
+        ]
+       },
+       {
+        "prompt": "Ko kdo narobe razume kakšen odlomek iz Svetega pisma, imam občutek, da moram jaz vse razložiti.",
+        "guidance": "Še enkrat preberite Opombe za moderatorja pri Odkrivanju Svetega pisma. Molite in zaupajte Svetemu Duhu, da bo skupino vodil pri razumevanju Božje besede. Ko kdo pove svoje razmišljanje, ga lahko vprašate: »Kje to vidiš v odlomku?« Skupaj še enkrat preberite odlomek in si vzemite čas, da sami odkrijete, kaj vam govori. Če pa skupina še vedno napačno razume kakšen pomemben del odlomka, prosite za pomoč zrelega Jezusovega učenca.",
+        "resources": [
+         {
+          "title": "Odkrivanje Svetega pisma",
+          "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+          "href": "/viri/odkrivanje-svetega-pisma"
+         }
+        ]
+       },
+       {
+        "prompt": "V naših svetopisemskih pogovorih največ govorita eden ali dva.",
+        "guidance": "Še enkrat preberite Opombe za moderatorja pri Odkrivanju Svetega pisma. Tiste, ki so bolj tiho, spodbudite, da povedo svoje mnenje, vendar jih ne silite, če ne želijo govoriti. Tiste, ki so že veliko povedali, pa prijazno prosite, naj malo prisluhnejo še drugim in jim dajo priložnost, da tudi oni kaj povedo. Uporabite POUK, da tudi drugim pomagate postopoma prevzeti del odgovornosti za moderiranje pogovora.",
+        "resources": [
+         {
+          "title": "Odkrivanje Svetega pisma",
+          "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
+          "href": "/viri/odkrivanje-svetega-pisma"
+         },
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         }
+        ]
+       },
+       {
+        "prompt": "Dobro se pogovarjamo o Svetem pismu, ampak se potem v našem vsakdanjem življenju ne spremeni kaj dosti.",
+        "guidance": "Pomagajte vsakemu, da si izbere en preprost, konkreten korak, ki ga bo naredil, in ga pove z besedami: »Jaz bom …« Vsak naj tudi razmisli, s kom bo to delil. Na naslednjem srečanju se pogovorite, kako jim je šlo. Veselite se vsakega koraka, ko je kdo naredil to, k čemur ga je Bog spodbudil, in skupaj poglejte, kaj jim je pri tem pomagalo in kaj jih je oviralo.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#root"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "grow",
+      "title": "Rastimo v duhovno družino",
+      "items": [
+       {
+        "prompt": "Naša skupina se redno dobiva, ampak smo zunaj srečanj le malo vključeni v življenje drug drugega.",
+        "guidance": "V koraku Posvetimo se skupaj preberite Apostolska dela 2, razmislite, kako lahko kot skupina skupaj slavite Boga, gradite pristne odnose in sodelujete pri njegovem poslanstvu, ter se temu skupaj zavežite. Tudi med srečanji se spodbujajte, vabite drug drugega k sebi, bodite radodarni, si odpuščajte in si pomagajte na čisto praktične načine. Če razmišljate, kako bi kot skupina naredili ta korak naprej, si pomagajte z orodjem Kako postati mikrocerkev.",
+        "resources": [
+         {
+          "title": "Pot delanja učencev",
+          "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
+          "href": "/viri/pot-delanja-ucencev#grow"
+         }
+        ]
+       },
+       {
+        "prompt": "V naši skupini skrbimo drug za drugega, ampak smo kar malo pozabili na ljudi zunaj naše skupine.",
+        "guidance": "Skupaj še enkrat poglejte Zemljevid oikos vsakega člana in si pomagajte s svetopisemskim sklopom Lajfstajl delanja učencev. Nato se dogovorite za en konkreten korak, ki ga boste kot skupina naredili v okviru Skrb / Delimo. Če ste mikrocerkev, skupaj preglejte še Ritem 2–2–2.",
+        "resources": [
+         {
+          "title": "Zemljevid oikos",
+          "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
+          "href": "/viri/zemljevid-oikos"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "harvest",
+      "title": "Pomnožimo žetev",
+      "items": [
+       {
+        "prompt": "Vse je odvisno od mene, drugi pa redko prevzamejo pobudo.",
+        "guidance": "Uporabite POUK, da nekomu pomagate postopoma prevzeti odgovornost. Pri tem ga spodbujajte, povejte mu, kaj mu gre dobro in kje se lahko še izboljša, nato pa mu prepustite vedno več samostojnosti. Z orodjem Mentorski coaching mu pomagajte, da raste in se nauči sam prevzemati odgovornost.",
+        "resources": [
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         },
+         {
+          "title": "Mentorski coaching",
+          "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+          "href": "/viri/mentorski-coaching"
+         }
+        ]
+       },
+       {
+        "prompt": "Ljudje v naši skupini dosegajo nove prijatelje. Ali naj vse pripeljemo v našo skupino?",
+        "guidance": "Uporabite koraka Pošljimo / Zbirajmo se, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega oikosa. Pri tem jih podpirajte s POUK-om. Orodje Množenje mikrocerkva vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
+        "resources": [
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         }
+        ]
+       },
+       {
+        "prompt": "Počutim se osamljenega ali potrebujem pomoč pri presojanju naslednjih korakov.",
+        "guidance": "Povežite se z nekom za Mentorski coaching ali uporabite Kolegialni coaching, da razmišljate in se učite skupaj z drugimi, ki želijo delati učence.",
+        "resources": [
+         {
+          "title": "Mentorski coaching",
+          "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+          "href": "/viri/mentorski-coaching"
+         },
+         {
+          "title": "Kolegialni coaching",
+          "desc": "Vprašanja in opombe za kolegialni coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+          "href": "/viri/kolegialni-coaching"
+         }
+        ]
+       },
+       {
+        "prompt": "Vem, kaj moram narediti, ampak se mi zdi, da tega ne bom zmogel.",
+        "guidance": "Pogovorite se z nekom o tem, kaj vas ovira. Uporabite Mentorski coaching, da razjasnite naslednji korak, in POUK, da ga skupaj vadite.",
+        "resources": [
+         {
+          "title": "Mentorski coaching",
+          "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
+          "href": "/viri/mentorski-coaching"
+         },
+         {
+          "title": "Molitev za svobodo & POUK",
+          "desc": "Koraki molitve za svobodo in način POUK za predajanje navad in veščin.",
+          "href": "/viri/molitev-za-svobodo"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Challenges",
+  "title_html": "<em>Challenges</em>",
+  "desc": "Choose a disciple-making challenge and preview tools for your next faithful step.",
+  "og_desc": "Choose a disciple-making challenge and preview tools for your next faithful step.",
+  "category": "Start here",
+  "kicker": "Start here",
+  "blocks": [
+   {
+    "type": "text",
+    "heading_html": "Practical help for common disciple-making challenges",
+    "paragraphs": [
+     "Discerning and taking the next faithful step with each person in your oikos is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us. Pause to pray and reflect: Where do you see God at work? Where do you feel stuck?",
+     "Find a situation that fits, choose one tool or practice, and try it with someone. Reflect together on what you learn and take the next faithful step."
+    ]
+   },
+   {
+    "type": "challenges",
+    "nav_label": "Choose a movement",
+    "preview_title": "Next step",
+    "groups": [
+     {
+      "id": "abide",
+      "title": "Abide in the Father",
+      "items": [
+       {
+        "prompt": "I want a deeper connection with God, but I struggle to make space.",
+        "guidance": "Try Time With God: read a short passage, listen, pray, and respond with one clear step of obedience. Listening Prayer can help you slow down and listen for His leading.",
+        "resources": [
+         {
+          "title": "Time with God",
+          "desc": "A simple rhythm for 15–30 minutes with God: be still, read the passage, respond and pray. Includes a starting set of passages.",
+          "href": "/viri/en/time-with-god"
+         },
+         {
+          "title": "Holy Spirit & Listening",
+          "desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
+          "href": "/viri/en/holy-spirit-and-listening"
+         }
+        ]
+       },
+       {
+        "prompt": "I'm relying more on my own effort than on the Holy Spirit.",
+        "guidance": "Practice Spiritual Breathing throughout the day: confess sin, surrender control to Jesus, and depend on the Spirit to lead and empower you.",
+        "resources": [
+         {
+          "title": "Holy Spirit & Listening",
+          "desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
+          "href": "/viri/en/holy-spirit-and-listening"
+         }
+        ]
+       },
+       {
+        "prompt": "I struggle to pray for people regularly and intentionally.",
+        "guidance": "Use an Oikos Map to name the people God has placed around you. A Prayer Calendar can help you pray consistently, ask about specific needs, and follow up.",
+        "resources": [
+         {
+          "title": "Oikos Map",
+          "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+          "href": "/viri/en/oikos-map"
+         },
+         {
+          "title": "Prayer Calendar",
+          "desc": "A simple tool to help you pray intentionally for specific people each day of the month. The 1–30 list is in the PDF.",
+          "href": "/viri/en/prayer-calendar"
+         }
+        ]
+       },
+       {
+        "prompt": "Fear, shame, or recurring lies are holding me back.",
+        "guidance": "Use Freedom Prayer with a trusted follower of Jesus to recognize lies and replace them with God's truth. Where deeper wounds or patterns need attention, seek help through Transformational Prayer and ongoing care.",
+        "resources": [
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         },
+         {
+          "title": "Transformational Prayer",
+          "desc": "Begin with simple prayer and help a person bring recurring struggles to Jesus when they want to explore further.",
+          "href": "/viri/en/transformational-prayer"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sow",
+      "title": "Sow Seeds of the Kingdom",
+      "items": [
+       {
+        "prompt": "I want to make disciples, but I don't know how to get started.",
+        "guidance": "Use Vision and your Oikos Map to prayerfully identify people and places God has entrusted to you. Begin with Love / Pray / Care: receive the Father's love, pray for people by name, and seek to meet their practical needs.",
+        "resources": [
+         {
+          "title": "Vision",
+          "desc": "Explore the shared vision for all 212 Slovenian municipalities and put into words what you long to see God do.",
+          "href": "/viri/en/vision"
+         },
+         {
+          "title": "Oikos Map",
+          "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+          "href": "/viri/en/oikos-map"
+         }
+        ]
+       },
+       {
+        "prompt": "I want to help my friends follow Jesus, but I don't feel qualified.",
+        "guidance": "Begin with what you already know and experience of Jesus. Share a recent experience or Bible story and invite a response. Help friends Experience Jesus' care by praying with them about a real need. Ask someone to use MAWL—Model, Assist, Watch, and Leave—to help you practice.",
+        "resources": [
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         }
+        ]
+       },
+       {
+        "prompt": "My life is already full. How can I make time for disciple-making?",
+        "guidance": "Use your Oikos Map to notice people you already encounter through work, school, meals, hobbies, or your neighborhood. Practice Pray / Care / Share / Experience within those rhythms. Choose one way to make room for a person this week.",
+        "resources": [
+         {
+          "title": "Oikos Map",
+          "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+          "href": "/viri/en/oikos-map"
+         }
+        ]
+       },
+       {
+        "prompt": "My friends aren't interested in church events. How else can I help them know Jesus?",
+        "guidance": "Practice Pray / Care / Share / Experience where you already share life. A meal, a walk, or a shared activity can provide space for meaningful conversation and opportunities to encounter Jesus.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "I'm afraid talking about Jesus will damage my friendship.",
+        "guidance": "Practice Care / Share with genuine interest in your friend's life. Speak honestly about your own experience, leave room for a response, and respect any hesitation.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "I want to talk about Jesus with my friends, but I don't know how.",
+        "guidance": "Practice Share using everyday language: \"I read this in the Bible, and it made me think about…\" or \"Recently, Jesus helped me…\" Keep it short and follow with an open question.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "People share their struggles with me, but I don't know how to bring Jesus into the conversation.",
+        "guidance": "When relevant, Share how Jesus has helped you in a similar situation. Help your friend Experience His care: ask, \"Can I pray with you right now?\" Pray briefly and specifically, trusting Jesus with the outcome. Follow up about the need.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "I'm concerned that praying for my friends' needs will make Jesus seem like a vending machine.",
+        "guidance": "Use Experience / Connect to help your friends encounter Jesus' care and begin relating to Him personally. Trust His love and wisdom with the outcome. Invite your friends to talk directly with Jesus, bring Him their questions, and thank Him.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "I've shared the gospel, but my friends don't seem interested.",
+        "guidance": "Listen to understand each friend's response. Is there a question, a painful experience, a practical need, or little interest right now? Pray / Care / Share / Experience as appropriate. Respect the response, offer a next step where there is openness, and continue sowing broadly.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#sow"
+         }
+        ]
+       },
+       {
+        "prompt": "I keep investing in the same people, but see little openness.",
+        "guidance": "Revisit your Oikos Map. Continue loving those people while widening your relationships. Pray for discernment and notice who welcomes you, seeks connection, asks questions, or shows curiosity.",
+        "resources": [
+         {
+          "title": "Oikos Map",
+          "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+          "href": "/viri/en/oikos-map"
+         }
+        ]
+       },
+       {
+        "prompt": "I want to meet more people who might be open to Jesus.",
+        "guidance": "Try Prayer Walking and Fasting to listen, intercede, and notice opportunities to connect and serve. Priestly Prayer offers guidance for interceding for people and places. Build relationships through shared interests and regular activities.",
+        "resources": [
+         {
+          "title": "Prayer Walking & Fasting",
+          "desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
+          "href": "/viri/en/prayer-walking-and-fasting"
+         },
+         {
+          "title": "Priestly Prayer",
+          "desc": "Intercede for people and places and pray for God’s blessing, freedom, and peace.",
+          "href": "/viri/en/priestly-prayer"
+         }
+        ]
+       },
+       {
+        "prompt": "I've been praying and taking steps, but I see little fruit and feel discouraged.",
+        "guidance": "Use Mentor Coaching to reflect on what you have tried, notice small signs of God's work, and discern whether to persevere or adjust. Keep sowing faithfully, trusting God for growth. If discouragement has become exhaustion, revisit Rest and Renewal and receive support.",
+        "resources": [
+         {
+          "title": "Mentor Coaching",
+          "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+          "href": "/viri/en/mentor-coaching"
+         },
+         {
+          "title": "Rest & Renewal",
+          "desc": "Work and rest belong together. Rhythms of rest, designing your Sabbath, and a whole-person check-in for leaders.",
+          "href": "/viri/en/rest-and-renewal"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "root",
+      "title": "Take Root in the Word",
+      "items": [
+       {
+        "prompt": "My friends are open to spiritual conversations but aren't interested in the Bible.",
+        "guidance": "Ask how your friends see the Bible, and listen to understand any hesitation. When there is openness, Share a short Bible story connected to a question or need. The Life Principles Scripture set offers practical passages to explore together.",
+        "resources": [
+         {
+          "title": "Discovery Bible Study",
+          "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+          "href": "/viri/en/discovery-bible-study"
+         }
+        ]
+       },
+       {
+        "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
+        "guidance": "Use Gather to help your friend invite others from that person's oikos to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#root"
+         }
+        ]
+       },
+       {
+        "prompt": "Someone is open to Jesus. What could we do next?",
+        "guidance": "Begin Discovery Bible Study: read, apply, and share God's Word together, starting with the Life Principles Scripture set. Use Release to encourage your friend to share discoveries and experiences of Jesus with others.",
+        "resources": [
+         {
+          "title": "Discovery Bible Study",
+          "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+          "href": "/viri/en/discovery-bible-study"
+         }
+        ]
+       },
+       {
+        "prompt": "My friends are curious but hesitant to join a Bible group.",
+        "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use Gather within their own oikos, building on existing relationships as a foundation for discovery and shared life.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#root"
+         }
+        ]
+       },
+       {
+        "prompt": "When someone misunderstands a passage, I feel responsible to explain everything.",
+        "guidance": "Revisit the Discovery Bible Study Facilitator's Notes. Pray and trust the Holy Spirit to guide the group through God's Word. Ask, \"Where do you see that in the passage?\" Read the passage again and allow time for discovery. If an important misunderstanding persists, seek help from a mature follower of Jesus.",
+        "resources": [
+         {
+          "title": "Discovery Bible Study",
+          "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+          "href": "/viri/en/discovery-bible-study"
+         }
+        ]
+       },
+       {
+        "prompt": "One or two people do most of the talking in our Bible discussions.",
+        "guidance": "Revisit the Discovery Bible Study Facilitator's Notes. Invite quieter members to contribute, while allowing anyone to pass. Kindly ask those who have spoken more to pause so others can contribute. Use MAWL to help others share responsibility for facilitating.",
+        "resources": [
+         {
+          "title": "Discovery Bible Study",
+          "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
+          "href": "/viri/en/discovery-bible-study"
+         },
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         }
+        ]
+       },
+       {
+        "prompt": "We have good Bible discussions, but little seems to change between meetings.",
+        "guidance": "Help each person choose a simple, specific \"I will\" step and identify someone to share with. Follow up next time, celebrate obedience, and discuss what helped or made the step difficult.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#root"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "grow",
+      "title": "Grow into A Spiritual Family",
+      "items": [
+       {
+        "prompt": "Our group meets regularly, but we don't share much life together.",
+        "guidance": "Use Commit to explore Acts 2 and commit to shared worship, community, and mission. Practice encouragement, hospitality, generosity, forgiveness, and practical care between gatherings. Use Becoming a Microchurch if you are considering that step together.",
+        "resources": [
+         {
+          "title": "Disciple-Making Pathway",
+          "desc": "Explore this movement and the tools that support it.",
+          "href": "/viri/en/disciple-making-pathway#grow"
+         }
+        ]
+       },
+       {
+        "prompt": "Our group cares for one another, but we've lost our outward focus.",
+        "guidance": "Revisit everyone's Oikos Map, use the Disciple-Making Lifestyle Scripture set, and choose one shared step of Care / Share. For microchurches, review the 2–2–2 Rhythm.",
+        "resources": [
+         {
+          "title": "Oikos Map",
+          "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
+          "href": "/viri/en/oikos-map"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "harvest",
+      "title": "Multiply the Harvest",
+      "items": [
+       {
+        "prompt": "Everything depends on me, and others rarely take initiative.",
+        "guidance": "Use MAWL to help someone take responsibility, offer feedback, and gradually step back. Use Mentor Coaching to support growth and ownership.",
+        "resources": [
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         },
+         {
+          "title": "Mentor Coaching",
+          "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+          "href": "/viri/en/mentor-coaching"
+         }
+        ]
+       },
+       {
+        "prompt": "People in our group are reaching new friends. Should we bring everyone into our group?",
+        "guidance": "Use Release / Gather to help emerging disciple-makers start groups within their own oikos. Support them through MAWL. Multiplying Microchurches can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
+        "resources": [
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         }
+        ]
+       },
+       {
+        "prompt": "I feel isolated or need help discerning my next steps.",
+        "guidance": "Connect with someone for Mentor Coaching, or use Peer Coaching to reflect and learn with others seeking to make disciples.",
+        "resources": [
+         {
+          "title": "Mentor Coaching",
+          "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+          "href": "/viri/en/mentor-coaching"
+         },
+         {
+          "title": "Peer Coaching",
+          "desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+          "href": "/viri/en/peer-coaching"
+         }
+        ]
+       },
+       {
+        "prompt": "I know what to do, but I don't feel able to do it.",
+        "guidance": "Talk with someone about what is holding you back. Use Mentor Coaching to clarify your next step and MAWL to practice it together.",
+        "resources": [
+         {
+          "title": "Mentor Coaching",
+          "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
+          "href": "/viri/en/mentor-coaching"
+         },
+         {
+          "title": "Freedom Prayer & MAWL",
+          "desc": "Steps for Freedom Prayer and the MAWL process for passing on habits and skills.",
+          "href": "/viri/en/freedom-prayer-and-mawl"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
