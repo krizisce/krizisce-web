@@ -1,5 +1,7 @@
 # AGENTS.md: krizisce.com website
 
+> **Every session, before anything else:** run `git status`, then `git checkout main && git pull --rebase origin main`. Choose a route (straight to `main` for small edits, branch and pull request for bigger ones; see "Working at the same time"). When you finish, say in plain words what changed, whether it is live or waiting on a PR, and what a human should check. The person does not have to remind you of this.
+
 Static website for Križišče (Krščansko društvo Novo življenje), live at https://krizisce.com.
 No framework, no build step on the server, no database, no CMS. Read `README.md` for the full background; this file is the working rules for an agent.
 
