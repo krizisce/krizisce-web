@@ -103,7 +103,7 @@ Some older tool pages (e.g. `public/viri/en/fivefold-ministry.html`) are hand-bu
 
 ## Design guidelines
 
-Status: the facts below are read from the current code and copy. Items marked **(to confirm)** are a human's call; if one affects your task, ask before deciding.
+Status: confirmed by the team, except any item still marked **(to confirm)**; if one of those affects your task, ask before deciding.
 
 ### Feel and voice
 - **Warm, grounded, inviting.** The page talks like a person at a kitchen table: "Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi." Plain, short sentences and everyday questions ("Velika vprašanja so čisto vsakdanja.", "Začne se preprosto.", "Spoznajmo se.").
@@ -114,15 +114,18 @@ Status: the facts below are read from the current code and copy. Items marked **
 - **Hero + rotating line** (`.hero`): big bold Poppins headline with an italic Newsreader line beneath. Bold meets soft, and the quote under it keeps it human.
 - **Questions accordion** (`.qs`, `#odkrij`): editorial rows with hairline rules and one coloured symbol each. It is calm, text-led, and reads like a table of contents, not a card grid.
 - **Map of Slovenia** (`#obcine`, `groups.js`): the navy "zoom" sequence from a table of three to the whole country. It is the one dramatic moment; the rest stays quiet.
-- **(to confirm)** One section that feels exactly right and one that feels off, with the reason. Until a human fills this in, do not restyle any existing section "to improve" it.
+
+**What feels most like us (the team's own words):** the municipality map, the smooth section-break animations with the logo shapes (`data-flow` / `.break`), and the person-to-person multiplication animation (`#naprej`, "Kar odkrijemo, podarimo naprej."). Match their feel (smooth, symbolic, built from the logo shapes, meaningful rather than decorative) when you add anything animated.
+
+**What feels a bit off:** the "where two or three are gathered" quote (Mt 18,20), both as the block in `#skupine` ("Začne se preprosto.") and as a line in the hero rotation. It is the right idea but reads too churchy and quotation-heavy for a visitor who is not already inside the faith. Do not add more quote blocks in that style. If asked to improve it, prefer plain language from the group's own experience over a scripture block, and check with a human before removing the scripture itself, since scripture use is deliberate (see the rules above).
 
 ### Fixed (do not change without being asked)
 - **Logo** (`public/assets/logo.svg`) and the five-colour symbol geometry in `public/assets/brand.js` (`#062541`, `#104167`, `#235D80`, `#D06911`, `#E9A009`). Never recolour, stretch or redraw it.
 - **Palette** (CSS variables in `public/index.html`): ivory `#F9F3E7` background, paper `#F1E7D3`, navy `#062541` text and primary buttons, blue/mid `#104167`/`#235D80`, orange `#D06911` accent and warm buttons, ochre `#E9A009`, sky `#8FB3D1`, soft ink `#3D4B5E`. Use the variables; no new colours, no pure white or black, no dark mode.
 - **Fonts**: Poppins (headings, bold/extra-bold, tight tracking), Newsreader (italic emphasis, quotes), Schibsted Grotesk (body, labels). Self-hosted in `public/assets/fonts/`. Do not add fonts or load any from the network.
 - **Shapes and buttons**: pill buttons (`.btn`, `.btn.warm`, `.btn.ghost`), 20px card radius, small uppercase tracked labels with the orange symbol, 1240px max width, 12-column section heads, hairline rules instead of boxes or shadows.
-- **Motion**: gentle, purposeful (the hero rotation, the zoom to the map, hover underlines). No autoplay carousels, parallax gimmicks, bouncing or attention-grabbing effects. Respect `prefers-reduced-motion`. **(to confirm)** whether the zoom sequence may be changed at all.
-- **Photography**: none is published. Photo slots are placeholder gradients with art direction, kept hidden until real photos exist with written consent. When real photos come: natural light, real people in ordinary settings (kitchen table, walks, coffee), not posed or stock.
+- **Motion**: gentle, purposeful (the hero rotation, the zoom to the map, hover underlines). No autoplay carousels, parallax gimmicks, bouncing or attention-grabbing effects. Respect `prefers-reduced-motion`. The team is happy with the current motion; you may refine it, but keep its character.
+- **Photography (future)**: none is published, and the team wants real photos at some point. Photo slots are placeholder gradients with art direction (`.photo`, `.ph-tag`), hidden until real photos exist with written consent from everyone shown. Style when they come: authentic, real-world, everyday life (a kitchen table, a walk, a coffee); clean and meaningful; not cheesy, not staged, not posed, no stock photography, no group-hug or hands-in-the-air clichés. Natural light, candid moments, ordinary settings. Rounded to the site's 20px radius, with short, plain captions. Never add or invent photos yourself; wait for real files, then compress them (web-sized, no huge originals).
 
 ### Flexible (you may adjust, then flag it in your summary)
 - Spacing, padding and `clamp()` sizes, as long as the editorial rhythm and mobile layout stay intact.
@@ -132,7 +135,7 @@ Status: the facts below are read from the current code and copy. Items marked **
 - Mobile behaviour: the site is phone-first in practice; always check a phone-width window.
 
 ### Priorities
-1. **Who the site serves first:** a curious, non-churched or lightly-churched Slovene visitor, probably on a phone, who is exploring and not ready to commit. **(to confirm)** Secondary: people who want to start a group in their municipality; then partner organisations.
+1. **Who the site serves first:** a person who is not hostile toward Christianity: open, considering, and willing to think outside the institution. Probably on a phone, exploring, not ready to commit. **Also:** an experienced disciple-maker looking for more (resources, a pathway, others doing the same). Do not write for someone who is already sure, and do not talk down to either reader. Then: people who want to start a group in their municipality, then partner organisations.
 2. **The easiest action:** reaching out through the contact button or the municipality map. It opens the Tally form (or an email). It must always be one tap away, never buried or hidden behind a modal.
 3. **Clarity before cleverness.** If a change makes the page prettier but harder to read, understand or tap, do not make it.
 
