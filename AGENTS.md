@@ -96,6 +96,37 @@ Some older tool pages (e.g. `public/viri/en/fivefold-ministry.html`) are hand-bu
 - After pushing to `main`, wait 1–2 minutes and open https://krizisce.com to confirm the change is live. On a phone, check the language switch, a contact button and the map.
 - To undo a bad deploy: `git revert <commit>` and push. Do not force-push `main`.
 
+## Working at the same time (two or more people, each with an agent)
+
+Several people and agents may be changing the site at once. Follow this every session.
+
+### At the start of every session
+1. Run `git status`. If there are uncommitted changes you did not make, stop and ask.
+2. Run `git checkout main && git pull --rebase origin main` to get the latest site.
+3. Read the task, then decide the route below before you start editing.
+
+### Choose a route
+- **Small change, straight to `main`:** `groups.js`, `site.js`, typos, short copy fixes kept in sync across both languages, small content edits. Make it, commit it, `git pull --rebase origin main`, then `git push origin main`. Do not create a branch for these.
+- **Bigger or riskier change, branch and pull request:** restructuring `index.html`, new sections or pages, anything under `scripts/`, the hero, nav, logo, colours, map sequence, contact flow or privacy notice (see "Review before it goes live"). Use `git checkout -b short-name`, push with `git push -u origin short-name`, open a pull request, and tell a human the preview and PR link. Do not merge your own pull request unless asked.
+- **If unsure which route applies, use a branch and a PR.**
+
+### Habits that prevent collisions
+- Keep changes small and push soon. Do not sit on unpushed work.
+- Always run `git pull --rebase origin main` immediately before `git push`. If the push is rejected, pull with rebase again and retry.
+- `public/assets/groups.js` and `public/index.html` are the files most likely to collide. If you are editing one of them for more than a quick edit, tell the human so they can warn the other person.
+- If you change `content/`, rebuild with the scripts and commit the source and the generated HTML together. If generated files conflict, resolve the **source** JSON first, then re-run `python3 scripts/build_tool.py <id>` and `python3 scripts/build_viri.py`. Do not merge generated HTML by hand.
+
+### If there is a conflict
+Do not panic and do not delete work. Look at both sides, keep both people's intended changes, then run `git rebase --continue`. If you cannot tell what each side meant, run `git rebase --abort` and ask a human.
+
+### Never
+- Never `git push --force` (or `--force-with-lease`) to `main`.
+- Never rewrite history on `main`.
+- Never discard another person's uncommitted or unpushed work to make your own change fit.
+
+### At the end of every session
+Summarise in plain words: what changed, which files, whether it is live (pushed to `main`) or waiting on a branch/PR, and anything a human must check (for example Slovene wording you were not sure about).
+
 ## People
 
 - Contact for replies from the site is info@krizisce.com (Jordan or Rok answer within 24 hours; the site promises this).
