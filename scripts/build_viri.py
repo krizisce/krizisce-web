@@ -106,8 +106,8 @@ def groups(L):
         if L["only_confirmed"]: out = [t for t in out if t.get(L["file_key"])]
         return out
     g = [("start", L["start"], [by[s] for s in START if (not L["only_confirmed"] or by[s].get(L["file_key"]))])]
-    for i, m in enumerate(MOVES, 1):
-        g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m), i))
+    for m in MOVES:
+        g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m)))
     rings = [by["pot-voditeljstva"]] if (not L["only_confirmed"] or by["pot-voditeljstva"].get("file_en")) else []
     g.append(("leaders", L["leaders"], rings))
     for r in ["serve", "steward", "collaborate"]:
@@ -123,16 +123,14 @@ def card(t, L):
 
 def sections(L):
     out = []; n = 0
-    for g in groups(L):
-        gid, name, tools = g[0], g[1], g[2]
+    for gid, name, tools in groups(L):
         sub = gid in ("serve", "steward", "collaborate")
-        num = '<span class="num" aria-hidden="true">%d</span>' % g[3] if gid in MOVES else ""
         body = '<ul class="cards">%s</ul>' % "".join(card(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
         tag = "h3" if sub else "h2"
         cls = "grp sub" if sub else "grp"
         if gid in MOVES: n += 1
         bg = " alt" if (gid in MOVES and n % 2 == 1) else ""
-        out.append('<section class="%s%s" id="%s"><div class="wrap"><%s>%s%s</%s>%s</div></section>' % (cls, bg, gid, tag, num, esc(name), tag, body))
+        out.append('<section class="%s%s" id="%s"><div class="wrap"><%s>%s</%s>%s</div></section>' % (cls, bg, gid, tag, esc(name), tag, body))
     return "\n".join(out)
 
 CSS = """
@@ -168,9 +166,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
 .grp{padding-block:clamp(32px,4.4vw,56px)}.grp.alt{background:var(--paper)}
 .grp.sub{padding-block:0 clamp(24px,3vw,40px)}
-.grp h2{display:flex;align-items:center;gap:14px;font-size:clamp(28px,3.4vw,42px);line-height:1.1}
+.grp h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
 .grp h3{font-size:clamp(22px,2.4vw,28px)}
-.grp .num{display:grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--orange);color:#fff;font:700 .6em/1 var(--display);letter-spacing:0}
 .grp.sub .wrap>h3{margin-top:0;padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--rule)}
 .cards{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .card{border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
