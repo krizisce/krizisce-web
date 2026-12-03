@@ -543,7 +543,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=bilingual-tally"></script>
 <script src="assets/groups.js"></script>
 <script src="assets/brand.js"></script>
 <script src="assets/slovenia.js"></script>
@@ -735,28 +735,55 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
   /* ---------- pathways preselect the form ---------- */
 /* ---------- contact: Tally form if configured, otherwise email ---------- */
   var SITE=window.KZ_SITE||{};
-  KZ.formLink=function(a){ var k=a.dataset.form, o=a.dataset.obcina||'';
-    if(SITE.formUrl){ a.href=SITE.formUrl+(SITE.formUrl.indexOf('?')<0?'?':'&')+'interes='+encodeURIComponent(k)+(o?'&obcina='+encodeURIComponent(o):'')+'&jezik='+(KZ.lang||'sl'); a.target='_blank'; a.rel='noopener'; }
+  var interests={
+    sl:{odkrivam:'Želim odkriti več',zacenjam:'Želim začeti skupino',partner:'Predstavljam organizacijo'},
+    en:{odkrivam:'I’d like to explore more',zacenjam:'I’d like to start a group',partner:'I represent an organization'}
+  };
+  function tallyUrl(interest, municipality, embed){
+    var lang=KZ.lang||'sl';
+    var base=lang==='en'?(SITE.formUrlEn||SITE.formUrl):SITE.formUrl;
+    if(!base) return '';
+    var url=new URL(base);
+    if(embed){
+      url.pathname=url.pathname.replace('/r/','/embed/');
+      ['alignLeft','hideTitle','transparentBackground','dynamicHeight'].forEach(function(key){url.searchParams.set(key,'1');});
+    }
+    var labels=lang==='en'&&SITE.formUrlEn?interests.en:interests.sl;
+    if(interest) url.searchParams.set('interes',labels[interest]);
+    if(municipality) url.searchParams.set('obcina',municipality);
+    url.searchParams.set('jezik',lang);
+    return url.href;
+  }
+  KZ.formLink=function(a){ var k=a.dataset.form, o=a.dataset.obcina||'', url=tallyUrl(k,o);
+    if(url){ a.href=url; a.target='_blank'; a.rel='noopener'; }
     else { var subj=(KZ.lang==='en'?{odkrivam:'I want to discover more',zacenjam:'I want to start a group',partner:'Working together'}:{odkrivam:'Želim odkriti več',zacenjam:'Želim začeti skupino',partner:'Sodelovanje'})[k]+(o?' – '+o:''); a.href='mailto:'+(SITE.email||'info@krizisce.com')+'?subject='+encodeURIComponent(subj); a.removeAttribute('target'); } };
   document.querySelectorAll('[data-form]').forEach(KZ.formLink);
   addEventListener('kz-lang',function(){ document.querySelectorAll('[data-form]').forEach(KZ.formLink); });
 
   /* ---------- embed the Tally form inline in #kontakt (falls back to links/email if it can't load) ---------- */
   (function(){
-    if(!SITE.formUrl) return;
+    if(!SITE.formUrl&&!SITE.formUrlEn) return;
     var reach=document.getElementById('reach'); if(!reach) return;
-    var base=SITE.formUrl.replace('/r/','/embed/'), frame=null, loaded=false;
-    function src(k,o){ return base+'?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1'+(k?'&interes='+encodeURIComponent(k):'')+(o?'&obcina='+encodeURIComponent(o):'')+'&jezik='+(KZ.lang||'sl'); }
+    var frame=null, selectedInterest, selectedMunicipality;
     function mount(k,o){
-      if(!frame){
-        reach.classList.add('reach-embed');
-        reach.innerHTML='<iframe data-tally-src="'+src(k,o)+'" loading="lazy" width="100%" height="360" title="Obrazec za stik"></iframe>';
-        frame=reach.firstChild;
-      } else { frame.src=src(k,o); }
-      if(loaded){ if(window.Tally) Tally.loadEmbeds(); return; }
+      var url=tallyUrl(k,o,true);
+      if(!url) return;
+      selectedInterest=k; selectedMunicipality=o;
+      var title=KZ.lang==='en'?'Contact form':'Obrazec za stik';
+      if(frame){
+        frame.title=title;
+        frame.removeAttribute('data-tally-src');
+        if(frame.src!==url) frame.src=url;
+        return;
+      }
+      reach.classList.add('reach-embed');
+      reach.innerHTML='<iframe loading="lazy" width="100%" height="360"></iframe>';
+      frame=reach.firstChild;
+      frame.title=title;
+      frame.dataset.tallySrc=url;
       var sc=document.createElement('script'); sc.src='https://tally.so/widgets/embed.js';
-      sc.onload=function(){ loaded=true; if(window.Tally) Tally.loadEmbeds(); };
-      sc.onerror=function(){ frame.src=src(k,o); };
+      sc.onload=function(){ if(window.Tally) Tally.loadEmbeds(); };
+      sc.onerror=function(){ frame.src=tallyUrl(selectedInterest,selectedMunicipality,true); };
       document.body.appendChild(sc);
     }
     var sec=document.getElementById('kontakt');
@@ -764,10 +791,11 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
       var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting})){ io.disconnect(); if(!frame) mount(); } },{rootMargin:'400px'});
       io.observe(sec);
     } else mount();
+    addEventListener('kz-lang',function(){ if(frame) mount(selectedInterest,selectedMunicipality); });
     /* delegated, so the map card button (data-form is set when an občina is picked) works too */
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[data-form]');
-      if(!a||reach.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey) return;
+      if(!a||reach.contains(a)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!tallyUrl()) return;
       e.preventDefault(); mount(a.dataset.form,a.dataset.obcina||''); sec.scrollIntoView({behavior:'smooth'});
     });
   })();
