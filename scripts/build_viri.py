@@ -95,17 +95,15 @@ def index_diagram(L):
 SL = dict(
     lang="sl", locale="sl_SI", base="/viri/", other="/viri/en/", title="Viri | Križišče",
     desc="Preprosta, praktična orodja za učence, ki delajo učence.",
-    label="Viri", finder_question="Kaj se dogaja pri tebi?",
-    finder_hint="Izberi opis, ki ti je najbližje, in poglej, katero orodje ti lahko pomaga narediti naslednji korak.",
-    finder_browse="Poglej vsa orodja",
+    label="Viri", finder_question="Pri čem potrebuješ pomoč?",
+    finder_hint="Izberi, kar ti je trenutno najbližje, in poglej orodja za ta del poti.",
+    finder_browse="Prebrskaj vsa orodja",
     finder_options={
-        "cas-z-bogom": ("Želim si več časa z Jezusom.", "Začni s preprostim ritmom molitve in branja Svetega pisma."),
-        "molitveni-sprehod": ("Želim moliti za svojo sosesko.", "Na sprehodu moli za ljudi, ki jih srečaš, in za kraje, mimo katerih greš."),
-        "diagram-treh-krogov": ("S prijateljem se želim pogovoriti o veri.", "Pri pogovoru ti lahko pomaga preprosta risba, s katero predstaviš evangelij."),
-        "odkrivanje-svetega-pisma": ("S prijatelji bi radi skupaj brali Sveto pismo.", "Poskusite s preprostimi vprašanji, ob katerih lahko vsak pove, kaj je v odlomku odkril."),
-        "druzinska-miza": ("V skupini bi radi bolj skrbeli drug za drugega.", "Zberite se ob mizi ter si vzemite čas za pogovor, molitev in medsebojno podporo."),
-        "mentorski-coaching": ("Podpiram ljudi, ki začenjajo voditi skupine.", "Redni pogovori lahko novim voditeljem pomagajo premisliti, kako jim gre in kaj bi lahko poskusili naslednjič."),
-        "izzivi": ("Ne vem, kje začeti.", "Poglej, ali med pogostimi izzivi prepoznaš svojega, in izberi nekaj, kar lahko poskusiš ta teden."),
+        "abide": "Želim si več časa z Bogom v vsakdanjem življenju.",
+        "sow": "S prijatelji želim deliti, kako Jezus deluje v mojem življenju.",
+        "root": "S prijatelji bi radi skupaj odkrivali Sveto pismo.",
+        "grow": "V skupini bi radi delili življenje in skrbeli drug za drugega.",
+        "harvest": "Drugim želim pomagati, da začnejo in vodijo nove skupine.",
     },
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
     leaders="Voditeljstvo in mreža",
@@ -127,17 +125,15 @@ SL = dict(
 EN = dict(
     lang="en", locale="en_US", base="/viri/en/", other="/viri/", title="Resources | Križišče",
     desc="Simple, practical tools for disciple-makers who want to keep growing.",
-    label="Resources", finder_question="What’s happening?",
-    finder_hint="Choose what sounds closest to your situation to find a tool for your next step.",
+    label="Resources", finder_question="What would you like help with?",
+    finder_hint="Choose what fits your situation to see tools for that part of the pathway.",
     finder_browse="Browse all tools",
     finder_options={
-        "cas-z-bogom": ("I want to spend more time with Jesus.", "Start with a simple rhythm of prayer and reading Scripture."),
-        "molitveni-sprehod": ("I want to pray for my neighbourhood.", "Take a walk and pray for the people and places you come across."),
-        "diagram-treh-krogov": ("I’d like to talk with a friend about faith.", "A simple drawing can help you share the gospel in conversation."),
-        "odkrivanje-svetega-pisma": ("My friends and I want to read the Bible together.", "Try a few simple questions so everyone can share what they notice in the passage."),
-        "druzinska-miza": ("Our group wants to care for each other more.", "Gather around a table and make space to talk, pray, and support each other."),
-        "mentorski-coaching": ("I’m supporting people who are starting to lead groups.", "Regular conversations can help new leaders reflect on how things are going and decide what to try next."),
-        "izzivi": ("I’m not sure where to start.", "Look for a challenge you recognise and choose something you can try this week."),
+        "abide": "I want to make more time for God in everyday life.",
+        "sow": "I want to tell friends how Jesus is at work in my life.",
+        "root": "My friends and I want to explore the Bible together.",
+        "grow": "Our group wants to share life and care for one another.",
+        "harvest": "I want to help others start and lead new groups.",
     },
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
     leaders="Leadership and network",
@@ -173,17 +169,14 @@ def groups(L):
     g.append(("leaders", L["leaders"], leadership))
     return g
 
-def card_title(t, L):
-    return t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"]
-
 def tool_card(t, L):
-    title = esc(card_title(t, L))
+    title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
     description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
     label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
              + (f'<span class="tool-desc">{esc(description)}</span>' if description else ""))
     if url:
-        return f'<li><a class="tool-card" id="tool-{esc(t["slug_sl"])}" href="{esc(url)}">{label}</a></li>'
+        return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
     return f'<li><div class="tool-card soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
 
 PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
@@ -211,7 +204,7 @@ def sections(L):
             title = esc(titles.get(gid, name))
             description = esc(L["movement_desc"][gid])
             movements.append(
-                f'<details class="movement" id="{gid}"><summary>'
+                f'<details class="movement" id="{gid}" tabindex="-1"><summary>'
                 f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
                 f'<span class="movement-desc">{description}</span>'
                 f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
@@ -223,27 +216,21 @@ def sections(L):
     return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + button + '\n</div>'
 
 def finder(L):
-    tools = {t["slug_sl"]: t for _, _, items in groups(L) for t in items if t.get(L["url_key"])}
-    options = []
-    for slug, (choice, suggestion) in L["finder_options"].items():
-        title = esc(card_title(tools[slug], L))
-        options.append(
-            '<details class="finder-option" name="tool-finder">'
-            f'<summary>{esc(choice)}</summary><div class="finder-result"><p>{esc(suggestion)}</p>'
-            f'<a href="#tool-{esc(slug)}">{title} <span aria-hidden="true">→</span></a></div></details>'
-        )
-    return f"""<section class="finder wrap" aria-labelledby="finder-title">
-  <div class="finder-panel">
-    <div class="finder-intro">
-      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
+    options = [
+        f'<li><a href="#{movement}"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
+        f'<span>{esc(L["finder_options"][movement])}</span></a></li>'
+        for movement in MOVES
+    ]
+    return f"""<section class="hero" aria-labelledby="finder-title">
+  <div class="wrap">
+    <div class="finder">
+      <span class="label">{esc(L['label'])}</span>
       <h1 id="finder-title">{esc(L['finder_question'])}</h1>
       <p>{esc(L['finder_hint'])}</p>
-    </div>
-    <div class="finder-choices">
-      {"".join(options)}
+      <ul class="finder-choices" role="list">{"".join(options)}</ul>
       <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="finder-diagram">{index_diagram(L)}</div>
+    <div class="dg">{index_diagram(L)}</div>
   </div>
 </section>"""
 
@@ -253,40 +240,30 @@ CSS = """
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-.finder{padding-block:clamp(12px,2vw,24px) clamp(36px,6vw,72px)}
-.finder-panel{
-  display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);
-  grid-template-areas:"intro choices" "diagram choices";align-items:start;grid-template-rows:auto 1fr;
-  gap:20px clamp(24px,5vw,76px);padding:clamp(24px,4.5vw,60px);
-  border-radius:20px;background:var(--navy);color:var(--ivory);
+.hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.hero .dg{display:grid;place-items:center;aspect-ratio:1}
+/* Both viewBoxes are centered on the circular hub. */
+.hero .pathway-art{width:79%;transform:translateY(-3.2%)}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
+  .hero .pathway-art{width:100%}
 }
-.finder-intro{grid-area:intro}
-.finder .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.finder .label .kz-s{width:11px}
-.finder h1{font-size:clamp(34px,4.5vw,64px);line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:14px 0 0;text-wrap:pretty}
-.finder-intro p{margin-top:16px;max-width:35ch;color:var(--paper)}
-.finder-choices{grid-area:choices}
-.finder-option{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
-.finder-option:first-child{border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
-.finder-option summary{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;
-  min-height:51px;padding:12px 10px 12px 0;list-style:none;cursor:pointer;font-weight:600;line-height:1.35;
+.finder{padding:clamp(22px,3vw,40px);border-radius:20px;background:var(--navy);color:var(--ivory)}
+.finder .label{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.finder h1{font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.045em;font-weight:800;margin:10px 0 0;text-wrap:pretty}
+.finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
+.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder-choices a{
+  display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
+  font-weight:600;line-height:1.35;text-decoration:none;text-underline-offset:4px;
 }
-.finder-option summary::-webkit-details-marker{display:none}
-.finder-option summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ochre);border-bottom:2px solid var(--ochre);transform:rotate(45deg);margin-top:-4px}
-.finder-option[open] summary::after{transform:rotate(225deg);margin-top:4px}
-.finder-option summary:hover,.finder-option[open] summary{color:var(--ochre)}
-.finder-result{padding:0 10px 14px 0;color:var(--paper);font-size:16px}
-.finder-result a,.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-underline-offset:4px}
-.finder-result a{color:var(--ivory);font-weight:600}
-.finder-browse{margin-top:10px;font-size:15px}
+.finder-choices a:hover span{text-decoration:underline}
+.finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
+.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;text-underline-offset:4px}
 .finder a:hover{color:var(--ochre)}
-.finder-diagram{grid-area:diagram;width:min(100%,232px);margin-inline:auto}
-.tool-card:target{outline:2px solid var(--orange);outline-offset:3px}
-@media(max-width:760px){
-  .finder-panel{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "choices" "diagram";grid-template-rows:auto}
-  .finder-diagram{width:min(100%,200px)}
-}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pathway{display:block;width:100%;height:auto}
 .pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
