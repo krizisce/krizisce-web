@@ -118,6 +118,9 @@ section{padding-block:clamp(48px,6vw,92px)}
 .why .wl{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
 .why ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--navy);margin-top:12px}
 .why li{padding:18px 0 6px}
+.why ul.c2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:560px){.why ul.c2{grid-template-columns:1fr}}
+.why ul.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.why ul.c3 li p{margin-top:0;color:var(--navy);font-size:18px;line-height:1.4}
+@media (max-width:700px){.why ul.c3{grid-template-columns:1fr}}
 .why li b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em}
 .why li p{margin-top:8px;color:var(--ink-soft);font-size:16px;line-height:1.5}
 .why .sum{margin-top:clamp(20px,2.6vw,32px);max-width:40em;font:italic 400 clamp(21px,2.3vw,28px)/1.35 var(--serif)}
@@ -473,11 +476,21 @@ footer .cr{max-width:62em}
       </div>
       <div class="why rv">
         <h3 class="wl" data-en="What I notice keeping people from Jesus">Kaj opažam, da ljudi oddaljuje od Jezusa</h3>
-        <ul>
-          <li><b data-en="Grace doesn’t seem like good news">Milost se ne zdi dobra novica</b><p data-en="Grace doesn’t seem like good news if you don’t believe it is actually for you.">Milost se ne zdi dobra novica, če ne verjamete, da je res za vas.</p></li>
+        <ul class="c2">
+          <li><b data-en="Grace seems out of reach">Milost se zdi nedosegljiva</b><p data-en="Grace doesn’t seem like good news if you don’t believe it is actually for you.">Milost se ne zdi dobra novica, če ne verjamete, da je res za vas.</p></li>
           <li><b data-en="Faith doesn’t affect life">Vera ne vpliva na življenje</b><p data-en="People don’t understand what God has to do with everyday life.">Ljudje ne razumejo, kaj ima Bog opraviti z vsakdanjim življenjem.</p></li>
-          <li><b data-en="Experiences more than truth">Izkušnje bolj kot resnica</b><p data-en="People focus on experiences more than on truth.">Ljudje se bolj osredotočajo na izkušnje kot na resnico.</p></li>
-          <li><b data-en="Relationships more than events">Odnosi bolj kot dogodki</b><p data-en="People focus on relationships more than on events.">Ljudje se bolj osredotočajo na odnose kot na dogodke.</p></li>
+        </ul>
+        <h3 class="wl" style="margin-top:clamp(28px,3.4vw,44px)" data-en="In a postmodern world">V postmodernem svetu</h3>
+        <ul class="c3">
+          <li><p data-en="Friendship and community are important.">Prijateljstvo in skupnost sta pomembna.</p></li>
+          <li><p data-en="Experiences are important and reliable.">Izkušnje so pomembne in zanesljive.</p></li>
+          <li><p data-en="The mystical and unknown engage attention.">Skrivnostno in neznano pritegne pozornost.</p></li>
+        </ul>
+        <h3 class="wl" style="margin-top:clamp(28px,3.4vw,44px)" data-en="Postmodern people seek">Postmoderni ljudje iščejo</h3>
+        <ul class="c3">
+          <li><p data-en="Experience over understanding.">Izkušnjo namesto razumevanja.</p></li>
+          <li><p data-en="Relationships over events.">Odnose namesto dogodkov.</p></li>
+          <li><p data-en="Discovering over teaching.">Odkrivanje namesto poučevanja.</p></li>
         </ul>
         <p class="sum" data-en="In a world shaped by experiences instead of truth, trying to help people who are separated from God (a God they don’t even believe exists because of their sin) doesn’t make sense to them. We have to start somewhere different.">V svetu, ki ga oblikujejo izkušnje namesto resnice, se ljudem, ki so ločeni od Boga (Boga, v katerega zaradi svojega greha sploh ne verjamejo, da obstaja), prizadevanje, da bi jim pomagali, ne zdi smiselno. Začeti moramo drugje.</p>
         <p class="sum q" data-en="How do we connect with people who are far from God, and help them experience Jesus in light of this culture?">Kako se povezati z ljudmi, ki so daleč od Boga, in jim v luči te kulture pomagati doživeti Jezusa?</p>
