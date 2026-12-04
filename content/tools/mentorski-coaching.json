@@ -13,8 +13,8 @@
   "title_html": "Mentorski <em>coaching</em>",
   "desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
   "og_desc": "Vprašanja in opombe za mentorski coaching v ritmu Povežimo, Podprimo in Pošljimo.",
-  "category": "Rastimo",
-  "kicker": "Orodje · Rastimo",
+  "category": "Žetev",
+  "kicker": "Orodje · Žetev",
   "blocks": [
    {
     "type": "dbs",
@@ -112,8 +112,8 @@
   "title_html": "Mentor <em>Coaching</em>",
   "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
   "og_desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-  "category": "Grow",
-  "kicker": "Tool · Grow",
+  "category": "Harvest",
+  "kicker": "Tool · Harvest",
   "blocks": [
    {
     "type": "dbs",

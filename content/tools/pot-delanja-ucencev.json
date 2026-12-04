@@ -36,16 +36,24 @@
       ],
       "tools": [
        {
+        "title": "Zemljevid oikos",
+        "href": "/viri/zemljevid-oikos"
+       },
+       {
         "title": "Čas z Bogom",
         "href": "/viri/cas-z-bogom"
        },
        {
-        "title": "Molitev: biti napolnjen s Svetim Duhom in poslušanje",
-        "href": "/viri/sveti-duh-poslusanje"
+        "title": "Biti napolnjen s Svetim Duhom",
+        "href": "/viri/biti-napolnjen-s-svetim-duhom"
        },
        {
-        "title": "Molitev preobrazbe",
-        "href": "/viri/molitev-preobrazbe"
+        "title": "Molitev poslušanja",
+        "href": "/viri/molitev-poslusanja"
+       },
+       {
+        "title": "Molitveni koledar",
+        "href": "/viri/molitveni-koledar"
        }
       ]
      },
@@ -57,24 +65,28 @@
       ],
       "tools": [
        {
-        "title": "Zemljevid oikos",
-        "href": "/viri/zemljevid-oikos"
-       },
-       {
         "title": "Vizija",
         "href": "/viri/vizija"
        },
        {
-        "title": "Molitveni sprehod in post",
-        "href": "/viri/molitveni-sprehod-post"
+        "title": "Molitev za svobodo",
+        "href": "/viri/molitev-za-svobodo"
+       },
+       {
+        "title": "POUK",
+        "href": "/viri/pouk"
+       },
+       {
+        "title": "Molitveni sprehod",
+        "href": "/viri/molitveni-sprehod"
+       },
+       {
+        "title": "Post",
+        "href": "/viri/post"
        },
        {
         "title": "Duhovniška molitev",
         "href": "/viri/duhovniska-molitev"
-       },
-       {
-        "title": "Molitveni koledar",
-        "href": "/viri/molitveni-koledar"
        }
       ]
      },
@@ -96,6 +108,10 @@
        {
         "title": "Diagram treh krogov",
         "href": "/viri/diagram-treh-krogov"
+       },
+       {
+        "title": "Molitev preobrazbe",
+        "href": "/viri/molitev-preobrazbe"
        }
       ]
      },
@@ -109,18 +125,6 @@
        {
         "title": "Družinska miza",
         "href": "/viri/druzinska-miza"
-       },
-       {
-        "title": "Mestna cerkev",
-        "href": "/viri/mestna-cerkev"
-       },
-       {
-        "title": "Molitev za svobodo & POUK",
-        "href": "/viri/molitev-za-svobodo"
-       },
-       {
-        "title": "Mentorski coaching",
-        "href": "/viri/mentorski-coaching"
        }
       ]
      },
@@ -136,12 +140,16 @@
         "href": "/viri/pet-sluzb"
        },
        {
-        "title": "Zdrave ekipe",
-        "href": "/viri/zdrave-ekipe"
+        "title": "Mentorski coaching",
+        "href": "/viri/mentorski-coaching"
        },
        {
         "title": "Počitek in obnova",
         "href": "/viri/pocitek-in-obnova"
+       },
+       {
+        "title": "Mestna cerkev",
+        "href": "/viri/mestna-cerkev"
        }
       ]
      }
@@ -177,16 +185,24 @@
       ],
       "tools": [
        {
+        "title": "Oikos Map",
+        "href": "/viri/en/oikos-map"
+       },
+       {
         "title": "Time with God",
         "href": "/viri/en/time-with-god"
        },
        {
-        "title": "Holy Spirit & Listening",
-        "href": "/viri/en/holy-spirit-and-listening"
+        "title": "Being Filled with the Holy Spirit",
+        "href": "/viri/en/being-filled-with-the-holy-spirit"
        },
        {
-        "title": "Transformational Prayer",
-        "href": "/viri/en/transformational-prayer"
+        "title": "Listening Prayer",
+        "href": "/viri/en/listening-prayer"
+       },
+       {
+        "title": "Prayer Calendar",
+        "href": "/viri/en/prayer-calendar"
        }
       ],
       "topic": "Make time with God",
@@ -216,24 +232,28 @@
       ],
       "tools": [
        {
-        "title": "Oikos Map",
-        "href": "/viri/en/oikos-map"
-       },
-       {
         "title": "Vision",
         "href": "/viri/en/vision"
        },
        {
-        "title": "Prayer Walking & Fasting",
-        "href": "/viri/en/prayer-walking-and-fasting"
+        "title": "Freedom Prayer",
+        "href": "/viri/en/freedom-prayer"
+       },
+       {
+        "title": "MAWL",
+        "href": "/viri/en/mawl"
+       },
+       {
+        "title": "Prayer Walking",
+        "href": "/viri/en/prayer-walking"
+       },
+       {
+        "title": "Fasting",
+        "href": "/viri/en/fasting"
        },
        {
         "title": "Priestly Prayer",
         "href": "/viri/en/priestly-prayer"
-       },
-       {
-        "title": "Prayer Calendar",
-        "href": "/viri/en/prayer-calendar"
        }
       ],
       "topic": "Care for and talk with friends",
@@ -279,6 +299,10 @@
        {
         "title": "3 Circles",
         "href": "/viri/en/3-circles"
+       },
+       {
+        "title": "Transformational Prayer",
+        "href": "/viri/en/transformational-prayer"
        }
       ],
       "topic": "Explore Scripture together",
@@ -324,18 +348,6 @@
        {
         "title": "Family Table",
         "href": "/viri/en/family-table"
-       },
-       {
-        "title": "City Church",
-        "href": "/viri/en/city-church"
-       },
-       {
-        "title": "Freedom Prayer & MAWL",
-        "href": "/viri/en/freedom-prayer-and-mawl"
-       },
-       {
-        "title": "Mentor Coaching",
-        "href": "/viri/en/mentor-coaching"
        }
       ],
       "topic": "Share life as a spiritual family",
@@ -368,12 +380,16 @@
         "href": "/viri/en/fivefold-ministry"
        },
        {
-        "title": "Healthy Teams",
-        "href": "/viri/en/healthy-teams"
+        "title": "Mentor Coaching",
+        "href": "/viri/en/mentor-coaching"
        },
        {
         "title": "Rest & Renewal",
         "href": "/viri/en/rest-and-renewal"
+       },
+       {
+        "title": "City Church",
+        "href": "/viri/en/city-church"
        }
       ],
       "topic": "Help someone else lead",
@@ -390,7 +406,7 @@
         ],
         "guide": {
          "title": "Explore how to model, assist, watch, and leave",
-         "href": "/viri/en/freedom-prayer-and-mawl"
+         "href": "/viri/en/mawl"
         }
        }
       ]

@@ -1,18 +1,18 @@
 {
- "id": "sveti-duh-poslusanje",
+ "id": "biti-napolnjen-s-svetim-duhom",
  "slug": {
-  "sl": "sveti-duh-poslusanje",
-  "en": "holy-spirit-and-listening"
+  "sl": "biti-napolnjen-s-svetim-duhom",
+  "en": "being-filled-with-the-holy-spirit"
  },
  "pdf": {
   "sl": "sveti-duh-poslusanje.pdf",
   "en": "holy-spirit-and-listening.pdf"
  },
  "sl": {
-  "title_plain": "Molitev: biti napolnjen s Svetim Duhom in poslušanje",
-  "title_html": "Molitev: biti napolnjen s Svetim Duhom in <em>poslušanje</em>",
-  "desc": "Predajte se vodstvu Svetega Duha, vadite duhovno dihanje in si vzemite čas za molitev poslušanja.",
-  "og_desc": "Predajte se vodstvu Svetega Duha, vadite duhovno dihanje in si vzemite čas za molitev poslušanja.",
+  "title_plain": "Biti napolnjen s Svetim Duhom",
+  "title_html": "Biti napolnjen s Svetim Duhom",
+  "desc": "Predajte se Jezusu in se učite zanašati na Svetega Duha z duhovnim dihanjem.",
+  "og_desc": "Predajte se Jezusu in se učite zanašati na Svetega Duha z duhovnim dihanjem.",
   "kicker": "Orodje · Prebivajmo",
   "category": "Prebivajmo",
   "blocks": [
@@ -60,50 +60,14 @@
     ],
     "heading_html": "Duhovno <em>dihanje</em>",
     "lead": "Včasih poskušamo nadzor spet prevzeti in ga moramo znova predati. Duhovno dihanje vam lahko pomaga, da se iz trenutka v trenutek zanašate na Duha in ves dan sledite njegovemu vodstvu."
-   },
-   {
-    "type": "steps",
-    "items": [
-     {
-      "h": "Pripravite se",
-      "t": "Zaprite oči, nekajkrat počasi in globoko vdihnite ter se umirite pred Gospodom. (Psalm 131)"
-     },
-     {
-      "h": "Osredotočite se",
-      "t": "Prosite Svetega Duha, naj vam pomaga slišati njegov glas. Odložite, kar vas moti, in svojo pozornost usmerite na Jezusa. (Hebrejcem 12,1–2)"
-     },
-     {
-      "h": "Vstopite v pogovor",
-      "t": "Včasih lahko preprosto čakate, da Duh spregovori. Drugič lahko pred Gospoda prinesete vprašanje:",
-      "bullets": [
-       "Gospod, kaj moram danes slišati iz tvojega srca za svoje srce?",
-       "Gospod, ali želiš, da danes spodbudim katerega od prijateljev, družinskih članov ali sodelavcev? Če da, kaj želiš, da rečem ali storim?"
-      ]
-     },
-     {
-      "h": "Poslušajte",
-      "t": "Bodite pozorni na spontane misli, slike, občutke ali vtise, ki so skladni z Božjo besedo in vodstvom Svetega Duha. Zapišite, kaj zaznavate, da vam govori."
-     },
-     {
-      "h": "Ubogajte",
-      "t": "Odločite se, da boste storili to, kar vam Sveti Duh pokaže. Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi."
-     }
-    ],
-    "heading_html": "Molitev <em>poslušanja</em>",
-    "lead": "Božja ljubezen je vir vsega, kar počnemo, molitev pa nam pomaga ostati blizu njegovemu srcu. Molitev ni le orodje, ki podpira gibanje, ampak delo, iz katerega gibanje nastaja. Ko prebivamo v njem, on oblikuje naša srca in molitve. Prisluhnemo mu, da prepoznamo, kje že deluje, ga prosimo, da svojo ljubezen in kraljestvo približa ljudem okoli nas, ter se odzivamo na to, kar nam pokaže. Molitev poslušanja pomeni, da si zavestno vzamemo čas in ustvarimo prostor, v katerem lahko prisluhnemo Bogu. Govori nam po Svetem pismu, Sveti Duh pa nas lahko nagovori tudi skozi misli, vtise, besede ali slike. To, kar zaznamo, preverimo v luči Božje besede."
-   },
-   {
-    "type": "callout",
-    "label": "Opomba",
-    "text": "Ni vam treba na silo iskati vtisov ali vsakič prejeti česa določenega. Če nič ni jasno, še naprej preživljajte čas z Bogom ob Svetem pismu in v molitvi ter zaupajte njegovi ljubezni in prisotnosti."
    }
   ]
  },
  "en": {
-  "title_plain": "Holy Spirit & Listening",
-  "title_html": "Holy Spirit &amp; <em>Listening</em>",
-  "desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
-  "og_desc": "Surrender to the Holy Spirit, practice spiritual breathing, and make space for listening prayer.",
+  "title_plain": "Being Filled with the Holy Spirit",
+  "title_html": "Being Filled with the Holy Spirit",
+  "desc": "Surrender to Jesus and practice depending on the Holy Spirit through spiritual breathing.",
+  "og_desc": "Surrender to Jesus and practice depending on the Holy Spirit through spiritual breathing.",
   "kicker": "Tool · Abide",
   "category": "Abide",
   "blocks": [
@@ -151,42 +115,6 @@
     ],
     "heading_html": "Spiritual <em>Breathing</em>",
     "lead": "Sometimes we try to take back control and need to surrender it again. You can use Spiritual Breathing to help you experience moment-by-moment dependence on the Spirit and keep in step with Him throughout the day."
-   },
-   {
-    "type": "steps",
-    "items": [
-     {
-      "h": "Prepare",
-      "t": "Close your eyes, take a few slow deep breaths, and quiet yourself before the Lord. (Psalm 131)"
-     },
-     {
-      "h": "Focus",
-      "t": "Ask the Holy Spirit to help you hear His voice. Set aside distractions and focus your attention on Jesus. (Hebrews 12:1–2)"
-     },
-     {
-      "h": "Engage",
-      "t": "Sometimes you may simply wait on the Spirit to speak. Other times, you can bring a question before the Lord:",
-      "bullets": [
-       "What do I need to hear from Your heart to mine today, Lord?",
-       "Lord, is there a friend, family member, or teammate You would have me encourage today? If so, what would You like me to say or do?"
-      ]
-     },
-     {
-      "h": "Listen",
-      "t": "Pay attention to spontaneous thoughts, pictures, feelings, or impressions that align with God's Word and the leading of the Holy Spirit, and journal what you sense He is saying."
-     },
-     {
-      "h": "Obey",
-      "t": "Commit to do what the Holy Spirit shows you. Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others."
-     }
-    ],
-    "heading_html": "Listening <em>Prayer</em>",
-    "lead": "God's love is the source of all we do, and prayer helps us stay close to His heart. Prayer is not simply a tool that supports the movement; it is the work from which movement comes. As we abide in Him, He shapes our hearts and prayers. We listen for where He is already at work, ask Him to bring His love and Kingdom near to the people around us, and respond to what He shows us. Listening Prayer is the practice of intentionally making space to listen to God. He speaks through Scripture, and the Holy Spirit may also bring thoughts, impressions, words, or pictures to mind. We weigh what we sense against God's Word."
-   },
-   {
-    "type": "callout",
-    "label": "Note",
-    "text": "You do not need to force an impression or receive something specific every time. If nothing is clear, continue spending time with God in Scripture and prayer, trusting His love and presence."
    }
   ]
  }

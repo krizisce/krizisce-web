@@ -13,8 +13,8 @@
   "title_html": "Molitveni <em>koledar</em>",
   "desc": "Preprosto orodje, ki vam pomaga vsak dan v mesecu zavestno moliti za določene ljudi. Seznam 1–30 je v PDF-ju.",
   "og_desc": "Vsak dan v mesecu molite za drugega človeka.",
-  "kicker": "Orodje · Sejmo",
-  "category": "Sejmo",
+  "kicker": "Orodje · Prebivajmo",
+  "category": "Prebivajmo",
   "blocks": [
    {
     "type": "text",
@@ -68,8 +68,8 @@
   "title_html": "Prayer <em>Calendar</em>",
   "desc": "A simple tool to help you pray intentionally for specific people each day of the month. The 1–30 list is in the PDF.",
   "og_desc": "Pray for a different person every day of the month.",
-  "kicker": "Tool · Sow",
-  "category": "Sow",
+  "kicker": "Tool · Abide",
+  "category": "Abide",
   "blocks": [
    {
     "type": "text",

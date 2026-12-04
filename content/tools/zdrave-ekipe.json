@@ -13,8 +13,8 @@
   "title_html": "Zdrave <em>ekipe</em>",
   "desc": "Dogovori, vprašanja in načini odločanja za ekipe, ki si delijo voditeljstvo.",
   "og_desc": "Dogovori, vprašanja in načini odločanja za ekipe, ki si delijo voditeljstvo.",
-  "category": "Žetev",
-  "kicker": "Orodje · Žetev",
+  "category": "Služimo",
+  "kicker": "Orodje · Služimo",
   "blocks": [
    {
     "type": "text",
@@ -104,8 +104,8 @@
   "title_html": "Healthy <em>Teams</em>",
   "desc": "Team agreements, reflection prompts, and ways to make decisions in shared leadership.",
   "og_desc": "Team agreements, reflection prompts, and ways to make decisions in shared leadership.",
-  "category": "Harvest",
-  "kicker": "Tool · Harvest",
+  "category": "Serve",
+  "kicker": "Tool · Serve",
   "blocks": [
    {
     "type": "text",

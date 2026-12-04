@@ -13,8 +13,8 @@
   "title_html": "Kolegialni <em>coaching</em>",
   "desc": "Vprašanja in opombe za kolegialni coaching v ritmu Povežimo, Podprimo in Pošljimo.",
   "og_desc": "Vprašanja in opombe za kolegialni coaching v ritmu Povežimo, Podprimo in Pošljimo.",
-  "category": "Oskrbujmo",
-  "kicker": "Orodje · Oskrbujmo",
+  "category": "Služimo",
+  "kicker": "Orodje · Služimo",
   "blocks": [
    {
     "type": "dbs",
@@ -136,8 +136,8 @@
   "title_html": "Peer <em>Coaching</em>",
   "desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
   "og_desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-  "category": "Steward",
-  "kicker": "Tool · Steward",
+  "category": "Serve",
+  "kicker": "Tool · Serve",
   "blocks": [
    {
     "type": "dbs",
