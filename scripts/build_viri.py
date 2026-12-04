@@ -95,9 +95,16 @@ def index_diagram(L):
 SL = dict(
     lang="sl", locale="sl_SI", base="/viri/", other="/viri/en/", title="Viri | Križišče",
     desc="Preprosta, praktična orodja za učence, ki delajo učence.",
-    h1="Viri", label="Križišče",
-    lead="Preprosta, praktična orodja za učence, ki delajo učence.",
-    lead2="Vsako orodje ti pomaga narediti naslednji zvesti korak na poti delanja učencev. Izberi gibanje na diagramu ali se pomakni navzdol.",
+    label="Viri", finder_question="Pri čem potrebuješ pomoč?",
+    finder_hint="Izberi, kar ti je trenutno najbližje, in poglej orodja za ta del poti.",
+    finder_browse="Prebrskaj vsa orodja",
+    finder_options={
+        "abide": "Želim si več časa z Bogom v vsakdanjem življenju.",
+        "sow": "S prijatelji želim deliti, kako Jezus deluje v mojem življenju.",
+        "root": "S prijatelji bi radi skupaj odkrivali Sveto pismo.",
+        "grow": "V skupini bi radi delili življenje in skrbeli drug za drugega.",
+        "harvest": "Drugim želim pomagati, da začnejo in vodijo nove skupine.",
+    },
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
     leaders="Voditeljstvo in mreža",
     expand_all="Razširi vse", collapse_all="Strni vse",
@@ -118,9 +125,16 @@ SL = dict(
 EN = dict(
     lang="en", locale="en_US", base="/viri/en/", other="/viri/", title="Resources | Križišče",
     desc="Simple, practical tools for disciple-makers who want to keep growing.",
-    h1="Resources", label="Križišče",
-    lead="Simple, practical tools for disciple-makers who want to keep growing.",
-    lead2="Each tool helps you take a next faithful step on the Disciple-Making Pathway. Choose a movement in the diagram, or scroll down.",
+    label="Resources", finder_question="What would you like help with?",
+    finder_hint="Choose what fits your situation to see tools for that part of the pathway.",
+    finder_browse="Browse all tools",
+    finder_options={
+        "abide": "I want to make more time for God in everyday life.",
+        "sow": "I want to tell friends how Jesus is at work in my life.",
+        "root": "My friends and I want to explore the Bible together.",
+        "grow": "Our group wants to share life and care for one another.",
+        "harvest": "I want to help others start and lead new groups.",
+    },
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
     leaders="Leadership and network",
     expand_all="Expand all", collapse_all="Collapse all",
@@ -190,7 +204,7 @@ def sections(L):
             title = esc(titles.get(gid, name))
             description = esc(L["movement_desc"][gid])
             movements.append(
-                f'<details class="movement" id="{gid}"><summary>'
+                f'<details class="movement" id="{gid}" tabindex="-1"><summary>'
                 f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
                 f'<span class="movement-desc">{description}</span>'
                 f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
@@ -199,7 +213,26 @@ def sections(L):
     collapse = esc(L["collapse_all"])
     button = (f'<button type="button" class="toggle-movements" data-expand="{expand}" '
               f'data-collapse="{collapse}" hidden>{expand}</button>')
-    return start + '\n<div class="tool-sections wrap movements">\n' + "\n".join(movements) + '\n' + button + '\n</div>'
+    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + button + '\n</div>'
+
+def finder(L):
+    options = [
+        f'<li><a href="#{movement}"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
+        f'<span>{esc(L["finder_options"][movement])}</span></a></li>'
+        for movement in MOVES
+    ]
+    return f"""<section class="hero" aria-labelledby="finder-title">
+  <div class="wrap"><div class="hero-panel">
+    <div class="finder">
+      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
+      <h1 id="finder-title">{esc(L['finder_question'])}</h1>
+      <p>{esc(L['finder_hint'])}</p>
+      <ul class="finder-choices" role="list">{"".join(options)}</ul>
+      <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="dg">{index_diagram(L)}</div>
+  </div></div>
+</section>"""
 
 CSS = """
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
@@ -207,21 +240,40 @@ CSS = """
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-.label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
-.label .kz-s{width:11px;color:var(--orange)}
 .hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(46px,7vw,92px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:16px 0 0}
-.hero .lead{margin-top:20px;font:400 clamp(21px,2.1vw,27px)/1.35 var(--serif);max-width:24em}
-.hero .lead2{margin-top:16px;color:var(--ink-soft);max-width:30em}
+.hero-panel{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
+  gap:24px clamp(24px,4vw,64px);align-items:center;
+  border-radius:20px;background:var(--navy);color:var(--ivory);
+}
 .hero .dg{display:grid;place-items:center;aspect-ratio:1}
 /* Both viewBoxes are centered on the circular hub. */
 .hero .pathway-art{width:79%;transform:translateY(-3.2%)}
+.finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
+  .hero-panel{grid-template-columns:1fr;row-gap:0}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
   .hero .pathway-art{width:100%}
+  .finder{padding-block-start:0}
 }
+@media(max-width:440px){
+  /* Give the artwork's outline room without reducing the diagram's grid width. */
+  .hero-panel{margin-inline:-12px;padding-inline:12px}
+}
+.finder .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.finder .label .kz-s{width:11px}
+.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;margin:10px 0 0;text-wrap:pretty}
+.finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
+.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder-choices a{
+  display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
+  font-weight:600;line-height:1.35;text-decoration:none;
+}
+.finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
+.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;text-decoration:none}
+.finder a:hover{color:var(--ochre)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pathway{display:block;width:100%;height:auto}
 .pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
 .pathway .m{fill:var(--navy);transition:fill .25s}.pathway .mt{fill:var(--ivory);font-size:19px}.pathway .mt.long{font-size:15px;letter-spacing:.02em}
@@ -336,15 +388,7 @@ def page(L):
   {sw}
 </div></header>
 <main>
-  <section class="hero"><div class="wrap">
-    <div>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(L['label'])}</span>
-      <h1>{esc(L['h1'])}</h1>
-      <p class="lead">{esc(L['lead'])}</p>
-      <p class="lead2">{esc(L['lead2'])}</p>
-    </div>
-    <div class="dg">{index_diagram(L)}</div>
-  </div></section>
+{finder(L)}
 {sections(L)}
 </main>
 <footer><div class="wrap">
