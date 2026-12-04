@@ -5,6 +5,6 @@
    Use the exact municipality names from README.md (e.g. "Novo mesto", "Šentjur", "Hoče - Slivnica").
    Never put names of people, contact details or meeting addresses here: this file is public. */
 window.KZ_GROUPS = {
-  existing: ["Ljubljana", "Celje", "Maribor", "Kranj"],
+  existing: ["Ljubljana", "Celje", "Maribor"],
   forming: ["Vojnik", "Luče", "Medvode", "Radovljica", "Slovenj Gradec"]  // Vojnik = Frankolovo
 };

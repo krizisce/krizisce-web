@@ -152,3 +152,7 @@ The Slovene is my translation of the English. Native review is needed everywhere
 - Map card: "No information about a group yet / We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. Write to us." and the buttons "Find the group," "Join the beginning," "Tell us you live here," "I'd like to help start a new group."
 - Respond: a new option "find a spiritual community near me"; the "start" option renamed "help start a new spiritual community"; the step texts for these two; the tags "A small step" and "With others"; the "For those who want more" block (mentor coaching, peer coaching, MyFriends, ITGM).
 - Skip link ("Skip to content").
+
+## Latest round
+- Removed the "no pressure" style phrases: "You do not have to commit to anything," "Nobody will pressure you into anything," "open invitations, not requirements."
+- The "It starts with one small step" block is replaced by "The invitations are Jesus' invitations": Come and see, Follow me, Repent and believe, I will make you fishers of men, Go and bear much fruit. The heading and the line "We do not invent them. We pass them on, one person to the next." are MINE. The five invitations are YOURS (your list). **The Slovene wording of the five is a placeholder pending the verified SSP text** (Jn 1,39; Mt 4,19; Mr 1,15; Jn 15,8.16). English cites ESV fragments.

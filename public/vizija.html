@@ -272,6 +272,14 @@ html[lang=en] .steps3 q{quotes:"\201C" "\201D"}
 .open4 li p{margin-top:8px;color:rgba(249,243,231,.82);font-size:16px;line-height:1.5}
 @media (max-width:1000px){.open4 ul{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.open4 ul{grid-template-columns:1fr}}
+.inv{margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-d)}
+.inv h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
+.inv .in{margin-top:12px;max-width:38em;color:rgba(249,243,231,.84);font-size:18px}
+.inv ol{margin:22px 0 28px;border-top:1px solid var(--rule-d)}
+.inv li{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--rule-d);align-items:baseline}
+.inv .n{font:700 15px/1.5 var(--display);color:var(--ochre)}
+.inv b{display:block;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
+.inv small{display:block;margin-top:4px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
 .mosaicd{margin-top:clamp(36px,4.5vw,60px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-d)}
 .mosaicd h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .mosaicd p{color:rgba(249,243,231,.82)}
@@ -617,11 +625,18 @@ footer .cr{max-width:62em}
         </ul>
       </div>
 
-      <div class="mosaicd rv">
-        <h3 data-en="It starts with one small step">Začne se z enim majhnim korakom</h3>
-        <div>
-          <p data-en="First an invitation: come and see. Then: walk with me. Only after that, a decision. That is how one relationship leads to another. This is an invitation to something greater.">Najprej povabilo: pridite in poglejte. Nato: hodite z menoj. Šele zatem odločitev. Tako en odnos vodi v naslednjega. To je povabilo k nečemu večjemu.</p>
-        </div>
+      <div class="inv rv">
+        <h3 data-en="The invitations are Jesus’ invitations">Povabila so Jezusova povabila</h3>
+        <p class="in" data-en="We do not invent them. We pass them on, one person to the next.">Ne izmišljamo si jih. Podajamo jih naprej, od osebe do osebe.</p>
+        <!-- Slovene wording of these five is pending the verified SSP text (Jn 1,39; Mt 4,19; Mr 1,15; Jn 15,8.16). Replace before publishing. -->
+        <ol>
+          <li><span class="n">1</span><div><b data-en="Come and see">Pridite in poglejte</b><small data-en="John 1:39 (ESV): “Come and you will see.”">Jn 1,39</small></div></li>
+          <li><span class="n">2</span><div><b data-en="Follow me">Hodite za menoj</b><small data-en="Matthew 4:19 (ESV): “Follow me”">Mt 4,19</small></div></li>
+          <li><span class="n">3</span><div><b data-en="Repent and believe">Spreobrnite se in verjemite</b><small data-en="Mark 1:15 (ESV): “repent and believe in the gospel”">Mr 1,15</small></div></li>
+          <li><span class="n">4</span><div><b data-en="I will make you fishers of men">Naredil vas bom za ribiče ljudi</b><small data-en="Matthew 4:19 (ESV): “I will make you fishers of men”">Mt 4,19</small></div></li>
+          <li><span class="n">5</span><div><b data-en="Go and bear much fruit">Pojdite in obrodite mnogo sadu</b><small data-en="John 15:16, 8 (ESV): “go and bear fruit”, “bear much fruit”">Jn 15,16.8</small></div></li>
+        </ol>
+        <a class="btn light" href="#odziv" data-en="Respond to his invitation">Odzovite se na njegovo povabilo</a>
       </div>
     </div>
   </section>
@@ -729,7 +744,7 @@ if(window.KZ&&KZ.breaks) KZ.breaks();
 /* ---------- hero: Slovenia in bloom ---------- */
 (function(){
   var svg=$('#hvSvg'), M=window.KZMAP; if(!svg||!M) return;
-  var HOT=['Ljubljana','Maribor','Celje','Koper','Novo mesto','Murska Sobota','Kranj','Nova Gorica','Ptuj','Postojna'], by={}, seed=11;
+  var HOT=['Ljubljana','Maribor','Celje','Koper','Novo mesto','Murska Sobota','Nova Gorica','Ptuj','Postojna'], by={}, seed=11;
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
   M.o.forEach(function(m){by[m.n]=m});
   var O=HOT.map(function(n){return by[n]}).filter(Boolean), h='';
@@ -936,7 +951,7 @@ function formHref(interest,kind,val){
 (function(){
   var STEPS={
     find:{tag:['Majhen korak','A small step'],t:['Najti skupnost v moji bližini','Finding a community near me'],
-      p:['Poglejte zemljevid občin ali vpišite svojo občino. Povedali vam bomo, kar vemo o skupinah pri vas. Obvezati se ni treba k ničemer.','Look at the municipality map or enter your municipality. We will tell you what we know about groups near you. You do not have to commit to anything.'],
+      p:['Poglejte zemljevid občin ali vpišite svojo občino. Povedali vam bomo, kar vemo o skupinah pri vas.','Look at the municipality map or enter your municipality. We will tell you what we know about groups near you.'],
       l:[['Poglejte zemljevid občin','See the municipality map','#kraj','#kraj']]},
     friends:{tag:['Majhen korak','A small step'],t:['Pomagati prijateljem odkriti Jezusa','Helping friends discover Jesus'],
       p:['Najmanjši korak: zapišite imena nekaj ljudi, ki jih je Bog postavil ob vas, in zanje molite. Če ste pripravljeni na več, vas MyFriends v 12 tednih praktično opremi.','The smallest step: write down the names of a few people God has placed beside you, and pray for them. If you are ready for more, MyFriends equips you in 12 practical weeks.'],
@@ -967,8 +982,8 @@ function formHref(interest,kind,val){
     var onlyThink=sel.length===1&&sel[0]==='think';
     var interest=sel.some(function(k){return DEEP[k]})?'zacenjam':'odkrivam', val=sel.map(function(k){return STEPS[k].t[l]}).join('; ');
     var href=formHref(interest,'vizija',val);
-    if(!onlyThink){ h+='<li class="more"><b>'+T('Za tiste, ki želijo več','For those who want more')+'</b><p>'+T('Coaching, usposabljanje in sodelovanje so odprta vabila, ne pogoj.','Coaching, training and collaboration are open invitations, not requirements.')+'</p><div class="ls">'; MORE.forEach(function(x){h+='<a href="'+x[2+l]+'">'+x[l]+' →</a>'}); h+='</div></li>'; }
-    h+='</ul><div class="talk"><h3>'+(onlyThink?T('Če se želite kdaj pogovoriti','If you ever want to talk'):T('Raje se pogovorite z osebo','Rather talk with a person'))+'</h3><p>'+T('Odpre se kratek obrazec. Odgovorimo v 24 urah. Nihče vas ne bo silil v karkoli, lahko pa vas povežemo z nekom, ki je to pot že prehodil.','A short form opens. We reply within 24 hours. Nobody will pressure you into anything, but we can connect you with someone who has walked this path already.')+'</p><div class="row"><a class="btn warm" href="'+esc(href)+'"'+(href.indexOf('mailto')===0?'':' target="_blank" rel="noopener"')+'>'+T('Sporočite nam, kaj vas nagovarja','Tell us what speaks to you')+'</a><a href="mailto:info@krizisce.com">info@krizisce.com</a></div></div>';
+    if(!onlyThink){ h+='<li class="more"><b>'+T('Za tiste, ki želijo več','For those who want more')+'</p><div class="ls">'; MORE.forEach(function(x){h+='<a href="'+x[2+l]+'">'+x[l]+' →</a>'}); h+='</div></li>'; }
+    h+='</ul><div class="talk"><h3>'+(onlyThink?T('Če se želite kdaj pogovoriti','If you ever want to talk'):T('Raje se pogovorite z osebo','Rather talk with a person'))+'</h3><p>'+T('Odpre se kratek obrazec. Odgovorimo v 24 urah. Povežemo vas lahko z nekom, ki je to pot že prehodil.','A short form opens. We reply within 24 hours. We can connect you with someone who has walked this path already.')+'</p><div class="row"><a class="btn warm" href="'+esc(href)+'"'+(href.indexOf('mailto')===0?'':' target="_blank" rel="noopener"')+'>'+T('Sporočite nam, kaj vas nagovarja','Tell us what speaks to you')+'</a><a href="mailto:info@krizisce.com">info@krizisce.com</a></div></div>';
     out.innerHTML=h; }
   box.addEventListener('change',function(){ sel=$$('input:checked',box).map(function(i){return i.value}); render(); });
   render(); addEventListener('kzlang',render);
