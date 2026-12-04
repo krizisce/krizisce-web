@@ -53,7 +53,7 @@ window.KZ_GROUPS = {
 Edit `public/assets/site.js` (`formUrl`, `email`). If `formUrl` is `""`, contact buttons open an email to `email` instead.
 
 ### Change homepage text
-Edit `public/index.html`. **Every visible text change must be made in both languages**: the Slovene text in the page and the matching entry in the `EN` dictionary near the bottom of the file. Slovene is the primary language. If you are not confident in the Slovene wording, say so and do not guess; flag it in your summary for a human to check.
+Edit `public/index.html`. **Every visible text change must be made in both languages**: the Slovene text in the page and the matching entry in the `EN` dictionary near the bottom of the file. English is always **US English** (neighbor, recognize, program, practice), because the author is American. Slovene is the primary language. If you are not confident in the Slovene wording, say so and do not guess; flag it in your summary for a human to check.
 
 ### Edit or add a resource tool (`/viri/`)
 Never hand-edit the generated pages in `public/viri/`; your changes will be overwritten. Instead:
