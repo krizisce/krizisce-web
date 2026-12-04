@@ -156,3 +156,20 @@ The Slovene is my translation of the English. Native review is needed everywhere
 ## Latest round
 - Removed the "no pressure" style phrases: "You do not have to commit to anything," "Nobody will pressure you into anything," "open invitations, not requirements."
 - The "It starts with one small step" block is replaced by "The invitations are Jesus' invitations": Come and see, Follow me, Repent and believe, I will make you fishers of men, Go and bear much fruit. The heading and the line "We do not invent them. We pass them on, one person to the next." are MINE. The five invitations are YOURS (your list). **The Slovene wording of the five is a placeholder pending the verified SSP text** (Jn 1,39; Mt 4,19; Mr 1,15; Jn 15,8.16). English cites ESV fragments.
+
+## Latest restructure (only wording Claude wrote)
+Everything below is new in this round. The five invitation texts, the 168-hour paragraph, the "We will do anything to help…" sentence and the challenge headings follow your message closely; they are not listed here. Wording I wrote:
+
+| Where | Slovene | English |
+|---|---|---|
+| Challenge label | Izziv | The challenge |
+| Grace card text | Ko sram pravi, da niste dovolj, se milost sliši kot dobra novica za koga drugega. | When shame says you are not enough, grace sounds like good news for someone else. |
+| Faith card text | Zdi se kot en način preživljanja časa, ne kot temelj, na katerem gradimo, zato se vsakdanjega življenja ne dotakne. | It looks like one way to spend your time, not a foundation to build on, so it does not touch everyday life. |
+| Third card title | Ne poznamo se | We do not know each other |
+| Third card text | Mnogi ne poznajo pristnega kristjana, mi kristjani pa ne znamo govoriti o veri tako, da bi imelo smisel v postmodernem svetu. Posnetek apologeta ali »deljenje evangelija« ne zadošča: večina ljudi ne razume, kaj to pomeni in kaj od njih zahteva. | Many people do not know a genuine Christian, and many Christians do not know how to talk about their faith in a way that makes sense in a postmodern world. An apologist’s video or “sharing the gospel” is not enough: most people do not understand what it means or what it asks of them. |
+| Postmodern line | Postmoderni ljudje iščejo izkušnjo namesto razumevanja, odnose namesto dogodkov in odkrivanje namesto poučevanja. | Postmodern people seek experience over understanding, relationships over events, and discovering over teaching. |
+| Questions intro (family, work…) | Ljudje se pogosto ne sprašujejo o tem, o čemer se sprašujemo mi: o družini, delu, prijateljstvih in soseski. Želimo si, da bi se. Mi kristjani se sprašujemo in, če najdemo odgovore, lahko druge povabimo, da odkrivajo z nami. | People are not asking the questions we ask about family, work, friendships, and neighborhood. But we want them to ask. Christians are asking them, and if we figure out the answers, we can invite others to discover with us. |
+| Path section | Pot naprej · Kaj, če bi danes sledili Jezusovemu zgledu? · Povabila so Jezusova. Podajamo jih naprej. | The path forward · What if we followed Jesus’ model today? · The invitations are Jesus’ own. We pass them on. |
+| Community intro | Jezusova povabila nas vodijo, da hodimo z njim, da hodimo drug z drugim ter da lovimo ljudi in živimo za druge. To počne majhna duhovna družina. Ne še en program ali dogodek, ampak majhne, bližnje skupnosti, v katerih se življenje z Jezusom dogaja čez ves teden. | Jesus’ invitations lead us to journey with him, to journey with one another, and to fish for people and live for others. That is what a small spiritual family does. Not another program or event, but small, close communities where life with Jesus happens across the whole week. |
+| Two-by-two (Mr 6,7; Lk 10,1) | Jezus je svoje učence pošiljal po dva in dva, da bi drugi videli ljubezen, ki so jo imeli drug do drugega. Učence moramo delati skupaj in ne poskušati sami. | Jesus sent his followers out two by two, so that others could see the love they had for one another. We have to make disciples together, and not try to do it on our own. |
+| Help section label | Kako pomagamo | How we help |
