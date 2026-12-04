@@ -10,6 +10,25 @@ Not published (outside `public/`). Use it as a rewrite checklist. Each entry sho
 
 Rewrite first: everything marked **MINE**, then **ADAPTED**.
 
+## Updated after your latest message
+These were MINE or ADAPTED and are now YOURS (your wording from chat, translated into Slovene by me):
+- Path lines and tags: Identity, Grace, **Vision** (replaces Community), Purpose, with your four first-person lines.
+- Card text: "If you don't trust yourself because you've been shamed…"
+- The "While Jesus was speaking to a crowd in the Middle East…" sentence above Matthew 9:36.
+- Label "Everyday faith" and the two intro paragraphs of that section (Sunday hour, hyperlocal communities). The sentence "The Sunday gathering is an opportunity for connection…" now also appears as the Sunday caption.
+- The four prompts: Family, Work, Friendships, Neighborhood.
+- The "support existing communities…" paragraph under "Alongside existing churches, not instead of them".
+- "We unleash" (replaces "We send") and its text, which is from your essay.
+- "This is an invitation to something greater."
+- "Our vision is that in every Slovenian municipality…"
+- "No pressure." is removed from the Respond intro.
+
+Still MINE (you said you'd review): the "What it looks like" bullet lists, the multiplication diagram text, the heading and last sentence ("It starts with a few people, in one place.") of the municipalities section, the 168-hour grid, and the Respond options and next-step cards. "You do not have to be a priest, a pastor or a theologian…" stays, as you said.
+
+Still ADAPTED: the network-of-believers sentence was dropped when your vision sentence replaced the old paragraph. Everything else is as listed below.
+
+---
+
 ## 1. Hero
 - "A different way is possible." / "Drugače je mogoče." is YOURS (your brief's title).
 - "We dream of a day when there are disciples of Jesus all over Slovenia…" is YOURS (the essay's opening, verbatim).
