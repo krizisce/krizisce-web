@@ -1,7 +1,4 @@
 .dbs-resource [hidden]{display:none!important}
-.dbs-resource .wrap{max-width:820px;--gut:max(16px,env(safe-area-inset-left));--gutr:max(16px,env(safe-area-inset-right))}
-.dbs-resource .top .wrap{height:64px}
-.dbs-resource .top img{height:25px}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .dbs-resource .hero{padding-block:26px 20px}
 .dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);margin-block:0;line-height:1.04}
@@ -51,7 +48,7 @@
 .dbs-collection strong{display:block;color:var(--mid);font-size:.94rem}
 .dbs-resources{padding-bottom:20px}
 .dbs-dialog{width:min(calc(100% - 24px),580px);max-height:calc(100dvh - 24px);padding:16px;border:1px solid var(--rule);border-radius:18px;background:var(--ivory);color:var(--navy);overscroll-behavior:contain}
-.dbs-dialog::backdrop{background:rgba(15,36,63,.58)}
+.dbs-dialog::backdrop{background:rgba(6,37,65,.58)}
 .dbs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .dbs-dialog-head h2{font-size:clamp(1.15rem,4.6vw,1.55rem);text-align:left}
 .dbs-sets{flex-wrap:wrap;margin-bottom:12px}
@@ -86,7 +83,7 @@
 .dbs-recap-info summary span{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--navy);border-radius:50%;font:600 .85rem/1 var(--sans)}
 .dbs-recap-info[open] summary{background:var(--navy);color:var(--ivory)}
 .dbs-recap-info[open] summary span{border-color:currentColor}
-.dbs-recap-info p{max-width:min(310px,calc(100vw - 48px));margin-top:6px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--navy);box-shadow:0 5px 16px rgba(15,36,63,.12);font-size:.94rem}
+.dbs-recap-info p{max-width:min(310px,calc(100vw - 48px));margin-top:6px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--navy);box-shadow:0 5px 16px rgba(6,37,65,.12);font-size:.94rem}
 .dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:#fffcf6}
 .dbs-recap-body>p{color:var(--ink-soft);font-size:.94rem}
 .dbs-entries{display:grid;gap:10px}
