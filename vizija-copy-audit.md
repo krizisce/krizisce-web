@@ -139,3 +139,16 @@ The Slovene is my translation of the English. Native review is needed everywhere
 - "Trdno si stojimo ob strani"
 - "Zakaj ljudje okoli nas nočejo imeti nič z Jezusom?"
 - the hero rotating words
+
+---
+
+## Added in the Codex-brief round (all MINE unless noted; please review or rewrite)
+- Hero: rotating dream words removed. The caption is now only "Our dream for Slovenia".
+- Section 2: "These are my own observations, not a verdict on Slovenes, and I recognize much of this in myself too." / "But it seems to me that many of us are swimming…" (I softened your sentence). Label "What I notice keeping people from Jesus."
+- 168 hours: "We can follow Jesus in every one of these hours: at work, at home, among friends, and in rest."
+- With God panel: "A simple way to read Scripture together:" plus a link to Discovery Bible Study.
+- God can work through you: "In God's family, every member can begin to own the mission of God." (ADAPTED from your essay.)
+- 2 Tim 2:2 block. The ESV and your SSP text are quoted. The reading "Paul, Timothy, faithful people, and others they will teach" for the four generations is MINE, so please confirm you agree.
+- Map card: "No information about a group yet / We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. Write to us." and the buttons "Find the group," "Join the beginning," "Tell us you live here," "I'd like to help start a new group."
+- Respond: a new option "find a spiritual community near me"; the "start" option renamed "help start a new spiritual community"; the step texts for these two; the tags "A small step" and "With others"; the "For those who want more" block (mentor coaching, peer coaching, MyFriends, ITGM).
+- Skip link ("Skip to content").
