@@ -224,7 +224,7 @@ def finder(L):
     return f"""<section class="hero" aria-labelledby="finder-title">
   <div class="wrap"><div class="hero-panel">
     <div class="finder">
-      <span class="label">{esc(L['label'])}</span>
+      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
       <h1 id="finder-title">{esc(L['finder_question'])}</h1>
       <p>{esc(L['finder_hint'])}</p>
       <ul class="finder-choices" role="list">{"".join(options)}</ul>
@@ -249,18 +249,20 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .hero .dg{display:grid;place-items:center;aspect-ratio:1}
 /* Both viewBoxes are centered on the circular hub. */
 .hero .pathway-art{width:79%;transform:translateY(-3.2%)}
+.finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
-  .hero-panel{grid-template-columns:1fr}
+  .hero-panel{grid-template-columns:1fr;row-gap:0}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
   .hero .pathway-art{width:100%}
+  .finder{padding-block-start:0}
 }
 @media(max-width:440px){
   /* Give the artwork's outline room without reducing the diagram's grid width. */
   .hero-panel{margin-inline:-12px;padding-inline:12px}
 }
-.finder{padding:clamp(22px,3vw,40px)}
-.finder .label{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
-.finder h1{font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.045em;font-weight:800;margin:10px 0 0;text-wrap:pretty}
+.finder .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.finder .label .kz-s{width:11px;color:var(--ochre)}
+.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;margin:10px 0 0;text-wrap:pretty}
 .finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
 .finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
 .finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
