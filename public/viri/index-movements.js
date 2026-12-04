@@ -24,7 +24,7 @@
     toggleMovements.hidden = false;
   }
 
-  document.querySelectorAll('.pathway-art a').forEach(link => {
+  document.querySelectorAll('.pathway-art a, .finder-result a').forEach(link => {
     link.addEventListener('click', () => openToolSection(link.getAttribute('href')));
   });
   window.addEventListener('hashchange', () => openToolSection(window.location.hash));
