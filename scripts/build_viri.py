@@ -71,21 +71,21 @@ def diagram(L):
     return ('<svg class="pathway" viewBox="0 0 640 640" role="group" aria-label="%s" xmlns="http://www.w3.org/2000/svg"><defs>%s</defs>%s%s</svg>'
             % (esc(L["diagram_label"]), "".join(defs), "".join(parts), "".join(c)))
 
-def english_index_diagram():
+def index_diagram(L):
     namespace = "http://www.w3.org/2000/svg"
     tags = {"svg": namespace}
     ET.register_namespace("", namespace)
-    svg = ET.parse(ROOT / "content/pathway-en.svg").getroot()
+    svg = ET.parse(ROOT / f"content/pathway-{L['lang']}.svg").getroot()
     svg.set("class", "pathway pathway-art")
     svg.set("role", "group")
-    svg.set("aria-label", "The Disciple-Making Pathway: five movements")
+    svg.set("aria-label", L["index_diagram_label"])
     artwork = svg.find("svg:g", tags)
     artwork.set("aria-hidden", "true")
     artwork.set("pointer-events", "none")
     for movement in MOVES:
         shape = artwork.find(f".//svg:path[@id='pathway-{movement}']", tags)
         link = ET.SubElement(svg, f"{{{namespace}}}a", {
-            "href": f"#{movement}", "aria-label": EN["mv"][movement],
+            "href": f"#{movement}", "aria-label": L["mv"][movement],
         })
         ET.SubElement(link, f"{{{namespace}}}path", {"d": shape.attrib["d"], "fill": "transparent"})
     return ET.tostring(svg, encoding="unicode")
@@ -100,6 +100,7 @@ SL = dict(
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
     start="Začni tukaj", leaders="Voditeljstvo in mreža",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
+    index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
     mv=dict(abide="Prebivajmo", sow="Sejmo", root="Ukoreninimo se", grow="Rastimo", harvest="Žetev"),
     rg=dict(serve="Služimo", steward="Oskrbujmo", collaborate="Sodelujmo"),
@@ -113,6 +114,7 @@ EN = dict(
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
     start="Start here", leaders="Leadership and network",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
+    index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
     mv=dict(abide="Abide", sow="Sow", root="Root", grow="Grow", harvest="Harvest"),
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
@@ -209,9 +211,6 @@ ART_CSS = """
 """
 
 def page(L):
-    english = L["lang"] == "en"
-    art = english_index_diagram() if english else diagram(L)
-    css = CSS + ART_CSS if english else CSS
     sw = ('<nav class="lang" aria-label="Jezik / Language"><a href="/viri/" lang="sl" hreflang="sl"%s>SL</a><a href="/viri/en/" lang="en" hreflang="en"%s>EN</a></nav>'
           % (' aria-current="page"' if L["lang"] == "sl" else "", ' aria-current="page"' if L["lang"] == "en" else ""))
     return f"""<!doctype html>
@@ -230,7 +229,7 @@ def page(L):
 <link rel="alternate" hreflang="sl" href="https://krizisce.com/viri/"><link rel="alternate" hreflang="en" href="https://krizisce.com/viri/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
-<style>{css}</style>
+<style>{CSS + ART_CSS}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -245,7 +244,7 @@ def page(L):
       <p class="lead">{esc(L['lead'])}</p>
       <p class="lead2">{esc(L['lead2'])}</p>
     </div>
-    <div class="dg">{art}</div>
+    <div class="dg">{index_diagram(L)}</div>
   </div></section>
 {sections(L)}
 </main>
