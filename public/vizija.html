@@ -77,9 +77,15 @@ section{padding-block:clamp(48px,6vw,92px)}
 .pray p{font:italic 400 clamp(26px,3.2vw,42px)/1.15 var(--serif);letter-spacing:-.01em}
 .pray small{display:block;margin-top:10px;font:500 13.5px/1.5 var(--sans);color:var(--ink-soft)}
 .by{margin-top:22px;font:500 14.5px/1.5 var(--sans);color:var(--ink-soft)}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero .kz-stage{max-width:420px;justify-self:center;width:100%}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .kz-stage{max-width:240px;justify-self:start;order:-1}}
+.hv{margin:0;justify-self:center;width:100%;max-width:460px}
+.hv svg{width:100%;height:auto;display:block;overflow:visible}
+.hv figcaption{margin-top:6px;text-align:center;font:italic 400 clamp(19px,1.9vw,23px)/1.3 var(--serif);color:var(--ink-soft)}
+.hv .sh{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px));transition:opacity .7s ease calc(var(--i)*.12s + var(--b,0s)),transform .9s cubic-bezier(.3,1.2,.4,1) calc(var(--i)*.12s + var(--b,0s))}
+.hv .tb{opacity:0;transition:opacity .6s ease var(--b,0s)}
+.hv .ln{fill:none;stroke:var(--mid);stroke-width:1.6;stroke-linecap:round;opacity:.45;stroke-dasharray:var(--l,300);stroke-dashoffset:var(--l,300);transition:stroke-dashoffset 1.2s ease var(--b,0s)}
+.hv .far{opacity:0;fill:var(--sky);transition:opacity .8s ease var(--b,0s)}
+.hv.go .sh{opacity:1;transform:none}.hv.go .tb{opacity:1}.hv.go .ln{stroke-dashoffset:0}.hv.go .far{opacity:.7}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hv{max-width:380px;justify-self:start}}
 
 /* breaks */
 .brk{padding-block:0}
@@ -95,13 +101,18 @@ section{padding-block:clamp(48px,6vw,92px)}
 .dark .tabs button:hover{background:rgba(249,243,231,.1)}
 .dark .tabs button[aria-pressed="true"]{background:var(--ivory);color:var(--navy)}
 .cyc-svg svg{width:100%;height:auto;display:block;overflow:visible}
-.cyc-svg .arc{fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .6s ease calc(var(--k)*.4s),opacity .6s}
+.cyc-svg .arc{fill:none;stroke:var(--mid);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--du,1.6s) ease-in-out var(--dl,0s),opacity .6s}
+.cyc-svg .arc.worse{stroke:var(--navy);stroke-width:4.4}
 .cyc-svg.in .arc{stroke-dashoffset:0}
-.cyc-svg .chev{fill:var(--navy);opacity:0;transition:opacity .4s ease calc(var(--k)*.4s + .3s)}
+.cyc-svg .chev{fill:var(--navy);opacity:0;transition:opacity .4s ease calc(var(--k)*.35s + .3s)}
 .cyc-svg.in .chev{opacity:.85}
+.cyc-svg .pit{fill:var(--navy);opacity:0;transition:opacity .6s 3.8s}
+.cyc-svg.in .pit{opacity:1}
 .cycle[data-s="open"] .gap{opacity:0;stroke-dashoffset:1;transition:stroke-dashoffset .8s ease,opacity .5s .2s}
-.cycle[data-s="open"] .chev.gap{opacity:0}
+.cycle[data-s="open"] .chev.gap,.cycle[data-s="open"] .pit.gap{opacity:0;transition:opacity .4s}
 .cyc-svg .nd circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2.4;transition:fill .3s,stroke .3s}
+.cycle[data-s="open"] .nd{opacity:.3}
+.cyc-svg .nd{transition:opacity .6s}
 .cyc-svg .nd text{font:700 17px var(--display);fill:var(--navy);text-anchor:middle;dominant-baseline:central}
 .cycle[data-s="open"] .nd{opacity:.3;transition:opacity .6s}
 .cyc-svg .nd{transition:opacity .6s}
@@ -118,6 +129,8 @@ section{padding-block:clamp(48px,6vw,92px)}
 .legs{display:grid}
 .lg{grid-area:1/1;display:grid;gap:0;transition:opacity .5s,visibility .5s}
 .cycle[data-s="closed"] .lg.o,.cycle[data-s="open"] .lg.c{opacity:0;visibility:hidden;pointer-events:none}
+.sn{grid-area:2/1;margin-top:14px;font:italic 400 clamp(18px,1.8vw,21px)/1.4 var(--serif);color:var(--ink-soft);transition:opacity .5s,visibility .5s}
+.cycle[data-s="open"] .sn.c,.cycle[data-s="closed"] .sn.o{opacity:0;visibility:hidden}
 .lg li{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:13px 0;border-top:1px solid var(--rule)}
 .lg li:last-child{border-bottom:1px solid var(--rule)}
 .lg .n{font:700 15px/1.5 var(--display);color:var(--orange)}
@@ -188,9 +201,9 @@ section{padding-block:clamp(48px,6vw,92px)}
 .venn svg{width:100%;height:auto;display:block;overflow:visible}
 .venn .c{mix-blend-mode:multiply;opacity:.9;cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform 1.3s cubic-bezier(.3,1.1,.4,1),opacity .4s;transform:translate(calc(var(--ox)*var(--sp,0)*1px),calc(var(--oy)*var(--sp,0)*1px))}
 .venn .c.b{fill:var(--blue)}.venn .c.m{fill:var(--mid)}.venn .c.o{fill:var(--orange)}
-.venn[data-pick] .c{opacity:.45}
+.venn[data-pick] .c{opacity:.78}
 .venn[data-pick="bog"] .c.b,.venn[data-pick="drug"] .c.m,.venn[data-pick="druge"] .c.o{opacity:.95}
-.venn text{font:700 21px var(--display);fill:var(--ivory);text-anchor:middle;pointer-events:none;letter-spacing:-.02em}
+.venn text{font:700 21px var(--display);fill:var(--ivory);text-anchor:middle;dominant-baseline:central;pointer-events:none;letter-spacing:-.02em;paint-order:stroke;stroke:rgba(6,37,65,.4);stroke-width:3px;stroke-linejoin:round}
 .venn .ctr{fill:var(--ochre)}
 .panel{min-height:21em}
 .panel h3{font-size:clamp(26px,3vw,38px);line-height:1.1}
@@ -354,12 +367,11 @@ footer .cr{max-width:62em}
           <small data-en="From the prayer Jesus taught: “on earth as it is in heaven” (Matthew 6:10, ESV)">Iz molitve, ki nas jo je naučil Jezus: »kakor v nebesih tako na zemlji« (Matej 6,10)</small>
         </figure>
         <p class="by" data-en="Written by Jordan Shirkman, President of Križišče.">Zapisal Jordan Shirkman, predsednik Križišča.</p>
-        <div class="ctas">
-          <a class="btn warm" href="#krog" data-en="Read the vision">Preberite vizijo</a>
-          <a class="btn ghost" href="#odziv" data-en="Skip to the response">Takoj k odzivu</a>
-        </div>
       </div>
-      <div class="kz-stage" id="heroStage" aria-hidden="true"><svg viewBox="-260 -250 520 500" focusable="false"><g id="heroMark"></g></svg></div>
+      <figure class="hv" id="hv">
+        <svg viewBox="0 0 480 440" id="hvSvg" role="img" aria-label="Majhna skupina ljudi okoli mize; od nje se povezave razraščajo k novim skupinam po vsej deželi." data-en-aria="A small group of people around a table; connections grow from it to new groups across the land."></svg>
+        <figcaption data-en="From one table to many.">Od ene mize do mnogih.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -370,22 +382,22 @@ footer .cr{max-width:62em}
     <div class="wrap">
       <div class="head rv">
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Does this sound familiar?">Vam je to znano?</span></span>
-        <h2 data-en="A circle many of us know, <em>and a way out of it.</em>">Krog, ki ga mnogi poznamo, <em>in pot iz njega.</em></h2>
+        <h2 data-en="A cycle many of us know, <em>and a way out of it.</em>">Cikel, ki ga mnogi poznamo, <em>in pot iz njega.</em></h2>
         <p data-en="I have lived in Slovenia for more than ten years. I do not write as a judge of Slovene culture but as a guest and neighbour who pays attention and recognises much of this in myself too. Here are five feelings I hear again and again. Perhaps you know them too.">V Sloveniji živim več kot deset let. Ne pišem kot sodnik slovenske kulture, ampak kot gost in sosed, ki opazuje in se v marsičem prepozna tudi sam. Spodaj je pet občutkov, ki jih slišim znova in znova. Morda jih poznate tudi vi.</p>
       </div>
       <div class="cycle rv" id="cycle" data-s="closed">
         <div>
           <div class="tabs" role="group" aria-label="Pogled" data-en-aria="View">
-            <button type="button" data-s="closed" aria-pressed="true" data-en="A circle that closes">Krog, ki se zapira</button>
+            <button type="button" data-s="closed" aria-pressed="true" data-en="A cycle that deepens">Cikel, ki se stopnjuje</button>
             <button type="button" data-s="open" aria-pressed="false" data-en="A path that opens">Pot, ki se odpira</button>
           </div>
           <div class="legs" aria-live="polite">
             <ol class="lg c" id="lgC">
-              <li data-i="0"><span class="n">1</span><div><b data-en="“What will the neighbours say?”">»Kaj bodo rekli sosedje?«</b><span data-en="Before we take a step, we hear the opinion of everyone who might be watching.">Preden naredimo korak, že slišimo mnenje vseh, ki bi nas lahko opazovali.</span></div></li>
+              <li data-i="0"><span class="n">1</span><div><b data-en="“But what will the neighbours say?”">»Kaj bodo pa sosedje rekli?«</b><span data-en="Before we take a step, we hear the opinion of everyone who might be watching.">Preden naredimo korak, že slišimo mnenje vseh, ki bi nas lahko opazovali.</span></div></li>
               <li data-i="1"><span class="n">2</span><div><b data-en="“I am not enough.”">»Nisem dovolj.«</b><span data-en="When we mostly notice what is wrong, it is hard to believe there is anything good in us.">Ko opazimo predvsem, kaj ni prav, težko verjamemo, da je v nas karkoli dobrega.</span></div></li>
               <li data-i="2"><span class="n">3</span><div><b data-en="“I cannot change anything anyway.”">»Saj ne morem ničesar spremeniti.«</b><span data-en="If we do not believe a step will matter, we slowly stop taking steps.">Če ne verjamemo, da bo korak kaj spremenil, počasi nehamo hoditi.</span></div></li>
               <li data-i="3"><span class="n">4</span><div><b data-en="“I am on my own.”">»Nimam nikogar ob sebi.«</b><span data-en="We rarely see people who walk with Jesus, and when we do, it is often one hour a week.">Ljudi, ki hodijo z Jezusom, vidimo redko, pogosto le eno uro na teden.</span></div></li>
-              <li data-i="4"><span class="n">5</span><div><b data-en="“I have never seen how it could be different.”">»Nimam zgleda, kako bi bilo drugače.«</b><span data-en="Without examples it is hard to imagine another way, and so the circle closes again.">Brez zgledov si težko predstavljamo drugačno pot, zato se krog znova sklene.</span></div></li>
+              <li data-i="4"><span class="n">5</span><div><b data-en="“I have never seen how it could be different.”">»Nimam zgleda, kako bi bilo drugače.«</b><span data-en="Without examples it is hard to imagine another way, so the cycle starts again, a little heavier.">Brez zgledov si težko predstavljamo drugačno pot, zato se cikel začne znova, malo težji.</span></div></li>
             </ol>
             <ol class="lg o" id="lgO" aria-hidden="true">
               <li data-i="0"><span class="n">1</span><div><b data-en="Grace">Milost</b><span data-en="We are loved before we do anything. Shame does not get the last word.">Ljubljeni smo, še preden karkoli naredimo. Sram nima zadnje besede.</span></div></li>
@@ -393,9 +405,11 @@ footer .cr{max-width:62em}
               <li data-i="2"><span class="n">3</span><div><b data-en="Purpose">Namen</b><span data-en="We have something to give. Small steps matter, and we are allowed to take them.">Imamo kaj dati. Majhni koraki štejejo in smemo jih narediti.</span></div></li>
               <li data-i="3"><span class="n">4</span><div><b data-en="Community">Skupnost</b><span data-en="We have people beside us who do not give up on us and do not let us walk alone.">Ob sebi imamo ljudi, ki nas ne obsojajo in nas ne puščajo v samoti.</span></div></li>
             </ol>
+            <p class="sn c" data-en="Each time around, the cycle tightens: the feelings feed one another, and there is less and less room for another way.">Z vsakim obhodom se cikel stisne: občutki se krepijo drug drugega in prostora za drugačno pot je vse manj.</p>
+            <p class="sn o" aria-hidden="true" data-en="The path does not lead back into the cycle. It leads forward, and upward.">Pot ne vodi nazaj v cikel. Vodi naprej in navzgor.</p>
           </div>
         </div>
-        <div class="cyc-svg" id="cycSvg" role="img" aria-label="Pet občutkov tvori sklenjen krog. Ko se krog odpre, iz njega vodi pot prek milosti, identitete, namena in skupnosti." data-en-aria="Five feelings form a closed circle. When the circle opens, a path leads out of it through grace, identity, purpose and community."></div>
+        <div class="cyc-svg" id="cycSvg" role="img" aria-label="Pet občutkov tvori cikel, ki se stiska navznoter. Ko se odpre, iz njega vodi pot prek milosti, identitete, namena in skupnosti." data-en-aria="Five feelings form a cycle that tightens inward. When it opens, a path leads out through grace, identity, purpose and community."></div>
       </div>
       <p class="cyc-note rv" data-en="Change does not begin with trying harder. It begins with grace, and with people who show us what it looks like.">Sprememba se ne začne z več truda. Začne se z milostjo in z ljudmi, ki nam pokažejo, kako izgleda.</p>
       <figure class="vq rv"><p class="lead" data-en="Jesus noticed the same">Jezus je opazil isto</p><blockquote><p data-en="“When he saw the crowds, he had compassion for them, because they were harassed and helpless, like sheep without a shepherd.”">»Ko je zagledal množice, so se mu zasmilile, ker so bile izmučene in razkropljene kakor ovce, ki nimajo pastirja.«</p></blockquote><figcaption data-en="Matthew 9:36 (ESV)">Matej 9,36</figcaption></figure>
@@ -472,14 +486,12 @@ footer .cr{max-width:62em}
       </div>
       <div class="three rv" id="three">
         <div class="venn" id="venn" data-pick="">
-          <svg viewBox="0 0 420 390" role="img" aria-label="Trije prekrivajoči se krogi: Z Bogom, Drug z drugim, Za druge." data-en-aria="Three overlapping circles: With God, With each other, For others.">
-            <g class="c b" data-k="bog" style="--ox:0;--oy:-70"><circle cx="210" cy="125" r="108" fill="inherit"/></g>
-            <g class="c m" data-k="drug" style="--ox:-70;--oy:50"><circle cx="140" cy="250" r="108" fill="inherit"/></g>
-            <g class="c o" data-k="druge" style="--ox:70;--oy:50"><circle cx="280" cy="250" r="108" fill="inherit"/></g>
-            <text x="210" y="92" id="vt1">Z Bogom</text>
-            <text x="108" y="288" id="vt2">Drug z drugim</text>
-            <text x="312" y="288" id="vt3">Za druge</text>
-            <g transform="translate(210 205) scale(.34) rotate(180)"><path class="ctr" id="vctr"/></g>
+          <svg viewBox="0 0 460 420" role="img" aria-label="Trije prekrivajoči se krogi: Z Bogom, Drug z drugim, Za druge." data-en-aria="Three overlapping circles: With God, With each other, For others.">
+            <g class="c b" data-k="bog" style="--ox:0;--oy:-70"><circle cx="230" cy="125" r="112" fill="inherit"/></g>
+            <g class="c m" data-k="drug" style="--ox:-70;--oy:50"><circle cx="150" cy="262" r="112" fill="inherit"/></g>
+            <g class="c o" data-k="druge" style="--ox:70;--oy:50"><circle cx="310" cy="262" r="112" fill="inherit"/></g>
+            <text id="vt1"></text><text id="vt2"></text><text id="vt3"></text>
+            <g transform="translate(230 216) scale(.34)"><path class="ctr" id="vctr"/></g>
           </svg>
         </div>
         <div>
@@ -641,39 +653,53 @@ function once(el,fn,th){ if(!('IntersectionObserver' in window)||RM){fn();return
 /* ---------- header ---------- */
 var top=$('#top'); function sc(){top.classList.toggle('scrolled',scrollY>10)} addEventListener('scroll',sc,{passive:true}); sc();
 
-/* ---------- section breaks + hero mark ---------- */
+/* ---------- section breaks ---------- */
 if(window.KZ&&KZ.breaks) KZ.breaks();
+
+/* ---------- hero: from one table to many ---------- */
 (function(){
-  var g=$('#heroMark'); if(!window.KZ||!g) return;
-  g.innerHTML=KZ.svg({}).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-  var tris=$$('.kz-t',g);
-  tris.forEach(function(t){t.style.setProperty('--g',RM?0:1)});
-  requestAnimationFrame(function(){requestAnimationFrame(function(){tris.forEach(function(t){t.style.setProperty('--g',0)})})});
+  var svg=$('#hvSvg'); if(!svg||!window.KZ) return;
+  var COL=KZ.tris.map(function(t){return t.color});
+  function ring(cx,cy,n,r,sc,b,off){ var h='<g class="tb" style="--b:'+b+'s"><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.42).toFixed(1)+'" fill="#F1E7D3" stroke="#062541" stroke-width="1.6"/></g>';
+    for(var k=0;k<n;k++){ var a=-90+k*360/n+(off||0), t=a*Math.PI/180, x=cx+r*Math.cos(t), y=cy+r*Math.sin(t), dx=Math.cos(t)*34, dy=Math.sin(t)*34;
+      h+='<g class="sh" style="--i:'+k+';--b:'+b+'s;--dx:'+dx.toFixed(0)+'px;--dy:'+dy.toFixed(0)+'px"><path d="'+KZ.runner+'" fill="'+COL[k%COL.length]+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a+270)+') scale('+sc+')"/></g>'; }
+    return h; }
+  var C0=[210,215], SAT=[[70,100,3,.17],[385,95,4,.19],[410,320,3,.17],[110,370,4,.19]], FAR=[[455,200],[28,235],[260,420],[250,22],[440,410]];
+  var h='';
+  SAT.forEach(function(c,i){ var dx=c[0]-C0[0], dy=c[1]-C0[1], l=Math.hypot(dx,dy), mx=(C0[0]+c[0])/2-dy*.12, my=(C0[1]+c[1])/2+dx*.12;
+    h+='<path class="ln" style="--l:'+Math.ceil(l*1.2)+';--b:'+(1.6+i*.5).toFixed(1)+'s" d="M'+C0[0]+' '+C0[1]+' Q'+mx.toFixed(0)+' '+my.toFixed(0)+' '+c[0]+' '+c[1]+'"/>'; });
+  h+=ring(C0[0],C0[1],5,66,.33,0,0);
+  SAT.forEach(function(c,i){ h+=ring(c[0],c[1],c[2],36,c[3],(2.2+i*.5).toFixed(1),i*40); });
+  FAR.forEach(function(f,i){ h+='<circle class="far" style="--b:'+(4.6+i*.25).toFixed(2)+'s" cx="'+f[0]+'" cy="'+f[1]+'" r="5"/>'; });
+  svg.innerHTML=h;
+  var fig=$('#hv'); if(RM) fig.classList.add('go'); else requestAnimationFrame(function(){requestAnimationFrame(function(){fig.classList.add('go')})});
 })();
 
-/* ---------- 2. cycle ---------- */
+/* ---------- 2. cycle that deepens, and the path out ---------- */
 (function(){
-  var host=$('#cycSvg'), box=$('#cycle'); var cx=175,cy=190,R=128, ang=[36,108,180,252,324];
-  function P(a,r){var t=a*Math.PI/180;return [cx+(r||R)*Math.cos(t),cy+(r||R)*Math.sin(t)]}
+  var host=$('#cycSvg'), box=$('#cycle');
+  var cx=175,cy=190,R0=135,TT=2.6*2*Math.PI,K=(R0-22)/TT,A0=36*Math.PI/180,T4=4*72*Math.PI/180;
+  function pt(t){var r=R0-K*t,a=A0+t;return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:r,a:a}}
+  function seg(t1,t2){var n=Math.max(8,Math.round((t2-t1)/.1)),d='';for(var i=0;i<=n;i++){var q=pt(t1+(t2-t1)*i/n);d+=(i?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1)}return d}
+  function chev(t,k,cls){var q=pt(t),deg=q.a*180/Math.PI+90+Math.atan(K/q.r)*180/Math.PI,sc=Math.max(.6,q.r/R0);return '<path class="chev'+(cls||'')+'" style="--k:'+k+'" transform="translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+deg.toFixed(1)+') scale('+sc.toFixed(2)+')" d="M-7 -7 L7 0 L-7 7 Z"/>'}
   var s='<svg viewBox="0 0 640 380" aria-hidden="true" focusable="false">';
-  for(var i=0;i<5;i++){
-    var a1=ang[i], a2=i===4?ang[0]+360:ang[i+1], p1=P(a1), p2=P(a2), gap=i===4;
-    s+='<path class="arc'+(gap?' gap':'')+'" pathLength="1" style="--k:'+i+'" d="M'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' A'+R+' '+R+' 0 0 1 '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+'"/>';
-    var m=(a1+a2)/2, pm=P(m);
-    s+='<path class="chev'+(gap?' gap':'')+'" style="--k:'+i+'" transform="translate('+pm[0].toFixed(1)+' '+pm[1].toFixed(1)+') rotate('+(m+90)+')" d="M-7 -7 L7 0 L-7 7 Z"/>';
-  }
-  var p4=P(ang[4]);
-  var ex='M'+p4[0].toFixed(1)+' '+p4[1].toFixed(1)+' C 360 70, 400 190, 470 140 S 560 40, 612 52';
+  s+='<path class="arc" pathLength="1" style="--dl:0s;--du:1.8s" d="'+seg(0,T4)+'"/>';
+  s+='<path class="arc gap worse" pathLength="1" style="--dl:1.8s;--du:2.4s" d="'+seg(T4,TT)+'"/>';
+  for(var i=0;i<4;i++) s+=chev((i+.5)*72*Math.PI/180,i);
+  for(var g=0;g<4;g++) s+=chev(T4+(g+.6)*1.05,5+g,' gap');
+  var e=pt(TT); s+='<circle class="pit gap" cx="'+e.x.toFixed(1)+'" cy="'+e.y.toFixed(1)+'" r="7"/>';
+  var p4=pt(T4);
+  var ex='M'+p4.x.toFixed(1)+' '+p4.y.toFixed(1)+' C 330 130, 380 160, 440 105 S 540 50, 612 34';
   s+='<path class="exit" id="exitP" d="'+ex+'"/><g id="stones"></g>';
-  for(var j=0;j<5;j++){var q=P(ang[j]);s+='<g class="nd" data-i="'+j+'"><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="22"/><text x="'+q[0].toFixed(1)+'" y="'+(q[1]+1).toFixed(1)+'">'+(j+1)+'</text></g>'}
+  for(var j=0;j<5;j++){var q=pt(j*72*Math.PI/180);s+='<g class="nd" data-i="'+j+'"><circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="21"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+1).toFixed(1)+'">'+(j+1)+'</text></g>'}
   s+='</svg>'; host.innerHTML=s;
   var ep=$('#exitP'), L=ep.getTotalLength(); ep.style.setProperty('--len',Math.ceil(L));
-  var st='';[.2,.46,.72,.97].forEach(function(f,k){var pt=ep.getPointAtLength(L*f);st+='<g class="st" style="--k:'+k+'" data-i="'+k+'"><circle cx="'+pt.x.toFixed(1)+'" cy="'+pt.y.toFixed(1)+'" r="'+(k===3?24:20)+'"/><text x="'+pt.x.toFixed(1)+'" y="'+(pt.y+1).toFixed(1)+'">'+(k+1)+'</text></g>'});
+  var st='';[.22,.48,.74,.97].forEach(function(f,k){var q=ep.getPointAtLength(L*f);st+='<g class="st" style="--k:'+k+'" data-i="'+k+'"><circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="'+(k===3?24:20)+'"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+1).toFixed(1)+'">'+(k+1)+'</text></g>'});
   $('#stones').innerHTML=st;
   var picked=false;
   function set(v){box.dataset.s=v;$$('.tabs button',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===v)});$('#lgC').setAttribute('aria-hidden',v==='open');$('#lgO').setAttribute('aria-hidden',v!=='open')}
   $$('.tabs button',box).forEach(function(b){b.addEventListener('click',function(){picked=true;set(b.dataset.s)})});
-  once(box,function(){ host.classList.add('in'); if(!RM) setTimeout(function(){ if(!picked) set('open') },4600) },.35);
+  once(box,function(){ host.classList.add('in'); if(!RM) setTimeout(function(){ if(!picked) set('open') },6800) },.35);
   if(RM) host.classList.add('in');
   function hi(sel,i,on){ $$(sel,host).forEach(function(n){ if(+n.dataset.i===i) n.classList.toggle('hi',on) }) }
   $$('.lg li').forEach(function(li){ var o=li.parentNode.id==='lgO', sel=o?'.st':'.nd', i=+li.dataset.i;
@@ -717,10 +743,12 @@ if(window.KZ&&KZ.breaks) KZ.breaks();
     druge:{t:['Za druge','For others'],d:['Smo poslani. Ljubimo, molimo, skrbimo in pripovedujemo, da lahko drugi srečajo Jezusa, tam kjer se življenje že dogaja.','We are sent. We love, pray, care and share so that others can meet Jesus, right where life is already happening.'],
       i:[['Molitev za sosede in sodelavce po imenih.','Praying for neighbours and colleagues by name.'],['Kava z nekom, ki ga poznamo, in pozorno poslušanje.','Coffee with someone we know, and careful listening.'],['Praktična pomoč družini v stiski.','Practical help for a family in need.'],['Prazen stol za mizo, ki ga lahko vsak zasede.','An empty chair at the table that anyone can take.']]}
   };
+  var LAB={bog:[['Z Bogom'],['With God']],drug:[['Drug z','drugim'],['With each','other']],druge:[['Za druge'],['For others']]};
+  function lab(id,lines,x,y){var t=$(id);t.setAttribute('text-anchor','middle');var h='';lines.forEach(function(w,i){h+='<tspan x="'+x+'" y="'+(y+(i-(lines.length-1)/2)*24)+'">'+w+'</tspan>'});t.innerHTML=h}
   var order=['bog','drug','druge'], cur='bog', venn=$('#venn');
   $('#vctr').setAttribute('d',KZ.runner);
   function render(){ var D=DATA[cur], l=lang==='en'?1:0, h='<h3>'+D.t[l]+'</h3><p class="def">'+D.d[l]+'</p><h4>'+T('Kako to izgleda','What it looks like')+'</h4><ul>'; D.i.forEach(function(x){h+='<li>'+x[l]+'</li>'}); $('#vpanel').innerHTML=h+'</ul>';
-    $('#vt1').textContent=DATA.bog.t[l];$('#vt2').textContent=DATA.drug.t[l];$('#vt3').textContent=DATA.druge.t[l];
+    lab('#vt1',LAB.bog[l],230,98);lab('#vt2',LAB.drug[l],118,300);lab('#vt3',LAB.druge[l],342,300);
     $$('#vtabs button').forEach(function(b){b.textContent=DATA[b.dataset.k].t[l];b.setAttribute('aria-pressed',b.dataset.k===cur)}); venn.dataset.pick=cur; }
   function set(k){cur=k;render()}
   $$('#vtabs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.k)})});
