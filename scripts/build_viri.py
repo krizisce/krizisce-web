@@ -222,7 +222,7 @@ def finder(L):
         for movement in MOVES
     ]
     return f"""<section class="hero" aria-labelledby="finder-title">
-  <div class="wrap">
+  <div class="wrap"><div class="hero-panel">
     <div class="finder">
       <span class="label">{esc(L['label'])}</span>
       <h1 id="finder-title">{esc(L['finder_question'])}</h1>
@@ -231,7 +231,7 @@ def finder(L):
       <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
     </div>
     <div class="dg">{index_diagram(L)}</div>
-  </div>
+  </div></div>
 </section>"""
 
 CSS = """
@@ -241,16 +241,24 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 .hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.hero-panel{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
+  gap:24px clamp(24px,4vw,64px);align-items:center;
+  border-radius:20px;background:var(--navy);color:var(--ivory);
+}
 .hero .dg{display:grid;place-items:center;aspect-ratio:1}
 /* Both viewBoxes are centered on the circular hub. */
 .hero .pathway-art{width:79%;transform:translateY(-3.2%)}
 @media(max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
+  .hero-panel{grid-template-columns:1fr}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
   .hero .pathway-art{width:100%}
 }
-.finder{padding:clamp(22px,3vw,40px);border-radius:20px;background:var(--navy);color:var(--ivory)}
+@media(max-width:440px){
+  /* Give the artwork's outline room without reducing the diagram's grid width. */
+  .hero-panel{margin-inline:-12px;padding-inline:12px}
+}
+.finder{padding:clamp(22px,3vw,40px)}
 .finder .label{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .finder h1{font-size:clamp(30px,3.8vw,52px);line-height:1.06;letter-spacing:-.045em;font-weight:800;margin:10px 0 0;text-wrap:pretty}
 .finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
@@ -258,11 +266,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
 .finder-choices a{
   display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
-  font-weight:600;line-height:1.35;text-decoration:none;text-underline-offset:4px;
+  font-weight:600;line-height:1.35;text-decoration:none;
 }
-.finder-choices a:hover span{text-decoration:underline}
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;text-underline-offset:4px}
+.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;text-decoration:none}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pathway{display:block;width:100%;height:auto}
