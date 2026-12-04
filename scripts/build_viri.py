@@ -3,6 +3,7 @@
 Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
 import json, math, html, pathlib
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "content/tools.json", encoding="utf-8"))
@@ -69,6 +70,25 @@ def diagram(L):
          '<text class="ct" x="%d" y="%d" text-anchor="middle">%s</text>' % (CX, CY + 62, esc(L["center"][1]))]
     return ('<svg class="pathway" viewBox="0 0 640 640" role="group" aria-label="%s" xmlns="http://www.w3.org/2000/svg"><defs>%s</defs>%s%s</svg>'
             % (esc(L["diagram_label"]), "".join(defs), "".join(parts), "".join(c)))
+
+def english_index_diagram():
+    namespace = "http://www.w3.org/2000/svg"
+    tags = {"svg": namespace}
+    ET.register_namespace("", namespace)
+    svg = ET.parse(ROOT / "content/pathway-en.svg").getroot()
+    svg.set("class", "pathway pathway-art")
+    svg.set("role", "group")
+    svg.set("aria-label", "The Disciple-Making Pathway: five movements")
+    artwork = svg.find("svg:g", tags)
+    artwork.set("aria-hidden", "true")
+    artwork.set("pointer-events", "none")
+    for movement in MOVES:
+        shape = artwork.find(f".//svg:path[@id='pathway-{movement}']", tags)
+        link = ET.SubElement(svg, f"{{{namespace}}}a", {
+            "href": f"#{movement}", "aria-label": EN["mv"][movement],
+        })
+        ET.SubElement(link, f"{{{namespace}}}path", {"d": shape.attrib["d"], "fill": "transparent"})
+    return ET.tostring(svg, encoding="unicode")
 
 # ---------- copy ----------
 SL = dict(
@@ -183,7 +203,15 @@ footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{dis
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}
 """
 
+ART_CSS = """
+.pathway-art a:hover path{fill:rgba(255,255,255,.12)}
+.pathway-art a:focus-visible path{stroke:var(--ivory);stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px var(--navy))}
+"""
+
 def page(L):
+    english = L["lang"] == "en"
+    art = english_index_diagram() if english else diagram(L)
+    css = CSS + ART_CSS if english else CSS
     sw = ('<nav class="lang" aria-label="Jezik / Language"><a href="/viri/" lang="sl" hreflang="sl"%s>SL</a><a href="/viri/en/" lang="en" hreflang="en"%s>EN</a></nav>'
           % (' aria-current="page"' if L["lang"] == "sl" else "", ' aria-current="page"' if L["lang"] == "en" else ""))
     return f"""<!doctype html>
@@ -202,7 +230,7 @@ def page(L):
 <link rel="alternate" hreflang="sl" href="https://krizisce.com/viri/"><link rel="alternate" hreflang="en" href="https://krizisce.com/viri/en/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
-<style>{CSS}</style>
+<style>{css}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -217,7 +245,7 @@ def page(L):
       <p class="lead">{esc(L['lead'])}</p>
       <p class="lead2">{esc(L['lead2'])}</p>
     </div>
-    <div class="dg">{diagram(L)}</div>
+    <div class="dg">{art}</div>
   </div></section>
 {sections(L)}
 </main>
