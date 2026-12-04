@@ -263,23 +263,24 @@ section{padding-block:clamp(48px,6vw,92px)}
 .steps3 q{display:block;margin-top:12px;font:italic 400 18px/1.35 var(--serif);color:var(--ochre);quotes:"»" "«"}
 .steps3 q+small{display:block;margin-top:4px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
 html[lang=en] .steps3 q{quotes:"\201C" "\201D"}
+.open4,.inv{--tx:var(--ink-soft);--ln:var(--navy);--ac:var(--orange);--rf:var(--mid)}
+.dark .open4,.dark .inv{--tx:rgba(249,243,231,.84);--ln:var(--rule-d);--ac:var(--ochre);--rf:var(--sky)}
 .open4{margin-top:clamp(40px,5vw,72px)}
-.open4 h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
-.open4 .in{margin-top:12px;max-width:38em;color:rgba(249,243,231,.84);font-size:18px}
-.open4 ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:22px;border-top:1px solid var(--rule-d)}
+.open4 h3,.inv h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
+.open4 .in,.inv .in{margin-top:12px;max-width:38em;color:var(--tx);font-size:18px}
+.open4 ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:22px;border-top:1px solid var(--ln)}
 .open4 li{padding:16px 0 4px}
-.open4 li b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;color:var(--ochre)}
-.open4 li p{margin-top:8px;color:rgba(249,243,231,.82);font-size:16px;line-height:1.5}
+.open4 li b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;color:var(--ac)}
+.open4 li p{margin-top:8px;color:var(--tx);font-size:16px;line-height:1.5}
 @media (max-width:1000px){.open4 ul{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.open4 ul{grid-template-columns:1fr}}
-.inv{margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-d)}
-.inv h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
-.inv .in{margin-top:12px;max-width:38em;color:rgba(249,243,231,.84);font-size:18px}
-.inv ol{margin:22px 0 28px;border-top:1px solid var(--rule-d)}
-.inv li{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--rule-d);align-items:baseline}
-.inv .n{font:700 15px/1.5 var(--display);color:var(--ochre)}
+.inv{margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--ln)}
+.inv ol{margin:22px 0 28px;border-top:1px solid var(--ln)}
+.inv li{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.inv .n{font:700 15px/1.5 var(--display);color:var(--ac)}
 .inv b{display:block;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
-.inv small{display:block;margin-top:4px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+.inv li p{margin-top:8px;max-width:40em;color:var(--tx);font-size:17px;line-height:1.5}
+.inv small{display:block;margin-top:6px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rf)}
 .mosaicd{margin-top:clamp(36px,4.5vw,60px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-d)}
 .mosaicd h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
 .mosaicd p{color:rgba(249,243,231,.82)}
@@ -438,7 +439,7 @@ footer .cr{max-width:62em}
           <blockquote><p data-en="Two young fish are swimming along when an older fish passes the other way and nods: “Morning, boys. How’s the water?” The young fish swim on. After a while one looks at the other and asks: “What is water?”">Dve mladi ribi plavata mimo starejše, ki jima pokima: »Dobro jutro, fanta! Kakšna je voda danes?« Mladi ribi plavata naprej. Čez nekaj časa se ena ozre k drugi in vpraša: »Kaj sploh je voda?«</p></blockquote>
           <figcaption data-en="A well-known parable, from David Foster Wallace’s speech “This Is Water”.">Znana prispodoba iz govora Davida Fosterja Wallacea »This Is Water«.</figcaption>
         </figure>
-        <p data-en="As an outsider who has lived here for over a decade, I have been surprised by how much shame dynamics shape everyday life. These are my own observations, not a verdict on Slovenes, and I recognize much of this in myself too. Generally speaking, Slovenes are hard-working, family-oriented, and honest people. But it seems to me that many of us are swimming in a broadly shame-based, low-agency culture.">Kot tujec, ki tu živi že več kot desetletje, sem bil presenečen, koliko sramu oblikuje vsakdanje življenje. To so moja lastna opažanja, ne sodba o Slovencih, in marsikaj od tega prepoznam tudi v sebi. Na splošno so Slovenci delavni, družinsko usmerjeni in pošteni ljudje. Zdi pa se mi, da mnogi od nas plavamo v kulturi, ki jo v veliki meri določata sram in občutek nemoči.</p>
+        <p data-en="In our modern world, many of us are swimming in a broadly shame-based, low-agency culture, in Slovenia especially. A number of these things ring true to me, as I have talked them over with the people around me, both those who follow Jesus and those who are far from God.">V sodobnem svetu mnogi plavamo v kulturi, ki jo v veliki meri določata sram in občutek nemoči, v Sloveniji še posebej. Marsikaj od tega se mi zdi res, kot kažejo pogovori z ljudmi okoli mene, tako s tistimi, ki sledijo Jezusu, kot s tistimi, ki so daleč od Boga.</p>
       </div>
       <div class="cycle rv" id="cycle" data-s="closed">
         <div class="cyc-side">
@@ -473,22 +474,84 @@ footer .cr{max-width:62em}
       <div class="why rv">
         <h3 class="wl" data-en="What I notice keeping people from Jesus">Kaj opažam, da ljudi oddaljuje od Jezusa</h3>
         <ul>
-          <li><b data-en="Grace seems unreceivable">Milost se zdi nesprejemljiva</b><p data-en="This heavy weight of shame makes grace seem unreceivable.">Zaradi tega težkega bremena sramu se zdi milost nesprejemljiva.</p></li>
-          <li><b data-en="How do you trust a God you can’t see?">Kako zaupati Bogu, ki ga ne vidimo?</b><p data-en="If you don’t trust yourself because you’ve been shamed and you don’t trust others because they’ve criticized you, how can you trust a God you can’t see?">Če sebi ne zaupate, ker so vas osramotili, in drugim ne zaupate, ker so vas kritizirali, kako naj zaupate Bogu, ki ga ne vidite?</p></li>
-          <li><b data-en="Faith doesn’t affect life">Vera ne vpliva na življenje</b><p data-en="Most people have seen a Sunday-morning faith. Few have seen a Monday-morning faith where Jesus makes a difference for who we are and how we live.">Večina ljudi je videla nedeljsko vero. Redki so videli ponedeljkovo vero, kjer Jezus spreminja, kdo smo in kako živimo.</p></li>
-          <li><b data-en="We speak a foreign language">Govorimo tuj jezik</b><p data-en="The world does not understand our message because it doesn’t understand our language. We have become masters of Morse Code.">Svet ne razume našega sporočila, ker ne razume našega jezika. Postali smo mojstri morsejeve abecede.</p></li>
+          <li><b data-en="Grace doesn’t seem like good news">Milost se ne zdi dobra novica</b><p data-en="Grace doesn’t seem like good news if you don’t believe it is actually for you.">Milost se ne zdi dobra novica, če ne verjamete, da je res za vas.</p></li>
+          <li><b data-en="Faith doesn’t affect life">Vera ne vpliva na življenje</b><p data-en="People don’t understand what God has to do with everyday life.">Ljudje ne razumejo, kaj ima Bog opraviti z vsakdanjim življenjem.</p></li>
+          <li><b data-en="Experiences more than truth">Izkušnje bolj kot resnica</b><p data-en="People focus on experiences more than on truth.">Ljudje se bolj osredotočajo na izkušnje kot na resnico.</p></li>
+          <li><b data-en="Relationships more than events">Odnosi bolj kot dogodki</b><p data-en="People focus on relationships more than on events.">Ljudje se bolj osredotočajo na odnose kot na dogodke.</p></li>
         </ul>
-        <p class="sum" data-en="If this is the cycle that we’re trapped in, how do we escape? As always, Jesus and his body are our only hope.">Če smo ujeti v ta cikel, kako ubežimo? Kot vedno sta naše edino upanje Jezus in njegovo telo.</p>
+        <p class="sum" data-en="In a world shaped by experiences instead of truth, trying to help people who are separated from God (a God they don’t even believe exists because of their sin) doesn’t make sense to them. We have to start somewhere different.">V svetu, ki ga oblikujejo izkušnje namesto resnice, se ljudem, ki so ločeni od Boga (Boga, v katerega zaradi svojega greha sploh ne verjamejo, da obstaja), prizadevanje, da bi jim pomagali, ne zdi smiselno. Začeti moramo drugje.</p>
+        <p class="sum q" data-en="How do we connect with people who are far from God, and help them experience Jesus in light of this culture?">Kako se povezati z ljudmi, ki so daleč od Boga, in jim v luči te kulture pomagati doživeti Jezusa?</p>
       </div>
       <p class="cyc-note rv" data-en="Our greatest opportunities are where the most bitter fruits are being consumed.">Naše največje priložnosti so tam, kjer se uživajo najbolj grenki sadovi.</p>
       <figure class="vq sent rv"><p class="lead" data-en="While Jesus was speaking to a crowd in the Middle East, the feeling of being harassed and helpless certainly feels true in our world today.">Jezus je govoril množici na Bližnjem vzhodu, a občutek, da smo izmučeni in razkropljeni, se v našem svetu danes zagotovo zdi resničen.</p><blockquote><p data-en="“When he saw the crowds, he had compassion for them, because they were harassed and helpless, like sheep without a shepherd.”">»Ko je zagledal množice, so se mu zasmilile, ker so bile izmučene in razkropljene kakor ovce, ki nimajo pastirja.«</p></blockquote><figcaption data-en="Matthew 9:36 (ESV)">Matej 9,36</figcaption></figure>
+
+      <div class="inv rv">
+        <h3 data-en="The invitations are Jesus’ invitations">Povabila so Jezusova povabila</h3>
+        <p class="in" data-en="We do not invent them. We pass them on, one person to the next.">Ne izmišljamo si jih. Podajamo jih naprej, od osebe do osebe.</p>
+        <ol>
+          <li><span class="n">1</span><div><b data-en="Come and see">»Pridita in bosta videla.«</b><p data-en="Journey with others who are walking with Jesus, and see how it makes a difference in their lives.">Pridružite se ljudem, ki hodijo z Jezusom, in poglejte, kakšno razliko to naredi v njihovem življenju.</p><small data-en="John 1:39 (ESV): “Come and you will see.”">Jn 1,39</small></div></li>
+          <li><span class="n">2</span><div><b data-en="Follow me">»Hodíta za menoj«</b><p data-en="Begin putting into practice the things Jesus did, like praying and being with other people who are walking with him.">Začnite uresničevati to, kar je delal Jezus: molite in bodite z drugimi, ki hodijo z njim.</p><small data-en="Matthew 4:19 (ESV): “Follow me”">Mt 4,19</small></div></li>
+          <li><span class="n">3</span><div><b data-en="Repent and believe">»Spreobrnite se in verujte evangeliju!«</b><p data-en="You discover the truth of Jesus for yourself and see that he is the way. You begin to do what he does. The truth of who he is brings order to the chaos around us and within us.">Za Jezusovo resnico se prepričate sami in vidite, da je on pot. Začnete delati to, kar dela on. Resnica o tem, kdo je, prinaša red v kaos okoli nas in v nas.</p><small data-en="Mark 1:15 (ESV): “repent and believe in the gospel”">Mr 1,15</small></div></li>
+          <li><span class="n">4</span><div><b data-en="I will make you fishers of men">»naredil vaju bom za ribiča ljudi«</b><p data-en="The abundant life Jesus offers is journeying with him to bring the hope of God’s kingdom to the people around us.">Življenje v izobilju, ki ga ponuja Jezus, je hoditi z njim in prinašati upanje Božjega kraljestva ljudem okoli nas.</p><small data-en="Matthew 4:19 (ESV): “I will make you fishers of men”">Mt 4,19</small></div></li>
+          <li><span class="n">5</span><div><b data-en="Go and bear much fruit">»da greste in obrodite sad«; »da obrodite obilo sadu«</b><p data-en="People learn to share with others what they have been learning. The point is not only to walk with Jesus for ourselves, but to see his love and life overflow in our lives and in the lives of the people around us.">Ljudje se učijo drugim predati, česar so se naučili. Ne gre le za to, da sami hodimo z Jezusom, ampak da se njegova ljubezen in življenje prelivata v naše življenje in v življenje ljudi okoli nas.</p><small data-en="John 15:16, 8 (ESV): “go and bear fruit”, “bear much fruit”">Jn 15,16.8</small></div></li>
+        </ol>
+        <a class="btn" href="#odziv" data-en="Respond to his invitation">Odzovite se na njegovo povabilo</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap brk"><div class="kz-break"></div></div>
+
+  <!-- 4. A DIFFERENT KIND OF COMMUNITY -->
+  <section id="skupnost" class="paper">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="A different kind of community">Drugačna vrsta skupnosti</span></span>
+        <h2 data-en="A small spiritual family <em>that walks with Jesus.</em>">Majhna duhovna družina, <em>ki hodi z Jezusom.</em></h2>
+        <p data-en="Not another program or event. Small, close communities where life with Jesus happens across the whole week. Close means really close: the same neighborhood, village or block, so that we see each other more than once a week. Three things belong together.">Ne še en program ali dogodek. Majhne, bližnje skupnosti, v katerih se življenje z Jezusom dogaja čez ves teden. Bližnje pomeni res blizu: v isti soseski, vasi ali bloku, da se vidimo večkrat kot enkrat na teden. Tri stvari sodijo skupaj.</p>
+      </div>
+      <div class="three rv" id="three">
+        <div class="trio" id="vtabs" role="group" aria-label="Trije deli" data-en-aria="Three parts">
+          <button type="button" data-k="bog" aria-pressed="true"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 56V14"/><path pathLength="1" d="M20 26L32 12L44 26"/><circle cx="32" cy="56" r="4.5"/></svg><span class="t"></span></button>
+          <button type="button" data-k="drug" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M29 19L15 43"/><path pathLength="1" d="M35 19L49 43"/><path pathLength="1" d="M18 48H46"/><circle cx="32" cy="14" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="52" cy="48" r="5"/></svg><span class="t"></span></button>
+          <button type="button" data-k="druge" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M37 27L52 12"/><path pathLength="1" d="M27 27L12 12"/><path pathLength="1" d="M37 37L52 52"/><path pathLength="1" d="M27 37L12 52"/><circle cx="32" cy="32" r="6"/><circle cx="52" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="52" cy="52" r="3.5"/><circle cx="12" cy="52" r="3.5"/></svg><span class="t"></span></button>
+        </div>
+        <div class="panel" id="vpanel" aria-live="polite"></div>
+      </div>
+      <figure class="vq rv"><p class="lead" data-en="How others will recognize us">Po čem nas bodo drugi prepoznali</p><blockquote><p data-en="“By this all people will know that you are my disciples, if you have love for one another.”">»Po tem bodo vsi spoznali, da ste moji učenci, če boste med seboj imeli ljubezen.«</p></blockquote><figcaption data-en="John 13:35 (ESV)">Janez 13,35</figcaption></figure>
+      <div class="compl rv">
+        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
+        <div>
+          <h3 data-en="Standing firmly beside each other">Trdno si stojimo ob strani</h3>
+          <p data-en="We have to help break up the boxing match as much as possible to make the rounds seem less daunting by being in the corner for one another. We encourage our brothers and sisters to sit a while, take a break, apply the love of Jesus to their wounds, and speak life into them as we help them get back into the ring and keep going.">Pomagati moramo prekiniti ta dvoboj, kolikor se da, da se runde zdijo manj zastrašujoče, tako da smo drug drugemu v kotu. Brate in sestre spodbujamo, naj se za trenutek usedejo in si odpočijejo, na njihove rane polagamo Jezusovo ljubezen in jim govorimo življenje, da se lahko vrnejo v ring in gredo naprej.</p>
+        </div>
+      </div>
+      <div class="compl rv">
+        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
+        <div>
+          <h3 data-en="Alongside existing churches, not instead of them">Ob obstoječih cerkvah, ne namesto njih</h3>
+          <p data-en="We want to support existing communities where Jesus is at the center and help them re-envision how they can grow and multiply so that everyone has access to a community, not just on Sundays, but any day of the week.">Želimo podpirati obstoječe skupnosti, v katerih je Jezus v središču, in jim pomagati na novo zamisliti, kako lahko rastejo in se množijo, tako da ima vsak dostop do skupnosti, ne le ob nedeljah, ampak vsak dan v tednu.</p>
+        </div>
+      </div>
+
+      <div class="open4 rv">
+        <h3 data-en="When people open up">Kdaj se ljudje odprejo</h3>
+        <p class="in" data-en="Most people will not come to faith until they have experienced a disruption in the way that they are thinking, living, or feeling.">Večina ljudi ne pride do vere, dokler ne doživi pretresa v tem, kako razmišlja, živi ali čuti.</p>
+        <ul>
+          <li><b data-en="When they have children">Ko dobijo otroke</b><p data-en="“What am I going to teach my kids? What do I want to pass on? Does faith play a role in their formation?”">»Kaj učim svoje otroke? Kaj želim predati naprej? Ali ima vera vlogo pri njihovem oblikovanju?«</p></li>
+          <li><b data-en="When they lift their eyes">Ko dvignejo pogled</b><p data-en="“Is the way I’m living all there is? Is there anything more satisfying?”">»Je način, kako živim, vse? Je kaj bolj izpolnjujočega?«</p></li>
+          <li><b data-en="In loss and crisis">V izgubi in stiski</b><p data-en="We have to be the people they know they can call when a crisis comes, so that we can help them navigate the chaos with a loving friend at their side.">Biti moramo ljudje, ki jih lahko pokličejo, ko pride kriza, da jim lahko pomagamo prebroditi kaos z ljubečim prijateljem ob strani.</p></li>
+          <li><b data-en="When they see a healthy spiritual family">Ko vidijo zdravo duhovno družino</b><p data-en="Living as a healthy, functional, dynamic spiritual family gently opens people’s eyes to what is possible.">Življenje zdrave, delujoče, dinamične duhovne družine ljudem nežno odpre oči za to, kaj je mogoče.</p></li>
+        </ul>
+      </div>
+
     </div>
   </section>
 
   <div class="wrap brk"><div class="kz-break"></div></div>
 
   <!-- 3. BEYOND SUNDAY -->
-  <section id="teden" class="paper">
+  <section id="teden">
     <div class="wrap">
       <div class="head rv">
         <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Everyday faith">Vsakdanja vera</span></span>
@@ -544,42 +607,6 @@ footer .cr{max-width:62em}
 
   <div class="wrap brk"><div class="kz-break"></div></div>
 
-  <!-- 4. A DIFFERENT KIND OF COMMUNITY -->
-  <section id="skupnost">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="A different kind of community">Drugačna vrsta skupnosti</span></span>
-        <h2 data-en="A small spiritual family <em>that walks with Jesus.</em>">Majhna duhovna družina, <em>ki hodi z Jezusom.</em></h2>
-        <p data-en="Not another program or event. Small, close communities where life with Jesus happens across the whole week. Close means really close: the same neighborhood, village or block, so that we see each other more than once a week. Three things belong together.">Ne še en program ali dogodek. Majhne, bližnje skupnosti, v katerih se življenje z Jezusom dogaja čez ves teden. Bližnje pomeni res blizu: v isti soseski, vasi ali bloku, da se vidimo večkrat kot enkrat na teden. Tri stvari sodijo skupaj.</p>
-      </div>
-      <div class="three rv" id="three">
-        <div class="trio" id="vtabs" role="group" aria-label="Trije deli" data-en-aria="Three parts">
-          <button type="button" data-k="bog" aria-pressed="true"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 56V14"/><path pathLength="1" d="M20 26L32 12L44 26"/><circle cx="32" cy="56" r="4.5"/></svg><span class="t"></span></button>
-          <button type="button" data-k="drug" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M29 19L15 43"/><path pathLength="1" d="M35 19L49 43"/><path pathLength="1" d="M18 48H46"/><circle cx="32" cy="14" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="52" cy="48" r="5"/></svg><span class="t"></span></button>
-          <button type="button" data-k="druge" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M37 27L52 12"/><path pathLength="1" d="M27 27L12 12"/><path pathLength="1" d="M37 37L52 52"/><path pathLength="1" d="M27 37L12 52"/><circle cx="32" cy="32" r="6"/><circle cx="52" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="52" cy="52" r="3.5"/><circle cx="12" cy="52" r="3.5"/></svg><span class="t"></span></button>
-        </div>
-        <div class="panel" id="vpanel" aria-live="polite"></div>
-      </div>
-      <figure class="vq rv"><p class="lead" data-en="How others will recognize us">Po čem nas bodo drugi prepoznali</p><blockquote><p data-en="“By this all people will know that you are my disciples, if you have love for one another.”">»Po tem bodo vsi spoznali, da ste moji učenci, če boste med seboj imeli ljubezen.«</p></blockquote><figcaption data-en="John 13:35 (ESV)">Janez 13,35</figcaption></figure>
-      <div class="compl rv">
-        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
-        <div>
-          <h3 data-en="Standing firmly beside each other">Trdno si stojimo ob strani</h3>
-          <p data-en="We have to help break up the boxing match as much as possible to make the rounds seem less daunting by being in the corner for one another. We encourage our brothers and sisters to sit a while, take a break, apply the love of Jesus to their wounds, and speak life into them as we help them get back into the ring and keep going.">Pomagati moramo prekiniti ta dvoboj, kolikor se da, da se runde zdijo manj zastrašujoče, tako da smo drug drugemu v kotu. Brate in sestre spodbujamo, naj se za trenutek usedejo in si odpočijejo, na njihove rane polagamo Jezusovo ljubezen in jim govorimo življenje, da se lahko vrnejo v ring in gredo naprej.</p>
-        </div>
-      </div>
-      <div class="compl rv">
-        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
-        <div>
-          <h3 data-en="Alongside existing churches, not instead of them">Ob obstoječih cerkvah, ne namesto njih</h3>
-          <p data-en="We want to support existing communities where Jesus is at the center and help them re-envision how they can grow and multiply so that everyone has access to a community, not just on Sundays, but any day of the week.">Želimo podpirati obstoječe skupnosti, v katerih je Jezus v središču, in jim pomagati na novo zamisliti, kako lahko rastejo in se množijo, tako da ima vsak dostop do skupnosti, ne le ob nedeljah, ampak vsak dan v tednu.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap brk"><div class="kz-break"></div></div>
-
   <!-- 5. GOD CAN WORK THROUGH YOU -->
   <section id="po-vas" class="dark">
     <div class="wrap">
@@ -614,29 +641,6 @@ footer .cr{max-width:62em}
         </li>
       </ol>
 
-      <div class="open4 rv">
-        <h3 data-en="When people open up">Kdaj se ljudje odprejo</h3>
-        <p class="in" data-en="Most people will not come to faith until they have experienced a disruption in the way that they are thinking, living, or feeling.">Večina ljudi ne pride do vere, dokler ne doživi pretresa v tem, kako razmišlja, živi ali čuti.</p>
-        <ul>
-          <li><b data-en="When they have children">Ko dobijo otroke</b><p data-en="“What am I going to teach my kids? What do I want to pass on? Does faith play a role in their formation?”">»Kaj učim svoje otroke? Kaj želim predati naprej? Ali ima vera vlogo pri njihovem oblikovanju?«</p></li>
-          <li><b data-en="When they lift their eyes">Ko dvignejo pogled</b><p data-en="“Is the way I’m living all there is? Is there anything more satisfying?”">»Je način, kako živim, vse? Je kaj bolj izpolnjujočega?«</p></li>
-          <li><b data-en="In loss and crisis">V izgubi in stiski</b><p data-en="We have to be the people they know they can call when a crisis comes, so that we can help them navigate the chaos with a loving friend at their side.">Biti moramo ljudje, ki jih lahko pokličejo, ko pride kriza, da jim lahko pomagamo prebroditi kaos z ljubečim prijateljem ob strani.</p></li>
-          <li><b data-en="When they see a healthy spiritual family">Ko vidijo zdravo duhovno družino</b><p data-en="Living as a healthy, functional, dynamic spiritual family gently opens people’s eyes to what is possible.">Življenje zdrave, delujoče, dinamične duhovne družine ljudem nežno odpre oči za to, kaj je mogoče.</p></li>
-        </ul>
-      </div>
-
-      <div class="inv rv">
-        <h3 data-en="The invitations are Jesus’ invitations">Povabila so Jezusova povabila</h3>
-        <p class="in" data-en="We do not invent them. We pass them on, one person to the next.">Ne izmišljamo si jih. Podajamo jih naprej, od osebe do osebe.</p>
-        <ol>
-          <li><span class="n">1</span><div><b data-en="Come and see">»Pridita in bosta videla.«</b><small data-en="John 1:39 (ESV): “Come and you will see.”">Jn 1,39</small></div></li>
-          <li><span class="n">2</span><div><b data-en="Follow me">»Hodíta za menoj«</b><small data-en="Matthew 4:19 (ESV): “Follow me”">Mt 4,19</small></div></li>
-          <li><span class="n">3</span><div><b data-en="Repent and believe">»Spreobrnite se in verujte evangeliju!«</b><small data-en="Mark 1:15 (ESV): “repent and believe in the gospel”">Mr 1,15</small></div></li>
-          <li><span class="n">4</span><div><b data-en="I will make you fishers of men">»naredil vaju bom za ribiča ljudi«</b><small data-en="Matthew 4:19 (ESV): “I will make you fishers of men”">Mt 4,19</small></div></li>
-          <li><span class="n">5</span><div><b data-en="Go and bear much fruit">»da greste in obrodite sad«; »da obrodite obilo sadu«</b><small data-en="John 15:16, 8 (ESV): “go and bear fruit”, “bear much fruit”">Jn 15,16.8</small></div></li>
-        </ol>
-        <a class="btn light" href="#odziv" data-en="Respond to his invitation">Odzovite se na njegovo povabilo</a>
-      </div>
     </div>
   </section>
 
