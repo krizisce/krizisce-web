@@ -1,80 +1,158 @@
-# /vizija copy audit: only text Claude wrote
+# /vizija copy audit: what is yours and what is mine
 
-Not published; for review. Updated for the redesign around "Življenje v obilju z Jezusom".
+Not published (outside `public/`). Use it as a rewrite checklist. Each entry shows the English text; the Slovene is a translation I wrote (all of it needs your or a native speaker's review).
 
-**Included:** wording I wrote myself. **Left out:** your own sentences (hero paragraph, "V Sloveniji kakor v nebesih", the section headings and the three response sentences from the brief), Bible verses (Jn 10,10 and 2 Tim 2,2 are SSP/ESV as you supplied), and text I adapted from your wording or essay (the "Z Bogom, drug z drugim, za druge" card descriptions, the "Alongside existing Christian communities" paragraph, the vision statement under the map, the 24-hour response note, and the MyFriends/ITGM descriptions).
+**Key**
+- **YOURS**: your sentence from the essay, word for word (pronouns adjusted only where needed).
+- **ADAPTED**: your idea or phrase from the essay or your messages, but the sentence is my wording.
+- **MINE**: I wrote it; it is not in your essay or messages.
+- **NOT YOURS**: Scripture or a third party.
 
-All Slovene below needs a native check. English is US English.
+Rewrite first: everything marked **MINE**, then **ADAPTED**.
 
-## Hero and abundance band
-| Where | Slovene | English |
-|---|---|---|
-| Header button | Naslednji korak | Next step |
-| Hero button | Poglejte možne naslednje korake | See possible next steps |
-| Band heading | Kako izgleda obilje? | What does abundance look like? |
-| Item 1 | **Prejeti milost.** Bog vas sprejema, tudi ko spodrsne ali ko ste na dnu. | **Receiving grace.** God welcomes you even when you stumble or you are at the bottom. |
-| Item 2 | **Naučiti se odpuščati.** Odpustiti drugim in sprejeti odpuščanje, ko zaškriplje doma ali v službi. | **Learning to forgive.** Forgiving others, and accepting forgiveness, when things grind at home or at work. |
-| Item 3 | **Imeti koga, ki ga lahko pokličete.** Vedeti, da je nekdo na drugi strani telefona, ko je teden težak. | **Someone to call.** Knowing there is someone on the other end of the phone when the week is hard. |
-| Item 4 | **Najti načine, kako služiti.** Odkriti, kako lahko s tem, kar imate, pomagate sosedu, sodelavcu ali družini v stiski. | **Finding ways to serve.** Discovering how what you have can help a neighbor, a coworker, or a family in need. |
+## Updated after your latest message
+These were MINE or ADAPTED and are now YOURS (your wording from chat, translated into Slovene by me):
+- Path lines and tags: Identity, Grace, **Vision** (replaces Community), Purpose, with your four first-person lines.
+- Card text: "If you don't trust yourself because you've been shamed…"
+- The "While Jesus was speaking to a crowd in the Middle East…" sentence above Matthew 9:36.
+- Label "Everyday faith" and the two intro paragraphs of that section (Sunday hour, hyperlocal communities). The sentence "The Sunday gathering is an opportunity for connection…" now also appears as the Sunday caption.
+- The four prompts: Family, Work, Friendships, Neighborhood.
+- The "support existing communities…" paragraph under "Alongside existing churches, not instead of them".
+- "We unleash" (replaces "We send") and its text, which is from your essay.
+- "This is an invitation to something greater."
+- "Our vision is that in every Slovenian municipality…"
+- "No pressure." is removed from the Respond intro.
 
-## Section labels
-Izziv / The challenge · Možnost / The possibility · Vizija za Slovenijo / The vision for Slovenia · Odziv / The response · Pomagati drugim začeti / Helping others begin
+Still MINE (you said you'd review): the "What it looks like" bullet lists, the multiplication diagram text, the heading and last sentence ("It starts with a few people, in one place.") of the municipalities section, the 168-hour grid, and the Respond options and next-step cards. "You do not have to be a priest, a pastor or a theologian…" stays, as you said.
 
-## The challenge
-| Where | Slovene | English |
-|---|---|---|
-| Intro | Nedelja je ena ura. Večina življenja se zgodi ves preostali teden. To so trenutki, ki jih marsikdo pozna: | Sunday is one hour. Most of life happens in the rest of the week. These are moments many of us recognize: |
-| Situation 1 | **Odnos je napet.** Kako izgleda slediti Jezusu, ko se z nekom, ki vam je blizu, ne razumete? | **A relationship is strained.** What does following Jesus look like when you and someone close to you cannot understand each other? |
-| Situation 2 | **Delo vas izčrpava.** Kako izgleda vera v ponedeljek ob sedmih, ko je pred vami dolg dan? | **Work is exhausting.** What does faith look like on Monday at seven, with a long day ahead? |
-| Situation 3 | **Prijatelj gre skozi nekaj težkega.** Kaj lahko rečete ali storite, ko ne veste, kaj bi rekli? | **A friend is going through something hard.** What can you say or do when you do not know what to say? |
-| Compassionate note | V takih trenutkih se marsikdo počuti osamljeno. Ne zato, ker mu ni mar za druge, ampak ker ne ve, kam bi se obrnil. Vera ni mišljena kot nekaj, kar nosimo sami. | In moments like these, many people feel alone. Not because no one cares, but because they do not know where to turn. Faith was never meant to be carried alone. |
-| 168 heading | Ena ura v nedeljo. In še 167 drugih. | One hour on Sunday. A hundred and sixty-seven others. |
-| 168 text 1 | Nedeljsko bogoslužje je dragoceno. A preostalih 167 ur je doma, v službi, med prijatelji in sosedi. Tam se vera preizkusi in tam si lahko stojimo ob strani. | The Sunday gathering is precious. But the other 167 hours are at home, at work, with friends and neighbors. That is where faith is tested, and where we can support one another. |
-| 168 text 2 | Ljudje danes bolj kot predavanjem zaupajo odnosom in izkušnjam. Zato ne potrebujemo le boljših nedelj, ampak ljudi ob strani čez ves teden. | People today trust relationships and experience more than lectures. So we do not only need better Sundays. We need people beside us through the whole week. |
-| 168 picture description | 168 kvadratkov predstavlja uro za uro cel teden. Eden je obarvan: nedeljsko bogoslužje. | 168 squares stand for every hour of a week. One is colored: the Sunday gathering. |
+Still ADAPTED: the network-of-believers sentence was dropped when your vision sentence replaced the old paragraph. Everything else is as listed below.
 
-## The table
-| Where | Slovene | English |
-|---|---|---|
-| Intro | Nekaj ljudi se zbere doma, v kavarni ali na vrtu. Nič posebnega, a vsak teden enake štiri stvari: | A few people gather at home, in a café, or in a garden. Nothing special, but the same four things every week: |
-| Step 1 | **Odpremo Sveto pismo.** Preberemo kratek odlomek in se vprašamo: kaj to pove o Bogu in kaj o nas? | **We open Scripture.** We read a short passage and ask: what does this say about God, and what about us? |
-| Step 2 | **Iskreno se pogovorimo.** Povemo, kako smo zares, in si prisluhnemo. | **We talk honestly.** We say how we really are, and we listen to one another. |
-| Step 3 | **Molimo drug za drugega.** Za to, kar nas tišči, in za ljudi, ki jih imamo radi. | **We pray for one another.** For what weighs on us, and for the people we love. |
-| Step 4 | **Izberemo en korak za ta teden.** Nekaj majhnega, kar bomo uresničili, in naslednjič povemo, kako je šlo. | **We choose one step for the week.** Something small we will put into practice, and next time we say how it went. |
-| Empty chair | Prazen stol je za vsakogar: za prijatelja, ki ga Jezus zanima, za soseda, za sodelavca. Lahko pride, bere, sprašuje in odkriva v svojem tempu. | The empty chair is for anyone: a friend who is curious about Jesus, a neighbor, a coworker. They can come, read, ask, and explore at their own pace. |
-| Picture label and description | prazen stol · Pet ljudi sedi okoli okrogle mize. Na mizi so odprta Sveta pisma, skodelice in kruh. Eden stol je prazen, da ga lahko zasede nekdo nov. | an empty chair · Five people sit around a round table. On it are an open Bible, cups, and bread. One chair is empty so someone new can take it. |
-| With God, bullets | Odlomek obnovimo s svojimi besedami, da ga zares razumemo. · Molimo drug za drugega in poslušamo, kaj nam Bog pokaže. | We retell the passage in our own words so we truly understand it. · We pray for one another and listen to what God shows us. |
-| With each other, bullets | Skupen obrok, pri katerem nihče ne ostane neopažen. · Sporočilo ob težkem dnevu in pomoč pri selitvi. | A shared meal where nobody can go unnoticed. · A message on a hard day, and help with a move. |
-| For others, bullets | Molitev za sosede in sodelavce po imenih. · Praktična pomoč družini v stiski. | Praying for neighbors and coworkers by name. · Practical help for a family in need. |
-| Link | Kako poteka Odkrivanje Svetega pisma → | How Discovery Bible Study works → |
+---
 
-## The map
-| Where | Slovene | English |
-|---|---|---|
-| Finder button | Pokažite, kaj vemo | Show what we know |
-| Legend | skupina obstaja · skupina se oblikuje · ni podatka | a group exists · a group is forming · no information yet |
-| Footnote | 212 je obseg vizije, ne število skupin. Zemljevid prikazuje le skupine, o katerih imamo podatek. | 212 is the scope of the vision, not a count of groups. The map shows only the groups we have information about. |
-| Group exists: text | V tej občini se ljudje že srečujejo. Napišite nam in povedali vam bomo, kar vemo, ter vas povezali z osebo. Odpre se kratek obrazec. | People in this municipality already meet. Write to us and we will tell you what we know and connect you with a person. A short form opens. |
-| Group exists: buttons | Prosite za povezavo s skupino v tej občini · Povejte, da bi radi začeli še eno skupino | Ask to be connected with the group here · Say you would like to start another group |
-| Forming: text | Tukaj se skupina ravno začenja. Napišite nam in povedali vam bomo, kako se ji lahko pridružite. Odpre se kratek obrazec. | A group is just beginning here. Write to us and we will tell you how you can join. A short form opens. |
-| Forming: buttons | Sporočite, da bi se radi pridružili skupini, ki se oblikuje · Povejte, da bi radi pomagali začeti skupino | Say you would like to join the forming group · Say you would like to help start the group |
-| No information: text | Za to občino nimamo podatka o skupini. Morda že obstaja kaj, česar ne poznamo, ali pa se lahko začne z vami. Odpre se kratek obrazec. | We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. A short form opens. |
-| No information: buttons | Sporočite nam, da živite tukaj in vas skupina zanima · Povejte, da bi radi začeli skupino v tej občini | Tell us you live here and are interested in a group · Say you would like to start a group in this municipality |
-| Not found | Te občine ne najdemo. Preverite črkovanje, npr. »Šentjur« ali »Hoče - Slivnica«. | We cannot find this municipality. Check the spelling, e.g. “Šentjur” or “Hoče - Slivnica”. |
+## 1. Hero
+- "A different way is possible." / "Drugače je mogoče." is YOURS (your brief's title).
+- "We dream of a day when there are disciples of Jesus all over Slovenia…" is YOURS (the essay's opening, verbatim).
+- "In Slovenia as it is in heaven." is YOURS (essay close). The line under it, "From the prayer Jesus taught…", is MINE. Matt 6:10 is NOT YOURS.
+- The byline "Written by Jordan Shirkman, President of Križišče." is MINE. Check it against the no-personal-data rule.
+- "Our dream for Slovenia / people everywhere experiencing" is ADAPTED from your message.
+- Rotating words:
+  - "families that flourish," "grace and forgiveness," "freedom and creativity": ADAPTED from your message.
+  - "rich connection with other believers," "a community where there is no lack": ADAPTED from the dream sentence.
+  - "love for God and for their neighbor": ADAPTED from the dream sentence.
 
-## The response
-| Where | Slovene | English |
-|---|---|---|
-| Intro | Naša vizija je prostor za odkrivanje Jezusa v vsaki slovenski občini, začne pa se z nekaj ljudmi. Izberite pot, ki vam ustreza. Vsaka vodi do nečesa, kar lahko storite že danes. | Our vision is a place to discover Jesus in every Slovenian municipality, and it begins with a few people. Pick the path that fits you. Each one ends in something you can do today. |
-| Path 1 text | Poglejte, ali se v vaši bližini že kdo srečuje, ali nam povejte, kaj iščete, in usmerili vas bomo k temu, kar je na voljo. | Find out whether a group is meeting near you, or tell us what you are looking for and we will point you to what is available. |
-| Path 1 steps | Na zemljevidu vpišite svojo občino. · Poglejte, ali skupina obstaja, se oblikuje ali podatka še nimamo. · Napišite nam in povezali vas bomo z osebo. | Enter your municipality on the map. · See whether a group exists, is forming, or we have no information yet. · Write to us, and we will connect you with a person. |
-| Path 1 buttons | Poiščite svojo občino na zemljevidu · Odprite obrazec in nam napišite, kaj iščete | Look up your municipality on the map · Open the form and tell us what you are looking for |
-| Path 2 text | Ni vam treba vsega razložiti. Začnite s preprostim povabilom, da skupaj preberete kratek odlomek. | You do not need to explain everything. Start with a simple invitation to read a short passage together. |
-| Invitation message | »Berem Janezov evangelij in me zanima tudi tvoj pogled. Greva ob kavi skupaj prebrat en odlomek?« | “I have been reading the Gospel of John and I would love to hear your view. Shall we read one passage together over coffee?” |
-| Path 2 buttons | Kopirajte sporočilo, ki ga pošljete prijatelju · Poglejte, kako deluje skupno branje · Odprite obrazec in prosite za pomoč pri pogovoru | Copy this message to send to a friend · See how reading together works · Open the form and ask us for help |
-| Copy confirmation | Sporočilo je kopirano. Prilepite ga v pogovor s prijateljem. | Message copied. Paste it into a chat with your friend. |
-| Path 3 text | Prvo srečanje je lahko zelo preprosto. Povabite dva do štiri ljudi in sledite štirim korakom: | A first gathering can be very simple. Invite two to four people and follow four steps: |
-| Path 3 steps | Na glas preberite kratek odlomek. · Vprašajte: kaj pove o Bogu in kaj o nas? · Molite drug za drugega. · Dogovorite se za en korak in za naslednje srečanje. | Read a short passage aloud. · Ask: what does it say about God, and what about us? · Pray for one another. · Agree on one step and a time to meet again. |
-| Path 3 buttons | Odprite obrazec in prosite za podporo pri prvem srečanju · Poglejte usposabljanje MyFriends · Poglejte ITGM, Povabilo v Božje gibanje | Open the form and ask for support with your first gathering · See the MyFriends training (in Slovene) · See ITGM, Invitation to God’s Movement (in Slovene) |
-| Share | Poznate nekoga, ki ga bo to nagovorilo? Delite stran. Nič se ne beleži. · Delite to stran · Povezava je kopirana. | Do you know someone this might speak to? Share the page. Nothing is tracked. · Share this page · Link copied. |
-| Text sent to the form (`vizija` field) | Želim raziskovati vero z drugimi · Rad bi povabil prijatelja · Želim začeti skupino | I want to explore faith with others · I would like to invite a friend · I want to start a group |
+## 2. The water we swim in
+- Label "The water we swim in" is ADAPTED from your message.
+- Heading "Why do the people around us want nothing to do with Jesus?" is ADAPTED from your questions.
+- Intro paragraph ("Many people agree that Jesus was a good teacher…") is ADAPTED from your questions.
+- The fish parable and its caption are NOT YOURS. They come from David Foster Wallace's "This Is Water", and the essay does not contain them. Keep or cut.
+- "As an outsider who has lived here for over a decade… low-agency culture." is YOURS (two essay passages joined; "Slovenians" became "Slovenes").
+- UI text is MINE: "Drag to see the difference," "The cycle," "The path."
+- The five cycle feelings and their lines are YOURS:
+  - "What will the neighbors say?" and "Who do you think you are? Why do you think you could do something different than anyone else?"
+  - "I am not enough" and the "You're not good enough, so you can't change…" line
+  - "Why bother?" and "Fear becomes the loudest voice in the room…"
+  - "I can't live differently" and "I've never seen anyone else do that."
+  - "Faith is just another system" and "Faith is not the foundation it was meant to be…"
+- The closing line under the cycle, "When shame convinces me that I'm not enough, I feel like giving up.", is YOURS.
+- The four path tags (Identity, Grace, Community, Purpose) are MINE.
+- The four first-person lines are MINE, built from your idea ("People say this about me, but God says this…"):
+  - "People say one thing about me, but God says: my child."
+  - "I did not know this was possible."
+  - "Then someone invited me into a group of people who stand beside me."
+  - "Now I can take a step too."
+- The four texts under them:
+  - Identity ("We show them a Christ who takes away their shame… crown"), Grace ("A covenant-keeping God…") and Community ("room for the indulgent sinner and the self-righteous sinner"): YOURS.
+  - Purpose: the first sentence is YOURS and the second ("We believe in them, stand beside them…") is YOURS, with the pronouns changed.
+  - The Slovene for "cut off his own Son" is softened to "dal svojega Sina". Decide whether to keep that.
+- "How sweet is the gift of encouragement and belief to a soul that is steeped in shame!" is YOURS.
+- "Why this keeps people from Jesus" is MINE.
+- The four card headings are ADAPTED:
+  - "Grace seems unreceivable" is your phrase.
+  - "How do you trust a God you can't see?" is MINE.
+  - "Faith doesn't affect life" is your wording from the message.
+  - "We speak a foreign language" is your heading, shortened.
+- The four card bodies are YOURS.
+- "If this is the cycle that we're trapped in, how do we escape? As always, Jesus and his body are our only hope." is YOURS.
+- "Our greatest opportunities are where the most bitter fruits are being consumed." is YOURS.
+- Matt 9:36 and "Jesus noticed the same" are NOT YOURS (Scripture; you quote the verse in the essay). The label is MINE.
+
+## 3. Faith beyond Sunday (168 hours)
+- Label "Faith beyond Sunday" is MINE.
+- "A week has 168 hours." is ADAPTED from your "168-hour" boxing match.
+- "For many of us, shared faith fills one of them. Who stands beside us in the other 167?" is MINE.
+- The tab names and the grid are MINE. **The grid is an invented "typical week"** (sleep 56, work 40, and so on). The numbers are my assumption, not data. Replace them or say clearly that it is an illustration.
+- Captions:
+  - "Hours in one week" and "Every square is one hour…": MINE.
+  - "The Sunday gathering is a precious hour…": MINE.
+  - "One-hour Christianity cannot heal a 167-hour beating.": YOURS.
+  - "The answer is not better church services, but stronger, healthier, physically closer spiritual families.": YOURS.
+- "Faith as an event" / "Faith as a foundation": "event" is ADAPTED from your message.
+  - "A one-time decision, or one hour of church a week" is ADAPTED from your message.
+  - The foundation text ("Monday-morning faith, where Jesus makes a difference…") is YOURS.
+- Four prompts (the domain headings come from your list of work, marriage and parenting):
+  - Family: "How do we love and raise children when our strength runs out?" is MINE.
+  - Work: "What kind of colleague or boss…" is MINE.
+  - Friendships: "Who stands beside me…" is MINE.
+  - Neighborhood: "Who are my neighbors, and would they notice if I were gone?" is MINE.
+- John 14:6 is NOT YOURS (Scripture; you quote it).
+- "We do not change the message. We learn to express it so that people can recognize and experience it…" is ADAPTED.
+- "Jesus names the way first… curiosity grows, and with it the questions." is ADAPTED.
+- The 5-ton bridge paragraph is ADAPTED. "Come and see… follow me" is YOURS.
+
+## 4. A different kind of community
+- Label and heading ("A small spiritual family that walks with Jesus.") are MINE.
+- The intro:
+  - "Not another program or event": MINE.
+  - "Close means really close… so that we see each other more than once a week": ADAPTED from your "hyper-local" and "rarely see each other" passages.
+  - "Three things belong together": MINE.
+- Names "With God / With each other / For others" come from your brief. The three descriptions are YOURS (your "A New DNA" text).
+- **The "What it looks like" bullet lists (12 items, for example "Together we read a short passage…" and "An empty chair at the table…") are all MINE.**
+- John 13:35 is NOT YOURS (Scripture). The label "How others will recognize us" is MINE.
+- "Standing firmly beside each other" is your phrase from your message. The body is YOURS (the boxing-corner passage, shortened).
+- "Alongside existing churches, not instead of them" and its paragraph are MINE. Please confirm you want this stance stated.
+
+## 5. God can work through you
+- Label and heading ("God is already at work. Perhaps through you too.") are ADAPTED from your brief's closing line.
+- "You do not have to be a priest, a pastor or a theologian…" is MINE.
+- **The four-generation multiplication diagram and its captions are all MINE.** Your brief asked for multiplication to be made explicit; the essay does not describe generations.
+- "We encourage / We equip / We send": ADAPTED from your "Encourage / Equip / Unleash the saints."
+  - The "crown" sentence is nearly YOURS.
+  - The "equip" and "send" texts are ADAPTED.
+  - Eph 4:12 is NOT YOURS (Scripture).
+- "When people open up" (the intro and four items) is YOURS, trimmed.
+- "It starts with one small step" (invitation, then walk with me, then decision, "Nobody is hurried or pushed…") is MINE, built on your "come and see / follow me."
+
+## 6. Imagine your community
+- Label and heading ("212 municipalities…") are MINE.
+- "Our long-term hope is that in every Slovene municipality people gather regularly…" is MINE.
+- The sentence about a network of believers who link arms is ADAPTED from your closing.
+- The four prompts (your neighborhood, workplace, friends, municipality) are MINE.
+- The map legend and the card texts are MINE.
+- "Slovenia does not primarily need more information about Jesus. It needs communities in which his life can be seen." is YOURS.
+
+## 7. Respond
+- All of it is MINE: "What speaks to you?", the six options, every "next step" description, "No pressure…", the share text, the form wording and the cards for MyFriends and ITGM. (The tool names and summaries come from the site's own pages.)
+
+## Everything in Slovene
+The Slovene is my translation of the English. Native review is needed everywhere, especially:
+- the cycle and path lines
+- "Trdno si stojimo ob strani"
+- "Zakaj ljudje okoli nas nočejo imeti nič z Jezusom?"
+- the hero rotating words
+
+---
+
+## Added in the Codex-brief round (all MINE unless noted; please review or rewrite)
+- Hero: rotating dream words removed. The caption is now only "Our dream for Slovenia".
+- Section 2: "These are my own observations, not a verdict on Slovenes, and I recognize much of this in myself too." / "But it seems to me that many of us are swimming…" (I softened your sentence). Label "What I notice keeping people from Jesus."
+- 168 hours: "We can follow Jesus in every one of these hours: at work, at home, among friends, and in rest."
+- With God panel: "A simple way to read Scripture together:" plus a link to Discovery Bible Study.
+- God can work through you: "In God's family, every member can begin to own the mission of God." (ADAPTED from your essay.)
+- 2 Tim 2:2 block. The ESV and your SSP text are quoted. The reading "Paul, Timothy, faithful people, and others they will teach" for the four generations is MINE, so please confirm you agree.
+- Map card: "No information about a group yet / We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. Write to us." and the buttons "Find the group," "Join the beginning," "Tell us you live here," "I'd like to help start a new group."
+- Respond: a new option "find a spiritual community near me"; the "start" option renamed "help start a new spiritual community"; the step texts for these two; the tags "A small step" and "With others"; the "For those who want more" block (mentor coaching, peer coaching, MyFriends, ITGM).
+- Skip link ("Skip to content").
+
+## Latest round
+- Removed the "no pressure" style phrases: "You do not have to commit to anything," "Nobody will pressure you into anything," "open invitations, not requirements."
+- The "It starts with one small step" block is replaced by "The invitations are Jesus' invitations": Come and see, Follow me, Repent and believe, I will make you fishers of men, Go and bear much fruit. The heading and the line "We do not invent them. We pass them on, one person to the next." are MINE. The five invitations are YOURS (your list). **The Slovene wording of the five is a placeholder pending the verified SSP text** (Jn 1,39; Mt 4,19; Mr 1,15; Jn 15,8.16). English cites ESV fragments.

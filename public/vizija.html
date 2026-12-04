@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Življenje v obilju z Jezusom – vizija Križišča</title>
-<meta name="description" content="Življenje v obilju z Jezusom: vizija za Slovenijo, v kateri ima vsak v svoji občini blizu prostor, kjer lahko skupaj odkriva Jezusa, raste v veri in skrbi za ljudi okoli sebe.">
+<title>Drugače je mogoče – vizija Križišča</title>
+<meta name="description" content="Vizija za Slovenijo, v kateri Jezusovi sledilci živijo vero čez ves teden, v majhnih skupnostih pomagajo drug drugemu rasti in drugim odkrivati Jezusa. Povabilo, da se pridružite.">
 <!-- Hidden page: not linked from the site, not in the sitemap, and kept out of search engines. To publish: remove this tag and the /vizija block in _headers, then add the page to sitemap.xml. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F9F3E7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Križišče">
-<meta property="og:title" content="Življenje v obilju z Jezusom – vizija Križišča">
-<meta property="og:description" content="Kako bi bilo videti, če bi Jezusova ljubezen oblikovala naše odnose doma, pri delu in v soseski? Vizija za 212 slovenskih občin.">
+<meta property="og:title" content="Drugače je mogoče – vizija Križišča">
+<meta property="og:description" content="Kaj, če bi v vsaki slovenski občini rasla majhna skupnost ljudi, ki skupaj hodijo za Jezusom? Povabilo k viziji.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="sl_SI">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -72,118 +72,235 @@ section{padding-block:clamp(48px,6vw,92px)}
 @media (max-width:640px){.top .wrap{height:68px}.top img{height:30px}.top .btn{padding:10px 14px;font-size:14px}.top .r{gap:10px}}
 
 /* hero */
-.hero{padding-block:clamp(36px,6vw,92px) clamp(40px,5vw,72px)}
-.hero h1{max-width:9.5em}
-.hero h1{font-size:clamp(46px,8vw,112px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:20px 0 0}
-.verse{margin:clamp(22px,3vw,34px) 0 0;max-width:34em}
-.verse blockquote{margin:0;padding-left:20px;border-left:3px solid var(--orange)}
-.verse blockquote p{font:italic 400 clamp(22px,2.6vw,32px)/1.25 var(--serif)}
-.verse figcaption{margin-top:8px;padding-left:23px;font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
-.hero .lead{margin-top:clamp(22px,3vw,32px);font-size:clamp(18px,1.7vw,21px);max-width:36em;color:var(--ink-soft)}
-.pray{margin:clamp(22px,3vw,34px) 0 0;font:italic 400 clamp(28px,3.6vw,46px)/1.15 var(--serif);letter-spacing:-.01em;color:var(--orange)}
-.cta{margin-top:clamp(24px,3vw,36px)}
-.fullband{padding-block:clamp(36px,4.5vw,60px)}
-h2.small{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
-.full{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:20px;border-top:1px solid var(--navy)}
-.full li{padding:16px 0 4px}
-.full b{display:block;font:700 19px/1.25 var(--display);letter-spacing:-.02em}
-.full p{margin-top:8px;color:var(--ink-soft);font-size:16px;line-height:1.5}
-@media (max-width:1000px){.full{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.full{grid-template-columns:1fr}}
+.hero{padding-block:clamp(20px,4vw,56px) clamp(40px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:18px 0 0}
+.hero .lead{margin-top:24px;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--ink-soft)}
+.pray{margin:clamp(26px,3.4vw,40px) 0 0;padding-top:20px;border-top:1px solid var(--navy);max-width:30em}
+.pray p{font:italic 400 clamp(26px,3.2vw,42px)/1.15 var(--serif);letter-spacing:-.01em}
+.pray small{display:block;margin-top:10px;font:500 13.5px/1.5 var(--sans);color:var(--ink-soft)}
+.by{margin-top:22px;font:500 14.5px/1.5 var(--sans);color:var(--ink-soft)}
+.hv{margin:0;justify-self:center;width:100%;max-width:560px}
+.hv svg{width:100%;height:auto;display:block;overflow:visible}
+.hv .ob{fill:var(--navy);stroke:rgba(249,243,231,.4);stroke-width:.8;stroke-linejoin:round}
+.hv.go .ob{animation:dawn 2.6s ease-out var(--d,0s) both}
+.hv.lit .ob{fill:var(--c,var(--ochre));fill-opacity:var(--o,1)}
+.hv .ob.hot{--c:var(--orange)}
+@keyframes dawn{0%{fill:var(--navy)}35%{fill:var(--mid)}65%{fill:var(--sky)}100%{fill:var(--c,var(--ochre));fill-opacity:var(--o,1)}}
+.hv figcaption{margin-top:10px;text-align:center;font:400 clamp(16px,1.6vw,18px)/1.3 var(--sans);color:var(--ink-soft)}
+.hv figcaption .pp{display:block;margin-top:4px}
+.hv figcaption .k{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.hv figcaption em{display:block;margin-top:6px;min-height:1.3em;font:italic 400 clamp(26px,3vw,34px)/1.2 var(--serif);color:var(--orange);transition:opacity .5s ease,transform .5s ease}
+.hv figcaption em.out{opacity:0;transform:translateY(6px)}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hv{max-width:380px;justify-self:start}}
+
 /* breaks */
 .brk{padding-block:0}
 .brk .kz-break{--break-size:34px}
-/* challenge */
-.sit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;border-top:1px solid var(--navy)}
-.sit li{padding:18px 0 6px}
-.sit b{display:block;font:700 clamp(19px,1.9vw,23px)/1.25 var(--display);letter-spacing:-.02em}
-.sit p{margin-top:8px;font:italic 400 clamp(19px,1.9vw,23px)/1.35 var(--serif);color:var(--ink)}
-@media (max-width:800px){.sit{grid-template-columns:1fr}.sit li{border-bottom:1px solid var(--rule)}}
-.obs{margin-top:clamp(20px,2.6vw,30px);max-width:38em;font-size:18.5px;color:var(--ink-soft)}
-.hrs{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:26px clamp(24px,4vw,56px);align-items:center}
-.hgrid{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px}
-.hgrid i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(6,37,65,.14);opacity:0;transform:scale(.6);transition:opacity .5s ease var(--d,0s),transform .5s ease var(--d,0s),background .8s ease 1.9s}
-.hrs.in .hgrid i{opacity:1;transform:none;background:var(--mid)}
-.hrs.in .hgrid i.s{background:var(--orange);transform:scale(1.5);position:relative;z-index:1;box-shadow:0 0 0 4px rgba(208,105,17,.25);transition-delay:var(--d,0s),var(--d,0s),1.9s}
-.hcap .big{font:800 clamp(54px,7vw,92px)/.9 var(--display);letter-spacing:-.05em;color:#B35A0E;display:block;margin-bottom:10px}
+
+/* cycle */
+.cycle{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.cyc-side{display:grid;gap:10px;order:2;min-width:0}
+.scrub .hint{font:500 13.5px/1.3 var(--sans);color:var(--ink-soft);margin:0 0 2px;text-align:center}
+.scrub input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.scrub input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--mid),var(--orange) 60%,var(--ochre))}
+.scrub input::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--mid),var(--orange) 60%,var(--ochre))}
+.scrub input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12.5px;border-radius:50%;background:var(--orange);border:3px solid var(--ivory);box-shadow:0 0 0 1.5px var(--navy)}
+.scrub input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--orange);border:3px solid var(--ivory);box-shadow:0 0 0 1.5px var(--navy)}
+.scrub input:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:8px}
+.cyc-side .tabs{margin:0;justify-content:center}
+.cyc-side .tabs button{flex:1 1 0;max-width:200px}
+.fish{margin:clamp(20px,2.6vw,30px) 0 0;max-width:36em}
+.fish blockquote{margin:0;padding-left:20px;border-left:3px solid var(--orange)}
+.fish blockquote p{font:italic 400 clamp(19px,2vw,24px)/1.4 var(--serif);color:var(--ink)}
+.fish figcaption{margin-top:10px;padding-left:23px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.why{margin-top:clamp(36px,4.5vw,60px)}
+.why .wl{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:6px}
+.why ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;border-top:1px solid var(--navy);margin-top:12px}
+.why li{padding:18px 0 6px}
+.why ul.c2{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:560px){.why ul.c2{grid-template-columns:1fr}}
+.why ul.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.why ul.c3 li p{margin-top:0;color:var(--navy);font-size:18px;line-height:1.4}
+@media (max-width:700px){.why ul.c3{grid-template-columns:1fr}}
+.why li b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em}
+.why li p{margin-top:8px;color:var(--ink-soft);font-size:16px;line-height:1.5}
+.why .sum{margin-top:clamp(20px,2.6vw,32px);max-width:40em;font:italic 400 clamp(21px,2.3vw,28px)/1.35 var(--serif)}
+@media (max-width:1000px){.why ul{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.why ul{grid-template-columns:1fr}}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.tabs button{font:500 14.5px/1 var(--sans);color:var(--navy);background:transparent;border:0;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--navy);transition:background .2s,color .2s}
+.tabs button:hover{background:rgba(6,37,65,.08)}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--ivory)}
+.dark .tabs button{color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(249,243,231,.5)}
+.dark .tabs button:hover{background:rgba(249,243,231,.1)}
+.dark .tabs button[aria-pressed="true"]{background:var(--ivory);color:var(--navy)}
+.cyc-svg svg{width:100%;height:auto;display:block;overflow:visible}
+.cyc-svg .seg{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .55s ease var(--dl,0s)}
+.cyc-svg.in .seg{stroke-dashoffset:0}
+.cyc-svg .chev{fill:var(--navy);opacity:0;transition:opacity .4s ease calc(var(--k)*.3s + .3s)}
+.cyc-svg.in .chev{opacity:.85}
+.cyc-svg .pit{fill:var(--navy);opacity:0;transition:opacity .6s 3s}
+.cyc-svg.in .pit{opacity:1}
+.cycle[data-s="open"] .chev,.cycle[data-s="open"] .pit{opacity:0;transition:opacity .35s}
+.cyc-svg .nd circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2.4;transition:fill .3s,stroke .3s}
+.cyc-svg .nd text{font:700 17px var(--display);fill:var(--navy);text-anchor:middle;dominant-baseline:central}
+.cyc-svg .nd.hi circle{fill:var(--navy)}.cyc-svg .nd.hi text{fill:var(--ivory)}
+.cyc-svg .st{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+.cyc-svg .st.on{opacity:1;transform:none}
+.cyc-svg .st circle{fill:var(--orange)}
+.cyc-svg .st.hi circle{fill:var(--navy)}
+.cyc-svg .st:last-child circle{fill:var(--ochre)}
+.cyc-svg .st text{font:700 17px var(--display);fill:var(--ivory);text-anchor:middle;dominant-baseline:central}
+.cyc-svg .st:last-child text{fill:var(--navy)}
+.legs{display:grid}
+.lg{grid-area:1/1;display:grid;gap:0;transition:opacity .5s,visibility .5s}
+.cycle[data-s="closed"] .lg.o,.cycle[data-s="open"] .lg.c{opacity:0;visibility:hidden;pointer-events:none}
+.sn{grid-area:2/1;margin-top:14px;font:italic 400 clamp(18px,1.8vw,21px)/1.4 var(--serif);color:var(--ink-soft);transition:opacity .5s,visibility .5s}
+.cycle[data-s="open"] .sn.c,.cycle[data-s="closed"] .sn.o{opacity:0;visibility:hidden}
+.lg li{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:13px 0;border-top:1px solid var(--rule)}
+.lg li:last-child{border-bottom:1px solid var(--rule)}
+.lg .n{font:700 15px/1.5 var(--display);color:var(--orange)}
+.lg .tg{display:block;font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mid);margin-bottom:5px}
+.lg b{display:block;font:600 18px/1.3 var(--display);letter-spacing:-.02em}
+.lg span{display:block;margin-top:2px;color:var(--ink-soft);font-size:16px;line-height:1.5}
+.lg.o .n{color:var(--orange)}
+.cyc-note{margin-top:clamp(24px,3vw,36px);max-width:40em;font:italic 400 clamp(20px,2.1vw,26px)/1.35 var(--serif)}
+@media (max-width:860px){.cycle{grid-template-columns:1fr}.cyc-side{order:-1}}
+
+/* 168 hours */
+.hrs-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:26px clamp(24px,4vw,56px);align-items:start}
+.hgrid{display:grid;grid-template-columns:20px repeat(24,minmax(0,1fr));gap:3px;align-items:center}
+.hgrid b{font:600 11px/1 var(--sans);color:var(--ink-soft);text-align:left}
+.hgrid i{display:block;aspect-ratio:1;border-radius:3px;background:rgba(6,37,65,.16);transition:background .6s ease,transform .6s ease,opacity .6s ease;transition-delay:var(--d,0s)}
+.hrs[data-s="b"] i{background:rgba(6,37,65,.1)}
+.hrs[data-s="b"] i[data-c="sun"],.hrs[data-s="c"] i[data-c="sun"],.hrs[data-s="d"] i[data-c="sun"]{background:var(--orange);transform:scale(1.35);position:relative;z-index:1;box-shadow:0 0 0 3px rgba(208,105,17,.25)}
+.hrs[data-s="c"] i[data-c="sleep"],.hrs[data-s="d"] i[data-c="sleep"]{background:rgba(143,179,209,.6)}
+.hrs[data-s="c"] i[data-c="work"],.hrs[data-s="d"] i[data-c="work"]{background:var(--mid)}
+.hrs[data-s="c"] i[data-c="home"],.hrs[data-s="d"] i[data-c="home"]{background:var(--ochre)}
+.hrs[data-s="c"] i[data-c="free"],.hrs[data-s="d"] i[data-c="free"]{background:#6F7F94}
+.hrs[data-s="d"] i:not([data-g]):not([data-c="sun"]){opacity:.38}
+.hrs[data-s="d"] i[data-g],.hrs[data-s="d"] i[data-g][data-c]{background:var(--orange);transform:scale(1.35);position:relative;z-index:1;box-shadow:0 0 0 3px rgba(208,105,17,.25)}
+.hleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14.5px;color:var(--ink-soft);transition:opacity .5s}
+.hrs[data-s="a"] .hleg,.hrs[data-s="b"] .hleg{opacity:0}
+.hleg span{display:inline-flex;align-items:center;gap:8px}
+.hleg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.hleg b{font-variant-numeric:tabular-nums;color:var(--ink)}
+.hcap{min-height:8.5em}
 .hcap h3{font-size:clamp(22px,2.3vw,30px);line-height:1.15}
 .hcap p{margin-top:12px;color:var(--ink-soft);font-size:17.5px}
-@media (max-width:860px){.hrs{grid-template-columns:1fr}.hgrid{gap:3px}}
-/* table */
-.table{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,56px);align-items:center}
-.scene{margin:0}
-.scene svg{width:100%;height:auto;display:block;overflow:visible}
-.scene .ppl{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-.table.in .scene .ppl{opacity:1;transform:none}
-.table.in .p1{transition-delay:.15s}.table.in .p2{transition-delay:.3s}.table.in .p3{transition-delay:.45s}.table.in .p4{transition-delay:.6s}.table.in .p5{transition-delay:.75s}
-.scene .grp{transition:opacity .4s}
-.scene[data-k] .grp{opacity:.18}
-.scene[data-k="1"] .g1,.scene[data-k="2"] .g2,.scene[data-k="3"] .g3,.scene[data-k="4"] .g4{opacity:1}
-.scene .g3 .halo{stroke-dashoffset:0}
-.scene[data-k="3"] .g3 .halo{animation:march 6s linear infinite}
-@keyframes march{to{stroke-dashoffset:-48}}
-.four{display:grid;gap:8px}
-.four button{display:grid;grid-template-columns:34px 1fr;gap:0 12px;align-items:start;width:100%;text-align:left;padding:14px 16px;border:0;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer;color:inherit;font:inherit;transition:box-shadow .2s,background .2s}
-.four button:hover{box-shadow:inset 0 0 0 2px var(--navy)}
-.four button[aria-pressed="true"]{background:var(--ivory);box-shadow:inset 0 0 0 2px var(--navy)}
-.four .n{font:700 17px/1.4 var(--display);color:var(--orange)}
-.four b{display:block;font:700 clamp(18px,1.8vw,21px)/1.25 var(--display);letter-spacing:-.02em}
-.four small{display:block;margin-top:4px;font:400 16px/1.5 var(--sans);color:var(--ink-soft)}
-@media (max-width:860px){.table{grid-template-columns:1fr}}
-.seat{margin-top:clamp(20px,2.6vw,30px);max-width:40em;font:italic 400 clamp(20px,2.1vw,26px)/1.35 var(--serif)}
-.three-h{margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--navy)}
-.three-h h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
-.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
-.c3{background:var(--ivory);border-radius:var(--r);padding:24px 22px 22px;display:flex;flex-direction:column;gap:10px}
-.c3 .ic{width:56px;height:56px;overflow:visible}
-.c3 .ic path{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease .3s}
-.c3 .ic circle{fill:var(--orange)}
-.c3.in .ic path{stroke-dashoffset:0}
-.c3 h4{font:700 clamp(22px,2.2vw,27px)/1.15 var(--display);letter-spacing:-.025em;margin:6px 0 0}
-.c3 p{color:var(--ink-soft)}
-.c3 ul{margin-top:2px;border-top:1px solid var(--rule)}
-.c3 li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.45}
-.c3 .more{margin-top:auto;padding-top:6px;font-weight:600;color:var(--navy);text-decoration-color:var(--orange);text-underline-offset:4px}
-@media (max-width:900px){.cards3{grid-template-columns:1fr}}
+.hcap .big{font:800 clamp(56px,7vw,92px)/.9 var(--display);letter-spacing:-.05em;color:#B35A0E;display:block;margin-bottom:8px}
+.hnote{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+@media (max-width:860px){.hrs-wrap{grid-template-columns:1fr}.hgrid{gap:2px;grid-template-columns:14px repeat(24,minmax(0,1fr))}.hgrid b{font-size:10px}.hcap{min-height:0}}
+
+/* foundation */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--navy)}
+.vs div{padding:22px 24px 8px 0}
+.vs div+div{padding-left:28px;border-left:1px solid var(--rule)}
+.vs h3{font-size:clamp(20px,2vw,26px);line-height:1.2}
+.vs p{margin-top:10px;color:var(--ink-soft)}
+.vs .mut h3{color:var(--ink-soft);font-weight:600}
+.vs .mut h3::before,.vs .fnd h3::before{content:"";display:block;width:34px;height:3px;background:var(--rule);margin-bottom:14px}
+.vs .fnd h3::before{background:var(--orange);width:64px}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule);margin-top:14px;padding-top:22px}}
+.dom{margin-top:clamp(32px,4vw,52px)}
+.dom li{display:grid;grid-template-columns:minmax(120px,.28fr) 1fr;gap:6px 24px;padding:18px 0;border-top:1px solid var(--rule);align-items:baseline}
+.dom li:last-child{border-bottom:1px solid var(--rule)}
+.dom b{font:700 clamp(19px,2vw,25px)/1.2 var(--display);letter-spacing:-.025em}
+.dom b i{display:inline-block;margin-right:12px;width:11px;height:11px;border-radius:50%;background:var(--orange);vertical-align:middle}
+.dom p{font:italic 400 clamp(19px,1.9vw,23px)/1.35 var(--serif);color:var(--ink)}
+@media (max-width:640px){.dom li{grid-template-columns:1fr}}
+.vq{margin:clamp(24px,3vw,36px) 0 0;max-width:40em}
+.vq .lead{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:10px}
+.vq.sent .lead{font:500 17px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-soft)}
+.vq blockquote{margin:0;padding-left:20px;border-left:3px solid var(--orange)}
+.vq blockquote p{font:italic 400 clamp(20px,2.1vw,26px)/1.35 var(--serif)}
+.vq figcaption{margin-top:10px;padding-left:23px;font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.way{margin-top:clamp(32px,4vw,52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px clamp(24px,4vw,56px);align-items:start;padding:clamp(24px,3vw,40px);background:var(--paper);border-radius:var(--r)}
+.way blockquote{margin:0}
+.way blockquote p{font:italic 400 clamp(26px,3vw,40px)/1.2 var(--serif)}
+.way cite{display:block;margin-top:12px;font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--mid)}
+.way .tx p+p{margin-top:12px}.way .tx p{color:var(--ink-soft)}
+@media (max-width:820px){.way{grid-template-columns:1fr}}
+
+/* three */
+.three{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.trio{display:grid;gap:10px;align-content:start}
+.trio button{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:center;padding:14px 20px;border:0;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 1px var(--rule);cursor:pointer;text-align:left;font:700 clamp(20px,2.2vw,26px)/1.15 var(--display);letter-spacing:-.025em;color:var(--navy);transition:box-shadow .2s,background .2s}
+.trio button:hover{box-shadow:inset 0 0 0 2px var(--navy)}
+.trio button[aria-pressed="true"]{background:var(--paper);box-shadow:inset 0 0 0 2px var(--navy)}
+.trio svg{width:64px;height:64px;overflow:visible}
+.trio .ic path{fill:none;stroke:var(--mid);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke .3s}
+.trio .ic circle{fill:var(--mid);transition:fill .3s}
+.trio button[aria-pressed="true"] .ic path{stroke:var(--orange);animation:draw .9s ease both}
+.trio button[aria-pressed="true"] .ic circle{fill:var(--orange)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (max-width:640px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio button{grid-template-columns:1fr;justify-items:center;text-align:center;gap:8px;padding:14px 6px;font-size:15px}.trio svg{width:46px;height:46px}}
+.panel{min-height:21em}
+.panel h3{font-size:clamp(26px,3vw,38px);line-height:1.1}
+.panel .def{margin-top:12px;font-size:18px;color:var(--ink-soft)}
+.panel h4{margin:22px 0 4px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.plink{margin-top:16px;color:var(--ink-soft);font-size:16px}
+.plink a{font-weight:600;color:var(--navy);text-decoration-color:var(--orange);text-underline-offset:4px}
+.panel li{padding:11px 0;border-top:1px solid var(--rule);font-size:17px}
+.panel li:last-child{border-bottom:1px solid var(--rule)}
 .compl{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;max-width:52em}
 .compl .kz-s{width:30px;color:var(--orange);margin-top:6px}
 .compl h3{font-size:clamp(20px,2.2vw,28px);line-height:1.2}
 .compl p{margin-top:8px;color:var(--ink-soft)}
-.vq{margin:clamp(24px,3vw,36px) 0 0;max-width:40em}
-.vq .lead{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:10px}
-.vq blockquote{margin:0;padding-left:20px;border-left:3px solid var(--orange)}
-.vq blockquote p{font:italic 400 clamp(20px,2.1vw,26px)/1.35 var(--serif)}
-.vq figcaption{margin-top:10px;padding-left:23px;font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
-.dark .vq .lead{color:var(--sky)}.dark .vq blockquote p{color:var(--ivory)}.dark .vq figcaption{color:var(--ochre)}
-.dark h2 em{color:var(--ochre)}
-.mapfoot{margin:18px auto 0;max-width:36em;text-align:center;font-size:15px;color:rgba(249,243,231,.78)}
-.mapsec .vq{margin-inline:auto;margin-top:clamp(32px,4vw,52px)}
-/* respond */
-.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.path{background:var(--paper);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:12px}
-.path .pn{font:800 15px/1 var(--display);color:var(--orange)}
-.path h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
-.path p{color:var(--ink-soft)}
-.path .msg{margin:0;padding:14px 16px;border-radius:14px;background:var(--ivory);font:italic 400 19px/1.4 var(--serif)}
-.mini{display:grid;gap:0;counter-reset:m;border-top:1px solid var(--rule)}
-.mini li{counter-increment:m;display:grid;grid-template-columns:28px 1fr;padding:9px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.45}
-.mini li::before{content:counter(m);font:700 14px/1.6 var(--display);color:var(--orange)}
-.acts{display:grid;gap:10px;margin-top:auto;padding-top:6px}
-.acts .btn{justify-content:flex-start;text-align:left;padding:14px 20px;line-height:1.3;border-radius:26px}
-.path .ok{font-size:14.5px;color:var(--mid);min-height:1.2em}
-.talk-note{margin-top:clamp(20px,2.6vw,30px);text-align:center;color:var(--ink-soft);max-width:38em;margin-inline:auto}
-@media (max-width:980px){.paths{grid-template-columns:1fr}}
-.share{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-top:22px;border-top:1px solid var(--rule)}
-.share p{color:var(--ink-soft);max-width:34em}
-.share .ok{font-size:14.5px;color:var(--mid)}
+@media (max-width:860px){.three{grid-template-columns:1fr}.panel{min-height:0}}
+
+/* you / multiplication */
+.mult{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
+.mult svg{width:100%;height:auto;display:block;overflow:visible}
+.mult .ln{stroke:rgba(143,179,209,.7);stroke-width:1.8;fill:none;stroke-dasharray:var(--l,120);stroke-dashoffset:var(--l,120);transition:stroke-dashoffset .9s ease .1s}
+.mult .pp{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .5s .45s,transform .7s cubic-bezier(.3,1.5,.5,1) .45s}
+.mult .ln.on{stroke-dashoffset:0}.mult .pp.on{opacity:1;transform:none}
+.mult .g0{fill:var(--ochre)}.mult .g1{fill:var(--ivory)}.mult .g2{fill:var(--sky)}.mult .g3{fill:var(--orange)}
+.mcap{min-height:12em}
+.mcap .k{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.mcap h3{margin-top:10px;font-size:clamp(26px,3vw,38px);line-height:1.1}
+.mcap p{margin-top:12px;color:rgba(249,243,231,.84);font-size:18px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,72px)}
+.steps3 li{border-top:3px solid var(--ochre);padding-top:16px}
+.steps3 h3{font-size:21px;line-height:1.2}
+.steps3 p{margin-top:8px;color:rgba(249,243,231,.8);font-size:16.5px;line-height:1.5}
+.steps3 q{display:block;margin-top:12px;font:italic 400 18px/1.35 var(--serif);color:var(--ochre);quotes:"»" "«"}
+.steps3 q+small{display:block;margin-top:4px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--sky)}
+html[lang=en] .steps3 q{quotes:"\201C" "\201D"}
+.open4,.inv{--tx:var(--ink-soft);--ln:var(--navy);--ac:var(--orange);--rf:var(--mid)}
+.dark .open4,.dark .inv{--tx:rgba(249,243,231,.84);--ln:var(--rule-d);--ac:var(--ochre);--rf:var(--sky)}
+.open4{margin-top:clamp(40px,5vw,72px)}
+.open4 h3,.inv h3{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
+.open4 .in,.inv .in{margin-top:12px;max-width:38em;color:var(--tx);font-size:18px}
+.open4 ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:22px;border-top:1px solid var(--ln)}
+.open4 li{padding:16px 0 4px}
+.open4 li b{display:block;font:700 18px/1.25 var(--display);letter-spacing:-.02em;color:var(--ac)}
+.open4 li p{margin-top:8px;color:var(--tx);font-size:16px;line-height:1.5}
+@media (max-width:1000px){.open4 ul{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.open4 ul{grid-template-columns:1fr}}
+.inv{margin-top:clamp(40px,5vw,72px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--ln)}
+.inv ol{margin:22px 0 28px;border-top:1px solid var(--ln)}
+.inv li{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:16px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.inv .n{font:700 15px/1.5 var(--display);color:var(--ac)}
+.inv b{display:block;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
+.inv li p{margin-top:8px;max-width:40em;color:var(--tx);font-size:17px;line-height:1.5}
+.inv small{display:block;margin-top:6px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--rf)}
+.mosaicd{margin-top:clamp(36px,4.5vw,60px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--rule-d)}
+.mosaicd h3{font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.mosaicd p{color:rgba(249,243,231,.82)}
+@media (max-width:860px){.mult,.mosaicd{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}.mcap{min-height:0}}
+
 /* map */
 .mapsec .head{text-align:center;margin-inline:auto}
 .mapsec .head p{margin-inline:auto}
+.ask{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin:clamp(20px,3vw,36px) 0 0;border-top:1px solid var(--rule-d)}
+.ask li{padding:16px 0 4px}
+.ask b{display:block;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.ask span{display:block;margin-top:8px;font:italic 400 19px/1.35 var(--serif)}
+@media (max-width:860px){.ask{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ask{grid-template-columns:1fr}}
 .finder{margin:clamp(26px,3vw,36px) auto 0;max-width:560px;display:flex;gap:8px;background:var(--ivory);border-radius:999px;padding:6px}
-.finder .btn{background:var(--navy);color:var(--ivory)}.finder .btn:hover{background:var(--blue)}
 .finder input{flex:1;min-width:0;border:0;background:transparent;font:400 17px var(--sans);color:var(--ink);padding:10px 16px}
 .finder input:focus{outline:none}
-@media (max-width:560px){.finder{flex-direction:column;border-radius:24px;padding:8px}.finder input{padding:12px 14px}.finder .btn{width:100%}}
 .finder:focus-within{box-shadow:0 0 0 2px var(--ochre)}
 .mapstage{position:relative;margin-top:clamp(24px,3vw,40px)}
 .gmap svg{width:100%;height:auto;display:block;overflow:visible}
@@ -218,6 +335,42 @@ h2.small{font-size:clamp(24px,2.8vw,36px);line-height:1.1}
 .legend svg{width:14px;height:14px;overflow:visible}
 .mapnote{margin:clamp(24px,3vw,36px) auto 0;max-width:34em;text-align:center;font:italic 400 clamp(20px,2.1vw,26px)/1.35 var(--serif);color:var(--ivory)}
 
+/* respond */
+.resp{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px clamp(24px,4vw,64px);align-items:start}
+.opts{display:grid;gap:10px;border:0;padding:0;margin:0}
+.opts legend{padding:0;font:600 14px var(--sans);margin-bottom:12px;color:var(--ink-soft)}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:grid;grid-template-columns:28px 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:16px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);font:500 17px/1.4 var(--sans);transition:box-shadow .2s,background .2s}
+.opt span::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--navy);background:var(--ivory);transition:background .2s,box-shadow .2s}
+.opt input:checked+span{background:var(--ivory);box-shadow:inset 0 0 0 2px var(--navy)}
+.opt input:checked+span::before{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.2-8' fill='none' stroke='%23F9F3E7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.opt input:focus-visible+span{outline:2px solid var(--orange);outline-offset:3px}
+.opt:hover span{box-shadow:inset 0 0 0 2px var(--navy)}
+.opt.quiet span{background:transparent}
+.out{min-height:18em}
+.out .hint{color:var(--ink-soft);font-size:17.5px;max-width:30em}
+.out h3{font-size:clamp(22px,2.3vw,30px);line-height:1.15;margin-bottom:6px}
+.nx{display:grid;gap:12px;margin-top:16px}
+.nx>li{padding:18px 20px;border-radius:16px;background:var(--paper);display:grid;gap:6px}
+.nx b{font:700 19px/1.25 var(--display);letter-spacing:-.02em}
+.nx p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.nx .ls{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.nx .ls a{font:600 15px/1.3 var(--sans);text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.nx .tag{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.nx>li.more{background:transparent;box-shadow:inset 0 0 0 1px var(--rule)}
+.talk{margin-top:18px;padding:22px;border-radius:var(--r);background:var(--navy);color:var(--ivory)}
+.talk h3{font-size:21px;line-height:1.2}
+.talk p{margin-top:8px;color:rgba(249,243,231,.82);font-size:16px}
+.talk .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.talk a:not(.btn){color:var(--ivory);text-decoration:underline;text-decoration-color:var(--ochre);text-underline-offset:4px;font-size:15.5px}
+.share{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding-top:22px;border-top:1px solid var(--rule)}
+.share p{color:var(--ink-soft);max-width:34em}
+.share .ok{font-size:14.5px;color:var(--mid)}
+.curious{margin-top:22px;font-size:15.5px;color:var(--ink-soft)}
+.curious a{text-decoration-color:var(--orange);text-underline-offset:4px}
+@media (max-width:860px){.resp{grid-template-columns:1fr}.out{min-height:0}}
+
 /* related */
 .rel{padding-block:clamp(32px,4vw,52px)}
 .rel .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -249,243 +402,316 @@ footer .cr{max-width:62em}
     <a href="/" aria-label="Križišče – domov" data-en-aria="Križišče – home"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <div class="r">
       <button type="button" class="lang" id="langBtn" lang="en">English</button>
-      <a class="btn" href="#odziv" data-en="Next step">Naslednji korak</a>
+      <a class="btn" href="#odziv" data-en="Respond">Odzovite se</a>
     </div>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- 1. THE PROMISE -->
+  <!-- 1. IMAGINE -->
   <section class="hero" id="zacetek">
     <div class="wrap">
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Vision">Vizija</span></span>
-      <h1 data-en="Life in abundance <em>with Jesus</em>">Življenje v obilju <em>z Jezusom</em></h1>
-      <figure class="verse">
-        <blockquote><p data-en="“I came that they may have life and have it abundantly.”">»Jaz sem prišel, da bi imeli življenje in ga imeli v obilju.«</p></blockquote>
-        <figcaption data-en="John 10:10 (ESV)">Jn 10,10</figcaption>
+      <div>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Vision">Vizija</span></span>
+        <h1 data-en="A different way is <em>possible.</em>">Drugače je <em>mogoče.</em></h1>
+        <p class="lead" data-en="We dream of a day when there are disciples of Jesus all over Slovenia who are loving God and loving their neighbor, helping their families flourish, experiencing rich connection with other believers as they faithfully live like the early church where spiritual, relational, and physical needs are met and there is no lack.">Sanjamo o dnevu, ko bodo po vsej Sloveniji Jezusovi učenci, ki ljubijo Boga in svoje bližnje, pomagajo svojim družinam cveteti in doživljajo bogato povezanost z drugimi verniki, ko zvesto živijo kakor prva cerkev, kjer so duhovne, odnosne in telesne potrebe zadovoljene in nikomur ničesar ne manjka.</p>
+        <figure class="pray" style="margin-left:0;margin-right:0">
+          <p data-en="In Slovenia as it is in heaven.">V Sloveniji kakor v nebesih.</p>
+          <small data-en="From the prayer Jesus taught: “on earth as it is in heaven” (Matthew 6:10, ESV)">Iz molitve, ki nas jo je naučil Jezus: »kakor v nebesih tako na zemlji« (Matej 6,10)</small>
+        </figure>
+        <p class="by" data-en="Written by Jordan Shirkman, President of Križišče.">Zapisal Jordan Shirkman, predsednik Križišča.</p>
+      </div>
+      <figure class="hv" id="hv">
+        <svg viewBox="-8 -8 1016 668" id="hvSvg" role="img" aria-label="Zemljevid slovenskih občin, ki se ena za drugo prižigajo iz teme v svetlobo." data-en-aria="A map of Slovenia’s municipalities lighting up one by one, from darkness to light."></svg>
+        <figcaption><span class="k" data-en="Our dream for Slovenia">Naš sen za Slovenijo</span></figcaption>
       </figure>
-      <p class="lead" data-en="What would it look like if Jesus’ love shaped our relationships at home, at work, and in our neighborhoods? We dream of a Slovenia where people in every municipality can discover Jesus together in Scripture, stand beside one another, and care for the people around them. It can begin with a few people around one table.">Kako bi bilo videti, če bi Jezusova ljubezen oblikovala naše odnose doma, pri delu in v soseski? Sanjamo o Sloveniji, kjer bi ljudje v vsaki občini lahko skupaj odkrivali Jezusa v Svetem pismu, si stali ob strani in skrbeli za ljudi okoli sebe. To se lahko začne z nekaj ljudmi okoli ene mize.</p>
-      <p class="pray" data-en="In Slovenia as it is in heaven.">V Sloveniji kakor v nebesih.</p>
-      <p class="cta"><a class="btn warm" href="#odziv" data-en="See possible next steps">Poglejte možne naslednje korake</a></p>
-    </div>
-  </section>
-
-  <section class="fullband paper" id="obilje" aria-labelledby="obH">
-    <div class="wrap">
-      <h2 id="obH" class="small" data-en="What does abundance look like?">Kako izgleda obilje?</h2>
-      <ul class="full">
-        <li class="rv" style="--i:0"><b data-en="Receiving grace">Prejeti milost</b><p data-en="God welcomes you even when you stumble or you are at the bottom.">Bog vas sprejema, tudi ko spodrsne ali ko ste na dnu.</p></li>
-        <li class="rv" style="--i:1"><b data-en="Learning to forgive">Naučiti se odpuščati</b><p data-en="Forgiving others, and accepting forgiveness, when things grind at home or at work.">Odpustiti drugim in sprejeti odpuščanje, ko zaškriplje doma ali v službi.</p></li>
-        <li class="rv" style="--i:2"><b data-en="Someone to call">Imeti koga, ki ga lahko pokličete</b><p data-en="Knowing there is someone on the other end of the phone when the week is hard.">Vedeti, da je nekdo na drugi strani telefona, ko je teden težak.</p></li>
-        <li class="rv" style="--i:3"><b data-en="Finding ways to serve">Najti načine, kako služiti</b><p data-en="Discovering how what you have can help a neighbor, a coworker, or a family in need.">Odkriti, kako lahko s tem, kar imate, pomagate sosedu, sodelavcu ali družini v stiski.</p></li>
-      </ul>
     </div>
   </section>
 
   <div class="wrap brk"><div class="kz-break"></div></div>
 
-  <!-- 2. THE CHALLENGE -->
-  <section id="teden">
+  <!-- 2. BARRIERS -->
+  <section id="krog">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="The challenge">Izziv</span></span>
-        <h2 data-en="How does faith come alive <em>in the middle of the week?</em>">Kako vera zaživi <em>sredi tedna?</em></h2>
-        <p data-en="Sunday is one hour. Most of life happens in the rest of the week. These are moments many of us recognize:">Nedelja je ena ura. Večina življenja se zgodi ves preostali teden. To so trenutki, ki jih marsikdo pozna:</p>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="The water we swim in">Voda, v kateri plavamo</span></span>
+        <h2 data-en="Why do the people around us <em>want nothing to do with Jesus?</em>">Zakaj ljudje okoli nas <em>nočejo imeti nič z Jezusom?</em></h2>
+        <p data-en="Many people agree that Jesus was a good teacher. So why aren’t they putting his teachings into practice, and why aren’t they interested in a relationship with a God they can’t see? As Christians, we have to identify the water we’re swimming in.">Mnogi se strinjajo, da je bil Jezus dober učitelj. Zakaj potem njegovih naukov ne uresničujejo in zakaj jih ne zanima odnos z Bogom, ki ga ne vidijo? Kot kristjani moramo prepoznati vodo, v kateri plavamo.</p>
+        <figure class="fish">
+          <blockquote><p data-en="Two young fish are swimming along when an older fish passes the other way and nods: “Morning, boys. How’s the water?” The young fish swim on. After a while one looks at the other and asks: “What is water?”">Dve mladi ribi plavata mimo starejše, ki jima pokima: »Dobro jutro, fanta! Kakšna je voda danes?« Mladi ribi plavata naprej. Čez nekaj časa se ena ozre k drugi in vpraša: »Kaj sploh je voda?«</p></blockquote>
+          <figcaption data-en="A well-known parable, from David Foster Wallace’s speech “This Is Water”.">Znana prispodoba iz govora Davida Fosterja Wallacea »This Is Water«.</figcaption>
+        </figure>
+        <p data-en="In our modern world, many of us are swimming in a broadly shame-based, low-agency culture, in Slovenia especially. A number of these things ring true to me, as I have talked them over with the people around me, both those who follow Jesus and those who are far from God.">V sodobnem svetu mnogi plavamo v kulturi, ki jo v veliki meri določata sram in občutek nemoči, v Sloveniji še posebej. Marsikaj od tega se mi zdi res, kot kažejo pogovori z ljudmi okoli mene, tako s tistimi, ki sledijo Jezusu, kot s tistimi, ki so daleč od Boga.</p>
       </div>
-      <ul class="sit">
-        <li class="rv" style="--i:0"><b data-en="A relationship is strained.">Odnos je napet.</b><p data-en="What does following Jesus look like when you and someone close to you cannot understand each other?">Kako izgleda slediti Jezusu, ko se z nekom, ki vam je blizu, ne razumete?</p></li>
-        <li class="rv" style="--i:1"><b data-en="Work is exhausting.">Delo vas izčrpava.</b><p data-en="What does faith look like on Monday at seven, with a long day ahead?">Kako izgleda vera v ponedeljek ob sedmih, ko je pred vami dolg dan?</p></li>
-        <li class="rv" style="--i:2"><b data-en="A friend is going through something hard.">Prijatelj gre skozi nekaj težkega.</b><p data-en="What can you say or do when you do not know what to say?">Kaj lahko rečete ali storite, ko ne veste, kaj bi rekli?</p></li>
-      </ul>
-      <p class="obs rv" data-en="In moments like these, many people feel alone. Not because no one cares, but because they do not know where to turn. Faith was never meant to be carried alone.">V takih trenutkih se marsikdo počuti osamljeno. Ne zato, ker mu ni mar za druge, ampak ker ne ve, kam bi se obrnil. Vera ni mišljena kot nekaj, kar nosimo sami.</p>
-
-      <div class="hrs rv" id="hrs">
-        <div class="hgrid" id="hgrid" role="img" aria-label="168 kvadratkov predstavlja uro za uro cel teden. Eden je obarvan: nedeljsko bogoslužje." data-en-aria="168 squares stand for every hour of a week. One is colored: the Sunday gathering."></div>
-        <div class="hcap">
-          <span class="big" aria-hidden="true">1 / 168</span>
-          <h3 data-en="One hour on Sunday. A hundred and sixty-seven others.">Ena ura v nedeljo. In še 167 drugih.</h3>
-          <p data-en="The Sunday gathering is precious. But the other 167 hours are at home, at work, with friends and neighbors. That is where faith is tested, and where we can support one another.">Nedeljsko bogoslužje je dragoceno. A preostalih 167 ur je doma, v službi, med prijatelji in sosedi. Tam se vera preizkusi in tam si lahko stojimo ob strani.</p>
-          <p data-en="People today trust relationships and experience more than lectures. So we do not only need better Sundays. We need people beside us through the whole week.">Ljudje danes bolj kot predavanjem zaupajo odnosom in izkušnjam. Zato ne potrebujemo le boljših nedelj, ampak ljudi ob strani čez ves teden.</p>
+      <div class="cycle rv" id="cycle" data-s="closed">
+        <div class="cyc-side">
+          <div class="cyc-svg" id="cycSvg" role="img" aria-label="Pet občutkov tvori cikel, ki se stiska navznoter. Ko se odpre, iz njega vodi pot prek milosti, identitete, namena in skupnosti." data-en-aria="Five feelings form a cycle that tightens inward. When it opens, a path leads out through grace, identity, purpose and community."></div>
+          <div class="scrub">
+            <p class="hint" data-en="Drag to see the difference.">Povlecite, da vidite razliko.</p>
+            <input type="range" id="cycRange" min="0" max="100" step="1" value="0" aria-label="Od cikla do poti" data-en-aria="From the cycle to the path">
+          </div>
+          <div class="tabs" role="group" aria-label="Pogled" data-en-aria="View">
+            <button type="button" data-s="closed" aria-pressed="true" data-en="The cycle">Cikel</button>
+            <button type="button" data-s="open" aria-pressed="false" data-en="The path">Pot</button>
+          </div>
+        </div>
+        <div class="legs" aria-live="polite">
+          <ol class="lg c" id="lgC">
+            <li data-i="0"><span class="n">1</span><div><b data-en="“What will the neighbors say?”">»Kaj bodo pa sosedje rekli?«</b><span data-en="Who do you think you are? Why do you think you could do something different than anyone else?">Kdo pa mislite, da ste? Kaj je pri vas tako posebnega, da bi bilo drugače?</span></div></li>
+            <li data-i="1"><span class="n">2</span><div><b data-en="“I am not enough.”">»Nisem dovolj.«</b><span data-en="“You’re not good enough, so you can’t change. You can’t change, and that’s why you’ll never be good enough.”">»Niste dovolj, zato se ne morete spremeniti. Ne morete se spremeniti, zato ne boste nikoli dovolj.«</span></div></li>
+            <li data-i="2"><span class="n">3</span><div><b data-en="“Why bother?”">»Čemu se truditi?«</b><span data-en="Fear becomes the loudest voice in the room, shouting to us that we will be all alone if we step out in faith.">Strah postane najglasnejši glas v sobi in nam kriči, da bomo čisto sami, če bomo stopili v veri.</span></div></li>
+            <li data-i="3"><span class="n">4</span><div><b data-en="“I can’t live differently.”">»Drugače ne znam živeti.«</b><span data-en="I’ve never seen anyone else do that.">Saj mi tega še nihče ni pokazal.</span></div></li>
+            <li data-i="4"><span class="n">5</span><div><b data-en="“Faith is just another system.”">»Vera je le še en sistem.«</b><span data-en="Faith is not the foundation it was meant to be but is seen as just another system in the midst of brokenness, hopelessness, and despair.">Vera ni temelj, kakršen bi morala biti, ampak se zdi le še en sistem sredi zlomljenosti, brezupa in obupa.</span></div></li>
+          </ol>
+          <ol class="lg o" id="lgO" aria-hidden="true">
+            <li data-i="0"><span class="n">1</span><div><i class="tg" data-en="Identity">Identiteta</i><b data-en="“While people say I’m not enough, God has called me by name and said I am his.”">»Ljudje pravijo, da nisem dovolj, Bog pa me je poklical po imenu in rekel, da pripadam njemu.«</b><span data-en="We show them a Christ who takes away their shame and calls them children of God. We hold a crown above their heads and help them grow into it.">Pokažemo jim Kristusa, ki jim odvzame sram in jih imenuje Božje otroke. Nad glavo jim držimo krono in jim pomagamo zrasti vanjo.</span></div></li>
+            <li data-i="1"><span class="n">2</span><div><i class="tg" data-en="Grace">Milost</i><b data-en="“I didn’t realize there was a better way to live. Then someone invited me into a group of people who stand beside me.”">»Da obstaja boljši način življenja, mi ni bilo jasno. Potem me je nekdo povabil k skupini ljudi, ki mi stojijo ob strani.«</b><span data-en="A covenant-keeping God who didn’t cut them off, but rather cut off his own Son to bring them back into the family.">Bog zaveze, ki jih ni zavrgel, ampak je dal svojega Sina, da bi jih pripeljal nazaj v družino.</span></div></li>
+            <li data-i="2"><span class="n">3</span><div><i class="tg" data-en="Vision">Vizija</i><b data-en="“Being connected to people who see me with God’s eyes has changed what I believe is possible for myself and those around me.”">»Povezanost z ljudmi, ki me vidijo z Božjimi očmi, je spremenila, kaj verjamem, da je mogoče zame in za ljudi okoli mene.«</b><span data-en="There is space in the family of God for both the indulgent sinner and the self-righteous sinner.">V Božji družini je prostor za grešnika, ki hlepi po užitkih, in za grešnika, ki se zanaša na svojo pravičnost.</span></div></li>
+            <li data-i="3"><span class="n">4</span><div><i class="tg" data-en="Purpose">Namen</i><b data-en="“I’ve discovered my God-given purpose, and I know how I can live that out to honor God and make the world around me a better place.”">»Odkrit je moj od Boga dani namen in vem, kako ga lahko živim v čast Bogu in za boljši svet okoli sebe.«</b><span data-en="A sense of purpose is possible in a world adrift in apathy. We believe in them, stand beside them, and help them believe that failure is not what defines them.">Smisel je mogoč tudi v svetu, ki se izgublja v brezbrižnosti. Verjamemo vanje, stojimo ob njih in jim pomagamo verjeti, da jih neuspeh ne opredeljuje.</span></div></li>
+          </ol>
+          <p class="sn c" data-en="When shame convinces me that I’m not enough, I feel like giving up.">Ko me sram prepriča, da nisem dovolj, se mi zdi, da je najbolje obupati.</p>
+          <p class="sn o" aria-hidden="true" data-en="How sweet is the gift of encouragement and belief to a soul that is steeped in shame!">Kako sladek je dar spodbude in zaupanja duši, ki je prepojena s sramom!</p>
         </div>
       </div>
+      <div class="why rv">
+        <h3 class="wl" data-en="What I notice keeping people from Jesus">Kaj opažam, da ljudi oddaljuje od Jezusa</h3>
+        <ul class="c2">
+          <li><b data-en="Grace seems out of reach">Milost se zdi nedosegljiva</b><p data-en="Grace doesn’t seem like good news if you don’t believe it is actually for you.">Milost se ne zdi dobra novica, če ne verjamete, da je res za vas.</p></li>
+          <li><b data-en="Faith doesn’t affect life">Vera ne vpliva na življenje</b><p data-en="People don’t understand what God has to do with everyday life.">Ljudje ne razumejo, kaj ima Bog opraviti z vsakdanjim življenjem.</p></li>
+        </ul>
+        <h3 class="wl" style="margin-top:clamp(28px,3.4vw,44px)" data-en="In a postmodern world">V postmodernem svetu</h3>
+        <ul class="c3">
+          <li><p data-en="Friendship and community are important.">Prijateljstvo in skupnost sta pomembna.</p></li>
+          <li><p data-en="Experiences are important and reliable.">Izkušnje so pomembne in zanesljive.</p></li>
+          <li><p data-en="The mystical and unknown engage attention.">Skrivnostno in neznano pritegne pozornost.</p></li>
+        </ul>
+        <h3 class="wl" style="margin-top:clamp(28px,3.4vw,44px)" data-en="Postmodern people seek">Postmoderni ljudje iščejo</h3>
+        <ul class="c3">
+          <li><p data-en="Experience over understanding.">Izkušnjo namesto razumevanja.</p></li>
+          <li><p data-en="Relationships over events.">Odnose namesto dogodkov.</p></li>
+          <li><p data-en="Discovering over teaching.">Odkrivanje namesto poučevanja.</p></li>
+        </ul>
+        <p class="sum" data-en="In a world shaped by experiences instead of truth, trying to help people who are separated from God (a God they don’t even believe exists because of their sin) doesn’t make sense to them. We have to start somewhere different.">V svetu, ki ga oblikujejo izkušnje namesto resnice, se ljudem, ki so ločeni od Boga (Boga, v katerega zaradi svojega greha sploh ne verjamejo, da obstaja), prizadevanje, da bi jim pomagali, ne zdi smiselno. Začeti moramo drugje.</p>
+        <p class="sum q" data-en="How do we connect with people who are far from God, and help them experience Jesus in light of this culture?">Kako se povezati z ljudmi, ki so daleč od Boga, in jim v luči te kulture pomagati doživeti Jezusa?</p>
+      </div>
+      <p class="cyc-note rv" data-en="Our greatest opportunities are where the most bitter fruits are being consumed.">Naše največje priložnosti so tam, kjer se uživajo najbolj grenki sadovi.</p>
+      <figure class="vq sent rv"><p class="lead" data-en="While Jesus was speaking to a crowd in the Middle East, the feeling of being harassed and helpless certainly feels true in our world today.">Jezus je govoril množici na Bližnjem vzhodu, a občutek, da smo izmučeni in razkropljeni, se v našem svetu danes zagotovo zdi resničen.</p><blockquote><p data-en="“When he saw the crowds, he had compassion for them, because they were harassed and helpless, like sheep without a shepherd.”">»Ko je zagledal množice, so se mu zasmilile, ker so bile izmučene in razkropljene kakor ovce, ki nimajo pastirja.«</p></blockquote><figcaption data-en="Matthew 9:36 (ESV)">Matej 9,36</figcaption></figure>
+
+      <div class="inv rv">
+        <h3 data-en="The invitations are Jesus’ invitations">Povabila so Jezusova povabila</h3>
+        <p class="in" data-en="We do not invent them. We pass them on, one person to the next.">Ne izmišljamo si jih. Podajamo jih naprej, od osebe do osebe.</p>
+        <ol>
+          <li><span class="n">1</span><div><b data-en="Come and see">»Pridita in bosta videla.«</b><p data-en="Journey with others who are walking with Jesus, and see how it makes a difference in their lives.">Pridružite se ljudem, ki hodijo z Jezusom, in poglejte, kakšno razliko to naredi v njihovem življenju.</p><small data-en="John 1:39 (ESV): “Come and you will see.”">Jn 1,39</small></div></li>
+          <li><span class="n">2</span><div><b data-en="Follow me">»Hodíta za menoj«</b><p data-en="Begin putting into practice the things Jesus did, like praying and being with other people who are walking with him.">Začnite uresničevati to, kar je delal Jezus: molite in bodite z drugimi, ki hodijo z njim.</p><small data-en="Matthew 4:19 (ESV): “Follow me”">Mt 4,19</small></div></li>
+          <li><span class="n">3</span><div><b data-en="Repent and believe">»Spreobrnite se in verujte evangeliju!«</b><p data-en="You discover the truth of Jesus for yourself and see that he is the way. You begin to do what he does. The truth of who he is brings order to the chaos around us and within us.">Za Jezusovo resnico se prepričate sami in vidite, da je on pot. Začnete delati to, kar dela on. Resnica o tem, kdo je, prinaša red v kaos okoli nas in v nas.</p><small data-en="Mark 1:15 (ESV): “repent and believe in the gospel”">Mr 1,15</small></div></li>
+          <li><span class="n">4</span><div><b data-en="I will make you fishers of men">»naredil vaju bom za ribiča ljudi«</b><p data-en="The abundant life Jesus offers is journeying with him to bring the hope of God’s kingdom to the people around us.">Življenje v izobilju, ki ga ponuja Jezus, je hoditi z njim in prinašati upanje Božjega kraljestva ljudem okoli nas.</p><small data-en="Matthew 4:19 (ESV): “I will make you fishers of men”">Mt 4,19</small></div></li>
+          <li><span class="n">5</span><div><b data-en="Go and bear much fruit">»da greste in obrodite sad«; »da obrodite obilo sadu«</b><p data-en="People learn to share with others what they have been learning. The point is not only to walk with Jesus for ourselves, but to see his love and life overflow in our lives and in the lives of the people around us.">Ljudje se učijo drugim predati, česar so se naučili. Ne gre le za to, da sami hodimo z Jezusom, ampak da se njegova ljubezen in življenje prelivata v naše življenje in v življenje ljudi okoli nas.</p><small data-en="John 15:16, 8 (ESV): “go and bear fruit”, “bear much fruit”">Jn 15,16.8</small></div></li>
+        </ol>
+        <a class="btn" href="#odziv" data-en="Respond to his invitation">Odzovite se na njegovo povabilo</a>
+      </div>
     </div>
   </section>
 
   <div class="wrap brk"><div class="kz-break"></div></div>
 
-  <!-- 3. THE POSSIBILITY -->
-  <section id="miza" class="paper">
+  <!-- 4. A DIFFERENT KIND OF COMMUNITY -->
+  <section id="skupnost" class="paper">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="The possibility">Možnost</span></span>
-        <h2 data-en="It can begin <em>around one table.</em>">Začne se lahko <em>okoli ene mize.</em></h2>
-        <p data-en="A few people gather at home, in a café, or in a garden. Nothing special, but the same four things every week:">Nekaj ljudi se zbere doma, v kavarni ali na vrtu. Nič posebnega, a vsak teden enake štiri stvari:</p>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="A different kind of community">Drugačna vrsta skupnosti</span></span>
+        <h2 data-en="A small spiritual family <em>that walks with Jesus.</em>">Majhna duhovna družina, <em>ki hodi z Jezusom.</em></h2>
+        <p data-en="Not another program or event. Small, close communities where life with Jesus happens across the whole week. Close means really close: the same neighborhood, village or block, so that we see each other more than once a week. Three things belong together.">Ne še en program ali dogodek. Majhne, bližnje skupnosti, v katerih se življenje z Jezusom dogaja čez ves teden. Bližnje pomeni res blizu: v isti soseski, vasi ali bloku, da se vidimo večkrat kot enkrat na teden. Tri stvari sodijo skupaj.</p>
       </div>
-      <div class="table rv" id="table">
-        <figure class="scene">
-          <svg viewBox="0 0 640 420" id="scene" role="img" aria-label="Pet ljudi sedi okoli okrogle mize. Na mizi so odprta Sveta pisma, skodelice in kruh. Eden stol je prazen, da ga lahko zasede nekdo nov." data-en-aria="Five people sit around a round table. On it are an open Bible, cups, and bread. One chair is empty so someone new can take it.">
-            <defs><radialGradient id="glow"><stop offset="0" stop-color="#E9A009" stop-opacity=".55"/><stop offset="1" stop-color="#E9A009" stop-opacity="0"/></radialGradient></defs>
-            <ellipse cx="320" cy="226" rx="300" ry="170" fill="url(#glow)"/>
-            <g class="grp g3"><ellipse class="halo" cx="320" cy="236" rx="226" ry="104" fill="none" stroke="#E9A009" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round"/></g>
-            <!-- back row -->
-            <g class="ppl p1" fill="#235D80"><circle cx="190" cy="104" r="21"/><path d="M150 168a40 46 0 0 1 80 0z"/></g>
-            <g class="ppl p2" fill="#D06911"><circle cx="320" cy="84" r="22"/><path d="M278 150a42 48 0 0 1 84 0z"/></g>
-            <g class="ppl p3" fill="#104167"><circle cx="450" cy="104" r="21"/><path d="M410 168a40 46 0 0 1 80 0z"/></g>
-            <!-- sides -->
-            <g class="ppl p4" fill="#E9A009"><circle cx="78" cy="214" r="21"/><path d="M38 280a40 46 0 0 1 80 0z"/></g>
-            <g class="ppl p5" fill="#8FB3D1"><circle cx="562" cy="214" r="21"/><path d="M522 280a40 46 0 0 1 80 0z"/></g>
-            <!-- table -->
-            <ellipse cx="320" cy="244" rx="210" ry="94" fill="#062541"/>
-            <ellipse cx="320" cy="236" rx="210" ry="94" fill="#F1E7D3" stroke="#062541" stroke-width="3"/>
-            <!-- Bible -->
-            <g class="grp g1">
-              <path d="M276 232l44 -10l44 10v46l-44 -10l-44 10z" fill="#F9F3E7" stroke="#062541" stroke-width="2.5" stroke-linejoin="round"/>
-              <path d="M320 222v46" stroke="#062541" stroke-width="2.5"/>
-              <path d="M286 242l28 -6M286 252l28 -6M326 236l28 6M326 246l28 6" stroke="#235D80" stroke-width="2" stroke-linecap="round"/>
-              <g class="rays" stroke="#E9A009" stroke-width="3" stroke-linecap="round"><path d="M320 206v-14M296 210l-8 -10M344 210l8 -10"/></g>
-            </g>
-            <!-- cups and bread -->
-            <g fill="#D06911" stroke="#062541" stroke-width="2"><path d="M224 234h26v18a13 13 0 0 1 -26 0z"/><path d="M396 234h26v18a13 13 0 0 1 -26 0z" fill="#235D80"/></g>
-            <g fill="none" stroke="#062541" stroke-width="2"><path d="M250 240a7 7 0 0 1 0 10M422 240a7 7 0 0 1 0 10"/></g>
-            <ellipse cx="344" cy="296" rx="26" ry="11" fill="#E9A009" stroke="#062541" stroke-width="2"/>
-            <!-- talk bubbles -->
-            <g class="grp g2" fill="#F9F3E7" stroke="#062541" stroke-width="2.2">
-              <g><rect x="196" y="38" width="54" height="30" rx="14"/><circle cx="212" cy="53" r="2.6" fill="#062541"/><circle cx="223" cy="53" r="2.6" fill="#062541"/><circle cx="234" cy="53" r="2.6" fill="#062541"/></g>
-              <g><rect x="372" y="28" width="54" height="30" rx="14"/><circle cx="388" cy="43" r="2.6" fill="#062541"/><circle cx="399" cy="43" r="2.6" fill="#062541"/><circle cx="410" cy="43" r="2.6" fill="#062541"/></g>
-              <g><rect x="488" y="128" width="54" height="30" rx="14"/><circle cx="504" cy="143" r="2.6" fill="#062541"/><circle cx="515" cy="143" r="2.6" fill="#062541"/><circle cx="526" cy="143" r="2.6" fill="#062541"/></g>
-            </g>
-            <!-- one step -->
-            <g class="grp g4"><rect x="446" y="268" width="62" height="44" rx="6" fill="#F9F3E7" stroke="#062541" stroke-width="2.2" transform="rotate(-6 477 290)"/><path d="M462 290l9 9l17 -19" fill="none" stroke="#D06911" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-6 477 290)"/></g>
-            <!-- empty chair: the welcome -->
-            <g class="chair"><path d="M270 392h100M284 392v-22M356 392v-22M278 370h84v-34" fill="none" stroke="#062541" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/><text x="320" y="412" text-anchor="middle" font-family="Schibsted Grotesk, sans-serif" font-size="14" font-weight="600" fill="#235D80" id="chairLbl">prazen stol</text></g>
-          </svg>
-        </figure>
-        <ol class="four" id="four">
-          <li><button type="button" data-k="1" aria-pressed="false"><span class="n">1</span><span><b data-en="We open Scripture.">Odpremo Sveto pismo.</b><small data-en="We read a short passage and ask: what does this say about God, and what about us?">Preberemo kratek odlomek in se vprašamo: kaj to pove o Bogu in kaj o nas?</small></span></button></li>
-          <li><button type="button" data-k="2" aria-pressed="false"><span class="n">2</span><span><b data-en="We talk honestly.">Iskreno se pogovorimo.</b><small data-en="We say how we really are, and we listen to one another.">Povemo, kako smo zares, in si prisluhnemo.</small></span></button></li>
-          <li><button type="button" data-k="3" aria-pressed="false"><span class="n">3</span><span><b data-en="We pray for one another.">Molimo drug za drugega.</b><small data-en="For what weighs on us, and for the people we love.">Za to, kar nas tišči, in za ljudi, ki jih imamo radi.</small></span></button></li>
-          <li><button type="button" data-k="4" aria-pressed="false"><span class="n">4</span><span><b data-en="We choose one step for the week.">Izberemo en korak za ta teden.</b><small data-en="Something small we will put into practice, and next time we say how it went.">Nekaj majhnega, kar bomo uresničili, in naslednjič povemo, kako je šlo.</small></span></button></li>
-        </ol>
+      <div class="three rv" id="three">
+        <div class="trio" id="vtabs" role="group" aria-label="Trije deli" data-en-aria="Three parts">
+          <button type="button" data-k="bog" aria-pressed="true"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 56V14"/><path pathLength="1" d="M20 26L32 12L44 26"/><circle cx="32" cy="56" r="4.5"/></svg><span class="t"></span></button>
+          <button type="button" data-k="drug" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M29 19L15 43"/><path pathLength="1" d="M35 19L49 43"/><path pathLength="1" d="M18 48H46"/><circle cx="32" cy="14" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="52" cy="48" r="5"/></svg><span class="t"></span></button>
+          <button type="button" data-k="druge" aria-pressed="false"><svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M37 27L52 12"/><path pathLength="1" d="M27 27L12 12"/><path pathLength="1" d="M37 37L52 52"/><path pathLength="1" d="M27 37L12 52"/><circle cx="32" cy="32" r="6"/><circle cx="52" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="52" cy="52" r="3.5"/><circle cx="12" cy="52" r="3.5"/></svg><span class="t"></span></button>
+        </div>
+        <div class="panel" id="vpanel" aria-live="polite"></div>
       </div>
-      <p class="seat rv" data-en="The empty chair is for anyone: a friend who is curious about Jesus, a neighbor, a coworker. They can come, read, ask, and explore at their own pace.">Prazen stol je za vsakogar: za prijatelja, ki ga Jezus zanima, za soseda, za sodelavca. Lahko pride, bere, sprašuje in odkriva v svojem tempu.</p>
-
-      <div class="three-h rv"><h3 data-en="With God, with each other, for others">Z Bogom, drug z drugim, za druge</h3></div>
-      <div class="cards3">
-        <article class="c3 rv" style="--i:0">
-          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 56V14"/><path pathLength="1" d="M20 26L32 12L44 26"/><circle cx="32" cy="56" r="4.5"/></svg>
-          <h4 data-en="With God">Z Bogom</h4>
-          <p data-en="Together we read Scripture, pray, and listen to God. You do not need to know everything to begin.">Skupaj beremo Sveto pismo, molimo in poslušamo Boga. Za začetek vam ni treba vedeti vsega.</p>
-          <ul><li data-en="We retell the passage in our own words so we truly understand it.">Odlomek obnovimo s svojimi besedami, da ga zares razumemo.</li><li data-en="We pray for one another and listen to what God shows us.">Molimo drug za drugega in poslušamo, kaj nam Bog pokaže.</li></ul>
-          <a class="more" href="/viri/odkrivanje-svetega-pisma" id="lnkDbs" data-en="How Discovery Bible Study works →">Kako poteka Odkrivanje Svetega pisma →</a>
-        </article>
-        <article class="c3 rv" style="--i:1">
-          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M29 19L15 43"/><path pathLength="1" d="M35 19L49 43"/><path pathLength="1" d="M18 48H46"/><circle cx="32" cy="14" r="5"/><circle cx="12" cy="48" r="5"/><circle cx="52" cy="48" r="5"/></svg>
-          <h4 data-en="With each other">Drug z drugim</h4>
-          <p data-en="We become a family where no one goes unnoticed: we eat together, help one another, and forgive.">Postanemo družina, v kateri nihče ne ostane neopažen: skupaj jemo, si pomagamo in odpuščamo.</p>
-          <ul><li data-en="A shared meal where nobody can go unnoticed.">Skupen obrok, pri katerem nihče ne ostane neopažen.</li><li data-en="A message on a hard day, and help with a move.">Sporočilo ob težkem dnevu in pomoč pri selitvi.</li></ul>
-        </article>
-        <article class="c3 rv" style="--i:2">
-          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M37 27L52 12"/><path pathLength="1" d="M27 27L12 12"/><path pathLength="1" d="M37 37L52 52"/><path pathLength="1" d="M27 37L12 52"/><circle cx="32" cy="32" r="6"/><circle cx="52" cy="12" r="3.5"/><circle cx="12" cy="12" r="3.5"/><circle cx="52" cy="52" r="3.5"/><circle cx="12" cy="52" r="3.5"/></svg>
-          <h4 data-en="For others">Za druge</h4>
-          <p data-en="We love the people around us: we pray for them, listen to them, and help them where life already happens.">Ljubimo ljudi okoli sebe: molimo zanje, jim prisluhnemo in pomagamo tam, kjer življenje že poteka.</p>
-          <ul><li data-en="Praying for neighbors and coworkers by name.">Molitev za sosede in sodelavce po imenih.</li><li data-en="Practical help for a family in need.">Praktična pomoč družini v stiski.</li></ul>
-        </article>
-      </div>
-
+      <figure class="vq rv"><p class="lead" data-en="How others will recognize us">Po čem nas bodo drugi prepoznali</p><blockquote><p data-en="“By this all people will know that you are my disciples, if you have love for one another.”">»Po tem bodo vsi spoznali, da ste moji učenci, če boste med seboj imeli ljubezen.«</p></blockquote><figcaption data-en="John 13:35 (ESV)">Janez 13,35</figcaption></figure>
       <div class="compl rv">
         <i class="kz-s kz-s-orange" aria-hidden="true"></i>
         <div>
-          <h3 data-en="Alongside existing Christian communities">Ob obstoječih krščanskih skupnostih</h3>
-          <p data-en="These gatherings are not instead of churches. They help Christians from different traditions live their faith through the whole week, and they support communities where Jesus is at the center, so that everyone has access to community, not only on Sundays but any day of the week.">Ta srečanja niso namesto cerkva. Kristjanom iz različnih tradicij pomagajo živeti vero čez ves teden in podpirajo skupnosti, kjer je Jezus v središču, da ima vsak dostop do skupnosti, ne le ob nedeljah, ampak vsak dan v tednu.</p>
+          <h3 data-en="Standing firmly beside each other">Trdno si stojimo ob strani</h3>
+          <p data-en="We have to help break up the boxing match as much as possible to make the rounds seem less daunting by being in the corner for one another. We encourage our brothers and sisters to sit a while, take a break, apply the love of Jesus to their wounds, and speak life into them as we help them get back into the ring and keep going.">Pomagati moramo prekiniti ta dvoboj, kolikor se da, da se runde zdijo manj zastrašujoče, tako da smo drug drugemu v kotu. Brate in sestre spodbujamo, naj se za trenutek usedejo in si odpočijejo, na njihove rane polagamo Jezusovo ljubezen in jim govorimo življenje, da se lahko vrnejo v ring in gredo naprej.</p>
         </div>
+      </div>
+      <div class="compl rv">
+        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
+        <div>
+          <h3 data-en="Alongside existing churches, not instead of them">Ob obstoječih cerkvah, ne namesto njih</h3>
+          <p data-en="We want to support existing communities where Jesus is at the center and help them re-envision how they can grow and multiply so that everyone has access to a community, not just on Sundays, but any day of the week.">Želimo podpirati obstoječe skupnosti, v katerih je Jezus v središču, in jim pomagati na novo zamisliti, kako lahko rastejo in se množijo, tako da ima vsak dostop do skupnosti, ne le ob nedeljah, ampak vsak dan v tednu.</p>
+        </div>
+      </div>
+
+      <div class="open4 rv">
+        <h3 data-en="When people open up">Kdaj se ljudje odprejo</h3>
+        <p class="in" data-en="Most people will not come to faith until they have experienced a disruption in the way that they are thinking, living, or feeling.">Večina ljudi ne pride do vere, dokler ne doživi pretresa v tem, kako razmišlja, živi ali čuti.</p>
+        <ul>
+          <li><b data-en="When they have children">Ko dobijo otroke</b><p data-en="“What am I going to teach my kids? What do I want to pass on? Does faith play a role in their formation?”">»Kaj učim svoje otroke? Kaj želim predati naprej? Ali ima vera vlogo pri njihovem oblikovanju?«</p></li>
+          <li><b data-en="When they lift their eyes">Ko dvignejo pogled</b><p data-en="“Is the way I’m living all there is? Is there anything more satisfying?”">»Je način, kako živim, vse? Je kaj bolj izpolnjujočega?«</p></li>
+          <li><b data-en="In loss and crisis">V izgubi in stiski</b><p data-en="We have to be the people they know they can call when a crisis comes, so that we can help them navigate the chaos with a loving friend at their side.">Biti moramo ljudje, ki jih lahko pokličejo, ko pride kriza, da jim lahko pomagamo prebroditi kaos z ljubečim prijateljem ob strani.</p></li>
+          <li><b data-en="When they see a healthy spiritual family">Ko vidijo zdravo duhovno družino</b><p data-en="Living as a healthy, functional, dynamic spiritual family gently opens people’s eyes to what is possible.">Življenje zdrave, delujoče, dinamične duhovne družine ljudem nežno odpre oči za to, kaj je mogoče.</p></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="wrap brk"><div class="kz-break"></div></div>
+
+  <!-- 3. BEYOND SUNDAY -->
+  <section id="teden">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Everyday faith">Vsakdanja vera</span></span>
+        <h2 data-en="A week has <em>168 hours.</em>">Teden ima <em>168 ur.</em></h2>
+        <p data-en="Maybe we connect with other followers of Jesus for an hour a week on Sunday morning, but how do we manage to keep fighting the good fight throughout the week when we’re on our own? This is mostly a reality of communities that are spread out and disconnected, no fault of their own.">Morda se z drugimi Jezusovimi sledilci povežemo eno uro na teden v nedeljo zjutraj, a kako naj vztrajamo v dobrem boju čez ves teden, ko smo sami? To je večinoma resničnost skupnosti, ki so razpršene in nepovezane, brez njihove krivde.</p>
+        <p data-en="In a hyperbusy world, we need hyperlocal communities where we can actually experience everyday life together as we pass by one another’s homes and can stop in to encourage one another or share our burdens over a quick coffee at a local cafe.">V zelo zaposlenem svetu potrebujemo hiperlokalne skupnosti, kjer lahko zares skupaj doživljamo vsakdanje življenje, ko gremo mimo domov drug drugega in se lahko ustavimo, da se spodbudimo ali si ob hitri kavi v lokalni kavarni delimo bremena.</p>
+      </div>
+      <div class="hrs rv" id="hrs" data-s="a">
+        <div class="tabs" role="group" aria-label="Koraki" data-en-aria="Steps">
+          <button type="button" data-s="a" aria-pressed="true" data-en="A week">En teden</button>
+          <button type="button" data-s="b" aria-pressed="false" data-en="Sunday">Nedelja</button>
+          <button type="button" data-s="c" aria-pressed="false" data-en="The other hours">Preostale ure</button>
+          <button type="button" data-s="d" aria-pressed="false" data-en="Beside each other">Ob strani drug drugemu</button>
+        </div>
+        <div class="hrs-wrap">
+          <div>
+            <div class="hgrid" id="hgrid" role="img" aria-label="Mreža 168 kvadratkov, ki predstavljajo ure v tednu." data-en-aria="A grid of 168 squares representing the hours of a week."></div>
+            <div class="hleg" id="hleg"></div>
+            <p class="hnote" data-en="An illustration of a typical week. Yours will look different.">Ilustracija običajnega tedna. Vaš bo morda drugačen.</p>
+          </div>
+          <div class="hcap" id="hcap" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="vs rv">
+        <div class="mut">
+          <h3 data-en="Faith as an event">Vera kot dogodek</h3>
+          <p data-en="A one-time decision, or one hour of church a week.">Enkratna odločitev ali ena ura bogoslužja na teden.</p>
+        </div>
+        <div class="fnd">
+          <h3 data-en="Faith as a foundation">Vera kot temelj</h3>
+          <p data-en="Monday-morning faith, where Jesus makes a difference for who we are and how we live, how we treat our neighbors, our co-workers, and our families.">Ponedeljkovo jutro vere, kjer Jezus spreminja, kdo smo in kako živimo, kako ravnamo s sosedi, sodelavci in družino.</p>
+        </div>
+      </div>
+      <ul class="dom">
+        <li class="rv"><b data-en="Family"><i></i>Družina</b><p data-en="How do we raise children who become all God made them to be when we’re overwhelmed with life, work, and responsibilities?">Kako vzgajati otroke, da postanejo vse, kar jih je Bog ustvaril, da bi bili, ko nas preplavijo življenje, delo in obveznosti?</p></li>
+        <li class="rv"><b data-en="Work"><i></i>Delo</b><p data-en="How do we work in a way that honors God, even when we’re not appreciated by our boss or coworkers?">Kako delati tako, da to časti Boga, tudi kadar nas šef ali sodelavci ne cenijo?</p></li>
+        <li class="rv"><b data-en="Friendships"><i></i>Prijateljstva</b><p data-en="How do we have friends who forgive and extend grace instead of breaking off relationships because of frustrations or disappointments?">Kako imeti prijatelje, ki odpustijo in izkažejo milost, namesto da prekinejo odnos zaradi frustracij ali razočaranj?</p></li>
+                <li class="rv"><b data-en="Neighborhood"><i></i>Soseska</b><p data-en="What if my neighborhood became a place where the love of Jesus was overflowing, and how would that change how we live?">Kaj, če bi moja soseska postala kraj, kjer Jezusova ljubezen preplavlja, in kako bi to spremenilo naše življenje?</p></li>
+      </ul>
+      <div class="way rv">
+        <blockquote>
+          <p data-en="“I am the way, and the truth, and the life.”">»Jaz sem pot, resnica in življenje.«</p>
+          <cite data-en="Jesus, John 14:6 (ESV)">Jezus, Jn 14,6</cite>
+        </blockquote>
+        <div class="tx">
+          <p data-en="We do not change the message. We learn to express it so that people can recognize and experience it before they can put it into words. Jesus names the way first. People often notice how we live before they understand why: how Jesus shapes our work, marriages, parenting and decisions. Curiosity grows, and with it the questions.">Sporočila ne spreminjamo. Učimo se ga izraziti tako, da ga ljudje lahko prepoznajo in doživijo, še preden ga znajo povedati. Jezus najprej pove, da je pot. Ljudje pogosto opazijo, kako živimo, še preden razumejo, zakaj: kako Jezus oblikuje naše delo, zakon, starševstvo in odločitve. Zraste radovednost, z njo pa vprašanja.</p>
+          <p data-en="Most people start with only a 5-ton bridge of understanding. If we try to carry the weighty load of the gospel across all at once, the bridge collapses. So we share it piece by piece, like a mosaic: first “come and see,” then “follow me.”">Večina ljudi začne le s 5-tonskim mostom razumevanja. Če poskusimo težko breme evangelija prenesti čez naenkrat, se most podre. Zato ga delimo kos za kosom, kakor mozaik: najprej »pridite in poglejte«, nato »hodite z menoj«.</p>
+                  </div>
       </div>
     </div>
   </section>
 
   <div class="wrap brk"><div class="kz-break"></div></div>
 
-  <!-- 4. THE DESIRED OUTCOME -->
-  <section id="kraj" class="dark mapsec">
+  <!-- 5. GOD CAN WORK THROUGH YOU -->
+  <section id="po-vas" class="dark">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span data-en="The vision for Slovenia">Vizija za Slovenijo</span></span>
-        <h2 data-en="In every municipality, <em>a place to discover Jesus</em>">V vsaki občini <em>prostor za odkrivanje Jezusa</em></h2>
-        <p data-en="In all 212 Slovenian municipalities, we want people to have a place nearby where they can discover Jesus through Scripture, grow in faith together, care for the people around them, and help others begin.">V vseh 212 slovenskih občinah želimo, da bi imeli ljudje v bližini prostor, kjer lahko skozi Sveto pismo odkrivajo Jezusa, skupaj rastejo v veri, skrbijo za ljudi okoli sebe in pomagajo drugim začeti.</p>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span data-en="God can work through you">Bog lahko deluje tudi po vas</span></span>
+        <h2 data-en="God is already at work. <em>Perhaps through you too.</em>">Bog že deluje. <em>Morda tudi po vas.</em></h2>
+        <p data-en="You do not have to be a priest, a pastor or a theologian. God has already placed you among people where you live, work and play: in a family, a workplace, a street, a circle of friends. That is not an accident. In God’s family, every member can begin to own the mission of God.">Ni vam treba biti duhovnik, pastor ali teolog. Bog vas je že postavil med ljudi, kjer živite, delate in preživljate svoj prosti čas: v družino, na delovno mesto, na ulico, v krog prijateljev. To ni naključje. V Božji družini lahko vsak član začne prevzemati Božje poslanstvo.</p>
       </div>
-      <form class="finder" id="finder" autocomplete="off"><label class="sr" for="obcina" data-en="Your municipality">Vaša občina</label><input id="obcina" list="obcine-list" placeholder="Vaša občina, npr. Kamnik" data-en-ph="Your municipality, e.g. Kamnik"><datalist id="obcine-list"></datalist><button class="btn light" type="submit" data-en="Show what we know">Pokažite, kaj vemo</button></form>
+      <div class="mult rv" id="mult">
+        <div id="multSvg" role="img" aria-label="Ena oseba v sredini; okoli nje se v krogih pojavljajo nove osebe, rod za rodom." data-en-aria="One person in the middle; around them new people appear in rings, generation after generation."></div>
+        <div>
+          <div class="tabs" role="group" aria-label="Rodovi" data-en-aria="Generations" id="mtabs"></div>
+          <div class="mcap" id="mcap" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <figure class="vq tim rv"><p class="lead" data-en="Four generations, as in Paul’s letter">Štirje rodovi, kakor v Pavlovem pismu</p><blockquote><p data-en="“and what you have heard from me in the presence of many witnesses entrust to faithful men, who will be able to teach others also.”">»Kar si slišal od mene pred mnogimi pričami, izrôči zanesljivim ljudem, takim, ki bodo zmožni tudi druge poučiti.«</p></blockquote><figcaption data-en="2 Timothy 2:2 (ESV)">2 Tim 2,2</figcaption></figure>
+
+      <ol class="steps3">
+        <li class="rv" style="--i:0">
+          <h3 data-en="We encourage">Spodbujamo</h3>
+          <p data-en="We hold a crown above each other’s heads and help one another grow into it. We say what is true about us in God’s eyes, and we believe in one another.">Drug drugemu držimo krono nad glavo in si pomagamo zrasti vanjo. Povemo, kaj je o nas res v Božjih očeh, in verjamemo drug v drugega.</p>
+        </li>
+        <li class="rv" style="--i:1">
+          <h3 data-en="We equip">Opremljamo</h3>
+          <p data-en="Ministry is not left to one leader. We learn together how to serve, listen, ask good questions and lead others a step further.">Služenja ne prepustimo enemu voditelju. Skupaj se učimo, kako služiti, poslušati, zastavljati dobra vprašanja in voditi druge korak naprej.</p>
+          <q data-en="to equip the saints for the work of ministry, for building up the body of Christ">da se sveti usposobijo za delo služenja, za izgrajevanje Kristusovega telesa</q><small data-en="Ephesians 4:12 (ESV)">Efežanom 4,12</small>
+        </li>
+        <li class="rv" style="--i:2">
+          <h3 data-en="We unleash">Osvobajamo</h3>
+          <p data-en="We help the saints make disciples where they live, work, and play, trusting God to raise up new spiritual families and communities right where they are.">Vernikom pomagamo delati učence tam, kjer živijo, delajo in se igrajo, in zaupamo, da Bog prav tam, kjer so, obudi nove duhovne družine in skupnosti.</p>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+  <!-- 6. IMAGINE YOUR COMMUNITY -->
+  <section id="kraj" class="dark mapsec" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span data-en="Imagine your community">Predstavljajte si svojo skupnost</span></span>
+        <h2 data-en="212 municipalities. <em>What if a small community grew in each?</em>">212 občin. <em>Kaj, če bi v vsaki zrasla majhna skupnost?</em></h2>
+        <p data-en="Our vision is that in every Slovenian municipality, people would gather regularly to read and apply the Bible, to encourage and care for one another, and to care for the people around them, even and especially those who are far from God. It starts with a few people, in one place.">Naša vizija je, da bi se v vsaki slovenski občini ljudje redno zbirali, da bi brali in uresničevali Sveto pismo, se spodbujali in skrbeli drug za drugega ter skrbeli za ljudi okoli sebe, tudi in zlasti za tiste, ki so daleč od Boga. Začne se z nekaj ljudmi, na enem kraju.</p>
+      </div>
+      <ul class="ask">
+        <li class="rv" style="--i:0"><b data-en="Your neighborhood">Vaša soseska</b><span data-en="Who lives on your street, and what could grow around one table?">Kdo živi na vaši ulici in kaj bi lahko zraslo okoli ene mize?</span></li>
+        <li class="rv" style="--i:1"><b data-en="Your workplace">Vaše delovno mesto</b><span data-en="Is there someone you already eat lunch with who is searching?">Je kdo, s katerim že kosite in ki nekaj išče?</span></li>
+        <li class="rv" style="--i:2"><b data-en="Your friends">Vaši prijatelji</b><span data-en="Who among them would come, if you invited them?">Kdo izmed njih bi prišel, če bi ga povabili?</span></li>
+        <li class="rv" style="--i:3"><b data-en="Your municipality">Vaša občina</b><span data-en="What would it look like if a few people there walked with Jesus together?">Kako bi izgledalo, če bi tam nekaj ljudi skupaj hodilo z Jezusom?</span></li>
+      </ul>
+      <form class="finder" id="finder" autocomplete="off"><label class="sr" for="obcina" data-en="Your municipality">Vaša občina</label><input id="obcina" list="obcine-list" placeholder="Vpišite svojo občino, npr. Kamnik" data-en-ph="Enter your municipality, e.g. Kamnik"><datalist id="obcine-list"></datalist><button class="btn light" type="submit" data-en="Find">Poiščite</button></form>
       <div class="mapstage">
         <div class="gmap" id="gmap"></div>
         <div class="mcard" id="mcard" hidden role="status"><span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p><div class="mact"><a class="btn warm" href="#odziv" id="mBtn"></a><a class="btn ghost" href="#odziv" id="mBtn2"></a></div><ul class="msug" id="mSug" hidden></ul></div>
       </div>
       <div class="legend">
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path id="lg1" fill="#F9F3E7"/></svg><b id="nE">0</b> <i data-en="a group exists" style="font-style:normal">skupina obstaja</i></span>
+        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path id="lg1" fill="#F9F3E7"/></svg><b id="nE">0</b> <i data-en="a group already exists" style="font-style:normal">skupina že obstaja</i></span>
         <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path id="lg2" fill="#E9A009"/></svg><b id="nF">0</b> <i data-en="a group is forming" style="font-style:normal">skupina se oblikuje</i></span>
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path id="lg3" fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> <i data-en="no information yet" style="font-style:normal">ni podatka</i></span>
+        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path id="lg3" fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> <i data-en="no information yet" style="font-style:normal">ni podatka o skupini</i></span>
       </div>
-      <p class="mapfoot" data-en="212 is the scope of the vision, not a count of groups. The map shows only the groups we have information about.">212 je obseg vizije, ne število skupin. Zemljevid prikazuje le skupine, o katerih imamo podatek.</p>
-      <figure class="vq tim rv"><p class="lead" data-en="Helping others begin">Pomagati drugim začeti</p><blockquote><p data-en="“and what you have heard from me in the presence of many witnesses entrust to faithful men, who will be able to teach others also.”">»Kar si slišal od mene pred mnogimi pričami, izrôči zanesljivim ljudem, takim, ki bodo zmožni tudi druge poučiti.«</p></blockquote><figcaption data-en="2 Timothy 2:2 (ESV)">2 Tim 2,2</figcaption></figure>
+      <p class="mapnote rv" data-en="Slovenia does not primarily need more information about Jesus. It needs communities in which his life can be seen.">Slovenija ne potrebuje predvsem več informacij o Jezusu, ampak skupnosti, v katerih je njegovo življenje vidno.</p>
     </div>
   </section>
 
-  <!-- 5. THE RESPONSE -->
+  <!-- 7. RESPOND -->
   <section id="odziv">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="The response">Odziv</span></span>
-        <h2 data-en="What would your <em>next step</em> be?">Kaj bi bil vaš <em>naslednji korak?</em></h2>
-        <p data-en="Our vision is a place to discover Jesus in every Slovenian municipality, and it begins with a few people. Pick the path that fits you. Each one ends in something you can do today.">Naša vizija je prostor za odkrivanje Jezusa v vsaki slovenski občini, začne pa se z nekaj ljudmi. Izberite pot, ki vam ustreza. Vsaka vodi do nečesa, kar lahko storite že danes.</p>
+        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i><span data-en="Respond to the vision">Odzovite se na vizijo</span></span>
+        <h2 data-en="What speaks to <em>you?</em>">Kaj nagovarja <em>vas?</em></h2>
+        <p data-en="Choose what is true for you: several things, one, or none. You will see a step that fits. Your choices stay in your browser until you decide to write to us.">Izberite, kar drži: več stvari, eno ali nobene. Pokazali vam bomo korak, ki ustreza. Vaše izbire ostanejo v vašem brskalniku, dokler se ne odločite, da nam pišete.</p>
       </div>
-      <div class="paths">
-        <article class="path rv" style="--i:0" id="potA">
-          <span class="pn" aria-hidden="true">1</span>
-          <h3 data-en="I want to explore faith with others.">Želim raziskovati vero z drugimi.</h3>
-          <p data-en="Find out whether a group is meeting near you, or tell us what you are looking for and we will point you to what is available.">Poglejte, ali se v vaši bližini že kdo srečuje, ali nam povejte, kaj iščete, in usmerili vas bomo k temu, kar je na voljo.</p>
-          <ol class="mini">
-            <li data-en="Enter your municipality on the map.">Na zemljevidu vpišite svojo občino.</li>
-            <li data-en="See whether a group exists, is forming, or we have no information yet.">Poglejte, ali skupina obstaja, se oblikuje ali podatka še nimamo.</li>
-            <li data-en="Write to us, and we will connect you with a person.">Napišite nam in povezali vas bomo z osebo.</li>
-          </ol>
-          <div class="acts">
-            <a class="btn" href="#kraj" data-en="Look up your municipality on the map">Poiščite svojo občino na zemljevidu</a>
-            <a class="btn ghost" href="#" data-act="A" data-en="Open the form and tell us what you are looking for">Odprite obrazec in nam napišite, kaj iščete</a>
-          </div>
-        </article>
-        <article class="path rv" style="--i:1" id="potB">
-          <span class="pn" aria-hidden="true">2</span>
-          <h3 data-en="I would like to invite a friend.">Rad bi povabil prijatelja.</h3>
-          <p data-en="You do not need to explain everything. Start with a simple invitation to read a short passage together.">Ni vam treba vsega razložiti. Začnite s preprostim povabilom, da skupaj preberete kratek odlomek.</p>
-          <blockquote class="msg" id="invMsg" data-en="“I have been reading the Gospel of John and I would love to hear your view. Shall we read one passage together over coffee?”">»Berem Janezov evangelij in me zanima tudi tvoj pogled. Greva ob kavi skupaj prebrat en odlomek?«</blockquote>
-          <div class="acts">
-            <button type="button" class="btn" id="copyBtn" data-en="Copy this message to send to a friend">Kopirajte sporočilo, ki ga pošljete prijatelju</button>
-            <a class="btn ghost" href="/viri/odkrivanje-svetega-pisma" id="lnkDbs2" data-en="See how reading together works">Poglejte, kako deluje skupno branje</a>
-            <a class="btn ghost" href="#" data-act="B" data-en="Open the form and ask us for help">Odprite obrazec in prosite za pomoč pri pogovoru</a>
-          </div>
-          <span class="ok" id="copyOk" role="status"></span>
-        </article>
-        <article class="path rv" style="--i:2" id="potC">
-          <span class="pn" aria-hidden="true">3</span>
-          <h3 data-en="I want to start a group.">Želim začeti skupino.</h3>
-          <p data-en="A first gathering can be very simple. Invite two to four people and follow four steps:">Prvo srečanje je lahko zelo preprosto. Povabite dva do štiri ljudi in sledite štirim korakom:</p>
-          <ol class="mini">
-            <li data-en="Read a short passage aloud.">Na glas preberite kratek odlomek.</li>
-            <li data-en="Ask: what does it say about God, and what about us?">Vprašajte: kaj pove o Bogu in kaj o nas?</li>
-            <li data-en="Pray for one another.">Molite drug za drugega.</li>
-            <li data-en="Agree on one step and a time to meet again.">Dogovorite se za en korak in za naslednje srečanje.</li>
-          </ol>
-          <div class="acts">
-            <a class="btn" href="#" data-act="C" data-en="Open the form and ask for support with your first gathering">Odprite obrazec in prosite za podporo pri prvem srečanju</a>
-            <a class="btn ghost" href="/myfriends" data-en="See the MyFriends training (in Slovene)">Poglejte usposabljanje MyFriends</a>
-            <a class="btn ghost" href="/ITGM" data-en="See ITGM, Invitation to God’s Movement (in Slovene)">Poglejte ITGM, Povabilo v Božje gibanje</a>
-          </div>
-        </article>
+      <div class="resp">
+        <fieldset class="opts rv" id="opts">
+          <legend data-en="I would like to…">Želim …</legend>
+          <label class="opt"><input type="checkbox" value="find"><span data-en="find a spiritual community near me.">najti duhovno skupnost v svoji bližini.</span></label>
+          <label class="opt"><input type="checkbox" value="friends"><span data-en="help my friends discover Jesus.">pomagati prijateljem odkriti Jezusa.</span></label>
+          <label class="opt"><input type="checkbox" value="daily"><span data-en="make faith a bigger part of my everyday life.">da bi vera postala večji del mojega vsakdana.</span></label>
+          <label class="opt"><input type="checkbox" value="grow"><span data-en="help others grow as followers of Jesus.">pomagati drugim rasti kot Jezusovi sledilci.</span></label>
+          <label class="opt"><input type="checkbox" value="start"><span data-en="help start a new spiritual community where I live.">pomagati začeti novo duhovno skupnost tam, kjer živim.</span></label>
+          <label class="opt"><input type="checkbox" value="equip"><span data-en="equip others to make disciples.">opremiti druge za delanje učencev.</span></label>
+          <label class="opt quiet"><input type="checkbox" value="think"><span data-en="just keep thinking about it for now.">zaenkrat samo razmišljati o tem.</span></label>
+        </fieldset>
+        <div class="out rv" id="out" aria-live="polite"></div>
       </div>
-      <p class="talk-note rv" data-en="Each form is short. We will respond to your message within 24 hours, and you can decide what to do from there.">Vsak obrazec je kratek. Na vaše sporočilo bomo odgovorili v 24 urah, vi pa se nato odločite, kako naprej.</p>
       <div class="share rv">
         <p data-en="Do you know someone this might speak to? Share the page. Nothing is tracked.">Poznate nekoga, ki ga bo to nagovorilo? Delite stran. Nič se ne beleži.</p>
         <button type="button" class="btn ghost" id="shareBtn" data-en="Share this page">Delite to stran</button>
         <span class="ok" id="shareOk" role="status"></span>
       </div>
+      <p class="curious rv" data-en="Is a friend asking about Jesus without yet following him? <a href='/'>Start with the Križišče home page →</a>">Vas kdo od prijateljev sprašuje o Jezusu, a mu še ne sledi? <a href="/">Začnite na domači strani Križišča →</a></p>
     </div>
   </section>
 
@@ -504,6 +730,7 @@ footer .cr{max-width:62em}
     <p class="cr" id="credit" data-en="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Map: geoBoundaries (CC BY 4.0).">Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije. Zemljevid: geoBoundaries (CC BY 4.0).</p>
   </div>
 </footer>
+
 <script src="assets/site.js"></script>
 <script src="assets/groups.js"></script>
 <script src="assets/slovenia.js"></script>
@@ -530,7 +757,152 @@ var top=$('#top'); function sc(){top.classList.toggle('scrolled',scrollY>10)} ad
 /* ---------- section breaks ---------- */
 if(window.KZ&&KZ.breaks) KZ.breaks();
 
-/* ---------- reveal etc. (shared) ---------- */
+/* ---------- hero: Slovenia in bloom ---------- */
+(function(){
+  var svg=$('#hvSvg'), M=window.KZMAP; if(!svg||!M) return;
+  var HOT=['Ljubljana','Maribor','Celje','Koper','Novo mesto','Murska Sobota','Nova Gorica','Ptuj','Postojna'], by={}, seed=11;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  M.o.forEach(function(m){by[m.n]=m});
+  var O=HOT.map(function(n){return by[n]}).filter(Boolean), h='';
+  M.o.forEach(function(m){ var d=Math.min.apply(null,O.map(function(o){return Math.hypot(o.x-m.x,o.y-m.y)})), isHot=HOT.indexOf(m.n)>=0;
+    h+='<path class="ob'+(isHot?' hot':'')+'" style="--d:'+(0.3+d/70+rnd()*.9).toFixed(2)+'s;--o:'+(isHot?1:(.5+rnd()*.5).toFixed(2))+'" d="'+m.d+'"/>'; });
+  svg.innerHTML=h;
+  var fig=$('#hv');
+  if(RM){ fig.classList.add('lit'); }
+  else{ requestAnimationFrame(function(){requestAnimationFrame(function(){fig.classList.add('go')})}); }
+})();
+
+/* ---------- 2. cycle that deepens, and the path out ---------- */
+(function(){
+  var host=$('#cycSvg'), box=$('#cycle');
+  /* One line, 240 points. Closed: the points lie on an inward spiral. Open: the same points lie on an upward
+     trend line with dips (healing is not a straight line). Opening moves the points from the inner end
+     outward, so the spiral unwinds into the path. */
+  var N=240, NSEG=6, cx=320,cy=190,R0=166,TT=2.6*2*Math.PI,K=(R0-26)/TT,A0=36*Math.PI/180;
+  function sp(t){var r=R0-K*t,a=A0+t;return {x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),r:r}}
+  var SP=[],TP=[],i;
+  for(i=0;i<=N;i++) SP.push(sp(TT*i/N));
+  var W=[[0,.02],[.1,.1],[.2,.04],[.34,.26],[.46,.18],[.62,.46],[.72,.38],[.86,.74],[1,1]];
+  function trend(u){var k=1;while(k<W.length-1&&W[k][0]<u)k++;var a=W[k-1],b=W[k],f=(u-a[0])/(b[0]-a[0]);f=(1-Math.cos(Math.PI*f))/2;return a[1]+(b[1]-a[1])*f}
+  for(i=0;i<=N;i++){var u=i/N;TP.push({x:34+578*u,y:340-300*trend(u)})}
+  function hex(c){c=c.replace('#','');return [0,2,4].map(function(j){return parseInt(c.substr(j,2),16)})}
+  function mixA(a,b,u){return a.map(function(v,j){return v+(b[j]-v)*u})}
+  function rgb(a){return 'rgb('+a.map(Math.round).join(',')+')'}
+  var per=N/NSEG, s='<svg viewBox="0 0 640 380" aria-hidden="true" focusable="false">';
+  for(var g=0;g<NSEG;g++) s+='<path class="seg" pathLength="1" style="--dl:'+(g*.42).toFixed(2)+'s"/>';
+  [10,25,41,56,92,120,150,185].forEach(function(ix,k){var q=SP[ix],q2=SP[ix+1],deg=Math.atan2(q2.y-q.y,q2.x-q.x)*180/Math.PI,sc=Math.max(.6,q.r/R0);s+='<path class="chev" style="--k:'+k+'" transform="translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+deg.toFixed(1)+') scale('+sc.toFixed(2)+')" d="M-7 -7 L7 0 L-7 7 Z"/>'});
+  s+='<circle class="pit" r="7"/><g id="stones"></g>';
+  var nIdx=[0,1,2,3,4].map(function(j){return Math.round(j*72*Math.PI/180/TT*N)});
+  for(var j=0;j<5;j++) s+='<g class="nd" data-i="'+j+'"><circle r="21"/><text y="1">'+(j+1)+'</text></g>';
+  s+='</svg>'; host.innerHTML=s;
+  var segs=$$('.seg',host), nds=$$('.nd',host), pit=$('.pit',host), stn;
+  var st='';[.5,.66,.82,.97].forEach(function(f,k){var q=TP[Math.round(f*N)];st+='<g class="st" style="--k:'+k+'" data-i="'+k+'"><circle cx="'+q.x.toFixed(1)+'" cy="'+q.y.toFixed(1)+'" r="'+(k===3?24:20)+'"/><text x="'+q.x.toFixed(1)+'" y="'+(q.y+1).toFixed(1)+'">'+(k+1)+'</text></g>'});
+  $('#stones',host).innerHTML=st; stn=$$('.st',host);
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  var P=[];
+  function render(prog){
+    var ST=.6, pe=ease(Math.max(0,Math.min(1,prog)));
+    for(var k=0;k<=N;k++){var lp=Math.max(0,Math.min(1,prog*(1+ST)-(1-k/N)*ST)),e=ease(lp),a=SP[k],b=TP[k];P[k]=[a.x+(b.x-a.x)*e,a.y+(b.y-a.y)*e]}
+    segs.forEach(function(el,g){var d='';for(var k=g*per;k<=(g+1)*per;k++)d+=(k===g*per?'M':'L')+P[k][0].toFixed(1)+' '+P[k][1].toFixed(1);
+      el.setAttribute('d',d);
+      el.style.stroke=rgb(mixA(mixA(hex('#235D80'),hex('#062541'),g/(NSEG-1)),mixA(hex('#D06911'),hex('#E9A009'),g/(NSEG-1)),pe));
+      el.style.strokeWidth=((2.8+1.8*(g/(NSEG-1)))*(1-pe)+3.4*pe).toFixed(2)});
+    nds.forEach(function(n,j){var q=P[nIdx[j]],sc=1-.62*pe;n.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+') scale('+sc.toFixed(3)+')');n.querySelector('text').style.opacity=Math.max(0,1-pe*2.2)});
+    pit.setAttribute('cx',P[N][0].toFixed(1));pit.setAttribute('cy',P[N][1].toFixed(1));
+    [.55,.7,.85,.97].forEach(function(f,k){ stn[k].classList.toggle('on',pe>=f) });
+  }
+  var prog=0,target=0,raf=0,last=0, rng=$('#cycRange');
+  function sync(){ rng.value=Math.round(prog*100); rng.setAttribute('aria-valuetext',prog>.5?T('Pot','The path'):T('Cikel','The cycle')) }
+  function tick(now){var dt=Math.min(.05,(now-last)/1000);last=now;var step=dt/(target>prog?3.2:2.0);
+    prog=target>prog?Math.min(target,prog+step):Math.max(target,prog-step);render(prog);sync();
+    if(prog!==target)raf=requestAnimationFrame(tick)}
+  function go(t){target=t;if(RM){prog=t;render(prog);sync();return}cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(tick)}
+  render(0); sync();
+  function vis(v){ box.dataset.s=v; $$('.tabs button',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===v)}); $('#lgC').setAttribute('aria-hidden',v==='open'); $('#lgO').setAttribute('aria-hidden',v!=='open') }
+  $$('.tabs button',box).forEach(function(b){b.addEventListener('click',function(){vis(b.dataset.s);go(b.dataset.s==='open'?1:0)})});
+  rng.addEventListener('input',function(){ cancelAnimationFrame(raf); prog=target=(+rng.value)/100; render(prog); rng.setAttribute('aria-valuetext',prog>.5?T('Pot','The path'):T('Cikel','The cycle')); var v=prog>.5?'open':'closed'; if(box.dataset.s!==v) vis(v) });
+  addEventListener('kzlang',sync);
+  once(box,function(){ host.classList.add('in') },.35);
+  if(RM) host.classList.add('in');
+  function hi(sel,i,on){ $$(sel,host).forEach(function(n){ if(+n.dataset.i===i) n.classList.toggle('hi',on) }) }
+  $$('.lg li').forEach(function(li){ var o=li.parentNode.id==='lgO', sel=o?'.st':'.nd', i=+li.dataset.i;
+    li.addEventListener('mouseenter',function(){hi(sel,i,true)}); li.addEventListener('mouseleave',function(){hi(sel,i,false)}); });
+})();
+
+/* ---------- 3. 168 hours ---------- */
+(function(){
+  var box=$('#hrs'), grid=$('#hgrid'), DAYS=[['P','M'],['T','T'],['S','W'],['Č','T'],['P','F'],['S','S'],['N','S']];
+  function cat(d,h){ if(h>=22||h<6) return 'sleep'; if(d<5&&h>=8&&h<16) return 'work'; if(d===6&&h===10) return 'sun';
+    if(d<5) return (h===6||h===7||h>=18)?'home':'free'; return h<12?'home':'free'; }
+  var GATHER={'2-19':1,'2-20':1,'5-9':1,'3-7':1,'0-17':1}, cnt={sleep:0,work:0,home:0,free:0,sun:0}, h='';
+  for(var d=0;d<7;d++){ h+='<b aria-hidden="true" data-d="'+d+'">'+DAYS[d][0]+'</b>';
+    for(var k=0;k<24;k++){ var c=cat(d,k); cnt[c]++; h+='<i data-c="'+c+'"'+(GATHER[d+'-'+k]?' data-g="1"':'')+' style="--d:'+(((d*24+k)%24)*0.012).toFixed(3)+'s"></i>'; } }
+  grid.innerHTML=h;
+  var COL={sleep:'rgba(143,179,209,.6)',work:'#235D80',home:'#E9A009',free:'#6F7F94'};
+  function legend(){ var N={sleep:T('Spanje','Sleep'),work:T('Delo in šola','Work and school'),home:T('Dom in družina','Home and family'),free:T('Odnosi in prosti čas','Friends and free time')};
+    var s=''; ['sleep','work','home','free'].forEach(function(c){ s+='<span><i style="background:'+COL[c]+'"></i>'+N[c]+' <b>'+cnt[c]+'</b></span>' });
+    s+='<span><i style="background:#D06911"></i>'+T('Ure skupne vere','Hours of shared faith')+'</span>'; $('#hleg').innerHTML=s; }
+  var cur='a';
+  function cap(){ var c=$('#hcap'), t={
+    a:['<span class="big">168</span><h3>'+T('Ure v enem tednu.','Hours in one week.')+'</h3><p>'+T('Vsak kvadratek je ena ura. Vzemimo en običajen teden: spanje, delo ali šola, dom, ljudje, ki jih imamo radi.','Every square is one hour. Take an ordinary week: sleep, work or school, home, the people we love.')+'</p>'],
+    b:['<span class="big">1</span><h3>'+T('Ena ura, ko se zberemo.','One hour when we gather.')+'</h3><p>'+T('Nedeljsko srečanje je priložnost za povezanost, a nas ne more ponesti skozi ves teden.','The Sunday gathering is an opportunity for connection, but it’s not enough to propel us through the week.')+'</p>'],
+    c:['<span class="big">167</span><h3>'+T('Preostale ure.','The other hours.')+'</h3><p>'+T('Enourno krščanstvo ne more zaceliti 167 ur udarcev. Jezusu lahko sledimo v vsaki od teh ur: pri delu, doma, med prijatelji in v počitku.','One-hour Christianity cannot heal a 167-hour beating. We can follow Jesus in every one of these hours: at work, at home, among friends, and in rest.')+'</p>'],
+    d:['<span class="big">+</span><h3>'+T('Ob strani drug drugemu.','Beside each other.')+'</h3><p>'+T('Odgovor niso boljše bogoslužne ure, ampak močnejše, bolj zdrave, fizično bližje duhovne družine.','The answer is not better church services, but stronger, healthier, physically closer spiritual families.')+'</p>'] }; c.innerHTML=t[cur][0]; }
+  function set(v){ cur=v; box.dataset.s=v; $$('.tabs button',box).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===v)}); cap(); }
+  var picked=false; $$('.tabs button',box).forEach(function(b){b.addEventListener('click',function(){picked=true;set(b.dataset.s)})});
+  legend(); cap();
+  var order=['b','c','d'];
+  once(box,function(){ if(RM) return; var n=0; (function nx(){ setTimeout(function(){ if(picked||n>=order.length) return; set(order[n++]); nx(); }, 6500) })(); },.4);
+  addEventListener('kzlang',function(){legend();cap();$$('b[data-d]',grid).forEach(function(e){e.textContent=DAYS[+e.dataset.d][lang==='en'?1:0]})});
+})();
+
+/* ---------- 4. three elements ---------- */
+(function(){
+  var DATA={
+    bog:{t:['Z Bogom','With God'],d:['Boga srečujemo po Jezusovem Duhu in oblikuje nas živa Beseda. Ostajamo v molitvi, poslušamo Boga in mu odgovarjamo s poslušnostjo in vero.','We encounter God by the Spirit of Jesus, and we are formed by the living Word. We abide in prayer, listening and responding to God with obedience and faith.'],
+      link:['Če iščete preprost način, kako skupaj brati Sveto pismo:','A simple way to read Scripture together:','Odkrivanje Svetega pisma','Discovery Bible Study','/viri/odkrivanje-svetega-pisma','/viri/en/discovery-bible-study'],
+      i:[['Skupaj preberemo kratek odlomek iz Svetega pisma in se vprašamo: kaj to pove o Bogu in kaj o meni?','Together we read a short passage of Scripture and ask: what does this say about God, and what about me?'],['Odlomek obnovimo s svojimi besedami, da ga zares razumemo.','We retell the passage in our own words so that we truly understand it.'],['Skupaj si zastavimo korak »Jaz bom …« in se naslednjič vprašamo, kako je šlo.','Together we set a step, “I will …”, and next time ask how it went.'],['Molimo drug za drugega in poslušamo, kaj nam Bog pokaže.','We pray for one another and listen to what God shows us.']]},
+    drug:{t:['Drug z drugim','With each other'],d:['Živimo kot duhovna družina, zaznamovana z veselim pripadanjem in požrtvovalno skupnostjo. Z opolnomočujočim, služabniškim voditeljstvom je vsak član opremljen, da dobro ljubi in skupaj živi življenje »drug drugega«.','We live as a spiritual family marked by joyful belonging and sacrificial community. Through empowering, servant-hearted leadership, every member is equipped to love well and practice the “one another” life together.'],
+      i:[['Skupen obrok, pri katerem nihče ne mora ostati neopažen.','A shared meal where nobody can go unnoticed.'],['Sporočilo ob težkem dnevu in pomoč pri selitvi.','A message on a hard day, and help with a move.'],['Vprašanje »Kako si zares?« in čas, da nanj odgovorimo.','The question “How are you, really?” and the time to answer it.'],['Odpuščanje in sprava, kadar zaškriplje.','Forgiveness and reconciliation when things grind.']]},
+    druge:{t:['Za druge','For others'],d:['Živimo kot poslani, na odrešenjski misiji: ljubimo, molimo, skrbimo in delimo, da lahko izgubljeni srečajo Jezusa. Celostno, vsakdanje smo prisotni v življenju ljudi okoli nas in tja, kjer se življenje že dogaja, oprijemljivo prinašamo Božje kraljestvo.','We live as sent ones on a redemptive mission, loving, praying, caring, and sharing so the lost can encounter Jesus. We practice a holistic, everyday presence in the lives of people around us as we tangibly bring God’s Kingdom where life already happens.'],
+      i:[['Molitev za sosede in sodelavce po imenih.','Praying for neighbors and colleagues by name.'],['Kava z nekom, ki ga poznamo, in pozorno poslušanje.','Coffee with someone we know, and careful listening.'],['Praktična pomoč družini v stiski.','Practical help for a family in need.'],['Prazen stol za mizo, ki ga lahko vsak zasede.','An empty chair at the table that anyone can take.']]}
+  };
+  var order=['bog','drug','druge'], cur='bog';
+  function render(){ var D=DATA[cur], l=lang==='en'?1:0, h='<h3>'+D.t[l]+'</h3><p class="def">'+D.d[l]+'</p><h4>'+T('Kako to izgleda','What it looks like')+'</h4><ul>'; D.i.forEach(function(x){h+='<li>'+x[l]+'</li>'}); h+='</ul>'; if(D.link) h+='<p class="plink">'+D.link[l]+' <a href="'+D.link[4+l]+'">'+D.link[2+l]+' →</a></p>'; $('#vpanel').innerHTML=h;
+    $$('#vtabs button').forEach(function(b){$('.t',b).textContent=DATA[b.dataset.k].t[l];b.setAttribute('aria-pressed',b.dataset.k===cur)}); }
+  function set(k){cur=k;render()}
+  $$('#vtabs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.k)})});
+  render(); addEventListener('kzlang',render);
+})();
+
+/* ---------- 5. multiplication ---------- */
+(function(){
+  var cx=320,cy=200, nodes=[{g:0,x:cx,y:cy,p:-1}], A1=[-90,30,150];
+  function pol(a,r){var t=a*Math.PI/180;return [cx+r*Math.cos(t),cy+r*Math.sin(t)]}
+  A1.forEach(function(a){var p=pol(a,78);nodes.push({g:1,x:p[0],y:p[1],p:0,a:a})});
+  [1,2,3].forEach(function(pi){var pa=nodes[pi].a;[-20,20].forEach(function(o){var p=pol(pa+o,140);nodes.push({g:2,x:p[0],y:p[1],p:pi,a:pa+o})})});
+  var g2=nodes.filter(function(n){return n.g===2});
+  g2.forEach(function(n){var pi=nodes.indexOf(n);[-11,11].forEach(function(o){var p=pol(n.a+o,188);nodes.push({g:3,x:p[0],y:p[1],p:pi})})});
+  var R=[17,12,9,6.5], s='<svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">';
+  nodes.forEach(function(n,i){ if(n.p>=0){var q=nodes[n.p],l=Math.hypot(n.x-q.x,n.y-q.y);s+='<line class="ln" data-g="'+n.g+'" style="--l:'+l.toFixed(0)+'" x1="'+q.x.toFixed(1)+'" y1="'+q.y.toFixed(1)+'" x2="'+n.x.toFixed(1)+'" y2="'+n.y.toFixed(1)+'"/>'} });
+  nodes.forEach(function(n){s+='<circle class="pp g'+n.g+'" data-g="'+n.g+'" cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+R[n.g]+'"/>'});
+  $('#multSvg').innerHTML=s+'</svg>';
+  var S=[
+   ['Vi','You','Začne se pri eni osebi: pri vas. Pri tem, kar Jezus že dela v vašem življenju.','It begins with one person: you. With what Jesus is already doing in your life.'],
+   ['Prvi odnosi','First relationships','Poznate nekaj ljudi, ki jih je Bog postavil blizu. Z njimi odkrivate, kdo je Jezus: ob pogovoru, vprašanjih, skupnem branju.','You know a few people God has placed near you. With them you discover who Jesus is, through conversation, questions and reading together.'],
+   ['Drugi rod','Second generation','Ti ljudje začnejo pomagati še komu. Ne ker ste jim vi to naročili, ampak ker so videli, kako gre.','These people begin to help someone else. Not because you told them to, but because they saw how it is done.'],
+   ['Četrti rod in naprej','Fourth generation and beyond','Iz odnosov nastanejo majhne skupnosti, iz njih nove. Mislimo vsaj štiri rodove globoko, kakor v 2 Tim 2,2: Pavel, Timotej, zanesljivi ljudje in še drugi, ki jih bodo poučili. Tako množenje ne ostane odvisno od enega voditelja.','Relationships become small communities, and those become new ones. We think at least four generations deep, as in 2 Timothy 2:2: Paul, Timothy, faithful people, and others they will teach. That way multiplication does not depend on one leader.']
+  ];
+  var cur=0, picked=false, tabs=$('#mtabs');
+  function show(k){cur=k; $$('#multSvg [data-g]').forEach(function(e){e.classList.toggle('on',+e.dataset.g<=k)});
+    var l=lang==='en'?1:0, i=k===3?3:k; $('#mcap').innerHTML='<span class="k">'+(k+1)+' / 4</span><h3>'+S[i][l]+'</h3><p>'+S[i][2+l]+'</p>';
+    $$('button',tabs).forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.k===k)}); }
+  function tabsR(){ var h=''; S.forEach(function(x,i){h+='<button type="button" data-k="'+i+'" aria-pressed="'+(i===cur)+'">'+(i+1)+'</button>'}); tabs.innerHTML=h; $$('button',tabs).forEach(function(b){b.setAttribute('aria-label',T('Rod ','Generation ')+b.textContent);b.addEventListener('click',function(){picked=true;show(+b.dataset.k)})}); }
+  tabsR(); show(RM?3:0);
+  once($('#mult'),function(){ if(RM) return; var n=0; (function nx(){ setTimeout(function(){ if(picked||n>=3) return; show(++n); nx(); },2200) })(); },.4);
+  addEventListener('kzlang',function(){tabsR();show(cur)});
+})();
+
 /* ---------- 6. map ---------- */
 (function(){
   var M=window.KZMAP; if(!M||!window.KZ) return;
@@ -554,17 +926,18 @@ if(window.KZ&&KZ.breaks) KZ.breaks();
     f.forEach(function(i,n){setTimeout(function(){show(i)},t0+n*90)}); e.forEach(function(i,n){setTimeout(function(){show(i)},t0+f.length*90+200+n*120)}); }
   if(RM) reveal(true); else once(gm,function(){setTimeout(function(){reveal(false)},900)},.5);
   var COPY={
-    e:[['Skupina obstaja','A group exists'],['V tej občini se ljudje že srečujejo. Napišite nam in povedali vam bomo, kar vemo, ter vas povezali z osebo. Odpre se kratek obrazec.','People in this municipality already meet. Write to us and we will tell you what we know and connect you with a person. A short form opens.'],['Prosite za povezavo s skupino v tej občini','Ask to be connected with the group here'],'odkrivam',['Povejte, da bi radi začeli še eno skupino','Say you would like to start another group']],
-    f:[['Skupina se oblikuje','A group is forming'],['Tukaj se skupina ravno začenja. Napišite nam in povedali vam bomo, kako se ji lahko pridružite. Odpre se kratek obrazec.','A group is just beginning here. Write to us and we will tell you how you can join. A short form opens.'],['Sporočite, da bi se radi pridružili skupini, ki se oblikuje','Say you would like to join the forming group'],'odkrivam',['Povejte, da bi radi pomagali začeti skupino','Say you would like to help start the group']],
-    v:[['Ni podatka o skupini','No information about a group yet'],['Za to občino nimamo podatka o skupini. Morda že obstaja kaj, česar ne poznamo, ali pa se lahko začne z vami. Odpre se kratek obrazec.','We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. A short form opens.'],['Sporočite nam, da živite tukaj in vas skupina zanima','Tell us you live here and are interested in a group'],'odkrivam',['Povejte, da bi radi začeli skupino v tej občini','Say you would like to start a group in this municipality']]
+    e:[['Skupina že obstaja','A group already exists'],['V tej občini se ljudje že srečujejo. Povedali vam bomo, kar vemo, in vas povezali z osebo.','People in this municipality already meet. We will tell you what we know and connect you with a person.'],['Poiščite skupino','Find the group'],'odkrivam'],
+    f:[['Skupina se oblikuje','A group is forming'],['Tukaj se skupina ravno začenja. Če želite, se ji lahko pridružite že od začetka.','A group is just beginning here. If you wish, you can join from the start.'],['Pridružite se začetku','Join the beginning'],'odkrivam'],
+    v:[['Ni podatka o skupini','No information about a group yet'],['Za to občino nimamo podatka o skupini. Morda že obstaja kaj, česar ne poznamo, morda se lahko začne z vami. Pišite nam.','We have no information about a group in this municipality. Something may already exist that we do not know about, or it may begin with you. Write to us.'],['Sporočite nam, da živite tukaj','Tell us you live here'],'odkrivam']
   };
+  var COPY2=['Želim pomagati začeti novo skupino','I’d like to help start a new group'];
   var last=null, card=$('#mcard');
   function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\s*-\s*/g,' - ').trim()}
   function pick(i){ last=i; $('#mSug').hidden=true; obs.forEach(function(o){o.classList.remove('sel')}); pts.forEach(function(p){p.classList.remove('sel')}); if(i<0){card.hidden=true;return}
     obs[i].classList.add('sel'); pts[i].classList.add('sel'); pts[i].parentNode.appendChild(pts[i]); show(i);
     var c=COPY[state[i]], l=lang==='en'?1:0; card.hidden=false; $('#mSt').textContent=c[0][l]; $('#mName').textContent=names[i]; $('#mText').textContent=c[1][l];
     var b=$('#mBtn'); b.hidden=false; b.textContent=c[2][l]; b.href=formHref(c[3],'municipality',names[i]); b.target=b.href.indexOf('mailto')===0?'':'_blank'; b.rel='noopener';
-    var b2=$('#mBtn2'); b2.hidden=false; b2.textContent=c[4][l]; b2.href=formHref('zacenjam','municipality',names[i]); b2.target=b2.href.indexOf('mailto')===0?'':'_blank'; b2.rel='noopener'; }
+    var b2=$('#mBtn2'); b2.hidden=false; b2.textContent=COPY2[l]; b2.href=formHref('zacenjam','municipality',names[i]); b2.target=b2.href.indexOf('mailto')===0?'':'_blank'; b2.rel='noopener'; }
   gm.addEventListener('click',function(e){var p=e.target.closest('.ob'); if(p) pick(+p.dataset.i)});
   gm.addEventListener('pointermove',function(e){var p=e.target.closest('.ob'); if(!p){tip.classList.remove('on');return} var r=gm.getBoundingClientRect(); tip.textContent=names[+p.dataset.i]; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.classList.add('on')});
   gm.addEventListener('pointerleave',function(){tip.classList.remove('on')});
@@ -590,42 +963,61 @@ function formHref(interest,kind,val){
   u.searchParams.set('jezik',lang); return u.href;
 }
 
-/* ---------- 168 hours ---------- */
+/* ---------- 7. respond ---------- */
 (function(){
-  var g=$('#hgrid'), h='';
-  for(var d=0;d<7;d++) for(var k=0;k<24;k++){ var s=(d===6&&k===10); h+='<i'+(s?' class="s"':'')+' style="--d:'+(s?'1.4':((d*24+k)*0.008).toFixed(2))+'s"></i>'; }
-  g.innerHTML=h; once($('#hrs'),function(){$('#hrs').classList.add('in')},.35);
-})();
-/* ---------- the table ---------- */
-(function(){
-  var t=$('#table'), sc=$('#scene'), b=$$('#four button');
-  once(t,function(){t.classList.add('in')},.25);
-  function setK(k){ if(k) sc.setAttribute('data-k',k); else sc.removeAttribute('data-k'); b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.k===k)}) }
-  var cur=null; b.forEach(function(x){x.addEventListener('click',function(){cur=cur===x.dataset.k?null:x.dataset.k; setK(cur)})});
-  function lbl(){ $('#chairLbl').textContent=T('prazen stol','an empty chair') } lbl(); addEventListener('kzlang',lbl);
-  $$('.c3').forEach(function(c){ once(c,function(){c.classList.add('in')},.3) });
-})();
-/* ---------- response ---------- */
-(function(){
-  var L={A:{i:'odkrivam',v:['Želim raziskovati vero z drugimi','I want to explore faith with others']},B:{i:'odkrivam',v:['Rad bi povabil prijatelja','I would like to invite a friend']},C:{i:'zacenjam',v:['Želim začeti skupino','I want to start a group']}};
-  function wire(){ $$('[data-act]').forEach(function(a){ var d=L[a.dataset.act]; var u=formHref(d.i,'vizija',d.v[lang==='en'?1:0]); a.href=u; if(u.indexOf('mailto')===0){a.removeAttribute('target')}else{a.target='_blank';a.rel='noopener'} }); 
-    var en=lang==='en'; $('#lnkDbs').href=en?'/viri/en/discovery-bible-study':'/viri/odkrivanje-svetega-pisma'; $('#lnkDbs2').href=en?'/viri/en/discovery-bible-study':'/viri/odkrivanje-svetega-pisma'; }
-  wire(); addEventListener('kzlang',wire);
-  $('#copyBtn').addEventListener('click',function(){ var txt=$('#invMsg').textContent.replace(/^[»“]|[«”]$/g,''), ok=$('#copyOk');
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ok.textContent=T('Sporočilo je kopirano. Prilepite ga v pogovor s prijateljem.','Message copied. Paste it into a chat with your friend.')},function(){ok.textContent=txt}) } else ok.textContent=txt; });
+  var STEPS={
+    find:{tag:['Majhen korak','A small step'],t:['Najti skupnost v moji bližini','Finding a community near me'],
+      p:['Poglejte zemljevid občin ali vpišite svojo občino. Povedali vam bomo, kar vemo o skupinah pri vas.','Look at the municipality map or enter your municipality. We will tell you what we know about groups near you.'],
+      l:[['Poglejte zemljevid občin','See the municipality map','#kraj','#kraj']]},
+    friends:{tag:['Majhen korak','A small step'],t:['Pomagati prijateljem odkriti Jezusa','Helping friends discover Jesus'],
+      p:['Najmanjši korak: zapišite imena nekaj ljudi, ki jih je Bog postavil ob vas, in zanje molite. Če ste pripravljeni na več, vas MyFriends v 12 tednih praktično opremi.','The smallest step: write down the names of a few people God has placed beside you, and pray for them. If you are ready for more, MyFriends equips you in 12 practical weeks.'],
+      l:[['Zemljevid oikos','Oikos map','/viri/zemljevid-oikos','/viri/en/oikos-map'],['MyFriends','MyFriends (in Slovene)','/myfriends','/myfriends']]},
+    daily:{tag:['Majhen korak','A small step'],t:['Vera v vsakdanu','Faith in everyday life'],
+      p:['Začnite z majhno, vzdržno navado: čas z Bogom, molitev, en korak poslušnosti. Pomagajo vam lahko preprosta gradiva, aplikacija ali skupina v bližini.','Begin with a small, sustainable habit: time with God, prayer, one step of obedience. Simple resources, an app or a group nearby can help.'],
+      l:[['Čas z Bogom','Time with God','/viri/cas-z-bogom','/viri/en/time-with-god'],['Odkrivanje Svetega pisma','Discovery Bible Study','/viri/odkrivanje-svetega-pisma','/viri/en/discovery-bible-study'],['Aplikacija Multiply','The Multiply app','https://multiply.krizisce.com','https://multiply.krizisce.com']]},
+    grow:{tag:['Skupaj z drugimi','With others'],t:['Pomagati drugim rasti','Helping others grow'],
+      p:['Pomagate lahko ob strani, vsak teden en odnos. Pot delanja učencev pokaže, kaj lahko ponudimo v posamezni fazi, mi pa lahko poiščemo koga, ki bo šel z vami.','You can help from alongside, one relationship each week. The Disciple-Making Pathway shows what we can offer at each stage, and we can look for someone to walk with you.'],
+      l:[['Pot delanja učencev','The Disciple-Making Pathway','/viri/pot-delanja-ucencev','/viri/en/disciple-making-pathway']]},
+    start:{tag:['Skupaj z drugimi','With others'],t:['Pomagati začeti novo skupnost','Helping start a new community'],
+      p:['To je nekaj drugega kot iskanje skupnosti: gre za to, da z ljudmi, ki so že v vašem življenju, začnete nekaj novega. Ni vam treba biti teolog ali poklicni voditelj. Pogovorimo se o usposabljanju, mentorju in mreži.','This is different from finding a community: it means beginning something new with people who are already in your life. You do not have to be a theologian or professional leader. Let us talk about training, a mentor and a network.'],
+      l:[['Poglejte zemljevid občin','See the municipality map','#kraj','#kraj'],['MyFriends','MyFriends (in Slovene)','/myfriends','/myfriends']]},
+    equip:{tag:['Skupaj z drugimi','With others'],t:['Opremljati druge','Equipping others'],
+      p:['Če že delate učence in želite, da se množijo, se lahko pogovorimo o usposabljanju drugih, o mentorstvu in o vaši vlogi v mreži. ITGM (Povabilo v Božje gibanje) je devet tednov, v katerih z drugimi raziskujete, kaj Bog že dela v vašem kraju.','If you already make disciples and want them to multiply, we can talk about equipping others, mentoring and your role in the network. ITGM (Invitation to God’s Movement) is nine weeks of exploring with others what God is already doing in your place.'],
+      l:[['ITGM: Povabilo v Božje gibanje','ITGM: Invitation to God’s Movement (in Slovene)','/ITGM','/ITGM'],['Pot voditeljstva','The Leadership Pathway','/viri/pot-voditeljstva','/viri/en/leadership-pathway']]},
+    think:{tag:['Majhen korak','A small step'],t:['Samo razmišljate? V redu je.','Just thinking? That is fine.'],
+      p:['Ni vam treba nič izbrati. Če vam je kaj ostalo v mislih, ga ponesite v molitev ali ga omenite osebi, ki ji zaupate.','You do not need to choose anything. If something stayed with you, carry it into prayer or mention it to someone you trust.'],l:[]}
+  };
+  var MORE=[['Mentorski coaching','Mentor coaching','/viri/mentorski-coaching','/viri/en/mentor-coaching'],['Kolegialni coaching','Peer coaching','/viri/kolegialni-coaching','/viri/en/peer-coaching'],['Usposabljanje: MyFriends','Training: MyFriends (in Slovene)','/myfriends','/myfriends'],['Sodelovanje: ITGM (Povabilo v Božje gibanje)','Collaboration: ITGM, Invitation to God’s Movement (in Slovene)','/ITGM','/ITGM']];
+  var box=$('#opts'), out=$('#out'), sel=[];
+  var DEEP={start:1,equip:1,grow:1};
+  function render(){
+    var l=lang==='en'?1:0;
+    if(!sel.length){ out.innerHTML='<p class="hint">'+T('Izberite, kar vas nagovarja, in tukaj se bo pokazal možen naslednji korak. Nič ni obvezno.','Choose what speaks to you and a possible next step will appear here. Nothing is required.')+'</p>'; return; }
+    var h='<h3>'+T('Možni naslednji koraki','Possible next steps')+'</h3><ul class="nx">';
+    sel.forEach(function(k){ var S=STEPS[k]; h+='<li><span class="tag">'+S.tag[l]+'</span><b>'+S.t[l]+'</b><p>'+S.p[l]+'</p>'; if(S.l.length){h+='<div class="ls">'; S.l.forEach(function(x){var u=x[2+l],ext=u.indexOf('http')===0; h+='<a href="'+u+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+x[l]+(ext?' ↗':' →')+'</a>'}); h+='</div>'} h+='</li>'; });
+    var onlyThink=sel.length===1&&sel[0]==='think';
+    var interest=sel.some(function(k){return DEEP[k]})?'zacenjam':'odkrivam', val=sel.map(function(k){return STEPS[k].t[l]}).join('; ');
+    var href=formHref(interest,'vizija',val);
+    if(!onlyThink){ h+='<li class="more"><b>'+T('Za tiste, ki želijo več','For those who want more')+'</p><div class="ls">'; MORE.forEach(function(x){h+='<a href="'+x[2+l]+'">'+x[l]+' →</a>'}); h+='</div></li>'; }
+    h+='</ul><div class="talk"><h3>'+(onlyThink?T('Če se želite kdaj pogovoriti','If you ever want to talk'):T('Raje se pogovorite z osebo','Rather talk with a person'))+'</h3><p>'+T('Odpre se kratek obrazec. Na vaše sporočilo bomo odgovorili v 24 urah, vi pa se nato odločite, kako naprej. Povežemo vas lahko tudi z nekom, ki je to pot že prehodil.','A short form opens. We’ll respond to your message within 24 hours, and you can decide what to do from there. We can also connect you with someone who has walked this path already.')+'</p><div class="row"><a class="btn warm" href="'+esc(href)+'"'+(href.indexOf('mailto')===0?'':' target="_blank" rel="noopener"')+'>'+T('Sporočite nam, kaj vas nagovarja','Tell us what speaks to you')+'</a><a href="mailto:info@krizisce.com">info@krizisce.com</a></div></div>';
+    out.innerHTML=h; }
+  box.addEventListener('change',function(){ sel=$$('input:checked',box).map(function(i){return i.value}); render(); });
+  render(); addEventListener('kzlang',render);
+  // share
   $('#shareBtn').addEventListener('click',function(){
     var url=location.origin+location.pathname, ok=$('#shareOk');
     if(navigator.share){ navigator.share({title:document.title,url:url}).catch(function(){}); return; }
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(function(){ok.textContent=T('Povezava je kopirana.','Link copied.')},function(){ok.textContent=url}); }
     else ok.textContent=url; });
 })();
+
 /* ---------- language ---------- */
 function apply(l){
   lang=l; document.documentElement.lang=l;
   $$('[data-en]').forEach(function(e){ if(e.__sl===undefined) e.__sl=e.innerHTML; e.innerHTML=l==='en'?e.getAttribute('data-en'):e.__sl; });
   $$('[data-en-aria]').forEach(function(e){ if(e.__sa===undefined) e.__sa=e.getAttribute('aria-label'); e.setAttribute('aria-label',l==='en'?e.getAttribute('data-en-aria'):e.__sa); });
   $$('[data-en-ph]').forEach(function(e){ if(e.__sp===undefined) e.__sp=e.getAttribute('placeholder'); e.setAttribute('placeholder',l==='en'?e.getAttribute('data-en-ph'):e.__sp); });
-  document.title=l==='en'?'Life in abundance with Jesus – the Križišče vision':'Življenje v obilju z Jezusom – vizija Križišča';
+  document.title=l==='en'?'A different way is possible – the Križišče vision':'Drugače je mogoče – vizija Križišča';
   var b=$('#langBtn'); b.textContent=l==='en'?'Slovenščina':'English'; b.lang=l==='en'?'sl':'en';
   try{localStorage.setItem('kz-lang',l)}catch(e){}
   dispatchEvent(new Event('kzlang'));
