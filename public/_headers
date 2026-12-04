@@ -10,6 +10,9 @@
 /myfriends
   X-Robots-Tag: noindex, nofollow
 
+/vizija
+  X-Robots-Tag: noindex, nofollow
+
 /viri/*
   X-Robots-Tag: noindex, nofollow
 
