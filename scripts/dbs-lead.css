@@ -1,7 +1,4 @@
 .dbs-resource [hidden]{display:none!important}
-.dbs-resource .wrap{max-width:820px;--gut:max(16px,env(safe-area-inset-left));--gutr:max(16px,env(safe-area-inset-right))}
-.dbs-resource .top .wrap{height:64px}
-.dbs-resource .top img{height:25px}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .dbs-resource .hero{padding-block:26px 20px}
 .dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);margin-block:0;line-height:1.04}
