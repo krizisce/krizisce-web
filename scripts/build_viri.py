@@ -111,6 +111,7 @@ SL = dict(
         root="Odpri Sveto pismo s prijatelji, preprosto deli evangelij in pomagaj osebi, da svoje stiske prinese pred Jezusa v molitvi.",
         grow="Zbirajte se ob Družinski mizi, berite Sveto pismo, molite in skrbite drug za drugega kot duhovna družina.",
         harvest="Spodbujaj nove voditelje, poveži duhovne družine in najdi ritem počitka, ko se delo širi.",
+        leaders="Gradi zdrave ekipe, podpiraj druge voditelje ter povezuj ljudi za skupno molitev in medsebojno spodbudo.",
     ),
     rg=dict(serve="Služimo", steward="Oskrbujmo", collaborate="Sodelujmo"),
     title_key="title_sl", file_key="file_sl", only_confirmed=False, url_key="url_sl")
@@ -133,6 +134,7 @@ EN = dict(
         root="Open Scripture with friends, share the gospel simply, and help someone bring their struggles to Jesus in prayer.",
         grow="Gather around the Family Table to read Scripture, pray, and care for one another as a spiritual family.",
         harvest="Coach emerging leaders, connect spiritual families, and make room for rest and renewal as the work grows.",
+        leaders="Build healthy teams, support fellow leaders, and bring people together to pray and encourage one another.",
     ),
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
     title_key="title_en", file_key="file_en", only_confirmed=True, url_key="url_en")
@@ -186,12 +188,11 @@ def sections(L):
         else:
             arrow = ARROW if gid in MOVES else ""
             title = esc(titles.get(gid, name))
-            description = L["movement_desc"].get(gid)
-            description_html = f'<span class="movement-desc">{esc(description)}</span>' if description else ""
+            description = esc(L["movement_desc"][gid])
             movements.append(
                 f'<details class="movement" id="{gid}"><summary>'
                 f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
-                f'{description_html}'
+                f'<span class="movement-desc">{description}</span>'
                 f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
             )
     expand = esc(L["expand_all"])
@@ -264,6 +265,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
 .toggle-movements{margin-top:20px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:600 15px/1.3 var(--sans);cursor:pointer}
+.toggle-movements:not([hidden]){display:block;margin-inline-start:auto}
 .toggle-movements:hover{background:var(--paper)}
 @media(max-width:720px){
   .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
