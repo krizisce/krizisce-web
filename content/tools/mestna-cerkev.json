@@ -13,8 +13,8 @@
   "title_html": "Mestna <em>cerkev</em>",
   "desc": "Potek mesečnega srečanja duhovnih družin za slavljenje, molitev, Sveto pismo in skupno poslanstvo.",
   "og_desc": "Potek mesečnega srečanja duhovnih družin za slavljenje, molitev, Sveto pismo in skupno poslanstvo.",
-  "category": "Rastimo",
-  "kicker": "Orodje · Rastimo",
+  "category": "Žetev",
+  "kicker": "Orodje · Žetev",
   "blocks": [
    {
     "type": "dbs",
@@ -76,8 +76,8 @@
   "title_html": "City <em>Church</em>",
   "desc": "A monthly gathering of Spiritual Families for worship, prayer, Scripture, and shared mission.",
   "og_desc": "A monthly gathering of Spiritual Families for worship, prayer, Scripture, and shared mission.",
-  "category": "Grow",
-  "kicker": "Tool · Grow",
+  "category": "Harvest",
+  "kicker": "Tool · Harvest",
   "blocks": [
    {
     "type": "dbs",

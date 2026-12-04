@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "content/tools.json", encoding="utf-8"))
 TOOLS = DATA["tools"]
+PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
 esc = html.escape
 
 # ---------- diagram (SVG, logo palette) ----------
@@ -98,11 +99,18 @@ SL = dict(
     lead="Preprosta, praktična orodja za učence, ki delajo učence.",
     lead2="Vsako orodje ti pomaga narediti naslednji zvesti korak na poti delanja učencev. Izberi gibanje na diagramu ali se pomakni navzdol.",
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
-    start="Začni tukaj", leaders="Voditeljstvo in mreža",
+    leaders="Voditeljstvo in mreža",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
     mv=dict(abide="Prebivajmo", sow="Sejmo", root="Ukoreninimo se", grow="Rastimo", harvest="Žetev"),
+    movement_desc=dict(
+        abide="Vzemi si čas za Boga, prisluhni Svetemu Duhu in redno moli za ljudi v svojem življenju.",
+        sow="Ubesedi svojo vizijo, moli za ljudi in kraje ter pomagaj drugim vaditi in predajati navade delanja učencev.",
+        root="Odpri Sveto pismo s prijatelji, preprosto deli evangelij in pomagaj osebi, da svoje stiske prinese pred Jezusa v molitvi.",
+        grow="Zbirajte se ob Družinski mizi, berite Sveto pismo, molite in skrbite drug za drugega kot duhovna družina.",
+        harvest="Spodbujaj nove voditelje, poveži duhovne družine in najdi ritem počitka, ko se delo širi.",
+    ),
     rg=dict(serve="Služimo", steward="Oskrbujmo", collaborate="Sodelujmo"),
     title_key="title_sl", file_key="file_sl", only_confirmed=False, url_key="url_sl")
 EN = dict(
@@ -112,49 +120,86 @@ EN = dict(
     lead="Simple, practical tools for disciple-makers who want to keep growing.",
     lead2="Each tool helps you take a next faithful step on the Disciple-Making Pathway. Choose a movement in the diagram, or scroll down.",
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
-    start="Start here", leaders="Leadership and network",
+    leaders="Leadership and network",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
     mv=dict(abide="Abide", sow="Sow", root="Root", grow="Grow", harvest="Harvest"),
+    movement_desc=dict(
+        abide="Make time with God, practice listening to the Holy Spirit, and pray regularly for the people already in your life.",
+        sow="Put your vision into words, pray for people and places, and help others practice and pass on disciple-making habits.",
+        root="Open Scripture with friends, share the gospel simply, and help someone bring their struggles to Jesus in prayer.",
+        grow="Gather around the Family Table to read Scripture, pray, and care for one another as a spiritual family.",
+        harvest="Coach emerging leaders, connect spiritual families, and make room for rest and renewal as the work grows.",
+    ),
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
     title_key="title_en", file_key="file_en", only_confirmed=True, url_key="url_en")
 
-START = ["pot-delanja-ucencev", "izzivi", "moji-naslednji-koraki"]
+START = ["pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
 def groups(L):
     by = {t["slug_sl"]: t for t in TOOLS}
     def pick(pred):
         out = [t for t in TOOLS if pred(t)]
         if L["only_confirmed"]: out = [t for t in out if t.get(L["file_key"])]
         return out
-    g = [("start", L["start"], [by[s] for s in START if (not L["only_confirmed"] or by[s].get(L["file_key"]))])]
+    g = [("start", PATHWAY[L["lang"]]["title_plain"], [by[s] for s in START if (not L["only_confirmed"] or by[s].get(L["file_key"]))])]
     for m in MOVES:
         g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m)))
-    rings = [by["pot-voditeljstva"]] if (not L["only_confirmed"] or by["pot-voditeljstva"].get("file_en")) else []
-    g.append(("leaders", L["leaders"], rings))
-    for r in ["serve", "steward", "collaborate"]:
-        g.append((r, L["rg"][r], pick(lambda t, r=r: t["ring"] == r)))
+    leadership = []
+    for ring in ("serve", "steward", "collaborate"):
+        leadership.extend(pick(lambda t: t["ring"] == ring))
+    g.append(("leaders", L["leaders"], leadership))
     return g
 
-def tool_row(t, L):
-    title = esc(t.get(L["title_key"]) or t["title_sl"])
+def tool_card(t, L):
+    title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
-    label = f'<i class="kz-s kz-s-orange" aria-hidden="true"></i><span class="tool-title">{title}</span>'
+    description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
+    label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
+             + (f'<span class="tool-desc">{esc(description)}</span>' if description else ""))
     if url:
-        return f'<li><a class="tool-row" href="{esc(url)}">{label}</a></li>'
-    return f'<li><div class="tool-row soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
+        return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
+    return f'<li><div class="tool-card soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
+
+PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
+        '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
+ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
+              "H10Q4 76 4 70V10Q4 4 10 4Z")
+ARROW = ('<svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true">'
+         f'<path class="arrow-fill" d="{ARROW_PATH}"/><path class="arrow-edge" d="{ARROW_PATH}"/></svg>')
 
 def sections(L):
-    out = []; n = 0
+    blocks = PATHWAY[L["lang"]]["blocks"]
+    overview = next(block for block in blocks if block["type"] == "pathway_overview")
+    handbook_intro = overview.get("map_context") or next(block["paragraphs"] for block in blocks if block["type"] == "text")
+    titles = {group["id"]: group["title"] for group in overview["groups"]}
+    start = ""
+    movements = []
+    supporting = []
     for gid, name, tools in groups(L):
-        sub = gid in ("serve", "steward", "collaborate")
-        body = '<ul class="tool-list" role="list">%s</ul>' % "".join(tool_row(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
-        tag = "h3" if sub else "h2"
-        cls = "grp sub" if sub else "grp"
-        if gid in MOVES: n += 1
-        bg = " alt" if (gid in MOVES and n % 2 == 1) else ""
-        out.append('<section class="%s%s" id="%s"><div class="wrap"><%s>%s</%s>%s</div></section>' % (cls, bg, gid, tag, esc(name), tag, body))
-    return "\n".join(out)
+        body = '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
+        if gid == "start":
+            start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
+                     f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
+                     f'<p>{esc(handbook_intro[0])}</p></div>{body}</section>')
+        elif gid in MOVES:
+            title = esc(titles[gid])
+            description = esc(L["movement_desc"][gid])
+            movements.append(
+                f'<details class="movement" id="{gid}" name="pathway-movements"><summary>'
+                f'<span class="movement-title">{ARROW}<span class="movement-label">{title}</span></span>'
+                f'<span class="movement-desc">{description}</span>'
+                f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
+            )
+        else:
+            supporting.append(
+                f'<details class="tool-group" id="{gid}"><summary><span class="group-title">{esc(name)}</span>'
+                f'{PLUS}</summary><div class="group-tools">{body}</div></details>'
+            )
+    return start + "\n" + "\n".join(
+        f'<div class="tool-sections wrap {kind}">\n' + "\n".join(items) + '\n</div>'
+        for kind, items in (("movements", movements), ("supporting-tools", supporting))
+    )
 
 CSS = """
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
@@ -164,12 +209,15 @@ a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outlin
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px clamp(24px,5vw,72px);align-items:center}
+.hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px clamp(24px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(46px,7vw,92px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:16px 0 0}
 .hero .lead{margin-top:20px;font:400 clamp(21px,2.1vw,27px)/1.35 var(--serif);max-width:24em}
 .hero .lead2{margin-top:16px;color:var(--ink-soft);max-width:30em}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .dg{order:-1;max-width:460px;margin-inline:auto;width:100%}}
+.hero .dg{display:grid;place-items:center;aspect-ratio:1}
+/* Match the homepage mark's visible width and center within the square stage. */
+.hero .pathway-art{width:79%;transform:translate(4%,-3.2%)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .dg{order:-1;width:min(62vw,280px);max-width:100%;margin-inline:auto}}
 .pathway{display:block;width:100%;height:auto}
 .pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
 .pathway .m{fill:var(--navy);transition:fill .25s}.pathway .mt{fill:var(--ivory);font-size:19px}.pathway .mt.long{font-size:15px;letter-spacing:.02em}
@@ -179,20 +227,69 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.grp{padding-block:clamp(32px,4.4vw,56px)}.grp.alt{background:var(--paper)}
-.grp.sub{padding-block:0 clamp(24px,3vw,40px)}
-.grp h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
-.grp h3{font-size:clamp(22px,2.4vw,28px)}
-.grp.sub .wrap>h3{margin-top:0;padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--rule)}
-.tool-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--navy)}
-.tool-list li{border-bottom:1px solid var(--rule)}
-.tool-row{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:baseline;gap:12px 16px;min-height:54px;padding:15px 0;text-decoration:none}
-.tool-row .kz-s{width:12px;color:var(--orange);transform:rotate(90deg)}
-.tool-title{font:600 clamp(17px,1.7vw,21px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-a.tool-row:is(:hover,:focus-visible) .tool-title{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.2em}
-.tool-row.soon{grid-template-columns:12px minmax(0,1fr) auto;color:var(--ink-soft)}
-.tool-row.soon .kz-s{color:var(--mid)}
+.tool-sections{--arrow-column:clamp(236px,28vw,330px);margin-bottom:clamp(28px,5vw,64px)}
+.pathway-intro-copy{max-width:76ch;margin-bottom:clamp(20px,3vw,34px)}
+.pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
+.pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
+.tool-sections details{border-bottom:1px solid var(--rule)}
+.tool-sections details:first-child{border-top:1px solid var(--navy)}
+.tool-sections summary{list-style:none;display:grid;align-items:center;gap:12px 24px;padding:20px 0;cursor:pointer}
+.tool-sections summary::-webkit-details-marker{display:none}
+.tool-sections .pm{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;transition:transform .35s,background .25s}
+.tool-sections .pm svg{width:13px;height:13px}
+.tool-sections details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
+.tool-sections summary:hover .pm{color:var(--orange)}
+.tool-sections details[open] summary:hover .pm{color:var(--ivory)}
+.movement summary{grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px}
+.movement-title{position:relative;display:flex;align-items:center;min-height:72px;padding:15px 40px 15px 22px;color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
+.movement-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.movement-arrow path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+/* A centered 9px stroke behind the fill leaves a 3px outer band beyond the 3px ivory line. */
+.arrow-fill{fill:var(--arrow-color);stroke:var(--arrow-color);stroke-width:9;paint-order:stroke fill;transition:fill .2s,stroke .2s}
+.arrow-edge{fill:none;stroke:var(--ivory);stroke-width:3}
+.movement-label{position:relative}
+.movement-title{--arrow-color:var(--movement-color);--hover-mix:var(--ivory)}
+.movement summary:is(:hover,:focus-visible) .movement-title{--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
+#abide{--movement-color:var(--navy)}
+#sow{--movement-color:var(--blue)}
+#root{--movement-color:var(--mid)}
+#grow{--movement-color:var(--orange)}
+#harvest{--movement-color:var(--ochre)}
+:is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
+.movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
+.movement-tools{padding-bottom:24px}
+.tool-group summary{grid-template-columns:minmax(0,1fr) 40px;padding-block:12px}
+.group-title{font:600 clamp(17px,2vw,22px)/1.3 var(--display);letter-spacing:-.02em}
+.group-tools{padding-bottom:18px}
+@media(max-width:720px){
+  .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
+  .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
+  .movement-desc{grid-column:1/-1;grid-row:2}
+  .movement .pm{grid-column:2;grid-row:1}
+  .movement-tools{padding-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill{transition:none}}
+.tool-cards{
+  list-style:none;margin:0;padding:0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
+}
+.tool-cards li{display:grid;min-width:0}
+.tool-card{
+  --card-accent:var(--movement-color,var(--orange));
+  display:grid;align-content:start;gap:7px;min-height:100%;padding:16px 18px;
+  border:1px solid var(--rule);border-radius:12px;
+  background:#FFFBF4;text-decoration:none;transition:background-color .2s,border-color .2s;
+}
+a.tool-card:is(:hover,:focus-visible){
+  background:color-mix(in srgb,var(--card-accent) 15%,#FFFBF4);
+  border-color:var(--card-accent);
+}
+.tool-title{display:flex;align-items:baseline;gap:10px;font:700 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.tool-title .kz-s{width:12px;color:var(--card-accent);transform:rotate(90deg)}
+.tool-desc{color:var(--ink-soft);font-size:15px;line-height:1.45}
+.tool-card.soon .tool-title{color:var(--ink-soft)}
 .tool-status{font:500 14px/1.4 var(--sans)}
+@media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{display:grid;gap:14px}footer img{height:30px;width:auto;display:block}
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}
@@ -224,6 +321,7 @@ def page(L):
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/viri/index-movements.js" defer></script>
 <style>{CSS + ART_CSS}</style>
 </head>
 <body>

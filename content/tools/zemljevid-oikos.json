@@ -13,8 +13,8 @@
   "title_html": "Zemljevid <em>oikos</em>",
   "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
   "og_desc": "Kdo so ljudje, ki jih je Bog postavil okoli vas?",
-  "kicker": "Orodje · Sejmo",
-  "category": "Sejmo",
+  "kicker": "Orodje · Prebivajmo",
+  "category": "Prebivajmo",
   "blocks": [
    {
     "type": "text",
@@ -89,8 +89,8 @@
   "title_html": "Oikos <em>Map</em>",
   "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
   "og_desc": "Who has God placed around you?",
-  "kicker": "Tool · Sow",
-  "category": "Sow",
+  "kicker": "Tool · Abide",
+  "category": "Abide",
   "blocks": [
    {
     "type": "text",

@@ -1,58 +1,21 @@
 {
- "id": "molitveni-sprehod-post",
+ "id": "post",
  "slug": {
-  "sl": "molitveni-sprehod-post",
-  "en": "prayer-walking-and-fasting"
+  "sl": "post",
+  "en": "fasting"
  },
  "pdf": {
   "sl": "molitveni-sprehod-post.pdf",
   "en": "prayer-walking-and-fasting.pdf"
  },
  "sl": {
-  "title_plain": "Molitveni sprehod in post",
-  "title_html": "Molitveni sprehod in <em>post</em>",
-  "desc": "Molite za ljudi in kraje, kjer živite, ter načrtujte post z določenim namenom.",
-  "og_desc": "Molite za ljudi in kraje, kjer živite, ter načrtujte post z določenim namenom.",
+  "title_plain": "Post",
+  "title_html": "Post",
+  "desc": "Določite namen posta in si vzemite čas za molitev in poslušanje Boga.",
+  "og_desc": "Določite namen posta in si vzemite čas za molitev in poslušanje Boga.",
   "kicker": "Orodje · Sejmo",
   "category": "Sejmo",
   "blocks": [
-   {
-    "type": "steps",
-    "items": [
-     {
-      "h": "Molite za osebno zaščito",
-      "t": "Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito."
-     },
-     {
-      "h": "Stopite vmes",
-      "t": "Zavestno se odločite posredovati za kraj in njegove ljudi. Molite z duhovno oblastjo, ki jo Jezus daje svojemu ljudstvu."
-     },
-     {
-      "h": "Poslušajte / vprašajte",
-      "t": "Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«"
-     },
-     {
-      "h": "Odstranjujte plevel",
-      "t": "Prosite Boga, naj vam pokaže, kaj bi lahko v tem kraju oviralo duhovno življenje: strah, razdeljenost, krivica, čaščenje lažnih bogov ali zatiranje. Če vas Duh vodi, molite z Jezusovo oblastjo, naj tema izgubi vpliv, resnica in mir pa rasteta."
-     },
-     {
-      "h": "Sadite",
-      "t": "Med hojo blagoslavljajte, izrekajte mir in gradite kulturo Božjega kraljestva. Zavestno molite za:",
-      "bullets": [
-       "Ljudi: molite po imenu za določene ljudi, ki jih vidite ali vas Bog spomni nanje",
-       "Kraje: domove, šole, delovna mesta, skupnosti ljudi s skupnimi interesi in soseske",
-       "Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo"
-      ]
-     }
-    ],
-    "heading_html": "Molitveni <em>sprehod</em>",
-    "lead": "Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir."
-   },
-   {
-    "type": "callout",
-    "label": "Primer molitve za osebno zaščito",
-    "text": "Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen."
-   },
    {
     "type": "steps",
     "items": [
@@ -98,50 +61,13 @@
   ]
  },
  "en": {
-  "title_plain": "Prayer Walking & Fasting",
-  "title_html": "Prayer Walking &amp; <em>Fasting</em>",
-  "desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
-  "og_desc": "Pray for the people and places around you and plan a fast for a specific spiritual purpose.",
+  "title_plain": "Fasting",
+  "title_html": "Fasting",
+  "desc": "Plan a fast with a clear purpose and make time to pray and listen to God.",
+  "og_desc": "Plan a fast with a clear purpose and make time to pray and listen to God.",
   "kicker": "Tool · Sow",
   "category": "Sow",
   "blocks": [
-   {
-    "type": "steps",
-    "items": [
-     {
-      "h": "Pray for Personal Covering",
-      "t": "Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below."
-     },
-     {
-      "h": "Stand in the Gap",
-      "t": "Choose to intercede intentionally for a place and its people. Pray with the spiritual authority Jesus gives His people."
-     },
-     {
-      "h": "Listen / Ask",
-      "t": "Pay attention to what is happening around you. Ask, \"Lord, what are You already doing here, and how should I pray or engage?\" Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, \"Today I am praying for our neighborhood and the people here. How can I pray for you?\""
-     },
-     {
-      "h": "Weed",
-      "t": "Ask God to show you what may be hindering spiritual life in this place: fear, division, injustice, false worship, or oppression. If the Spirit leads, pray with Jesus' authority for darkness to lose influence and for truth and peace to grow."
-     },
-     {
-      "h": "Plant",
-      "t": "Bless, speak peace, and build Kingdom culture as you walk. Pray intentionally for:",
-      "bullets": [
-       "People: pray for specific people by name, whether you see them or God brings them to mind",
-       "Places: homes, schools, workplaces, affinities, and neighborhoods",
-       "Peace: ask for God's presence, peace, and blessing to be experienced and multiplied"
-      ]
-     }
-    ],
-    "heading_html": "Prayer <em>Walking</em>",
-    "lead": "Prayer walking brings prayer into the actual places where we want to see God's Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace."
-   },
-   {
-    "type": "callout",
-    "label": "Sample Personal Covering Prayer",
-    "text": "Father, cover me in Jesus' name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen."
-   },
    {
     "type": "steps",
     "items": [
