@@ -62,10 +62,10 @@ def diagram(L):
     parts.append('<a href="#steward" class="ring" aria-label="%s"><path d="%s" fill-rule="evenodd"/><text><textPath href="#ta-steward" startOffset="50%%" text-anchor="middle">%s</textPath></text></a>'
                  % (esc(L["rg"]["steward"]), ring(262, 308), esc(L["rg"]["steward"].upper())))
     # centre
-    c = ['<circle cx="%d" cy="%d" r="100" fill="#fff" stroke="#0F243F" stroke-width="3"/>' % (CX, CY),
+    c = ['<circle cx="%d" cy="%d" r="100" fill="var(--ivory)" stroke="var(--navy)" stroke-width="3"/>' % (CX, CY),
          '<clipPath id="cc"><circle cx="%d" cy="%d" r="98"/></clipPath>' % (CX, CY),
-         '<g clip-path="url(#cc)"><rect x="%d" y="%d" width="200" height="100" fill="#DFA43A"/>'
-         '<polygon points="%d,%d %d,%d %d,%d" fill="#DFA43A"/></g>' % (CX - 100, CY + 24, CX - 44, CY + 24, CX, CY + 2, CX + 44, CY + 24),
+         '<g clip-path="url(#cc)"><rect x="%d" y="%d" width="200" height="100" fill="var(--ochre)"/>'
+         '<polygon points="%d,%d %d,%d %d,%d" fill="var(--ochre)"/></g>' % (CX - 100, CY + 24, CX - 44, CY + 24, CX, CY + 2, CX + 44, CY + 24),
          '<text class="ct%s" x="%d" y="%d" text-anchor="middle">%s</text>' % (" sm" if len(L["center"][0]) > 12 else "", CX, CY - 8, esc(L["center"][0])),
          '<text class="ct" x="%d" y="%d" text-anchor="middle">%s</text>' % (CX, CY + 62, esc(L["center"][1]))]
     return ('<svg class="pathway" viewBox="0 0 640 640" role="group" aria-label="%s" xmlns="http://www.w3.org/2000/svg"><defs>%s</defs>%s%s</svg>'
@@ -136,18 +136,19 @@ def groups(L):
         g.append((r, L["rg"][r], pick(lambda t, r=r: t["ring"] == r)))
     return g
 
-def card(t, L):
-    title = t.get(L["title_key"]) or t["title_sl"]
+def tool_row(t, L):
+    title = esc(t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
+    label = f'<i class="kz-s kz-s-orange" aria-hidden="true"></i><span class="tool-title">{title}</span>'
     if url:
-        return '<li class="card"><a href="%s"><h3>%s</h3></a></li>' % (url, esc(title))
-    return '<li class="card soon"><h3>%s</h3><span class="tag">%s</span></li>' % (esc(title), esc(L["soon"]))
+        return f'<li><a class="tool-row" href="{esc(url)}">{label}</a></li>'
+    return f'<li><div class="tool-row soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
 
 def sections(L):
     out = []; n = 0
     for gid, name, tools in groups(L):
         sub = gid in ("serve", "steward", "collaborate")
-        body = '<ul class="cards">%s</ul>' % "".join(card(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
+        body = '<ul class="tool-list" role="list">%s</ul>' % "".join(tool_row(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
         tag = "h3" if sub else "h2"
         cls = "grp sub" if sub else "grp"
         if gid in MOVES: n += 1
@@ -156,9 +157,7 @@ def sections(L):
     return "\n".join(out)
 
 CSS = """
-:root{--navy:#0F243F;--blue:#1F4064;--mid:#335C7D;--orange:#C46F2D;--ochre:#DFA43A;--ink:#0F243F;--ink-soft:#43505F;--rule:rgba(15,36,63,.15);
---display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
---r:20px;color-scheme:light}
+:root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
@@ -185,15 +184,15 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .grp h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1}
 .grp h3{font-size:clamp(22px,2.4vw,28px)}
 .grp.sub .wrap>h3{margin-top:0;padding-top:clamp(16px,2vw,24px);border-top:1px solid var(--rule)}
-.cards{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.card{border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
-.card:not(.soon){display:grid}
-.card a{display:block;padding:18px 20px;text-decoration:none;border-radius:var(--r);transition:box-shadow .25s,transform .25s}
-.card a:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--orange),0 8px 22px rgba(15,36,63,.1)}
-.card h3{font-size:18px;line-height:1.25;letter-spacing:-.015em}
-.card.soon{padding:18px 20px;background:transparent}.card.soon h3{color:var(--ink-soft);font-weight:600}
-.tag{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:var(--paper);font:500 12.5px/1.4 var(--sans);color:var(--ink-soft)}
-.alt .tag{background:var(--ivory)}
+.tool-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--navy)}
+.tool-list li{border-bottom:1px solid var(--rule)}
+.tool-row{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:baseline;gap:12px 16px;min-height:54px;padding:15px 0;text-decoration:none}
+.tool-row .kz-s{width:12px;color:var(--orange);transform:rotate(90deg)}
+.tool-title{font:600 clamp(17px,1.7vw,21px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+a.tool-row:is(:hover,:focus-visible) .tool-title{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:.2em}
+.tool-row.soon{grid-template-columns:12px minmax(0,1fr) auto;color:var(--ink-soft)}
+.tool-row.soon .kz-s{color:var(--mid)}
+.tool-status{font:500 14px/1.4 var(--sans)}
 .none{margin-top:12px;color:var(--ink-soft)}
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{display:grid;gap:14px}footer img{height:30px;width:auto;display:block}
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}

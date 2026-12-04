@@ -1,6 +1,14 @@
 :root {
   --ivory: #F9F3E7;
   --paper: #F1E7D3;
+  --navy: #062541;
+  --blue: #104167;
+  --mid: #235D80;
+  --orange: #D06911;
+  --ochre: #E9A009;
+  --ink: var(--navy);
+  --ink-soft: #3D4B5E;
+  --rule: rgba(6,37,65,.15);
   --gut: max(24px, env(safe-area-inset-left, 0px));
   --gutr: max(24px, env(safe-area-inset-right, 0px));
   --hdr: 100px;
