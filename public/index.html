@@ -290,10 +290,12 @@ footer .legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule);
 .hero h1 .dot{transition:opacity .4s}.hero.cont h1 .dot{opacity:0}
 .hero .rot{font:300 clamp(28px,3.1vw,46px)/1.15 var(--serif);font-style:italic;letter-spacing:-.02em;margin-top:.2em;min-height:1.2em}
 .hero .rot .pre{font-weight:400;font-style:normal;color:var(--ink-soft)}
-.hero .rot,.hero .kz-quote{transition:opacity .45s}
+.hero{--triangle-duration:1400ms;--text-fade:var(--triangle-duration)}
+.hero.handoff{--text-fade:calc(var(--triangle-duration) / 2)}
+.hero .rot,.hero .kz-quote{transition:opacity var(--text-fade) ease-in-out}
 .hero:not(.cont) .rot,.hero:not(.cont) .kz-quote{opacity:0}
 .hero .kz-quote{min-height:2.9em;align-items:flex-start}
-.hero .kz-stage .kz-t{transform:translate(calc(var(--ux)*(var(--g)*170px + var(--push)*34px)),calc(var(--uy)*(var(--g)*170px + var(--push)*34px))) rotate(calc(var(--g)*-70deg))!important;transition:transform 1.4s cubic-bezier(.65,0,.2,1)!important;opacity:1!important}
+.hero .kz-stage .kz-t{transform:translate(calc(var(--ux)*(var(--g)*170px + var(--push)*34px)),calc(var(--uy)*(var(--g)*170px + var(--push)*34px))) rotate(calc(var(--g)*-70deg))!important;transition:transform var(--triangle-duration) cubic-bezier(.65,0,.2,1)!important;opacity:1!important}
 .hero .kz-stage .kz-t path{opacity:1!important}
 .hero .kz-stage .kz-t{cursor:pointer;outline:none}
 .hero .kz-stage .kz-t:focus-visible path{stroke:var(--navy);stroke-width:10}
@@ -562,15 +564,44 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     ['odpuščanja, ki osvobaja.','var(--orange)',3,'Odpuščajte in odpuščeno vam bo.','Jezus, Lk 6,37'],
     ['miru sredi nemira.','var(--navy)',0,'Mir vam zapuščam, svoj mir vam dajem.','Jezus, Jn 14,27']];
   // gather (as in D) → rest as the complete logo → cycle the phrases; tap a piece to choose its phrase
+  var moveMs=parseFloat(getComputedStyle(hero).getPropertyValue('--triangle-duration'));
+  var hn=0, htext=0, htimer=0, hpause=0, moveTimer=0, textTimer=0;
   function slide(k){ htris.forEach(function(t,j){ t.style.setProperty('--push', j===k?1:0); }); }
-  function hshow(n){ var p=(KZ.lang==='en'?KZ.DYN.PH:PH)[n];
-    if(!p){ hero.classList.remove('cont'); slide(-1); return; }
-    hword.textContent=p[0]; hword.style.setProperty('--c',p[1]); hq.textContent=p[3]; hc.textContent=p[4]; hero.classList.add('cont'); slide(p[2]); }
-  var hn=0, htimer=0, hpause=0;
-  function go(n){ hero.classList.remove('cont'); setTimeout(function(){ hn=n; hshow(n); }, hero.classList.contains('cont')?0:0); }
-  function swap(n){ if(hero.classList.contains('cont')){ hero.classList.remove('cont'); setTimeout(function(){ hn=n; hshow(n); },380); } else { hn=n; hshow(n); } }
+  function writePhrase(n){
+    var p=(KZ.lang==='en'?KZ.DYN.PH:PH)[n];
+    hword.textContent=p[0]; hword.style.setProperty('--c',p[1]); hq.textContent=p[3]; hc.textContent=p[4];
+  }
+  function revealPhrase(n){
+    htext=n;
+    writePhrase(n);
+    hero.classList.add('cont');
+  }
+  function moveTo(n){
+    clearTimeout(textTimer);
+    var handoff=Boolean(n && htext && n!==htext);
+    hero.classList.toggle('handoff',handoff);
+    hn=n;
+    slide(n?PH[n][2]:-1);
+    if(handoff){
+      // Both pieces move together. Replace the copy halfway, at zero opacity.
+      hero.classList.remove('cont');
+      textTimer=setTimeout(function(){ revealPhrase(n); },moveMs/2);
+    } else if(n){
+      revealPhrase(n);
+    } else {
+      hero.classList.remove('cont');
+      textTimer=setTimeout(function(){ htext=0; },moveMs);
+    }
+  }
+  function swap(n){
+    clearTimeout(moveTimer);
+    if(n===hn) return;
+    // Keep the existing start times and move the text fades inside the motion.
+    if(hn) moveTimer=setTimeout(function(){ moveTo(n); },380);
+    else moveTo(n);
+  }
   function loop(delay){ clearTimeout(htimer); htimer=setTimeout(function(){ if(!document.hidden&&Date.now()>hpause) swap((hn+1)%PH.length); loop(2900); }, delay); }
-  KZ.heroLang=function(){ var P=KZ.lang==='en'?KZ.DYN.PH:PH; htris.forEach(function(t,k){ var n=PH.findIndex(function(p){ return p&&p[2]===k; }); t.setAttribute('aria-label',(KZ.lang==='en'?'to ':'do ')+P[n][0]); }); if(hero.classList.contains('cont')) hshow(hn); else { hword.textContent=P[1][0]; hq.textContent=P[1][3]; hc.textContent=P[1][4]; } };
+  KZ.heroLang=function(){ var P=KZ.lang==='en'?KZ.DYN.PH:PH; htris.forEach(function(t,k){ var n=PH.findIndex(function(p){ return p&&p[2]===k; }); t.setAttribute('aria-label',(KZ.lang==='en'?'to ':'do ')+P[n][0]); }); writePhrase(htext||1); };
   htris.forEach(function(t,k){ var n=PH.findIndex(function(p){ return p&&p[2]===k; });
     t.setAttribute('tabindex','0'); t.setAttribute('role','button'); t.setAttribute('aria-label','do '+PH[n][0]);
     function pick(){ hpause=Date.now()+9000; swap(n); }
