@@ -40,7 +40,7 @@
    },
    {
     "type": "list",
-    "heading_html": "Ko rišete Diagram treh krogov, ga lahko pojasnite tako",
+    "heading_html": "Ko rišete Diagram treh krogov, ga lahko pojasnite tako:",
     "items": [
      "Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.",
      "Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.",
@@ -51,7 +51,7 @@
    },
    {
     "type": "list",
-    "heading_html": "Nato lahko postavite vprašanja, kot so",
+    "heading_html": "Nato lahko postavite vprašanja, kot so:",
     "items": [
      "Kateri krog najbolje predstavlja vaše življenje zdaj?",
      "Kateri krog predstavlja življenje, kakršnega si želite?",
@@ -63,8 +63,8 @@
   ]
  },
  "en": {
-  "title_plain": "3 Circles",
-  "title_html": "3 <em>Circles</em>",
+  "title_plain": "3 Circles Diagram",
+  "title_html": "3 Circles <em>Diagram</em>",
   "desc": "Use the three circles to summarize God’s story and invite people to respond to the good news about Jesus.",
   "og_desc": "Use the three circles to summarize God’s story and invite people to respond to the good news about Jesus.",
   "category": "Root",
@@ -94,7 +94,7 @@
    },
    {
     "type": "list",
-    "heading_html": "As you draw the 3 Circles Diagram, you can explain it like this",
+    "heading_html": "As you draw the 3 Circles Diagram, you can explain it like this:",
     "items": [
      "The Bible tells us that God has a good design for the world and for each of our lives. He cares about every part of life—our families, work, relationships, identity, and purpose. When we live according to His design, we experience His blessing and life as He intended it.",
      "But all of us have departed from God's design. We choose our own way instead of His way, and the Bible calls this sin. Sin separates us from God and leads to brokenness and, ultimately, death.",
@@ -105,7 +105,7 @@
    },
    {
     "type": "list",
-    "heading_html": "Afterward, you can follow up with questions like",
+    "heading_html": "Afterward, you can follow up with questions like:",
     "items": [
      "Which circle best represents your life right now?",
      "Which circle would you like your life to reflect?",

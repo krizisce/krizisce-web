@@ -45,7 +45,7 @@
     "type": "list",
     "heading_html": "Opombe za skupine",
     "items": [
-     "V skupini določite nekoga, ki spremlja čas, in naj bodo molitve kratke, da lahko sodelujejo vsi.",
+     "V skupini določite nekoga, ki bo spremljal čas in druge spodbujal h kratkim molitvam, da bodo lahko sodelovali vsi.",
      "Pri koraku Prisluhnite zapišite preprost korak »Jaz bom …«, če Bog kaj izpostavi.",
      "Če nekaj zaznate za drugo osebo, to ohranite v ponižnosti, pretehtajte ob Svetem pismu in tega nikoli ne uporabite za pritisk ali nadzor nad njo."
     ]
@@ -57,7 +57,7 @@
     "items": [
      {
       "h": "Hvalite",
-      "t": "Hvalite Gospoda za to, kdo je in kaj je storil."
+      "t": "Slavite Gospoda za to, kdo je in kaj je storil."
      },
      {
       "h": "Počakajte in priznajte grehe",
@@ -81,7 +81,7 @@
      },
      {
       "h": "Posredujte – Za potrebe okoli sebe",
-      "t": "Molite za potrebe okoli sebe: za družino, oikos, skupnosti in občine."
+      "t": "Molite za specifične potrebe okoli sebe: za družino, oikos, skupnosti in občine."
      },
      {
       "h": "Posredujte – Za osebne potrebe",
@@ -101,7 +101,7 @@
      },
      {
       "h": "Hvalite",
-      "t": "Zaključite s hvalo in počastite Božjo svetost, slavo in vrednost."
+      "t": "Zaključite s slavljenjem in počastite Božjo svetost, slavo in vrednost."
      }
     ],
     "wheel_title": "Molitveno kolo",
@@ -148,7 +148,7 @@
     "type": "list",
     "heading_html": "Notes for Groups",
     "items": [
-     "In a group, assign a timekeeper and keep prayers short so everyone can participate.",
+     "In a group, assign a facilitator who can keep the time, and encourage others to keep prayers short so everyone can participate.",
      "When you reach the Listen step, write a simple \"I will...\" action if God highlights something.",
      "If you sense something for someone else, hold it humbly, weigh it against Scripture, and never use it to pressure or control that person."
     ]
@@ -184,7 +184,7 @@
      },
      {
       "h": "Intercession — Needs Around You",
-      "t": "Pray for needs around you: family, oikos, communities, and občine."
+      "t": "Pray for specific needs around you: family, oikos, communities, and občine."
      },
      {
       "h": "Intercession — Personal Needs",

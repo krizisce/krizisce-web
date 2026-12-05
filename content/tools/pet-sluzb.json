@@ -23,15 +23,14 @@
    {
     "type": "text",
     "paragraphs": [
-     "Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo **Pet služb**: Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost.",
-     "Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse."
+     "Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo Pet služb (APEST): Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost. Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse."
     ]
    },
    {
     "type": "triplet",
     "paper": true,
     "label": "Kako ti glasovi služijo",
-    "heading_html": "Pet glasov krepi Kristusovo telo <em>na različne načine.</em>",
+    "heading_html": "Teh pet glasov na različne načine krepi Kristusovo telo:",
     "items": [
      {
       "h": "Potrebnih je vseh pet.",
@@ -49,9 +48,8 @@
    },
    {
     "type": "cards",
-    "label": "Pet glasov",
-    "heading_html": "Pet <em>glasov.</em>",
-    "lead": "Teh pet glasov si lahko zapomnite s prsti svoje roke.",
+    "heading_html": "Pet glasov",
+    "lead": "Teh pet glasov si lahko zapomnite s prsti svoje roke:",
     "items": [
      {
       "name": "Apostolski",
@@ -89,19 +87,17 @@
     "type": "questions",
     "paper": true,
     "label": "Razmislek",
-    "heading_html": "Odkrijte, kje lahko <em>največ prispevate.</em>",
+    "heading_html": "Odkrijte, kje lahko <em>največ prispevate</em>",
     "lead": "Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.",
     "next_label": "Vaš naslednji korak",
-    "next": "O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.",
+    "next": "Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže. O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.",
     "items": [
      "Katera potreba vas običajno najprej nagovori?",
      "Kaj vam je Bog položil na srce, česar ne morete prezreti?",
      "Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?",
      "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?",
-     "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?",
-     "Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže."
-    ],
-    "wide_last": true
+     "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
+    ]
    }
   ]
  },
@@ -120,15 +116,14 @@
    {
     "type": "text",
     "paragraphs": [
-     "Jesus builds His Church through what is often called the fivefold ministry, or **APEST**: Apostle, Prophet, Evangelist, Shepherd and Teacher. These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ.",
-     "As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything."
+     "Jesus builds His Church through what is often called the fivefold ministry, or APEST (Apostle, Prophet, Evangelist, Shepherd, and Teacher). These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ. As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything."
     ]
    },
    {
     "type": "triplet",
     "paper": true,
     "label": "How these voices serve",
-    "heading_html": "Five voices strengthen the Body <em>in different ways.</em>",
+    "heading_html": "These five voices strengthen the Body of Christ in different ways:",
     "items": [
      {
       "h": "All five are needed.",
@@ -146,9 +141,8 @@
    },
    {
     "type": "cards",
-    "label": "The five voices",
-    "heading_html": "Use the fingers <em>of your hand.</em>",
-    "lead": "A helpful way to remember these five voices is to use the fingers of your hand.",
+    "heading_html": "The Five Voices",
+    "lead": "A helpful way to remember these five voices is to use the fingers of your hand:",
     "items": [
      {
       "name": "Apostolic",
@@ -186,19 +180,17 @@
     "type": "questions",
     "paper": true,
     "label": "Reflect",
-    "heading_html": "Discerning your <em>contribution.</em>",
+    "heading_html": "Discerning Your <em>Contribution</em>",
     "lead": "Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.",
     "next_label": "Your next step",
-    "next": "Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.",
+    "next": "Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.",
     "items": [
      "What burden do you tend to notice first?",
      "What has God put on your heart that you cannot ignore?",
      "Where has God consistently used you to bless others and bear fruit?",
      "What do trusted followers of Jesus affirm in you?",
-     "What ministry work are you willing to keep doing, even when costly?",
-     "Which one or two voices seem most evident in your life, and what examples support that?"
-    ],
-    "wide_last": true
+     "What ministry work are you willing to keep doing, even when costly?"
+    ]
    }
   ]
  }

@@ -97,7 +97,7 @@
        },
        {
         "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
-        "text": "Cilj ni le osebno udejanjati Besedo, ampak jo tudi deliti z drugimi, po možnosti z ljudmi, ki še niso blizu Bogu. Lahko obnovite odlomek s svojimi besedami in jih vprašate za mnenje, delite nekaj, kar vam je Bog pokazal skozi zgodbo, ali svojo izkušnjo z njim. Ko zvesto nadaljujemo z deljenjem, ustvarjamo prostor za rast ali množenje skupine."
+        "text": "Cilj je, da Božjo besedo udejanjamo v svojem življenju in k odkrivanju povabimo tudi druge. Pomislite na nekoga, čigar mnenje res cenite, še posebej na koga, ki še ni blizu Bogu. Lahko mu poveste zgodbo, ki ste jo odkrivali, in ga preprosto vprašate: »Kaj meniš o tem?« Morda vas bo presenetilo, kaj opazi. Tako ima ta oseba priložnost odkriti nekaj o Jezusu, vi pa se lahko učite od nje. Sčasoma lahko taki pogovori odprejo vrata za skupno odkrivanje Boga."
        }
       ]
      }
@@ -159,10 +159,6 @@
         "ref": "Marko 12,41–44"
        },
        {
-        "t": "Bodite pripravljeni",
-        "ref": "Marko 13,32–37"
-       },
-       {
         "t": "Sovražniki",
         "ref": "Luka 6,27–36"
        },
@@ -197,15 +193,11 @@
        {
         "t": "Pot",
         "ref": "Janez 14,1–14"
-       },
-       {
-        "t": "Rojevanje sadu",
-        "ref": "Janez 15,1–11"
        }
       ]
      },
      {
-      "h": "Od geneze do jezusa",
+      "h": "Od Geneze do Jezusa",
       "items": [
        {
         "t": "Stvarjenje",
@@ -217,11 +209,11 @@
        },
        {
         "t": "Potop",
-        "ref": "1 Mz 6,5–7,12; 8,6–17; 9,8–17"
+        "ref": "1 Mojzes 6,5–7,12; 8,6–17; 9,8–17"
        },
        {
         "t": "Abraham",
-        "ref": "1 Mz 12,1–3; 15,1–18; 17,1–8"
+        "ref": "1 Mojzes 12,1–3; 15,1–18; 17,1–8"
        },
        {
         "t": "Izak",
@@ -289,7 +281,7 @@
        },
        {
         "t": "Poslušnost",
-        "ref": "Mt 7,24–29; Jakob 1,22"
+        "ref": "Matej 7,24–29; Jakob 1,22"
        },
        {
         "t": "Nikodem",
@@ -298,7 +290,7 @@
       ]
      }
     ],
-    "tips_title": "Nasveti za pogovor",
+    "tips_title": "Nasveti za pogovor:",
     "tips": [
      "Ostanite pri tem svetopisemskem odlomku.",
      "Dovolite različne poglede, ki izhajajo iz besedila.",
@@ -310,7 +302,7 @@
     },
     "notes_title": "Opombe za moderatorja",
     "passages_intro": "Ti svetopisemski sklopi so dobro izhodišče za novo skupino. S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu. Ko se skupina redno srečuje in želi nadaljevati, lahko odkrivate sklop Od Geneze do Jezusa, da ljudje razumejo širšo zgodbo Svetega pisma in evangelij.",
-    "group_tips_title": "Nasveti za skupine",
+    "group_tips_title": "Nasveti za skupine:",
     "group_tips": [
      "Primerna velikost skupine je 3–5 ljudi.",
      "Za vsako srečanje izberite moderatorja, ki bo skrbel za čas in po potrebi pomagal, da pogovor teče naprej. Vsakemu članu skupine poskusite omogočiti priložnost za moderiranje. Naloga moderatorja ni poučevati, ampak pomagati skupini pri pogovoru in zaupati Svetemu Duhu, da bo skupini pomagal odkriti resnico ter se nanjo odzvati.",
@@ -409,7 +401,7 @@
        },
        {
         "prompt": "With whom will you share how you experienced God or this passage?",
-        "text": "The goal here is not only to apply the Word personally, but also to share it with others, ideally people who are not yet close to God. This might mean retelling the passage in your own words and asking for their thoughts, sharing something God showed you through the story, or sharing an experience you have had with God. As we continue to be faithful in sharing, this creates space for the group to grow or multiply."
+        "text": "The goal is not only to apply God's Word personally, but also to invite others into the discovery process. Think of someone whose perspective you genuinely value, especially someone who isn't yet close to God. You could share the story you explored and simply ask, “What do you think about this?” You might be surprised by what they notice. In this way, they have an opportunity to discover something about Jesus, and you have an opportunity to learn from them. Over time, these conversations can open doors to discovering God together."
        }
       ]
      }
@@ -471,10 +463,6 @@
         "ref": "Mark 12:41–44"
        },
        {
-        "t": "Be Prepared",
-        "ref": "Mark 13:32–37"
-       },
-       {
         "t": "Enemies",
         "ref": "Luke 6:27–36"
        },
@@ -509,15 +497,11 @@
        {
         "t": "The Way",
         "ref": "John 14:1–14"
-       },
-       {
-        "t": "Bearing Fruit",
-        "ref": "John 15:1–11"
        }
       ]
      },
      {
-      "h": "Genesis To Jesus",
+      "h": "Genesis to Jesus",
       "items": [
        {
         "t": "Creation",
@@ -529,11 +513,11 @@
        },
        {
         "t": "Flood",
-        "ref": "Gen. 6:5–7:12, 8:6–17, 9:8–17"
+        "ref": "Genesis 6:5–7:12, 8:6–17, 9:8–17"
        },
        {
         "t": "Abraham",
-        "ref": "Gen. 12:1–3, 15:1–18, 17:1–8"
+        "ref": "Genesis 12:1–3, 15:1–18, 17:1–8"
        },
        {
         "t": "Isaac",
@@ -601,7 +585,7 @@
        },
        {
         "t": "Obedience",
-        "ref": "Matt. 7:24–29; James 1:22"
+        "ref": "Matthew 7:24–29; James 1:22"
        },
        {
         "t": "Nicodemus",
@@ -610,7 +594,7 @@
       ]
      }
     ],
-    "tips_title": "Conversation tips",
+    "tips_title": "Conversation Tips:",
     "tips": [
      "Stay within the Bible passage.",
      "Allow different perspectives from the text.",
@@ -620,9 +604,9 @@
      "url": "/viri/en/dbs-bookmark",
      "label": "Open the bookmark"
     },
-    "notes_title": "Facilitator’s notes",
+    "notes_title": "Facilitator's Notes",
     "passages_intro": "These Scripture sets are good places to begin with a new group. Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order. Once a group is meeting consistently and wants to continue, you can go through Genesis to Jesus together to help people understand the larger story of the Bible and the gospel.",
-    "group_tips_title": "Tips for groups",
+    "group_tips_title": "Tips for groups:",
     "group_tips": [
      "A good group size is 3–5 people.",
      "Choose a facilitator for each meeting who can manage the time and help move the conversation forward when needed. Try to give each member of the group opportunities to facilitate. The facilitator's role is not to teach, but to guide the discussion and trust the Holy Spirit to help the group discover truth and respond to it.",
