@@ -206,7 +206,7 @@ def sections(L):
             title = esc(titles.get(gid, name))
             description = esc(L["movement_desc"][gid])
             movements.append(
-                f'<details class="movement" id="{gid}" tabindex="-1"><summary>'
+                f'<details class="movement" id="{gid}"><summary>'
                 f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
                 f'<span class="movement-desc">{description}</span>'
                 f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
