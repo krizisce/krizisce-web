@@ -94,10 +94,10 @@ def index_diagram(L):
 # ---------- copy ----------
 SL = dict(
     lang="sl", locale="sl_SI", base="/viri/", other="/viri/en/", title="Viri | Križišče",
-    desc="Preprosta, praktična orodja za učence, ki delajo učence.",
+    desc="Preprosti, praktični viri za učence, ki delajo učence.",
     label="Viri", finder_question="Pri čem potrebuješ pomoč?",
-    finder_hint="Izberi, kar ti je trenutno najbližje, in poglej orodja za ta del poti.",
-    finder_browse="Prebrskaj vsa orodja",
+    finder_hint="Izberi, kar ti je trenutno najbližje, in poglej vire za ta del poti.",
+    finder_browse="Prebrskaj vse vire",
     finder_options={
         "abide": "Želim si več časa z Bogom v vsakdanjem življenju.",
         "sow": "S prijatelji želim deliti, kako Jezus deluje v mojem življenju.",
@@ -105,10 +105,10 @@ SL = dict(
         "grow": "V skupini bi radi delili življenje in skrbeli drug za drugega.",
         "harvest": "Drugim želim pomagati, da začnejo in vodijo nove skupine.",
     },
-    home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
+    home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Viri prihajajo.",
     leaders="Voditeljstvo in mreža",
     expand_all="Razširi vse", collapse_all="Strni vse",
-    search_tools="Poišči orodja", search_empty="Ni zadetkov.",
+    search_tools="Poišči vire", search_empty="Ni zadetkov.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
@@ -125,10 +125,10 @@ SL = dict(
     title_key="title_sl", file_key="file_sl", only_confirmed=False, url_key="url_sl")
 EN = dict(
     lang="en", locale="en_US", base="/viri/en/", other="/viri/", title="Resources | Križišče",
-    desc="Simple, practical tools for disciple-makers who want to keep growing.",
+    desc="Simple, practical resources for disciple-makers who want to keep growing.",
     label="Resources", finder_question="What would you like help with?",
-    finder_hint="Choose what fits your situation to see tools for that part of the pathway.",
-    finder_browse="Browse all tools",
+    finder_hint="Choose what fits your situation to see resources for that part of the pathway.",
+    finder_browse="Browse all resources",
     finder_options={
         "abide": "I want to make more time for God in everyday life.",
         "sow": "I want to tell friends how Jesus is at work in my life.",
@@ -139,7 +139,7 @@ EN = dict(
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
     leaders="Leadership and network",
     expand_all="Expand all", collapse_all="Collapse all",
-    search_tools="Search tools", search_empty="No tools found.",
+    search_tools="Search resources", search_empty="No resources found.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
