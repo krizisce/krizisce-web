@@ -232,7 +232,7 @@ def finder(L):
     ]
     return f"""<section class="hero" aria-labelledby="finder-title">
   <div class="wrap">
-    <span class="hero-label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(L['label'])}</span>
+    <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
     <div class="hero-panel">
       <div class="finder">
         <h1 id="finder-title">{esc(L['finder_question'])}</h1>
