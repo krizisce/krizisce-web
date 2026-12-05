@@ -108,6 +108,7 @@ SL = dict(
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
     leaders="Voditeljstvo in mreža",
     expand_all="Razširi vse", collapse_all="Strni vse",
+    search_tools="Poišči orodja", search_empty="Ni zadetkov.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
@@ -138,6 +139,7 @@ EN = dict(
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
     leaders="Leadership and network",
     expand_all="Expand all", collapse_all="Collapse all",
+    search_tools="Search tools", search_empty="No tools found.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
@@ -211,9 +213,16 @@ def sections(L):
             )
     expand = esc(L["expand_all"])
     collapse = esc(L["collapse_all"])
-    button = (f'<button type="button" class="toggle-movements" data-expand="{expand}" '
-              f'data-collapse="{collapse}" hidden>{expand}</button>')
-    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + button + '\n</div>'
+    search = esc(L["search_tools"])
+    controls = f"""<div class="tool-controls" hidden>
+  <input class="tool-search" type="search" aria-label="{search}" placeholder="{search}" aria-controls="tool-search-results">
+  <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
+</div>
+<div id="tool-search-results">
+  <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
+  <ul class="search-results tool-cards" role="list"></ul>
+</div>"""
+    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
 
 def finder(L):
     options = [
@@ -222,25 +231,30 @@ def finder(L):
         for movement in MOVES
     ]
     return f"""<section class="hero" aria-labelledby="finder-title">
-  <div class="wrap"><div class="hero-panel">
-    <div class="finder">
-      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
-      <h1 id="finder-title">{esc(L['finder_question'])}</h1>
-      <p>{esc(L['finder_hint'])}</p>
-      <ul class="finder-choices" role="list">{"".join(options)}</ul>
-      <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+  <div class="wrap">
+    <span class="hero-label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>{esc(L['label'])}</span>
+    <div class="hero-panel">
+      <div class="finder">
+        <h1 id="finder-title">{esc(L['finder_question'])}</h1>
+        <p>{esc(L['finder_hint'])}</p>
+        <ul class="finder-choices" role="list">{"".join(options)}</ul>
+        <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="dg">{index_diagram(L)}</div>
     </div>
-    <div class="dg">{index_diagram(L)}</div>
-  </div></div>
+  </div>
 </section>"""
 
 CSS = """
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.restoring-language :is(main,footer){visibility:hidden}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 .hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+.hero-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.hero-label .kz-s{width:11px;color:var(--orange)}
 .hero-panel{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
   gap:24px clamp(24px,4vw,64px);align-items:center;
@@ -251,18 +265,16 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .hero .pathway-art{width:79%;transform:translateY(-3.2%)}
 .finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
-  .hero-panel{grid-template-columns:1fr;row-gap:0}
+  .hero-panel{grid-template-columns:1fr;row-gap:0;padding-block-start:12px}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
-  .hero .pathway-art{width:100%}
+  .hero .pathway-art{width:100%;transform:none}
   .finder{padding-block-start:0}
 }
 @media(max-width:440px){
   /* Give the artwork's outline room without reducing the diagram's grid width. */
-  .hero-panel{margin-inline:-12px;padding-inline:12px}
+  .hero-panel{margin-inline:-12px;padding-inline:12px;padding-block-start:max(12px,calc((100% - 336px) / 2))}
 }
-.finder .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
-.finder .label .kz-s{width:11px}
-.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;margin:10px 0 0;text-wrap:pretty}
+.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
 .finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
 .finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
 .finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
@@ -316,9 +328,16 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
 .movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
-.toggle-movements{margin-top:20px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:600 15px/1.3 var(--sans);cursor:pointer}
-.toggle-movements:not([hidden]){display:block;margin-inline-start:auto}
+.tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
+.tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
+.tool-search{width:min(100%,260px);min-width:0;font:400 16px/1.3 var(--sans)}
+.tool-search::placeholder{color:var(--ink-soft)}
+.toggle-movements{flex:none;font:600 15px/1.3 var(--sans);cursor:pointer}
 .toggle-movements:hover{background:var(--paper)}
+.toggle-movements.is-collapse{background:var(--navy);color:var(--ivory)}
+.toggle-movements.is-collapse:hover{background:var(--blue)}
+.search-status:empty{margin:0}
+.search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
   .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
   .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
@@ -378,9 +397,9 @@ def page(L):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
-<script src="/assets/resources-header.js" defer></script>
 <script src="/viri/index-movements.js" defer></script>
 <style>{CSS + ART_CSS}</style>
+<script src="/assets/resources-header.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
