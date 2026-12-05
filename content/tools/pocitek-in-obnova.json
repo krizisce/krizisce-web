@@ -41,7 +41,7 @@
    {
     "type": "steps",
     "label": "Sobotni počitek",
-    "heading_html": "Oblikujte svoj <em>sobotni počitek.</em>",
+    "heading_html": "Oblikujte svoj <em>sobotni počitek</em>",
     "items": [
      {
       "h": "Izberite čas",
@@ -85,8 +85,8 @@
   ]
  },
  "en": {
-  "title_plain": "Rest & Renewal",
-  "title_html": "Rest <em>& Renewal</em>",
+  "title_plain": "Rest and Renewal",
+  "title_html": "Rest and <em>Renewal</em>",
   "desc": "Work and rest belong together. Rhythms of rest, designing your Sabbath, and a whole-person check-in for leaders.",
   "og_desc": "Rest is an act of trust that God remains at work when we stop.",
   "kicker": "Tool · Harvest",
@@ -117,14 +117,14 @@
    {
     "type": "steps",
     "label": "Sabbath",
-    "heading_html": "Design <em>your Sabbath.</em>",
+    "heading_html": "Design <em>Your Sabbath</em>",
     "items": [
      {
-      "h": "Choose the time",
+      "h": "Choose the Time",
       "t": "What day or regular period can you consistently protect? Consider your work, family, ministry, and season of life. The exact rhythm may vary, but choose something you can practice rather than only intend."
      },
      {
-      "h": "Prepare to stop",
+      "h": "Prepare to Stop",
       "t": "What needs to be completed beforehand so you can actually rest? Who needs to know when you will be unavailable? What boundaries around work, messages, devices, chores, or ministry will help you stop?"
      },
      {
@@ -132,7 +132,7 @@
       "t": "What feels like work to you? Notice not only tasks, but the drive to accomplish, solve, control, or remain available. Sabbath is an opportunity to put these things down and remember that you are loved by God apart from what you produce."
      },
      {
-      "h": "Rest and delight",
+      "h": "Rest and Delight",
       "t": "What helps you become present to God, others, and the life He has given you? Consider worship, Scripture, prayer, sleep, unhurried meals, nature, play, creativity, hobbies, family, or friends. Sabbath is not simply doing nothing; it makes room to receive and enjoy God's good gifts."
      },
      {
@@ -144,7 +144,7 @@
    {
     "type": "questions",
     "paper": true,
-    "label": "A whole-person check-in",
+    "label": "A Whole-Person Check-In",
     "heading_html": "How are <em>you?</em>",
     "lead": "Rest is one part of healthy leadership. From time to time—especially in Mentor Coaching—slow down and notice what is happening across your life:",
     "items": [

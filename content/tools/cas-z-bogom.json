@@ -19,8 +19,7 @@
    {
     "type": "text",
     "paragraphs": [
-     "Čas z Bogom je preprost način, kako razviti vsakdanji ritem branja Svetega pisma, molitve, odzivanja v poslušnosti in življenja v poslanstvu. Cilj ni le vprašati: »Kaj sem se naučil?«, ampak tudi: »Kaj mi Bog govori in h komu me danes vodi?«",
-     "Izberite kratek svetopisemski odlomek in po en odlomek naenkrat berite enega od evangelijev ali drugo svetopisemsko knjigo."
+     "Čas z Bogom je preprost način, kako razviti vsakdanji ritem branja Svetega pisma, molitve, odzivanja v poslušnosti in življenja v poslanstvu. Cilj ni le vprašati: »Kaj sem se naučil?«, ampak tudi: »Kaj mi Bog govori in h komu me danes vodi?« Izberite kratek svetopisemski odlomek in po en odlomek naenkrat berite enega od evangelijev ali drugo svetopisemsko knjigo."
     ]
    },
    {
@@ -165,13 +164,13 @@
     "type": "callout",
     "paper": true,
     "label": "Nadaljujte",
-    "text": "Ko končate ta sklop, začnite brati Evangelij po Marku, po en kratek odlomek naenkrat. Sledite odstavkom ali razdelkom v svojem Svetem pismu in nadaljujte v istem ritmu: preberite, odzovite se na to, kar vam Bog želi povedati, in se o tem pogovorite z njim v molitvi."
+    "text": "Ko končate ta sklop, izberite drugo knjigo Svetega pisma ali drug svetopisemski sklop. Lahko začnete brati Evangelij po Marku, po en kratek odlomek naenkrat. Sledite odstavkom ali razdelkom v svojem Svetem pismu in nadaljujte v istem ritmu: preberite, odzovite se na to, kar vam Bog želi povedati, in se o tem pogovorite z njim v molitvi."
    }
   ]
  },
  "en": {
-  "title_plain": "Time with God",
-  "title_html": "Time with <em>God</em>",
+  "title_plain": "Time With God",
+  "title_html": "Time With <em>God</em>",
   "desc": "A simple rhythm for 15–30 minutes with God: be still, read the passage, respond and pray. Includes a starting set of passages.",
   "og_desc": "A simple daily rhythm of Scripture, prayer and obedience.",
   "kicker": "Tool · Abide",
@@ -180,8 +179,7 @@
    {
     "type": "text",
     "paragraphs": [
-     "Time With God is a simple way to build a daily rhythm of reading Scripture, praying, responding in obedience, and living on mission. The goal is not only to ask, “What did I learn?” but also, “What is God saying to me, and who is He leading me toward today?”",
-     "Choose a short Bible passage, working through a Gospel or another book of the Bible a passage at a time."
+     "Time With God is a simple way to build a daily rhythm of reading Scripture, praying, responding in obedience, and living on mission. The goal is not only to ask, \"What did I learn?\" but also, \"What is God saying to me, and who is He leading me toward today?\" Choose a short Bible passage, working through a Gospel or another book of the Bible a passage at a time."
     ]
    },
    {
@@ -192,14 +190,14 @@
     "lead": "Use this simple rhythm to spend 15–30 minutes with God:",
     "items": [
      {
-      "h": "Be still",
+      "h": "Be Still",
       "bullets": [
        "Quiet your mind before God. Ask Him to open your heart and help you listen.",
        "What do You want to show me in this passage today?"
       ]
      },
      {
-      "h": "Read the passage",
+      "h": "Read the Passage",
       "bullets": [
        "Read the passage twice, out loud if possible. Read slowly, and do not be discouraged if you do not understand every detail right away.",
        "**What does the passage say?** Summarize it in your own words.",
@@ -227,11 +225,11 @@
          "**K** — Knowledge about God: What does this passage show you about God's character, heart, or ways?"
         ]
        },
-       "**What will I do in response to what God is showing me?** Write a simple, clear, and realistic “I will” step for that day."
+       "**What will I do in response to what God is showing me?** Write a simple, clear, and realistic \"I will\" step for that day."
       ]
      },
      {
-      "h": "Pray and go",
+      "h": "Pray and Go",
       "bullets": [
        "**Lord, who are You bringing to mind today?** Pray for 1–3 people by name from your oikos. Ask God for an open door to bless, serve, encourage, or share with them how He is at work in your life."
       ]
@@ -325,8 +323,8 @@
    {
     "type": "callout",
     "paper": true,
-    "label": "Keep going",
-    "text": "After completing this set, begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer."
+    "label": "Keep Going",
+    "text": "After completing this set, choose another book of the Bible or scripture set to go through. You could begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer."
    }
   ]
  }

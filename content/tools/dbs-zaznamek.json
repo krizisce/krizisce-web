@@ -108,10 +108,6 @@
         "ref": "Marko 12,41–44"
        },
        {
-        "t": "Bodite pripravljeni",
-        "ref": "Marko 13,32–37"
-       },
-       {
         "t": "Sovražniki",
         "ref": "Luka 6,27–36"
        },
@@ -146,15 +142,11 @@
        {
         "t": "Pot",
         "ref": "Janez 14,1–14"
-       },
-       {
-        "t": "Rojevanje sadu",
-        "ref": "Janez 15,1–11"
        }
       ]
      },
      {
-      "h": "Od geneze do jezusa",
+      "h": "Od Geneze do Jezusa",
       "items": [
        {
         "t": "Stvarjenje",
@@ -166,11 +158,11 @@
        },
        {
         "t": "Potop",
-        "ref": "1 Mz 6,5–7,12; 8,6–17; 9,8–17"
+        "ref": "1 Mojzes 6,5–7,12; 8,6–17; 9,8–17"
        },
        {
         "t": "Abraham",
-        "ref": "1 Mz 12,1–3; 15,1–18; 17,1–8"
+        "ref": "1 Mojzes 12,1–3; 15,1–18; 17,1–8"
        },
        {
         "t": "Izak",
@@ -238,7 +230,7 @@
        },
        {
         "t": "Poslušnost",
-        "ref": "Mt 7,24–29; Jakob 1,22"
+        "ref": "Matej 7,24–29; Jakob 1,22"
        },
        {
         "t": "Nikodem",
@@ -247,7 +239,7 @@
       ]
      }
     ],
-    "tips_title": "Nasveti za pogovor",
+    "tips_title": "Nasveti za pogovor:",
     "tips": [
      "Ostanite pri tem svetopisemskem odlomku.",
      "Dovolite različne poglede, ki izhajajo iz besedila.",
@@ -360,10 +352,6 @@
         "ref": "Mark 12:41–44"
        },
        {
-        "t": "Be Prepared",
-        "ref": "Mark 13:32–37"
-       },
-       {
         "t": "Enemies",
         "ref": "Luke 6:27–36"
        },
@@ -398,15 +386,11 @@
        {
         "t": "The Way",
         "ref": "John 14:1–14"
-       },
-       {
-        "t": "Bearing Fruit",
-        "ref": "John 15:1–11"
        }
       ]
      },
      {
-      "h": "Genesis To Jesus",
+      "h": "Genesis to Jesus",
       "items": [
        {
         "t": "Creation",
@@ -418,11 +402,11 @@
        },
        {
         "t": "Flood",
-        "ref": "Gen. 6:5–7:12, 8:6–17, 9:8–17"
+        "ref": "Genesis 6:5–7:12, 8:6–17, 9:8–17"
        },
        {
         "t": "Abraham",
-        "ref": "Gen. 12:1–3, 15:1–18, 17:1–8"
+        "ref": "Genesis 12:1–3, 15:1–18, 17:1–8"
        },
        {
         "t": "Isaac",
@@ -490,7 +474,7 @@
        },
        {
         "t": "Obedience",
-        "ref": "Matt. 7:24–29; James 1:22"
+        "ref": "Matthew 7:24–29; James 1:22"
        },
        {
         "t": "Nicodemus",
@@ -499,7 +483,7 @@
       ]
      }
     ],
-    "tips_title": "Conversation tips",
+    "tips_title": "Conversation Tips:",
     "tips": [
      "Stay within the Bible passage.",
      "Allow different perspectives from the text.",
