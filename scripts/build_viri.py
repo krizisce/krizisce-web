@@ -94,61 +94,63 @@ def index_diagram(L):
 # ---------- copy ----------
 SL = dict(
     lang="sl", locale="sl_SI", base="/viri/", other="/viri/en/", title="Viri | Križišče",
-    desc="Preprosta, praktična orodja za učence, ki delajo učence.",
+    desc="Praktični viri za naslednji korak na Poti delanja učencev.",
     label="Viri", finder_question="Pri čem potrebuješ pomoč?",
-    finder_hint="Izberi, kar ti je trenutno najbližje, in poglej orodja za ta del poti.",
-    finder_browse="Prebrskaj vsa orodja",
+    finder_hint="Izberi, kar ti je trenutno najbližje, in poišči vire za naslednji korak na Poti delanja učencev.",
+    finder_browse="Prebrskaj vse vire",
     finder_options={
-        "abide": "Želim si več časa z Bogom v vsakdanjem življenju.",
+        "abide": "Želim si vzeti čas za Boga in prisluhniti njegovemu glasu.",
         "sow": "S prijatelji želim deliti, kako Jezus deluje v mojem življenju.",
-        "root": "S prijatelji bi radi skupaj odkrivali Sveto pismo.",
-        "grow": "V skupini bi radi delili življenje in skrbeli drug za drugega.",
-        "harvest": "Drugim želim pomagati, da začnejo in vodijo nove skupine.",
+        "root": "S prijatelji bi radi skupaj odprli Sveto pismo.",
+        "grow": "Kot skupina bi radi rasli v duhovno družino.",
+        "harvest": "Želim podpreti nove voditelje ter pomagati pri nastajanju skupin odkrivanja in duhovnih družin.",
     },
-    home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Orodja prihajajo.",
-    leaders="Voditeljstvo in mreža",
+    home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Viri prihajajo.",
+    leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
+    search_tools="Poišči vire", search_empty="Ni zadetkov.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
     mv=dict(abide="Prebivajmo", sow="Sejmo", root="Ukoreninimo se", grow="Rastimo", harvest="Žetev"),
     movement_desc=dict(
-        abide="Vzemi si čas za Boga, prisluhni Svetemu Duhu in redno moli za ljudi v svojem življenju.",
-        sow="Ubesedi svojo vizijo, moli za ljudi in kraje ter pomagaj drugim vaditi in predajati navade delanja učencev.",
-        root="Odpri Sveto pismo s prijatelji, preprosto deli evangelij in pomagaj osebi, da svoje stiske prinese pred Jezusa v molitvi.",
-        grow="Zbirajte se ob Družinski mizi, berite Sveto pismo, molite in skrbite drug za drugega kot duhovna družina.",
-        harvest="Spodbujaj nove voditelje, poveži duhovne družine in najdi ritem počitka, ko se delo širi.",
-        leaders="Gradi zdrave ekipe, podpiraj druge voditelje ter povezuj ljudi za skupno molitev in medsebojno spodbudo.",
+        abide="Prejemamo Očetovo ljubezen, poslušamo njegov glas in sledimo vodstvu Svetega Duha.",
+        sow="Sejemo semena Božjega kraljestva v vsakdanjih odnosih: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo.",
+        root="S prijatelji odpiramo Sveto pismo ter kot skupina odkrivanja skupaj beremo, udejanjamo in delimo Božjo besedo.",
+        grow="Kot duhovna družina skupaj slavimo Boga, živimo v skupnosti in ostajamo dejavni v poslanstvu v vsakdanjem življenju.",
+        harvest="Nastajajo nove skupine odkrivanja in duhovne družine. Lokalne ekipe podpirajo nove voditelje z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom.",
+        leaders="Ekipe si delijo voditeljstvo, se medsebojno spodbujajo in se povezujejo za molitev in skupno poslanstvo.",
     ),
     rg=dict(serve="Služimo", steward="Oskrbujmo", collaborate="Sodelujmo"),
     title_key="title_sl", file_key="file_sl", only_confirmed=False, url_key="url_sl")
 EN = dict(
     lang="en", locale="en_US", base="/viri/en/", other="/viri/", title="Resources | Križišče",
-    desc="Simple, practical tools for disciple-makers who want to keep growing.",
+    desc="Practical resources for your next step on the Disciple-Making Pathway.",
     label="Resources", finder_question="What would you like help with?",
-    finder_hint="Choose what fits your situation to see tools for that part of the pathway.",
-    finder_browse="Browse all tools",
+    finder_hint="Choose what fits your situation to find resources for your next step on the Disciple-Making Pathway.",
+    finder_browse="Browse all resources",
     finder_options={
-        "abide": "I want to make more time for God in everyday life.",
-        "sow": "I want to tell friends how Jesus is at work in my life.",
-        "root": "My friends and I want to explore the Bible together.",
-        "grow": "Our group wants to share life and care for one another.",
-        "harvest": "I want to help others start and lead new groups.",
+        "abide": "I want to spend time with God and listen to His voice.",
+        "sow": "I want to share with friends how Jesus is at work in my life.",
+        "root": "My friends and I want to open Scripture together.",
+        "grow": "Our group wants to grow into a Spiritual Family.",
+        "harvest": "I want to support new leaders and help new Discovery Groups and Spiritual Families get started.",
     },
     home="Križišče – home", priv="Privacy", soon="coming soon", empty="Nothing here yet.",
-    leaders="Leadership and network",
+    leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
+    search_tools="Search resources", search_empty="No resources found.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
     mv=dict(abide="Abide", sow="Sow", root="Root", grow="Grow", harvest="Harvest"),
     movement_desc=dict(
-        abide="Make time with God, practice listening to the Holy Spirit, and pray regularly for the people already in your life.",
-        sow="Put your vision into words, pray for people and places, and help others practice and pass on disciple-making habits.",
-        root="Open Scripture with friends, share the gospel simply, and help someone bring their struggles to Jesus in prayer.",
-        grow="Gather around the Family Table to read Scripture, pray, and care for one another as a spiritual family.",
-        harvest="Coach emerging leaders, connect spiritual families, and make room for rest and renewal as the work grows.",
-        leaders="Build healthy teams, support fellow leaders, and bring people together to pray and encourage one another.",
+        abide="We receive the Father’s love, listen to His voice, and walk in step with the Holy Spirit.",
+        sow="We sow seeds of the Kingdom in everyday relationships by sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves.",
+        root="We open Scripture with friends and read, apply, and share God’s Word together as a Discovery Group.",
+        grow="As a Spiritual Family, we worship, live in community, and stay on mission together in everyday life.",
+        harvest="New Discovery Groups and Spiritual Families emerge. Local Teams support new leaders through prayer, coaching, care, encouragement, and shared mission.",
+        leaders="Teams share leadership, encourage one another, and come together for prayer and shared mission.",
     ),
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
     title_key="title_en", file_key="file_en", only_confirmed=True, url_key="url_en")
@@ -204,16 +206,23 @@ def sections(L):
             title = esc(titles.get(gid, name))
             description = esc(L["movement_desc"][gid])
             movements.append(
-                f'<details class="movement" id="{gid}" tabindex="-1"><summary>'
+                f'<details class="movement" id="{gid}"><summary>'
                 f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
                 f'<span class="movement-desc">{description}</span>'
                 f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
             )
     expand = esc(L["expand_all"])
     collapse = esc(L["collapse_all"])
-    button = (f'<button type="button" class="toggle-movements" data-expand="{expand}" '
-              f'data-collapse="{collapse}" hidden>{expand}</button>')
-    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + button + '\n</div>'
+    search = esc(L["search_tools"])
+    controls = f"""<div class="tool-controls" hidden>
+  <input class="tool-search" type="search" aria-label="{search}" placeholder="{search}" aria-controls="tool-search-results">
+  <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
+</div>
+<div id="tool-search-results">
+  <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
+  <ul class="search-results tool-cards" role="list"></ul>
+</div>"""
+    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
 
 def finder(L):
     options = [
@@ -222,25 +231,30 @@ def finder(L):
         for movement in MOVES
     ]
     return f"""<section class="hero" aria-labelledby="finder-title">
-  <div class="wrap"><div class="hero-panel">
-    <div class="finder">
-      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
-      <h1 id="finder-title">{esc(L['finder_question'])}</h1>
-      <p>{esc(L['finder_hint'])}</p>
-      <ul class="finder-choices" role="list">{"".join(options)}</ul>
-      <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+  <div class="wrap">
+    <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
+    <div class="hero-panel">
+      <div class="finder">
+        <h1 id="finder-title">{esc(L['finder_question'])}</h1>
+        <p>{esc(L['finder_hint'])}</p>
+        <ul class="finder-choices" role="list">{"".join(options)}</ul>
+        <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="dg">{index_diagram(L)}</div>
     </div>
-    <div class="dg">{index_diagram(L)}</div>
-  </div></div>
+  </div>
 </section>"""
 
 CSS = """
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.restoring-language :is(main,footer){visibility:hidden}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 .hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+.hero-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.hero-label .kz-s{width:11px;color:var(--orange)}
 .hero-panel{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
   gap:24px clamp(24px,4vw,64px);align-items:center;
@@ -251,18 +265,16 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .hero .pathway-art{width:79%;transform:translateY(-3.2%)}
 .finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
-  .hero-panel{grid-template-columns:1fr;row-gap:0}
+  .hero-panel{grid-template-columns:1fr;row-gap:0;padding-block-start:12px}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
-  .hero .pathway-art{width:100%}
+  .hero .pathway-art{width:100%;transform:none}
   .finder{padding-block-start:0}
 }
 @media(max-width:440px){
   /* Give the artwork's outline room without reducing the diagram's grid width. */
-  .hero-panel{margin-inline:-12px;padding-inline:12px}
+  .hero-panel{margin-inline:-12px;padding-inline:12px;padding-block-start:max(12px,calc((100% - 336px) / 2))}
 }
-.finder .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
-.finder .label .kz-s{width:11px}
-.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;margin:10px 0 0;text-wrap:pretty}
+.finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
 .finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
 .finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
 .finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
@@ -316,9 +328,16 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
 .movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
-.toggle-movements{margin-top:20px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:600 15px/1.3 var(--sans);cursor:pointer}
-.toggle-movements:not([hidden]){display:block;margin-inline-start:auto}
+.tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
+.tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
+.tool-search{width:min(100%,260px);min-width:0;font:400 16px/1.3 var(--sans)}
+.tool-search::placeholder{color:var(--ink-soft)}
+.toggle-movements{flex:none;font:600 15px/1.3 var(--sans);cursor:pointer}
 .toggle-movements:hover{background:var(--paper)}
+.toggle-movements.is-collapse{background:var(--navy);color:var(--ivory)}
+.toggle-movements.is-collapse:hover{background:var(--blue)}
+.search-status:empty{margin:0}
+.search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
   .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
   .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
@@ -378,9 +397,9 @@ def page(L):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
-<script src="/assets/resources-header.js" defer></script>
 <script src="/viri/index-movements.js" defer></script>
 <style>{CSS + ART_CSS}</style>
+<script src="/assets/resources-header.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">

@@ -1,6 +1,9 @@
 {
   const movements = Array.from(document.querySelectorAll('.movements > details'));
   const toggleMovements = document.querySelector('.toggle-movements');
+  const search = document.querySelector('.tool-search');
+  const results = document.querySelector('.search-results');
+  const status = document.querySelector('.search-status');
 
   function openToolSection(hash) {
     const target = document.getElementById(hash.slice(1));
@@ -11,7 +14,9 @@
   if (toggleMovements) {
     const allOpen = () => movements.every(movement => movement.open);
     const updateLabel = () => {
-      toggleMovements.textContent = allOpen() ? toggleMovements.dataset.collapse : toggleMovements.dataset.expand;
+      const expanded = allOpen();
+      toggleMovements.textContent = expanded ? toggleMovements.dataset.collapse : toggleMovements.dataset.expand;
+      toggleMovements.classList.toggle('is-collapse', expanded);
     };
 
     toggleMovements.addEventListener('click', () => {
@@ -21,7 +26,26 @@
     });
     movements.forEach(movement => movement.addEventListener('toggle', updateLabel));
     updateLabel();
-    toggleMovements.hidden = false;
+    toggleMovements.closest('.tool-controls').hidden = false;
+  }
+
+  if (search) {
+    const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    const tools = Array.from(document.querySelectorAll('.tool-card'), card => ({
+      item: card.parentElement,
+      text: normalize(Array.from(card.querySelectorAll('.tool-title, .tool-desc'), part => part.textContent).join(' ')),
+    }));
+
+    function updateResults() {
+      const query = normalize(search.value).trim();
+      const terms = query.split(/\s+/);
+      const matches = query ? tools.filter(tool => terms.every(term => tool.text.includes(term))) : [];
+      results.replaceChildren(...matches.map(tool => tool.item.cloneNode(true)));
+      status.textContent = query && !matches.length ? status.dataset.empty : '';
+    }
+
+    search.addEventListener('input', updateResults);
+    window.addEventListener('pageshow', updateResults);
   }
 
   document.querySelectorAll('.pathway-art a, .finder-choices a').forEach(link => {
