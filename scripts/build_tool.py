@@ -27,6 +27,18 @@ UI = {
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
 KZ = '<i class="kz-s kz-s-orange" aria-hidden="true"></i>'
+MYFRIENDS_TRAINING = {
+    "sl": {
+        "heading": "Nadaljujte z MyFriends",
+        "text": "Z MyFriends se učimo živeti Pot delanja učencev tako, da orodja in veščine uporabljamo v vsakdanjem življenju. Skupaj se učimo Jezusovega načina življenja in med tednom v svojih odnosih vadimo preproste navade delanja učencev. Ko se spet srečamo, se pogovorimo o tem, kaj smo izkusili, prilagodimo naslednje korake in rastemo naprej.",
+        "link": "Več o usposabljanju MyFriends",
+    },
+    "en": {
+        "heading": "Do more with MyFriends",
+        "text": "MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practise simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.",
+        "link": "Learn about MyFriends training",
+    },
+}
 
 def rich(t):  # **bold** only; everything else escaped
     return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
@@ -357,6 +369,20 @@ def b_hymnal(b, k):
 
 BLOCKS = dict(text=b_text, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
+def myfriends_training_section(lang):
+    copy = MYFRIENDS_TRAINING[lang]
+    link = TOOLS_BY_SLUG["myfriends"][f"url_{lang}"]
+    return f"""<section class="training-invitation" aria-labelledby="myfriends-training-heading">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">{esc(copy['heading'])}</h2>
+        <p data-key="myfriends-training-p">{esc(copy['text'])}</p>
+      </div>
+      <a class="btn" href="{esc(link)}" data-key="myfriends-training-link">{esc(copy['link'])} {ICON_ARROW}</a>
+    </div>
+  </section>
+  """
+
 def related_section(tool_id, lang):
     slugs = RELATED_TOOLS.get(tool_id, [])
     if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
@@ -383,6 +409,7 @@ def related_section(tool_id, lang):
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
+    training = myfriends_training_section(lang) if tool.get("myfriends_training") else ""
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
     en_url = url(tool, "en") if "en" in tool else "/viri/en/"
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
@@ -495,7 +522,7 @@ def build(tool, lang):
 
   {body}
 
-{print_section}  {related_section(tool["id"], lang)}
+{print_section}  {training}{related_section(tool["id"], lang)}
 </main>
 
 <footer>
