@@ -174,13 +174,13 @@ EN = dict(
 
 START = ["pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
 def groups(L):
+    def available(tool):
+        return not L["only_confirmed"] or tool.get(L["url_key"]) or tool.get(L["file_key"])
+
     def pick(pred):
-        out = [t for t in TOOLS if pred(t)]
-        if L["only_confirmed"]: out = [t for t in out if t.get(L["file_key"])]
-        return out
-    start_tools = [TOOLS_BY_SLUG[slug] for slug in START]
-    if L["only_confirmed"]:
-        start_tools = [tool for tool in start_tools if tool.get(L["file_key"])]
+        return [tool for tool in TOOLS if pred(tool) and available(tool)]
+
+    start_tools = [TOOLS_BY_SLUG[slug] for slug in START if available(TOOLS_BY_SLUG[slug])]
     g = [("start", PATHWAY[L["lang"]]["title_plain"], start_tools)]
     for m in MOVES:
         g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m)))

@@ -292,7 +292,33 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form)
+def b_handbook(b, k):
+    groups = b["sections"]
+    content = [overview_nav(groups, b["nav_label"])]
+    for group_index, group in enumerate(groups, 1):
+        anchor = esc(group["id"])
+        key = f"{k}.{group_index}"
+        parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
+        for index, entry in enumerate(group["content"], 1):
+            item_key = f"{key}.{index}"
+            if isinstance(entry, str):
+                parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
+            elif "heading" in entry:
+                parts.append(f'<h3 data-key="{item_key}">{esc(entry["heading"])}</h3>')
+            elif "links" in entry:
+                links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
+                parts.append(f'<ul>{links}</ul>')
+            else:
+                tag = "ol" if "steps" in entry else "ul"
+                items = entry["steps"] if tag == "ol" else entry["items"]
+                parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+        content.append(f'<section class="handbook-section" id="{anchor}-section" aria-labelledby="{anchor}">'
+                       '<div class="wrap"><div class="handbook-copy">' + "\n".join(parts)
+                       + '</div></div></section>')
+    return "\n".join(content)
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -301,8 +327,15 @@ def build(tool, lang):
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
               % (sl_url, ' aria-current="page"' if lang == "sl" else "", en_url, ' aria-current="page"' if lang == "en" else ""))
     alt = "".join('<link rel="alternate" hreflang="%s" href="https://krizisce.com%s">\n' % (l, url(tool, l)) for l in ("sl", "en") if l in tool)
-    n, kb = pdf_info(tool, lang)
-    meta = "%s · %s · PDF %s" % (u["lang_name"], pages_word(n, lang), kb)
+    finder = any(b.get("finder") for b in c["blocks"])
+    has_pdf = lang in tool.get("pdf", {})
+    meta = u["lang_name"]
+    download_button = ""
+    if has_pdf:
+        n, kb = pdf_info(tool, lang)
+        meta += " · %s · PDF %s" % (pages_word(n, lang), kb)
+        download = "Download the challenge guide (PDF)" if finder else u["download"]
+        download_button = f'        <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>\n'
     if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
     verse = ""
     if c.get("verse"):
@@ -313,8 +346,10 @@ def build(tool, lang):
                                    ("prayer_wheel", "prayer-wheel.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
-    if block_types & {"pathway_overview", "challenges", "reflection_form"}:
+    if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
+    if "handbook" in block_types:
+        css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
@@ -326,11 +361,8 @@ def build(tool, lang):
     else:
         body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
-    finder = any(b.get("finder") for b in c["blocks"])
-    download = "Download the challenge guide (PDF)" if finder else u["download"]
     print_controls = f"""      <div class="ctas">
-        <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>
-        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
+{download_button}        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
       </div>
       <p class="meta">{meta}</p>
 """
