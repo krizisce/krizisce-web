@@ -19,6 +19,7 @@
       url.searchParams.set(option, '1');
     }
     url.searchParams.set('jezik', lang);
+    url.searchParams.set('source_page', window.location.pathname);
 
     const frame = document.createElement('iframe');
     frame.title = container.dataset.title;
