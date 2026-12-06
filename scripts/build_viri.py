@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "content/tools.json", encoding="utf-8"))
 TOOLS = DATA["tools"]
+TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
 esc = html.escape
 
@@ -109,6 +110,15 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
+    search_example="Npr. molitev", start_tools="Razišči več", pathway_resources="Razišči pot",
+    tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
+    help_title="Potrebuješ pomoč pri prvem koraku?",
+    help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
+    help_explore="Razišči izzive", help_disciple_maker="Postani učenec, ki dela učence",
+    help_connect="Stopi v stik z nami",
+    help_coaching="Pogovorimo se, kako te lahko z mentorstvom podpremo pri delanju učencev.",
+    contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
+    contact_intro="Bi rad z nami raziskal ali preizkusil katerega od teh virov? Te zanima, kako začeti skupino? Oglasi se in povej, kaj te zanima.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
@@ -140,6 +150,15 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
+    search_example="E.g. prayer", start_tools="Explore more", pathway_resources="Explore the pathway",
+    tool_start="Start here", more_tools="More tools for {name}",
+    help_title="Need help finding where to start?",
+    help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
+    help_explore="Explore the challenges", help_disciple_maker="Become a disciple-maker",
+    help_connect="Connect with us",
+    help_coaching="Talk with us about coaching as you learn to make disciples.",
+    contact_title="Let’s meet.", contact_form="Contact form",
+    contact_intro="Would you like to explore or try one of these resources with us? Curious about starting a group? Get in touch and tell us what you’re interested in.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
@@ -157,12 +176,14 @@ EN = dict(
 
 START = ["pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
 def groups(L):
-    by = {t["slug_sl"]: t for t in TOOLS}
+    def available(tool):
+        return not L["only_confirmed"] or tool.get(L["url_key"]) or tool.get(L["file_key"])
+
     def pick(pred):
-        out = [t for t in TOOLS if pred(t)]
-        if L["only_confirmed"]: out = [t for t in out if t.get(L["file_key"])]
-        return out
-    g = [("start", PATHWAY[L["lang"]]["title_plain"], [by[s] for s in START if (not L["only_confirmed"] or by[s].get(L["file_key"]))])]
+        return [tool for tool in TOOLS if pred(tool) and available(tool)]
+
+    start_tools = [TOOLS_BY_SLUG[slug] for slug in START if available(TOOLS_BY_SLUG[slug])]
+    g = [("start", PATHWAY[L["lang"]]["title_plain"], start_tools)]
     for m in MOVES:
         g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m)))
     leadership = []
@@ -171,15 +192,20 @@ def groups(L):
     g.append(("leaders", L["leaders"], leadership))
     return g
 
-def tool_card(t, L):
+def tool_card(t, L, featured=False):
     title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
     description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
-    label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
-             + (f'<span class="tool-desc">{esc(description)}</span>' if description else ""))
+    label = f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
+    if description:
+        label += f'<span class="tool-desc">{esc(description)}</span>'
+    if not url:
+        label += f'<span class="tool-status">{esc(L["soon"])}</span>'
+    if featured:
+        label += f'<span class="tool-start">{esc(L["tool_start"])}</span>'
     if url:
         return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
-    return f'<li><div class="tool-card soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
+    return f'<li><div class="tool-card soon">{label}</div></li>'
 
 PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
         '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
@@ -187,6 +213,36 @@ ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
               "H10Q4 76 4 70V10Q4 4 10 4Z")
 ARROW = ('<svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true">'
          f'<path class="arrow-fill" d="{ARROW_PATH}"/><path class="arrow-edge" d="{ARROW_PATH}"/></svg>')
+
+def tool_cards(tools, L):
+    return '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(tool, L) for tool in tools)
+
+def movement_section(gid, name, tools, L):
+    title = esc(name)
+    arrow = ARROW if gid in MOVES else ""
+    heading_content = f'{arrow}<span class="movement-label">{title}</span>'
+    description = esc(L["movement_desc"][gid])
+    if tools:
+        featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L, featured=True)}</ul>'
+    else:
+        featured = f'<p class="movement-feature none">{esc(L["empty"])}</p>'
+    more = ""
+    if len(tools) > 1:
+        more_label = esc(L["more_tools"].format(name=name))
+        heading = (f'<button type="button" class="movement-heading movement-trigger" '
+                   f'aria-controls="{gid}-tools" aria-expanded="false" disabled>{heading_content}</button>')
+        more = (f'\n  <details class="movement-more" id="{gid}-tools">'
+                f'<summary aria-label="{more_label}">{PLUS}</summary>'
+                f'<div class="movement-tools">{tool_cards(tools[1:], L)}</div></details>')
+    else:
+        heading = f'<span class="movement-heading">{heading_content}</span>'
+    return f"""<section class="movement" id="{gid}" aria-labelledby="{gid}-title">
+  <div class="movement-intro">
+    <h3 class="movement-title" id="{gid}-title">{heading}</h3>
+    <p class="movement-desc">{description}</p>
+  </div>
+  {featured}{more}
+</section>"""
 
 def sections(L):
     blocks = PATHWAY[L["lang"]]["blocks"]
@@ -196,33 +252,54 @@ def sections(L):
     start = ""
     movements = []
     for gid, name, tools in groups(L):
-        body = '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
         if gid == "start":
+            body = tool_cards(tools, L) if tools else f'<p class="none">{esc(L["empty"])}</p>'
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
-                     f'<p>{esc(handbook_intro[0])}</p></div>{body}</section>')
+                     f'<p>{esc(handbook_intro[0])}</p></div>'
+                     f'<details class="pathway-tools" id="pathway-tools"><summary>'
+                     f'{esc(L["start_tools"])}{PLUS}</summary><div class="movement-tools">{body}</div></details></section>')
         else:
-            arrow = ARROW if gid in MOVES else ""
-            title = esc(titles.get(gid, name))
-            description = esc(L["movement_desc"][gid])
-            movements.append(
-                f'<details class="movement" id="{gid}"><summary>'
-                f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
-                f'<span class="movement-desc">{description}</span>'
-                f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
-            )
+            movements.append(movement_section(gid, titles.get(gid, name), tools, L))
     expand = esc(L["expand_all"])
     collapse = esc(L["collapse_all"])
-    search = esc(L["search_tools"])
     controls = f"""<div class="tool-controls" hidden>
-  <input class="tool-search" type="search" aria-label="{search}" placeholder="{search}" aria-controls="tool-search-results">
   <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
-</div>
-<div id="tool-search-results">
-  <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
-  <ul class="search-results tool-cards" role="list"></ul>
 </div>"""
-    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
+    return (start + '\n' + starting_help(L)
+            + '<section class="tool-sections wrap movements" id="tool-library" aria-labelledby="tool-library-title">\n'
+            + f'<h2 id="tool-library-title">{esc(L["pathway_resources"])}</h2>\n'
+            + "\n".join(movements) + '\n' + controls + '\n</section>')
+
+def starting_help(L):
+    challenges = TOOLS_BY_SLUG["izzivi"]
+    return f"""<section class="start-help" id="starting-help" aria-labelledby="start-help-title">
+  <div class="wrap">
+    <h2 id="start-help-title">{esc(L['help_title'])}</h2>
+    <div class="start-help-options">
+      <article class="start-choice start-choice-challenges">
+        <i class="kz-s kz-s-blue" aria-hidden="true"></i>
+        <h3>{esc(challenges[f"card_title_{L['lang']}"])}</h3>
+        <p>{esc(L['help_challenges'])}</p>
+        <a class="start-choice-cta" href="{esc(challenges[L['url_key']])}">{esc(L['help_explore'])}</a>
+      </article>
+      <article class="start-choice start-choice-connect">
+        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
+        <h3>{esc(L['help_disciple_maker'])}</h3>
+        <p>{esc(L['help_coaching'])}</p>
+        <a class="start-choice-cta" href="#kontakt">{esc(L['help_connect'])}</a>
+      </article>
+    </div>
+    <div class="start-help-search" hidden>
+      <label for="tool-search">{esc(L['search_tools'])}</label>
+      <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
+    </div>
+    <div id="tool-search-results">
+      <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
+      <ul class="search-results tool-cards" role="list"></ul>
+    </div>
+  </div>
+</section>"""
 
 def finder(L):
     options = [
@@ -252,7 +329,10 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 .restoring-language :is(main,footer){visibility:hidden}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-.hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+main{--section-gap:clamp(44px,6.25vw,80px)}
+/* Match the space from the municipalities map to the About heading on desktop. */
+@media(width > 860px){main{--section-gap:clamp(56px,7vw,96px)}}
+.hero{padding-block:clamp(32px,5vw,72px) var(--section-gap)}
 .hero-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 .hero-label .kz-s{width:11px;color:var(--orange)}
 .hero-panel{
@@ -295,23 +375,57 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.tool-sections{--arrow-column:clamp(236px,28vw,330px);margin-bottom:clamp(28px,5vw,64px)}
-.pathway-intro-copy{margin-bottom:clamp(20px,3vw,34px)}
+.pathway-intro,.start-help{margin-block-end:var(--section-gap)}
+.pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
-.tool-sections details{border-bottom:1px solid var(--rule)}
-.tool-sections details:first-child{border-top:1px solid var(--navy)}
+.movement{border-bottom:1px solid var(--rule)}
+.movements > .movement:first-of-type{border-top:1px solid var(--navy)}
 .tool-sections summary{list-style:none;display:grid;align-items:center;gap:12px 24px;padding:20px 0;cursor:pointer}
 .tool-sections summary::-webkit-details-marker{display:none}
 .tool-sections .pm{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;transition:transform .35s,background .25s}
 .tool-sections .pm svg{width:13px;height:13px}
 .tool-sections details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
 .tool-sections summary:hover .pm{color:var(--orange)}
-.tool-sections details[open] summary:hover .pm{color:var(--ivory)}
-.movement summary{grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px}
-.movement .pm{grid-column:-2}
-.movement-title{position:relative;display:flex;align-items:center;min-height:72px;padding:15px 40px 15px 22px;color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
-#leaders .movement-title{color:var(--navy);padding-right:0}
+.tool-sections details[open] summary:hover .pm{background:var(--blue);color:var(--ivory)}
+.pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
+.pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
+.start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
+.start-help h2{font:400 clamp(28px,3.8vw,44px)/1.15 var(--serif);margin-bottom:clamp(20px,3vw,32px)}
+.start-help-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory)}
+.start-choice .kz-s{position:absolute;inset-block-start:-16px;inset-inline-end:-12px;width:clamp(74px,9vw,120px)}
+.start-choice-challenges .kz-s{color:var(--blue);transform:rotate(200deg)}
+.start-choice-connect .kz-s{color:var(--orange);transform:rotate(20deg)}
+.start-choice h3{position:relative;max-width:16ch;margin-inline-end:clamp(48px,6vw,84px);font-size:clamp(25px,3vw,40px);line-height:1.08}
+.start-choice p{position:relative;max-width:38ch;color:var(--ink-soft);font-size:clamp(16px,1.5vw,18px);line-height:1.5}
+.start-choice-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;font:600 15.5px/1.3 var(--sans);text-decoration:none;transition:background-color .2s,color .2s}
+.start-choice-cta:is(:hover,:focus-visible){background:var(--navy);color:var(--ivory);border-radius:999px}
+.start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
+.start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
+.movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
+.movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
+.movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
+/* Match the resource grid's 16rem minimum card width and 12px gap. */
+@container (inline-size >= calc(48rem + 24px)){.movement{--tool-column:calc((100% - 24px) / 3)}}
+@container (inline-size < calc(32rem + 12px)){.movement{--tool-column:100%}}
+.movement-more{grid-column:1/-1}
+.movement-more summary{position:absolute;inset-block-start:36px;inset-inline-end:0;display:block;padding:0}
+@media(min-width:721px){
+  .movement-more summary{inset-inline-end:calc(var(--tool-column) + var(--feature-gap))}
+}
+.movement-more .movement-tools{padding-block:20px 4px}
+.movement-feature{list-style:none;margin:0;padding:0;min-width:0;align-self:start}
+.tool-start{justify-self:end;font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.search-results .tool-start{display:none}
+.movement-title{width:min(100%,var(--arrow-max));color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
+.movement:has(.movement-more) .movement-title{width:min(calc(100% - var(--toggle-size) - var(--toggle-gap)),var(--arrow-max))}
+.movement-heading{position:relative;display:flex;align-items:center;width:100%;min-height:72px;padding:15px 40px 15px 22px}
+.movement-trigger{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:start}
+.movement-trigger:enabled{cursor:pointer}
+#leaders .movement-title{color:var(--navy)}
+#leaders .movement-heading{padding-right:0}
+#leaders .movement-trigger:enabled:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .movement-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .movement-arrow path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 /* A centered 9px stroke behind the fill leaves a 3px outer band beyond the 3px ivory line. */
@@ -319,18 +433,18 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .arrow-edge{fill:none;stroke:var(--ivory);stroke-width:3}
 .movement-label{position:relative}
 .movement-title{--arrow-color:var(--movement-color);--hover-mix:var(--ivory)}
-.movement summary:is(:hover,:focus-visible) .movement-title{--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
+.movement-trigger:enabled:is(:hover,:focus-visible){--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
 #grow{--movement-color:var(--orange)}
 #harvest{--movement-color:var(--ochre)}
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
-.movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
+.movement-desc{max-width:65ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
 .tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
 .tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
-.tool-search{width:min(100%,260px);min-width:0;font:400 16px/1.3 var(--sans)}
+.tool-search{display:block;width:100%;min-width:0;background:var(--ivory);font:400 16px/1.3 var(--sans)}
 .tool-search::placeholder{color:var(--ink-soft)}
 .toggle-movements{flex:none;font:600 15px/1.3 var(--sans);cursor:pointer}
 .toggle-movements:hover{background:var(--paper)}
@@ -339,13 +453,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .search-status:empty{margin:0}
 .search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
-  .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
-  .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
-  .movement-desc{grid-column:1/-1;grid-row:2}
-  .movement .pm{grid-column:2;grid-row:1}
+  .start-help-options{grid-template-columns:minmax(0,1fr)}
+  .movement{grid-template-columns:minmax(0,1fr)}
+  .movement-feature{justify-self:start;width:var(--tool-column);margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill{transition:none}}
+@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
 .tool-cards{
   list-style:none;margin:0;padding:0;display:grid;gap:12px;
   grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
@@ -368,6 +481,14 @@ a.tool-card:is(:hover,:focus-visible){
 .tool-status{font:500 14px/1.4 var(--sans)}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
+.contact{padding-block-end:clamp(64px,9vw,112px)}
+.contact .kz-break{min-block-size:37px}
+.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
+.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
+.contact p{color:var(--ink-soft);margin-bottom:20px}
+.contact a{text-underline-offset:3px}
+.contact iframe{display:block;width:100%;min-height:360px;border:0}
+@media(max-width:860px){.contact-panel{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{display:grid;gap:14px}footer img{height:30px;width:auto;display:block}
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}
 """
@@ -398,6 +519,10 @@ def page(L):
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <script src="/viri/index-movements.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>{CSS + ART_CSS}</style>
 <script src="/assets/resources-header.js"></script>
 </head>
@@ -409,6 +534,19 @@ def page(L):
 <main>
 {finder(L)}
 {sections(L)}
+<section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
+  <div class="wrap">
+    <div class="kz-break" aria-hidden="true"></div>
+    <div class="contact-panel">
+      <div>
+        <h2 id="contact-title">{esc(L['contact_title'])}</h2>
+        <p>{esc(L['contact_intro'])}</p>
+        <a href="mailto:info@krizisce.com" id="contact-email">info@krizisce.com</a>
+      </div>
+      <div id="contact-form" data-title="{esc(L['contact_form'])}"></div>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap">
   <a href="/" aria-label="{esc(L['home'])}"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>

@@ -1,5 +1,5 @@
 {
-  const movements = Array.from(document.querySelectorAll('.movements > details'));
+  const disclosures = Array.from(document.querySelectorAll('.movement-more'));
   const toggleMovements = document.querySelector('.toggle-movements');
   const search = document.querySelector('.tool-search');
   const results = document.querySelector('.search-results');
@@ -7,12 +7,24 @@
 
   function openToolSection(hash) {
     const target = document.getElementById(hash.slice(1));
-    const disclosure = target?.closest('.movement');
+    const disclosure = target?.closest('.movement')?.querySelector('.movement-more');
     if (disclosure) disclosure.open = true;
   }
 
-  if (toggleMovements) {
-    const allOpen = () => movements.every(movement => movement.open);
+  document.querySelectorAll('.movement-trigger').forEach(button => {
+    const disclosure = document.getElementById(button.getAttribute('aria-controls'));
+    const syncExpanded = () => button.setAttribute('aria-expanded', String(disclosure.open));
+    button.addEventListener('click', () => {
+      disclosure.open = !disclosure.open;
+      syncExpanded();
+    });
+    disclosure.addEventListener('toggle', syncExpanded);
+    syncExpanded();
+    button.disabled = false;
+  });
+
+  if (toggleMovements && disclosures.length) {
+    const allOpen = () => disclosures.every(disclosure => disclosure.open);
     const updateLabel = () => {
       const expanded = allOpen();
       toggleMovements.textContent = expanded ? toggleMovements.dataset.collapse : toggleMovements.dataset.expand;
@@ -21,10 +33,10 @@
 
     toggleMovements.addEventListener('click', () => {
       const open = !allOpen();
-      movements.forEach(movement => { movement.open = open; });
+      disclosures.forEach(disclosure => { disclosure.open = open; });
       updateLabel();
     });
-    movements.forEach(movement => movement.addEventListener('toggle', updateLabel));
+    disclosures.forEach(disclosure => disclosure.addEventListener('toggle', updateLabel));
     updateLabel();
     toggleMovements.closest('.tool-controls').hidden = false;
   }
@@ -46,6 +58,7 @@
 
     search.addEventListener('input', updateResults);
     window.addEventListener('pageshow', updateResults);
+    search.closest('.start-help-search').hidden = false;
   }
 
   document.querySelectorAll('.pathway-art a, .finder-choices a').forEach(link => {
