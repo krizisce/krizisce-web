@@ -277,18 +277,18 @@ def starting_help(L):
   <div class="wrap">
     <h2 id="start-help-title">{esc(L['help_title'])}</h2>
     <div class="start-help-options">
-      <a class="start-choice start-choice-challenges" href="{esc(challenges[L['url_key']])}">
+      <article class="start-choice start-choice-challenges">
         <i class="kz-s kz-s-blue" aria-hidden="true"></i>
         <h3>{esc(challenges[f"card_title_{L['lang']}"])}</h3>
         <p>{esc(L['help_challenges'])}</p>
-        <span class="start-choice-cta">{esc(L['help_explore'])}</span>
-      </a>
-      <a class="start-choice start-choice-connect" href="#kontakt">
+        <a class="start-choice-cta" href="{esc(challenges[L['url_key']])}">{esc(L['help_explore'])}</a>
+      </article>
+      <article class="start-choice start-choice-connect">
         <i class="kz-s kz-s-orange" aria-hidden="true"></i>
         <h3>{esc(L['help_disciple_maker'])}</h3>
         <p>{esc(L['help_coaching'])}</p>
-        <span class="start-choice-cta">{esc(L['help_connect'])}</span>
-      </a>
+        <a class="start-choice-cta" href="#kontakt">{esc(L['help_connect'])}</a>
+      </article>
     </div>
     <div class="start-help-search" hidden>
       <label for="tool-search">{esc(L['search_tools'])}</label>
@@ -393,15 +393,14 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
 .start-help h2{font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(20px,3vw,32px)}
 .start-help-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory);text-decoration:none}
-.start-choice:focus-visible{border-radius:24px}
+.start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory)}
 .start-choice .kz-s{position:absolute;inset-block-start:-16px;inset-inline-end:-12px;width:clamp(74px,9vw,120px)}
 .start-choice-challenges .kz-s{color:var(--blue);transform:rotate(200deg)}
 .start-choice-connect .kz-s{color:var(--orange);transform:rotate(20deg)}
 .start-choice h3{position:relative;max-width:16ch;margin-inline-end:clamp(48px,6vw,84px);font-size:clamp(25px,3vw,40px);line-height:1.08}
 .start-choice p{position:relative;max-width:38ch;color:var(--ink-soft);font-size:clamp(16px,1.5vw,18px);line-height:1.5}
-.start-choice-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;font:600 15.5px/1.3 var(--sans);transition:background-color .2s,color .2s}
-.start-choice:is(:hover,:focus-visible) .start-choice-cta{background:var(--navy);color:var(--ivory)}
+.start-choice-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;font:600 15.5px/1.3 var(--sans);text-decoration:none;transition:background-color .2s,color .2s}
+.start-choice-cta:is(:hover,:focus-visible){background:var(--navy);color:var(--ivory);border-radius:999px}
 .start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
 .start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
 .movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}

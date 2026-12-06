@@ -4,6 +4,7 @@ const status = document.querySelector('#finder-status');
 const clear = document.querySelector('#clear-search');
 const empty = document.querySelector('#finder-empty');
 const starter = document.querySelector('#getting-started');
+const pluralRules = new Intl.PluralRules(document.documentElement.lang);
 const groups = [...document.querySelectorAll('.challenge-group')].map(section => ({
   section,
   cards: [...section.querySelectorAll('.challenge')].map(details => ({
@@ -14,7 +15,7 @@ const groups = [...document.querySelectorAll('.challenge-group')].map(section =>
 const cards = groups.flatMap(group => group.cards);
 
 function normalize(text) {
-  return text.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 function filterChallenges() {
@@ -32,9 +33,8 @@ function filterChallenges() {
   }
   clear.hidden = !search.value;
   empty.hidden = count !== 0;
-  status.textContent = words.length
-    ? (count ? `${count} matching ${count === 1 ? 'challenge' : 'challenges'}` : 'No challenges match your search.')
-    : '';
+  const countLabel = status.getAttribute(`data-count-${pluralRules.select(count)}`) || status.dataset.countOther;
+  status.textContent = words.length ? (count ? countLabel.replace('{count}', count) : status.dataset.empty) : '';
 }
 
 function resetSearch() {

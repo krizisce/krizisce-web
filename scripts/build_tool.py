@@ -249,14 +249,15 @@ def b_challenges(b, k):
     finder = b.get("finder")
     content = overview_nav(b["groups"], b["nav_label"])
     if finder:
+        counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
         content = (f'<div class="wrap"><h2 id="challenge-finder" tabindex="-1">{esc(b["nav_label"])}</h2></div>'
                    f'{content}<div class="wrap finder-controls">'
-                   '<p><a id="starter-link" href="#getting-started">Just getting started? Try one small step</a></p>'
-                   '<div id="finder-search" hidden><label for="challenge-search">Search challenges</label>'
-                   '<input id="challenge-search" type="search" placeholder="e.g. busy, prayer, or Bible group">'
-                   '<button class="tlink" id="clear-search" type="button" hidden>Clear search</button>'
-                   '<p id="finder-status" role="status"></p></div>'
-                   '<p id="finder-empty" hidden><a href="#challenge-finder">Browse all challenges</a></p></div>')
+                   f'<p><a id="starter-link" href="#getting-started">{esc(finder["starter"])}</a></p>'
+                   f'<div id="finder-search" hidden><label for="challenge-search">{esc(finder["search"])}</label>'
+                   f'<input id="challenge-search" type="search" placeholder="{esc(finder["placeholder"])}">'
+                   f'<button class="tlink" id="clear-search" type="button" hidden>{esc(finder["clear"])}</button>'
+                   f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p></div>'
+                   f'<p id="finder-empty" hidden><a href="#challenge-finder">{esc(finder["browse"])}</a></p></div>')
     for i, group in enumerate(b["groups"], 1):
         key = f"{k}-group-{i}"
         cards = []
@@ -269,7 +270,7 @@ def b_challenges(b, k):
             attrs = (f' id="{esc(item.get("id", item_key))}" data-search="{esc(item["search_terms"])}"'
                      if finder else f' name="{k}-challenges"')
             action = f'<p class="challenge-action">{esc(item["action"])}</p>' if finder else ""
-            back = '<a class="tlink challenge-back" href="#challenge-finder">Back to challenges</a>' if finder else ""
+            back = f'<a class="tlink challenge-back" href="#challenge-finder">{esc(finder["back"])}</a>' if finder else ""
             cards.append(f'<details{attrs} class="challenge"><summary data-key="{item_key}-prompt">'
                          f'{esc(item["prompt"])}</summary><div class="challenge-preview">'
                          f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
@@ -349,14 +350,14 @@ def build(tool, lang):
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
               % (sl_url, ' aria-current="page"' if lang == "sl" else "", en_url, ' aria-current="page"' if lang == "en" else ""))
     alt = "".join('<link rel="alternate" hreflang="%s" href="https://krizisce.com%s">\n' % (l, url(tool, l)) for l in ("sl", "en") if l in tool)
-    finder = any(b.get("finder") for b in c["blocks"])
+    finder = next((b["finder"] for b in c["blocks"] if b.get("finder")), None)
     has_pdf = lang in tool.get("pdf", {})
     meta = u["lang_name"]
     download_button = ""
     if has_pdf:
         n, kb = pdf_info(tool, lang)
         meta += " · %s · PDF %s" % (pages_word(n, lang), kb)
-        download = "Download the challenge guide (PDF)" if finder else u["download"]
+        download = finder["download"] if finder else u["download"]
         download_button = f'        <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>\n'
     if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
     verse = ""
