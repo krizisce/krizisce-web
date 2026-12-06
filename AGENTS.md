@@ -79,6 +79,7 @@ Some older tool pages (e.g. `public/viri/en/fivefold-ministry.html`) are hand-bu
 5. **Hidden content stays hidden.** Stories ("Zgodbe s poti") and photographs are hidden until real content with written consent exists. Do not re-enable them.
 6. **Keep it static and simple.** No build tools, bundlers, frameworks or npm dependencies. Plain HTML, CSS and JS in `public/`. Python 3 standard library only for scripts.
 7. **Slovene and English stay in sync** on anything user-facing.
+   **Use American English (en-US)** for all website copy, including resource text, form labels, metadata, and content imported from Google Sheets. Use spellings such as *practice*, *neighbor*, and *organization*.
 8. **Do not commit** `.DS_Store`, `*.zip`, secrets or API keys.
 9. Do not edit `wrangler.jsonc` unless asked. The Worker name must stay `krizisce-web`.
 
