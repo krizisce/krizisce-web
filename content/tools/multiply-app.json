@@ -1,0 +1,98 @@
+{
+ "id": "multiply-app",
+ "slug": {
+  "sl": "multiply-app",
+  "en": "multiply-app"
+ },
+ "app_url": "https://multiply.krizisce.com/",
+ "sl": {
+  "title_plain": "Aplikacija Multiply",
+  "title_html": "Aplikacija <em>Multiply</em>",
+  "desc": "Multiply vam pomaga, da se spomnite ljudi v svojem življenju, molite zanje in opazite, kako Bog deluje v vsakdanjih odnosih.",
+  "og_desc": "Ohranite ljudi v mislih, molite zanje in zabeležite trenutke, ki jih ne želite pozabiti.",
+  "kicker": "Aplikacija",
+  "category": "Sejmo semena Božjega kraljestva",
+  "app_label": "Odprite Multiply",
+  "blocks": [
+   {
+    "type": "screenshots",
+    "heading_html": "Kako vam Multiply pomaga",
+    "paper": true,
+    "width": 390,
+    "height": 700,
+    "items": [
+     {
+      "src": "/assets/multiply/oikos.jpg",
+      "alt": "Odprt obrazec za dodajanje osebe v razdelku My Oikos.",
+      "title": "Spomnite se ljudi okoli sebe",
+      "caption": "V svoj oikos dodajte prijatelje, sosede ali sodelavce. Za začetek je dovolj ime."
+     },
+     {
+      "src": "/assets/multiply/prayer.jpg",
+      "alt": "Obrazec za molitveno prošnjo z izbiro osebe in časa molitve.",
+      "title": "Redno molite za ljudi",
+      "caption": "Zapišite konkretno molitveno prošnjo, jo povežite z osebo in izberite, kdaj boste zanjo molili."
+     },
+     {
+      "src": "/assets/multiply/moment.jpg",
+      "alt": "Obrazec za zapis trenutka z vprašanjem, kaj se je zgodilo.",
+      "title": "Zabeležite, kaj ste opazili",
+      "caption": "Zapišite pogovor, odgovor na molitev ali trenutek, v katerem ste opazili Božje delovanje. Pozneje ga lahko poiščete v zgodovini."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading_html": "Začnite z eno osebo",
+    "paragraphs": [
+     "Pomislite na nekoga, s komer se že srečujete. Dodajte ga v svoj oikos, zapišite eno stvar, za katero bi radi molili, in se ta teden oglasite pri njem."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Multiply App",
+  "title_html": "Multiply <em>App</em>",
+  "desc": "Multiply helps you keep the people in your life in mind, pray for them, and notice where God is at work in everyday relationships.",
+  "og_desc": "Keep people in mind, pray for them, and record moments you want to remember.",
+  "kicker": "App",
+  "category": "Sow Seeds of the Kingdom",
+  "app_label": "Open Multiply",
+  "blocks": [
+   {
+    "type": "screenshots",
+    "heading_html": "How Multiply can help",
+    "paper": true,
+    "width": 390,
+    "height": 700,
+    "items": [
+     {
+      "src": "/assets/multiply/oikos.jpg",
+      "alt": "The add-a-person form open in the My Oikos screen.",
+      "title": "Keep people in mind",
+      "caption": "Add friends, neighbours, or coworkers to your oikos, the people you regularly spend time with. A name is enough to get started."
+     },
+     {
+      "src": "/assets/multiply/prayer.jpg",
+      "alt": "The prayer request form with options to choose a person and when to pray.",
+      "title": "Pray for people regularly",
+      "caption": "Write down a specific prayer request, connect it to someone, and choose when you’ll pray for it."
+     },
+     {
+      "src": "/assets/multiply/moment.jpg",
+      "alt": "The moment form open with the prompt ‘What happened?’",
+      "title": "Record what you notice",
+      "caption": "Save a conversation, an answer to prayer, or a moment when you noticed God at work. You can revisit it in History."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading_html": "Start with one person",
+    "paragraphs": [
+     "Think of someone you already see regularly. Add them to your oikos, write down one thing you’d like to pray for, and check in with them this week."
+    ]
+   }
+  ]
+ }
+}

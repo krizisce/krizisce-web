@@ -191,6 +191,30 @@
    "url_en": "/viri/en/priestly-prayer"
   },
   {
+   "slug_sl": "multiply-app",
+   "title_sl": "Aplikacija Multiply",
+   "title_en": "Multiply App",
+   "card_sl": "Molite za ljudi okoli sebe in zabeležite, kako Bog deluje v vsakdanjih odnosih.",
+   "card_en": "Pray for people around you and record where you notice God at work in everyday relationships.",
+   "movement": "sow",
+   "ring": null,
+   "kind": null,
+   "url_sl": "/viri/multiply-app",
+   "url_en": "/viri/en/multiply-app"
+  },
+  {
+   "slug_sl": "myfriends",
+   "title_sl": "MyFriends",
+   "title_en": "MyFriends",
+   "card_sl": "Vadite, kako v vsakdanjih odnosih skrbeti za ljudi in jim pomagati odkrivati Jezusa.",
+   "card_en": "Practise caring for people in your everyday relationships and helping them discover Jesus.",
+   "movement": "sow",
+   "ring": null,
+   "kind": null,
+   "url_sl": "/myfriends",
+   "url_en": "/myfriends"
+  },
+  {
    "slug_sl": "odkrivanje-svetega-pisma",
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
@@ -419,6 +443,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/mestna-cerkev",
    "url_en": "/viri/en/city-church"
+  },
+  {
+   "slug_sl": "itgm",
+   "title_sl": "ITGM – Povabilo v Božje gibanje",
+   "title_en": "ITGM – Invitation to God’s Movement",
+   "card_sl": "Usposabljanje za ekipe, ki želijo v svojem kraju množiti učence in pomagati pri nastajanju novih skupnosti vere.",
+   "card_en": "Training for teams that want to multiply disciples and help new faith communities take root where they live.",
+   "movement": "harvest",
+   "ring": null,
+   "kind": null,
+   "url_sl": "/ITGM",
+   "url_en": "/ITGM"
   },
   {
    "slug_sl": "zdrave-ekipe",

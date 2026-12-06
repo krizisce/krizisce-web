@@ -61,6 +61,16 @@ def li_html(item, key):
 def b_text(b, k):
     paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
     return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+def b_screenshots(b, k):
+    figures = []
+    for i, shot in enumerate(b["items"], 1):
+        figures.append(
+            f'<figure><img src="{esc(shot["src"])}" alt="{esc(shot["alt"])}" '
+            f'width="{b["width"]}" height="{b["height"]}" loading="lazy">'
+            f'<figcaption data-key="{k}.{i}"><b>{esc(shot["title"])}</b> {esc(shot["caption"])}</figcaption></figure>'
+        )
+    return section(b, head(b, k) + '<div class="screenshot-grid">' + "".join(figures) + '</div>')
+
 def b_triplet(b, k):
     items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
     return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
@@ -341,7 +351,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -366,7 +376,7 @@ def build(tool, lang):
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
-                                   ("prayer_wheel", "prayer-wheel.css")):
+                                   ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
@@ -393,6 +403,10 @@ def build(tool, lang):
 """
     hero_kicker = "" if finder else f'      <span class="label">{KZ}{esc(c["kicker"])}</span>\n'
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
+    if tool.get("app_url"):
+        hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
+                        f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
+                        f'{esc(c["app_label"])} {ICON_ARROW}</a></div>\n')
     print_section = ""
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")

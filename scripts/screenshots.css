@@ -1,0 +1,8 @@
+.app-lead{max-width:48ch;margin-top:18px;color:var(--ink-soft);font-size:clamp(18px,2vw,22px)}
+.screenshot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:980px}
+.screenshot-grid figure{width:100%;max-width:310px;margin:0 auto}
+.screenshot-grid img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r)}
+.screenshot-grid figcaption{margin-top:12px;color:var(--ink-soft);font-size:16px;line-height:1.45}
+.screenshot-grid figcaption b{display:block;margin-bottom:4px;color:var(--navy)}
+@media (max-width:700px){.screenshot-grid{grid-template-columns:1fr}}
+@media print{.screenshot-grid figure{break-inside:avoid}}
