@@ -323,7 +323,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 .restoring-language :is(main,footer){visibility:hidden}
 a{color:inherit}p{margin:0}:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-.hero{padding-block:clamp(32px,5vw,72px) clamp(32px,4vw,56px)}
+main{--section-gap:clamp(44px,6.25vw,80px)}
+.hero{padding-block:clamp(32px,5vw,72px) var(--section-gap)}
 .hero-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 .hero-label .kz-s{width:11px;color:var(--orange)}
 .hero-panel{
@@ -366,7 +367,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.tool-sections{margin-bottom:clamp(28px,5vw,64px)}
+.pathway-intro,.start-help{margin-block-end:var(--section-gap)}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
@@ -381,7 +382,6 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .tool-sections details[open] summary:hover .pm{background:var(--blue);color:var(--ivory)}
 .pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
 .pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
-.start-help{margin-bottom:clamp(28px,5vw,64px)}
 .start-help-panel{padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--paper)}
 .start-help h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
 .start-help-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,48px)}
@@ -389,7 +389,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .start-help-options a{text-underline-offset:4px}
 .start-help-options a:hover{color:var(--blue)}
 .start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
-.movements{container-type:inline-size}
+.movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
 .movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
 .movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
 /* Match the resource grid's 16rem minimum card width and 12px gap. */
