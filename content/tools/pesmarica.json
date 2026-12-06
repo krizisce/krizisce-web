@@ -1,0 +1,2867 @@
+{
+ "id": "pesmarica",
+ "slug": {
+  "sl": "pesmarica",
+  "en": "hymnal"
+ },
+ "sl": {
+  "title_plain": "Pesmarica",
+  "title_html": "Pesmarica",
+  "desc": "Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.",
+  "og_desc": "Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.",
+  "category": "Rastimo",
+  "kicker": "Orodje · Rastimo",
+  "blocks": [
+   {
+    "type": "hymnal",
+    "nav_label": "Prebrskaj pesmi",
+    "recording_label": "Poslušaj na YouTubu",
+    "songs": [
+     {
+      "id": "how-deep-the-fathers-love-for-us",
+      "title": "Kako naš Oče ljubi nas",
+      "credit": "Izvajalec: Selah",
+      "recording": "https://www.youtube.com/watch?v=f3Qso_IOWIU",
+      "stanzas": [
+       [
+        "Kako naš Oče ljubi nas",
+        "Nas ljubi neizmerno",
+        "Je Sina svojega poslal",
+        "Da reši izgubljeno"
+       ],
+       [
+        "Očeta ranjeno srce",
+        "Boleče v njega se zazre",
+        "Ki nase je trpljenje vzel",
+        "Življenje dal nam večno"
+       ],
+       [
+        "Poglej na križu tam visi",
+        "In moje grehe nosi",
+        "A jaz med množico kričim",
+        "Umre naj kralj pravični"
+       ],
+       [
+        "Moj greh na križ ga je pribil",
+        "Zadal mu smrtne rane",
+        "A zadnji je njegov izdihljaj",
+        "Prinesel večnost zame"
+       ],
+       [
+        "Prav nič pomembno zame ni",
+        "Ne moč, talent, ne znanje",
+        "Le njega hvalil bom vse dni",
+        "Od mrtvih vstal je zame"
+       ],
+       [
+        "Zakaj me ljubil je tako",
+        "Saj tega nisem vreden?",
+        "Hvaležno vedno bo srce",
+        "Ker Sin me je odrešil",
+        "(x2)"
+       ],
+       [
+        "Hvaležno vedno bo srce",
+        "Ker Sin me je odrešil"
+       ]
+      ]
+     },
+     {
+      "id": "good-good-father",
+      "title": "Dober, dober si Oče",
+      "credit": "Izvajalec: Chris Tomlin",
+      "recording": "https://www.youtube.com/watch?v=deofej2CtIs",
+      "stanzas": [
+       [
+        "O, slišal sem mnoge zgodbe",
+        "O tem, kakšen naj bi bil",
+        "A tvoj tih šepet ljubezni",
+        "Mi v noči je govoril",
+        "Praviš, da si me vesel",
+        "In da si vedno z menoj"
+       ],
+       [
+        "Dober, dober si Oče",
+        "Ja, dober si, ja, dober si",
+        "Ja, dober si",
+        "In ti ljubiš me",
+        "Ja, ljubiš me, ja, ljubiš me",
+        "Ja, ljubiš me"
+       ],
+       [
+        "O, in videl sem mnoge iskati",
+        "Resnico okrog sveta",
+        "A vem, da ti edini",
+        "Odgovore vse imaš",
+        "Saj ti veš, kaj potrebujemo",
+        "Brez naših besed",
+        "Refren"
+       ],
+       [
+        "Ker popolne so tvoje poti",
+        "Ker popolne so tvoje poti",
+        "Ker popolne so tvoje poti za nas",
+        "(x2)"
+       ],
+       [
+        "Te ljubezni ni moč zanikati",
+        "Opisati se ne da",
+        "Mir nerazložljiv je",
+        "Presega vsak razum",
+        "Ko še globlje vabiš me (x3)",
+        "V svoj ljubeč objem",
+        "Refren (x2)"
+       ],
+       [
+        "Ker popolne so tvoje poti",
+        "Ker popolne so tvoje poti",
+        "Ker popolne so tvoje poti za nas"
+       ]
+      ]
+     },
+     {
+      "id": "man-of-sorrows",
+      "title": "Mož trpljenja",
+      "credit": "Izvajalec: Hillsong Worship",
+      "stanzas": [
+       [
+        "Jagnje Božje, mož gorja",
+        "Od svojih zapuščen",
+        "Ves greh sveta in srd Boga",
+        "Si, Jezus, nosil sam"
+       ],
+       [
+        "Tiho sodbo si sprejel",
+        "Bičan, sramočen",
+        "Božji volji podrejen",
+        "Si krono iz trnja vzel"
+       ],
+       [
+        "Zame tvoj je križ odrešenje",
+        "Kjer umil s krvjo si me",
+        "Duša poje ti: »Aleluja",
+        "Čast in slava tebi gre«"
+       ],
+       [
+        "Božji Sin, poslan z neba",
+        "Da bi odkupil nas",
+        "In z Bogom spravil nas vse",
+        "Ki križali smo te",
+        "Refren"
+       ],
+       [
+        "Moj dolg plačan je, nisem več dolžan",
+        "Jezus, plačal si, ko prelil si kri",
+        "Teža greha zdaj več me ne duši",
+        "Kogar osvobodiš, res svoboden je",
+        "(x2)",
+        "Refren"
+       ],
+       [
+        "Kamen bil je odvaljen",
+        "Glej, prazen zdaj je grob",
+        "Aleluja, slavi ga",
+        "Od mrtvih je vstal",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "jesus-paid-it-all",
+      "title": "Jezus plačal je",
+      "credit": "Izvajalci: Passion / Kristian Stanfill",
+      "recording": "https://www.youtube.com/watch?v=f10kCMfLojo",
+      "stanzas": [
+       [
+        "Slišim glas tvoj, moj Gospod",
+        "Ko nežno kličeš me:",
+        "»Težka, dolga ta je pot",
+        "Svoje breme daj mi vse«"
+       ],
+       [
+        "Ceno za moj greh",
+        "Jezus plačal je",
+        "S svojo sveto je krvjo",
+        "Gospod odkupil me"
+       ],
+       [
+        "Dela moja so zaman",
+        "Da dolg sam plačal bi",
+        "Dolg moj zdavnaj poravnan",
+        "Je po Božji milosti",
+        "Refren"
+       ],
+       [
+        "Slaven dan, ko v raj dospem",
+        "Gospodu klanjam se",
+        "Še prepeval bom o tem:",
+        "»Jezus je odrešil me«",
+        "Refren"
+       ],
+       [
+        "O, slavi ga, plačal je dolge",
+        "Življenje iz smrti dvignil je!",
+        "(x4)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "in-christ-alone",
+      "title": "Le v Kristusu",
+      "credit": "Izvajalci: Keith & Kristyn Getty",
+      "stanzas": [
+       [
+        "Le v Kristusu je upanje",
+        "Luč, moja moč in pesem je",
+        "Skala, ki se ne podre",
+        "Mogočen v silni burji je"
+       ],
+       [
+        "Ljubezen, mir me spremljata",
+        "Strahu ni več, ker sem sprejet",
+        "Tolaži me, on je nad vsem",
+        "V ljubezni Kristusa živim"
+       ],
+       [
+        "Bog v Kristusu je k nam prišel",
+        "Polnost Boga, utelešena",
+        "Ljubezni dar, pravičnosti",
+        "Zasmehovan nas rešil je"
+       ],
+       [
+        "Umrl je na Golgoti",
+        "Zadovoljil jezo Boga",
+        "Prav vsak moj greh on nosil je",
+        "V smrti njegovi zdaj živim"
+       ],
+       [
+        "Telo ležalo v grobu je",
+        "Tema je Luč zasužnjila",
+        "Na slavni dan, z vso močjo",
+        "Jezus vstal iz groba je!"
+       ],
+       [
+        "Zdaj zmagoslavno on stoji",
+        "In greh nič več ne vlada mi",
+        "Jaz sem njegov in on je moj",
+        "Me Kristus s krvjo odkupil je"
+       ],
+       [
+        "V življenju mojem ni strahu",
+        "V meni je Kristusova moč",
+        "Od rojstva vse do konca dni",
+        "V mojem življenju vladal bo"
+       ],
+       [
+        "V njegovi roki varen sem",
+        "Nič me ne more uničiti",
+        "Ko vrne se, pokliče me",
+        "Stal bom v moči Kristusa",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "cornerstone",
+      "title": "Kristus, temelj",
+      "credit": "Izvajalec: Hillsong Worship",
+      "recording": "https://www.youtube.com/watch?v=diRZm_kWhVs",
+      "stanzas": [
+       [
+        "Gradim vse svoje upanje",
+        "Na skali, ki sam Kristus je",
+        "Zaupanje gre njemu le",
+        "Trdno verujem Jezusu"
+       ],
+       [
+        "Bog zatočišče je in moč",
+        "Mi v stiskah vedno je v pomoč",
+        "Čeprav se tresejo gore",
+        "Gospod trdnjava je zame"
+       ],
+       [
+        "Kristus le temelj je",
+        "Šibki v njem močni so",
+        "V stiskah vseh, on je Gospod",
+        "Bog vsega"
+       ],
+       [
+        "Če v srcu mi vihar besni",
+        "Stojim na skali milosti",
+        "Naj se valovi dvigajo",
+        "Te skale nikdar ne podro",
+        "Refren"
+       ],
+       [
+        "Ko spet prišel v slavi bo",
+        "Ovenčan bom s pravičnostjo",
+        "Pravičnost, ki je iz Boga",
+        "Po veri v njega, v Kristusa",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "yet-not-i-but-through-christ-in-me",
+      "title": "Kristus v meni to storil je",
+      "credit": "Izvajalec: CityAlight",
+      "recording": "https://www.youtube.com/watch?v=yq5z1uv-tis",
+      "stanzas": [
+       [
+        "Dar milosti je Jezus, moj Rešitelj",
+        "Najboljše, kar nam dalo je nebo",
+        "On radost je, pravičnost in svoboda",
+        "Ljubezen, mir brezmejen in globok",
+        "Verujem to, le Jezusu zaupam",
+        "Saj z življenjem njemu sem predan",
+        "Čudno, čudežno je",
+        "Pojem: »Moje je vse!«",
+        "Kristus v meni to storil je"
+       ],
+       [
+        "Noč temna je, a on me ni pozabil",
+        "Odrešenik ob meni bo ostal",
+        "Radujem se, vztrajam kljub slabosti",
+        "Ko sem šibak, on zame je močan",
+        "Verujem, da pastir me varoval bo",
+        "Vodil me v dolini smrtnih senc",
+        "Noč premagana je",
+        "Tudi sam zmago uzrem",
+        "Kristus v meni to storil je"
+       ],
+       [
+        "Ni več strahu, vem, da mi je odpustil",
+        "Odplačal greh in zame pot ima",
+        "Jezus trpel in krvavel je zame",
+        "Premagal grob, od mrtvih je vstal",
+        "Verujem, da moj greh je bil premagan",
+        "»Jezus, zdaj in vedno!« je moj klic",
+        "On vezi zlomil je",
+        "Zdaj sem osvobojen",
+        "Kristus v meni to storil je"
+       ],
+       [
+        "Rad bi sledil mu z vsakim svojim vdihom",
+        "Obljubil je, da pelje me domov",
+        "In dan za dnem duha mi bo prenavljal",
+        "Dokler ne grem pred prestol radostno"
+       ],
+       [
+        "Verujem to, le Jezusu zaupam",
+        "Slava vsa za vedno njemu gre",
+        "Tek moj dopolni se",
+        "A vzklikal bom še:",
+        "»Kristus v meni to storil je!«",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "lead-me-to-the-cross",
+      "title": "Vodi h križu me",
+      "credit": "Izvajalec: Hillsong United",
+      "stanzas": [
+       [
+        "Rešitelj moj",
+        "Dušo mi zdaj",
+        "Pomiri",
+        "Spomni se",
+        "Da prelil si kri",
+        "Me odkupil"
+       ],
+       [
+        "Vse, kar včasih cenil sem",
+        "Pomembno mi več ni"
+       ],
+       [
+        "Vodi h križu me",
+        "Kjer ljubezen je",
+        "Padam pred teboj",
+        "Bog, predajam se",
+        "Jaz naj manjšam se",
+        "Ker pripadam ti",
+        "O, vodi, vodi h križu me"
+       ],
+       [
+        "Bil si kot jaz",
+        "Skušan in sam",
+        "Kot človek",
+        "Ves greh nosil si",
+        "Do smrti zvesto",
+        "Vstal od mrtvih"
+       ],
+       [
+        "Vse, kar včasih cenil sem",
+        "Pomembno mi več ni",
+        "Refren"
+       ],
+       [
+        "Bliže h križu",
+        "Bliže h križu",
+        "Vodi bliže h križu",
+        "Vodi h križu me",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "jesus-at-the-center",
+      "title": "Jezus v središču",
+      "credit": "Izvajalec: Israel & New Breed",
+      "stanzas": [
+       [
+        "Jezus, ti središče vsega si",
+        "Jezus, ti središče vsega si",
+        "Na začetku, koncu, vmes",
+        "Vedno boš le ti",
+        "In vedno bil si, Jezus, Jezus",
+        "(x2)"
+       ],
+       [
+        "Nič več ni pomembno",
+        "Nič na celem svetu tem",
+        "Jezus, si središče",
+        "Vse okoli tebe se vrti",
+        "Jezus"
+       ],
+       [
+        "Jezus, ti središče bodi mi",
+        "Jezus, ti središče bodi mi",
+        "Na začetku, koncu, vmes",
+        "Vedno boš le ti",
+        "In vedno bil si, Jezus, Jezus",
+        "Refren"
+       ],
+       [
+        "Od srca do nebes",
+        "Jezus, bodi ti središče",
+        "Le zate gre, Bog, ja, le zate gre, Bog",
+        "(x4)"
+       ],
+       [
+        "Središče cerkve, Jezus, bodi ti",
+        "Središče cerkve, Jezus, bodi ti",
+        "In vsak pokleknil bo",
+        "In jezik vsak",
+        "Te priznal bo, Jezus, Jezus"
+       ]
+      ]
+     },
+     {
+      "id": "the-heart-of-worship",
+      "title": "Vračam se v srce slavljenja",
+      "credit": "Izvajalec: Matt Redman",
+      "stanzas": [
+       [
+        "Ko pesem se konča",
+        "In blišč razbline se",
+        "Ostanem sam s teboj",
+        "Globoko hrepenim",
+        "Da le ti podarim",
+        "Kar tebi vredno je"
+       ],
+       [
+        "Ta pesem naj ne bo vse",
+        "Kar od mene dobiš",
+        "Od mene več si želiš",
+        "Poznaš vse skrite stvari",
+        "Ki ne vidijo se",
+        "Ti vidiš v moje srce"
+       ],
+       [
+        "Vračam se",
+        "V srce slavljenja",
+        "Smisel vsega si ti",
+        "Resnica si ti, Jezus",
+        "Oprosti mi",
+        "Da sem pel le pesem",
+        "Smisel vsega si ti",
+        "Resnica si ti, Jezus"
+       ],
+       [
+        "Le kdo izrazil bi",
+        "Kralj neskončne vrednosti",
+        "Kar zaslužiš si",
+        "In če slaboten sem",
+        "V tebi vse je, kar imam",
+        "Tvoj je vsak moj dih"
+       ],
+       [
+        "Ta pesem naj ne bo vse",
+        "Kar od mene dobiš",
+        "Od mene več si želiš",
+        "Poznaš vse skrite stvari",
+        "Ki ne vidijo se",
+        "Ti vidiš v moje srce",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "open-the-eyes-of-my-heart",
+      "title": "Odpri mi oči srca, moj Bog",
+      "credit": "Izvajalec: Paul Baloche",
+      "recording": "https://www.youtube.com/watch?v=__ZdHZtf1JA",
+      "stanzas": [
+       [
+        "Odpri mi oči srca, moj Bog",
+        "Odpri mi oči srca",
+        "Rad bi te videl",
+        "Rad bi te videl",
+        "(x2)"
+       ],
+       [
+        "Ti visoko vzvišen si",
+        "Ko vladaš v vsej moči in slavi",
+        "Na nas ljubezen izlij",
+        "Saj svet si, svet si, svet si"
+       ],
+       [
+        "Odpri mi oči srca, moj Bog",
+        "Odpri mi oči srca",
+        "Rad bi te videl",
+        "Rad bi te videl",
+        "Refren (x2)"
+       ],
+       [
+        "Svet si, svet si, svet si",
+        "Svet si, svet si, svet si",
+        "Svet si, svet si, svet si",
+        "Rad bi te videl",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "your-word",
+      "title": "Božja beseda",
+      "credit": "Izvajalec: Parachute Band",
+      "recording": "https://www.youtube.com/watch?v=B0-tdyzHnZU",
+      "stanzas": [
+       [
+        "Božja beseda temelj je",
+        "Pokriva me in osvetljuje pot",
+        "Milost se nikdar ne konča",
+        "V življenju mojem upanje živi"
+       ],
+       [
+        "Vžgal si ogenj v srcu mi",
+        "Žejo le po tebi vzbudil si"
+       ],
+       [
+        "Besede, o Bog, ne preminejo",
+        "Tvoje ime slavimo vsi",
+        "Povzdigujemo",
+        "Vso večnost ostal boš oslavljen Kralj",
+        "Tvoje ime slavimo vsi",
+        "Skupaj pojemo"
+       ],
+       [
+        "Zaupam besedi tvoji, Bog",
+        "Verjamem ji, samo po njej živim",
+        "In jaz vem, da si rešil me",
+        "Beseda tvoja vodi naj me še"
+       ],
+       [
+        "Vžgal si ogenj v srcu mi",
+        "Žejo le po tebi vzbudil si",
+        "Refren"
+       ],
+       [
+        "Hodil, o-o hodil",
+        "Hodil bom za teboj",
+        "(x4)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "here-i-am-to-worship",
+      "title": "Tu sem, da slavim te",
+      "credit": "Izvajalec: Tim Hughes",
+      "stanzas": [
+       [
+        "Luč sveta",
+        "Ti v temo si stopil",
+        "Odpri mi oči, da videl bom"
+       ],
+       [
+        "Lepoto, ki",
+        "Moje srce jo obožuje",
+        "S teboj vse življenje bom"
+       ],
+       [
+        "Tu sem, da slavim te",
+        "Tu, da se poklonim",
+        "Tu ti pojem, da si moj Gospod"
+       ],
+       [
+        "Popolnoma ljubeč si",
+        "Popolnoma si vreden",
+        "Čudovit si ti v mojih očeh"
+       ],
+       [
+        "Kralj časov vseh",
+        "Visoko vzvišen",
+        "V nebesih proslavljen si"
+       ],
+       [
+        "Prišel si",
+        "Na zemljo, ki si jo ustvaril",
+        "Iz ljubezni si reven postal",
+        "Refren"
+       ],
+       [
+        "Ko vedel bi za ceno to",
+        "Ki na križu si odplačal jo",
+        "(x2)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "build-my-life",
+      "title": "Na ljubezni bom gradil",
+      "credit": "Izvajalci: Pat Barrett / Housefires",
+      "stanzas": [
+       [
+        "Vreden si, da slavi vsaka pesem te",
+        "Vreden največje slave, ki tebi gre",
+        "Vreden, da vsak svoj dih zate vdihnem le",
+        "Živim za te"
+       ],
+       [
+        "Jezus, ime nad vsemi je vzvišeno",
+        "Jezus, edino ti rešiš nas lahko",
+        "Vreden, da vsak svoj dih zate vdihnem le",
+        "Živim za te, o, živim za te"
+       ],
+       [
+        "Svet si, nihče ti enak ni",
+        "Nenadomestljiv si",
+        "Naj spregledam in se čudim",
+        "Razkrij mi, kdo si",
+        "Daj srce mi svoje",
+        "Vodi me, da ljubim",
+        "Kakor ti vse ljubiš"
+       ],
+       [
+        "Vreden si, da slavi vsaka pesem te",
+        "Vreden največje slave, ki tebi gre",
+        "Vreden, da vsak svoj dih zate vdihnem le",
+        "Živim za te"
+       ],
+       [
+        "Jezus, ime nad vsemi je vzvišeno",
+        "Jezus, edino ti rešiš nas lahko",
+        "Vreden, da vsak svoj dih zate vdihnem le",
+        "Živim za te, o, živim za te",
+        "Refren (x2)"
+       ],
+       [
+        "In na ljubezni tvoji bom gradil",
+        "Življenje, ti si temelj",
+        "Trdno vate bom zaupal nič",
+        "Od tebe me ne loči",
+        "(x2)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "be-thou-my-vision",
+      "title": "Videnje moje",
+      "credit": "Izvajalec: Robin Mark (traditional hymn)",
+      "stanzas": [
+       [
+        "Videnje moje, Gospod, bodi ti",
+        "Tebe edino srce si želi",
+        "Misel najdražja ves dan si vso noč",
+        "Tvoje obličje je žar ves sijoč"
+       ],
+       [
+        "Moja modrost si, resnice si pot",
+        "Ti si z menoj, jaz s teboj sem, Gospod",
+        "Ti si moj Oče, sin jaz sem tvoj",
+        "V meni prebivaš in hodiš z menoj"
+       ],
+       [
+        "Nočem bogastva, priznanja ljudi",
+        "Zdaj in za vedno moj delež si ti",
+        "V mojem osrčju prestol je tvoj",
+        "Kralj si nebeški, zaklad večni moj"
+       ],
+       [
+        "Kralj veličastni, ki zmago deliš",
+        "Sonce z višav, ki veselje žariš",
+        "Poveličujem tebe vsekdar",
+        "Videnje moje si, večni Vladar"
+       ]
+      ]
+     },
+     {
+      "id": "worthy-of-it-all",
+      "title": "Ti vreden vsega si",
+      "credit": "Izvajalec: David Brymer",
+      "stanzas": [
+       [
+        "Angeli in sveti",
+        "Klanjajo se ti",
+        "Krone dajejo pred prestol",
+        "Jagnjeta in pojejo"
+       ],
+       [
+        "Ti vreden vsega si",
+        "Ti vreden vsega si",
+        "Ker vse od tebe je",
+        "Naj zate bo vse",
+        "Ti vreden si slave"
+       ],
+       [
+        "Angeli in sveti",
+        "Klanjajo se ti",
+        "Krone dajejo pred prestol",
+        "Jagnjeta in pojejo",
+        "Refren"
+       ],
+       [
+        "Dan in noč, noč in dan",
+        "Molitev dviga se"
+       ],
+       [
+        "(x4)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "10-000-reasons-bless-the-lord",
+      "title": "Več tisoč razlogov",
+      "credit": "Izvajalec: Matt Redman",
+      "recording": "https://www.youtube.com/watch?v=DONsFTir5rE",
+      "stanzas": [
+       [
+        "Blagoslavljaj Boga, duša vsa",
+        "Slavi njegovo ime",
+        "Poj kot nikdar poprej, hvali ga",
+        "Slavil tvoje bom ime"
+       ],
+       [
+        "Je sonce vzšlo, nov dan se prebuja",
+        "In čas, da spet zapojem mu",
+        "Karkoli na pot mi življenje bo prineslo",
+        "Naj pojem mu takrat, ko pade noč",
+        "Refren"
+       ],
+       [
+        "Ljubeč si, Bog, in počasen v jezi",
+        "Ti velik in usmiljen si",
+        "O tvoji bom dobroti pel za vedno",
+        "Saj tisoče razlogov našel sem",
+        "Refren"
+       ],
+       [
+        "Ko pride čas, da telo opeša",
+        "Življenje h koncu približa se",
+        "Moja duša bo za vedno pela",
+        "Več tisoč let in še za večnost vso",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "how-great-is-our-god",
+      "title": "Velik je Bog",
+      "credit": "Izvajalec: Chris Tomlin",
+      "stanzas": [
+       [
+        "Odsev njegove moči",
+        "Lepote in časti",
+        "Polni zemljo vso",
+        "Polni zemljo vso"
+       ],
+       [
+        "Naš Bog in večni kralj",
+        "S svetlobo je odet",
+        "Prežene temo vso",
+        "Prežene temo vso"
+       ],
+       [
+        "Velik je Bog, poj z menoj",
+        "Ker velik je on, naj spoznajo vsi",
+        "Da velik je Bog"
+       ],
+       [
+        "Na veke vlada on",
+        "Veličasten je",
+        "Z besedo vse drži",
+        "Z besedo vse drži"
+       ],
+       [
+        "Troedini Bog",
+        "Oče, Sin in Duh",
+        "Od vekomaj je on",
+        "In večno isti bo",
+        "Refren"
+       ],
+       [
+        "Vzvišeno ime",
+        "Vredno vse časti",
+        "Zato bom pel",
+        "Da velik je Bog",
+        "(x2)",
+        "Refren"
+       ]
+      ]
+     },
+     {
+      "id": "great-are-you-lord",
+      "title": "Velik si, Bog",
+      "credit": "Izvajalec: All Sons & Daughters",
+      "stanzas": [
+       [
+        "Daješ dih, ljubiš nas",
+        "Ti temo razsvetljuješ",
+        "Daješ up, obnoviš",
+        "Vsako zlomljeno srce",
+        "Velik si, Bog!"
+       ],
+       [
+        "Ker tvoj dih je v nas",
+        "Te slavimo na glas",
+        "Ti dajemo čast",
+        "Ker tvoj dih je v nas",
+        "Te slavimo na glas, le tebe"
+       ],
+       [
+        "Daješ dih, ljubiš nas",
+        "Ti temo razsvetljuješ",
+        "Daješ up, obnoviš",
+        "Vsako zlomljeno srce",
+        "Velik si, Bog!",
+        "Refren (x2)"
+       ],
+       [
+        "Vsa zemlja te slavila bo",
+        "Vsa srca bodo pela ti:",
+        "Velik si, Bog!",
+        "(x3)",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "what-a-beautiful-name",
+      "title": "Čudovito ime imaš",
+      "credit": "Izvajalec: Hillsong Worship",
+      "recording": "https://www.youtube.com/watch?v=76DUIRozoFM",
+      "stanzas": [
+       [
+        "V začetku ti si bil Beseda",
+        "Ti najvišji Bog, Gospod",
+        "Božjo slavo skrito v stvarstvu",
+        "Razodel si, Kristus, jo"
+       ],
+       [
+        "Čudovito ime imaš",
+        "Čudovito ime imaš",
+        "Ime naš Jezus Kristus, Kralj",
+        "Čudovito ime imaš",
+        "Neprimerljivo je",
+        "Čudovito ime imaš",
+        "Ime naš Jezus"
+       ],
+       [
+        "V nebesih nas želiš imeti",
+        "Zato postal si pot do tja",
+        "Kljub grehu nas zelo si ljubil",
+        "Kaj od tebe loči nas?"
+       ],
+       [
+        "Čudovito ime imaš",
+        "Čudovito ime imaš",
+        "Ime naš Jezus Kristus, Kralj",
+        "Čudovito ime imaš",
+        "Neprimerljivo je",
+        "Čudovito ime imaš",
+        "Ime naš Jezus"
+       ],
+       [
+        "Smrt si nadvladal",
+        "Zaveso pretrgal",
+        "Premagal moč greha in teme"
+       ],
+       [
+        "V nebesih odmeva",
+        "Ti hvalnica slave",
+        "Si obujen v življenje bil"
+       ],
+       [
+        "S tabo ne more",
+        "Nihče tekmovati",
+        "Zdaj in za vedno vladal boš"
+       ],
+       [
+        "Ti Kralj si nad kralji",
+        "Vreden vse slave",
+        "Tvoje ime najvišje je"
+       ],
+       [
+        "Moč v imenu je Jezus",
+        "Moč v imenu je Jezus",
+        "Ime naš Jezus Kristus, Kralj",
+        "Moč v imenu je Jezus",
+        "Neprimerljiva je",
+        "Moč v imenu je Jezus",
+        "Ime naš Jezus"
+       ]
+      ]
+     },
+     {
+      "id": "holy-forever",
+      "title": "Svet si na veke",
+      "credit": "Izvajalec: Chris Tomlin",
+      "recording": "https://www.youtube.com/watch?v=ACz8nv0-wII",
+      "stanzas": [
+       [
+        "Nešteto generacij",
+        "Pada na kolena",
+        "In poje večno pesem Jagnjetu",
+        "In narodi vseh časov",
+        "Vsi v veri združeni",
+        "To pesem bomo peli Jagnjetu"
+       ],
+       [
+        "Saj ti si najvišji",
+        "Saj ti si mogočni",
+        "Saj ti vladaš nad vsem",
+        "Ves svet in vladarstva",
+        "Moči, poglavarstva",
+        "Nad vsem tvoje je ime"
+       ],
+       [
+        "Angeli pojó: »Svet si!«",
+        "Stvarstvo kliče ti: »Svet si!«",
+        "Dvignjen si nad vse, svet si",
+        "Svet si na veke"
+       ],
+       [
+        "Če ti je odpustil",
+        "In te odkupil je",
+        "Poj na veke pesem Jagnjetu",
+        "Če pripadaš njemu",
+        "In res svoboden si",
+        "Poj na veke pesem Jagnjetu",
+        "Vso večnost bomo peli mu! Amen!",
+        "Refren"
+       ],
+       [
+        "Zbrani pojemo: »Svet si!«",
+        "Tebi, kraljev Kralj: »Svet si!«",
+        "Slavljen večni Bog, svet si",
+        "Svet si na veke"
+       ],
+       [
+        "Saj ti si najvišji … (x2)",
+        "Refren"
+       ],
+       [
+        "Zbrani pojemo: »Svet si!«",
+        "Tebi, kraljev Kralj: »Svet si!«"
+       ],
+       [
+        "Slavljen večni Bog, svet si",
+        "Svet si na veke",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "revelation-song",
+      "title": "Pesem Razodetja",
+      "credit": "Izvajalec: Phillips, Craig & Dean",
+      "recording": "https://www.youtube.com/watch?v=G6VMlJFMM0Q",
+      "stanzas": [
+       [
+        "Vredno Jagnje žrtvovano",
+        "Svet si, svet si, Gospod",
+        "Pesem novo",
+        "Mu zapojmo",
+        "Vlada z milostjo",
+        "(x2)"
+       ],
+       [
+        "Svet si, svet si, svet si",
+        "Gospod Bog vsemogočni",
+        "Si bil, ti si in boš prišel",
+        "Z vsem stvarstvom ti prepevam",
+        "Slavim te, kraljev Kralj",
+        "Ti moje si vse",
+        "Zdaj te obožujem"
+       ],
+       [
+        "Odet v žive mavrice barve",
+        "Bučiš z grmenjem, s strelo švigaš",
+        "Čast in vsa slava",
+        "Moč in oblast in blagoslov",
+        "Le tebi, Bog, moder Kralj",
+        "Refren"
+       ],
+       [
+        "Sem osupel, poln spoštovanja",
+        "Ko pomislim na Boga",
+        "Tvoje ime je moč",
+        "Dih, reke žive vode",
+        "Čudovita je to skrivnost",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "i-know-a-name",
+      "title": "Vem za ime",
+      "credit": "Izvajalec: Elevation Worship",
+      "stanzas": [
+       [
+        "Vem za ime",
+        "Ki nevihte umiri",
+        "Vem za ime",
+        "Ki vse mrtve obudi",
+        "Vem za ime",
+        "Ki edino reši me",
+        "In vse slave vredno je"
+       ],
+       [
+        "Kličem te, Jezus",
+        "Kličem te, kličem, Zdravnik moj",
+        "Vzvišen in vladaš v moči",
+        "Kar mrtvo je, oživi",
+        "Kadar pokličem te, Jezus",
+        "Kličem te, kličem, Rešitelj",
+        "Vreden si slave za vedno",
+        "Kar mrtvo je, oživi",
+        "Vsakič, ko kličem ime"
+       ],
+       [
+        "Kralja imam",
+        "Ki nad smrtjo ima oblast",
+        "Ključe drži",
+        "V teh prebodenih rokah",
+        "Kači zdrobil",
+        "S svojo peto glavo je",
+        "Naš obujeni »Sem, ki sem«",
+        "Refren"
+       ],
+       [
+        "Vezi pretrga",
+        "Vsakič, ko kličem ime",
+        "Pekel se trese",
+        "Vsakič, ko kličem ime",
+        "(x2)"
+       ],
+       [
+        "Kje, o smrt, je tvoje želo?",
+        "Kje, o grob, zmaguješ ti?",
+        "(x3)"
+       ],
+       [
+        "Mrtvo oživi (x3)",
+        "V imenu Jezus",
+        "(x4)",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "hosanna",
+      "title": "Hozana",
+      "credit": "Izvajalec: Hillsong United",
+      "recording": "https://www.youtube.com/watch?v=cg5MEtZSZqk",
+      "stanzas": [
+       [
+        "Zdaj zrem v Kralja slave",
+        "Spušča na oblakih se",
+        "Vsa zemlja pred njim trese se"
+       ],
+       [
+        "Ljubezen izžareva",
+        "Čisti nas od grehov vseh",
+        "Zato mu zdaj vsi pojemo"
+       ],
+       [
+        "Hozana, hozana",
+        "Hozana na višavah!",
+        "Hozana, hozana",
+        "Hozana na višavah!"
+       ],
+       [
+        "V generacijo zrem",
+        "Ki med nami dviga se",
+        "V veri stoji, ponižnosti"
+       ],
+       [
+        "Že čutim prebujenje",
+        "Ki vzplamti, ko molimo",
+        "Pred tabo vsi poklekamo",
+        "Refren"
+       ],
+       [
+        "Zdaj ozdravi mi srce",
+        "In odpri oči za nevidne stvari",
+        "Naj spoznam, kako me ti res ljubiš"
+       ],
+       [
+        "Gani moje zdaj srce",
+        "Naj počnem stvari, ki so tvoj namen",
+        "Ko potujem po zemlji do večnosti",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "the-lords-prayer",
+      "title": "Oče naš",
+      "credit": "Izvajalec: Matt Maher",
+      "recording": "https://www.youtube.com/watch?v=yM--UAXeHnc",
+      "stanzas": [
+       [
+        "Oče, pridi in kraljuj",
+        "Voljo svojo izvršuj",
+        "V nebesih, na zemlji",
+        "In v srcih vseh nas",
+        "(x2)"
+       ],
+       [
+        "Daj danes nam vsakdanji kruh",
+        "Dolge nam odpusti",
+        "In kakor mi odpuščamo",
+        "Dolžnikom, odpusti",
+        "Od vseh skušnjav nas vodi stran",
+        "In osvobodi nas vsega hudega",
+        "Oče, pridi k nam"
+       ],
+       [
+        "Oče, pridi in kraljuj",
+        "Voljo svojo izvršuj",
+        "V nebesih, na zemlji",
+        "In v srcih vseh nas",
+        "(x2)",
+        "Refren"
+       ],
+       [
+        "Ti vse imaš, prav vse imaš",
+        "Kraljestvo, oblast",
+        "In vso slavo imaš",
+        "Ti vse imaš, prav vse imaš",
+        "Na veke in veke kraljestvo imaš",
+        "(x2)"
+       ],
+       [
+        "Oče, pridi in kraljuj",
+        "Voljo svojo izvršuj",
+        "V nebesih, na zemlji",
+        "In v srcih vseh nas",
+        "(x2)"
+       ],
+       [
+        "V nebesih, na zemlji",
+        "In v srcih vseh nas"
+       ]
+      ]
+     },
+     {
+      "id": "heal-our-nation",
+      "title": "Ozdravi naš narod",
+      "credit": "Izvajalec: Sue Rinaldi (Heartbeat)",
+      "recording": "https://www.youtube.com/watch?v=2SzPHGpk0cc",
+      "stanzas": [
+       [
+        "Božja moč naj tu med nami veje!",
+        "Hrepenenje tli globoko v nas",
+        "Daj, ozdravi svoje ljudstvo",
+        "Pošlji svojega Duha med nas!"
+       ],
+       [
+        "Ozdravi naš narod, to deželo!",
+        "Ozdravi naš narod",
+        "Izlij Duha nad vso Slovenijo!"
+       ],
+       [
+        "Slutimo, da Duh že k nam prihaja",
+        "Silni val prodira na zemljo",
+        "Nosi milost odpuščanja",
+        "Molimo, Gospod, obnovi nas!",
+        "Refren (x2)"
+       ],
+       [
+        "Izlij Duha nad vso Slovenijo! (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "god-of-this-city",
+      "title": "Bog tega mesta",
+      "credit": "Izvajalci: Bluetree / Chris Tomlin",
+      "stanzas": [
+       [
+        "Ti si Bog tega mesta",
+        "Ti si Kralj tega ljudstva",
+        "Ti si Bog te dežele",
+        "Ti si"
+       ],
+       [
+        "Ti si luč v tej temi",
+        "Ti si upanje ubogim",
+        "Ti si mir vsem nemirnim",
+        "Ti si"
+       ],
+       [
+        "Bog, nihče ni, kot si ti",
+        "Bog, nihče ni, kot si ti"
+       ],
+       [
+        "Večje stvari naj zgodijo se še",
+        "Večje stvari",
+        "Uresničijo se v tem mestu!",
+        "Večje stvari naj zgodijo se še",
+        "Večje stvari",
+        "Uresničijo se v tem mestu!"
+       ],
+       [
+        "Ti si Bog tega mesta",
+        "Ti si Kralj tega ljudstva",
+        "Ti si Bog te dežele",
+        "Ti si"
+       ],
+       [
+        "Ti si luč v tej temi",
+        "Ti si upanje ubogim",
+        "Ti si mir vsem nemirnim",
+        "Ti si"
+       ],
+       [
+        "Bog, nihče ni, kot si ti",
+        "Bog, nihče ni, kot si ti"
+       ],
+       [
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "build-your-kingdom-here",
+      "title": "Bog, zavladaj tu",
+      "credit": "Izvajalec: Rend Collective",
+      "stanzas": [
+       [
+        "Vzpostavi svojo moč",
+        "V naših srcih spet",
+        "Povzdigni se v nas",
+        "Odkrij nam naš namen",
+        "Napolni srca z upanjem",
+        "Kot ogenj v nas razširi se",
+        "In z močjo Duha napolni nas",
+        "Cerkev smo, ki",
+        "Z Božjo močjo živi"
+       ],
+       [
+        "Le tebe iščemo",
+        "Po tebi žeja nas",
+        "Bojujemo ta boj",
+        "Saj radost, zmaga si",
+        "Ujetim v duhu daj prostost",
+        "Trpečim, bolnim, svojo moč",
+        "Tvoj namen je naš življenjski klic",
+        "Cerkev smo, ki",
+        "Prosi, da svet zbudiš"
+       ],
+       [
+        "Bog, zavladaj tu",
+        "Tema naj zbeži",
+        "In zavej z močjo",
+        "Ozdravi zemljo vso",
+        "Zdrami cerkev to",
+        "Pridôbi narod svoj",
+        "Tvoja moč z nebes",
+        "Naj kraljestvo tu zgradi"
+       ],
+       [
+        "Tu sprôsti svojo moč",
+        "Pridôbi čisto vse",
+        "Naj nič ne ustavi te",
+        "Da spremeniš srce",
+        "Za več kot to smo ustvarjeni",
+        "Prebudi speče seme v nas",
+        "Ljubezen in moč Kristusa nam daj",
+        "Cerkev smo mi",
+        "Upanje za ta svet",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "hear-the-call-of-the-kingdom",
+      "title": "Čujmo klic kraljestva",
+      "credit": "Izvajalec: Stuart Townend",
+      "recording": "https://www.youtube.com/watch?v=FJ5OlAgcGx8",
+      "stanzas": [
+       [
+        "Čujmo klic kraljestva",
+        "Uprimo v Kralja oči",
+        "Pesem ta v naših srcih",
+        "Kot daritev zazveni",
+        "Naš Bog, milosti poln",
+        "Je odkupil vse",
+        "Ki v Jezusa zaupajo"
+       ],
+       [
+        "Čujmo klic kraljestva",
+        "Bodimo otroci luči",
+        "Z milostjo in ponižnostjo",
+        "Vdano hodimo",
+        "In ravnajmo pravično",
+        "Ljubimo, kar je prav",
+        "Da sijal bo Jezus skozi nas"
+       ],
+       [
+        "Kralj nebeški, slišimo tvoj klic!",
+        "Ti sledimo",
+        "Upanje prinašamo",
+        "Polni vneme",
+        "In moči oznanjamo:",
+        "»Rešitev v imenu Jezus je!«"
+       ],
+       [
+        "Čujmo klic kraljestva",
+        "Zgubljenim oznanimo",
+        "Zmagoslavno moč križa",
+        "In sočutnost Boga",
+        "Nosimo vest o spravi",
+        "Miru, upanju",
+        "Da vsi narodi ga sprejmejo!",
+        "Refren (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "the-cause-of-christ",
+      "title": "Le za Kristusa",
+      "credit": "Izvajalec: Kari Jobe",
+      "stanzas": [
+       [
+        "Naj vsi vedo, to si želim",
+        "Da le za Jezusa živim",
+        "Njegovo cerkev bom gradil",
+        "O njem po svetu govoril"
+       ],
+       [
+        "Le za to živim",
+        "Le za to umrem",
+        "Ves se prepustim, le za Kristusa",
+        "Kar mi drago je, zapustim vse",
+        "Podarim srce, le za Kristusa"
+       ],
+       [
+        "Duša njega le slavi",
+        "V sreči in v bridkosti",
+        "Ko huda stiska tare me",
+        "V njem je moje upanje",
+        "Refren"
+       ],
+       [
+        "Jezus, moj Jezus",
+        "Slavljeno je tvoje ime",
+        "Jezus, moj Jezus",
+        "Pojem hvalo tebi le",
+        "(x3)",
+        "Refren"
+       ],
+       [
+        "Po lastni hvali ne hlepim",
+        "Človeške slave ne želim",
+        "Le to o meni naj se ve",
+        "Da sem živel",
+        "Za tvoje sveto ime"
+       ]
+      ]
+     },
+     {
+      "id": "the-blessing",
+      "title": "Blagoslov",
+      "credit": "Izvajalec: Elevation Worship",
+      "recording": "https://www.youtube.com/watch?v=MojjDooQDcc",
+      "stanzas": [
+       [
+        "Naj Gospod te varuje",
+        "Blagoslavlja, obsije",
+        "In ti bo milostljiv",
+        "Naj razjasni obraz svoj",
+        "Mir podeli",
+        "Amen, amen, amen",
+        "Amen, amen, amen",
+        "(x2)"
+       ],
+       [
+        "Naj Gospod ti bo naklonjen",
+        "Še čez tisoč generacij",
+        "Vsej družini in otrokom",
+        "Tvojim vnukom in pravnukom",
+        "(x2)"
+       ],
+       [
+        "Naj prisoten bo ob tebi",
+        "Gre pred tabo in za tabo",
+        "Te obdaja, je v tebi",
+        "On je s tabo, on je s tabo"
+       ],
+       [
+        "Vse od jutra do večera",
+        "Ko prihajaš in odhajaš",
+        "In ko jočeš in se smeješ",
+        "On je zate, on je zate"
+       ],
+       [
+        "On je zate, on je zate",
+        "On je zate, on je zate",
+        "On je zate, on je zate",
+        "Amen, amen, amen",
+        "Amen, amen, amen"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Hymnal",
+  "title_html": "Hymnal",
+  "desc": "Songs for worship together at Family Table and other gatherings.",
+  "og_desc": "Songs for worship together at Family Table and other gatherings.",
+  "category": "Grow",
+  "kicker": "Tool · Grow",
+  "blocks": [
+   {
+    "type": "hymnal",
+    "nav_label": "Browse songs",
+    "recording_label": "Listen on YouTube",
+    "songs": [
+     {
+      "id": "how-deep-the-fathers-love-for-us",
+      "title": "How Deep the Father's Love for Us",
+      "credit": "Artist: Selah",
+      "recording": "https://www.youtube.com/watch?v=f3Qso_IOWIU",
+      "stanzas": [
+       [
+        "How deep the Father's love for us",
+        "How vast beyond all measure",
+        "That He should give His only Son",
+        "To make a wretch His treasure"
+       ],
+       [
+        "How great the pain of searing loss",
+        "The Father turns His face away",
+        "As wounds which mar the Chosen One",
+        "Bring many sons to glory"
+       ],
+       [
+        "Behold the Man upon the cross",
+        "My sin upon His shoulders",
+        "Ashamed, I hear my mocking voice",
+        "Call out among the scoffers"
+       ],
+       [
+        "It was my sin that held Him there",
+        "Until it was accomplished",
+        "His dying breath has brought me life",
+        "I know that it is finished"
+       ],
+       [
+        "I will not boast in anything",
+        "No gifts, no power, no wisdom",
+        "But I will boast in Jesus Christ",
+        "His death and resurrection"
+       ],
+       [
+        "Why should I gain from His reward?",
+        "I cannot give an answer",
+        "But this I know with all my heart",
+        "His wounds have paid my ransom",
+        "(x2)"
+       ],
+       [
+        "But this I know with all my heart",
+        "His wounds have paid my ransom"
+       ]
+      ]
+     },
+     {
+      "id": "good-good-father",
+      "title": "Good Good Father",
+      "credit": "Artist: Chris Tomlin",
+      "recording": "https://www.youtube.com/watch?v=deofej2CtIs",
+      "stanzas": [
+       [
+        "Oh, I've heard a thousand stories",
+        "Of what they think You're like",
+        "But I've heard the tender whisper",
+        "Of love in the dead of night",
+        "And You tell me that You're pleased",
+        "And that I'm never alone"
+       ],
+       [
+        "You're a good, good Father",
+        "It's who You are, it's who You are",
+        "It's who You are",
+        "And I'm loved by You",
+        "It's who I am, it's who I am",
+        "It's who I am"
+       ],
+       [
+        "Oh, and I've seen many searching",
+        "For answers far and wide",
+        "But I know we're all searching",
+        "For answers only You provide",
+        "Cause You know just what we need",
+        "Before we say a word",
+        "Chorus"
+       ],
+       [
+        "Cause You are perfect in all of Your ways",
+        "You are perfect in all of Your ways",
+        "You are perfect in all of Your ways to us",
+        "(x2)"
+       ],
+       [
+        "Oh, it's love so undeniable",
+        "I, I can hardly speak",
+        "Peace so unexplainable",
+        "I, I can hardly think",
+        "As You call me deeper still (x3)",
+        "Into love, love, love",
+        "Chorus (x2)"
+       ],
+       [
+        "You are perfect in all of Your ways",
+        "You are perfect in all of Your ways",
+        "You are perfect in all of Your ways to us"
+       ]
+      ]
+     },
+     {
+      "id": "man-of-sorrows",
+      "title": "Man of Sorrows",
+      "credit": "Artist: Hillsong Worship",
+      "stanzas": [
+       [
+        "Man of sorrows, Lamb of God",
+        "By His own betrayed",
+        "The sin of man and wrath of God",
+        "Has been on Jesus laid"
+       ],
+       [
+        "Silent as He stood accused",
+        "Beaten, mocked and scorned",
+        "Bowing to the Father's will",
+        "He took a crown of thorns"
+       ],
+       [
+        "Oh, that rugged cross, my salvation",
+        "Where Your love poured out over me",
+        "Now my soul cries out, hallelujah",
+        "Praise and honor unto Thee"
+       ],
+       [
+        "Sent of heaven, God's own Son",
+        "To purchase and redeem",
+        "And reconcile the very ones",
+        "Who nailed Him to that tree",
+        "Chorus"
+       ],
+       [
+        "Now my debt is paid, it is paid in full",
+        "By the precious blood that my Jesus spilled",
+        "Now the curse of sin has no hold on me",
+        "Whom the Son sets free, oh, is free indeed",
+        "(x2)",
+        "Chorus"
+       ],
+       [
+        "See the stone is rolled away",
+        "Behold the empty tomb",
+        "Hallelujah, God be praised",
+        "He's risen from the grave",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "jesus-paid-it-all",
+      "title": "Jesus Paid It All",
+      "credit": "Artists: Passion / Kristian Stanfill",
+      "recording": "https://www.youtube.com/watch?v=f10kCMfLojo",
+      "stanzas": [
+       [
+        "I hear the Savior say",
+        "Thy strength indeed is small",
+        "Child of weakness, watch and pray",
+        "Find in Me thine all in all"
+       ],
+       [
+        "Jesus paid it all",
+        "All to Him I owe",
+        "Sin had left a crimson stain",
+        "He washed it white as snow"
+       ],
+       [
+        "Lord, now indeed I find",
+        "Thy power and Thine alone",
+        "Can change the leper's spots",
+        "And melt the heart of stone",
+        "Chorus"
+       ],
+       [
+        "And when before the throne",
+        "I stand in Him complete",
+        "Jesus died my soul to save",
+        "My lips shall still repeat",
+        "Chorus"
+       ],
+       [
+        "O praise the One who paid my debt",
+        "And raised this life up from the dead",
+        "(x4)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "in-christ-alone",
+      "title": "In Christ Alone",
+      "credit": "Artists: Keith & Kristyn Getty",
+      "stanzas": [
+       [
+        "In Christ alone my hope is found",
+        "He is my light, my strength, my song",
+        "This Cornerstone, this solid ground",
+        "Firm through the fiercest drought and storm"
+       ],
+       [
+        "What heights of love, what depths of peace",
+        "When fears are stilled, when strivings cease",
+        "My Comforter, my All in All",
+        "Here in the love of Christ I stand"
+       ],
+       [
+        "In Christ alone who took on flesh",
+        "Fullness of God in helpless babe",
+        "This gift of love and righteousness",
+        "Scorned by the ones He came to save"
+       ],
+       [
+        "Till on that cross as Jesus died",
+        "The wrath of God was satisfied",
+        "For every sin on Him was laid",
+        "Here in the death of Christ I live"
+       ],
+       [
+        "There in the ground His body lay",
+        "Light of the world by darkness slain",
+        "Then bursting forth in glorious day",
+        "Up from the grave He rose again!"
+       ],
+       [
+        "And as He stands in victory",
+        "Sin's curse has lost its grip on me",
+        "For I am His and He is mine",
+        "Bought with the precious blood of Christ!"
+       ],
+       [
+        "No guilt in life, no fear in death",
+        "This is the power of Christ in me",
+        "From life's first cry to final breath",
+        "Jesus commands my destiny"
+       ],
+       [
+        "No power of hell, no scheme of man",
+        "Can ever pluck me from His hand",
+        "Till He returns or calls me home",
+        "Here in the power of Christ I'll stand!",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "cornerstone",
+      "title": "Cornerstone",
+      "credit": "Artist: Hillsong Worship",
+      "recording": "https://www.youtube.com/watch?v=diRZm_kWhVs",
+      "stanzas": [
+       [
+        "My hope is built on nothing less",
+        "Than Jesus' blood and righteousness",
+        "I dare not trust the sweetest frame",
+        "But wholly trust in Jesus' name"
+       ],
+       [
+        "My hope is built on nothing less",
+        "Than Jesus' blood and righteousness",
+        "I dare not trust the sweetest frame",
+        "But wholly trust in Jesus' name"
+       ],
+       [
+        "Christ alone, Cornerstone",
+        "Weak made strong in the Savior's love",
+        "Through the storm, He is Lord",
+        "Lord of all"
+       ],
+       [
+        "When darkness seems to hide His face",
+        "I rest on His unchanging grace",
+        "In every high and stormy gale",
+        "My anchor holds within the veil",
+        "Chorus"
+       ],
+       [
+        "When He shall come with trumpet sound",
+        "Oh, may I then in Him be found",
+        "Dressed in His righteousness alone",
+        "Faultless stand before the throne",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "yet-not-i-but-through-christ-in-me",
+      "title": "Yet Not I but Through Christ in Me",
+      "credit": "Artist: CityAlight",
+      "recording": "https://www.youtube.com/watch?v=yq5z1uv-tis",
+      "stanzas": [
+       [
+        "What gift of grace is Jesus my Redeemer",
+        "There is no more for heaven now to give",
+        "He is my joy, my righteousness and freedom",
+        "My steadfast love, my deep and boundless peace",
+        "To this I hold, my hope is only Jesus",
+        "For my life is wholly bound to His",
+        "Oh, how strange and divine",
+        "I can sing, “All is mine”",
+        "Yet not I, but through Christ in me"
+       ],
+       [
+        "The night is dark but I am not forsaken",
+        "For by my side, the Savior He will stay",
+        "I labor on in weakness and rejoicing",
+        "For in my need, His power is displayed",
+        "To this I hold, my Shepherd will defend me",
+        "Through the deepest valley He will lead",
+        "Oh, the night has been won",
+        "And I shall overcome",
+        "Yet not I, but through Christ in me"
+       ],
+       [
+        "No fate I dread, I know I am forgiven",
+        "The future's sure, the price it has been paid",
+        "For Jesus bled and suffered for my pardon",
+        "And He was raised to overthrow the grave",
+        "To this I hold, my sin has been defeated",
+        "Jesus now and ever is my plea",
+        "Oh, the chains are released",
+        "I can sing, “I am free”",
+        "Yet not I, but through Christ in me"
+       ],
+       [
+        "With every breath I long to follow Jesus",
+        "For He has said that He will bring me home",
+        "And day by day I know He will renew me",
+        "Until I stand with joy before the throne"
+       ],
+       [
+        "To this I hold, my hope is only Jesus",
+        "All the glory evermore to Him",
+        "When the race is complete",
+        "Still my lips shall repeat",
+        "Yet not I, but through Christ in me",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "lead-me-to-the-cross",
+      "title": "Lead Me to the Cross",
+      "credit": "Artist: Hillsong United",
+      "stanzas": [
+       [
+        "Savior, I come",
+        "Quiet my soul",
+        "Remember",
+        "Redemption's hill",
+        "Where Your blood was spilled",
+        "For my ransom"
+       ],
+       [
+        "Everything I once held dear",
+        "I count it all as loss"
+       ],
+       [
+        "Lead me to the cross",
+        "Where Your love poured out",
+        "Bring me to my knees",
+        "Lord, I lay me down",
+        "Rid me of myself",
+        "I belong to You",
+        "Oh, lead me, lead me to the cross"
+       ],
+       [
+        "You were as I",
+        "Tempted and tried",
+        "Human",
+        "The Word became flesh",
+        "Bore my sin in death",
+        "Now You're risen"
+       ],
+       [
+        "Everything I once held dear",
+        "I count it all as loss",
+        "Chorus"
+       ],
+       [
+        "To Your heart",
+        "To Your heart",
+        "Lead me to Your heart",
+        "Lead me to Your heart",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "jesus-at-the-center",
+      "title": "Jesus at the Center",
+      "credit": "Artist: Israel & New Breed",
+      "stanzas": [
+       [
+        "Jesus at the center of it all",
+        "Jesus at the center of it all",
+        "From beginning to the end",
+        "It will always be",
+        "It's always been You, Jesus, Jesus",
+        "(x2)"
+       ],
+       [
+        "Nothing else matters",
+        "Nothing in this world will do",
+        "Jesus, You're the center",
+        "Everything revolves around You",
+        "Jesus, You"
+       ],
+       [
+        "Jesus be the center of my life",
+        "Jesus be the center of my life",
+        "From beginning to the end",
+        "It will always be",
+        "It's always been You, Jesus, Jesus",
+        "Chorus"
+       ],
+       [
+        "From my heart to the heavens",
+        "Jesus be the center",
+        "It's all about You, yes it's all about You",
+        "(x4)"
+       ],
+       [
+        "Jesus be the center of Your church",
+        "Jesus be the center of Your church",
+        "And every knee will bow",
+        "And every tongue",
+        "Shall confess You, Jesus, Jesus"
+       ]
+      ]
+     },
+     {
+      "id": "the-heart-of-worship",
+      "title": "The Heart of Worship",
+      "credit": "Artist: Matt Redman",
+      "stanzas": [
+       [
+        "When the music fades",
+        "All is stripped away",
+        "And I simply come",
+        "Longing just to bring",
+        "Something that's of worth",
+        "That will bless Your heart"
+       ],
+       [
+        "I'll bring You more than a song",
+        "For a song in itself",
+        "Is not what You have required",
+        "You search much deeper within",
+        "Through the way things appear",
+        "You're looking into my heart"
+       ],
+       [
+        "I'm coming back",
+        "To the heart of worship",
+        "And it's all about You",
+        "It's all about You, Jesus",
+        "I'm sorry, Lord",
+        "For the thing I've made it",
+        "When it's all about You",
+        "It's all about You, Jesus"
+       ],
+       [
+        "King of endless worth",
+        "No one could express",
+        "How much You deserve",
+        "Though I'm weak and poor",
+        "All I have is Yours",
+        "Every single breath"
+       ],
+       [
+        "I'll bring You more than a song",
+        "For a song in itself",
+        "Is not what You have required",
+        "You search much deeper within",
+        "Through the way things appear",
+        "You're looking into my heart",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "open-the-eyes-of-my-heart",
+      "title": "Open the Eyes of My Heart",
+      "credit": "Artist: Paul Baloche",
+      "recording": "https://www.youtube.com/watch?v=__ZdHZtf1JA",
+      "stanzas": [
+       [
+        "Open the eyes of my heart, Lord",
+        "Open the eyes of my heart",
+        "I want to see You",
+        "I want to see You",
+        "(x2)"
+       ],
+       [
+        "To see You high and lifted up",
+        "Shining in the light of Your glory",
+        "Pour out Your power and love",
+        "As we sing holy, holy, holy"
+       ],
+       [
+        "Open the eyes of my heart, Lord",
+        "Open the eyes of my heart",
+        "I want to see You",
+        "I want to see You",
+        "Chorus (x2)"
+       ],
+       [
+        "Holy, holy, holy",
+        "Holy, holy, holy",
+        "Holy, holy, holy",
+        "I want to see You",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "your-word",
+      "title": "Your Word",
+      "credit": "Artist: Parachute Band",
+      "recording": "https://www.youtube.com/watch?v=B0-tdyzHnZU",
+      "stanzas": [
+       [
+        "Your word, I can't deny Your truth",
+        "It covers me and lights the way ahead",
+        "Your ways of mercy never end",
+        "My life surrounded by the hope within"
+       ],
+       [
+        "You've placed a fire within my heart",
+        "Oh, awakening desire for You"
+       ],
+       [
+        "Forever, Lord, will Your word remain",
+        "We sing glory to Your name",
+        "Glory to Your name",
+        "Forever King of eternal fame",
+        "We sing glory to Your name",
+        "Glory to Your name"
+       ],
+       [
+        "I stand upon the things You've said",
+        "My trust in You and by Your word I live",
+        "And I know that You have rescued me",
+        "My way is set, Your word will lead me on"
+       ],
+       [
+        "You've placed a fire within my heart",
+        "Oh, awakening desire for You",
+        "Chorus"
+       ],
+       [
+        "Follow, oh follow",
+        "Follow, we follow You",
+        "(x4)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "here-i-am-to-worship",
+      "title": "Here I Am to Worship",
+      "credit": "Artist: Tim Hughes",
+      "stanzas": [
+       [
+        "Light of the world",
+        "You stepped down into darkness",
+        "Opened my eyes, let me see"
+       ],
+       [
+        "Beauty that made",
+        "This heart adore You",
+        "Hope of a life spent with You"
+       ],
+       [
+        "Here I am to worship",
+        "Here I am to bow down",
+        "Here I am to say that You're my God"
+       ],
+       [
+        "You're altogether lovely",
+        "Altogether worthy",
+        "Altogether wonderful to me"
+       ],
+       [
+        "King of all days",
+        "Oh, so highly exalted",
+        "Glorious in heaven above"
+       ],
+       [
+        "Humbly You came",
+        "To the earth You created",
+        "All for love's sake became poor",
+        "Chorus"
+       ],
+       [
+        "I'll never know how much it cost",
+        "To see my sin upon that cross",
+        "(x2)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "build-my-life",
+      "title": "Build My Life",
+      "credit": "Artists: Pat Barrett / Housefires",
+      "stanzas": [
+       [
+        "Worthy of every song we could ever sing",
+        "Worthy of all the praise we could ever bring",
+        "Worthy of every breath we could ever breathe",
+        "We live for You"
+       ],
+       [
+        "Jesus, the name above every other name",
+        "Jesus, the only One who could ever save",
+        "Worthy of every breath we could ever breathe",
+        "We live for You, oh, we live for You"
+       ],
+       [
+        "Holy, there is no one like You",
+        "There is none beside You",
+        "Open up my eyes in wonder",
+        "And show me who You are",
+        "And fill me with Your heart",
+        "And lead me in Your love",
+        "To those around me"
+       ],
+       [
+        "Worthy of every song we could ever sing",
+        "Worthy of all the praise we could ever bring",
+        "Worthy of every breath we could ever breathe",
+        "We live for You"
+       ],
+       [
+        "Jesus, the name above every other name",
+        "Jesus, the only One who could ever save",
+        "Worthy of every breath we could ever breathe",
+        "We live for You, oh, we live for You",
+        "Chorus (x2)"
+       ],
+       [
+        "And I will build my life upon Your love",
+        "It is a firm foundation",
+        "And I will put my trust in You alone",
+        "And I will not be shaken",
+        "(x2)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "be-thou-my-vision",
+      "title": "Be Thou My Vision",
+      "credit": "Artist: Robin Mark (traditional hymn)",
+      "stanzas": [
+       [
+        "Be Thou my vision, O Lord of my heart",
+        "Naught be all else to me, save that Thou art",
+        "Thou my best thought, by day or by night",
+        "Waking or sleeping, Thy presence my light"
+       ],
+       [
+        "Be Thou my wisdom and Thou my true word",
+        "I ever with Thee and Thou with me, Lord",
+        "Thou my great Father and I Thy true son",
+        "Thou in me dwelling, and I with Thee one"
+       ],
+       [
+        "Riches I heed not, nor man's empty praise",
+        "Thou mine inheritance, now and always",
+        "Thou and Thou only, first in my heart",
+        "High King of heaven, my treasure Thou art"
+       ],
+       [
+        "High King of heaven, my victory won",
+        "May I reach heaven's joys, O bright heaven's Sun!",
+        "Heart of my own heart, whatever befall",
+        "Still be my vision, O Ruler of all"
+       ]
+      ]
+     },
+     {
+      "id": "worthy-of-it-all",
+      "title": "Worthy of It All",
+      "credit": "Artist: David Brymer",
+      "stanzas": [
+       [
+        "All the saints and angels",
+        "They bow before Your throne",
+        "All the elders cast their crowns",
+        "Before the Lamb of God and sing"
+       ],
+       [
+        "You are worthy of it all",
+        "You are worthy of it all",
+        "For from You are all things",
+        "And to You are all things",
+        "You deserve the glory"
+       ],
+       [
+        "All the saints and angels",
+        "They bow before Your throne",
+        "All the elders cast their crowns",
+        "Before the Lamb of God and sing",
+        "Chorus"
+       ],
+       [
+        "Day and night, night and day",
+        "Let incense arise"
+       ],
+       [
+        "(x4)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "10-000-reasons-bless-the-lord",
+      "title": "10,000 Reasons (Bless the Lord)",
+      "credit": "Artist: Matt Redman",
+      "recording": "https://www.youtube.com/watch?v=DONsFTir5rE",
+      "stanzas": [
+       [
+        "Bless the Lord, O my soul, O my soul",
+        "Worship His holy name",
+        "Sing like never before, O my soul",
+        "I'll worship Your holy name"
+       ],
+       [
+        "The sun comes up, it's a new day dawning",
+        "It's time to sing Your song again",
+        "Whatever may pass and whatever lies before me",
+        "Let me be singing when the evening comes",
+        "Chorus"
+       ],
+       [
+        "You're rich in love and You're slow to anger",
+        "Your name is great and Your heart is kind",
+        "For all Your goodness, I will keep on singing",
+        "Ten thousand reasons for my heart to find",
+        "Chorus"
+       ],
+       [
+        "And on that day when my strength is failing",
+        "The end draws near and my time has come",
+        "Still, my soul will sing Your praise unending",
+        "Ten thousand years and then forevermore",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "how-great-is-our-god",
+      "title": "How Great Is Our God",
+      "credit": "Artist: Chris Tomlin",
+      "stanzas": [
+       [
+        "The splendor of the King",
+        "Clothed in majesty",
+        "Let all the earth rejoice",
+        "All the earth rejoice"
+       ],
+       [
+        "He wraps Himself in light",
+        "And darkness tries to hide",
+        "And trembles at His voice",
+        "Trembles at His voice"
+       ],
+       [
+        "How great is our God, sing with me",
+        "How great is our God, and all will see",
+        "How great, how great is our God"
+       ],
+       [
+        "Age to age He stands",
+        "And time is in His hands",
+        "Beginning and the end",
+        "Beginning and the end"
+       ],
+       [
+        "The Godhead Three in One",
+        "Father, Spirit, Son",
+        "The Lion and the Lamb",
+        "The Lion and the Lamb",
+        "Chorus"
+       ],
+       [
+        "Name above all names",
+        "Worthy of all praise",
+        "My heart will sing",
+        "How great is our God",
+        "(x2)",
+        "Chorus"
+       ]
+      ]
+     },
+     {
+      "id": "great-are-you-lord",
+      "title": "Great Are You Lord",
+      "credit": "Artist: All Sons & Daughters",
+      "stanzas": [
+       [
+        "You give life, You are love",
+        "You bring light to the darkness",
+        "You give hope, You restore",
+        "Every heart that is broken",
+        "Great are You, Lord"
+       ],
+       [
+        "It's Your breath in our lungs",
+        "So we pour out our praise",
+        "We pour out our praise",
+        "It's Your breath in our lungs",
+        "So we pour out our praise to You only"
+       ],
+       [
+        "You give life, You are love",
+        "You bring light to the darkness",
+        "You give hope, You restore",
+        "Every heart that is broken",
+        "Great are You, Lord",
+        "Chorus (x2)"
+       ],
+       [
+        "All the earth will shout Your praise",
+        "Our hearts will cry, these bones will sing",
+        "Great are You, Lord",
+        "(x3)",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "what-a-beautiful-name",
+      "title": "What a Beautiful Name",
+      "credit": "Artist: Hillsong Worship",
+      "recording": "https://www.youtube.com/watch?v=76DUIRozoFM",
+      "stanzas": [
+       [
+        "You were the Word at the beginning",
+        "One with God the Lord Most High",
+        "Your hidden glory in creation",
+        "Now revealed in You, our Christ"
+       ],
+       [
+        "What a beautiful name it is",
+        "What a beautiful name it is",
+        "The name of Jesus Christ my King",
+        "What a beautiful name it is",
+        "Nothing compares to this",
+        "What a beautiful name it is",
+        "The name of Jesus"
+       ],
+       [
+        "You didn't want heaven without us",
+        "So, Jesus, You brought heaven down",
+        "My sin was great, Your love was greater",
+        "What could separate us now?"
+       ],
+       [
+        "What a wonderful name it is",
+        "What a wonderful name it is",
+        "The name of Jesus Christ my King",
+        "What a wonderful name it is",
+        "Nothing compares to this",
+        "What a wonderful name it is",
+        "The name of Jesus"
+       ],
+       [
+        "Death could not hold You",
+        "The veil tore before You",
+        "You silenced the boast of sin and grave"
+       ],
+       [
+        "The heavens are roaring",
+        "The praise of Your glory",
+        "For You are raised to life again"
+       ],
+       [
+        "You have no rival",
+        "You have no equal",
+        "Now and forever, God, You reign"
+       ],
+       [
+        "Yours is the kingdom",
+        "Yours is the glory",
+        "Yours is the name above all names"
+       ],
+       [
+        "What a powerful name it is",
+        "What a powerful name it is",
+        "The name of Jesus Christ my King",
+        "What a powerful name it is",
+        "Nothing can stand against",
+        "What a powerful name it is",
+        "The name of Jesus"
+       ]
+      ]
+     },
+     {
+      "id": "holy-forever",
+      "title": "Holy Forever",
+      "credit": "Artist: Chris Tomlin",
+      "recording": "https://www.youtube.com/watch?v=ACz8nv0-wII",
+      "stanzas": [
+       [
+        "A thousand generations",
+        "Falling down in worship",
+        "To sing the song of ages to the Lamb",
+        "And all who've gone before us",
+        "And all who will believe",
+        "Will sing the song of ages to the Lamb"
+       ],
+       [
+        "Your name is the highest",
+        "Your name is the greatest",
+        "Your name stands above them all",
+        "All thrones and dominions",
+        "All powers and positions",
+        "Your name stands above them all"
+       ],
+       [
+        "And the angels cry holy",
+        "All creation cries holy",
+        "You are lifted high, holy",
+        "Holy forever"
+       ],
+       [
+        "If you've been forgiven",
+        "And if you've been redeemed",
+        "Sing the song forever to the Lamb",
+        "If you walk in freedom",
+        "And if you bear His name",
+        "Sing the song forever to the Lamb",
+        "We'll sing the song forever and amen",
+        "Chorus"
+       ],
+       [
+        "Hear Your people sing holy",
+        "To the King of kings, holy",
+        "You will always be holy",
+        "Holy forever"
+       ],
+       [
+        "Your name is the highest … (x2)",
+        "Chorus"
+       ],
+       [
+        "Hear Your people sing holy",
+        "To the King of kings, holy"
+       ],
+       [
+        "You will always be holy",
+        "Holy forever",
+        "(x2)"
+       ]
+      ]
+     },
+     {
+      "id": "revelation-song",
+      "title": "Revelation Song",
+      "credit": "Artist: Phillips, Craig & Dean",
+      "recording": "https://www.youtube.com/watch?v=G6VMlJFMM0Q",
+      "stanzas": [
+       [
+        "Worthy is the Lamb who was slain",
+        "Holy, holy is He",
+        "Sing a new song",
+        "To Him who sits on",
+        "Heaven's Mercy Seat",
+        "(x2)"
+       ],
+       [
+        "Holy, holy, holy",
+        "Is the Lord God Almighty",
+        "Who was, and is, and is to come",
+        "With all creation I sing:",
+        "Praise to the King of kings!",
+        "You are my everything",
+        "And I will adore You"
+       ],
+       [
+        "Clothed in rainbows of living color",
+        "Flashes of lightning, rolls of thunder",
+        "Blessing and honor",
+        "Strength and glory and power be",
+        "To You the only wise King",
+        "Chorus"
+       ],
+       [
+        "Filled with wonder, awestruck wonder",
+        "At the mention of Your name",
+        "Jesus, Your name is power",
+        "Breath and living water",
+        "Such a marvelous mystery",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "i-know-a-name",
+      "title": "I Know a Name",
+      "credit": "Artist: Elevation Worship",
+      "stanzas": [
+       [
+        "I know a name",
+        "That can silence roaring waves",
+        "I know a name",
+        "That can empty out a grave",
+        "I know a name",
+        "It's the only name that saves",
+        "And it's worthy of all praise"
+       ],
+       [
+        "I call You, Jesus",
+        "I call You, I call You Healer",
+        "Risen and reigning in power",
+        "Something comes out of the grave",
+        "Every time I call You, Jesus",
+        "I call You, I call You Savior",
+        "Worthy of glory forever",
+        "Something comes out of the grave",
+        "Every time I call Your name"
+       ],
+       [
+        "I have a King",
+        "With dominion over death",
+        "He holds the keys",
+        "In His holy nail-scarred hands",
+        "He is the heel",
+        "That has crushed the serpent's head",
+        "Our resurrected Great I Am",
+        "Chorus"
+       ],
+       [
+        "Chains break, dry bones wake",
+        "Every time I call Your name",
+        "The gates of hell shake",
+        "Every time I call Your name",
+        "(x2)"
+       ],
+       [
+        "Where, O death, is now your sting?",
+        "And where, O grave, your victory?",
+        "(x3)"
+       ],
+       [
+        "Dead things come alive (x3)",
+        "In the name of Jesus",
+        "(x4)",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "hosanna",
+      "title": "Hosanna",
+      "credit": "Artist: Hillsong United",
+      "recording": "https://www.youtube.com/watch?v=cg5MEtZSZqk",
+      "stanzas": [
+       [
+        "I see the King of glory",
+        "Coming on the clouds with fire",
+        "The whole earth shakes, the whole earth shakes"
+       ],
+       [
+        "I see His love and mercy",
+        "Washing over all our sin",
+        "The people sing, the people sing"
+       ],
+       [
+        "Hosanna, Hosanna",
+        "Hosanna in the highest",
+        "Hosanna, Hosanna",
+        "Hosanna in the highest"
+       ],
+       [
+        "I see a generation",
+        "Rising up to take their place",
+        "With selfless faith, with selfless faith"
+       ],
+       [
+        "I see a near revival",
+        "Stirring as we pray and seek",
+        "We're on our knees, we're on our knees",
+        "Chorus"
+       ],
+       [
+        "Heal my heart and make it clean",
+        "Open up my eyes to the things unseen",
+        "Show me how to love like You have loved me"
+       ],
+       [
+        "Break my heart for what breaks Yours",
+        "Everything I am for Your kingdom's cause",
+        "As I walk from earth into eternity",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "the-lords-prayer",
+      "title": "The Lord's Prayer",
+      "credit": "Artist: Matt Maher",
+      "recording": "https://www.youtube.com/watch?v=yM--UAXeHnc",
+      "stanzas": [
+       [
+        "Father, let Your kingdom come",
+        "Father, let Your will be done",
+        "On earth as in heaven",
+        "Right here in my heart",
+        "(x2)"
+       ],
+       [
+        "Give us this day our daily bread",
+        "Forgive us, forgive us",
+        "As we forgive the ones who sinned",
+        "Against us, forgive them",
+        "And lead us not into temptation",
+        "But deliver us from the evil one",
+        "Let Your kingdom come"
+       ],
+       [
+        "Father, let Your kingdom come",
+        "Father, let Your will be done",
+        "On earth as in heaven",
+        "Right here in my heart",
+        "(x2)",
+        "Chorus"
+       ],
+       [
+        "It's Yours, it's Yours, all Yours, all Yours",
+        "The kingdom, the power",
+        "The glory are Yours",
+        "It's Yours, it's Yours, all Yours, all Yours",
+        "Forever and ever the kingdom is Yours",
+        "(x2)"
+       ],
+       [
+        "Father, let Your kingdom come",
+        "Father, let Your will be done",
+        "On earth as in heaven",
+        "Right here in my heart",
+        "(x2)"
+       ],
+       [
+        "On earth as in heaven",
+        "Right here in my heart"
+       ]
+      ]
+     },
+     {
+      "id": "heal-our-nation",
+      "title": "Heal Our Nation",
+      "credit": "Artist: Sue Rinaldi (Heartbeat)",
+      "recording": "https://www.youtube.com/watch?v=2SzPHGpk0cc",
+      "stanzas": [
+       [
+        "Lord, we long for You to move in power",
+        "There's a hunger deep within our hearts",
+        "To see healing in our nation",
+        "Send Your Spirit to revive us"
+       ],
+       [
+        "Heal our nation, heal our nation",
+        "Heal our nation",
+        "Pour out Your Spirit on this land"
+       ],
+       [
+        "Lord, we hear Your Spirit coming closer",
+        "A mighty wave to break upon our land",
+        "Bringing justice and forgiveness",
+        "God, we cry to You, “Revive us!”",
+        "Chorus (x2)"
+       ],
+       [
+        "Pour out Your Spirit on this land (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "god-of-this-city",
+      "title": "God of This City",
+      "credit": "Artists: Bluetree / Chris Tomlin",
+      "stanzas": [
+       [
+        "You're the God of this city",
+        "You're the King of these people",
+        "You're the Lord of this nation",
+        "You are"
+       ],
+       [
+        "You're the light in this darkness",
+        "You're the hope to the hopeless",
+        "You're the peace to the restless",
+        "You are"
+       ],
+       [
+        "There is no one like our God",
+        "There is no one like our God"
+       ],
+       [
+        "For greater things have yet to come",
+        "And greater things",
+        "Are still to be done in this city",
+        "Greater things have yet to come",
+        "And greater things",
+        "Are still to be done in this city"
+       ],
+       [
+        "You're the God of this city",
+        "You're the King of these people",
+        "You're the Lord of this nation",
+        "You are"
+       ],
+       [
+        "You're the light in this darkness",
+        "You're the hope to the hopeless",
+        "You're the peace to the restless",
+        "You are"
+       ],
+       [
+        "There is no one like our God",
+        "There is no one like our God"
+       ],
+       [
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "build-your-kingdom-here",
+      "title": "Build Your Kingdom Here",
+      "credit": "Artist: Rend Collective",
+      "stanzas": [
+       [
+        "Come set Your rule and reign",
+        "In our hearts again",
+        "Increase in us we pray",
+        "Unveil why we're made",
+        "Come set our hearts ablaze with hope",
+        "Like wildfire in our very souls",
+        "Holy Spirit come invade us now",
+        "We are Your church",
+        "We need Your power in us"
+       ],
+       [
+        "We seek Your kingdom first",
+        "We hunger and we thirst",
+        "Refuse to waste our lives",
+        "For You're our joy and prize",
+        "To see the captives' hearts released",
+        "The hurt, the sick, the poor at peace",
+        "We lay down our lives for heaven's cause",
+        "We are Your church",
+        "We pray revive this earth"
+       ],
+       [
+        "Build Your kingdom here",
+        "Let the darkness fear",
+        "Show Your mighty hand",
+        "Heal our streets and land",
+        "Set Your church on fire",
+        "Win this nation back",
+        "Change the atmosphere",
+        "Build Your kingdom here we pray"
+       ],
+       [
+        "Unleash Your kingdom's power",
+        "Reaching the near and far",
+        "No force of hell can stop",
+        "Your beauty changing hearts",
+        "You made us for much more than this",
+        "Awake the kingdom seed in us",
+        "Fill us with the strength and love of Christ",
+        "We are Your church",
+        "We are the hope on earth",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "hear-the-call-of-the-kingdom",
+      "title": "Hear the Call of the Kingdom",
+      "credit": "Artist: Stuart Townend",
+      "recording": "https://www.youtube.com/watch?v=FJ5OlAgcGx8",
+      "stanzas": [
+       [
+        "Hear the call of the kingdom",
+        "Lift your eyes to the King",
+        "Let His song rise within you",
+        "As a fragrant offering",
+        "Of how God, rich in mercy",
+        "Came in Christ to redeem",
+        "All who trust in His unfailing grace"
+       ],
+       [
+        "Hear the call of the kingdom",
+        "To be children of light",
+        "With the mercy of heaven",
+        "The humility of Christ",
+        "Walking justly before Him",
+        "Loving all that is right",
+        "That the life of Christ may shine through us"
+       ],
+       [
+        "King of heaven, we will answer the call",
+        "We will follow",
+        "Bringing hope to the world",
+        "Filled with passion",
+        "Filled with power to proclaim",
+        "Salvation in Jesus' name"
+       ],
+       [
+        "Hear the call of the kingdom",
+        "To reach out to the lost",
+        "With the Father's compassion",
+        "In the wonder of the cross",
+        "Bringing peace and forgiveness",
+        "And a hope yet to come",
+        "Let the nations put their trust in Him",
+        "Chorus (x2)"
+       ]
+      ]
+     },
+     {
+      "id": "the-cause-of-christ",
+      "title": "The Cause of Christ",
+      "credit": "Artist: Kari Jobe",
+      "stanzas": [
+       [
+        "The only thing I want in life",
+        "Is to be known for loving Christ",
+        "To build His church, to love His bride",
+        "And make His name known far and wide"
+       ],
+       [
+        "For this cause I live",
+        "For this cause I'd die",
+        "I surrender all for the cause of Christ",
+        "All I once held dear I will leave behind",
+        "For my joy is this, oh, the cause of Christ"
+       ],
+       [
+        "He is all my soul will prize",
+        "Regardless of the joy or trial",
+        "When agonizing questions rise",
+        "In Jesus all my hope abides",
+        "Chorus"
+       ],
+       [
+        "Jesus, my Jesus",
+        "For Your glory, for Your name",
+        "Jesus, my Jesus",
+        "I will only sing Your praise",
+        "(x3)",
+        "Chorus"
+       ],
+       [
+        "It is not fame that I desire",
+        "Nor stature in my brother's eye",
+        "I pray it's said about my life",
+        "That I lived more",
+        "To build Your name than mine"
+       ]
+      ]
+     },
+     {
+      "id": "the-blessing",
+      "title": "The Blessing",
+      "credit": "Artist: Elevation Worship",
+      "recording": "https://www.youtube.com/watch?v=MojjDooQDcc",
+      "stanzas": [
+       [
+        "The Lord bless you and keep you",
+        "Make His face shine upon you",
+        "And be gracious to you",
+        "The Lord turn His face toward you",
+        "And give you peace",
+        "Amen, amen, amen",
+        "Amen, amen, amen",
+        "(x2)"
+       ],
+       [
+        "May His favor be upon you",
+        "And a thousand generations",
+        "And your family and your children",
+        "And their children, and their children",
+        "(x2)"
+       ],
+       [
+        "May His presence go before you",
+        "And behind you, and beside you",
+        "All around you, and within you",
+        "He is with you, He is with you"
+       ],
+       [
+        "In the morning, in the evening",
+        "In your coming, and your going",
+        "In your weeping, and rejoicing",
+        "He is for you, He is for you"
+       ],
+       [
+        "He is for you, He is for you",
+        "He is for you, He is for you",
+        "He is for you, He is for you",
+        "Amen, amen, amen",
+        "Amen, amen, amen"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

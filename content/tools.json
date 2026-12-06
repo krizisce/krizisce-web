@@ -342,6 +342,20 @@
    "url_en": "/viri/en/microchurch-practices"
   },
   {
+   "slug_sl": "pesmarica",
+   "title_sl": "Pesmarica",
+   "title_en": "Hymnal",
+   "card_sl": "Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.",
+   "card_en": "Songs for worship together at Family Table and other gatherings.",
+   "movement": "grow",
+   "ring": null,
+   "kind": "hymnal",
+   "notes": "Adapted from the Movement Translations Hymnal tab, English and Slovene in columns A and B, with recordings from column C.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/pesmarica",
+   "url_en": "/viri/en/hymnal"
+  },
+  {
    "slug_sl": "pet-sluzb",
    "title_sl": "Pet služb",
    "file_sl": "Pet sluzb.pdf",

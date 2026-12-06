@@ -318,7 +318,29 @@ def b_handbook(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook)
+def b_hymnal(b, k):
+    songs = b["songs"]
+    links = "".join(f'<li><a href="#{esc(song["id"])}">{esc(song["title"])}</a></li>' for song in songs)
+    content = [f'<div class="wrap"><details class="hymnal-index" id="song-index">'
+               f'<summary>{esc(b["nav_label"])}</summary><ol>{links}</ol></details></div>']
+    for i, song in enumerate(songs, 1):
+        anchor = esc(song["id"])
+        key = f"{k}.{i}"
+        credit = f'<p class="hymnal-credit" data-key="{key}-credit">{esc(song["credit"])}</p>'
+        recording = ""
+        if song.get("recording"):
+            recording = f'<a class="tlink hymnal-recording" href="{esc(song["recording"])}">{esc(b["recording_label"])}</a>'
+        verses = []
+        for j, stanza in enumerate(song["stanzas"], 1):
+            lines = esc("\n".join(stanza))
+            verses.append(f'<p class="hymnal-stanza" data-key="{key}.{j}">{lines}</p>')
+        content.append(f'<section class="hymnal-song" id="{anchor}-section" aria-labelledby="{anchor}">'
+                       f'<div class="wrap"><h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(song["title"])}</h2>'
+                       f'{credit}{recording}' + "\n".join(verses) + '</div></section>')
+    return "\n".join(content)
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
@@ -350,6 +372,8 @@ def build(tool, lang):
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
+    if "hymnal" in block_types:
+        css += (ROOT / "scripts/hymnal.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'

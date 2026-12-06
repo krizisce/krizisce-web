@@ -1,0 +1,12 @@
+.hymnal-index{background:var(--paper);border-radius:var(--r);margin-bottom:clamp(20px,3vw,36px)}
+.hymnal-index summary{padding:14px 20px;cursor:pointer;font:600 16px/1.4 var(--display)}
+.hymnal-index ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:4px 24px;margin:0;padding:0 20px 20px 44px}
+.hymnal-index a{display:inline-block;padding-block:6px;text-underline-offset:3px}
+.hymnal-song{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
+.hymnal-song h2{color:var(--navy);font-size:clamp(24px,3.8vw,42px);line-height:1.13}
+.hymnal-credit{margin-top:8px;color:var(--ink-soft);font-size:15px}
+.hymnal-recording{margin-top:4px;padding-inline:0}
+.hymnal-stanza{margin-top:16px;max-width:65ch;white-space:pre-line}
+.hymnal-song h2,.hymnal-index{scroll-margin-block-start:12px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.hymnal-index,.hymnal-recording{display:none}.hymnal-song h2{break-after:avoid}.hymnal-stanza{break-inside:avoid}}
