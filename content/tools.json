@@ -30,6 +30,20 @@
    "url_en": "/viri/en/oikos-map"
   },
   {
+   "slug_sl": "prebivajmo-myfriends",
+   "title_sl": "Prebivajmo · MyFriends",
+   "title_en": "Abide · MyFriends",
+   "card_sl": "Prejmite Očetovo ljubezen, molite za ljudi okoli sebe in zanje poskrbite s preprostimi dejanji.",
+   "card_en": "Receive the Father’s love, pray for the people around you, and care for them in simple ways.",
+   "movement": "abide",
+   "ring": null,
+   "kind": null,
+   "notes": "Adapted from Movement Translations, MyFriends rows 203–204 and 387–465, with context from the One-Page Preview in Facilitating MyFriends.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/prebivajmo-myfriends",
+   "url_en": "/viri/en/abide-myfriends"
+  },
+  {
    "slug_sl": "cas-z-bogom",
    "title_sl": "Čas z Bogom",
    "file_sl": "Cas z bogom.pdf",
