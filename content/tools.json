@@ -14,6 +14,23 @@
  },
  "tools": [
   {
+   "slug_sl": "cas-z-bogom",
+   "title_sl": "Čas z Bogom",
+   "file_sl": "Cas z bogom.pdf",
+   "title_en": "Time With God",
+   "card_title_en": "Time With God",
+   "card_sl": "Učite se slišati Boga skozi Sveto pismo in molitev.",
+   "card_en": "Learn to hear from God through Scripture and prayer.",
+   "file_en": "Time with God.pdf",
+   "movement": "abide",
+   "ring": null,
+   "kind": null,
+   "notes": "Built from content/tools/cas-z-bogom.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/cas-z-bogom",
+   "url_en": "/viri/en/time-with-god"
+  },
+  {
    "slug_sl": "prebivajmo-myfriends",
    "title_sl": "Prebivajmo · MyFriends",
    "title_en": "Abide · MyFriends",
@@ -42,23 +59,6 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/zemljevid-oikos",
    "url_en": "/viri/en/oikos-map"
-  },
-  {
-   "slug_sl": "cas-z-bogom",
-   "title_sl": "Čas z Bogom",
-   "file_sl": "Cas z bogom.pdf",
-   "title_en": "Time With God",
-   "card_title_en": "Time With God",
-   "card_sl": "Učite se slišati Boga skozi Sveto pismo in molitev.",
-   "card_en": "Learn to hear from God through Scripture and prayer.",
-   "file_en": "Time with God.pdf",
-   "movement": "abide",
-   "ring": null,
-   "kind": null,
-   "notes": "Built from content/tools/cas-z-bogom.json",
-   "status": "built (sl + en)",
-   "url_sl": "/viri/cas-z-bogom",
-   "url_en": "/viri/en/time-with-god"
   },
   {
    "slug_sl": "biti-napolnjen-s-svetim-duhom",
@@ -231,20 +231,6 @@
    "url_en": "/viri/en/multiply-app"
   },
   {
-   "slug_sl": "ukoreninimo-se-myfriends",
-   "title_sl": "Ukoreninimo se · MyFriends",
-   "title_en": "Root · MyFriends",
-   "card_sl": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere.",
-   "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
-   "movement": "root",
-   "ring": null,
-   "kind": null,
-   "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
-   "status": "built (sl + en)",
-   "url_sl": "/viri/ukoreninimo-se-myfriends",
-   "url_en": "/viri/en/root-myfriends"
-  },
-  {
    "slug_sl": "odkrivanje-svetega-pisma",
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
@@ -259,6 +245,20 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/odkrivanje-svetega-pisma",
    "url_en": "/viri/en/discovery-bible-study"
+  },
+  {
+   "slug_sl": "ukoreninimo-se-myfriends",
+   "title_sl": "Ukoreninimo se · MyFriends",
+   "title_en": "Root · MyFriends",
+   "card_sl": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere.",
+   "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
+   "movement": "root",
+   "ring": null,
+   "kind": null,
+   "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/ukoreninimo-se-myfriends",
+   "url_en": "/viri/en/root-myfriends"
   },
   {
    "slug_sl": "dbs-zaznamek",
@@ -476,8 +476,8 @@
   },
   {
    "slug_sl": "itgm",
-   "title_sl": "ITGM – Povabilo v Božje gibanje",
-   "title_en": "ITGM – Invitation to God’s Movement",
+   "title_sl": "Povabilo v Božje gibanje",
+   "title_en": "Invitation to God’s Movement",
    "card_sl": "Usposabljanje za ekipe, ki želijo v svojem kraju množiti učence in pomagati pri nastajanju novih skupnosti vere.",
    "card_en": "Training for teams that want to multiply disciples and help new faith communities take root where they live.",
    "movement": "harvest",
@@ -488,10 +488,10 @@
   },
   {
    "slug_sl": "myfriends",
-   "title_sl": "MyFriends",
-   "title_en": "MyFriends",
-   "card_sl": "Vadite, kako v vsakdanjih odnosih skrbeti za ljudi in jim pomagati odkrivati Jezusa.",
-   "card_en": "Practise caring for people in your everyday relationships and helping them discover Jesus.",
+   "title_sl": "Usposabljanje MyFriends",
+   "title_en": "MyFriends Training",
+   "card_sl": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.",
+   "card_en": "A 12-week group training with weekly sessions and hands-on practice between meetings. Learn how to join a group or host the training.",
    "movement": "harvest",
    "ring": null,
    "kind": null,

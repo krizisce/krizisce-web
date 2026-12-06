@@ -96,6 +96,7 @@ SL = dict(
     desc="Praktični viri za naslednji korak na Poti delanja učencev.",
     label="Viri", finder_question="Pri čem potrebuješ pomoč?",
     finder_hint="Izberi, kar ti je trenutno najbližje, in poišči vire za naslednji korak na Poti delanja učencev.",
+    finder_starter="Šele začenjaš? Naredi en majhen korak",
     finder_browse="Prebrskaj vse vire",
     finder_options={
         "abide": "Želim si vzeti čas za Boga in prisluhniti njegovemu glasu.",
@@ -136,6 +137,7 @@ EN = dict(
     desc="Practical resources for your next step on the Disciple-Making Pathway.",
     label="Resources", finder_question="What would you like help with?",
     finder_hint="Choose what fits your situation to find resources for your next step on the Disciple-Making Pathway.",
+    finder_starter="Just getting started? Try one small step",
     finder_browse="Browse all resources",
     finder_options={
         "abide": "I want to spend time with God and listen to His voice.",
@@ -283,6 +285,7 @@ def starting_help(L):
 </section>"""
 
 def finder(L):
+    challenge_url = TOOLS_BY_SLUG["izzivi"][L["url_key"]]
     options = [
         f'<li><a href="#{movement}"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
         f'<span>{esc(L["finder_options"][movement])}</span></a></li>'
@@ -296,6 +299,7 @@ def finder(L):
         <h1 id="finder-title">{esc(L['finder_question'])}</h1>
         <p>{esc(L['finder_hint'])}</p>
         <ul class="finder-choices" role="list">{"".join(options)}</ul>
+        <a class="finder-starter" href="{esc(challenge_url)}#getting-started">{esc(L['finder_starter'])}</a>
         <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
       </div>
       <div class="dg">{index_diagram(L)}</div>
@@ -344,7 +348,8 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   font-weight:600;line-height:1.35;text-decoration:none;
 }
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-size:15px;text-decoration:none}
+.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--paper);font-size:15px;line-height:1.35;text-underline-offset:3px}
+.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pathway{display:block;width:100%;height:auto}
