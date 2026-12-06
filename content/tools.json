@@ -231,6 +231,20 @@
    "url_en": "/viri/en/discovery-bible-study"
   },
   {
+   "slug_sl": "ukoreninimo-se-myfriends",
+   "title_sl": "Ukoreninimo se · MyFriends",
+   "title_en": "Root · MyFriends",
+   "card_sl": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere.",
+   "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
+   "movement": "root",
+   "ring": null,
+   "kind": null,
+   "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/ukoreninimo-se-myfriends",
+   "url_en": "/viri/en/root-myfriends"
+  },
+  {
    "slug_sl": "dbs-zaznamek",
    "title_sl": "Odkrivanje Svetega pisma: zaznamek",
    "file_sl": "DBS  SLO Bookmark.pdf",
