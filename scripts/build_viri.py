@@ -271,22 +271,26 @@ def sections(L):
 
 def starting_help(L):
     challenges = TOOLS_BY_SLUG["izzivi"]
-    return f"""<section class="start-help wrap" id="starting-help" aria-labelledby="start-help-title">
-  <div class="start-help-panel">
+    return f"""<section class="start-help" id="starting-help" aria-labelledby="start-help-title">
+  <div class="wrap">
     <h2 id="start-help-title">{esc(L['help_title'])}</h2>
     <div class="start-help-options">
-      <div>
-        <a href="{esc(challenges[L['url_key']])}">{esc(challenges[f"card_title_{L['lang']}"])} <span aria-hidden="true">→</span></a>
+      <a class="start-choice start-choice-challenges" href="{esc(challenges[L['url_key']])}">
+        <i class="kz-s kz-s-blue" aria-hidden="true"></i>
+        <h3>{esc(challenges[f"card_title_{L['lang']}"])}</h3>
         <p>{esc(L['help_challenges'])}</p>
-      </div>
-      <div>
-        <a href="#kontakt">{esc(L['help_connect'])} <span aria-hidden="true">↓</span></a>
+        <span class="start-choice-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="start-choice start-choice-connect" href="#kontakt">
+        <i class="kz-s kz-s-orange" aria-hidden="true"></i>
+        <h3>{esc(L['help_connect'])}</h3>
         <p>{esc(L['help_coaching'])}</p>
-      </div>
-      <div class="start-help-search" hidden>
-        <label for="tool-search">{esc(L['search_tools'])}</label>
-        <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
-      </div>
+        <span class="start-choice-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div class="start-help-search" hidden>
+      <label for="tool-search">{esc(L['search_tools'])}</label>
+      <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
     </div>
     <div id="tool-search-results">
       <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
@@ -384,13 +388,20 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .tool-sections details[open] summary:hover .pm{background:var(--blue);color:var(--ivory)}
 .pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
 .pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
-.start-help-panel{padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--paper)}
-.start-help h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
-.start-help-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,48px)}
-.start-help-options :is(a,label){display:inline-block;font:600 17px/1.35 var(--display);margin-bottom:6px}
-.start-help-options a{text-underline-offset:4px}
-.start-help-options a:hover{color:var(--blue)}
-.start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
+.start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
+.start-help h2{font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(20px,3vw,32px)}
+.start-help-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory);text-decoration:none}
+.start-choice:focus-visible{border-radius:24px}
+.start-choice .kz-s{position:absolute;inset-block-start:-16px;inset-inline-end:-12px;width:clamp(74px,9vw,120px)}
+.start-choice-challenges .kz-s{color:var(--blue);transform:rotate(200deg)}
+.start-choice-connect .kz-s{color:var(--orange);transform:rotate(20deg)}
+.start-choice h3{position:relative;max-width:16ch;margin-inline-end:clamp(48px,6vw,84px);font-size:clamp(25px,3vw,40px);line-height:1.08}
+.start-choice p{position:relative;max-width:38ch;color:var(--ink-soft);font-size:clamp(16px,1.5vw,18px);line-height:1.5}
+.start-choice-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--navy);border-radius:50%;font:600 21px/1 var(--sans);transition:background-color .2s,color .2s}
+.start-choice:is(:hover,:focus-visible) .start-choice-arrow{background:var(--navy);color:var(--ivory)}
+.start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
+.start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
 .movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
 .movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
 .movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
@@ -446,7 +457,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .movement-feature{justify-self:start;width:var(--tool-column);margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill{transition:none}}
+@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-arrow{transition:none}}
 .tool-cards{
   list-style:none;margin:0;padding:0;display:grid;gap:12px;
   grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
