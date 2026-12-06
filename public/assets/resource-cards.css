@@ -1,0 +1,21 @@
+.tool-cards{
+  list-style:none;margin:0;padding:0;display:grid;gap:12px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
+}
+.tool-cards li{display:grid;min-width:0}
+.tool-card{
+  --card-accent:var(--movement-color,var(--orange));
+  display:grid;align-content:start;gap:7px;min-height:100%;padding:16px 18px;
+  border:1px solid var(--rule);border-radius:12px;
+  background:#FFFBF4;text-decoration:none;transition:background-color .2s,border-color .2s;
+}
+a.tool-card:is(:hover,:focus-visible){
+  background:color-mix(in srgb,var(--card-accent) 15%,#FFFBF4);
+  border-color:var(--card-accent);
+}
+.tool-title{display:flex;align-items:baseline;gap:10px;font:700 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
+.tool-title .kz-s{width:12px;color:var(--card-accent);transform:rotate(90deg)}
+.tool-desc{color:var(--ink-soft);font-size:15px;line-height:1.45}
+.tool-card.soon .tool-title{color:var(--ink-soft)}
+.tool-status{font:500 14px/1.4 var(--sans)}
+@media(prefers-reduced-motion:reduce){.tool-card{transition:none}}

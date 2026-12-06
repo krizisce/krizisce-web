@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -172,9 +183,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Starting Scripture set</span><h2 data-key="b3-h">Beginning <em>with Jesus.</em></h2><p data-key="b3-p">These passages will help you begin a regular rhythm of spending time with God while discovering Jesus&#x27; character and learning to follow Him. Read one passage each day using the Time With God rhythm. Take time to listen, respond, and put what you discover into practice. You can spend more than one day with a passage.</p></div><div class="groups"><div class="group"><h3 data-key="b3.1-h">Knowing Jesus</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b3.1.1">Jesus Invites Us to Follow</em><span>Luke 5:1–11</span></li><li><em style="font-style:normal" data-key="b3.1.2">Jesus Welcomes Sinners</em><span>Luke 5:27–32</span></li><li><em style="font-style:normal" data-key="b3.1.3">Jesus Forgives and Restores</em><span>Luke 7:36–50</span></li><li><em style="font-style:normal" data-key="b3.1.4">The Father Welcomes Us Home</em><span>Luke 15:11–24</span></li></ul></div><div class="group"><h3 data-key="b3.2-h">Learning to Abide</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b3.2.1">Listening to Jesus</em><span>Luke 10:38–42</span></li><li><em style="font-style:normal" data-key="b3.2.2">Learning to Pray</em><span>Matthew 6:5–15</span></li><li><em style="font-style:normal" data-key="b3.2.3">Trusting the Father&#x27;s Care</em><span>Matthew 6:25–34</span></li><li><em style="font-style:normal" data-key="b3.2.4">Abiding in Jesus&#x27; Love</em><span>John 15:1–17</span></li></ul></div><div class="group"><h3 data-key="b3.3-h">Following His Way</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b3.3.1">Hearing and Doing</em><span>Luke 6:43–49</span></li><li><em style="font-style:normal" data-key="b3.3.2">Loving Our Neighbor</em><span>Luke 10:25–37</span></li><li><em style="font-style:normal" data-key="b3.3.3">Serving Like Jesus</em><span>John 13:1–17</span></li><li><em style="font-style:normal" data-key="b3.3.4">Sharing What Jesus Has Done</em><span>Mark 5:1–20</span></li></ul></div><div class="group"><h3 data-key="b3.4-h">His Death and Resurrection</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b3.4.1">Jesus Gives His Life</em><span>Luke 23:32–49</span></li><li><em style="font-style:normal" data-key="b3.4.2">Jesus Is Risen</em><span>Luke 24:1–12</span></li></ul></div></div></div></section>
   <section class="paper"><div class="wrap"><div class="next"><small>Keep Going</small><span data-key="b4">After completing this set, choose another book of the Bible or scripture set to go through. You could begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer.</span></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/listening-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Listening Prayer</span><span class="tool-desc">Listen for where God may already be at work and how He is leading you to respond.</span></a></li><li><a class="tool-card" href="/viri/en/being-filled-with-the-holy-spirit"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Being Filled with the Holy Spirit</span><span class="tool-desc">Surrender control to Jesus and depend on the Holy Spirit, including through the practice of Spiritual Breathing.</span></a></li><li><a class="tool-card" href="/viri/en/rest-and-renewal"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Rest and Renewal</span><span class="tool-desc">Practice healthy rhythms of work and rest so you can remain rooted in Jesus and serve faithfully over time.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

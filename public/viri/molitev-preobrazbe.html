@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -173,9 +184,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Pogoste težave, ki jih obravnavamo</h2><p data-key="b4-p">Spodaj so pogoste težave, ki se lahko pokažejo med molitvijo. Ni treba iti skozi vse. Začnite s tem, kar je jasno, in osebi pomagajte, da se odzove Jezusu ter se loti ene težave naenkrat.</p></div><ul class="blist"><li data-key="b4.1">Osebi pomagajte, da se primerno odzove na to, kar postane jasno. Kjer je potrebno kesanje, ji pomagajte poimenovati, od česa se bo odvrnila in kako se bo obrnila k Bogu. Kjer je bolečina, ji dajte čas, da žaluje in prejme njegovo tolažbo. Spodbudite jo k osebnemu odzivu vere. Lahko sprejme njegovo odpuščanje, zaupa v Božji značaj, verjame njegovi resnici ali naredi konkreten korak poslušnosti.</li><li data-key="b4.2"><b>Neodpuščanje:</b> Osebi pomagajte poimenovati, kaj jo je prizadelo in kaj je bilo izgubljeno, poškodovano ali odvzeto. Dajte ji prostor, da prizna svojo žalost in jezo. Ko je pripravljena, jo povabite, naj odpusti, osebo in dolg prepusti Bogu ter se odpove maščevanju. Prosite Jezusa za tolažbo, modrost in zdrave meje (Matej 18,21–35; Efežanom 4,31–32).<ul><li>Odpuščanje ne pomeni, da zlo imenujemo dobro. Ne odpravi ustreznih posledic, samo po sebi ne obnovi zaupanja in ne zahteva takojšnje sprave.</li></ul></li><li data-key="b4.3"><b>Greh:</b> Osebi pomagajte iskreno poimenovati greh, ga priznati Bogu in se odločiti, da se od njega odvrne (1 Janez 1,9). Pomagajte ji sprejeti odpuščanje, ki ji ga je Jezus že pridobil, da ne ostane pod obsodbo (Rimljanom 8,1). Prosite Svetega Duha za moč, da bo lahko živela drugače. Kadar je primerno, skupaj poiščite praktičen korak. Lahko greh prizna drugemu človeku, povrne škodo, odstrani to, kar ji omogoča, da podleže skušnjavi, ali začne razvijati novo navado poslušnosti.</li><li data-key="b4.4"><b>Laži:</b> Osebi pomagajte prepoznati prepričanje, ki je v ozadju stiske, na primer: »Sam sem«, »Nič nisem vreden«, »Bogu ni mogoče zaupati« ali »Nikoli se ne bom spremenil«. Uporabite molitev za svobodo zgoraj, da ji pomagate zavrniti laž, sprejeti Božjo resnico in živeti po njej. Vsak vtis preverite v luči Svetega pisma (Janez 8,31–32.44).</li><li data-key="b4.5"><b>Malikovanje:</b> Osebi pomagajte opaziti, na kaj se zanaša namesto na Boga, ko išče varnost, nadzor, odobravanje, občutek lastne vrednosti, tolažbo, pobeg ali upanje. Povabite jo, naj to prizna in preda Jezusu. Razmislite, katere navade ali odločitve ohranjajo to odvisnost in kaj bi pomenilo zaupati Bogu na tem področju. Prosite Svetega Duha, naj na novo uredi njene želje in ji pokaže praktičen korak poslušnosti (Matej 6,24.33).</li><li data-key="b4.6"><b>Notranje zaobljube:</b> Osebi pomagajte prepoznati notranje obljube, s katerimi se je skušala zaščititi ali ohraniti nadzor, na primer: »Nikoli več ne bom nikomur zaupal« ali »Vedno moram imeti nadzor«. Ko se katera pokaže, si vzemite čas za bolečino ali strah, ki sta v ozadju. Pomagajte ji, da se zaobljubi odpove, to področje preda Jezusu in ga prosi za resnico ter za nov odziv zaupanja in poslušnosti. Razlikujte med takimi zaobljubami in modrimi mejami, ki osebo varujejo pred nadaljnjo škodo.</li><li data-key="b4.7"><b>Rane:</b> Osebi pomagajte prinesti bolečino pred Jezusa. Dajte ji čas, da izrazi žalost in prejme njegovo resnico, tolažbo in skrb (Psalm 147,3). Če se pokažejo povezane težave, kot so neodpuščanje, laž, zaobljuba ali grešni odzivi, jih obravnavajte z njenim dovoljenjem.<ul><li>Za ozdravljenje se ni treba vračati k določenemu spominu. Osebi ne nakazujte podrobnosti. Vtisov ne jemljite kot dokaz preteklih dogodkov in ji ne govorite, kaj je Jezus ob nekem preteklem dogodku delal ali govoril.</li></ul></li><li data-key="b4.8"><b>Duhovno zatiranje:</b> Kadar vas skrbi, da gre za duhovno zatiranje, osebi pomagajte, da se podredi Jezusu. Če jasno prepozna greh, vpletenost v okultno ali strinjanje s temo, ji pomagajte, da se odzove s kesanjem, odpuščanjem, odpovedjo in resnico. Uprite se sovražniku v Jezusovem imenu in prosite Svetega Duha, naj osebo napolni s svojo prisotnostjo, resnico in mirom ter jo okrepi (Jakob 4,7; Efežanom 6,10–18).<ul><li>Ne predpostavljajte, da je vsaka stiska demonska. Stiske, neželenih misli ali telesnih simptomov ne jemljite kot dokaz duhovnega zatiranja. Ne osredotočajte se na prepoznavanje duhov. V posebej intenzivnih ali zapletenih okoliščinah poiščite pomoč zrelih ljudi, ki jim zaupate.</li></ul></li></ul></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b5-h">Opombe</h2></div><ul class="blist"><li data-key="b5.1">To, da je oseba ranjena ali da se ji pojavi neželena misel, samo po sebi ni greh. Razlikujte med tem, kjer oseba potrebuje tolažbo in resnico, ter grešnim strinjanjem ali odzivi, ki jih sama prepozna in se odloči priznati.</li><li data-key="b5.2">Prepoznajte, kdaj je potrebna dodatna pomoč. Molitev preobrazbe je eden od načinov skrbi za ljudi. Pri zlorabi, hudi travmi, nevarnosti samopoškodovanja ali drugih zapletenih potrebah naj bo varnost na prvem mestu. Razširite krog podpore in vključite ustrezno strokovno pomoč.</li></ul></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/molitev-za-svobodo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev za svobodo</span><span class="tool-desc">Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/druzinska-miza"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
+        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Obrazec za stik"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

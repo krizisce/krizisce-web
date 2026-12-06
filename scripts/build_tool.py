@@ -7,16 +7,20 @@ Each language has a list of "blocks" (see BLOCKS below). Every text element gets
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
 import sys, json, re, html, pathlib, subprocess, math
 from dbs_lead import render as render_dbs_lead
+from resource_cards import TOOLS_BY_SLUG, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
+RELATED_TOOLS = json.loads((ROOT / "content/related-tools.json").read_text(encoding="utf-8"))
 esc = html.escape
 
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
+            related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
             download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
+            related="Next steps", connect="Connect with us", contact_form="Contact form",
             download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
             credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
 }
@@ -353,6 +357,30 @@ def b_hymnal(b, k):
 
 BLOCKS = dict(text=b_text, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
+def related_section(tool_id, lang):
+    slugs = RELATED_TOOLS.get(tool_id, [])
+    if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
+        raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
+    tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
+    if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
+        raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
+    u = UI[lang]
+    return f"""<section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">{esc(u['related'])}</h2>
+      {tool_cards(tools, lang)}
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
+        <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
+    </div>
+  </section>"""
+
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
@@ -440,7 +468,10 @@ def build(tool, lang):
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 {css}
 </style>
@@ -464,11 +495,7 @@ def build(tool, lang):
 
   {body}
 
-{print_section}  <section class="more">
-    <div class="wrap">
-      <a class="btn" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
-    </div>
-  </section>
+{print_section}  {related_section(tool["id"], lang)}
 </main>
 
 <footer>

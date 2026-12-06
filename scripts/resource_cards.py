@@ -1,0 +1,32 @@
+"""Read the resource catalogue and render cards for the index and tool pages."""
+import html
+import json
+from pathlib import Path
+
+
+CATALOGUE = Path(__file__).resolve().parent.parent / "content/tools.json"
+TOOLS = json.loads(CATALOGUE.read_text(encoding="utf-8"))["tools"]
+TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
+esc = html.escape
+
+
+def tool_card(tool, lang, *, soon="", featured=""):
+    title = tool.get(f"card_title_{lang}") or tool.get(f"title_{lang}") or tool["title_sl"]
+    url = tool.get(f"url_{lang}")
+    description = tool.get(f"card_{lang}") or tool.get("card_sl")
+    label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
+             f'{esc(title)}</span>')
+    if description:
+        label += f'<span class="tool-desc">{esc(description)}</span>'
+    if not url:
+        label += f'<span class="tool-status">{esc(soon)}</span>'
+    if featured:
+        label += f'<span class="tool-start">{esc(featured)}</span>'
+    if url:
+        return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
+    return f'<li><div class="tool-card soon">{label}</div></li>'
+
+
+def tool_cards(tools, lang, *, soon=""):
+    cards = "".join(tool_card(tool, lang, soon=soon) for tool in tools)
+    return f'<ul class="tool-cards" role="list">{cards}</ul>'

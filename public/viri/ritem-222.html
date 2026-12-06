@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -244,9 +255,19 @@ footer a{text-underline-offset:3px}
 <p data-key="b1.5.2">Poleg tega naj člani mikrocerkve še naprej živijo kot učenci, ki delajo učence, v svojem oikosu in skupnostih s skupnimi interesi. Še naprej sejejo semena Božjega kraljestva, zbirajo duhovno odprte ljudi okoli Božje besede v novih skupinah odkrivanja in drugim pomagajo enako živeti v njihovem oikosu. Zdrava mikrocerkev se ne ustavi pri sebi. Ko nastajajo novi učenci in se začenjajo nove skupine odkrivanja, lahko nastajajo nove duhovne družine in se množijo v novih mrežah odnosov.</p>
 <ul><li><a href="/viri/kaj-je-mikrocerkev">Kaj je mikrocerkev?</a></li><li><a href="/viri/nastajanje-in-mnozenje-mikrocerkva">Nastajanje in množenje mikrocerkva</a></li></ul></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/druzinska-miza"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/mestna-cerkev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mestna cerkev</span><span class="tool-desc">Zberite duhovne družine in mikrocerkve za slavljenje, zgodbe, molitev, spodbudo in skupno poslanstvo.</span></a></li><li><a class="tool-card" href="/viri/molitveni-sprehod"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni sprehod</span><span class="tool-desc">Med sprehodom prisluhnite, kje Bog že deluje, in v molitvi posredujte za ljudi in kraje.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
+        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Obrazec za stik"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

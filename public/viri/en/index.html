@@ -15,6 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/viri/index-movements.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/brand.js" defer></script>
@@ -157,27 +158,6 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .movement-tools{padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
-.tool-cards{
-  list-style:none;margin:0;padding:0;display:grid;gap:12px;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
-}
-.tool-cards li{display:grid;min-width:0}
-.tool-card{
-  --card-accent:var(--movement-color,var(--orange));
-  display:grid;align-content:start;gap:7px;min-height:100%;padding:16px 18px;
-  border:1px solid var(--rule);border-radius:12px;
-  background:#FFFBF4;text-decoration:none;transition:background-color .2s,border-color .2s;
-}
-a.tool-card:is(:hover,:focus-visible){
-  background:color-mix(in srgb,var(--card-accent) 15%,#FFFBF4);
-  border-color:var(--card-accent);
-}
-.tool-title{display:flex;align-items:baseline;gap:10px;font:700 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-.tool-title .kz-s{width:12px;color:var(--card-accent);transform:rotate(90deg)}
-.tool-desc{color:var(--ink-soft);font-size:15px;line-height:1.45}
-.tool-card.soon .tool-title{color:var(--ink-soft)}
-.tool-status{font:500 14px/1.4 var(--sans)}
-@media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 .contact{padding-block-end:clamp(64px,9vw,112px)}
 .contact .kz-break{min-block-size:37px}
@@ -292,7 +272,7 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
     </div>
   </div>
 </section>
-<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title"><div class="pathway-intro-copy"><h2 id="pathway-title">The Disciple-Making Pathway</h2><p>Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to &quot;come and see,&quot; challenged them to &quot;follow me,&quot; called them to &quot;repent and believe,&quot; formed them to become &quot;fishers of men,&quot; and sent them to &quot;go and bear fruit.&quot; In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God&#x27;s Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.</p></div><details class="pathway-tools" id="pathway-tools"><summary>Explore more<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/disciple-making-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Explore the Pathway</span><span class="tool-desc">Explore the five movements of the Disciple-Making Pathway and discern a faithful next step.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li><li><a class="tool-card" href="/viri/en/challenges"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Take your next step</span><span class="tool-desc">Find a disciple-making challenge you recognize and choose one practical step to try this week.</span></a></li></ul></div></details></section>
+<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title"><div class="pathway-intro-copy"><h2 id="pathway-title">The Disciple-Making Pathway</h2><p>Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to &quot;come and see,&quot; challenged them to &quot;follow me,&quot; called them to &quot;repent and believe,&quot; formed them to become &quot;fishers of men,&quot; and sent them to &quot;go and bear fruit.&quot; In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God&#x27;s Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.</p></div><details class="pathway-tools" id="pathway-tools"><summary>Explore more<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/who-we-are"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who We Are</span><span class="tool-desc">Get to know Križišče’s vision for Slovenia and what brings us together as a network of Jesus’ followers.</span></a></li><li><a class="tool-card" href="/viri/en/disciple-making-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Explore the Pathway</span><span class="tool-desc">Explore the five movements of the Disciple-Making Pathway and discern a faithful next step.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li></ul></div></details></section>
 <section class="start-help" id="starting-help" aria-labelledby="start-help-title">
   <div class="wrap">
     <h2 id="start-help-title">Need help finding where to start?</h2>
@@ -314,6 +294,7 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
       <label for="tool-search">Search resources</label>
       <input id="tool-search" class="tool-search" type="search" placeholder="E.g. prayer" aria-controls="tool-search-results">
     </div>
+    <template id="challenge-search-card"><li><a class="tool-card" href="/viri/en/challenges"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Take your next step</span><span class="tool-desc">Find a disciple-making challenge you recognize and choose one practical step to try this week.</span></a></li></template>
     <div id="tool-search-results">
       <p class="search-status none" role="status" data-empty="No resources found."></p>
       <ul class="search-results tool-cards" role="list"></ul>

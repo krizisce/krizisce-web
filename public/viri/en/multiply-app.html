@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -175,9 +186,19 @@ footer a{text-underline-offset:3px}
   <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b1-h">How Multiply can help</h2></div><div class="screenshot-grid"><figure><img src="/assets/multiply/oikos.jpg" alt="The add-a-person form open in the My Oikos screen." width="390" height="700" loading="lazy"><figcaption data-key="b1.1"><b>Keep people in mind</b> Add friends, neighbours, or coworkers to your oikos, the people you regularly spend time with. A name is enough to get started.</figcaption></figure><figure><img src="/assets/multiply/prayer.jpg" alt="The prayer request form with options to choose a person and when to pray." width="390" height="700" loading="lazy"><figcaption data-key="b1.2"><b>Pray for people regularly</b> Write down a specific prayer request, connect it to someone, and choose when you’ll pray for it.</figcaption></figure><figure><img src="/assets/multiply/moment.jpg" alt="The moment form open with the prompt ‘What happened?’" width="390" height="700" loading="lazy"><figcaption data-key="b1.3"><b>Record what you notice</b> Save a conversation, an answer to prayer, or a moment when you noticed God at work. You can revisit it in History.</figcaption></figure></div></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b2-h">Start with one person</h2></div><p data-key="b2.1">Think of someone you already see regularly. Add them to your oikos, write down one thing you’d like to pray for, and check in with them this week.</p></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/oikos-map"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li><li><a class="tool-card" href="/viri/en/prayer-calendar"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Calendar</span><span class="tool-desc">Use a monthly calendar to pray consistently and intentionally for people in your oikos.</span></a></li><li><a class="tool-card" href="/viri/en/vision"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vision</span><span class="tool-desc">Prayerfully describe what you long to see God do around you and identify a faithful next step.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

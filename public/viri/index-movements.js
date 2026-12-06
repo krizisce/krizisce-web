@@ -43,7 +43,10 @@
 
   if (search) {
     const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-    const tools = Array.from(document.querySelectorAll('.tool-card'), card => ({
+    const cards = [...document.querySelectorAll('.tool-card')];
+    const challenge = document.getElementById('challenge-search-card')?.content.querySelector('.tool-card');
+    if (challenge) cards.push(challenge);
+    const tools = cards.map(card => ({
       item: card.parentElement,
       text: normalize(Array.from(card.querySelectorAll('.tool-title, .tool-desc'), part => part.textContent).join(' ')),
     }));

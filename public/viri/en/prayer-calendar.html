@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -171,9 +182,19 @@ footer a{text-underline-offset:3px}
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Five steps</span><h2 data-key="b2-h">For every day <em>of the month.</em></h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Make a list</h3><p data-key="b2.1">Use the numbered list in the PDF, or take a sheet of paper and write the numbers 1–30 in a column.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Write down names</h3><p data-key="b2.2">Take a few moments to think and pray. Next to each number, write the name of a friend, family member, coworker, or neighbor. You can begin with the names on your Oikos Map, but you can also include some people who already follow Jesus. It may be difficult to reach 30 names, but write down as many as you can.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Contact the person</h3><p data-key="b2.3">Look at the day of the month and find the number on your list that matches today&#x27;s date. Take a few minutes to contact the person next to that number. You can call or send a message and say something like:</p><p class="quote" data-key="b2.3q">&quot;Hey, you&#x27;re on my prayer calendar today, which means I&#x27;m praying specifically for you. How can I pray for you or your family?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Pray right away</h3><p data-key="b2.4">Pray immediately for the request and let the person hear or read the prayer—either pray out loud on the phone or type a short prayer and send it as a message. Keep your prayer short, specific, and faith-filled. Sharing the prayer encourages your friend, models how we pray, and helps you notice and give God glory for how He responds when you follow up later.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Repeat daily</h3><p data-key="b2.5">The next day, repeat the process with the next name on your list. If someone consistently does not respond or prefers not to receive these messages, replace that name with someone else.</p></li></ol></div></section>
   <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Notes</span><h2 data-key="b3-h">A few <em>more thoughts.</em></h2></div><ul class="blist"><li data-key="b3.1">Write a quick note about the request so you can follow up later.</li><li data-key="b3.2">If someone is spiritually open, be ready to take the next step: share a story, pray together, help that person connect with Jesus, or, when the time is right, help gather others to discover Jesus through Discovery Bible Study.</li><li data-key="b3.3">If you miss a day, do not quit—continue with the name for today&#x27;s date.</li></ul></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/oikos-map"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li><li><a class="tool-card" href="/viri/en/multiply-app"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Multiply App</span><span class="tool-desc">Pray for people around you and record where you notice God at work in everyday relationships.</span></a></li><li><a class="tool-card" href="/viri/en/prayer-walking"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Walking</span><span class="tool-desc">As you walk, listen for where God is already at work and intercede for people and places.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

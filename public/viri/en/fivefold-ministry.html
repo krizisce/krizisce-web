@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -173,9 +184,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">The Five Voices</h2><p data-key="b3-p">A helpful way to remember these five voices is to use the fingers of your hand:</p></div><ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolic <small>The thumb</small></h3><div><p data-key="b3.1">Opens new ground, builds simple pathways, and helps communities pursue multiplication.</p><p class="finger" data-key="b3.1f">Like the thumb, it supports and works with all the others.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Prophetic <small>The index finger</small></h3><div><p data-key="b3.2">Helps people hear God, stay aligned with His heart, and respond to His direction.</p><p class="finger" data-key="b3.2f">Like the index finger, it points and brings alignment.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistic <small>The middle finger</small></h3><div><p data-key="b3.3">Builds bridges, shares the gospel naturally, and helps new people move toward Jesus.</p><p class="finger" data-key="b3.3f">Like the middle finger, it reaches farthest.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Shepherding <small>The ring finger</small></h3><div><p data-key="b3.4">Builds belonging, care, and safety within a Spiritual Family.</p><p class="finger" data-key="b3.4f">Like the ring finger, it reflects covenant care and committed relationships.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Teaching <small>The little finger</small></h3><div><p data-key="b3.5">Grounds the community in Scripture, clarifies truth, and strengthens healthy foundations.</p><p class="finger" data-key="b3.5f">Like the little finger helping clear the ear, the teaching voice helps bring understanding and clarity.</p></div></li></ol></div></section>
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Reflect</span><h2 data-key="b4-h">Discerning Your <em>Contribution</em></h2><p data-key="b4-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p></div><ol class="qs"><li data-key="b4.1">What burden do you tend to notice first?</li><li data-key="b4.2">What has God put on your heart that you cannot ignore?</li><li data-key="b4.3">Where has God consistently used you to bless others and bear fruit?</li><li data-key="b4.4">What do trusted followers of Jesus affirm in you?</li><li data-key="b4.5">What ministry work are you willing to keep doing, even when costly?</li></ol><div class="next"><small>Your next step</small><span data-key="b4-next">Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</span></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/healthy-teams"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Healthy Teams</span><span class="tool-desc">Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li><li><a class="tool-card" href="/viri/en/city-church"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>City Church</span><span class="tool-desc">Bring Spiritual Families and microchurches together for worship, stories, prayer, encouragement, and shared mission.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

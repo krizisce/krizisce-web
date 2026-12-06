@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -172,9 +183,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Sabbath</span><h2 data-key="b3-h">Design <em>Your Sabbath</em></h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b3.1-h">Choose the Time</h3><p data-key="b3.1">What day or regular period can you consistently protect? Consider your work, family, ministry, and season of life. The exact rhythm may vary, but choose something you can practice rather than only intend.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b3.2-h">Prepare to Stop</h3><p data-key="b3.2">What needs to be completed beforehand so you can actually rest? Who needs to know when you will be unavailable? What boundaries around work, messages, devices, chores, or ministry will help you stop?</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b3.3-h">Cease</h3><p data-key="b3.3">What feels like work to you? Notice not only tasks, but the drive to accomplish, solve, control, or remain available. Sabbath is an opportunity to put these things down and remember that you are loved by God apart from what you produce.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b3.4-h">Rest and Delight</h3><p data-key="b3.4">What helps you become present to God, others, and the life He has given you? Consider worship, Scripture, prayer, sleep, unhurried meals, nature, play, creativity, hobbies, family, or friends. Sabbath is not simply doing nothing; it makes room to receive and enjoy God&#x27;s good gifts.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b3.5-h">Return</h3><p data-key="b3.5">As the Sabbath ends, thank God for what you received and return to your responsibilities without immediately trying to recover everything you did not accomplish. Notice whether anything about your pace, priorities, or boundaries needs to change in the coming week.</p></li></ol></div></section>
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>A Whole-Person Check-In</span><h2 data-key="b4-h">How are <em>you?</em></h2><p data-key="b4-p">Rest is one part of healthy leadership. From time to time—especially in Mentor Coaching—slow down and notice what is happening across your life:</p></div><ol class="qs"><li data-key="b4.1">How is my life with Jesus right now?</li><li data-key="b4.2">How are my closest relationships? Is anyone receiving only what is left of me?</li><li data-key="b4.3">What emotions have been most present lately?</li><li data-key="b4.4">What is my body telling me through sleep, energy, tension, illness, or exhaustion?</li><li data-key="b4.5">What responsibilities or pressures am I carrying that need to be shared, adjusted, or released?</li><li data-key="b4.6">What rhythm of rest, care, or support would help me respond faithfully?</li></ol><div class="next"><small>Finally</small><span data-key="b4-next">Do not wait for burnout before making a change. Sometimes faithfulness means persevering; sometimes it means slowing down, resting, receiving help, sharing responsibility, or saying no so that you can remain healthy and faithful over time.</span></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li><li><a class="tool-card" href="/viri/en/healthy-teams"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Healthy Teams</span><span class="tool-desc">Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

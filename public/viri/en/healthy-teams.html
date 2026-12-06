@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -177,9 +188,19 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b8-h">Decide, Act, and Learn</h2></div><p data-key="b8.1">Once the right voices have been heard, make the outcome clear: What did we decide? Who owns the next step? Who needs to know? Record significant decisions so the team can follow through and learn from them.</p><p data-key="b8.2">For smaller decisions, take a faithful step, learn, and adjust. When consequences are significant or difficult to reverse, slow down, seek wider counsel, and make responsibility clear.</p><p data-key="b8.3">Teams will not agree on every preference or method. Listen humbly, distinguish biblical convictions and shared DNA from personal preference, and address significant disagreement through reconciliation and, when needed, appropriate outside help.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b9-h">Periodically ask:</h2></div><ul class="blist"><li data-key="b9.1">Are we clear about our purpose and responsibilities?</li><li data-key="b9.2">Are we enjoying one another and making room for celebration and fun?</li><li data-key="b9.3">Are responsibilities being shared and new leaders trusted?</li><li data-key="b9.4">Are all voices being heard?</li><li data-key="b9.5">Do people know what they are free to decide?</li><li data-key="b9.6">Are we learning and adjusting together?</li><li data-key="b9.7">Is the way we work helping people remain healthy, share responsibility, and multiply disciples?</li></ul></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/fivefold-ministry"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Fivefold Ministry</span><span class="tool-desc">Recognize different gifts in your team and build a balanced approach to leadership and mission.</span></a></li><li><a class="tool-card" href="/viri/en/gatherings"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Gatherings</span><span class="tool-desc">Create a regional space for community, prayer, Scripture, service, and experiencing God’s Kingdom.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -170,9 +181,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Molitveni <em>sprehod</em></h2><p data-key="b1-p">Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Molite za osebno zaščito</h3><p data-key="b1.1">Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Stopite vmes</h3><p data-key="b1.2">Zavestno se odločite posredovati za kraj in njegove ljudi. Molite z duhovno oblastjo, ki jo Jezus daje svojemu ljudstvu.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Poslušajte / vprašajte</h3><p data-key="b1.3">Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b1.4-h">Odstranjujte plevel</h3><p data-key="b1.4">Prosite Boga, naj vam pokaže, kaj bi lahko v tem kraju oviralo duhovno življenje: strah, razdeljenost, krivica, čaščenje lažnih bogov ali zatiranje. Če vas Duh vodi, molite z Jezusovo oblastjo, naj tema izgubi vpliv, resnica in mir pa rasteta.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b1.5-h">Sadite</h3><p data-key="b1.5">Med hojo blagoslavljajte, izrekajte mir in gradite kulturo Božjega kraljestva. Zavestno molite za:</p><ul><li data-key="b1.5.1">Ljudi: molite po imenu za določene ljudi, ki jih vidite ali vas Bog spomni nanje</li><li data-key="b1.5.2">Kraje: domove, šole, delovna mesta, skupnosti ljudi s skupnimi interesi in soseske</li><li data-key="b1.5.3">Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo</li></ul></li></ol></div></section>
   <section><div class="wrap"><div class="next"><small>Primer molitve za osebno zaščito</small><span data-key="b2">Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen.</span></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/duhovniska-molitev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Duhovniška molitev</span><span class="tool-desc">V molitvi posredujte za ljudi in kraje, upirajte se temi in blagoslavljajte to, kar odseva Božje kraljestvo.</span></a></li><li><a class="tool-card" href="/viri/post"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Post</span><span class="tool-desc">S postom se učite zanašati na Boga, prisluhniti, kje že deluje, in v molitvi posredovati za ljudi in kraje.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
+        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Obrazec za stik"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

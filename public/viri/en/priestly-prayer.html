@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -172,9 +183,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="next"><small>Keep It Centered on Jesus</small><span data-key="b3">Priestly Prayer is a framework, not a formula. All authority belongs to Jesus; the Holy Spirit leads, and Scripture is our guide. Pray boldly without becoming presumptuous, resist darkness without becoming fascinated by it, bless freely, trust God with the outcome, and remain ready to join Him through whatever practical obedience He gives.</span></div></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Priestly <em>Prayer</em></h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b4.1-h">Declare Your Identity</h3><p data-key="b4.1">Begin with Jesus, not the problem. Remember that you belong to the Father through Jesus, are a member of His royal priesthood, and pray under Jesus&#x27; authority. Ask the Holy Spirit to fill and lead you (1 Peter 2:9; Romans 8:15–17).</p><ul><li data-key="b4.1.1">The authority we exercise is delegated, not our own; we pray with assurance because of who Jesus is and what He has given us.</li></ul></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b4.2-h">Apply the Sacrifice</h3><p data-key="b4.2">Bring the person, household, place, or situation before God and stand on the finished work of Jesus. Thank God that Jesus&#x27; sacrifice is sufficient and His victory over sin, death, and darkness is complete (Hebrews 10:10–14; Colossians 2:13–15).</p><ul><li data-key="b4.2.1">Ask for mercy and cleansing wherever sin and its effects have brought brokenness, and ask God to remove anything that gives darkness room to work. Pray for repentance, reconciliation, freedom, and life to take root.</li><li data-key="b4.2.2">We do not assume that this brings personal forgiveness or salvation to another person apart from that person&#x27;s own response of repentance and faith.</li></ul></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b4.3-h">Bind the Enemy</h3><p data-key="b4.3">Remember that our battle is not against people (Ephesians 6:12). Listen for where darkness may be opposing God&#x27;s purposes, then in Jesus&#x27; name resist its influence and ask for its hold to be broken. This may include patterns such as fear, deception, accusation, division, injustice, bondage, or oppression.</p><ul><li data-key="b4.3.1">Do not assume that every problem is caused by a particular spirit or become preoccupied with identifying spiritual forces. Hold what you sense humbly and weigh it against Scripture.</li></ul></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b4.4-h">Bless</h3><p data-key="b4.4">Do not stop with what you want removed. Ask the Holy Spirit what reflects God&#x27;s Kingdom in its place, then pray that blessing over the people or place—peace where there is conflict, truth where there is deception, love where there is hatred, unity where there is division, freedom where there is bondage, healing where there is brokenness, courage where there is fear, and repentance and faith where people are far from God.</p><ul><li data-key="b4.4.1">Listen for how God may already be at work and how He is inviting you to join Him, then respond in obedience.</li></ul></li></ol></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/prayer-walking"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Walking</span><span class="tool-desc">As you walk, listen for where God is already at work and intercede for people and places.</span></a></li><li><a class="tool-card" href="/viri/en/prayer-times"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Times</span><span class="tool-desc">Seek God with leaders and Spiritual Families, listen to the Spirit, intercede, and remain dependent on Him.</span></a></li><li><a class="tool-card" href="/viri/en/vision"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vision</span><span class="tool-desc">Prayerfully describe what you long to see God do around you and identify a faithful next step.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -171,9 +182,19 @@ footer a{text-underline-offset:3px}
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Pet korakov</span><h2 data-key="b2-h">Za vsak dan <em>v mesecu.</em></h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Sestavite seznam</h3><p data-key="b2.1">Uporabite oštevilčeni seznam v PDF-ju ali na list papirja v stolpec zapišite številke od 1 do 30.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Zapišite imena</h3><p data-key="b2.2">Vzemite si nekaj trenutkov za razmislek in molitev. Ob vsaki številki napišite ime prijatelja, družinskega člana, sodelavca ali soseda. Začnete lahko z imeni na svojem zemljevidu oikos, vključite pa lahko tudi ljudi, ki že sledijo Jezusu. Morda boste težko našli 30 imen, vendar jih zapišite čim več.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Stopite v stik</h3><p data-key="b2.3">Poglejte, kateri dan v mesecu je, in na seznamu poiščite številko, ki ustreza današnjemu datumu. Vzemite si nekaj minut in stopite v stik z osebo ob tej številki. Lahko jo pokličete ali ji pošljete sporočilo, na primer:</p><p class="quote" data-key="b2.3q">»Živjo, danes si na mojem molitvenem koledarju, kar pomeni, da molim posebej zate. Kako lahko molim zate ali za tvojo družino?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Molite takoj</h3><p data-key="b2.4">Takoj molite za to, za kar vas je oseba prosila, in ji omogočite, da molitev sliši ali prebere – molite na glas po telefonu ali napišite kratko molitev in jo pošljite kot sporočilo. Molitev naj bo kratka, konkretna in polna vere. Deljenje molitve spodbuja prijatelja, kaže, kako molimo, ter vam pomaga opaziti Božji odgovor in mu dati slavo, ko se pozneje znova oglasite.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Ponovite vsak dan</h3><p data-key="b2.5">Naslednji dan ponovite postopek z naslednjim imenom na seznamu. Če se kdo vztrajno ne odziva ali teh sporočil ne želi prejemati, ga zamenjajte z nekom drugim.</p></li></ol></div></section>
   <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Opombe</span><h2 data-key="b3-h">Še <em>nekaj misli.</em></h2></div><ul class="blist"><li data-key="b3.1">Na kratko zapišite prošnjo, da jo boste lahko pozneje znova omenili.</li><li data-key="b3.2">Če je nekdo duhovno odprt, bodite pripravljeni narediti naslednji korak: deliti zgodbo, skupaj moliti, mu pomagati povezati se z Jezusom ali, ko je čas pravi, pomagati zbrati druge za odkrivanje Jezusa skozi Odkrivanje Svetega pisma.</li><li data-key="b3.3">Če en dan izpustite, ne odnehajte – nadaljujte z imenom za današnji datum.</li></ul></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/zemljevid-oikos"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zemljevid oikos</span><span class="tool-desc">Prepoznajte ljudi in okolja odnosov, kamor vas je Bog že postavil ali poslal.</span></a></li><li><a class="tool-card" href="/viri/multiply-app"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Aplikacija Multiply</span><span class="tool-desc">Molite za ljudi okoli sebe in zabeležite, kako Bog deluje v vsakdanjih odnosih.</span></a></li><li><a class="tool-card" href="/viri/molitveni-sprehod"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni sprehod</span><span class="tool-desc">Med sprehodom prisluhnite, kje Bog že deluje, in v molitvi posredujte za ljudi in kraje.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
+        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Obrazec za stik"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

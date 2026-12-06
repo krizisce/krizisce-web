@@ -549,6 +549,18 @@
    "url_en": "/viri/en/covenant-of-partnership"
   },
   {
+   "slug_sl": "kdo-smo",
+   "title_sl": "Kdo smo",
+   "title_en": "Who We Are",
+   "card_sl": "Spoznajte vizijo Križišča za Slovenijo in kaj nas povezuje kot mrežo Jezusovih učencev.",
+   "card_en": "Get to know Križišče’s vision for Slovenia and what brings us together as a network of Jesus’ followers.",
+   "movement": null,
+   "ring": null,
+   "kind": null,
+   "url_sl": "/viri/kdo-smo",
+   "url_en": "/viri/en/who-we-are"
+  },
+  {
    "slug_sl": "pot-delanja-ucencev",
    "card_title_sl": "Raziščite pot",
    "card_title_en": "Explore the Pathway",

@@ -4,11 +4,9 @@ Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
 import json, math, html, pathlib
 import xml.etree.ElementTree as ET
+from resource_cards import TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = json.load(open(ROOT / "content/tools.json", encoding="utf-8"))
-TOOLS = DATA["tools"]
-TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
 esc = html.escape
 
@@ -132,7 +130,7 @@ SL = dict(
         leaders="Ekipe si delijo voditeljstvo, se medsebojno spodbujajo in se povezujejo za molitev in skupno poslanstvo.",
     ),
     rg=dict(serve="Služimo", steward="Oskrbujmo", collaborate="Sodelujmo"),
-    title_key="title_sl", file_key="file_sl", only_confirmed=False, url_key="url_sl")
+    file_key="file_sl", only_confirmed=False, url_key="url_sl")
 EN = dict(
     lang="en", locale="en_US", base="/viri/en/", other="/viri/", title="Resources | Križišče",
     desc="Practical resources for your next step on the Disciple-Making Pathway.",
@@ -172,9 +170,9 @@ EN = dict(
         leaders="Teams share leadership, encourage one another, and come together for prayer and shared mission.",
     ),
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
-    title_key="title_en", file_key="file_en", only_confirmed=True, url_key="url_en")
+    file_key="file_en", only_confirmed=True, url_key="url_en")
 
-START = ["pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
+START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 def groups(L):
     def available(tool):
         return not L["only_confirmed"] or tool.get(L["url_key"]) or tool.get(L["file_key"])
@@ -192,21 +190,6 @@ def groups(L):
     g.append(("leaders", L["leaders"], leadership))
     return g
 
-def tool_card(t, L, featured=False):
-    title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
-    url = t.get(L["url_key"])
-    description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
-    label = f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
-    if description:
-        label += f'<span class="tool-desc">{esc(description)}</span>'
-    if not url:
-        label += f'<span class="tool-status">{esc(L["soon"])}</span>'
-    if featured:
-        label += f'<span class="tool-start">{esc(L["tool_start"])}</span>'
-    if url:
-        return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
-    return f'<li><div class="tool-card soon">{label}</div></li>'
-
 PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
         '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
 ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
@@ -214,16 +197,13 @@ ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
 ARROW = ('<svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true">'
          f'<path class="arrow-fill" d="{ARROW_PATH}"/><path class="arrow-edge" d="{ARROW_PATH}"/></svg>')
 
-def tool_cards(tools, L):
-    return '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(tool, L) for tool in tools)
-
 def movement_section(gid, name, tools, L):
     title = esc(name)
     arrow = ARROW if gid in MOVES else ""
     heading_content = f'{arrow}<span class="movement-label">{title}</span>'
     description = esc(L["movement_desc"][gid])
     if tools:
-        featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L, featured=True)}</ul>'
+        featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L["lang"], soon=L["soon"], featured=L["tool_start"])}</ul>'
     else:
         featured = f'<p class="movement-feature none">{esc(L["empty"])}</p>'
     more = ""
@@ -233,7 +213,7 @@ def movement_section(gid, name, tools, L):
                    f'aria-controls="{gid}-tools" aria-expanded="false" disabled>{heading_content}</button>')
         more = (f'\n  <details class="movement-more" id="{gid}-tools">'
                 f'<summary aria-label="{more_label}">{PLUS}</summary>'
-                f'<div class="movement-tools">{tool_cards(tools[1:], L)}</div></details>')
+                f'<div class="movement-tools">{tool_cards(tools[1:], L["lang"], soon=L["soon"])}</div></details>')
     else:
         heading = f'<span class="movement-heading">{heading_content}</span>'
     return f"""<section class="movement" id="{gid}" aria-labelledby="{gid}-title">
@@ -253,7 +233,7 @@ def sections(L):
     movements = []
     for gid, name, tools in groups(L):
         if gid == "start":
-            body = tool_cards(tools, L) if tools else f'<p class="none">{esc(L["empty"])}</p>'
+            body = tool_cards(tools, L["lang"], soon=L["soon"]) if tools else f'<p class="none">{esc(L["empty"])}</p>'
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
                      f'<p>{esc(handbook_intro[0])}</p></div>'
@@ -294,6 +274,7 @@ def starting_help(L):
       <label for="tool-search">{esc(L['search_tools'])}</label>
       <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
     </div>
+    <template id="challenge-search-card">{tool_card(challenges, L["lang"])}</template>
     <div id="tool-search-results">
       <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
       <ul class="search-results tool-cards" role="list"></ul>
@@ -459,27 +440,6 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .movement-tools{padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
-.tool-cards{
-  list-style:none;margin:0;padding:0;display:grid;gap:12px;
-  grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
-}
-.tool-cards li{display:grid;min-width:0}
-.tool-card{
-  --card-accent:var(--movement-color,var(--orange));
-  display:grid;align-content:start;gap:7px;min-height:100%;padding:16px 18px;
-  border:1px solid var(--rule);border-radius:12px;
-  background:#FFFBF4;text-decoration:none;transition:background-color .2s,border-color .2s;
-}
-a.tool-card:is(:hover,:focus-visible){
-  background:color-mix(in srgb,var(--card-accent) 15%,#FFFBF4);
-  border-color:var(--card-accent);
-}
-.tool-title{display:flex;align-items:baseline;gap:10px;font:700 clamp(17px,1.7vw,20px)/1.3 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere}
-.tool-title .kz-s{width:12px;color:var(--card-accent);transform:rotate(90deg)}
-.tool-desc{color:var(--ink-soft);font-size:15px;line-height:1.45}
-.tool-card.soon .tool-title{color:var(--ink-soft)}
-.tool-status{font:500 14px/1.4 var(--sans)}
-@media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 .contact{padding-block-end:clamp(64px,9vw,112px)}
 .contact .kz-break{min-block-size:37px}
@@ -518,6 +478,7 @@ def page(L):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/viri/index-movements.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/brand.js" defer></script>

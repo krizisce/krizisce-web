@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -170,9 +181,19 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Prayer <em>Walking</em></h2><p data-key="b1-p">Prayer walking brings prayer into the actual places where we want to see God&#x27;s Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Pray for Personal Covering</h3><p data-key="b1.1">Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Stand in the Gap</h3><p data-key="b1.2">Choose to intercede intentionally for a place and its people. Pray with the spiritual authority Jesus gives His people.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Listen / Ask</h3><p data-key="b1.3">Pay attention to what is happening around you. Ask, &quot;Lord, what are You already doing here, and how should I pray or engage?&quot; Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, &quot;Today I am praying for our neighborhood and the people here. How can I pray for you?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b1.4-h">Weed</h3><p data-key="b1.4">Ask God to show you what may be hindering spiritual life in this place: fear, division, injustice, false worship, or oppression. If the Spirit leads, pray with Jesus&#x27; authority for darkness to lose influence and for truth and peace to grow.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b1.5-h">Plant</h3><p data-key="b1.5">Bless, speak peace, and build Kingdom culture as you walk. Pray intentionally for:</p><ul><li data-key="b1.5.1">People: pray for specific people by name, whether you see them or God brings them to mind</li><li data-key="b1.5.2">Places: homes, schools, workplaces, affinities, and neighborhoods</li><li data-key="b1.5.3">Peace: ask for God&#x27;s presence, peace, and blessing to be experienced and multiplied</li></ul></li></ol></div></section>
   <section><div class="wrap"><div class="next"><small>Sample Personal Covering Prayer</small><span data-key="b2">Father, cover me in Jesus&#x27; name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen.</span></div></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/listening-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Listening Prayer</span><span class="tool-desc">Listen for where God may already be at work and how He is leading you to respond.</span></a></li><li><a class="tool-card" href="/viri/en/priestly-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Priestly Prayer</span><span class="tool-desc">Intercede for people and places, resist darkness, and bless what reflects God’s Kingdom.</span></a></li><li><a class="tool-card" href="/viri/en/fasting"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Fasting</span><span class="tool-desc">Use fasting to depend on God, listen for where He is already at work, and intercede for people and places.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

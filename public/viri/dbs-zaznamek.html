@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -200,9 +211,19 @@ footer a{text-underline-offset:3px}
 
   <div class="wrap"><nav class="dbs-nav" aria-label="Potek srečanja"><a href="#b1-stage-1" data-key="b1-nav-1">Pogled nazaj</a><a href="#b1-stage-2" data-key="b1-nav-2">Pogled navzgor</a><a href="#b1-stage-3" data-key="b1-nav-3">Pogled naprej</a><a href="#b1-passages" data-key="b1-nav-4">Svetopisemski odlomki</a><a href="/viri/odkrivanje-svetega-pisma" data-key="b1-related">Odprite celoten vodnik</a></nav></div><section class="dbs-stage" id="b1-stage-1"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-1-title"><span aria-hidden="true">1</span>Pogled nazaj</h2><ol class="dbs-prompts"><li data-key="b1-stage-1-prompt-1">Za kaj si hvaležen/-na ta teden?</li><li data-key="b1-stage-1-prompt-2">S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?</li><li data-key="b1-stage-1-prompt-3">Na kakšen način si ta teden doživel/-a Boga?</li><li data-key="b1-stage-1-prompt-4">Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?</li><li data-key="b1-stage-1-prompt-5">Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?</li></ol></div></div></section><section class="dbs-stage" id="b1-stage-2"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-2-title"><span aria-hidden="true">2</span>Pogled navzgor</h2><ol class="dbs-prompts"><li data-key="b1-stage-2-prompt-1">Kdo bo na glas prebral naslednji odlomek?</li><li data-key="b1-stage-2-prompt-2">Kdo ga bo prebral še enkrat?</li><li data-key="b1-stage-2-prompt-3">Kdo bo odlomek obnovil s svojimi besedami?</li><li data-key="b1-stage-2-prompt-4">Kaj nas ta odlomek uči o Bogu?</li><li data-key="b1-stage-2-prompt-5">Kaj nas ta odlomek uči o ljudeh?</li><li data-key="b1-stage-2-prompt-6">Kaj ti je v odlomku še posebej izstopalo?</li></ol></div></div></section><section class="dbs-stage" id="b1-stage-3"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-3-title"><span aria-hidden="true">3</span>Pogled naprej</h2><ol class="dbs-prompts"><li data-key="b1-stage-3-prompt-1">Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.</li><li data-key="b1-stage-3-prompt-2">S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?</li><li data-key="b1-stage-3-prompt-3">Kdaj se spet dobimo?</li></ol></div></div></section><section><div class="wrap"><div class="head"><h2 data-key="b1-tips-h">Nasveti za pogovor:</h2></div><ul class="blist"><li data-key="b1-tips.1">Ostanite pri tem svetopisemskem odlomku.</li><li data-key="b1-tips.2">Dovolite različne poglede, ki izhajajo iz besedila.</li><li data-key="b1-tips.3">Vprašanja prinesite pred Jezusa.</li></ul></div></section><div id="b1-passages" class="dbs-passages"><section><div class="wrap"><div class="head"><h2 data-key="b1-sets-h">Svetopisemski odlomki</h2></div><div class="groups"><div class="group"><h3 data-key="b1-sets.1-h">Življenjska načela</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b1-sets.1.1">Spor</em><span>Matej 5,21–26</span></li><li><em style="font-style:normal" data-key="b1-sets.1.2">Prioritete</em><span>Matej 6,19–24</span></li><li><em style="font-style:normal" data-key="b1-sets.1.3">Zaskrbljenost</em><span>Matej 6,25–34</span></li><li><em style="font-style:normal" data-key="b1-sets.1.4">Modrost</em><span>Matej 7,24–27</span></li><li><em style="font-style:normal" data-key="b1-sets.1.5">Sejanje</em><span>Matej 13,1–9</span></li><li><em style="font-style:normal" data-key="b1-sets.1.6">Besede</em><span>Matej 15,1–20</span></li><li><em style="font-style:normal" data-key="b1-sets.1.7">Odpuščanje</em><span>Matej 18,21–35</span></li><li><em style="font-style:normal" data-key="b1-sets.1.8">Kako živeti</em><span>Matej 22,34–40</span></li><li><em style="font-style:normal" data-key="b1-sets.1.9">Vlaganje</em><span>Matej 25,14–30</span></li><li><em style="font-style:normal" data-key="b1-sets.1.10">Služenje</em><span>Matej 25,31–46</span></li><li><em style="font-style:normal" data-key="b1-sets.1.11">Ponižnost</em><span>Marko 9,33–37</span></li><li><em style="font-style:normal" data-key="b1-sets.1.12">Predanost</em><span>Marko 10,17–27</span></li><li><em style="font-style:normal" data-key="b1-sets.1.13">Radodarnost</em><span>Marko 12,41–44</span></li><li><em style="font-style:normal" data-key="b1-sets.1.14">Sovražniki</em><span>Luka 6,27–36</span></li><li><em style="font-style:normal" data-key="b1-sets.1.15">Obsojanje drugih</em><span>Luka 6,37–42</span></li><li><em style="font-style:normal" data-key="b1-sets.1.16">Usmiljenje</em><span>Luka 7,36–50</span></li><li><em style="font-style:normal" data-key="b1-sets.1.17">Ljubezen do drugih</em><span>Luka 10,25–37</span></li><li><em style="font-style:normal" data-key="b1-sets.1.18">Božja ljubezen</em><span>Luka 15,11–32</span></li><li><em style="font-style:normal" data-key="b1-sets.1.19">Hvaležnost</em><span>Luka 17,11–19</span></li><li><em style="font-style:normal" data-key="b1-sets.1.20">Napuh</em><span>Luka 18,9–14</span></li><li><em style="font-style:normal" data-key="b1-sets.1.21">Večno življenje</em><span>Janez 3,16–21</span></li><li><em style="font-style:normal" data-key="b1-sets.1.22">Pot</em><span>Janez 14,1–14</span></li></ul></div><div class="group"><h3 data-key="b1-sets.2-h">Od Geneze do Jezusa</h3><ul style="list-style:none;margin:0;padding:0"><li><em style="font-style:normal" data-key="b1-sets.2.1">Stvarjenje</em><span>1 Mojzes 1,1–2,3</span></li><li><em style="font-style:normal" data-key="b1-sets.2.2">Padec</em><span>1 Mojzes 2,15–3,24</span></li><li><em style="font-style:normal" data-key="b1-sets.2.3">Potop</em><span>1 Mojzes 6,5–7,12; 8,6–17; 9,8–17</span></li><li><em style="font-style:normal" data-key="b1-sets.2.4">Abraham</em><span>1 Mojzes 12,1–3; 15,1–18; 17,1–8</span></li><li><em style="font-style:normal" data-key="b1-sets.2.5">Izak</em><span>1 Mojzes 22,1–19</span></li><li><em style="font-style:normal" data-key="b1-sets.2.6">Zaveza</em><span>Jozue 24,1–28</span></li><li><em style="font-style:normal" data-key="b1-sets.2.7">Nova zaveza</em><span>Jeremija 31,31–34</span></li><li><em style="font-style:normal" data-key="b1-sets.2.8">Služabnik</em><span>Izaija 53</span></li><li><em style="font-style:normal" data-key="b1-sets.2.9">Rojstvo</em><span>Luka 1,26–38; 2,1–20</span></li><li><em style="font-style:normal" data-key="b1-sets.2.10">Krst</em><span>Matej 3; Janez 1,29–34</span></li><li><em style="font-style:normal" data-key="b1-sets.2.11">Skušnjava</em><span>Matej 4,1–11</span></li><li><em style="font-style:normal" data-key="b1-sets.2.12">Jezusovo služenje</em><span>Matej 4,17–25</span></li><li><em style="font-style:normal" data-key="b1-sets.2.13">Molitev</em><span>Matej 6,5–15</span></li><li><em style="font-style:normal" data-key="b1-sets.2.14">Samarijanka</em><span>Janez 4,5–30.39–42</span></li><li><em style="font-style:normal" data-key="b1-sets.2.15">Hromi</em><span>Luka 5,17–26</span></li><li><em style="font-style:normal" data-key="b1-sets.2.16">Obsedeni</em><span>Marko 5,1–20</span></li><li><em style="font-style:normal" data-key="b1-sets.2.17">Izgubljeni sin</em><span>Luka 15,1–2.11–32</span></li><li><em style="font-style:normal" data-key="b1-sets.2.18">Lazar</em><span>Janez 11,1–53</span></li><li><em style="font-style:normal" data-key="b1-sets.2.19">Smrt</em><span>Marko 14,22–15,47</span></li><li><em style="font-style:normal" data-key="b1-sets.2.20">Vstajenje</em><span>Luka 24,1–49</span></li><li><em style="font-style:normal" data-key="b1-sets.2.21">Poslušnost</em><span>Matej 7,24–29; Jakob 1,22</span></li><li><em style="font-style:normal" data-key="b1-sets.2.22">Nikodem</em><span>Janez 3,1–21</span></li></ul></div></div></div></section></div>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/odkrivanje-svetega-pisma"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odkrivanje Svetega pisma</span><span class="tool-desc">Pomagajte skupini na preprost in ponovljiv način brati, udejanjati in deliti Božjo besedo.</span></a></li><li><a class="tool-card" href="/viri/svetopisemski-sklopi"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Svetopisemski sklopi</span><span class="tool-desc">Izberite enega od šestih svetopisemskih sklopov za skupino odkrivanja ali duhovno družino.</span></a></li><li><a class="tool-card" href="/viri/druzinska-miza"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
+        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Obrazec za stik"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

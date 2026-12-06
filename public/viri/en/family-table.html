@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -96,8 +99,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -108,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -209,9 +220,19 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b9-h">Family Table in the life of a microchurch</h2></div><p data-key="b9.1">Family Table is important, but it is not the whole life of the microchurch. We do not want Family Table to become a new &quot;church service&quot; that replaces shared life and mission. The church is the people—a Spiritual Family living under the lordship of Jesus, practicing worship, community, and mission together. Family Table helps keep the family centered on God&#x27;s Word, but it must be joined with the full 2–2–2 Rhythm: shared worship, wider community, and outward mission.</p><p data-key="b9.2">Most Family Table times should be protected as a time for the Spiritual Family to gather, be honest, care for one another, and respond to God together. At times, however, the microchurch may choose to host an open Family Table, where friends, neighbors, coworkers, or spiritually open people are invited to experience the life of the Spiritual Family. This should be done by agreement, with wisdom and care, so guests can taste and see the love of Jesus without the family losing its space for honesty and discipleship.</p><p data-key="b9.3">A Family Table can be shared over a meal. Serve the food, then begin with the Looking Back questions as people eat, share, and connect. The goal is not simply to move through the questions, but to enjoy fellowship and shared life together.</p><p data-key="b9.4">For ready-to-use passages and longer DBS series, see the Scripture sets in Discovery Bible Study.</p></div></section>
   <section><div class="wrap"><div class="head"><p data-key="b10-p">At least once a month, the microchurch should practice each of the following as acts of worship:</p></div><ul class="blist"><li data-key="b10.1">Giving: Commit together to meet a real need through simple, voluntary generosity. Do not pass a plate or keep a group fund. Instead, meet needs in transparent and practical ways: buy groceries, give a gift card, serve with time and practical help, or pay a bill directly when appropriate.</li><li data-key="b10.2">The Lord&#x27;s Supper: Read 1 Corinthians 11:23–29 and share the Lord&#x27;s Supper together. Keep it simple and reverent: use bread and the cup, examine your hearts, remember Jesus&#x27; sacrifice, and give thanks for His grace. When shared during Family Table, the Lord&#x27;s Supper can be practiced as part of your worship time together. The Lord&#x27;s Supper is for followers of Jesus—those who have surrendered to Him and are walking with Him.</li></ul></div></section>
 
-  <section class="more">
+  <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/microchurch-practices"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Microchurch Practices</span><span class="tool-desc">Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity.</span></a></li><li><a class="tool-card" href="/viri/en/222-rhythm"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>2–2–2 Rhythm</span><span class="tool-desc">A monthly rhythm of two times for worship, two connections with the wider body, and two acts of mission.</span></a></li><li><a class="tool-card" href="/viri/en/hymnal"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Hymnal</span><span class="tool-desc">Songs for worship together at Family Table and other gatherings.</span></a></li></ul>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>
