@@ -114,6 +114,7 @@ SL = dict(
     tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
     help_title="Potrebuješ pomoč pri prvem koraku?",
     help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
+    help_explore="Razišči izzive", help_disciple_maker="Postani učenec, ki dela učence",
     help_connect="Stopi v stik z nami",
     help_coaching="Pogovorimo se, kako te lahko z mentorstvom podpremo pri delanju učencev.",
     contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
@@ -153,6 +154,7 @@ EN = dict(
     tool_start="Start here", more_tools="More tools for {name}",
     help_title="Need help finding where to start?",
     help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
+    help_explore="Explore the challenges", help_disciple_maker="Become a disciple-maker",
     help_connect="Connect with us",
     help_coaching="Talk with us about coaching as you learn to make disciples.",
     contact_title="Let’s meet.", contact_form="Contact form",
@@ -279,13 +281,13 @@ def starting_help(L):
         <i class="kz-s kz-s-blue" aria-hidden="true"></i>
         <h3>{esc(challenges[f"card_title_{L['lang']}"])}</h3>
         <p>{esc(L['help_challenges'])}</p>
-        <span class="start-choice-arrow" aria-hidden="true">→</span>
+        <span class="start-choice-cta">{esc(L['help_explore'])}</span>
       </a>
       <a class="start-choice start-choice-connect" href="#kontakt">
         <i class="kz-s kz-s-orange" aria-hidden="true"></i>
-        <h3>{esc(L['help_connect'])}</h3>
+        <h3>{esc(L['help_disciple_maker'])}</h3>
         <p>{esc(L['help_coaching'])}</p>
-        <span class="start-choice-arrow" aria-hidden="true">↓</span>
+        <span class="start-choice-cta">{esc(L['help_connect'])}</span>
       </a>
     </div>
     <div class="start-help-search" hidden>
@@ -398,8 +400,8 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .start-choice-connect .kz-s{color:var(--orange);transform:rotate(20deg)}
 .start-choice h3{position:relative;max-width:16ch;margin-inline-end:clamp(48px,6vw,84px);font-size:clamp(25px,3vw,40px);line-height:1.08}
 .start-choice p{position:relative;max-width:38ch;color:var(--ink-soft);font-size:clamp(16px,1.5vw,18px);line-height:1.5}
-.start-choice-arrow{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--navy);border-radius:50%;font:600 21px/1 var(--sans);transition:background-color .2s,color .2s}
-.start-choice:is(:hover,:focus-visible) .start-choice-arrow{background:var(--navy);color:var(--ivory)}
+.start-choice-cta{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border:1px solid var(--navy);border-radius:999px;font:600 15.5px/1.3 var(--sans);transition:background-color .2s,color .2s}
+.start-choice:is(:hover,:focus-visible) .start-choice-cta{background:var(--navy);color:var(--ivory)}
 .start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
 .start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
 .movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
@@ -457,7 +459,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .movement-feature{justify-self:start;width:var(--tool-column);margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
-@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-arrow{transition:none}}
+@media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
 .tool-cards{
   list-style:none;margin:0;padding:0;display:grid;gap:12px;
   grid-template-columns:repeat(auto-fill,minmax(min(100%,max(16rem,calc((100% - 24px) / 3))),1fr));
