@@ -256,6 +256,20 @@
    "url_en": "/viri/en/transformational-prayer"
   },
   {
+   "slug_sl": "svetopisemski-sklopi",
+   "title_sl": "Svetopisemski sklopi",
+   "title_en": "Scripture Sets",
+   "card_sl": "Izberite enega od šestih svetopisemskih sklopov za skupino odkrivanja ali duhovno družino.",
+   "card_en": "Choose from six Scripture sets for Discovery Groups and Spiritual Families.",
+   "movement": "root",
+   "ring": null,
+   "kind": "handbook",
+   "notes": "Adapted from the Movement Handbook (Movement Translations), rows 2068–2322.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/svetopisemski-sklopi",
+   "url_en": "/viri/en/scripture-sets"
+  },
+  {
    "slug_sl": "druzinska-miza",
    "title_sl": "Družinska miza",
    "file_sl": "Družinska miza.pdf",
@@ -455,6 +469,34 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/srecanja",
    "url_en": "/viri/en/gatherings"
+  },
+  {
+   "slug_sl": "spremljanje-gibanja",
+   "title_sl": "Spremljanje gibanja",
+   "title_en": "Movement Tracking",
+   "card_sl": "Spremljajte rast in množenje delanja učencev ter prepoznajte, kje so potrebni molitev, coaching in podpora.",
+   "card_en": "Track growth and multiplication, and recognize where prayer, coaching, or support is needed.",
+   "movement": null,
+   "ring": "steward",
+   "kind": "handbook",
+   "notes": "Adapted from the Movement Handbook (Movement Translations), rows 1873–1930.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/spremljanje-gibanja",
+   "url_en": "/viri/en/movement-tracking"
+  },
+  {
+   "slug_sl": "zaveza-partnerstva",
+   "title_sl": "Zaveza partnerstva",
+   "title_en": "Covenant of Partnership",
+   "card_sl": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.",
+   "card_en": "The shared vision, foundations, and commitments for partners working together to make disciples in Slovenia.",
+   "movement": null,
+   "ring": "collaborate",
+   "kind": "handbook",
+   "notes": "Adapted from the Movement Handbook (Movement Translations), rows 1972–2065.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/zaveza-partnerstva",
+   "url_en": "/viri/en/covenant-of-partnership"
   },
   {
    "slug_sl": "pot-delanja-ucencev",

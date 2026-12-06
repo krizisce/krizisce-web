@@ -1,0 +1,341 @@
+{
+ "id": "zaveza-partnerstva",
+ "slug": {
+  "sl": "zaveza-partnerstva",
+  "en": "covenant-of-partnership"
+ },
+ "sl": {
+  "title_plain": "Zaveza partnerstva",
+  "title_html": "Zaveza partnerstva",
+  "desc": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.",
+  "og_desc": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.",
+  "category": "Sodelujmo",
+  "kicker": "Orodje · Sodelujmo",
+  "blocks": [
+   {
+    "type": "handbook",
+    "nav_label": "Na tej strani",
+    "sections": [
+     {
+      "id": "shared-vision",
+      "title": "Naša skupna vizija",
+      "content": [
+       "**Skupaj za delanje učencev v Sloveniji**",
+       "Verjamemo, da si Bog želi, da vsak človek v Sloveniji spozna Očetovo ljubezen, se po Jezusu spravi z njim, hodi v moči Svetega Duha in raste kot učenec v skupnosti njegovega ljudstva. Jezus s svojo smrtjo in vstajenjem odpira pot v to življenje. Pošilja svojo Cerkev delat učence iz vseh narodov in jih učit izpolnjevati vse, kar je zapovedal.",
+       "Naša vizija je, da bi vsak človek v Sloveniji poznal nekoga, ki resnično sledi Jezusu, in imel vedno znova priložnost, da se sreča z dobro novico in se nanjo odzove.",
+       "Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.",
+       "Ko se ljudje spravijo z Bogom in se skupaj učijo živeti na Jezusov način, verjamemo, da bo evangelij obrodil viden sad tam, kjer živijo: v obnovljenih odnosih, praktični skrbi, radodarnosti, miru in upanju."
+      ]
+     },
+     {
+      "id": "foundation",
+      "title": "Naš temelj",
+      "content": [
+       "Združujejo nas naslednja prepričanja:",
+       {
+        "items": [
+         "Sveto pismo je Božja beseda in merodajno merilo, po katerem želimo oblikovati svoje življenje in služenje.",
+         "Potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi.",
+         "Jezusov evangelij je Božja moč za odrešenje in preobrazbo.",
+         "Veliko poslanstvo (Matej 28,18–20) vsakega Jezusovega sledilca kliče k delanju učencev, ki delajo učence.",
+         "Največja zapoved (Matej 22,37–40) nas kliče, da Boga ljubimo z vsem svojim bitjem, bližnje pa požrtvovalno – in tako oblikuje našo motivacijo in odnose.",
+         "Sveti Duh daje običajnim ljudem moč, da živijo in množijo Jezusovo življenje, kjer koli so."
+        ]
+       },
+       "Zavezujemo se živeti in služiti na načine, ki spoštujejo Kristusovo Cerkev v Sloveniji – s spoštovanjem lokalnih občestev in brez razdiralnih ali manipulativnih praks, kot so tekmovanje za ljudi, pritisk pri odločitvah ali spodkopavanje lokalnih voditeljev.",
+       "Ta prepričanja tvorijo jedro našega partnerstva, o katerem ne sklepamo kompromisov."
+      ]
+     },
+     {
+      "id": "commitments",
+      "title": "Naše medsebojne zaveze",
+      "content": [
+       "Kot partnerji v tej viziji se zavezujemo, da bomo:",
+       {
+        "heading": "1. Molitev in zanašanje na Boga"
+       },
+       {
+        "items": [
+         "Molili drug za drugega ter za množenje učencev in zdravih skupnosti vere po Sloveniji.",
+         "Skupno molitev vključili kot reden del partnerstva ter iskali priložnosti za skupno molitev na regionalni in državni ravni, kolikor zmožnosti dopuščajo.",
+         "Ostajali odvisni od Boga in ga prosili, naj odpira vrata, obudi delavce, krepi svojo Cerkev in nas vodi v svojem poslanstvu."
+        ]
+       },
+       {
+        "heading": "2. Opremljanje učencev, ki delajo učence"
+       },
+       {
+        "items": [
+         "Spodbujali in opremljali običajne Jezusove sledilce, da delajo učence v svojih odnosih in okoljih služenja.",
+         "Pomagali duhovno odprtim ljudem srečati Jezusa, se zbirati ob Božji besedi, jo uresničevati, deliti z drugimi in rasti v zdrave skupnosti, kjer lahko slavijo, skrbijo drug za drugega in se pridružujejo Jezusu v njegovem poslanstvu.",
+         "Priznavali, da vsak partner lahko uporablja različna gradiva, pristope k usposabljanju in vire. Zavezujemo se deliti koristna orodja in se učiti drug od drugega, ob tem pa si prizadevati, da delanje učencev ostane preprosto, svetopisemsko in ponovljivo."
+        ]
+       },
+       {
+        "heading": "3. Enotnost v viziji"
+       },
+       {
+        "items": [
+         "Ohranjali skupno vizijo v središču, tudi ko se naše metode razlikujejo.",
+         "Spoštovali poklicanost, okolje in darove drug drugega, ko skupaj sledimo istemu cilju."
+        ]
+       },
+       {
+        "heading": "4. Deljenje zgodb, spoznanj in virov"
+       },
+       {
+        "items": [
+         "Svobodno delili zgodbe, spoznanja in vire v dobro celotne mreže.",
+         "Praznovali, kar Bog dela v različnih službah, cerkvah in regijah."
+        ]
+       },
+       {
+        "heading": "5. Ponižnost, spoštovanje in zaupanje"
+       },
+       {
+        "items": [
+         "Sodelovali s ponižnostjo, spoštovanjem in zaupanjem.",
+         "Pazili na svoje besede in odnos drug do drugega ter si prizadevali graditi, ne rušiti."
+        ]
+       },
+       {
+        "heading": "6. Medsebojni coaching in odgovornost"
+       },
+       {
+        "items": [
+         "Sodelovali pri rednem kolegialnem coachingu, medsebojni spodbudi ali drugih dogovorjenih ritmih, ki nam pomagajo ostajati povezani, poslušati in spodbujati drug drugega k večji zvestobi in rodovitnosti.",
+         "Drug drugega povabili, da si ljubeče postavljamo težka vprašanja o zvestobi, sadu in značaju ter z milostjo in ponižnostjo obravnavamo greh, nezdrave vzorce ali neusklajenost, ko skupaj iščemo Božjo voljo."
+        ]
+       },
+       {
+        "heading": "7. Spremljanje napredka pri viziji"
+       },
+       "Spremljali napredek pri skupni viziji, da lahko:",
+       {
+        "items": [
+         "vidimo, kje delanje učencev raste v vseh 212 občinah;",
+         "konkretno molimo za ljudi, skupine, skupnosti in voditelje;",
+         "prepoznamo kraje, kjer je delanja učencev malo ali ga ni, in prosimo Boga, naj nam pokaže, kje nas vabi k odzivu."
+        ]
+       },
+       "Uporabljali preprosto skupno orodje, kot je zemljevid ali preglednica, da ohranjamo širok pregled nad tem, kje se ljudje redno zbirajo ob Božji besedi, kje se učenci množijo in katere občine dosegamo.",
+       "Ta skupni pregled posodobili vsaj trikrat letno."
+      ]
+     },
+     {
+      "id": "open-hands",
+      "title": "Naše odprte roke",
+      "content": [
+       "Zavedamo se, da Bog deluje skozi številne oblike služenja. Naše partnerstvo je osredotočeno na Jezusa, odvisno od Svetega Duha, zasidrano v Svetem pismu in združeno s skupno vizijo – ne z enakimi metodami.",
+       "Dopuščamo svobodo pri stvareh, kot so:",
+       {
+        "items": [
+         "jezik in izrazoslovje;",
+         "orodja, gradiva in pristopi k usposabljanju;",
+         "oblike skupin in ritmi služenja;",
+         "cerkvene strukture in strukture služb;",
+         "kulturne in lokalne oblike delovanja;",
+         "identiteta organizacije."
+        ]
+       },
+       "Nekateri deli naše mreže uporabljajo določene ritme, orodja in strukture, ki nam pomagajo živeti to vizijo. Partnerskim cerkvam in službam ni treba sprejeti istih praks. Želimo, da partnerji ostajajo zvesti svoji poklicanosti in okolju, medtem ko skupaj sledimo skupnemu poslanstvu.",
+       "Pri vsem ostajamo odprti glede metod in trdno združeni v poslanstvu."
+      ]
+     },
+     {
+      "id": "ongoing-relationship",
+      "title": "Naš trajni odnos",
+      "content": [
+       "Dogovorimo se, da bomo redno pregledovali sodelovanje, praznovali sad, odkrito obravnavali izzive in skupaj iskali Božje vodstvo.",
+       "V praksi ostajamo povezani z molitvijo, s coachingom, komunikacijo, skupnim učenjem in vse jasnejšo sliko tega, kje Bog deluje po Sloveniji.",
+       "Državna ekipa pomaga služiti partnerstvu in ga usklajevati tako, da:",
+       {
+        "items": [
+         "sklicuje dogovorjene ritme molitve, kolegialnega coachinga, komunikacije in skupnega učenja;",
+         "pomaga ohranjati skupno sliko tega, kje delanje učencev raste, kje se skupine zbirajo ob Božji besedi in kje po Sloveniji nastajajo nove skupnosti vere;",
+         "pomaga partnerjem, da ostajajo povezani, obveščeni in usklajeni glede skupne vizije, ne da bi izvajala nadzor ali oblast nad njihovimi službami."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "joining-and-stepping-back",
+      "title": "Pridružitev partnerstvu in umik iz njega",
+      "content": [
+       "Novi partnerji se pridružijo skozi osebni pogovor z obstoječimi partnerji in s potrditvijo te zaveze.",
+       "Če partnerji kadar koli začutijo, da ne morejo živeti teh zavez, se strinjajo, da se bodo o tem odkrito pogovorili z drugimi v partnerstvu in se po potrebi umaknili v duhu milosti in edinosti.",
+       "Po njegovi milosti se zavezujemo delati z ramo ob rami za širjenje evangelija in množenje učencev po Sloveniji ter zaupati Bogu, da se bodo v vsaki občini ljudje redno zbirali ter brali, udejanjali in delili Božjo besedo."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Covenant of Partnership",
+  "title_html": "Covenant of Partnership",
+  "desc": "The shared vision, foundations, and commitments for partners working together to make disciples in Slovenia.",
+  "og_desc": "The shared vision, foundations, and commitments for partners working together to make disciples in Slovenia.",
+  "category": "Collaborate",
+  "kicker": "Tool · Collaborate",
+  "blocks": [
+   {
+    "type": "handbook",
+    "nav_label": "On this page",
+    "sections": [
+     {
+      "id": "shared-vision",
+      "title": "Our Shared Vision",
+      "content": [
+       "**Together for Disciple-Making in Slovenia**",
+       "We believe God's heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life, and sends His Church to make disciples of all nations, teaching them to obey everything He commanded.",
+       "Our vision is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.",
+       "We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God's Word.",
+       "As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through restored relationships, practical care, generosity, peace, and hope."
+      ]
+     },
+     {
+      "id": "foundation",
+      "title": "Our Foundation",
+      "content": [
+       "We stand united in the conviction that:",
+       {
+        "items": [
+         "The Bible is God's Word and the authoritative standard by which we seek to shape our life and ministry.",
+         "We affirm the historic Christian faith expressed in the Apostles' Creed and the Nicene Creed.",
+         "The gospel of Jesus is the power of God for salvation and transformation.",
+         "The Great Commission (Matthew 28:18–20) calls every follower of Jesus to make disciples who make disciples.",
+         "The Great Commandment (Matthew 22:37–40) calls us to love God fully and our neighbors sacrificially—shaping motivation and relationships.",
+         "The Holy Spirit empowers ordinary people to live and multiply the life of Jesus wherever they are."
+        ]
+       },
+       "We commit to live and minister in ways that honor Christ's Church in Slovenia—respecting local congregations and avoiding divisive or manipulative practices, such as competing for people, pressuring decisions, or undermining local leaders.",
+       "These convictions form the non-negotiable core of our partnership."
+      ]
+     },
+     {
+      "id": "commitments",
+      "title": "Our Commitments to One Another",
+      "content": [
+       "As partners in this vision, we agree to:",
+       {
+        "heading": "1. Prayer and Dependence"
+       },
+       {
+        "items": [
+         "Pray for one another and for disciples and healthy communities of faith to multiply across Slovenia.",
+         "Make shared prayer a regular part of our partnership, seeking opportunities to pray together regionally and nationally as capacity allows.",
+         "Remain dependent on God, asking Him to open doors, raise up laborers, strengthen His Church, and lead us in His mission."
+        ]
+       },
+       {
+        "heading": "2. Equipping Disciple-Makers"
+       },
+       {
+        "items": [
+         "Encourage and equip ordinary followers of Jesus to make disciples within their own relationships and ministry contexts.",
+         "Help spiritually open people encounter Jesus, gather around God's Word, put it into practice, share it with others, and grow into healthy communities where they can worship, care for one another, and join Jesus in His mission.",
+         "Recognize that each partner may use different materials, training approaches, and resources. We commit to sharing helpful tools and learning from one another while seeking to keep disciple-making simple, biblical, and reproducible."
+        ]
+       },
+       {
+        "heading": "3. Unity in the Vision"
+       },
+       {
+        "items": [
+         "Keep the shared vision at the center, even when our methods differ.",
+         "Honor one another's callings, contexts, and giftings as we pursue the same goal together."
+        ]
+       },
+       {
+        "heading": "4. Sharing Stories, Learning, and Resources"
+       },
+       {
+        "items": [
+         "Share stories, learning, and resources freely for the good of the whole network.",
+         "Celebrate what God is doing across different ministries, churches, and regions."
+        ]
+       },
+       {
+        "heading": "5. Humility, Honor, and Trust"
+       },
+       {
+        "items": [
+         "Work together with humility, honor, and trust.",
+         "Guard our speech and attitudes toward one another, seeking to build up rather than tear down."
+        ]
+       },
+       {
+        "heading": "6. Mutual Coaching and Accountability"
+       },
+       {
+        "items": [
+         "Participate in regular peer coaching, mutual encouragement, or other agreed rhythms that help us connect, listen, and encourage one another toward greater faithfulness and fruitfulness.",
+         "Invite one another to lovingly ask hard questions about faithfulness, fruit, and character, and to address areas of sin, unhealthy patterns, or misalignment with grace and humility, seeking God's will together."
+        ]
+       },
+       {
+        "heading": "7. Tracking Progress Toward the Vision"
+       },
+       "Track progress toward the shared vision so that we can:",
+       {
+        "items": [
+         "see where disciple-making is growing across all 212 občine;",
+         "pray specifically for people, groups, communities, and leaders;",
+         "recognize places where there is little or no disciple-making activity and ask God where He may be inviting us to respond."
+        ]
+       },
+       "Use a simple shared tool, such as a map or spreadsheet, to maintain a broad picture of where people are gathering regularly around God's Word, where disciples are multiplying, and which municipalities are being reached.",
+       "Update this shared overview at least three times per year."
+      ]
+     },
+     {
+      "id": "open-hands",
+      "title": "Our Open Hands",
+      "content": [
+       "We recognize that God works through many forms of ministry. Our partnership is centered on Jesus, dependent on the Holy Spirit, grounded in Scripture, and united by a shared vision—not uniform methods.",
+       "We allow freedom in things such as:",
+       {
+        "items": [
+         "language and terminology;",
+         "tools, materials, and training approaches;",
+         "group formats and ministry rhythms;",
+         "church and ministry structures;",
+         "cultural and local expressions;",
+         "organizational identity."
+        ]
+       },
+       "Some parts of our network use particular rhythms, tools, and structures to help us live out this vision. Partner churches and ministries are not required to adopt those same practices. We want partners to remain faithful to their own callings and contexts while pursuing the shared mission together.",
+       "In all things, we remain openhanded about methods and firmly united around the mission."
+      ]
+     },
+     {
+      "id": "ongoing-relationship",
+      "title": "Our Ongoing Relationship",
+      "content": [
+       "We agree to review our collaboration regularly, celebrate fruit, address challenges openly, and seek God's direction together.",
+       "In practice, we stay connected through prayer, coaching, communication, shared learning, and a growing picture of where God is at work across Slovenia.",
+       "The National Team helps serve and coordinate the partnership by:",
+       {
+        "items": [
+         "convening agreed rhythms of prayer, peer coaching, communication, and shared learning;",
+         "helping maintain a shared picture of where disciple-making is growing, where groups are gathering around God's Word, and where new communities of faith are emerging across Slovenia;",
+         "helping partners stay connected, informed, and aligned around the shared vision without exercising control or governance over their ministries."
+        ]
+       }
+      ]
+     },
+     {
+      "id": "joining-and-stepping-back",
+      "title": "Joining and Stepping Back from the Partnership",
+      "content": [
+       "New partners join through relational conversation with existing partners and by affirming this covenant.",
+       "If at any point partners feel unable to live out these commitments, they agree to discuss this openly with others in the partnership and, if needed, to step back from the partnership in a spirit of grace and unity.",
+       "By His grace, we commit ourselves to labor side by side for the spread of the gospel and the multiplication of disciples across Slovenia, trusting God for people in every občina who gather regularly to read, apply, and share His Word."
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
