@@ -110,7 +110,7 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
-    search_example="Npr. molitev", start_tools="Orodja za začetek",
+    search_example="Npr. molitev", start_tools="Razišči več", pathway_resources="Razišči pot",
     tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
     help_title="Potrebuješ pomoč pri prvem koraku?",
     help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
@@ -149,7 +149,7 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
-    search_example="E.g. prayer", start_tools="Pathway tools",
+    search_example="E.g. prayer", start_tools="Explore more", pathway_resources="Explore the pathway",
     tool_start="Start here", more_tools="More tools for {name}",
     help_title="Need help finding where to start?",
     help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
@@ -194,13 +194,16 @@ def tool_card(t, L, featured=False):
     title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
     description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
-    label = f'<span class="tool-start">{esc(L["tool_start"])}</span>' if featured else ""
-    label += f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
+    label = f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
     if description:
         label += f'<span class="tool-desc">{esc(description)}</span>'
+    if not url:
+        label += f'<span class="tool-status">{esc(L["soon"])}</span>'
+    if featured:
+        label += f'<span class="tool-start">{esc(L["tool_start"])}</span>'
     if url:
         return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
-    return f'<li><div class="tool-card soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
+    return f'<li><div class="tool-card soon">{label}</div></li>'
 
 PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
         '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
@@ -215,6 +218,7 @@ def tool_cards(tools, L):
 def movement_section(gid, name, tools, L):
     title = esc(name)
     arrow = ARROW if gid in MOVES else ""
+    heading_content = f'{arrow}<span class="movement-label">{title}</span>'
     description = esc(L["movement_desc"][gid])
     if tools:
         featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L, featured=True)}</ul>'
@@ -223,12 +227,16 @@ def movement_section(gid, name, tools, L):
     more = ""
     if len(tools) > 1:
         more_label = esc(L["more_tools"].format(name=name))
+        heading = (f'<button type="button" class="movement-heading movement-trigger" '
+                   f'aria-controls="{gid}-tools" aria-expanded="false" disabled>{heading_content}</button>')
         more = (f'\n  <details class="movement-more" id="{gid}-tools">'
                 f'<summary aria-label="{more_label}">{PLUS}</summary>'
                 f'<div class="movement-tools">{tool_cards(tools[1:], L)}</div></details>')
+    else:
+        heading = f'<span class="movement-heading">{heading_content}</span>'
     return f"""<section class="movement" id="{gid}" aria-labelledby="{gid}-title">
   <div class="movement-intro">
-    <h3 class="movement-title" id="{gid}-title">{arrow}<span class="movement-label">{title}</span></h3>
+    <h3 class="movement-title" id="{gid}-title">{heading}</h3>
     <p class="movement-desc">{description}</p>
   </div>
   {featured}{more}
@@ -256,7 +264,10 @@ def sections(L):
     controls = f"""<div class="tool-controls" hidden>
   <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
 </div>"""
-    return start + '\n' + starting_help(L) + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
+    return (start + '\n' + starting_help(L)
+            + '<section class="tool-sections wrap movements" id="tool-library" aria-labelledby="tool-library-title">\n'
+            + f'<h2 id="tool-library-title">{esc(L["pathway_resources"])}</h2>\n'
+            + "\n".join(movements) + '\n' + controls + '\n</section>')
 
 def starting_help(L):
     challenges = TOOLS_BY_SLUG["izzivi"]
@@ -355,21 +366,21 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.tool-sections{--arrow-column:clamp(236px,28vw,330px);margin-bottom:clamp(28px,5vw,64px)}
-.pathway-intro-copy{margin-bottom:clamp(20px,3vw,34px)}
+.tool-sections{margin-bottom:clamp(28px,5vw,64px)}
+.pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
-.pathway-tools,.movement{border-bottom:1px solid var(--rule)}
-.movements > .movement:first-child{border-top:1px solid var(--navy)}
+.movement{border-bottom:1px solid var(--rule)}
+.movements > .movement:first-of-type{border-top:1px solid var(--navy)}
 .tool-sections summary{list-style:none;display:grid;align-items:center;gap:12px 24px;padding:20px 0;cursor:pointer}
 .tool-sections summary::-webkit-details-marker{display:none}
 .tool-sections .pm{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;transition:transform .35s,background .25s}
 .tool-sections .pm svg{width:13px;height:13px}
 .tool-sections details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
 .tool-sections summary:hover .pm{color:var(--orange)}
-.tool-sections details[open] summary:hover .pm{color:var(--ivory)}
-.pathway-tools{border-top:1px solid var(--rule)}
-.pathway-tools summary{grid-template-columns:minmax(0,1fr) 40px;font:700 clamp(19px,2vw,23px)/1.2 var(--display)}
+.tool-sections details[open] summary:hover .pm{background:var(--blue);color:var(--ivory)}
+.pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
+.pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
 .start-help{margin-bottom:clamp(28px,5vw,64px)}
 .start-help-panel{padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--paper)}
 .start-help h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
@@ -378,16 +389,25 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .start-help-options a{text-underline-offset:4px}
 .start-help-options a:hover{color:var(--blue)}
 .start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
-.movement{position:relative;display:grid;grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px;column-gap:24px;padding-block:20px}
+.movements{container-type:inline-size}
+.movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
+.movement{--tool-column:calc((100% - 12px) / 2);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column) 40px;column-gap:24px;padding-block:20px}
+/* Match the resource grid's 16rem minimum card width and 12px gap. */
+@container (inline-size >= calc(48rem + 24px)){.movement{--tool-column:calc((100% - 24px) / 3)}}
+@container (inline-size < calc(32rem + 12px)){.movement{--tool-column:100%}}
 .movement-more{grid-column:1/-1}
 .movement-more summary{position:absolute;inset-block-start:36px;inset-inline-end:0;display:block;padding:0}
 .movement-more .movement-tools{padding-block:20px 4px}
 .movement-feature{list-style:none;margin:0;padding:0;min-width:0;align-self:start}
-.movement-feature .tool-card{background:color-mix(in srgb,var(--card-accent) 7%,#FFFBF4);border-color:color-mix(in srgb,var(--card-accent) 35%,transparent)}
-.tool-start{font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.tool-start{justify-self:end;font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
 .search-results .tool-start{display:none}
-.movement-title{position:relative;display:flex;align-items:center;min-height:72px;padding:15px 40px 15px 22px;color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
-#leaders .movement-title{color:var(--navy);padding-right:0}
+.movement-title{width:min(100%,330px);color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
+.movement-heading{position:relative;display:flex;align-items:center;width:100%;min-height:72px;padding:15px 40px 15px 22px}
+.movement-trigger{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:start}
+.movement-trigger:enabled{cursor:pointer}
+#leaders .movement-title{color:var(--navy)}
+#leaders .movement-heading{padding-right:0}
+#leaders .movement-trigger:enabled:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .movement-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .movement-arrow path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 /* A centered 9px stroke behind the fill leaves a 3px outer band beyond the 3px ivory line. */
@@ -395,14 +415,14 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .arrow-edge{fill:none;stroke:var(--ivory);stroke-width:3}
 .movement-label{position:relative}
 .movement-title{--arrow-color:var(--movement-color);--hover-mix:var(--ivory)}
-.movement:has(summary:is(:hover,:focus-visible)) .movement-title{--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
+.movement-trigger:enabled:is(:hover,:focus-visible){--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
 #grow{--movement-color:var(--orange)}
 #harvest{--movement-color:var(--ochre)}
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
-.movement-desc{max-width:56ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
+.movement-desc{max-width:65ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
 .tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
 .tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
@@ -417,9 +437,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 @media(max-width:720px){
   .start-help-options{grid-template-columns:minmax(0,1fr)}
   .movement{grid-template-columns:minmax(0,1fr)}
-  .movement-title{width:min(100%,330px)}
   .movement:has(.movement-more) .movement-title{width:min(calc(100% - 52px),330px)}
-  .movement-feature{margin-top:16px}
+  .movement-feature{justify-self:start;width:var(--tool-column);margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill{transition:none}}

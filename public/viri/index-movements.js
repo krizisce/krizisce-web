@@ -11,6 +11,18 @@
     if (disclosure) disclosure.open = true;
   }
 
+  document.querySelectorAll('.movement-trigger').forEach(button => {
+    const disclosure = document.getElementById(button.getAttribute('aria-controls'));
+    const syncExpanded = () => button.setAttribute('aria-expanded', String(disclosure.open));
+    button.addEventListener('click', () => {
+      disclosure.open = !disclosure.open;
+      syncExpanded();
+    });
+    disclosure.addEventListener('toggle', syncExpanded);
+    syncExpanded();
+    button.disabled = false;
+  });
+
   if (toggleMovements && disclosures.length) {
     const allOpen = () => disclosures.every(disclosure => disclosure.open);
     const updateLabel = () => {
