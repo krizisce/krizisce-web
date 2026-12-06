@@ -111,6 +111,20 @@
    "url_en": "/viri/en/vision"
   },
   {
+   "slug_sl": "sejmo-myfriends",
+   "title_sl": "Sejmo · MyFriends",
+   "title_en": "Sow · MyFriends",
+   "card_sl": "Povejte prijatelju, kako Jezus deluje v vašem življenju, in molite z njim za konkretno potrebo.",
+   "card_en": "Tell a friend how Jesus is at work in your life and pray with them about a real need.",
+   "movement": "sow",
+   "ring": null,
+   "kind": null,
+   "notes": "Adapted from Movement Translations, MyFriends rows 206–207 and 468–618, with context from the One-Page Preview in Facilitating MyFriends.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/sejmo-myfriends",
+   "url_en": "/viri/en/sow-myfriends"
+  },
+  {
    "slug_sl": "molitev-za-svobodo",
    "title_sl": "Molitev za svobodo",
    "file_sl": "Molitev za svobodo & POUK.pdf",

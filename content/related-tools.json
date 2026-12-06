@@ -9,6 +9,7 @@
  "molitev-poslusanja": ["cas-z-bogom", "molitveni-sprehod", "vizija"],
  "molitveni-koledar": ["zemljevid-oikos", "multiply-app", "molitveni-sprehod"],
  "vizija": ["zemljevid-oikos", "molitveni-sprehod", "duhovniska-molitev"],
+ "sejmo-myfriends": ["myfriends", "zemljevid-oikos", "odkrivanje-svetega-pisma"],
  "molitev-za-svobodo": ["biti-napolnjen-s-svetim-duhom", "molitev-preobrazbe", "pouk"],
  "pouk": ["odkrivanje-svetega-pisma", "pot-voditeljstva", "mentorski-coaching"],
  "molitveni-sprehod": ["molitev-poslusanja", "duhovniska-molitev", "post"],

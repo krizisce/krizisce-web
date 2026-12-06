@@ -1,0 +1,197 @@
+{
+ "id": "sejmo-myfriends",
+ "slug": {
+  "sl": "sejmo-myfriends",
+  "en": "sow-myfriends"
+ },
+ "sl": {
+  "title_plain": "Sejmo · MyFriends",
+  "title_html": "Sejmo&nbsp;· <em>MyFriends</em>",
+  "desc": "Delite kratko zgodbo o tem, kako Jezus deluje v vašem življenju, in preprosto molite s prijatelji za njihove potrebe.",
+  "og_desc": "Delite kratko zgodbo o tem, kako Jezus deluje v vašem življenju, in preprosto molite s prijatelji za njihove potrebe.",
+  "category": "Sejmo",
+  "kicker": "Orodje · Sejmo",
+  "verse": {
+   "text": "»Sejalec je šel sejat.«",
+   "ref": "Matej 13,3–9"
+  },
+  "blocks": [
+   {
+    "type": "list",
+    "heading_html": "Sejmo semena Božjega kraljestva",
+    "lead": "Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu. Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo. V priliki seme pade ob pot, na kamnita tla, med trnje in na dobro zemljo. Včasih zgodbo delimo večkrat, preden je prijatelj pripravljen na naslednji korak.",
+    "items": [
+     "**Delimo** · V vsakdanjem jeziku povejte kratko, nedavno zgodbo o tem, kako Jezus deluje v vašem življenju.",
+     "**Doživimo** · Na kratko molite s prijatelji za njihove potrebe in zaupajte, da se jim bo Jezus dal spoznati.",
+     "**Povežimo** · Pomagajte prijateljem prepoznati, kako Jezus deluje, in se mu odzvati s svojimi besedami.",
+     "**Pošljimo** · Spodbudite prijatelje, naj delijo, kako Jezus deluje, in molijo z ljudmi iz svojega oikosa, ki jih že poznajo."
+    ]
+   },
+   {
+    "type": "handbook",
+    "nav_label": "Na tej strani",
+    "sections": [
+     {
+      "id": "share",
+      "title": "1. Delimo",
+      "topic": "Delimo",
+      "content": [
+       "»Pojdi domov k svojim ljudem in jim naznani, kako velike reči ti je storil Gospod in se te usmilil.« — Marko 5,15–20",
+       "Delite, kako odnos z Jezusom oblikuje vaše vsakdanje življenje prav zdaj. Dobra zgodba je lahko čisto preprost trenutek, ko vas je Jezus vodil, potolažil, spremenil ali odgovoril na molitev. Takšne zgodbe prijateljem približajo življenje z Jezusom v praksi.",
+       "**Katere vsakdanje izkušnje iz svojega življenja bi lahko delili, da bi drugim pomagali videti, kaj Jezus spreminja?**",
+       {
+        "heading": "Delite nedavno zgodbo o tem, kako je Jezus deloval"
+       },
+       "Zgodba naj traja približno 30 sekund. Izberite nekaj nedavnega, kar je blizu človeku, s katerim govorite. Uporabite preprost, vsakdanji jezik.",
+       {
+        "items": [
+         "**Prej** · Kaj se je dogajalo v vašem življenju?",
+         "**Kaj se je zgodilo** · Kako ste v tej situaciji doživeli Jezusa?",
+         "**Potem** · Kaj se je spremenilo, četudi le malo?"
+        ]
+       },
+       "Ko zgodbo delite, postavite odprto vprašanje, na primer: »Se ti je kdaj zgodilo kaj podobnega?« ali »Kaj meniš o tem?«"
+      ]
+     },
+     {
+      "id": "experience",
+      "title": "2. Doživimo",
+      "topic": "Doživimo",
+      "content": [
+       "Ko prijatelji slišijo, kako vam je Jezus pomagal v resničnih okoliščinah, se lahko okrepi zaupanje. Če vam povedo za potrebo ali skrb, jim ponudite, da z njimi molite. Skupaj prinesite to potrebo pred Jezusa in ga prosite, naj deluje v svoji ljubezni in modrosti. V skupni molitvi lahko prijatelji sami doživijo njegov mir in skrb.",
+       {
+        "heading": "Molite s prijatelji, da doživijo Jezusa"
+       },
+       "Molite k Jezusu. Molitev naj bo kratka, približno 15 sekund, in z odprtimi očmi. Uporabite preprost jezik, prosite za konkretno potrebo in zaupajte Jezusu, kako bo odgovoril.",
+       {
+        "steps": [
+         "Ko prijatelj deli skrb ali potrebo, pojasnite, da v podobnih okoliščinah običajno prosite Jezusa za pomoč.",
+         "Vprašajte: »Ali lahko zdaj na glas molim s tabo?« Molite, če prijatelj privoli.",
+         "Skupaj molite za potrebo, o kateri vam je prijatelj povedal. Zahvalite se Jezusu za njegovo ljubezen in skrb za tega prijatelja.",
+         "Po molitvi vprašajte nekaj preprostega, na primer: »Je kdo že kdaj tako molil zate?« ali »Kako ti je bilo?«"
+        ]
+       },
+       "Tudi če se po molitvi ne zgodi nič očitnega, ste prijatelju izkazali skrb in njegovo potrebo prinesli pred Jezusa. Izid zaupajte Jezusu in še naprej iščite priložnosti za deljenje in skupno molitev."
+      ]
+     },
+     {
+      "id": "connect",
+      "title": "3. Povežimo",
+      "topic": "Povežimo",
+      "content": [
+       "Ko prijatelj po molitvi nekaj zazna ali vidi odgovor na molitev, mu pomagajte prepoznati, da Jezus deluje v njegovem življenju. Povabite ga, da se Jezusu zahvali in se mu odzove s svojimi besedami."
+      ]
+     },
+     {
+      "id": "release",
+      "title": "4. Pošljimo",
+      "topic": "Pošljimo",
+      "content": [
+       "Spodbudite prijatelje, naj ljudem iz svojega oikosa povedo, kaj so doživeli z Jezusom, in z njimi molijo za njihove potrebe. Če želijo Jezusa odkrivati naprej z drugimi, jim pomagajte zbrati prijatelje, da skupaj odprejo Sveto pismo. Stojte jim ob strani, ko sami prevzemajo vodenje."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Ta teden",
+    "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega Zemljevida oikos. S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak."
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Sow · MyFriends",
+  "title_html": "Sow&nbsp;· <em>MyFriends</em>",
+  "desc": "Share a short story about how Jesus is at work in your life and pray simply with friends about real needs.",
+  "og_desc": "Share a short story about how Jesus is at work in your life and pray simply with friends about real needs.",
+  "category": "Sow",
+  "kicker": "Tool · Sow",
+  "verse": {
+   "text": "“A sower went out to sow.”",
+   "ref": "Matthew 13:3–9"
+  },
+  "blocks": [
+   {
+    "type": "list",
+    "heading_html": "Sow Seeds of the Kingdom",
+    "lead": "Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to \"follow me.\" As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves. In the parable, seed falls along the path, on rocky ground, among thorns, and on good soil. We may share a story many times before a friend is ready for the next step.",
+    "items": [
+     "**Share** · Tell short, recent stories of how Jesus is at work in your life, using everyday language.",
+     "**Experience** · Pray briefly with friends about real needs, trusting Jesus to make Himself known.",
+     "**Connect** · Help friends recognize Jesus at work and respond to Him in their own words.",
+     "**Release** · Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know."
+    ]
+   },
+   {
+    "type": "handbook",
+    "nav_label": "On this page",
+    "sections": [
+     {
+      "id": "share",
+      "title": "1. Share",
+      "topic": "Share",
+      "content": [
+       "“Go home to your friends and tell them how much the Lord has done for you, and how he has had mercy on you.” — Mark 5:15–20",
+       "Share how your relationship with Jesus is shaping your everyday life right now. A good story can be a small moment when Jesus guided you, comforted you, changed you, or answered a prayer. These stories help friends see what life with Jesus looks like in practice.",
+       "**What kinds of everyday experiences from your life could you share to help others see the difference Jesus makes?**",
+       {
+        "heading": "Share a Recent Story of How Jesus Has Been at Work"
+       },
+       "Keep it to about 30 seconds. Choose something recent that the person you’re talking to can relate to. Use simple, everyday language.",
+       {
+        "items": [
+         "**Before** · What was going on in your life?",
+         "**What happened** · How did you experience Jesus in that situation?",
+         "**After** · What changed, even in a small way?"
+        ]
+       },
+       "After you share, follow up with an open question like: \"Has anything like that ever happened to you?\" or \"What do you think about that?\""
+      ]
+     },
+     {
+      "id": "experience",
+      "title": "2. Experience",
+      "topic": "Experience",
+      "content": [
+       "As friends hear how Jesus has met you in real situations, trust can grow. When they tell you about a need or worry, offer to pray with them. Bring that specific need to Jesus together and ask Him to act in His love and wisdom. Praying together gives friends a chance to experience His peace and care for themselves.",
+       {
+        "heading": "Pray with Your Friends to Experience Jesus"
+       },
+       "Pray to Jesus. Keep it brief, about 15 seconds, and pray with your eyes open. Use everyday language, ask Jesus to meet the need they shared, and trust Him with the outcome.",
+       {
+        "steps": [
+         "When a friend shares a worry or need, explain that asking Jesus for help is something you normally do in situations like this.",
+         "Ask, “Can I pray with you right now, out loud?” Pray if your friend says yes.",
+         "Pray together about the need that was shared. Thank Jesus for His love and care for that friend.",
+         "After the prayer, ask something simple like: \"Has anyone ever prayed for you like that before?\" or \"How did that feel for you?\""
+        ]
+       },
+       "Even if nothing obvious happens after you pray, you’ve shown practical care and brought your friend’s need to Jesus. Trust Him with the outcome and keep looking for opportunities to share and pray together."
+      ]
+     },
+     {
+      "id": "connect",
+      "title": "3. Connect",
+      "topic": "Connect",
+      "content": [
+       "When a friend senses something after you pray together or sees an answer to prayer, help them recognize that Jesus is at work in their life. Invite them to thank Him and respond in their own words."
+      ]
+     },
+     {
+      "id": "release",
+      "title": "4. Release",
+      "topic": "Release",
+      "content": [
+       "Encourage friends to share what they’ve experienced with Jesus and pray with the people in their own oikos. If they want to discover Jesus with others, help them gather friends to open the Bible together. Come alongside as they take the lead."
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "This week",
+    "text": "Ask Jesus to bring to mind people on your Oikos Map. Who is He inviting you to share with or pray with this week? Write down one name and your next step."
+   }
+  ]
+ }
+}
