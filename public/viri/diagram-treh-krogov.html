@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -231,6 +235,13 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><p data-key="b3.1">To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Ko rišete Diagram treh krogov, ga lahko pojasnite tako:</h2></div><ul class="blist"><li data-key="b4.1">Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.</li><li data-key="b4.2">Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.</li><li data-key="b4.3">Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas.</li><li data-key="b4.4">Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem.</li><li data-key="b4.5">Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti.</li></ul></div></section>
   <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Nato lahko postavite vprašanja, kot so:</h2></div><ul class="blist"><li data-key="b5.1">Kateri krog najbolje predstavlja vaše življenje zdaj?</li><li data-key="b5.2">Kateri krog predstavlja življenje, kakršnega si želite?</li><li data-key="b5.3">Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?</li><li data-key="b5.4">Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?</li></ul></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/odkrivanje-svetega-pisma"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odkrivanje Svetega pisma</span><span class="tool-desc">Pomagajte skupini na preprost in ponovljiv način brati, udejanjati in deliti Božjo besedo.</span></a></li><li><a class="tool-card" href="/viri/svetopisemski-sklopi"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Svetopisemski sklopi</span><span class="tool-desc">Izberite enega od šestih svetopisemskih sklopov za skupino odkrivanja ali duhovno družino.</span></a></li><li><a class="tool-card" href="/viri/zemljevid-oikos"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zemljevid oikos</span><span class="tool-desc">Prepoznajte ljudi in okolja odnosov, kamor vas je Bog že postavil ali poslal.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -180,6 +184,13 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b11-h">Possible Questions:</h2></div><ul class="blist"><li data-key="b11.1">What does this passage teach us about God?</li><li data-key="b11.2">What does it teach us about people?</li><li data-key="b11.3">What stands out to you?</li><li data-key="b11.4">What is one step you could take in response?</li><li data-key="b11.5">Is there someone you could share this passage with?</li></ul></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b12-h">Mission Gathering</h2></div><p data-key="b12.1">A Mission Gathering brings people together to serve and bless others in a practical way. This might include cleaning a local park, helping someone with a practical need, serving a school, or preparing something for people in need. Keep the activity simple, then reflect on what you noticed, where God may already be at work, and how you could continue serving.</p><p data-key="b12.2">Scripture Options: Luke 10:1–9; Matthew 25:34–40; Matthew 5:14–16; James 2:14–17; Luke 10:25–37; Titus 3:14; 1 John 3:16–18</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b13-h">Possible Questions:</h2></div><ul class="blist"><li data-key="b13.1">What did you notice as we served?</li><li data-key="b13.2">What needs or opportunities did we see?</li><li data-key="b13.3">Where might God already be at work here?</li><li data-key="b13.4">Is there someone we should pray for or follow up with?</li><li data-key="b13.5">What is one simple next step we could take together?</li></ul></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/prayer-times"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Times</span><span class="tool-desc">Seek God with leaders and Spiritual Families, listen to the Spirit, intercede, and remain dependent on Him.</span></a></li><li><a class="tool-card" href="/viri/en/healthy-teams"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Healthy Teams</span><span class="tool-desc">Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.</span></a></li><li><a class="tool-card" href="/viri/en/city-church"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>City Church</span><span class="tool-desc">Bring Spiritual Families and microchurches together for worship, stories, prayer, encouragement, and shared mission.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

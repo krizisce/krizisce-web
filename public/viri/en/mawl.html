@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -170,6 +174,13 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><p data-key="b1.1">As Disciple-Makers, we do not only teach disciples what to do—we walk closely with them and show them how to live. This means paying attention to their maturity, discerning what Jesus is already doing, and offering the care, encouragement, correction, or challenge they need for their next step.</p><p data-key="b1.2">Much of this happens in ordinary life and personal conversations, not only when the group gathers. Whether intentionally or not, we are always modeling something, and new followers of Jesus often learn by imitation. So we need to live as disciples worth multiplying, modeling simple, visible, and repeatable habits in how we pray, read Scripture, respond to sin, obey Jesus, love others, depend on Him, and live on mission. What we model early can become part of what they naturally practice and pass on to others.</p><p data-key="b1.3">MAWL—Model, Assist, Watch, Leave—helps us pass on healthy habits or skills without creating dependence on us. Use it to help others practice the disciple-making lifestyle, grow in confidence, and equip others to do the same.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b2-h">MAWL</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Model</h3><p data-key="b2.1">Briefly show the skill or habit in action. Let them see how you use it in everyday life.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Assist</h3><p data-key="b2.2">Help them try it with you. Encourage them, answer questions, and give simple feedback so they can grow in confidence.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Watch</h3><p data-key="b2.3">Observe as they begin using it in their own life. Debrief with them afterward and help them reflect on what they are learning.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Leave</h3><p data-key="b2.4">Release them to use it on their own. This does not mean abandoning them, but empowering them to live out what they have learned without depending on you.</p></li></ol></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">Notes</h2></div><ul class="blist"><li data-key="b3.1">The goal is for the other person to take increasing initiative while you provide less direction. Give opportunities to try early, allow room for mistakes, and resist taking over whenever something feels difficult. Stay close enough to encourage, reflect, and help without keeping yourself at the center.</li><li data-key="b3.2">Move through these stages at a pace suited to the person and the skill, returning to modeling or assistance when needed. Someone may be ready to facilitate a Discovery Bible Study while still needing help learning to pray with a friend.</li></ul></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/discovery-bible-study"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discovery Bible Study</span><span class="tool-desc">Help the group read, apply, and share God’s Word simply and reproducibly.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li><li><a class="tool-card" href="/viri/en/mentor-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mentor Coaching</span><span class="tool-desc">Help leaders grow through encouragement, accountability, practical training, and clear next steps.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

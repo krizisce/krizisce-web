@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -172,6 +176,13 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">Kaj si želite, da bi Bog <em>storil?</em></h2><p data-key="b3-p">Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Prepoznati moramo, kje Jezus deluje in kako nas vabi, da se mu pridružimo. Vzemite si čas za molitev, poslušanje in razmislek:</p></div><ul class="blist"><li data-key="b3.1"><b>Ljudje in kraji:</b> Koga vam je Bog položil na srce? Pomislite na svoj oikos, sosesko, delovno mesto, ljudi s skupnimi interesi ali občino.</li><li data-key="b3.2"><b>Sad kraljestva:</b> Katere spremembe želite videti, ko ti ljudje spoznavajo Jezusa in se učijo hoditi za njim? Kako bi izgledalo, če bi njegova ljubezen in kraljestvo tam postala vidna?</li><li data-key="b3.3"><b>Božje delovanje:</b> Kje že opažate duhovno odprtost, poglabljanje odnosov ali priložnosti za služenje?</li><li data-key="b3.4"><b>Vaš prispevek:</b> Kako bi Bog lahko uporabil vaše darove, izkušnje in odnose? V kakšno vlogo vas morda vabi?</li><li data-key="b3.5"><b>Množenje:</b> Kako lahko poskrbite, da se vam bodo drugi lahko pridružili pri tem, kar delate, ali da bodo to lahko počeli tudi sami?</li></ul></div></section>
   <section><div class="wrap"><div class="next"><small>Ubesedite svojo vizijo</small><span data-key="b4">V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«</span></div></div></section>
   <section class="intro"><div class="wrap"><p data-key="b5.1"><b>Naredite naslednji zvesti korak</b></p><p data-key="b5.2">Svojo nastajajočo vizijo delite z Jezusovim sledilcem, ki mu zaupate, in skupaj molite zanjo. S kom bi lahko začeli hoditi skupaj in kateri praktičen korak bi lahko naredili ta teden? Zapišite izjavo »Jaz bom …«.</p><p data-key="b5.3">Preden začnete, vam ni treba videti celotne slike. Svojo vizijo še naprej prinašajte pred Boga, jo preverjajte v luči Svetega pisma in jo izpopolnjujte, ko se učite skozi poslušnost.</p></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/zemljevid-oikos"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zemljevid oikos</span><span class="tool-desc">Prepoznajte ljudi in okolja odnosov, kamor vas je Bog že postavil ali poslal.</span></a></li><li><a class="tool-card" href="/viri/molitveni-sprehod"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni sprehod</span><span class="tool-desc">Med sprehodom prisluhnite, kje Bog že deluje, in v molitvi posredujte za ljudi in kraje.</span></a></li><li><a class="tool-card" href="/viri/duhovniska-molitev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Duhovniška molitev</span><span class="tool-desc">V molitvi posredujte za ljudi in kraje, upirajte se temi in blagoslavljajte to, kar odseva Božje kraljestvo.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

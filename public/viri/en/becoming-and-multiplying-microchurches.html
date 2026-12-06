@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -256,6 +260,13 @@ footer a{text-underline-offset:3px}
 <h3 data-key="b1.5.3">What stays the same after multiplication</h3>
 <ul><li data-key="b1.5.4.1">Each microchurch is still a Spiritual Family.</li><li data-key="b1.5.4.2">The DNA remains the same: Divine Truth, Nurturing Relationships, and Apostolic Mission.</li><li data-key="b1.5.4.3">The rhythms remain simple and reproducible.</li><li data-key="b1.5.4.4">Members continue living as Disciple-Makers in their own oikos, affinity, neighborhood, or občina.</li><li data-key="b1.5.4.5">The original microchurch asks again, &quot;Who is God calling us to love, serve, and reach in this next season?&quot;</li><li data-key="b1.5.4.6">Connection with the wider network continues.</li></ul>
 <ul><li><a href="/viri/en/222-rhythm">2–2–2 Rhythm</a></li></ul></div></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/what-is-a-microchurch"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>What is a Microchurch?</span><span class="tool-desc">Explore what a microchurch is and how a Spiritual Family lives out worship, community, and mission.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li><li><a class="tool-card" href="/viri/en/mentor-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mentor Coaching</span><span class="tool-desc">Help leaders grow through encouragement, accountability, practical training, and clear next steps.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

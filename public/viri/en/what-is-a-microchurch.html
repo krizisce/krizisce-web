@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -256,6 +260,13 @@ footer a{text-underline-offset:3px}
 <p data-key="b1.3.12">Local Team Leaders continue the same disciple-making life—abiding, sowing, helping people take root, nurturing Spiritual Families, and multiplying the harvest—while helping other leaders do the same.</p></div></div></section>
 <section class="handbook-section" id="related-section" aria-labelledby="related"><div class="wrap"><div class="handbook-copy"><h2 id="related" tabindex="-1" data-key="b1.4-h">Related tools</h2>
 <ul><li><a href="/viri/en/family-table">Family Table</a></li><li><a href="/viri/en/222-rhythm">2–2–2 Rhythm</a></li><li><a href="/viri/en/becoming-and-multiplying-microchurches">Becoming and Multiplying Microchurches</a></li><li><a href="/viri/en/microchurch-practices">Microchurch Practices</a></li></ul></div></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/microchurch-practices"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Microchurch Practices</span><span class="tool-desc">Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity.</span></a></li><li><a class="tool-card" href="/viri/en/222-rhythm"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>2–2–2 Rhythm</span><span class="tool-desc">A monthly rhythm of two times for worship, two connections with the wider body, and two acts of mission.</span></a></li><li><a class="tool-card" href="/viri/en/becoming-and-multiplying-microchurches"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Becoming and Multiplying Microchurches</span><span class="tool-desc">Use Acts 2 to discern how to become a microchurch, develop leaders, and send them into new Spiritual Families.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

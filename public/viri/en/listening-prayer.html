@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -170,6 +174,13 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><p data-key="b1.1">God&#x27;s love is the source of all we do, and prayer helps us stay close to His heart. Prayer is not simply a tool that supports the movement; it is the work from which movement comes. As we abide in Him, He shapes our hearts and prayers. We listen for where He is already at work, ask Him to bring His love and Kingdom near to the people around us, and respond to what He shows us.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b2-h">Listening <em>Prayer</em></h2><p data-key="b2-p">Listening Prayer is the practice of making space to hear and respond to God. We listen through Scripture and prayer, remaining attentive to how He may bring something to mind or deepen our understanding through everyday experiences and conversations.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Prepare</h3><p data-key="b2.1">Close your eyes, take a few slow, deep breaths, and quiet yourself before the Lord (Psalm 131).</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Focus</h3><p data-key="b2.2">Ask the Holy Spirit to help you hear His voice. Set aside distractions and focus your attention on Jesus (Hebrews 12:1–2).</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Engage</h3><p data-key="b2.3">Sometimes you may simply wait on the Spirit to speak. Other times, you can bring a question before the Lord:</p><ul><li data-key="b2.3.1">What do I need to hear from Your heart to mine today, Lord?</li><li data-key="b2.3.2">Lord, is there a friend, family member, or teammate You would have me encourage today? If so, what would You like me to say or do?</li></ul></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Listen</h3><p data-key="b2.4">Wait quietly and notice any Scripture, thought, picture, or impression that comes to mind. Write down what you sense God may be saying. Keep listening as you go through your day; understanding may come later through a conversation, an experience, or a moment of reflection.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Obey</h3><p data-key="b2.5">Hold what you sense humbly and weigh it against Scripture, seeking wisdom from trusted followers of Jesus when needed. Respond faithfully to what God makes clear, and never use an impression to pressure or control others.</p></li></ol></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b3-h">Notes</h2></div><p data-key="b3.1">God loves you and wants to speak to you. Listening grows out of an ongoing relationship with Him, grounded in confidence in His goodness. You do not need to force an impression or receive something specific every time. After asking, stay expectant as you continue your day. A walk or simple task can give you room to listen without straining for an answer.</p><p data-key="b3.2">If nothing is clear, ask, “Lord, is there anything in my attitude or expectations You want to address? Help me be willing to receive what You say.” This is an invitation to correction, not a reason to assume you have done something wrong.</p><p data-key="b3.3">If you sense something but are unsure, ask God for clarity and weigh it with Scripture and trusted followers of Jesus. If clarity does not come, trust His love and presence, and take the next faithful step with the wisdom you have.</p></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Next steps</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li><li><a class="tool-card" href="/viri/en/prayer-walking"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Walking</span><span class="tool-desc">As you walk, listen for where God is already at work and intercede for people and places.</span></a></li><li><a class="tool-card" href="/viri/en/vision"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vision</span><span class="tool-desc">Prayerfully describe what you long to see God do around you and identify a faithful next step.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

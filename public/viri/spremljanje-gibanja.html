@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -247,6 +251,13 @@ footer a{text-underline-offset:3px}
 <section class="handbook-section" id="review-and-respond-section" aria-labelledby="review-and-respond"><div class="wrap"><div class="handbook-copy"><h2 id="review-and-respond" tabindex="-1" data-key="b1.4-h">Preglejte in se odzovite: Spremljanje spremenite v molitev, učenje in dejanja.</h2>
 <ul><li data-key="b1.4.1.1">Kje Bog deluje in kaj se množi?</li><li data-key="b1.4.1.2">Kje pot zastaja?</li><li data-key="b1.4.1.3">Kaj se učimo?</li><li data-key="b1.4.1.4">Kakšna molitev, coaching, opremljanje, pionirsko delo ali podpora so potrebni?</li><li data-key="b1.4.1.5">Kateri je en zvest odziv?</li></ul>
 <p data-key="b1.4.2">Praznujte, kar je Bog naredil, in z informacijami ravnajte ponižno. Spremljanje gibanja služi ljudem in poslanstvu, ne nadzoru. Spremljajte le to, kar je koristno, in z osebnimi ali občutljivimi informacijami ravnajte odgovorno.</p></div></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/pot-delanja-ucencev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Raziščite pot</span><span class="tool-desc">Raziščite pet gibanj Poti delanja učencev in prepoznajte naslednji zvesti korak.</span></a></li><li><a class="tool-card" href="/viri/nastajanje-in-mnozenje-mikrocerkva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Nastajanje in množenje mikrocerkva</span><span class="tool-desc">Ob Apostolskih delih 2 presodite, kako postati mikrocerkev, razvijati voditelje in jih poslati v nove duhovne družine.</span></a></li><li><a class="tool-card" href="/viri/mentorski-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mentorski coaching</span><span class="tool-desc">Voditeljem pomagajte rasti s spodbudo, odgovornostjo, praktičnim usposabljanjem in jasnimi naslednjimi koraki.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

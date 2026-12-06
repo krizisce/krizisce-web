@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
@@ -96,6 +97,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 
+/* related resources */
+.tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
+
 /* download band */
 .more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
 
@@ -108,7 +112,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -172,6 +176,13 @@ footer a{text-underline-offset:3px}
   <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Skupine ljudi</span><h2 data-key="b3-h">Na koga <em>pomisliti?</em></h2><p data-key="b3-p">Te skupine vam lahko pomagajo, da se spomnite ljudi:</p></div><ul class="chips"><li data-key="b3.1">Prijatelji</li><li data-key="b3.2">Sorodniki</li><li data-key="b3.3">Ljudje s skupnimi interesi</li><li data-key="b3.4">Sosedje</li><li data-key="b3.5">Sodelavci / sošolci</li><li data-key="b3.6">Ljudje iz prejšnjih obdobij življenja</li></ul></div></section>
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Množenje</span><h2 data-key="b4-h">Poglejte z mislijo <em>na množenje</em></h2><p data-key="b4-p">Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:</p></div><ul class="blist"><li data-key="b4.1">Komu ljudje okoli njih naravno zaupajo, mu prisluhnejo ali se nanj obrnejo po nasvet?</li><li data-key="b4.2">Kdo povezuje ljudi med seboj ali bi vas lahko povabil v družino, skupino ali skupnost, ki je še ne poznate?</li><li data-key="b4.3">Kdo vas sprejema, je odprt za duhovne pogovore ali kaže zanimanje za Jezusa?</li><li data-key="b4.4">Kdo se odziva na to, kar odkriva o Jezusu, to udejanja v svojem življenju in deli z drugimi?</li><li data-key="b4.5">Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?</li><li data-key="b4.6">Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan.</li></ul></div></section>
   <section><div class="wrap"><div class="next"><small>Vaš naslednji korak</small><span data-key="b5">Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?</span></div></div></section>
+
+  <section class="tool-related paper" aria-labelledby="related-heading">
+    <div class="wrap">
+      <h2 id="related-heading">Naslednji koraki</h2>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/molitveni-koledar"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni koledar</span><span class="tool-desc">Uporabite mesečni koledar, da boste vztrajno in zavestno molili za ljudi v svojem oikosu.</span></a></li><li><a class="tool-card" href="/viri/multiply-app"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Aplikacija Multiply</span><span class="tool-desc">Molite za ljudi okoli sebe in zabeležite, kako Bog deluje v vsakdanjih odnosih.</span></a></li><li><a class="tool-card" href="/viri/vizija"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vizija</span><span class="tool-desc">V molitvi ubesedite, kaj si želite, da bi Bog storil med ljudmi in v krajih, ki vam jih je zaupal, ter prepoznajte naslednji zvesti korak.</span></a></li></ul>
+    </div>
+  </section>
 
   <section class="more">
     <div class="wrap">

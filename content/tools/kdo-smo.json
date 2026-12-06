@@ -1,0 +1,121 @@
+{
+ "id": "kdo-smo",
+ "slug": {
+  "sl": "kdo-smo",
+  "en": "who-we-are"
+ },
+ "sl": {
+  "title_plain": "Kdo smo",
+  "title_html": "Kdo smo",
+  "desc": "Spoznajte vizijo Križišča za Slovenijo, tri sestavine, ki oblikujejo našo mrežo, in kako sodelujemo.",
+  "og_desc": "Spoznajte vizijo Križišča za Slovenijo, tri sestavine, ki oblikujejo našo mrežo, in kako sodelujemo.",
+  "category": "Pot delanja učencev",
+  "kicker": "Priročnik gibanja",
+  "blocks": [
+   {
+    "type": "text",
+    "heading_html": "Naša vizija za Slovenijo",
+    "paragraphs": [
+     "Verjamemo, da si Bog želi, da vsak človek v Sloveniji spozna Očetovo ljubezen, se po Jezusu spravi z njim, hodi v moči Svetega Duha in raste kot učenec v skupnosti njegovega ljudstva. Jezus s svojo smrtjo in vstajenjem odpira pot v to življenje. Pošilja svojo Cerkev delat učence iz vseh narodov in jih učit izpolnjevati vse, kar je zapovedal.",
+     "Naša vizija je, da bi vsak človek v Sloveniji poznal nekoga, ki resnično sledi Jezusu, in imel vedno znova priložnost, da se sreča z dobro novico in se nanjo odzove.",
+     "Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.",
+     "Ko se ljudje spravijo z Bogom in se skupaj učijo živeti na Jezusov način, verjamemo, da bo evangelij obrodil viden sad tam, kjer živijo: v obnovljenih odnosih, praktični skrbi, radodarnosti, miru in upanju."
+    ]
+   },
+   {
+    "type": "triplet",
+    "paper": true,
+    "heading_html": "Kaj nas oblikuje",
+    "lead": "Našo mrežo sestavljajo običajni Jezusovi učenci, ki se učijo vsak dan živeti po njegovo in ljudem okoli sebe pomagajo, da ga srečajo tam, kjer so. Ko sledimo Jezusu, prebivamo v Očetu in sledimo vodstvu Svetega Duha, nam Bog omogoča delati učence, kamor koli gremo. Ta DNK se začne v vsakem Jezusovem učencu in se prenaša v naše odnose, duhovne družine, ekipe in mrežo. Oblikujejo ga tri bistvene sestavine: Duhovna resnica, Negovalni odnosi in Kraljevsko poslanstvo.",
+    "items": [
+     {
+      "h": "Duhovna resnica",
+      "t": "Hodimo z Jezusom, prebivamo v Očetovi ljubezni in dovolimo Božji besedi, da nas oblikuje. V molitvi se zanašamo na Boga, mu prisluhnemo, da prepoznamo, kje že deluje, in se odzivamo z vero in poslušnostjo."
+     },
+     {
+      "h": "Negovalni odnosi",
+      "t": "Živimo v odnosih, ki jih zaznamujeta veselje pripadnosti in požrtvovalna skupnost. Z vodenjem, ki služi, živimo svetopisemsko življenje »drug z drugim« in se medsebojno opremljamo, da lahko dobro služimo in ljubimo."
+     },
+     {
+      "h": "Kraljevsko poslanstvo",
+      "t": "Jezusu se pridružimo v njegovem odrešenjskem poslanstvu in sejemo semena Božjega kraljestva, da ga lahko spoznajo ljudje, ki so daleč od Boga. V svojem oikosu, med ljudmi s skupnimi interesi in v svoji občini delimo dobro novico, naredimo Božjo ljubezen oprijemljivo in se zanašamo na Svetega Duha, da nas vodi in nam daje moč, ko ljudem pomagamo doživeti njegovo kraljestvo."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading_html": "Kako se življenje širi",
+    "paragraphs": [
+     "Ta DNK oblikuje življenje, ki ga želimo množiti. Da bi imela vsaka oseba v Sloveniji vedno nove priložnosti za srečanje z Jezusom, se mora dobra novica širiti onkraj naših obstoječih odnosov in skupnosti. Želimo videti učence, ki delajo učence, duhovne družine, ki negujejo rast novih družin, in voditelje, ki opremljajo druge za vodenje. Tisti, ki prejmejo to življenje, se ga učijo predajati naprej in prinašajo dobro novico v nove odnose in kraje.",
+     "Ljudje lahko ponesejo dobro novico v odnose, v katere sami morda nikoli ne bomo vstopili. Novim učencem pomagamo prevzeti odgovornost za poslanstvo med njihovimi prijatelji, sorodniki, sosedi in sodelavci.",
+     "Jezus daje življenje, Sveti Duh daje moč in Bog daje rast. Običajne ljudi opremljamo z zgledom, vajo in spodbudo ter jim pomagamo delati zveste korake in opremljati tudi druge. Ob množenju iščemo tudi rast v ljubezni, značaju, poslušnosti in odgovornosti."
+    ]
+   },
+   {
+    "type": "text",
+    "paper": true,
+    "heading_html": "Kako sodelujemo",
+    "paragraphs": [
+     "Verjamemo, da imajo lokalne cerkve in krščanske organizacije v Božjem poslanstvu dopolnjujoče se vloge. Služimo skupaj s cerkvami in drugimi krščanskimi službami ter opremljamo in povezujemo običajne Jezusove učence za delanje učencev prek meja odnosov, kultur in krajev. Želimo krepiti zvesto pričevanje in videti množenje novih učencev tam, kjer Jezusa še ne poznajo."
+    ]
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Who We Are",
+  "title_html": "Who We Are",
+  "desc": "Get to know Križišče’s vision for Slovenia, the three essentials that shape our network, and how we work with others.",
+  "og_desc": "Get to know Križišče’s vision for Slovenia, the three essentials that shape our network, and how we work with others.",
+  "category": "Disciple-Making Pathway",
+  "kicker": "Movement Handbook",
+  "blocks": [
+   {
+    "type": "text",
+    "heading_html": "Our vision for Slovenia",
+    "paragraphs": [
+     "We believe God's heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life, and sends His Church to make disciples of all nations, teaching them to obey everything He commanded.",
+     "Our vision is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.",
+     "We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God's Word.",
+     "As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through restored relationships, practical care, generosity, peace, and hope."
+    ]
+   },
+   {
+    "type": "triplet",
+    "paper": true,
+    "heading_html": "What shapes us",
+    "lead": "Our network is made up of ordinary followers of Jesus learning to live His way in everyday life and helping people around them encounter Him where they are. As we follow Jesus, abide in the Father, and walk in step with the Holy Spirit, God enables us to make disciples wherever we go. This DNA begins in each follower of Jesus and is carried into our relationships, Spiritual Families, teams, and network. It is shaped by three essential elements: Divine Truth, Nurturing Relationships, and Apostolic Mission.",
+    "items": [
+     {
+      "h": "Divine Truth",
+      "t": "We walk with Jesus, abide in the Father's love, and are formed by God's Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience."
+     },
+     {
+      "h": "Nurturing Relationships",
+      "t": "We live in relationships marked by joyful belonging and sacrificial community. Through servant-hearted leadership, we practice the \"one another\" life of Scripture and equip one another to love and serve well."
+     },
+     {
+      "h": "Apostolic Mission",
+      "t": "We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. In our oikos, affinity, and občina, we share the good news, make God's love tangible, and depend on the Holy Spirit to lead and empower us as we help people experience His Kingdom."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "heading_html": "How this life spreads",
+    "paragraphs": [
+     "This DNA shapes the life we want to multiply. For every person in Slovenia to have repeated opportunities to encounter Jesus, the good news must spread beyond our existing relationships and communities. We want to see disciples who make disciples, Spiritual Families that nurture new families, and leaders who equip others to lead. Those who receive this life learn to pass it on, carrying the good news into new relationships and places.",
+     "People can carry the good news into relationships we may never enter. We help new disciples take responsibility for the mission among their own friends, relatives, neighbors, and coworkers.",
+     "Jesus gives life, the Holy Spirit empowers, and God gives the growth. We equip ordinary people through modeling, practice, and encouragement, helping them take faithful steps and equip others too. We look for growing love, character, obedience, and responsibility alongside multiplication."
+    ]
+   },
+   {
+    "type": "text",
+    "paper": true,
+    "heading_html": "How we work with others",
+    "paragraphs": [
+     "We believe local churches and Christian organizations serve complementary roles in God's mission. We serve alongside churches and ministries, equipping and connecting ordinary followers of Jesus to make disciples across relational, cultural, and geographic boundaries. We hope to strengthen faithful witness and see new disciples multiply where Jesus is not yet known."
+    ]
+   }
+  ]
+ }
+}
