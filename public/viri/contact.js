@@ -1,4 +1,6 @@
 (function () {
+  window.KZ?.breaks?.();
+
   const site = window.KZ_SITE || {};
   const lang = document.documentElement.lang;
   const formUrl = lang === 'en' ? site.formUrlEn || site.formUrl : site.formUrl;

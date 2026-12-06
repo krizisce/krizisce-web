@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <script src="/viri/index-movements.js" defer></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
@@ -93,17 +95,24 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
 .movements{container-type:inline-size}
 .movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
-.movement{--tool-column:calc((100% - 12px) / 2);position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column) 40px;column-gap:24px;padding-block:20px}
+.movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
 /* Match the resource grid's 16rem minimum card width and 12px gap. */
 @container (inline-size >= calc(48rem + 24px)){.movement{--tool-column:calc((100% - 24px) / 3)}}
 @container (inline-size < calc(32rem + 12px)){.movement{--tool-column:100%}}
 .movement-more{grid-column:1/-1}
 .movement-more summary{position:absolute;inset-block-start:36px;inset-inline-end:0;display:block;padding:0}
+@media(min-width:721px){
+  .movement-more summary{
+    inset-inline-start:min(calc(var(--arrow-max) + var(--toggle-gap)),calc(100% - var(--tool-column) - var(--feature-gap) - var(--toggle-size)));
+    inset-inline-end:auto;
+  }
+}
 .movement-more .movement-tools{padding-block:20px 4px}
 .movement-feature{list-style:none;margin:0;padding:0;min-width:0;align-self:start}
 .tool-start{justify-self:end;font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
 .search-results .tool-start{display:none}
-.movement-title{width:min(100%,330px);color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
+.movement-title{width:min(100%,var(--arrow-max));color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
+.movement:has(.movement-more) .movement-title{width:min(calc(100% - var(--toggle-size) - var(--toggle-gap)),var(--arrow-max))}
 .movement-heading{position:relative;display:flex;align-items:center;width:100%;min-height:72px;padding:15px 40px 15px 22px}
 .movement-trigger{border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:start}
 .movement-trigger:enabled{cursor:pointer}
@@ -139,7 +148,6 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 @media(max-width:720px){
   .start-help-options{grid-template-columns:minmax(0,1fr)}
   .movement{grid-template-columns:minmax(0,1fr)}
-  .movement:has(.movement-more) .movement-title{width:min(calc(100% - 52px),330px)}
   .movement-feature{justify-self:start;width:var(--tool-column);margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
@@ -167,7 +175,8 @@ a.tool-card:is(:hover,:focus-visible){
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 .contact{padding-block-end:clamp(64px,9vw,112px)}
-.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.contact .kz-break{min-block-size:37px}
+.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
 .contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
 .contact p{color:var(--ink-soft);margin-bottom:20px}
 .contact a{text-underline-offset:3px}
@@ -369,6 +378,7 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
 </section>
 <section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
   <div class="wrap">
+    <div class="kz-break" aria-hidden="true"></div>
     <div class="contact-panel">
       <div>
         <h2 id="contact-title">Spoznajmo se.</h2>
