@@ -217,18 +217,6 @@
    "url_en": "/viri/en/multiply-app"
   },
   {
-   "slug_sl": "myfriends",
-   "title_sl": "MyFriends",
-   "title_en": "MyFriends",
-   "card_sl": "Vadite, kako v vsakdanjih odnosih skrbeti za ljudi in jim pomagati odkrivati Jezusa.",
-   "card_en": "Practise caring for people in your everyday relationships and helping them discover Jesus.",
-   "movement": "sow",
-   "ring": null,
-   "kind": null,
-   "url_sl": "/myfriends",
-   "url_en": "/myfriends"
-  },
-  {
    "slug_sl": "odkrivanje-svetega-pisma",
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
@@ -469,6 +457,18 @@
    "kind": null,
    "url_sl": "/ITGM",
    "url_en": "/ITGM"
+  },
+  {
+   "slug_sl": "myfriends",
+   "title_sl": "MyFriends",
+   "title_en": "MyFriends",
+   "card_sl": "Vadite, kako v vsakdanjih odnosih skrbeti za ljudi in jim pomagati odkrivati Jezusa.",
+   "card_en": "Practise caring for people in your everyday relationships and helping them discover Jesus.",
+   "movement": "harvest",
+   "ring": null,
+   "kind": null,
+   "url_sl": "/myfriends",
+   "url_en": "/myfriends"
   },
   {
    "slug_sl": "zdrave-ekipe",
