@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <script src="/viri/index-movements.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -139,6 +141,13 @@ a.tool-card:is(:hover,:focus-visible){
 .tool-status{font:500 14px/1.4 var(--sans)}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
+.contact{padding-block-end:clamp(64px,9vw,112px)}
+.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
+.contact p{color:var(--ink-soft);margin-bottom:20px}
+.contact a{text-underline-offset:3px}
+.contact iframe{display:block;width:100%;min-height:360px;border:0}
+@media(max-width:860px){.contact-panel{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{display:grid;gap:14px}footer img{height:30px;width:auto;display:block}
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}
 
@@ -273,6 +282,18 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
   <ul class="search-results tool-cards" role="list"></ul>
 </div>
 </div>
+<section class="contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2 id="contact-title">Spoznajmo se.</h2>
+        <p>Bi rad z nami raziskal ali preizkusil katerega od teh virov? Te zanima, kako začeti skupino? Oglasi se in povej, kaj te zanima.</p>
+        <a href="mailto:info@krizisce.com" id="contact-email">info@krizisce.com</a>
+      </div>
+      <div id="contact-form" data-title="Obrazec za stik"></div>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap">
   <a href="/" aria-label="Križišče – domov"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>

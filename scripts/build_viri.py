@@ -109,6 +109,8 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
+    contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
+    contact_intro="Bi rad z nami raziskal ali preizkusil katerega od teh virov? Te zanima, kako začeti skupino? Oglasi se in povej, kaj te zanima.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
@@ -140,6 +142,8 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
+    contact_title="Let’s meet.", contact_form="Contact form",
+    contact_intro="Would you like to explore or try one of these resources with us? Curious about starting a group? Get in touch and tell us what you’re interested in.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
     center=("Disciple-Making", "Pathway"),
@@ -368,6 +372,13 @@ a.tool-card:is(:hover,:focus-visible){
 .tool-status{font:500 14px/1.4 var(--sans)}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
+.contact{padding-block-end:clamp(64px,9vw,112px)}
+.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
+.contact p{color:var(--ink-soft);margin-bottom:20px}
+.contact a{text-underline-offset:3px}
+.contact iframe{display:block;width:100%;min-height:360px;border:0}
+@media(max-width:860px){.contact-panel{grid-template-columns:minmax(0,1fr)}}
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}footer .wrap{display:grid;gap:14px}footer img{height:30px;width:auto;display:block}
 footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offset:3px}
 """
@@ -398,6 +409,8 @@ def page(L):
 <link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <script src="/viri/index-movements.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>{CSS + ART_CSS}</style>
 <script src="/assets/resources-header.js"></script>
 </head>
@@ -409,6 +422,18 @@ def page(L):
 <main>
 {finder(L)}
 {sections(L)}
+<section class="contact" id="kontakt" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2 id="contact-title">{esc(L['contact_title'])}</h2>
+        <p>{esc(L['contact_intro'])}</p>
+        <a href="mailto:info@krizisce.com" id="contact-email">info@krizisce.com</a>
+      </div>
+      <div id="contact-form" data-title="{esc(L['contact_form'])}"></div>
+    </div>
+  </div>
+</section>
 </main>
 <footer><div class="wrap">
   <a href="/" aria-label="{esc(L['home'])}"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
