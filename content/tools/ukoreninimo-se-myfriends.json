@@ -1,0 +1,258 @@
+{
+ "id": "ukoreninimo-se-myfriends",
+ "myfriends_training": true,
+ "slug": {
+  "sl": "ukoreninimo-se-myfriends",
+  "en": "root-myfriends"
+ },
+ "sl": {
+  "title_plain": "Ukoreninimo se · MyFriends",
+  "title_html": "Ukoreninimo se&nbsp;· <em>MyFriends</em>",
+  "desc": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, udejanjajo Božjo besedo in naredijo naslednji korak vere.",
+  "og_desc": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, udejanjajo Božjo besedo in naredijo naslednji korak vere.",
+  "category": "Ukoreninimo se",
+  "kicker": "Orodje · Ukoreninimo se",
+  "verse": {
+   "text": "»Našli smo Mesija« (kar v prevodu pomeni Maziljenec). Privedel ga je k Jezusu.",
+   "ref": "Janez 1,40–42a"
+  },
+  "blocks": [
+   {
+    "type": "list",
+    "heading_html": "Ukoreninimo se v Božji besedi",
+    "lead": "Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji odpiramo Sveto pismo tam, kjer so. Vodiči odkrivanja pomagajo skupini odkrivati Jezusa in se zanašati nanj namesto na voditelja, drugi pa jim stojijo ob strani, pokažejo zgled in pomagajo, ne da bi prevzeli vodenje. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: »Spreobrnite se in verujte«.",
+    "items": [
+     "**Zbirajmo se** · Pomagajte duhovno odprtim prijateljem zbrati ljudi iz njihovega oikosa za Odkrivanje Svetega pisma.",
+     "**Odkrivajmo** · Skupaj berite, udejanjajte in delite Božjo besedo ter skozi njeno zgodbo odkrivajte Jezusa.",
+     "**Praznujmo** · Pripravljene povabite, naj se spreobrnejo in verujejo. Z njihovimi bližnjimi praznujte novo življenje v Jezusu.",
+     "**Posvetimo se** · Kot duhovna družina se posvetite Jezusu, drug drugemu in skupnemu poslanstvu."
+    ]
+   },
+   {
+    "type": "handbook",
+    "nav_label": "Na tej strani",
+    "sections": [
+     {
+      "id": "gather",
+      "title": "5. Zbirajmo se",
+      "topic": "Zbirajmo se",
+      "content": [
+       "Ko prijatelji želijo izvedeti več o Jezusu, jim pomagajte povabiti ljudi, ki jih že poznajo. Skupina tako začne v odnosih, kjer že obstaja zaupanje. Najbolje je začeti s skupino, lahko pa začnete tudi z eno osebo. Ko se začnejo redno srečevati, naj vaš prijatelj postane vodič odkrivanja. Stojte mu ob strani, pokažite zgled in mu pomagajte, da sam vodi skupino.",
+       {
+        "heading": "Pomagajte prijateljem zbrati ljudi iz njihovega oikosa"
+       },
+       {
+        "items": [
+         "Prijatelja spodbudite, naj zbere ljudi iz svojega oikosa, ki jih zanima Jezus.",
+         "Poiščite način srečevanja, ki že ustreza njihovemu vsakdanu, na primer ob kosilu ali po službi.",
+         "Začnite z Odkrivanjem Svetega pisma in izberite odlomek iz sklopa Življenjska načela."
+        ]
+       },
+       {
+        "links": [
+         {
+          "title": "Odkrivanje Svetega pisma",
+          "href": "/viri/odkrivanje-svetega-pisma"
+         },
+         {
+          "title": "Svetopisemski sklopi: Življenjska načela in Od Geneze do Jezusa",
+          "href": "/viri/odkrivanje-svetega-pisma#b1-passages"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discover",
+      "title": "6. Odkrivajmo",
+      "topic": "Odkrivajmo",
+      "content": [
+       "Ko se skupina redno srečuje in si želi izvedeti več o Jezusu, začnite sklop Od Geneze do Jezusa. Odlomki pomagajo skupini videti, kako zgodba Svetega pisma kaže na Jezusa. Sklop se konča z Nikodemovo zgodbo in povabilom, naj se spreobrnejo in verujejo.",
+       {
+        "heading": "Pomagajte skupini odkrivati Jezusa skozi zgodbo Svetega pisma"
+       },
+       {
+        "items": [
+         "Srečujte se redno, najbolje vsak teden, in skupaj preberite naslednji odlomek.",
+         "Vsak naj pove, kako bo udejanjil prebrano, z enim konkretnim korakom »Jaz bom …«.",
+         "Pogovorite se, s kom bi lahko delili prebrano ali povedali, kako Bog deluje v njihovem življenju."
+        ]
+       },
+       {
+        "links": [
+         {
+          "title": "Svetopisemski sklopi: Življenjska načela in Od Geneze do Jezusa",
+          "href": "/viri/odkrivanje-svetega-pisma#b1-passages"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "celebrate",
+      "title": "7. Praznujmo",
+      "topic": "Praznujmo",
+      "content": [
+       "Ko je kdo pripravljen, ga povabite, naj se spreobrne in veruje v Jezusa, tudi če so drugi še na poti odkrivanja. Spreobrniti se in verovati pomeni obrniti se od svoje poti, zaupati Jezusu in se mu predati kot Gospodu.",
+       "Spodbudite ga, naj novo življenje praznuje s prijatelji, družino in drugimi iz svojega oikosa. V središču praznovanja je lahko krst kot javni izraz vere ali pa se zberejo na preprostem srečanju.",
+       {
+        "links": [
+         {
+          "title": "Diagram treh krogov",
+          "href": "/viri/diagram-treh-krogov"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "commit",
+      "title": "8. Posvetimo se",
+      "topic": "Posvetimo se",
+      "content": [
+       "Pomagajte novim učencem rasti kot duhovna družina, ki se zanaša na Jezusa, skupaj slavi Boga, skrbi drug za drugega in živi poslanstvo. Ta predanost se vidi v vsakdanu, ko skupaj jedo, si pomagajo, služijo, si odpuščajo in si stojijo ob strani v težkih obdobjih.",
+       {
+        "links": [
+         {
+          "title": "Družinska miza",
+          "href": "/viri/druzinska-miza"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Ta teden",
+    "text": "Kdo od vaših prijateljev si želi izvedeti več o Jezusu? Vprašajte ga, koga bi rad povabil, da skupaj odprejo Sveto pismo, in mu ponudite pomoč pri prvem srečanju."
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Root · MyFriends",
+  "title_html": "Root&nbsp;· <em>MyFriends</em>",
+  "desc": "Help friends gather people they know to discover Jesus, put God’s Word into practice, and take their next step of faith.",
+  "og_desc": "Help friends gather people they know to discover Jesus, put God’s Word into practice, and take their next step of faith.",
+  "category": "Root",
+  "kicker": "Tool · Root",
+  "verse": {
+   "text": "“We have found the Messiah” (which means Christ). He brought him to Jesus.",
+   "ref": "John 1:40–42a"
+  },
+  "blocks": [
+   {
+    "type": "list",
+    "heading_html": "Take Root in the Word",
+    "lead": "When God reveals spiritually open people, we help them take root in His Word by opening Scripture with them and their friends where they are. Discovery Guides help the group discover Jesus and depend on Him rather than on a leader, while others come alongside to model and assist without taking over. As they read, apply, and share God's Word together as a Discovery Group, they move toward Jesus' call to \"repent and believe.\"",
+    "items": [
+     "**Gather** · Equip spiritually open friends to gather people they already know for Discovery Bible Study (DBS).",
+     "**Discover** · Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word together.",
+     "**Celebrate** · Invite those who are ready to repent and believe. Celebrate new life in Jesus with the people close to them.",
+     "**Commit** · Build shared commitment to Jesus, one another, and mission as a Spiritual Family."
+    ]
+   },
+   {
+    "type": "handbook",
+    "nav_label": "On this page",
+    "sections": [
+     {
+      "id": "gather",
+      "title": "5. Gather",
+      "topic": "Gather",
+      "content": [
+       "When friends want to learn more about Jesus, help them invite people they already know. The group starts with relationships where trust already exists. Begin with a group if you can, or with one other person. As they begin to meet regularly, let your friend serve as the Discovery Guide. Come alongside to model and help as your friend leads.",
+       {
+        "heading": "Help Your Friends Gather People from Their Oikos"
+       },
+       {
+        "items": [
+         "Encourage your friend to invite people from their oikos who are curious about Jesus.",
+         "Find a time and place that fit their everyday lives, such as over lunch or after work.",
+         "Use Discovery Bible Study and begin with a passage from the Life Principles set."
+        ]
+       },
+       {
+        "links": [
+         {
+          "title": "Discovery Bible Study",
+          "href": "/viri/en/discovery-bible-study"
+         },
+         {
+          "title": "Scripture sets: Life Principles and Genesis to Jesus",
+          "href": "/viri/en/discovery-bible-study#b1-passages"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discover",
+      "title": "6. Discover",
+      "topic": "Discover",
+      "content": [
+       "When the group is meeting regularly and wants to learn more about Jesus, begin the Genesis to Jesus set. These passages help the group see how the story of Scripture points to Jesus. The set ends with Nicodemus’s story and an invitation to repent and believe.",
+       {
+        "heading": "Help the Group Discover Jesus Through the Story of Scripture"
+       },
+       {
+        "items": [
+         "Meet regularly, ideally weekly, and read the next passage together.",
+         "Ask each person to name one concrete “I will” step to put the passage into practice.",
+         "Ask whom they could share the passage with or tell about how God is working in their lives."
+        ]
+       },
+       {
+        "links": [
+         {
+          "title": "Scripture sets: Life Principles and Genesis to Jesus",
+          "href": "/viri/en/discovery-bible-study#b1-passages"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "celebrate",
+      "title": "7. Celebrate",
+      "topic": "Celebrate",
+      "content": [
+       "When someone is ready, invite them to repent and believe in Jesus, even while others are still discovering. Repentance and faith mean turning from our own way, trusting Jesus, and surrendering to Him as Lord.",
+       "Encourage them to celebrate new life with friends, family, and others in their oikos. Baptism can be the focus of the celebration as a public expression of faith, or they can mark the decision with a simple gathering.",
+       {
+        "links": [
+         {
+          "title": "3 Circles Diagram",
+          "href": "/viri/en/3-circles"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "commit",
+      "title": "8. Commit",
+      "topic": "Commit",
+      "content": [
+       "Help new disciples grow as a Spiritual Family that depends on Jesus, worships together, cares for one another, and lives on mission. That commitment takes shape in ordinary life as they eat together, help and serve one another, forgive each other, and walk through hard seasons side by side.",
+       {
+        "links": [
+         {
+          "title": "Family Table",
+          "href": "/viri/en/family-table"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "This week",
+    "text": "Who among your friends wants to learn more about Jesus? Ask whom they’d like to invite to open the Bible together, and offer to help them get started."
+   }
+  ]
+ }
+}

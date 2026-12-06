@@ -18,6 +18,7 @@
  "duhovniska-molitev": ["molitveni-sprehod", "skupni-cas-molitve", "vizija"],
  "multiply-app": ["zemljevid-oikos", "molitveni-koledar", "vizija"],
  "odkrivanje-svetega-pisma": ["dbs-zaznamek", "svetopisemski-sklopi", "pouk"],
+ "ukoreninimo-se-myfriends": ["myfriends", "dbs-zaznamek", "kaj-je-mikrocerkev"],
  "dbs-zaznamek": ["odkrivanje-svetega-pisma", "svetopisemski-sklopi", "druzinska-miza"],
  "diagram-treh-krogov": ["odkrivanje-svetega-pisma", "svetopisemski-sklopi", "zemljevid-oikos"],
  "molitev-preobrazbe": ["molitev-za-svobodo", "molitev-poslusanja", "druzinska-miza"],
