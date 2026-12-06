@@ -191,6 +191,18 @@
    "url_en": "/viri/en/priestly-prayer"
   },
   {
+   "slug_sl": "multiply-app",
+   "title_sl": "Aplikacija Multiply",
+   "title_en": "Multiply App",
+   "card_sl": "Molite za ljudi okoli sebe in zabeležite, kako Bog deluje v vsakdanjih odnosih.",
+   "card_en": "Pray for people around you and record where you notice God at work in everyday relationships.",
+   "movement": "sow",
+   "ring": null,
+   "kind": null,
+   "url_sl": "/viri/multiply-app",
+   "url_en": "/viri/en/multiply-app"
+  },
+  {
    "slug_sl": "myfriends",
    "title_sl": "MyFriends",
    "title_en": "MyFriends",
