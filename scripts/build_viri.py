@@ -8,6 +8,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "content/tools.json", encoding="utf-8"))
 TOOLS = DATA["tools"]
+TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
 esc = html.escape
 
@@ -109,6 +110,11 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
+    search_example="Npr. molitev", start_tools="Orodja za začetek",
+    help_title="Potrebuješ pomoč pri prvem koraku?",
+    help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
+    help_connect="Stopi v stik z nami",
+    help_coaching="Pogovorimo se, kako te lahko z mentorstvom podpremo pri delanju učencev.",
     contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
     contact_intro="Bi rad z nami raziskal ali preizkusil katerega od teh virov? Te zanima, kako začeti skupino? Oglasi se in povej, kaj te zanima.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
@@ -142,6 +148,11 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
+    search_example="E.g. prayer", start_tools="Pathway tools",
+    help_title="Need help finding where to start?",
+    help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
+    help_connect="Connect with us",
+    help_coaching="Talk with us about coaching as you learn to make disciples.",
     contact_title="Let’s meet.", contact_form="Contact form",
     contact_intro="Would you like to explore or try one of these resources with us? Curious about starting a group? Get in touch and tell us what you’re interested in.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
@@ -161,12 +172,14 @@ EN = dict(
 
 START = ["pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
 def groups(L):
-    by = {t["slug_sl"]: t for t in TOOLS}
     def pick(pred):
         out = [t for t in TOOLS if pred(t)]
         if L["only_confirmed"]: out = [t for t in out if t.get(L["file_key"])]
         return out
-    g = [("start", PATHWAY[L["lang"]]["title_plain"], [by[s] for s in START if (not L["only_confirmed"] or by[s].get(L["file_key"]))])]
+    start_tools = [TOOLS_BY_SLUG[slug] for slug in START]
+    if L["only_confirmed"]:
+        start_tools = [tool for tool in start_tools if tool.get(L["file_key"])]
+    g = [("start", PATHWAY[L["lang"]]["title_plain"], start_tools)]
     for m in MOVES:
         g.append((m, L["mv"][m], pick(lambda t, m=m: t["movement"] == m)))
     leadership = []
@@ -204,7 +217,9 @@ def sections(L):
         if gid == "start":
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
-                     f'<p>{esc(handbook_intro[0])}</p></div>{body}</section>')
+                     f'<p>{esc(handbook_intro[0])}</p></div>'
+                     f'<details class="pathway-tools" id="pathway-tools"><summary>'
+                     f'{esc(L["start_tools"])}{PLUS}</summary><div class="movement-tools">{body}</div></details></section>')
         else:
             arrow = ARROW if gid in MOVES else ""
             title = esc(titles.get(gid, name))
@@ -217,16 +232,36 @@ def sections(L):
             )
     expand = esc(L["expand_all"])
     collapse = esc(L["collapse_all"])
-    search = esc(L["search_tools"])
     controls = f"""<div class="tool-controls" hidden>
-  <input class="tool-search" type="search" aria-label="{search}" placeholder="{search}" aria-controls="tool-search-results">
   <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
-</div>
-<div id="tool-search-results">
-  <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
-  <ul class="search-results tool-cards" role="list"></ul>
 </div>"""
-    return start + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
+    return start + '\n' + starting_help(L) + '\n<div class="tool-sections wrap movements" id="tool-library">\n' + "\n".join(movements) + '\n' + controls + '\n</div>'
+
+def starting_help(L):
+    challenges = TOOLS_BY_SLUG["izzivi"]
+    return f"""<section class="start-help wrap" id="starting-help" aria-labelledby="start-help-title">
+  <div class="start-help-panel">
+    <h2 id="start-help-title">{esc(L['help_title'])}</h2>
+    <div class="start-help-options">
+      <div>
+        <a href="{esc(challenges[L['url_key']])}">{esc(challenges[f"card_title_{L['lang']}"])} <span aria-hidden="true">→</span></a>
+        <p>{esc(L['help_challenges'])}</p>
+      </div>
+      <div>
+        <a href="#kontakt">{esc(L['help_connect'])} <span aria-hidden="true">↓</span></a>
+        <p>{esc(L['help_coaching'])}</p>
+      </div>
+      <div class="start-help-search" hidden>
+        <label for="tool-search">{esc(L['search_tools'])}</label>
+        <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
+      </div>
+    </div>
+    <div id="tool-search-results">
+      <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
+      <ul class="search-results tool-cards" role="list"></ul>
+    </div>
+  </div>
+</section>"""
 
 def finder(L):
     options = [
@@ -312,6 +347,16 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .tool-sections details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
 .tool-sections summary:hover .pm{color:var(--orange)}
 .tool-sections details[open] summary:hover .pm{color:var(--ivory)}
+.pathway-tools{border-top:1px solid var(--rule)}
+.pathway-tools summary{grid-template-columns:minmax(0,1fr) 40px;font:700 clamp(19px,2vw,23px)/1.2 var(--display)}
+.start-help{margin-bottom:clamp(28px,5vw,64px)}
+.start-help-panel{padding:clamp(24px,4vw,48px);border-radius:24px;background:var(--paper)}
+.start-help h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
+.start-help-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px clamp(24px,4vw,48px)}
+.start-help-options :is(a,label){display:inline-block;font:600 17px/1.35 var(--display);margin-bottom:6px}
+.start-help-options a{text-underline-offset:4px}
+.start-help-options a:hover{color:var(--blue)}
+.start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
 .movement summary{grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px}
 .movement .pm{grid-column:-2}
 .movement-title{position:relative;display:flex;align-items:center;min-height:72px;padding:15px 40px 15px 22px;color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
@@ -334,7 +379,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .movement-tools{padding-bottom:24px}
 .tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
 .tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
-.tool-search{width:min(100%,260px);min-width:0;font:400 16px/1.3 var(--sans)}
+.tool-search{display:block;width:100%;min-width:0;background:var(--ivory);font:400 16px/1.3 var(--sans)}
 .tool-search::placeholder{color:var(--ink-soft)}
 .toggle-movements{flex:none;font:600 15px/1.3 var(--sans);cursor:pointer}
 .toggle-movements:hover{background:var(--paper)}
@@ -343,6 +388,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .search-status:empty{margin:0}
 .search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
+  .start-help-options{grid-template-columns:minmax(0,1fr)}
   .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
   .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
   .movement-desc{grid-column:1/-1;grid-row:2}
@@ -422,7 +468,7 @@ def page(L):
 <main>
 {finder(L)}
 {sections(L)}
-<section class="contact" id="kontakt" aria-labelledby="contact-title">
+<section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
   <div class="wrap">
     <div class="contact-panel">
       <div>

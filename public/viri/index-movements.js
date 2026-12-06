@@ -46,6 +46,7 @@
 
     search.addEventListener('input', updateResults);
     window.addEventListener('pageshow', updateResults);
+    search.closest('.start-help-search').hidden = false;
   }
 
   document.querySelectorAll('.pathway-art a, .finder-choices a').forEach(link => {
