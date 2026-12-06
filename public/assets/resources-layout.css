@@ -12,6 +12,7 @@
   --gut: max(24px, env(safe-area-inset-left, 0px));
   --gutr: max(24px, env(safe-area-inset-right, 0px));
   --hdr: 100px;
+  --resource-hero-top: clamp(32px, 5vw, 72px);
 }
 
 html { scroll-padding-top: calc(var(--hdr) + env(safe-area-inset-top, 0px)); }
@@ -22,6 +23,19 @@ html { scroll-padding-top: calc(var(--hdr) + env(safe-area-inset-top, 0px)); }
   padding-left: var(--gut);
   padding-right: var(--gutr);
 }
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font: 600 12px/1.2 var(--sans);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.hero-label .kz-s { width: 11px; color: var(--orange); }
 
 body::before {
   content: "";

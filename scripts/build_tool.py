@@ -456,7 +456,6 @@ def build(tool, lang):
       </div>
       <p class="meta">{meta}</p>
 """
-    hero_kicker = "" if finder else f'      <span class="label">{KZ}{esc(c["kicker"])}</span>\n'
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
     if tool.get("app_url"):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
@@ -472,7 +471,6 @@ def build(tool, lang):
         css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
         page_class = ' class="pathway-skills"'
         hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
-        hero_kicker = ""
         print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
     return f"""<!doctype html>
@@ -515,8 +513,12 @@ def build(tool, lang):
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="{u['index']}">{esc(u['index_name'])}</a> &nbsp;/&nbsp; {esc(c['category'])}</p>
-{hero_kicker}      <h1 data-key="title">{c['title_html']}</h1>
+      <p class="hero-label tool-breadcrumb">
+        <a href="{u['index']}"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>{esc(u['index_name'])}</span></a>
+        <span aria-hidden="true">/</span>
+        <span>{esc(c['category'])}</span>
+      </p>
+      <h1 data-key="title">{c['title_html']}</h1>
 {hero_content}{verse}    </div>
   </section>
 

@@ -52,11 +52,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* hero */
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
-.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
-.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.crumb a:hover{color:var(--orange);border-color:var(--orange)}
-.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500;margin:16px 0 0}
+.hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
+.tool-breadcrumb{align-items:flex-start}
+.tool-breadcrumb a{display:inline-flex;align-items:center;gap:inherit;text-decoration:none}
+.tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tool-breadcrumb a:hover span{text-decoration-color:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .hero h1 em{font-style:inherit}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
@@ -120,7 +121,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -186,9 +187,8 @@ footer a{text-underline-offset:3px}
 }
 .dbs-resource [hidden]{display:none!important}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
-.dbs-resource .hero{padding-block:26px 20px}
-.dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);margin-block:0;line-height:1.04}
-.dbs-resource:not(.dbs-leading) .hero h1{margin-top:10px}
+.dbs-resource .hero{padding-bottom:20px}
+.dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04}
 .dbs-resource .dbs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-bottom:12px}
 .dbs-modes,.dbs-sets{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--paper)}
 .dbs-resource button:not(.btn),.dbs-dock a{min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
@@ -298,8 +298,11 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Ukoreninimo se</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Orodje · Ukoreninimo se</span>
+      <p class="hero-label tool-breadcrumb">
+        <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
+        <span aria-hidden="true">/</span>
+        <span>Ukoreninimo se</span>
+      </p>
       <h1 data-key="title">Odkrivanje <em>Svetega pisma</em></h1>
       <div class="ctas">
         <a class="btn" href="/viri/pdf/odkrivanje-svetega-pisma.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Prenesi PDF</a>
