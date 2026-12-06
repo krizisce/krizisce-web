@@ -111,6 +111,7 @@ SL = dict(
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
     search_example="Npr. molitev", start_tools="Orodja za začetek",
+    tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
     help_title="Potrebuješ pomoč pri prvem koraku?",
     help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
     help_connect="Stopi v stik z nami",
@@ -149,6 +150,7 @@ EN = dict(
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
     search_example="E.g. prayer", start_tools="Pathway tools",
+    tool_start="Start here", more_tools="More tools for {name}",
     help_title="Need help finding where to start?",
     help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
     help_connect="Connect with us",
@@ -188,12 +190,14 @@ def groups(L):
     g.append(("leaders", L["leaders"], leadership))
     return g
 
-def tool_card(t, L):
+def tool_card(t, L, featured=False):
     title = esc(t.get(f'card_title_{L["lang"]}') or t.get(L["title_key"]) or t["title_sl"])
     url = t.get(L["url_key"])
     description = t.get(f'card_{L["lang"]}') or t.get("card_sl")
-    label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
-             + (f'<span class="tool-desc">{esc(description)}</span>' if description else ""))
+    label = f'<span class="tool-start">{esc(L["tool_start"])}</span>' if featured else ""
+    label += f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{title}</span>'
+    if description:
+        label += f'<span class="tool-desc">{esc(description)}</span>'
     if url:
         return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
     return f'<li><div class="tool-card soon">{label}<span class="tool-status">{esc(L["soon"])}</span></div></li>'
@@ -205,6 +209,31 @@ ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
 ARROW = ('<svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true">'
          f'<path class="arrow-fill" d="{ARROW_PATH}"/><path class="arrow-edge" d="{ARROW_PATH}"/></svg>')
 
+def tool_cards(tools, L):
+    return '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(tool, L) for tool in tools)
+
+def movement_section(gid, name, tools, L):
+    title = esc(name)
+    arrow = ARROW if gid in MOVES else ""
+    description = esc(L["movement_desc"][gid])
+    if tools:
+        featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L, featured=True)}</ul>'
+    else:
+        featured = f'<p class="movement-feature none">{esc(L["empty"])}</p>'
+    more = ""
+    if len(tools) > 1:
+        more_label = esc(L["more_tools"].format(name=name))
+        more = (f'\n  <details class="movement-more" id="{gid}-tools">'
+                f'<summary aria-label="{more_label}">{PLUS}</summary>'
+                f'<div class="movement-tools">{tool_cards(tools[1:], L)}</div></details>')
+    return f"""<section class="movement" id="{gid}" aria-labelledby="{gid}-title">
+  <div class="movement-intro">
+    <h3 class="movement-title" id="{gid}-title">{arrow}<span class="movement-label">{title}</span></h3>
+    <p class="movement-desc">{description}</p>
+  </div>
+  {featured}{more}
+</section>"""
+
 def sections(L):
     blocks = PATHWAY[L["lang"]]["blocks"]
     overview = next(block for block in blocks if block["type"] == "pathway_overview")
@@ -213,23 +242,15 @@ def sections(L):
     start = ""
     movements = []
     for gid, name, tools in groups(L):
-        body = '<ul class="tool-cards" role="list">%s</ul>' % "".join(tool_card(t, L) for t in tools) if tools else '<p class="none">%s</p>' % esc(L["empty"])
         if gid == "start":
+            body = tool_cards(tools, L) if tools else f'<p class="none">{esc(L["empty"])}</p>'
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
                      f'<p>{esc(handbook_intro[0])}</p></div>'
                      f'<details class="pathway-tools" id="pathway-tools"><summary>'
                      f'{esc(L["start_tools"])}{PLUS}</summary><div class="movement-tools">{body}</div></details></section>')
         else:
-            arrow = ARROW if gid in MOVES else ""
-            title = esc(titles.get(gid, name))
-            description = esc(L["movement_desc"][gid])
-            movements.append(
-                f'<details class="movement" id="{gid}"><summary>'
-                f'<span class="movement-title">{arrow}<span class="movement-label">{title}</span></span>'
-                f'<span class="movement-desc">{description}</span>'
-                f'{PLUS}</summary><div class="movement-tools">{body}</div></details>'
-            )
+            movements.append(movement_section(gid, titles.get(gid, name), tools, L))
     expand = esc(L["expand_all"])
     collapse = esc(L["collapse_all"])
     controls = f"""<div class="tool-controls" hidden>
@@ -338,8 +359,8 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .pathway-intro-copy{margin-bottom:clamp(20px,3vw,34px)}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
-.tool-sections details{border-bottom:1px solid var(--rule)}
-.tool-sections details:first-child{border-top:1px solid var(--navy)}
+.pathway-tools,.movement{border-bottom:1px solid var(--rule)}
+.movements > .movement:first-child{border-top:1px solid var(--navy)}
 .tool-sections summary{list-style:none;display:grid;align-items:center;gap:12px 24px;padding:20px 0;cursor:pointer}
 .tool-sections summary::-webkit-details-marker{display:none}
 .tool-sections .pm{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;transition:transform .35s,background .25s}
@@ -357,8 +378,14 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .start-help-options a{text-underline-offset:4px}
 .start-help-options a:hover{color:var(--blue)}
 .start-help-options p{font-size:16px;line-height:1.5;color:var(--ink-soft);max-width:34ch}
-.movement summary{grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px}
-.movement .pm{grid-column:-2}
+.movement{position:relative;display:grid;grid-template-columns:var(--arrow-column) minmax(0,1fr) 40px;column-gap:24px;padding-block:20px}
+.movement-more{grid-column:1/-1}
+.movement-more summary{position:absolute;inset-block-start:36px;inset-inline-end:0;display:block;padding:0}
+.movement-more .movement-tools{padding-block:20px 4px}
+.movement-feature{list-style:none;margin:0;padding:0;min-width:0;align-self:start}
+.movement-feature .tool-card{background:color-mix(in srgb,var(--card-accent) 7%,#FFFBF4);border-color:color-mix(in srgb,var(--card-accent) 35%,transparent)}
+.tool-start{font:600 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.search-results .tool-start{display:none}
 .movement-title{position:relative;display:flex;align-items:center;min-height:72px;padding:15px 40px 15px 22px;color:var(--ivory);font:700 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.02em}
 #leaders .movement-title{color:var(--navy);padding-right:0}
 .movement-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -368,14 +395,14 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .arrow-edge{fill:none;stroke:var(--ivory);stroke-width:3}
 .movement-label{position:relative}
 .movement-title{--arrow-color:var(--movement-color);--hover-mix:var(--ivory)}
-.movement summary:is(:hover,:focus-visible) .movement-title{--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
+.movement:has(summary:is(:hover,:focus-visible)) .movement-title{--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
 #grow{--movement-color:var(--orange)}
 #harvest{--movement-color:var(--ochre)}
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
-.movement-desc{max-width:56ch;color:var(--ink-soft);line-height:1.5}
+.movement-desc{max-width:56ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
 .tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
 .tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
@@ -389,10 +416,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
   .start-help-options{grid-template-columns:minmax(0,1fr)}
-  .movement summary{grid-template-columns:minmax(0,1fr) 40px;column-gap:12px}
-  .movement-title{grid-column:1;grid-row:1;width:min(100%,330px)}
-  .movement-desc{grid-column:1/-1;grid-row:2}
-  .movement .pm{grid-column:2;grid-row:1}
+  .movement{grid-template-columns:minmax(0,1fr)}
+  .movement-title{width:min(100%,330px)}
+  .movement:has(.movement-more) .movement-title{width:min(calc(100% - 52px),330px)}
+  .movement-feature{margin-top:16px}
   .movement-tools{padding-bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill{transition:none}}
