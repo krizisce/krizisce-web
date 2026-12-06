@@ -35,7 +35,7 @@ MYFRIENDS_TRAINING = {
     },
     "en": {
         "heading": "Do more with MyFriends",
-        "text": "MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practise simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.",
+        "text": "MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practice simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.",
         "link": "Learn about MyFriends training",
     },
 }
