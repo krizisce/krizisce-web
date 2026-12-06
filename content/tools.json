@@ -14,6 +14,23 @@
  },
  "tools": [
   {
+   "slug_sl": "cas-z-bogom",
+   "title_sl": "Čas z Bogom",
+   "file_sl": "Cas z bogom.pdf",
+   "title_en": "Time With God",
+   "card_title_en": "Time With God",
+   "card_sl": "Učite se slišati Boga skozi Sveto pismo in molitev.",
+   "card_en": "Learn to hear from God through Scripture and prayer.",
+   "file_en": "Time with God.pdf",
+   "movement": "abide",
+   "ring": null,
+   "kind": null,
+   "notes": "Built from content/tools/cas-z-bogom.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/cas-z-bogom",
+   "url_en": "/viri/en/time-with-god"
+  },
+  {
    "slug_sl": "prebivajmo-myfriends",
    "title_sl": "Prebivajmo · MyFriends",
    "title_en": "Abide · MyFriends",
@@ -42,23 +59,6 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/zemljevid-oikos",
    "url_en": "/viri/en/oikos-map"
-  },
-  {
-   "slug_sl": "cas-z-bogom",
-   "title_sl": "Čas z Bogom",
-   "file_sl": "Cas z bogom.pdf",
-   "title_en": "Time With God",
-   "card_title_en": "Time With God",
-   "card_sl": "Učite se slišati Boga skozi Sveto pismo in molitev.",
-   "card_en": "Learn to hear from God through Scripture and prayer.",
-   "file_en": "Time with God.pdf",
-   "movement": "abide",
-   "ring": null,
-   "kind": null,
-   "notes": "Built from content/tools/cas-z-bogom.json",
-   "status": "built (sl + en)",
-   "url_sl": "/viri/cas-z-bogom",
-   "url_en": "/viri/en/time-with-god"
   },
   {
    "slug_sl": "biti-napolnjen-s-svetim-duhom",
@@ -231,20 +231,6 @@
    "url_en": "/viri/en/multiply-app"
   },
   {
-   "slug_sl": "ukoreninimo-se-myfriends",
-   "title_sl": "Ukoreninimo se · MyFriends",
-   "title_en": "Root · MyFriends",
-   "card_sl": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere.",
-   "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
-   "movement": "root",
-   "ring": null,
-   "kind": null,
-   "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
-   "status": "built (sl + en)",
-   "url_sl": "/viri/ukoreninimo-se-myfriends",
-   "url_en": "/viri/en/root-myfriends"
-  },
-  {
    "slug_sl": "odkrivanje-svetega-pisma",
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
@@ -259,6 +245,20 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/odkrivanje-svetega-pisma",
    "url_en": "/viri/en/discovery-bible-study"
+  },
+  {
+   "slug_sl": "ukoreninimo-se-myfriends",
+   "title_sl": "Ukoreninimo se · MyFriends",
+   "title_en": "Root · MyFriends",
+   "card_sl": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere.",
+   "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
+   "movement": "root",
+   "ring": null,
+   "kind": null,
+   "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/ukoreninimo-se-myfriends",
+   "url_en": "/viri/en/root-myfriends"
   },
   {
    "slug_sl": "dbs-zaznamek",
