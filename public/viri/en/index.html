@@ -102,10 +102,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .movement-more{grid-column:1/-1}
 .movement-more summary{position:absolute;inset-block-start:36px;inset-inline-end:0;display:block;padding:0}
 @media(min-width:721px){
-  .movement-more summary{
-    inset-inline-start:min(calc(var(--arrow-max) + var(--toggle-gap)),calc(100% - var(--tool-column) - var(--feature-gap) - var(--toggle-size)));
-    inset-inline-end:auto;
-  }
+  .movement-more summary{inset-inline-end:calc(var(--tool-column) + var(--feature-gap))}
 }
 .movement-more .movement-tools{padding-block:20px 4px}
 .movement-feature{list-style:none;margin:0;padding:0;min-width:0;align-self:start}
