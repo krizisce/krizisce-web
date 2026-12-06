@@ -783,6 +783,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     if(interest) url.searchParams.set('interes',labels[interest]);
     if(municipality) url.searchParams.set('obcina',municipality);
     url.searchParams.set('jezik',lang);
+    url.searchParams.set('source_page',window.location.pathname);
     return url.href;
   }
   KZ.formLink=function(a){ var k=a.dataset.form, o=a.dataset.obcina||'', url=tallyUrl(k,o);
