@@ -75,8 +75,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -87,7 +92,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}

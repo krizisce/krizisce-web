@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -100,8 +102,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
 
-/* download band */
-.more{text-align:center;padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+.related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.related-connect[hidden]{display:none}
+.related-more{margin-inline-start:auto;border:1px solid var(--navy);color:var(--navy);background:transparent}
+.related-more:hover{background:var(--navy);color:var(--ivory)}
+.related-contact{max-width:740px;margin-top:24px}
+.related-contact iframe{display:block;width:100%;min-height:360px;border:0}
+.related-contact a{text-underline-offset:3px}
 
 footer{padding-block:34px 44px;border-top:1px solid var(--rule)}
 footer .wrap{display:grid;gap:14px}
@@ -112,7 +119,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.more,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -250,12 +257,15 @@ footer a{text-underline-offset:3px}
     <div class="wrap">
       <h2 id="related-heading">Next steps</h2>
       <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/disciple-making-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Explore the Pathway</span><span class="tool-desc">Explore the five movements of the Disciple-Making Pathway and discern a faithful next step.</span></a></li><li><a class="tool-card" href="/viri/en/oikos-map"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li><li><a class="tool-card" href="/viri/en/discovery-bible-study"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discovery Bible Study</span><span class="tool-desc">Help the group read, apply, and share God’s Word simply and reproducibly.</span></a></li></ul>
-    </div>
-  </section>
-
-  <section class="more">
-    <div class="wrap">
-      <a class="btn" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
+        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="Contact form"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>
 </main>

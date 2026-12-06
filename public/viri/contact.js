@@ -11,9 +11,8 @@
     email.href = 'mailto:' + site.email;
     email.textContent = site.email;
   }
-  if (!formUrl) return;
-
   function mountForm() {
+    if (!formUrl || container.firstElementChild) return;
     const url = new URL(formUrl);
     url.pathname = url.pathname.replace('/r/', '/embed/');
     for (const option of ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight']) {
@@ -37,6 +36,20 @@
     document.body.appendChild(widget);
   }
 
+  const toggle = document.getElementById('contact-toggle');
+  if (toggle) {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    toggle.addEventListener('click', function () {
+      const opening = panel.hidden;
+      panel.hidden = !opening;
+      toggle.setAttribute('aria-expanded', String(opening));
+      if (opening) mountForm();
+    });
+    toggle.hidden = false;
+    return;
+  }
+
+  if (!formUrl) return;
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(function (entries) {
       if (entries.some(function (entry) { return entry.isIntersecting; })) {

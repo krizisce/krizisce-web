@@ -172,7 +172,7 @@ EN = dict(
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
     file_key="file_en", only_confirmed=True, url_key="url_en")
 
-START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva", "izzivi"]
+START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 def groups(L):
     def available(tool):
         return not L["only_confirmed"] or tool.get(L["url_key"]) or tool.get(L["file_key"])
@@ -274,6 +274,7 @@ def starting_help(L):
       <label for="tool-search">{esc(L['search_tools'])}</label>
       <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
     </div>
+    <template id="challenge-search-card">{tool_card(challenges, L["lang"])}</template>
     <div id="tool-search-results">
       <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
       <ul class="search-results tool-cards" role="list"></ul>

@@ -16,10 +16,12 @@ esc = html.escape
 
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
-            related="Naslednji koraki", download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
+            related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
+            download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
-            related="Next steps", download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
+            related="Next steps", connect="Connect with us", contact_form="Contact form",
+            download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
             credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
@@ -362,10 +364,20 @@ def related_section(tool_id, lang):
     tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
+    u = UI[lang]
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <h2 id="related-heading">{esc(UI[lang]["related"])}</h2>
+      <h2 id="related-heading">{esc(u['related'])}</h2>
       {tool_cards(tools, lang)}
+      <div class="related-actions">
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
+        <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
+        <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
+      </div>
+      <div class="related-contact" id="tool-contact" hidden>
+        <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
+        <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
+      </div>
     </div>
   </section>"""
 
@@ -458,6 +470,8 @@ def build(tool, lang):
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/resource-cards.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/site.js" defer></script>
+<script src="/viri/contact.js" defer></script>
 <style>
 {css}
 </style>
@@ -482,12 +496,6 @@ def build(tool, lang):
   {body}
 
 {print_section}  {related_section(tool["id"], lang)}
-
-  <section class="more">
-    <div class="wrap">
-      <a class="btn" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
-    </div>
-  </section>
 </main>
 
 <footer>
