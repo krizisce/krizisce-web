@@ -75,10 +75,10 @@ def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
     return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
 
-def li_html(item, key):
-    if isinstance(item, str): return "<li data-key=\"%s\">%s</li>" % (key, rich(item))
+def li_html(item, key, marker=""):
+    if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
     sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
-    return '<li data-key="%s">%s%s</li>' % (key, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+    return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
 
 def b_text(b, k):
     paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
@@ -111,7 +111,11 @@ def b_steps(b, k):
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
 def b_list(b, k):
-    return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
+    arrows = b.get("arrows")
+    attrs = 'class="arrow-list" role="list"' if arrows else 'class="blist"'
+    items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
+    closing = f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
+    return section(b, head(b, k) + f'<ul {attrs}>{items}</ul>' + closing)
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""

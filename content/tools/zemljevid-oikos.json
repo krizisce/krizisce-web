@@ -53,7 +53,7 @@
    {
     "type": "list",
     "paper": true,
-    "label": "Množenje",
+    "arrows": true,
     "heading_html": "Poglejte z mislijo <em>na množenje</em>",
     "lead": "Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:",
     "items": [
@@ -61,9 +61,9 @@
      "Kdo povezuje ljudi med seboj ali bi vas lahko povabil v družino, skupino ali skupnost, ki je še ne poznate?",
      "Kdo vas sprejema, je odprt za duhovne pogovore ali kaže zanimanje za Jezusa?",
      "Kdo se odziva na to, kar odkriva o Jezusu, to udejanja v svojem življenju in deli z drugimi?",
-     "Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?",
-     "Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan."
-    ]
+     "Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?"
+    ],
+    "closing": "Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan."
    },
    {
     "type": "callout",
@@ -117,7 +117,7 @@
    {
     "type": "list",
     "paper": true,
-    "label": "Multiplication",
+    "arrows": true,
     "heading_html": "Look toward <em>multiplication</em>",
     "lead": "Each person on your map has their own relational world. Prayerfully consider:",
     "items": [
@@ -125,9 +125,9 @@
      "Who brings people together or could welcome you into a family, group, or community you do not yet know?",
      "Who welcomes you, is open to spiritual conversations, or shows curiosity about Jesus?",
      "Who is responding to what they discover about Jesus, putting it into practice, and sharing it with others?",
-     "Who might invite others to discover Jesus together? How could you encourage and equip them?",
-     "As other names or groups come to mind, add them to your map, showing who connects with whom."
-    ]
+     "Who might invite others to discover Jesus together? How could you encourage and equip them?"
+    ],
+    "closing": "As other names or groups come to mind, add them to your map, showing who connects with whom."
    },
    {
     "type": "callout",
