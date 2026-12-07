@@ -25,8 +25,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Pet minut",
-    "heading_html": "Sestavite svoj <em>zemljevid oikos.</em>",
+    "label": "Postopek",
     "lead": "Vzemite si pet minut in sestavite svoj zemljevid oikos:",
     "items": [
      {
@@ -104,8 +103,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Five minutes",
-    "heading_html": "Build your <em>Oikos Map.</em>",
+    "label": "The Process",
     "lead": "Take five minutes to build your Oikos Map:",
     "items": [
      {
