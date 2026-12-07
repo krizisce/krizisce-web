@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -185,6 +188,28 @@ footer a{text-underline-offset:3px}
 .tool-notes .head{margin-bottom:16px}
 .notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
 .notes-list>li+li{margin-top:10px}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -215,7 +240,7 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Kot učenci, ki delamo učence, drugim učencem ne le povemo, kaj naj storijo, ampak hodimo tesno z njimi in jim pokažemo, kako živeti. To pomeni, da smo pozorni na njihovo zrelost, presojamo, kaj Jezus že dela, ter jim ponudimo skrb, spodbudo, opomin ali izziv, ki ga potrebujejo za naslednji korak.</p><p data-key="b1.2">Veliko tega se zgodi v običajnem življenju in osebnih pogovorih, ne le na srečanjih skupine. Zavestno ali ne, vedno dajemo neki zgled, novi Jezusovi učenci pa se pogosto učijo s posnemanjem. Zato moramo živeti kot učenci, vredni množenja: kazati preproste, vidne in ponovljive navade v molitvi, branju Svetega pisma, odzivu na greh, poslušnosti Jezusu, ljubezni do drugih, zanašanju nanj in življenju v poslanstvu. Ko zgodaj začnemo dajati zgled, lahko to postane del tega, kar naravno živijo in predajajo drugim.</p><p data-key="b1.3">POUK – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – nam pomaga predajati zdrave navade ali veščine, ne da bi ustvarjali odvisnost od nas. Uporabite ga, da drugim pomagate živeti lajfstajl delanja učencev, rasti v zaupanju, da to zmorejo, in opremljati druge, da delajo enako.</p></div></section>
-  <section><div class="wrap"><div class="head"><h2 data-key="b2-h">POUK</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Pokažite</h3><p data-key="b2.1">Na kratko pokažite veščino ali navado v praksi. Naj vidijo, kako jo uporabljate v vsakdanjem življenju.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Opazujte in pomagajte</h3><p data-key="b2.2">Pomagajte jim poskusiti skupaj z vami. Spodbujajte jih, odgovarjajte na vprašanja in ponudite preproste povratne informacije, da rastejo v zaupanju, da to zmorejo.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Ugotovite, kaj manjka</h3><p data-key="b2.3">Opazujte, ko veščino ali navado začnejo uporabljati v svojem življenju. Nato se pogovorite z njimi in jim pomagajte razmisliti o tem, česa se učijo.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Krenite naprej</h3><p data-key="b2.4">Prepustite jim, da veščino ali navado uporabljajo sami. To ne pomeni, da jih zapustite, ampak da jih usposobite za samostojno življenje po tem, kar so se naučili, brez odvisnosti od vas.</p></li></ol></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Pokažite</h3><p data-key="b2.1">Na kratko pokažite veščino ali navado v praksi. Naj vidijo, kako jo uporabljate v vsakdanjem življenju.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Opazujte in pomagajte</h3><p data-key="b2.2">Pomagajte jim poskusiti skupaj z vami. Spodbujajte jih, odgovarjajte na vprašanja in ponudite preproste povratne informacije, da rastejo v zaupanju, da to zmorejo.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Ugotovite, kaj manjka</h3><p data-key="b2.3">Opazujte, ko veščino ali navado začnejo uporabljati v svojem življenju. Nato se pogovorite z njimi in jim pomagajte razmisliti o tem, česa se učijo.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Krenite naprej</h3><p data-key="b2.4">Prepustite jim, da veščino ali navado uporabljajo sami. To ne pomeni, da jih zapustite, ampak da jih usposobite za samostojno življenje po tem, kar so se naučili, brez odvisnosti od vas.</p></li></ol></div></section>
   <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Opombe</h2></div><ul class="notes-list"><li data-key="b3.1">Cilj je, da druga oseba prevzema vse več pobude, vi pa jo vse manj usmerjate. Že zgodaj ji dajte priložnosti, da poskusi, pustite prostor za napake in se uprite skušnjavi, da bi prevzeli nadzor vsakič, ko postane težko. Ostanite dovolj blizu, da jo spodbujate, ji pomagate razmišljati o izkušnjah in ji nudite pomoč, ne da bi sebe ohranjali v središču.</li><li data-key="b3.2">Skozi te stopnje napredujte s hitrostjo, ki ustreza osebi in veščini, ter se po potrebi vrnite k prikazu ali pomoči. Nekdo je lahko že pripravljen voditi Odkrivanje Svetega pisma, a še vedno potrebuje pomoč pri učenju molitve s prijateljem.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">

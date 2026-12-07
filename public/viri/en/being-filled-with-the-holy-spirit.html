@@ -113,6 +113,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -149,6 +150,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -185,6 +188,28 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -215,11 +240,11 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">When you surrender control of your life to Jesus, you are trusting the Holy Spirit to direct your life. If we live by the Spirit, we are called to keep in step with Him—to listen, respond, and walk in obedience.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2><p data-key="b2-p">To be filled, empowered, and directed by the Holy Spirit, you can ask yourself these questions:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Surrender</h3><p data-key="b2.1">Are you ready to surrender control of your life to Jesus? (Romans 12:1–2)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Confess</h3><p data-key="b2.2">Are you ready to confess your sins? (1 John 1:9)</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Yield</h3><p data-key="b2.3">Are you ready to be directed and empowered by Him? (John 7:37–39)</p></li></ol></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2><p data-key="b2-p">To be filled, empowered, and directed by the Holy Spirit, you can ask yourself these questions:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Surrender</h3><p data-key="b2.1">Are you ready to surrender control of your life to Jesus? (Romans 12:1–2)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Confess</h3><p data-key="b2.2">Are you ready to confess your sins? (1 John 1:9)</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Yield</h3><p data-key="b2.3">Are you ready to be directed and empowered by Him? (John 7:37–39)</p></li></ol></div></section>
   <section class="intro"><div class="wrap"><p data-key="b3.1">If you answered yes to the questions above and are ready to be filled with the Holy Spirit, you can receive His filling by faith, according to God&#x27;s command (Ephesians 5:18) and promise (1 John 5:14–15). As we walk by faith, we can experience the abundant and fruitful life Jesus promised.</p></div></section>
   <section class="intro callout-with-lead"><div class="wrap"><p data-key="b4-lead">You can express your desire through a prayer of faith like this:</p><div class="next"><small>Prayer of Faith</small><p data-key="b4.1">Father, I need You. I acknowledge that I have sinned against You by directing my own life. I thank You that You have forgiven my sins through Christ&#x27;s death on the cross for me.</p><p data-key="b4.2">I now invite Christ to take His rightful place again on the throne of my life. Fill me with the Holy Spirit as You commanded me to be filled, and as You promised in Your Word that You would do if I asked in faith.</p><p data-key="b4.3">I pray this in the name of Jesus. I now thank You for filling me with the Holy Spirit and directing my life. Amen.</p></div></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b5-h">Spiritual Breathing</h2></div><p data-key="b5.1">Sometimes we try to take back control and need to surrender it again. You can use Spiritual Breathing to help you experience moment-by-moment dependence on the Spirit and keep in step with Him throughout the day.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b6-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b6.1-h">Exhale</h3><p data-key="b6.1">Confess your sin as soon as you become aware of it and thank God for His forgiveness. Confession requires repentance—a change in attitude and action (1 John 1:9; Hebrews 10:1–25).</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b6.2-h">Inhale</h3><p data-key="b6.2">Surrender control of your life to Christ, and rely on the Holy Spirit to fill you with His presence and power by faith, according to His command (Ephesians 5:18) and promise (1 John 5:14–15).</p></li></ol></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b6-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b6.1-h">Exhale</h3><p data-key="b6.1">Confess your sin as soon as you become aware of it and thank God for His forgiveness. Confession requires repentance—a change in attitude and action (1 John 1:9; Hebrews 10:1–25).</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b6.2-h">Inhale</h3><p data-key="b6.2">Surrender control of your life to Christ, and rely on the Holy Spirit to fill you with His presence and power by faith, according to His command (Ephesians 5:18) and promise (1 John 5:14–15).</p></li></ol></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

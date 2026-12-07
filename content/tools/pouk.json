@@ -26,7 +26,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "POUK",
+    "paper": true,
+    "label": "Postopek",
     "lead": "",
     "items": [
      {
@@ -75,7 +76,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "MAWL",
+    "paper": true,
+    "label": "The Process",
     "lead": "",
     "items": [
      {

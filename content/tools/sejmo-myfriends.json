@@ -95,6 +95,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Ta teden",
     "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega Zemljevida oikos. S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak."
    }
@@ -190,6 +191,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "This week",
     "text": "Ask Jesus to bring to mind people on your Oikos Map. Who is He inviting you to share with or pray with this week? Write down one name and your next step."
    }

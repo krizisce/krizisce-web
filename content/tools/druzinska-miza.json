@@ -182,7 +182,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "Ta čas vodite takole:",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Preberite 1 Korinčanom 11,23–29."
@@ -208,7 +209,7 @@
       "quote": "Jezus, spominjamo se tvoje žrtve, se zahvaljujemo za tvojo milost in pričakujemo tvojo vrnitev. Okrepi nas, da bomo kot tvoje ljudstvo živeli v veri, edinosti in ljubezni. Amen."
      }
     ],
-    "paper": true
+    "lead": "Ta čas vodite takole:"
    },
    {
     "type": "text",
@@ -403,7 +404,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "Lead the time like this:",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Read 1 Corinthians 11:23–29."
@@ -429,7 +431,7 @@
       "quote": "Jesus, we remember Your sacrifice, give thanks for Your grace, and look forward to Your return. Strengthen us to live as Your people in faith, unity, and love. Amen."
      }
     ],
-    "paper": true
+    "lead": "Lead the time like this:"
    },
    {
     "type": "text",

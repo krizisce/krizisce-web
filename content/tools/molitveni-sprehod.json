@@ -17,7 +17,15 @@
   "category": "Sejmo",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Molite za osebno zaščito",
@@ -44,9 +52,7 @@
        "Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo"
       ]
      }
-    ],
-    "heading_html": "Molitveni <em>sprehod</em>",
-    "lead": "Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir."
+    ]
    },
    {
     "type": "callout",
@@ -64,7 +70,15 @@
   "category": "Sow",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Prayer walking brings prayer into the actual places where we want to see God's Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Pray for Personal Covering",
@@ -91,9 +105,7 @@
        "Peace: ask for God's presence, peace, and blessing to be experienced and multiplied"
       ]
      }
-    ],
-    "heading_html": "Prayer <em>Walking</em>",
-    "lead": "Prayer walking brings prayer into the actual places where we want to see God's Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace."
+    ]
    },
    {
     "type": "callout",

@@ -3,10 +3,12 @@
 .dbs-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .dbs-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--rule);border-radius:999px;color:var(--navy);font:600 15px/1.25 var(--sans);text-decoration:none}
 .dbs-nav a:hover,.dbs-nav a:focus-visible{border-color:var(--navy);background:var(--paper)}
+.dbs-process{padding-block:clamp(24px,4vw,48px)}
+.dbs-process .head{margin-bottom:12px}
 .dbs-stage{padding-block:12px;scroll-margin-top:16px}
-.dbs-card{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--paper)}
-.dbs-card h2{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);background:var(--navy);color:var(--ivory);font-size:clamp(23px,3vw,32px);line-height:1.2}
-.dbs-card h2 span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ochre);color:var(--navy);font-size:18px}
+.dbs-card{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:#fff}
+.dbs-card h2{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);color:var(--navy);font-size:clamp(23px,3vw,32px);line-height:1.2}
+.dbs-card h2 span{flex:none;color:var(--orange);font-size:clamp(26px,3vw,34px);font-weight:800}
 .dbs-prompts{margin:0;padding:4px clamp(16px,3vw,30px) 4px calc(clamp(16px,3vw,30px) + 32px)}
 .dbs-prompts li{padding:14px 0;font:500 clamp(17px,2vw,20px)/1.45 var(--sans)}
 .dbs-prompts li+li{border-top:1px solid var(--rule)}
@@ -26,6 +28,7 @@
 }
 @media print{
   .dbs-nav,.dbs-notes{display:none}
+  .dbs-process{padding-block:0}
   .dbs-card{break-inside:avoid}
   .dbs-card h2{background:none;color:#000}
 }

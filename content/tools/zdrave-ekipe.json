@@ -94,7 +94,8 @@
      "Ali ljudje vedo, o čem lahko svobodno odločajo?",
      "Ali se skupaj učimo in prilagajamo?",
      "Ali naš način dela ljudem pomaga, da ostajajo zdravi, si delijo odgovornost in množijo učence?"
-    ]
+    ],
+    "arrows": true
    }
   ],
   "attribution": "Prirejeno po KC Underground"
@@ -185,7 +186,8 @@
      "Do people know what they are free to decide?",
      "Are we learning and adjusting together?",
      "Is the way we work helping people remain healthy, share responsibility, and multiply disciples?"
-    ]
+    ],
+    "arrows": true
    }
   ],
   "attribution": "Adapted from KC Underground"

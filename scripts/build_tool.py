@@ -16,10 +16,12 @@ esc = html.escape
 
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
+            process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
             download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
+            process="The Process",
             related="Next steps", connect="Connect with us", contact_form="Contact form",
             download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
             credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
@@ -113,7 +115,7 @@ def b_steps(b, k):
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
-    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
+    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out), "process-section")
 def b_list(b, k):
     arrows = b.get("arrows")
     attrs = 'class="arrow-list" role="list"' if arrows else 'class="blist"'
@@ -145,7 +147,7 @@ def b_questions(b, k):
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
 def b_callout(b, k):
     link, instruction = b.get("link"), b.get("instruction")
-    if link or instruction:
+    if link or instruction or b.get("action"):
         classes = "next-action next-reflection" if instruction else "next-action"
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
@@ -175,7 +177,12 @@ def b_municipalities(b, k):
     return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
 
 
-def b_dbs(b, k):
+def dbs_process_open(lang, k):
+    return ('<div class="dbs-process paper"><div class="wrap">'
+            + head({"label": UI[lang]["process"]}, f"{k}-process") + '</div>')
+
+
+def b_dbs(b, k, lang):
     stages = b["stages"]
     links = [(f"{k}-stage-{i}", stage["title"]) for i, stage in enumerate(stages, 1)]
     if b.get("passages"):
@@ -186,7 +193,8 @@ def b_dbs(b, k):
         related = b["related"]
         jumps += (f'<a href="{esc(related["url"])}" data-key="{k}-related">'
                   f'{esc(related["label"])}</a>')
-    out = [f'<div class="wrap"><nav class="dbs-nav" aria-label="{esc(b["nav_label"])}">{jumps}</nav></div>']
+    out = [f'<div class="wrap"><nav class="dbs-nav" aria-label="{esc(b["nav_label"])}">{jumps}</nav></div>',
+           dbs_process_open(lang, k)]
     for i, stage in enumerate(stages, 1):
         key = f"{k}-stage-{i}"
         prompts = "".join(f'<li data-key="{key}-prompt-{j}">{rich(prompt)}</li>'
@@ -208,6 +216,7 @@ def b_dbs(b, k):
         out.append(f'<section class="dbs-stage" id="{key}"><div class="wrap"><div class="dbs-card">'
                    f'<h2 data-key="{key}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
                    f'{lead}<ol class="dbs-prompts">{prompts}</ol>{closing}{notes}</div></div></section>')
+    out.append('</div>')
     if b.get("tips"):
         out.append(b_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{k}-tips"))
     if b.get("passages"):
@@ -493,10 +502,11 @@ def build(tool, lang):
     lead_dbs = tool["id"] == "odkrivanje-svetega-pisma"
     if lead_dbs:
         bookmark = json.loads((ROOT / "content/tools/dbs-zaznamek.json").read_text(encoding="utf-8"))
-        body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list)
+        body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list,
+                               dbs_process_open(lang, "b1"))
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
-        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang)}
+        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang)}
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">
@@ -522,12 +532,14 @@ def build(tool, lang):
         print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
     last_block = c["blocks"][-1] if c["blocks"] else {}
-    related_divider = last_block.get("type") == "steps" and last_block.get("paper") and not (print_section or training)
+    related_divider = (last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper")
+                       and not (print_section or training))
     divider_scripts = """
 <script src="/assets/brand.js" defer></script>
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 """.lstrip() if related_divider else ""
+    css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>

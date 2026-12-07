@@ -58,7 +58,8 @@
      "Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?",
      "Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?"
     ],
-    "paper": true
+    "paper": true,
+    "arrows": true
    }
   ]
  },
@@ -112,7 +113,8 @@
      "What is keeping you from repenting and believing in Jesus?",
      "Are you ready to turn from sin, trust Jesus, and surrender to Him as Lord?"
     ],
-    "paper": true
+    "paper": true,
+    "arrows": true
    }
   ]
  }

@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -185,6 +188,28 @@ footer a{text-underline-offset:3px}
 .tool-notes .head{margin-bottom:16px}
 .notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
 .notes-list>li+li{margin-top:10px}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -215,7 +240,7 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">The Prayer Calendar is a simple tool to help you pray intentionally for specific people each day of the month. It takes only a few minutes and helps you stay consistent in prayer for your oikos and the people God has placed in your life.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Make a list</h3><p data-key="b2.1">Use the numbered list in the PDF, or take a sheet of paper and write the numbers 1–30 in a column.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Write down names</h3><p data-key="b2.2">Take a few moments to think and pray. Next to each number, write the name of a <b>friend, family member, coworker, or neighbor</b>. You can begin with the names on your Oikos Map, but you can also include some people who already follow Jesus. It may be difficult to reach 30 names, but write down as many as you can.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Contact the person</h3><p data-key="b2.3">Look at the day of the month and find the number on your list that matches today&#x27;s date. Take a few minutes to contact the person next to that number. You can call or send a message and say something like:</p><p class="quote" data-key="b2.3q">&quot;Hey, you&#x27;re on my prayer calendar today, which means I&#x27;m praying specifically for you. How can I pray for you or your family?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Pray right away</h3><p data-key="b2.4">Pray immediately for the request and let the person hear or read the prayer—either pray out loud on the phone or type a short prayer and send it as a message. Keep your prayer short, specific, and faith-filled. Sharing the prayer encourages your friend, models how we pray, and helps you notice and give God glory for how He responds when you follow up later.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Repeat daily</h3><p data-key="b2.5">The next day, repeat the process with the next name on your list. If someone consistently does not respond or prefers not to receive these messages, replace that name with someone else.</p></li></ol></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Make a list</h3><p data-key="b2.1">Use the numbered list in the PDF, or take a sheet of paper and write the numbers 1–30 in a column.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Write down names</h3><p data-key="b2.2">Take a few moments to think and pray. Next to each number, write the name of a <b>friend, family member, coworker, or neighbor</b>. You can begin with the names on your Oikos Map, but you can also include some people who already follow Jesus. It may be difficult to reach 30 names, but write down as many as you can.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Contact the person</h3><p data-key="b2.3">Look at the day of the month and find the number on your list that matches today&#x27;s date. Take a few minutes to contact the person next to that number. You can call or send a message and say something like:</p><p class="quote" data-key="b2.3q">&quot;Hey, you&#x27;re on my prayer calendar today, which means I&#x27;m praying specifically for you. How can I pray for you or your family?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Pray right away</h3><p data-key="b2.4">Pray immediately for the request and let the person hear or read the prayer—either pray out loud on the phone or type a short prayer and send it as a message. Keep your prayer short, specific, and faith-filled. Sharing the prayer encourages your friend, models how we pray, and helps you notice and give God glory for how He responds when you follow up later.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Repeat daily</h3><p data-key="b2.5">The next day, repeat the process with the next name on your list. If someone consistently does not respond or prefers not to receive these messages, replace that name with someone else.</p></li></ol></div></section>
   <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Notes</h2></div><ul class="notes-list"><li data-key="b3.1">Write a quick note about the request so you can follow up later.</li><li data-key="b3.2">If someone is spiritually open, be ready to take the next step: share a story, pray together, help that person connect with Jesus, or, when the time is right, help gather others to discover Jesus through <a href="/viri/en/discovery-bible-study">Discovery Bible Study</a>.</li><li data-key="b3.3">If you miss a day, do not quit—continue with the name for today&#x27;s date.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">

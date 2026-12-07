@@ -41,11 +41,14 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Ohranite Jezusa v središču",
     "text": "Duhovniška molitev je okvir, ne formula. Vsa oblast pripada Jezusu, Sveti Duh vodi, Sveto pismo pa je naš vodnik. Molite pogumno, vendar ne prevzetno. Upirajte se temi, ne da bi vas prevzela. Blagoslavljajte velikodušno, izid zaupajte Bogu in bodite pripravljeni, da se mu pridružite s praktično poslušnostjo, h kateri vas vodi."
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Razglasite svojo identiteto",
@@ -76,8 +79,7 @@
        "Prisluhnite, kako Bog morda že deluje in kako vas vabi, da se mu pridružite. Nato se odzovite s poslušnostjo."
       ]
      }
-    ],
-    "heading_html": "Duhovniška <em>molitev</em>"
+    ]
    }
   ]
  },
@@ -114,11 +116,14 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Keep It Centered on Jesus",
     "text": "Priestly Prayer is a framework, not a formula. All authority belongs to Jesus; the Holy Spirit leads, and Scripture is our guide. Pray boldly without becoming presumptuous, resist darkness without becoming fascinated by it, bless freely, trust God with the outcome, and remain ready to join Him through whatever practical obedience He gives."
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Declare Your Identity",
@@ -149,8 +154,7 @@
        "Listen for how God may already be at work and how He is inviting you to join Him, then respond in obedience."
       ]
      }
-    ],
-    "heading_html": "Priestly <em>Prayer</em>"
+    ]
    }
   ]
  }

@@ -125,6 +125,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Ta teden",
     "text": "Kdo od vaših prijateljev si želi izvedeti več o Jezusu? Vprašajte ga, koga bi rad povabil, da skupaj odprejo Sveto pismo, in mu ponudite pomoč pri prvem srečanju."
    }
@@ -250,6 +251,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "This week",
     "text": "Who among your friends wants to learn more about Jesus? Ask whom they’d like to invite to open the Bible together, and offer to help them get started."
    }

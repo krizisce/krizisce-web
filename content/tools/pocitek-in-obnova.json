@@ -40,7 +40,8 @@
    },
    {
     "type": "steps",
-    "label": "Sobotni počitek",
+    "paper": true,
+    "label": "Postopek",
     "heading_html": "Oblikujte svoj <em>sobotni počitek</em>",
     "items": [
      {
@@ -78,9 +79,13 @@
      "Kaj mi telo sporoča s spanjem, z energijo, napetostjo, boleznijo ali izčrpanostjo?",
      "Katere odgovornosti ali pritiske nosim, ki jih je treba deliti, prilagoditi ali odložiti?",
      "Kakšen ritem počitka, skrbi ali podpore bi mi pomagal, da se zvesto odzovem?"
-    ],
-    "next_label": "Za konec",
-    "next": "Ne čakajte na izgorelost, preden kaj spremenite. Včasih zvestoba pomeni vztrajati; včasih pa pomeni upočasniti se, počivati, sprejeti pomoč, deliti odgovornost ali reči ne, da bi lahko dolgoročno ostali zdravi in zvesti."
+    ]
+   },
+   {
+    "type": "callout",
+    "action": true,
+    "label": "Za konec",
+    "text": "Ne čakajte na izgorelost, preden kaj spremenite. Včasih zvestoba pomeni vztrajati; včasih pa pomeni upočasniti se, počivati, sprejeti pomoč, deliti odgovornost ali reči ne, da bi lahko dolgoročno ostali zdravi in zvesti."
    }
   ]
  },
@@ -116,7 +121,8 @@
    },
    {
     "type": "steps",
-    "label": "Sabbath",
+    "paper": true,
+    "label": "The Process",
     "heading_html": "Design <em>Your Sabbath</em>",
     "items": [
      {
@@ -154,9 +160,13 @@
      "What is my body telling me through sleep, energy, tension, illness, or exhaustion?",
      "What responsibilities or pressures am I carrying that need to be shared, adjusted, or released?",
      "What rhythm of rest, care, or support would help me respond faithfully?"
-    ],
-    "next_label": "Finally",
-    "next": "Do not wait for burnout before making a change. Sometimes faithfulness means persevering; sometimes it means slowing down, resting, receiving help, sharing responsibility, or saying no so that you can remain healthy and faithful over time."
+    ]
+   },
+   {
+    "type": "callout",
+    "action": true,
+    "label": "Finally",
+    "text": "Do not wait for burnout before making a change. Sometimes faithfulness means persevering; sometimes it means slowing down, resting, receiving help, sharing responsibility, or saying no so that you can remain healthy and faithful over time."
    }
   ]
  }

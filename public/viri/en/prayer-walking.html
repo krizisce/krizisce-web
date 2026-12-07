@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -182,6 +185,28 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -211,8 +236,9 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Prayer <em>Walking</em></h2><p data-key="b1-p">Prayer walking brings prayer into the actual places where we want to see God&#x27;s Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Pray for Personal Covering</h3><p data-key="b1.1">Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Stand in the Gap</h3><p data-key="b1.2">Choose to intercede intentionally for a place and its people. Pray with the spiritual authority Jesus gives His people.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Listen / Ask</h3><p data-key="b1.3">Pay attention to what is happening around you. Ask, &quot;Lord, what are You already doing here, and how should I pray or engage?&quot; Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, &quot;Today I am praying for our neighborhood and the people here. How can I pray for you?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b1.4-h">Weed</h3><p data-key="b1.4">Ask God to show you what may be hindering spiritual life in this place: fear, division, injustice, false worship, or oppression. If the Spirit leads, pray with Jesus&#x27; authority for darkness to lose influence and for truth and peace to grow.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b1.5-h">Plant</h3><p data-key="b1.5">Bless, speak peace, and build Kingdom culture as you walk. Pray intentionally for:</p><ul><li data-key="b1.5.1">People: pray for specific people by name, whether you see them or God brings them to mind</li><li data-key="b1.5.2">Places: homes, schools, workplaces, affinities, and neighborhoods</li><li data-key="b1.5.3">Peace: ask for God&#x27;s presence, peace, and blessing to be experienced and multiplied</li></ul></li></ol></div></section>
-  <section><div class="wrap"><div class="next"><small>Sample Personal Covering Prayer</small><span data-key="b2">Father, cover me in Jesus&#x27; name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen.</span></div></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Prayer walking brings prayer into the actual places where we want to see God&#x27;s Kingdom come. It is a missional practice of intercession, listening, and spiritual authority—asking what God is already doing and joining Him there. Think of it like gardening the land: you pray against what hinders spiritual life and plant blessing and peace.</p></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Pray for Personal Covering</h3><p data-key="b2.1">Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Stand in the Gap</h3><p data-key="b2.2">Choose to intercede intentionally for a place and its people. Pray with the spiritual authority Jesus gives His people.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Listen / Ask</h3><p data-key="b2.3">Pay attention to what is happening around you. Ask, &quot;Lord, what are You already doing here, and how should I pray or engage?&quot; Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, &quot;Today I am praying for our neighborhood and the people here. How can I pray for you?&quot;</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Weed</h3><p data-key="b2.4">Ask God to show you what may be hindering spiritual life in this place: fear, division, injustice, false worship, or oppression. If the Spirit leads, pray with Jesus&#x27; authority for darkness to lose influence and for truth and peace to grow.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Plant</h3><p data-key="b2.5">Bless, speak peace, and build Kingdom culture as you walk. Pray intentionally for:</p><ul><li data-key="b2.5.1">People: pray for specific people by name, whether you see them or God brings them to mind</li><li data-key="b2.5.2">Places: homes, schools, workplaces, affinities, and neighborhoods</li><li data-key="b2.5.3">Peace: ask for God&#x27;s presence, peace, and blessing to be experienced and multiplied</li></ul></li></ol></div></section>
+  <section><div class="wrap"><div class="next"><small>Sample Personal Covering Prayer</small><span data-key="b3">Father, cover me in Jesus&#x27; name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen.</span></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

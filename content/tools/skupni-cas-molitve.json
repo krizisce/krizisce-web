@@ -52,8 +52,9 @@
    },
    {
     "type": "prayer_wheel",
-    "heading_html": "Dvanajst korakov – vsak po približno pet minut",
-    "lead": "",
+    "paper": true,
+    "label": "Postopek",
+    "lead": "Dvanajst korakov – vsak po približno pet minut",
     "items": [
      {
       "h": "Hvalite",
@@ -155,8 +156,9 @@
    },
    {
     "type": "prayer_wheel",
-    "heading_html": "Twelve steps — about five minutes each",
-    "lead": "",
+    "paper": true,
+    "label": "The Process",
+    "lead": "Twelve steps — about five minutes each",
     "items": [
      {
       "h": "Praise",

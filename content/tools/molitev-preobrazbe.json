@@ -37,7 +37,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "Postopek",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Vprašajte",
@@ -138,7 +139,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "The Process",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Ask",

@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -212,6 +215,28 @@ footer a{text-underline-offset:3px}
   .circles-replay{display:none}
   .circles-figure.is-playing .circles-route,.circles-figure.is-playing .circles-node{animation:none}
 }
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -274,7 +299,7 @@ footer a{text-underline-offset:3px}
 <button type="button" class="tlink circles-replay" data-key="b2-replay" hidden>Predvajaj prikaz znova</button></figure><script src="/viri/three-circles.js" defer></script></div></section>
   <section class="intro"><div class="wrap"><p data-key="b3.1">To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Ko rišete Diagram treh krogov, ga lahko pojasnite tako:</h2></div><ul class="blist"><li data-key="b4.1">Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.</li><li data-key="b4.2">Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.</li><li data-key="b4.3">Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas.</li><li data-key="b4.4">Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem.</li><li data-key="b4.5">Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti.</li></ul></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Nato lahko postavite vprašanja, kot so:</h2></div><ul class="blist"><li data-key="b5.1">Kateri krog najbolje predstavlja vaše življenje zdaj?</li><li data-key="b5.2">Kateri krog predstavlja življenje, kakršnega si želite?</li><li data-key="b5.3">Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?</li><li data-key="b5.4">Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?</li></ul></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Nato lahko postavite vprašanja, kot so:</h2></div><ul class="arrow-list" role="list"><li data-key="b5.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog najbolje predstavlja vaše življenje zdaj?</li><li data-key="b5.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog predstavlja življenje, kakršnega si želite?</li><li data-key="b5.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?</li><li data-key="b5.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

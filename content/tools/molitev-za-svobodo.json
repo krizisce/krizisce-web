@@ -28,7 +28,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "Molitev za svobodo",
+    "paper": true,
+    "label": "Postopek",
     "lead": "",
     "items": [
      {
@@ -83,7 +84,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "Freedom Prayer",
+    "paper": true,
+    "label": "The Process",
     "lead": "",
     "items": [
      {

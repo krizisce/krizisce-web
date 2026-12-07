@@ -17,7 +17,15 @@
   "category": "Sejmo",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Post je prostovoljna odpoved hrani ali drugemu običajnemu delu življenja za določen duhovni namen. Pomaga nam, da se osredotočimo na molitev, izrazimo odvisnost od Boga in iščemo njegov preboj. Lakota ali praznina zaradi tega, čemur smo se odpovedali, nas spominja, naj molimo in pozornost obrnemo h Gospodu. Post se pojavlja skozi celo Sveto pismo. Jezus je o njem učil in prva cerkev se je postila. Lahko se postimo sami ali skupaj z drugimi."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Določite namen",
@@ -43,20 +51,18 @@
       "h": "Odzovite se v poslušnosti",
       "t": "Na koncu zapišite preprost korak »Jaz bom …«, povezan s tem, kar zaznavate, da Bog govori. Lahko določite, s kom boste stopili v stik, kateri pogovor boste začeli ali kateri naslednji korak k Odkrivanju Svetega pisma boste naredili."
      }
-    ],
-    "heading_html": "<em>Post</em>",
-    "lead": "Post je prostovoljna odpoved hrani ali drugemu običajnemu delu življenja za določen duhovni namen. Pomaga nam, da se osredotočimo na molitev, izrazimo odvisnost od Boga in iščemo njegov preboj. Lakota ali praznina zaradi tega, čemur smo se odpovedali, nas spominja, naj molimo in pozornost obrnemo h Gospodu. Post se pojavlja skozi celo Sveto pismo. Jezus je o njem učil in prva cerkev se je postila. Lahko se postimo sami ali skupaj z drugimi."
+    ]
    },
    {
-    "type": "list",
+    "type": "notes",
+    "label": "Opombe",
     "items": [
      "Ohranite duhovno zdrav post: iščite Boga, ne pozornosti, in naj cilj ne bo »doživeti nekaj posebnega«.",
      "Če imate zdravstvene težave, post od hrane morda ni moder. Začnite z majhnim korakom in ravnajte modro.",
      "Včasih lahko občutite odpor ali malodušje. Ostanite mirni, vztrajajte v molitvi in ohranite preprostost.",
      "Če se postite za poslanstvo, vključite svoj oikos. Molite po imenu za ljudi, ki so daleč od Boga, in prosite za odprta vrata, da jih blagoslovite, z njimi delite in jim pomagate doživeti Jezusa.",
      "Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi."
-    ],
-    "heading_html": "<em>Opombe</em>"
+    ]
    }
   ]
  },
@@ -69,7 +75,15 @@
   "category": "Sow",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Fasting is the voluntary practice of going without food—or setting aside another normal part of life—for a specific spiritual purpose. It helps us give focused attention to prayer, express dependence on God, and seek His breakthrough. Hunger, or the absence created by what is missing, becomes a reminder to pray and turn your attention to the Lord. Fasting appears throughout Scripture, is taught by Jesus, and was practiced by the early church. It can be done privately or together with others."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Name the purpose",
@@ -95,20 +109,18 @@
       "h": "Respond in obedience",
       "t": "End by writing a simple \"I will\" step connected to what you sense God is saying, such as a person to engage, a conversation to begin, or a next step toward Discovery Bible Study."
      }
-    ],
-    "heading_html": "<em>Fasting</em>",
-    "lead": "Fasting is the voluntary practice of going without food—or setting aside another normal part of life—for a specific spiritual purpose. It helps us give focused attention to prayer, express dependence on God, and seek His breakthrough. Hunger, or the absence created by what is missing, becomes a reminder to pray and turn your attention to the Lord. Fasting appears throughout Scripture, is taught by Jesus, and was practiced by the early church. It can be done privately or together with others."
+    ]
    },
    {
-    "type": "list",
+    "type": "notes",
+    "label": "Notes",
     "items": [
      "Keep fasting spiritually healthy: seek God, not attention, and do not make the goal \"having an experience.\"",
      "If you have health concerns, fasting from food may not be wise. Start small and use wisdom.",
      "At times you may feel resistance or discouragement. Stay calm, keep praying, and keep it simple.",
      "If you are fasting for mission, include your oikos. Pray by name for people who are far from God, and ask God for open doors to bless, share, and help them experience Jesus.",
      "Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others."
-    ],
-    "heading_html": "<em>Notes</em>"
+    ]
    }
   ]
  }

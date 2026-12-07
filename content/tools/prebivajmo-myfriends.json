@@ -90,6 +90,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Ta teden",
     "text": "Zapišite en korak, ki ga boste naredili ta teden, in kdaj ga boste naredili."
    }
@@ -180,6 +181,7 @@
    },
    {
     "type": "callout",
+    "action": true,
     "label": "This week",
     "text": "Write down one step you’ll take this week and when you’ll take it."
    }

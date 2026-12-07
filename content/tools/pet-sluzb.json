@@ -89,8 +89,6 @@
     "label": "Razmislek",
     "heading_html": "Odkrijte, kje lahko <em>največ prispevate</em>",
     "lead": "Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.",
-    "next_label": "Vaš naslednji korak",
-    "next": "Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže. O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.",
     "items": [
      "Katera potreba vas običajno najprej nagovori?",
      "Kaj vam je Bog položil na srce, česar ne morete prezreti?",
@@ -98,6 +96,12 @@
      "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?",
      "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
     ]
+   },
+   {
+    "type": "callout",
+    "action": true,
+    "label": "Vaš prvi korak",
+    "text": "Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže. O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim."
    }
   ]
  },
@@ -182,8 +186,6 @@
     "label": "Reflect",
     "heading_html": "Discerning Your <em>Contribution</em>",
     "lead": "Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.",
-    "next_label": "Your next step",
-    "next": "Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.",
     "items": [
      "What burden do you tend to notice first?",
      "What has God put on your heart that you cannot ignore?",
@@ -191,6 +193,12 @@
      "What do trusted followers of Jesus affirm in you?",
      "What ministry work are you willing to keep doing, even when costly?"
     ]
+   },
+   {
+    "type": "callout",
+    "action": true,
+    "label": "Your First Step",
+    "text": "Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside."
    }
   ]
  }

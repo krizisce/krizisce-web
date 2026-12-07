@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -182,6 +185,31 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.tool-notes .head{margin-bottom:16px}
+.notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
+.notes-list>li+li{margin-top:10px}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -211,8 +239,9 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h"><em>Fasting</em></h2><p data-key="b1-p">Fasting is the voluntary practice of going without food—or setting aside another normal part of life—for a specific spiritual purpose. It helps us give focused attention to prayer, express dependence on God, and seek His breakthrough. Hunger, or the absence created by what is missing, becomes a reminder to pray and turn your attention to the Lord. Fasting appears throughout Scripture, is taught by Jesus, and was practiced by the early church. It can be done privately or together with others.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Name the purpose</h3><p data-key="b1.1">Fasting is more than simply going without. Decide what you are specifically seeking God about. You might fast for wisdom or direction, breakthrough in a difficult situation, deeper surrender to God, or for a person, your oikos, or your community. Write one sentence: &quot;I am fasting to seek God for ______.&quot;</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Choose the type and length</h3><p data-key="b1.2">Start small. You might begin with one meal or one day. Common examples include:</p><ul><li data-key="b1.2.1">Partial fast (a limited diet, often called a Daniel fast)</li><li data-key="b1.2.2">Water fast (no food, only water)</li></ul></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Decide whether it is personal or shared</h3><p data-key="b1.3">If you are fasting with others, agree on the start and end times, how you will pray, and how you will check in with one another.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b1.4-h">Plan how you will pray</h3><p data-key="b1.4">Decide how you will use the time you would normally spend eating or engaging in what you are setting aside. You might consider reading Scripture, worship, intercession, Listening Prayer, or Prayer Walking.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b1.5-h">Respond in obedience</h3><p data-key="b1.5">End by writing a simple &quot;I will&quot; step connected to what you sense God is saying, such as a person to engage, a conversation to begin, or a next step toward Discovery Bible Study.</p></li></ol></div></section>
-  <section><div class="wrap"><div class="head"><h2 data-key="b2-h"><em>Notes</em></h2></div><ul class="blist"><li data-key="b2.1">Keep fasting spiritually healthy: seek God, not attention, and do not make the goal &quot;having an experience.&quot;</li><li data-key="b2.2">If you have health concerns, fasting from food may not be wise. Start small and use wisdom.</li><li data-key="b2.3">At times you may feel resistance or discouragement. Stay calm, keep praying, and keep it simple.</li><li data-key="b2.4">If you are fasting for mission, include your oikos. Pray by name for people who are far from God, and ask God for open doors to bless, share, and help them experience Jesus.</li><li data-key="b2.5">Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others.</li></ul></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Fasting is the voluntary practice of going without food—or setting aside another normal part of life—for a specific spiritual purpose. It helps us give focused attention to prayer, express dependence on God, and seek His breakthrough. Hunger, or the absence created by what is missing, becomes a reminder to pray and turn your attention to the Lord. Fasting appears throughout Scripture, is taught by Jesus, and was practiced by the early church. It can be done privately or together with others.</p></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Name the purpose</h3><p data-key="b2.1">Fasting is more than simply going without. Decide what you are specifically seeking God about. You might fast for wisdom or direction, breakthrough in a difficult situation, deeper surrender to God, or for a person, your oikos, or your community. Write one sentence: &quot;I am fasting to seek God for ______.&quot;</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Choose the type and length</h3><p data-key="b2.2">Start small. You might begin with one meal or one day. Common examples include:</p><ul><li data-key="b2.2.1">Partial fast (a limited diet, often called a Daniel fast)</li><li data-key="b2.2.2">Water fast (no food, only water)</li></ul></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Decide whether it is personal or shared</h3><p data-key="b2.3">If you are fasting with others, agree on the start and end times, how you will pray, and how you will check in with one another.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Plan how you will pray</h3><p data-key="b2.4">Decide how you will use the time you would normally spend eating or engaging in what you are setting aside. You might consider reading Scripture, worship, intercession, Listening Prayer, or Prayer Walking.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Respond in obedience</h3><p data-key="b2.5">End by writing a simple &quot;I will&quot; step connected to what you sense God is saying, such as a person to engage, a conversation to begin, or a next step toward Discovery Bible Study.</p></li></ol></div></section>
+  <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Notes</h2></div><ul class="notes-list"><li data-key="b3.1">Keep fasting spiritually healthy: seek God, not attention, and do not make the goal &quot;having an experience.&quot;</li><li data-key="b3.2">If you have health concerns, fasting from food may not be wise. Start small and use wisdom.</li><li data-key="b3.3">At times you may feel resistance or discouragement. Stay calm, keep praying, and keep it simple.</li><li data-key="b3.4">If you are fasting for mission, include your oikos. Pray by name for people who are far from God, and ask God for open doors to bless, share, and help them experience Jesus.</li><li data-key="b3.5">Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
