@@ -1,6 +1,5 @@
 .tool-illustration{padding-block-end:0}
 .tool-illustration .wrap{padding-block-end:clamp(20px,4vw,48px);border-bottom:1px solid var(--rule)}
 .tool-illustration figure{max-width:580px;margin:0 auto}
-.tool-illustration figcaption{margin-bottom:12px;font:700 clamp(23px,3vw,34px)/1.15 var(--display);letter-spacing:-.03em}
 .tool-illustration img{display:block;width:100%;height:auto}
 @media print{.tool-illustration figure{break-inside:avoid}}

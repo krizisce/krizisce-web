@@ -55,7 +55,6 @@
     "src": "/viri/images/oikos-map.svg",
     "width": 580,
     "height": 390,
-    "caption": "Primer zemljevida oikos",
     "alt": "Anin zemljevid oikos. Med prijatelji so Peter, Maja in Nina, med sorodniki Eva in Tina, med sosedi Luka in Miha. V planinskem društvu pozna Tomaža, Uršo in Žana."
    },
    {
@@ -127,7 +126,6 @@
     "src": "/viri/images/oikos-map-en.svg",
     "width": 580,
     "height": 390,
-    "caption": "Example Oikos Map",
     "alt": "Ana’s oikos map. Her friends are Peter, Maja, and Nina. Her relatives are Eva and Tina. Her neighbors are Luka and Miha. She knows Tomaž, Urša, and Žan from her hiking club."
    },
    {

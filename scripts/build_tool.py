@@ -84,8 +84,7 @@ def b_text(b, k):
     paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
     return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
 def b_illustration(b, k):
-    return section(b, f'<figure><figcaption data-key="{k}-caption">{esc(b["caption"])}</figcaption>'
-                   f'<img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
+    return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
                    f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
 def b_screenshots(b, k):
     figures = []
