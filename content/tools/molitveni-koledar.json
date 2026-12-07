@@ -25,8 +25,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Pet korakov",
-    "heading_html": "Za vsak dan <em>v mesecu.</em>",
+    "label": "Postopek",
     "items": [
      {
       "h": "Sestavite seznam",
@@ -34,7 +33,7 @@
      },
      {
       "h": "Zapišite imena",
-      "t": "Vzemite si nekaj trenutkov za razmislek in molitev. Ob vsaki številki napišite ime prijatelja, družinskega člana, sodelavca ali soseda. Začnete lahko z imeni na svojem zemljevidu oikos, vključite pa lahko tudi ljudi, ki že sledijo Jezusu. Morda boste težko našli 30 imen, vendar jih zapišite čim več."
+      "t": "Vzemite si nekaj trenutkov za razmislek in molitev. Ob vsaki številki napišite ime **prijatelja, družinskega člana, sodelavca ali soseda**. Začnete lahko z imeni na svojem zemljevidu oikos, vključite pa lahko tudi ljudi, ki že sledijo Jezusu. Morda boste težko našli 30 imen, vendar jih zapišite čim več."
      },
      {
       "h": "Stopite v stik",
@@ -52,12 +51,11 @@
     ]
    },
    {
-    "type": "list",
+    "type": "notes",
     "label": "Opombe",
-    "heading_html": "Še <em>nekaj misli.</em>",
     "items": [
      "Na kratko zapišite prošnjo, da jo boste lahko pozneje znova omenili.",
-     "Če je nekdo duhovno odprt, bodite pripravljeni narediti naslednji korak: deliti zgodbo, skupaj moliti, mu pomagati povezati se z Jezusom ali, ko je čas pravi, pomagati zbrati druge za odkrivanje Jezusa skozi Odkrivanje Svetega pisma.",
+     "Če je nekdo duhovno odprt, bodite pripravljeni narediti naslednji korak: deliti zgodbo, skupaj moliti, mu pomagati povezati se z Jezusom ali, ko je čas pravi, pomagati zbrati druge za odkrivanje Jezusa skozi [Odkrivanje Svetega pisma](/viri/odkrivanje-svetega-pisma).",
      "Če en dan izpustite, ne odnehajte – nadaljujte z imenom za današnji datum."
     ]
    }
@@ -80,8 +78,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Five steps",
-    "heading_html": "For every day <em>of the month.</em>",
+    "label": "The Process",
     "items": [
      {
       "h": "Make a list",
@@ -89,7 +86,7 @@
      },
      {
       "h": "Write down names",
-      "t": "Take a few moments to think and pray. Next to each number, write the name of a friend, family member, coworker, or neighbor. You can begin with the names on your Oikos Map, but you can also include some people who already follow Jesus. It may be difficult to reach 30 names, but write down as many as you can."
+      "t": "Take a few moments to think and pray. Next to each number, write the name of a **friend, family member, coworker, or neighbor**. You can begin with the names on your Oikos Map, but you can also include some people who already follow Jesus. It may be difficult to reach 30 names, but write down as many as you can."
      },
      {
       "h": "Contact the person",
@@ -107,12 +104,11 @@
     ]
    },
    {
-    "type": "list",
+    "type": "notes",
     "label": "Notes",
-    "heading_html": "A few <em>more thoughts.</em>",
     "items": [
      "Write a quick note about the request so you can follow up later.",
-     "If someone is spiritually open, be ready to take the next step: share a story, pray together, help that person connect with Jesus, or, when the time is right, help gather others to discover Jesus through Discovery Bible Study.",
+     "If someone is spiritually open, be ready to take the next step: share a story, pray together, help that person connect with Jesus, or, when the time is right, help gather others to discover Jesus through [Discovery Bible Study](/viri/en/discovery-bible-study).",
      "If you miss a day, do not quit—continue with the name for today's date."
     ]
    }

@@ -40,8 +40,9 @@ MYFRIENDS_TRAINING = {
     },
 }
 
-def rich(t):  # **bold** only; everything else escaped
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
+def rich(t):  # **bold** and links to resource paths; everything else escaped
+    bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+)\)", r'<a href="\2">\1</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -119,6 +120,9 @@ def b_list(b, k):
     items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
     closing = f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
     return section(b, head(b, k) + f'<ul {attrs}>{items}</ul>' + closing)
+def b_notes(b, k):
+    items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
+    return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
@@ -408,7 +412,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -474,7 +478,7 @@ def build(tool, lang):
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
-                                   ("illustration", "illustration.css")):
+                                   ("illustration", "illustration.css"), ("notes", "notes.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:

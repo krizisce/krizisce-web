@@ -19,11 +19,14 @@
    {
     "type": "text",
     "paragraphs": [
+     "Molitev poslušanja pomeni, da si vzamemo čas, da prisluhnemo Bogu in se mu odzovemo. Prisluhnemo mu ob Svetem pismu in v molitvi ter ostajamo pozorni na to, kako nam lahko v vsakdanjih izkušnjah in pogovorih kaj prikliče v misli ali nam pomaga kaj globlje razumeti.",
      "Božja ljubezen je vir vsega, kar počnemo, molitev pa nam pomaga ostati blizu njegovemu srcu. Molitev ni le orodje, ki podpira gibanje, ampak delo, iz katerega gibanje nastaja. Ko prebivamo v njem, on oblikuje naša srca in molitve. Prisluhnemo mu, da prepoznamo, kje že deluje, ga prosimo, da svojo ljubezen in kraljestvo približa ljudem okoli nas, ter se odzivamo na to, kar nam pokaže."
     ]
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Pripravite se",
@@ -49,14 +52,12 @@
       "h": "Ubogajte",
       "t": "Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in se po potrebi posvetujte z Jezusovimi učenci, ki jim zaupate. Zvesto se odzovite na to, kar vam Bog jasno pokaže. Vtisa nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi."
      }
-    ],
-    "heading_html": "Molitev <em>poslušanja</em>",
-    "lead": "Molitev poslušanja pomeni, da si vzamemo čas, da prisluhnemo Bogu in se mu odzovemo. Prisluhnemo mu ob Svetem pismu in v molitvi ter ostajamo pozorni na to, kako nam lahko v vsakdanjih izkušnjah in pogovorih kaj prikliče v misli ali nam pomaga kaj globlje razumeti."
+    ]
    },
    {
-    "type": "text",
-    "heading_html": "Opombe",
-    "paragraphs": [
+    "type": "notes",
+    "label": "Opombe",
+    "items": [
      "Bog vas ima rad in vam želi govoriti. Učimo se ga poslušati, ko z njim živimo v odnosu in zaupamo njegovi dobroti. Vtisov vam ni treba iskati na silo in ni treba, da vsakič prejmete kaj določenega. Ko ga kaj vprašate, nadaljujte svoj dan in ostanite odprti za njegov odgovor. Na sprehodu ali med preprostim opravilom mu lahko prisluhnete brez naprezanja, da bi našli odgovor.",
      "Če nič ni jasno, vprašajte: »Gospod, ali želiš kaj spremeniti v moji drži ali mojih pričakovanjih? Pomagaj mi sprejeti, kar mi želiš povedati.« Tako Bogu pustite, da vas popravi, če je treba. Zaradi tega vam ni treba sklepati, da ste storili kaj narobe.",
      "Če kaj zaznate, pa niste prepričani, prosite Boga za jasnost. To, kar zaznate, preverite v luči Svetega pisma in se pogovorite z Jezusovimi učenci, ki jim zaupate. Če še vedno ni jasno, zaupajte njegovi ljubezni in prisotnosti ter z modrostjo, ki jo imate, naredite naslednji zvesti korak."
@@ -75,11 +76,14 @@
    {
     "type": "text",
     "paragraphs": [
+     "Listening Prayer is the practice of making space to hear and respond to God. We listen through Scripture and prayer, remaining attentive to how He may bring something to mind or deepen our understanding through everyday experiences and conversations.",
      "God's love is the source of all we do, and prayer helps us stay close to His heart. Prayer is not simply a tool that supports the movement; it is the work from which movement comes. As we abide in Him, He shapes our hearts and prayers. We listen for where He is already at work, ask Him to bring His love and Kingdom near to the people around us, and respond to what He shows us."
     ]
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Prepare",
@@ -105,14 +109,12 @@
       "h": "Obey",
       "t": "Hold what you sense humbly and weigh it against Scripture, seeking wisdom from trusted followers of Jesus when needed. Respond faithfully to what God makes clear, and never use an impression to pressure or control others."
      }
-    ],
-    "heading_html": "Listening <em>Prayer</em>",
-    "lead": "Listening Prayer is the practice of making space to hear and respond to God. We listen through Scripture and prayer, remaining attentive to how He may bring something to mind or deepen our understanding through everyday experiences and conversations."
+    ]
    },
    {
-    "type": "text",
-    "heading_html": "Notes",
-    "paragraphs": [
+    "type": "notes",
+    "label": "Notes",
+    "items": [
      "God loves you and wants to speak to you. Listening grows out of an ongoing relationship with Him, grounded in confidence in His goodness. You do not need to force an impression or receive something specific every time. After asking, stay expectant as you continue your day. A walk or simple task can give you room to listen without straining for an answer.",
      "If nothing is clear, ask, “Lord, is there anything in my attitude or expectations You want to address? Help me be willing to receive what You say.” This is an invitation to correction, not a reason to assume you have done something wrong.",
      "If you sense something but are unsure, ask God for clarity and weigh it with Scripture and trusted followers of Jesus. If clarity does not come, trust His love and presence, and take the next faithful step with the wisdom you have."
