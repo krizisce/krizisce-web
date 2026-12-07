@@ -127,6 +127,8 @@ footer a{text-underline-offset:3px}
 .groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
+.single-set h3{display:flex;align-items:center;gap:8px}
+.single-set h3 .kz-s{width:11px;color:var(--orange);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}

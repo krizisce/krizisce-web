@@ -112,13 +112,17 @@ def b_steps(b, k):
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
 def b_list(b, k):
     return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
-def b_groups(b, k):
+def group_cards(b, k):
     gs = []
+    marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
         rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
-        gs.append('<div class="group"><h3 data-key="%s.%d-h">%s</h3><ul style="list-style:none;margin:0;padding:0">%s</ul></div>' % (k, gi, esc(g["h"]), rows))
+        gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
+                  f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul></div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
-    return section(b, head(b, k) + f'<div class="{classes}">{"".join(gs)}</div>')
+    return f'<div class="{classes}">{"".join(gs)}</div>'
+def b_groups(b, k):
+    return section(b, head(b, k) + group_cards(b, k))
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
 def b_questions(b, k):
@@ -326,14 +330,21 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
-def b_handbook(b, k):
+def b_handbook(b, k, lang):
     groups = b["sections"]
     content = [overview_nav(groups, b["nav_label"])]
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
         parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
-        for index, entry in enumerate(group["content"], 1):
+        if source_tool := group.get("source_tool"):
+            source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
+            scripture_set = next(block for block in source[lang]["blocks"]
+                                 if block["type"] == "groups" and block.get("id") == group["id"])
+            if scripture_set.get("lead"):
+                parts.append(f'<p data-key="{key}-lead">{rich(scripture_set["lead"])}</p>')
+            parts.append(group_cards(scripture_set, f"{key}-set"))
+        for index, entry in enumerate(group.get("content", []), 1):
             item_key = f"{key}.{index}"
             if isinstance(entry, str):
                 parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
@@ -456,7 +467,8 @@ def build(tool, lang):
         body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
-        body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang)}
+        body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">
 {download_button}        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>

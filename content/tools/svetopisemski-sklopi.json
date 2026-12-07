@@ -7,8 +7,8 @@
  "sl": {
   "title_plain": "Svetopisemski sklopi",
   "title_html": "Svetopisemski sklopi",
-  "desc": "Izberite enega od šestih svetopisemskih sklopov za skupino odkrivanja ali duhovno družino.",
-  "og_desc": "Izberite enega od šestih svetopisemskih sklopov za skupino odkrivanja ali duhovno družino.",
+  "desc": "Izberite enega od sedmih svetopisemskih sklopov za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
+  "og_desc": "Izberite enega od sedmih svetopisemskih sklopov za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
   "category": "Ukoreninimo se",
   "kicker": "Orodje · Ukoreninimo se",
   "blocks": [
@@ -373,6 +373,11 @@
         ]
        }
       ]
+     },
+     {
+      "id": "beginning-with-jesus",
+      "title": "Začnimo z Jezusom",
+      "source_tool": "cas-z-bogom"
      }
     ]
    }
@@ -381,8 +386,8 @@
  "en": {
   "title_plain": "Scripture Sets",
   "title_html": "Scripture Sets",
-  "desc": "Choose from six Scripture sets for Discovery Groups and Spiritual Families.",
-  "og_desc": "Choose from six Scripture sets for Discovery Groups and Spiritual Families.",
+  "desc": "Choose from seven Scripture sets for personal time with God, Discovery Groups, and Spiritual Families.",
+  "og_desc": "Choose from seven Scripture sets for personal time with God, Discovery Groups, and Spiritual Families.",
   "category": "Take Root",
   "kicker": "Tool · Take Root",
   "blocks": [
@@ -747,6 +752,11 @@
         ]
        }
       ]
+     },
+     {
+      "id": "beginning-with-jesus",
+      "title": "Beginning with Jesus",
+      "source_tool": "cas-z-bogom"
      }
     ]
    }

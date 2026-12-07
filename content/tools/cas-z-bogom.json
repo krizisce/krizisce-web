@@ -77,6 +77,7 @@
    },
    {
     "type": "groups",
+    "id": "beginning-with-jesus",
     "single_set": true,
     "label": "Začetni svetopisemski sklop",
     "heading_html": "Začnimo <em>z Jezusom.</em>",
@@ -237,6 +238,7 @@
    },
    {
     "type": "groups",
+    "id": "beginning-with-jesus",
     "single_set": true,
     "label": "Starting Scripture set",
     "heading_html": "Beginning <em>with Jesus.</em>",
