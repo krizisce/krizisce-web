@@ -107,6 +107,8 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .next-section{padding-block-start:0}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
+.next-action .head:last-child{margin-bottom:0}
+.next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -152,6 +154,12 @@ footer a{text-underline-offset:3px}
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
+.arrow-list,.list-closing{max-width:65ch;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
+.arrow-list{list-style:none;margin:0;padding:0}
+.arrow-list>li{position:relative;padding-inline-start:24px}
+.arrow-list>li+li{margin-top:10px}
+.arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
+.list-closing{margin-top:20px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
 .group{padding:20px 22px 12px}
@@ -159,7 +167,7 @@ footer a{text-underline-offset:3px}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
 .single-set h3{display:flex;align-items:center;gap:8px}
-.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.single-set h3 .kz-s,.arrow-list>li>.kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -167,6 +175,11 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.tool-illustration{padding-block-end:0}
+.tool-illustration .wrap{padding-block-end:clamp(20px,4vw,48px);border-bottom:1px solid var(--rule)}
+.tool-illustration figure{max-width:580px;margin:0 auto}
+.tool-illustration img{display:block;width:100%;height:auto}
+@media print{.tool-illustration figure{break-inside:avoid}}
 
 </style>
 </head>
@@ -197,10 +210,10 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Oikos je grška beseda za naš svet odnosov – ljudi, ki jih je Bog postavil v naše življenje. Zemljevid oikos nam pomaga prepoznati te odnose, opaziti, kje Bog morda že deluje, in presoditi naslednji zvesti korak v odnosih z ljudmi okoli nas.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pet minut</span><h2 data-key="b2-h">Sestavite svoj <em>zemljevid oikos.</em></h2><p data-key="b2-p">Vzemite si pet minut in sestavite svoj zemljevid oikos:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Molite.</h3><p data-key="b2.1">Prosite Boga, naj vas spomni na ljudi, ki jih je postavil okoli vas.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Zapišite imena.</h3><p data-key="b2.2">Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: prijatelje, sorodnike, sosede, sodelavce ali sošolce.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Razmišljajte širše.</h3><p data-key="b2.3">Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo skupni interesi, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Presojajte.</h3><p data-key="b2.4">Vprašajte se: Kam me je Bog že postavil ali poslal? Do katerih ljudi ali krogov odnosov mi daje posebno ljubezen? Za katere mi zaupa odgovornost?</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Narišite svoj zemljevid odnosov.</h3><p data-key="b2.5">Na sredino lista napišite svoje ime. Okoli njega zapišite skupine ali okolja, ki so del vašega vsakdanjega življenja. To so lahko na primer vaša družina, starši otrok iz šole, športna ekipa ali soseska. Vsako skupino oziroma okolje s črto povežite s svojim imenom. Nato okoli posameznih skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom naravno povezan in kje se različni krogi odnosov prepletajo.</p></li></ol></div></section>
-  <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Skupine ljudi</span><h2 data-key="b3-h">Na koga <em>pomisliti?</em></h2><p data-key="b3-p">Te skupine vam lahko pomagajo, da se spomnite ljudi:</p></div><ul class="chips"><li data-key="b3.1">Prijatelji</li><li data-key="b3.2">Sorodniki</li><li data-key="b3.3">Ljudje s skupnimi interesi</li><li data-key="b3.4">Sosedje</li><li data-key="b3.5">Sodelavci / sošolci</li><li data-key="b3.6">Ljudje iz prejšnjih obdobij življenja</li></ul></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Množenje</span><h2 data-key="b4-h">Poglejte z mislijo <em>na množenje</em></h2><p data-key="b4-p">Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:</p></div><ul class="blist"><li data-key="b4.1">Komu ljudje okoli njih naravno zaupajo, mu prisluhnejo ali se nanj obrnejo po nasvet?</li><li data-key="b4.2">Kdo povezuje ljudi med seboj ali bi vas lahko povabil v družino, skupino ali skupnost, ki je še ne poznate?</li><li data-key="b4.3">Kdo vas sprejema, je odprt za duhovne pogovore ali kaže zanimanje za Jezusa?</li><li data-key="b4.4">Kdo se odziva na to, kar odkriva o Jezusu, to udejanja v svojem življenju in deli z drugimi?</li><li data-key="b4.5">Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?</li><li data-key="b4.6">Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan.</li></ul></div></section>
-  <section><div class="wrap"><div class="next"><small>Vaš naslednji korak</small><span data-key="b5">Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?</span></div></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2><p data-key="b2-p">Vzemite si pet minut in sestavite svoj zemljevid oikos:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Molite.</h3><p data-key="b2.1">Prosite Boga, naj vas spomni na ljudi, ki jih je postavil okoli vas.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Zapišite imena.</h3><p data-key="b2.2">Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: <b>prijatelje, sorodnike, sosede, sodelavce ali sošolce</b>.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Razmišljajte širše.</h3><p data-key="b2.3">Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo <b>skupni interesi</b>, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Presojajte.</h3><p data-key="b2.4">Vprašajte se: Kam me je Bog že postavil ali poslal? Do katerih ljudi ali krogov odnosov mi daje posebno ljubezen? Za katere mi zaupa odgovornost?</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Narišite svoj zemljevid odnosov.</h3><ul><li data-key="b2.5.1">Na sredino lista napišite svoje ime.</li><li data-key="b2.5.2">Okoli imena zapišite skupine ali okolja iz svojega vsakdanjega življenja, na primer družino, starše otrok iz šole, športno ekipo ali sosesko. Vsako skupino ali okolje s črto povežite s svojim imenom.</li><li data-key="b2.5.3">Okoli skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom povezan in kje se odnosi prepletajo.</li></ul></li></ol></div></section>
+  <section class="tool-illustration"><div class="wrap"><figure><img src="/viri/images/oikos-map.svg" alt="Anin zemljevid oikos. Med prijatelji so Peter, Maja in Nina, med sorodniki Eva in Tina, med sosedi Luka in Miha. V planinskem društvu pozna Tomaža, Uršo in Žana." data-key="b3-image" width="580" height="390" loading="lazy"></figure></div></section>
+  <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Poglejte z mislijo <em>na množenje</em></h2><p data-key="b4-p">Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:</p></div><ul class="arrow-list" role="list"><li data-key="b4.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Komu ljudje okoli njih naravno zaupajo, mu prisluhnejo ali se nanj obrnejo po nasvet?</li><li data-key="b4.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo povezuje ljudi med seboj ali bi vas lahko povabil v družino, skupino ali skupnost, ki je še ne poznate?</li><li data-key="b4.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo vas sprejema, je odprt za duhovne pogovore ali kaže zanimanje za Jezusa?</li><li data-key="b4.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo se odziva na to, kar odkriva o Jezusu, to udejanja v svojem življenju in deli z drugimi?</li><li data-key="b4.5"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?</li></ul><p class="list-closing" data-key="b4-closing">Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan.</p></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action next-reflection"><div class="head"><h2 data-key="b5-h">Vaš prvi korak</h2><p data-key="b5">Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?</p><p data-key="b5-instruction">Izberite osebo, v katero želite bolj načrtno vlagati, in zapišite naslednji zvesti korak, ki ga lahko naredite ta teden. K zemljevidu se redno vračajte, ko se odnosi razvijajo in se odpirajo nove priložnosti.</p></div></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

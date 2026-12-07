@@ -107,6 +107,8 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .next-section{padding-block-start:0}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
+.next-action .head:last-child{margin-bottom:0}
+.next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -152,6 +154,12 @@ footer a{text-underline-offset:3px}
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
+.arrow-list,.list-closing{max-width:65ch;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
+.arrow-list{list-style:none;margin:0;padding:0}
+.arrow-list>li{position:relative;padding-inline-start:24px}
+.arrow-list>li+li{margin-top:10px}
+.arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
+.list-closing{margin-top:20px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
 .groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
 .group{padding:20px 22px 12px}
@@ -159,7 +167,7 @@ footer a{text-underline-offset:3px}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
 .single-set h3{display:flex;align-items:center;gap:8px}
-.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.single-set h3 .kz-s,.arrow-list>li>.kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -167,6 +175,11 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.tool-illustration{padding-block-end:0}
+.tool-illustration .wrap{padding-block-end:clamp(20px,4vw,48px);border-bottom:1px solid var(--rule)}
+.tool-illustration figure{max-width:580px;margin:0 auto}
+.tool-illustration img{display:block;width:100%;height:auto}
+@media print{.tool-illustration figure{break-inside:avoid}}
 
 </style>
 </head>
@@ -197,10 +210,10 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Oikos is a Greek word that refers to our relational world—the people God has placed in our lives. An Oikos Map helps us recognize these relationships, notice where God may already be at work, and discern the next faithful step with the people around us.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Five minutes</span><h2 data-key="b2-h">Build your <em>Oikos Map.</em></h2><p data-key="b2-p">Take five minutes to build your Oikos Map:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Pray.</h3><p data-key="b2.1">Ask God to bring to mind the people He has placed around you.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Write names.</h3><p data-key="b2.2">Think especially about people who do not yet follow Jesus: friends, relatives, neighbors, coworkers or classmates.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Think wider.</h3><p data-key="b2.3">Your oikos includes both close relationships and wider networks in everyday life. Include your affinities—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Discern.</h3><p data-key="b2.4">Ask: Where has God already placed or sent me? Which people or relational spaces is He giving me particular love or responsibility for?</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Map it.</h3><p data-key="b2.5">On a sheet of paper, write your name in the center. Around it, write the groups or settings that are part of your everyday life. These might include your family, school parents, a sports team, or your neighborhood. Connect each group or setting to your name with a line. Then add people’s names around the relevant groups and connect them with lines. This helps you see who is naturally connected and where relationships overlap.</p></li></ol></div></section>
-  <section><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Groups of people</span><h2 data-key="b3-h">Who <em>to think of?</em></h2><p data-key="b3-p">These groups can help you remember people:</p></div><ul class="chips"><li data-key="b3.1">Friends</li><li data-key="b3.2">Relatives</li><li data-key="b3.3">Affinities</li><li data-key="b3.4">Neighbors</li><li data-key="b3.5">Coworkers / Classmates</li><li data-key="b3.6">People from Earlier in Life</li></ul></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Multiplication</span><h2 data-key="b4-h">Look toward <em>multiplication</em></h2><p data-key="b4-p">Each person on your map has their own relational world. Prayerfully consider:</p></div><ul class="blist"><li data-key="b4.1">Who do others naturally trust, listen to, or turn to for guidance?</li><li data-key="b4.2">Who brings people together or could welcome you into a family, group, or community you do not yet know?</li><li data-key="b4.3">Who welcomes you, is open to spiritual conversations, or shows curiosity about Jesus?</li><li data-key="b4.4">Who is responding to what they discover about Jesus, putting it into practice, and sharing it with others?</li><li data-key="b4.5">Who might invite others to discover Jesus together? How could you encourage and equip them?</li><li data-key="b4.6">As other names or groups come to mind, add them to your map, showing who connects with whom.</li></ul></div></section>
-  <section><div class="wrap"><div class="next"><small>Your next step</small><span data-key="b5">Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?</span></div></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2><p data-key="b2-p">Take five minutes to build your Oikos Map:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Pray.</h3><p data-key="b2.1">Ask God to bring to mind the people He has placed around you.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Write names.</h3><p data-key="b2.2">Think especially about people who do not yet follow Jesus: <b>friends, relatives, neighbors, coworkers or classmates</b>.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Think wider.</h3><p data-key="b2.3">Your oikos includes both close relationships and wider networks in everyday life. Include your <b>affinities</b>—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Discern.</h3><p data-key="b2.4">Ask: Where has God already placed or sent me? Which people or relational spaces is He giving me particular love or responsibility for?</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Map it.</h3><ul><li data-key="b2.5.1">Write your name in the center of a sheet of paper.</li><li data-key="b2.5.2">Around your name, write the groups or settings that are part of your everyday life, such as your family, school parents, a sports team, or your neighborhood. Connect each one to your name with a line.</li><li data-key="b2.5.3">Add people’s names around their groups and connect them with lines. This helps you see who is connected and where relationships overlap.</li></ul></li></ol></div></section>
+  <section class="tool-illustration"><div class="wrap"><figure><img src="/viri/images/oikos-map-en.svg" alt="Ana’s oikos map. Her friends are Peter, Maja, and Nina. Her relatives are Eva and Tina. Her neighbors are Luka and Miha. She knows Tomaž, Urša, and Žan from her hiking club." data-key="b3-image" width="580" height="390" loading="lazy"></figure></div></section>
+  <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Look toward <em>multiplication</em></h2><p data-key="b4-p">Each person on your map has their own relational world. Prayerfully consider:</p></div><ul class="arrow-list" role="list"><li data-key="b4.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who do others naturally trust, listen to, or turn to for guidance?</li><li data-key="b4.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who brings people together or could welcome you into a family, group, or community you do not yet know?</li><li data-key="b4.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who welcomes you, is open to spiritual conversations, or shows curiosity about Jesus?</li><li data-key="b4.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who is responding to what they discover about Jesus, putting it into practice, and sharing it with others?</li><li data-key="b4.5"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who might invite others to discover Jesus together? How could you encourage and equip them?</li></ul><p class="list-closing" data-key="b4-closing">As other names or groups come to mind, add them to your map, showing who connects with whom.</p></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action next-reflection"><div class="head"><h2 data-key="b5-h">Your First Step</h2><p data-key="b5">Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?</p><p data-key="b5-instruction">Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge.</p></div></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

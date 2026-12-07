@@ -25,8 +25,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Pet minut",
-    "heading_html": "Sestavite svoj <em>zemljevid oikos.</em>",
+    "label": "Postopek",
     "lead": "Vzemite si pet minut in sestavite svoj zemljevid oikos:",
     "items": [
      {
@@ -35,11 +34,11 @@
      },
      {
       "h": "Zapišite imena.",
-      "t": "Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: prijatelje, sorodnike, sosede, sodelavce ali sošolce."
+      "t": "Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: **prijatelje, sorodnike, sosede, sodelavce ali sošolce**."
      },
      {
       "h": "Razmišljajte širše.",
-      "t": "Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo skupni interesi, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska."
+      "t": "Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo **skupni interesi**, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska."
      },
      {
       "h": "Presojajte.",
@@ -47,28 +46,24 @@
      },
      {
       "h": "Narišite svoj zemljevid odnosov.",
-      "t": "Na sredino lista napišite svoje ime. Okoli njega zapišite skupine ali okolja, ki so del vašega vsakdanjega življenja. To so lahko na primer vaša družina, starši otrok iz šole, športna ekipa ali soseska. Vsako skupino oziroma okolje s črto povežite s svojim imenom. Nato okoli posameznih skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom naravno povezan in kje se različni krogi odnosov prepletajo."
+      "bullets": [
+       "Na sredino lista napišite svoje ime.",
+       "Okoli imena zapišite skupine ali okolja iz svojega vsakdanjega življenja, na primer družino, starše otrok iz šole, športno ekipo ali sosesko. Vsako skupino ali okolje s črto povežite s svojim imenom.",
+       "Okoli skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom povezan in kje se odnosi prepletajo."
+      ]
      }
     ]
    },
    {
-    "type": "chips",
-    "label": "Skupine ljudi",
-    "heading_html": "Na koga <em>pomisliti?</em>",
-    "lead": "Te skupine vam lahko pomagajo, da se spomnite ljudi:",
-    "items": [
-     "Prijatelji",
-     "Sorodniki",
-     "Ljudje s skupnimi interesi",
-     "Sosedje",
-     "Sodelavci / sošolci",
-     "Ljudje iz prejšnjih obdobij življenja"
-    ]
+    "type": "illustration",
+    "src": "/viri/images/oikos-map.svg",
+    "width": 580,
+    "height": 390,
+    "alt": "Anin zemljevid oikos. Med prijatelji so Peter, Maja in Nina, med sorodniki Eva in Tina, med sosedi Luka in Miha. V planinskem društvu pozna Tomaža, Uršo in Žana."
    },
    {
     "type": "list",
-    "paper": true,
-    "label": "Množenje",
+    "arrows": true,
     "heading_html": "Poglejte z mislijo <em>na množenje</em>",
     "lead": "Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:",
     "items": [
@@ -76,14 +71,15 @@
      "Kdo povezuje ljudi med seboj ali bi vas lahko povabil v družino, skupino ali skupnost, ki je še ne poznate?",
      "Kdo vas sprejema, je odprt za duhovne pogovore ali kaže zanimanje za Jezusa?",
      "Kdo se odziva na to, kar odkriva o Jezusu, to udejanja v svojem življenju in deli z drugimi?",
-     "Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?",
-     "Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan."
-    ]
+     "Kdo bi lahko povabil še druge, da bi skupaj odkrivali Jezusa? Kako ga lahko pri tem spodbujate in opremljate?"
+    ],
+    "closing": "Ko se spomnite še drugih imen ali skupin, jih dodajte na svoj zemljevid in označite, kdo je s kom povezan."
    },
    {
     "type": "callout",
-    "label": "Vaš naslednji korak",
-    "text": "Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?"
+    "label": "Vaš prvi korak",
+    "text": "Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?",
+    "instruction": "Izberite osebo, v katero želite bolj načrtno vlagati, in zapišite naslednji zvesti korak, ki ga lahko naredite ta teden. K zemljevidu se redno vračajte, ko se odnosi razvijajo in se odpirajo nove priložnosti."
    }
   ]
  },
@@ -104,8 +100,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Five minutes",
-    "heading_html": "Build your <em>Oikos Map.</em>",
+    "label": "The Process",
     "lead": "Take five minutes to build your Oikos Map:",
     "items": [
      {
@@ -114,11 +109,11 @@
      },
      {
       "h": "Write names.",
-      "t": "Think especially about people who do not yet follow Jesus: friends, relatives, neighbors, coworkers or classmates."
+      "t": "Think especially about people who do not yet follow Jesus: **friends, relatives, neighbors, coworkers or classmates**."
      },
      {
       "h": "Think wider.",
-      "t": "Your oikos includes both close relationships and wider networks in everyday life. Include your affinities—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood."
+      "t": "Your oikos includes both close relationships and wider networks in everyday life. Include your **affinities**—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood."
      },
      {
       "h": "Discern.",
@@ -126,28 +121,24 @@
      },
      {
       "h": "Map it.",
-      "t": "On a sheet of paper, write your name in the center. Around it, write the groups or settings that are part of your everyday life. These might include your family, school parents, a sports team, or your neighborhood. Connect each group or setting to your name with a line. Then add people’s names around the relevant groups and connect them with lines. This helps you see who is naturally connected and where relationships overlap."
+      "bullets": [
+       "Write your name in the center of a sheet of paper.",
+       "Around your name, write the groups or settings that are part of your everyday life, such as your family, school parents, a sports team, or your neighborhood. Connect each one to your name with a line.",
+       "Add people’s names around their groups and connect them with lines. This helps you see who is connected and where relationships overlap."
+      ]
      }
     ]
    },
    {
-    "type": "chips",
-    "label": "Groups of people",
-    "heading_html": "Who <em>to think of?</em>",
-    "lead": "These groups can help you remember people:",
-    "items": [
-     "Friends",
-     "Relatives",
-     "Affinities",
-     "Neighbors",
-     "Coworkers / Classmates",
-     "People from Earlier in Life"
-    ]
+    "type": "illustration",
+    "src": "/viri/images/oikos-map-en.svg",
+    "width": 580,
+    "height": 390,
+    "alt": "Ana’s oikos map. Her friends are Peter, Maja, and Nina. Her relatives are Eva and Tina. Her neighbors are Luka and Miha. She knows Tomaž, Urša, and Žan from her hiking club."
    },
    {
     "type": "list",
-    "paper": true,
-    "label": "Multiplication",
+    "arrows": true,
     "heading_html": "Look toward <em>multiplication</em>",
     "lead": "Each person on your map has their own relational world. Prayerfully consider:",
     "items": [
@@ -155,14 +146,15 @@
      "Who brings people together or could welcome you into a family, group, or community you do not yet know?",
      "Who welcomes you, is open to spiritual conversations, or shows curiosity about Jesus?",
      "Who is responding to what they discover about Jesus, putting it into practice, and sharing it with others?",
-     "Who might invite others to discover Jesus together? How could you encourage and equip them?",
-     "As other names or groups come to mind, add them to your map, showing who connects with whom."
-    ]
+     "Who might invite others to discover Jesus together? How could you encourage and equip them?"
+    ],
+    "closing": "As other names or groups come to mind, add them to your map, showing who connects with whom."
    },
    {
     "type": "callout",
-    "label": "Your next step",
-    "text": "Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?"
+    "label": "Your First Step",
+    "text": "Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?",
+    "instruction": "Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge."
    }
   ]
  }

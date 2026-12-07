@@ -75,14 +75,17 @@ def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
     return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
 
-def li_html(item, key):
-    if isinstance(item, str): return "<li data-key=\"%s\">%s</li>" % (key, rich(item))
+def li_html(item, key, marker=""):
+    if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
     sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
-    return '<li data-key="%s">%s%s</li>' % (key, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+    return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
 
 def b_text(b, k):
     paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
     return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+def b_illustration(b, k):
+    return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
+                   f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
 def b_screenshots(b, k):
     figures = []
     for i, shot in enumerate(b["items"], 1):
@@ -111,7 +114,11 @@ def b_steps(b, k):
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
 def b_list(b, k):
-    return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
+    arrows = b.get("arrows")
+    attrs = 'class="arrow-list" role="list"' if arrows else 'class="blist"'
+    items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
+    closing = f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
+    return section(b, head(b, k) + f'<ul {attrs}>{items}</ul>' + closing)
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
@@ -133,11 +140,15 @@ def b_questions(b, k):
         nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
 def b_callout(b, k):
-    if link := b.get("link"):
-        return section(b, '<div class="next-action"><div class="head">'
+    link, instruction = b.get("link"), b.get("instruction")
+    if link or instruction:
+        classes = "next-action next-reflection" if instruction else "next-action"
+        followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
+        button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
+                  f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
+        return section(b, f'<div class="{classes}"><div class="head">'
                        f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
-                       f'</div><a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
-                       f'{esc(link["label"])} {ICON_ARROW}</a></div>', "next-section")
+                       f'{followup}</div>{button}</div>', "next-section")
     return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
 
 def b_municipalities(b, k):
@@ -390,7 +401,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -454,7 +465,8 @@ def build(tool, lang):
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
-                                   ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css")):
+                                   ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
+                                   ("illustration", "illustration.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
