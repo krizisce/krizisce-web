@@ -42,7 +42,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
