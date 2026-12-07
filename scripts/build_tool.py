@@ -83,6 +83,10 @@ def li_html(item, key, marker=""):
 def b_text(b, k):
     paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
     return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+def b_illustration(b, k):
+    return section(b, f'<figure><figcaption data-key="{k}-caption">{esc(b["caption"])}</figcaption>'
+                   f'<img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
+                   f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
 def b_screenshots(b, k):
     figures = []
     for i, shot in enumerate(b["items"], 1):
@@ -398,7 +402,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -462,7 +466,8 @@ def build(tool, lang):
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
-                                   ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css")):
+                                   ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
+                                   ("illustration", "illustration.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
