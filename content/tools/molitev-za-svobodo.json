@@ -54,8 +54,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Opombe",
+    "type": "notes",
+    "label": "Opombe",
     "items": [
      "Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi.",
      "Na Božjo resnico se odzovite neposredno in v veri: »Oče, sprejemam tvojo ljubezen« ali »Jezus, ubogal te bom«, ne le: »Želim si …« ali »Poskusil bom …«"
@@ -109,8 +109,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Notes",
+    "type": "notes",
+    "label": "Notes",
     "items": [
      "Hold what you sense humbly, weigh it against Scripture, and never use it to pressure or control others.",
      "Respond to God's truth directly and in faith: \"Father, I receive Your love,\" or \"Jesus, I will obey You\"—not only \"I want to...\" or \"I will try...\""

@@ -100,8 +100,8 @@
     "lead": "Spodaj so pogoste težave, ki se lahko pokažejo med molitvijo. Ni treba iti skozi vse. Začnite s tem, kar je jasno, in osebi pomagajte, da se odzove Jezusu ter se loti ene težave naenkrat."
    },
    {
-    "type": "list",
-    "heading_html": "Opombe",
+    "type": "notes",
+    "label": "Opombe",
     "items": [
      "To, da je oseba ranjena ali da se ji pojavi neželena misel, samo po sebi ni greh. Razlikujte med tem, kjer oseba potrebuje tolažbo in resnico, ter grešnim strinjanjem ali odzivi, ki jih sama prepozna in se odloči priznati.",
      "Prepoznajte, kdaj je potrebna dodatna pomoč. Molitev preobrazbe je eden od načinov skrbi za ljudi. Pri zlorabi, hudi travmi, nevarnosti samopoškodovanja ali drugih zapletenih potrebah naj bo varnost na prvem mestu. Razširite krog podpore in vključite ustrezno strokovno pomoč."
@@ -201,8 +201,8 @@
     "lead": "The following are common areas that may arise during prayer, not a checklist to work through. Begin with what is clear and help the person respond to Jesus one issue at a time."
    },
    {
-    "type": "list",
-    "heading_html": "Notes",
+    "type": "notes",
+    "label": "Notes",
     "items": [
      "Being wounded or experiencing an unwanted thought is not itself a sin. Distinguish what needs comfort and truth from sinful agreements or responses the person recognizes and chooses to confess.",
      "Recognize when more help is needed. Transformational Prayer is one way of caring for people. Where abuse, serious trauma, risk of self-harm, or other complex needs are involved, prioritize safety, widen the circle of support, and involve appropriate professional care."
