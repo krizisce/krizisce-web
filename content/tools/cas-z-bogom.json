@@ -163,9 +163,9 @@
    },
    {
     "type": "callout",
-    "paper": true,
     "label": "Nadaljujte",
-    "text": "Ko končate ta sklop, izberite drugo knjigo Svetega pisma ali drug svetopisemski sklop. Lahko začnete brati Evangelij po Marku, po en kratek odlomek naenkrat. Sledite odstavkom ali razdelkom v svojem Svetem pismu in nadaljujte v istem ritmu: preberite, odzovite se na to, kar vam Bog želi povedati, in se o tem pogovorite z njim v molitvi."
+    "text": "Ko končate ta sklop, izberite drugo knjigo Svetega pisma ali drug svetopisemski sklop. Lahko začnete brati Evangelij po Marku, po en kratek odlomek naenkrat. Sledite odstavkom ali razdelkom v svojem Svetem pismu in nadaljujte v istem ritmu: preberite, odzovite se na to, kar vam Bog želi povedati, in se o tem pogovorite z njim v molitvi.",
+    "link": {"href": "/viri/svetopisemski-sklopi", "label": "Poglejte svetopisemske sklope"}
    }
   ]
  },
@@ -324,9 +324,9 @@
    },
    {
     "type": "callout",
-    "paper": true,
     "label": "Keep Going",
-    "text": "After completing this set, choose another book of the Bible or scripture set to go through. You could begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer."
+    "text": "After completing this set, choose another book of the Bible or scripture set to go through. You could begin reading through the Gospel of Mark, one short passage at a time. Follow the paragraph or section divisions in your Bible, continuing to use the same rhythm of reading, responding, and prayer.",
+    "link": {"href": "/viri/en/scripture-sets", "label": "Browse Scripture Sets"}
    }
   ]
  }

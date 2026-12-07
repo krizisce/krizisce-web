@@ -133,6 +133,11 @@ def b_questions(b, k):
         nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
 def b_callout(b, k):
+    if link := b.get("link"):
+        return section(b, '<div class="next-action"><div class="head">'
+                       f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
+                       f'</div><a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
+                       f'{esc(link["label"])} {ICON_ARROW}</a></div>', "next-section")
     return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
 
 def b_municipalities(b, k):
