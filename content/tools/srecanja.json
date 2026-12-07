@@ -26,6 +26,8 @@
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "heading_html": "Osnovni elementi srečanja",
     "lead": "",
     "items": [
@@ -53,6 +55,8 @@
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "heading_html": "Načrtovanje srečanja",
     "lead": "S spodnjimi koraki načrtujte preprosto, gostoljubno srečanje, ki vključuje vse. Kraj, obliko in dejavnosti prilagodite ljudem, ki jih želite zbrati.",
     "items": [
@@ -101,7 +105,8 @@
      "Kje Bog morda že deluje?",
      "Kako bi lahko na en preprost način prinesli upanje ali blagoslov?",
      "Bi kdo želel molitev za kaj konkretnega?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -120,7 +125,8 @@
      "Kje ljudje okoli nas doživljajo osamljenost ali nepovezanost?",
      "Kako smo lahko skupnost, kjer se ljudje čutijo opažene in deležne skrbi?",
      "Koga bi lahko naravno sprejeli v svoje skupno življenje?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -138,7 +144,8 @@
      "Kaj nosiš v sebi, kar bi rad/-a prinesel/-la pred Boga?",
      "Bi kdo želel molitev za kaj konkretnega?",
      "Ali nam Bog med molitvijo ali slavljenjem prikliče v misli koga, ki naj ga spodbudimo, mu služimo ali zanj molimo?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -157,7 +164,8 @@
      "Kaj te nagovori?",
      "Kateri korak bi lahko naredil/-a kot odziv?",
      "Ali je kdo, s komer bi lahko delil/-a ta odlomek?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -176,7 +184,8 @@
      "Kje Bog morda že deluje tukaj?",
      "Ali je kdo, za kogar naj molimo ali z njim ohranimo stik?",
      "Kateri preprost naslednji korak bi lahko naredili skupaj?"
-    ]
+    ],
+    "arrows": true
    }
   ]
  },
@@ -198,6 +207,8 @@
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "heading_html": "Basic Elements of a Gathering",
     "lead": "",
     "items": [
@@ -225,6 +236,8 @@
    },
    {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "heading_html": "Planning a Gathering",
     "lead": "Use the steps below to plan a Gathering that is simple, welcoming, and participatory. Adapt the place, format, and activities to the people you hope to gather.",
     "items": [
@@ -273,7 +286,8 @@
      "Where might God already be at work?",
      "What is one simple way we could bring hope or blessing?",
      "Would anyone like prayer for something specific?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -292,7 +306,8 @@
      "Where do people around us experience loneliness or disconnection?",
      "How can we be a community where people feel seen and cared for?",
      "Who could we naturally welcome into our life together?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -310,7 +325,8 @@
      "What are you carrying that you would like to bring before God?",
      "Would anyone like prayer for something specific?",
      "As we pray or worship, is God bringing someone to mind whom we should encourage, serve, or pray for?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -329,7 +345,8 @@
      "What stands out to you?",
      "What is one step you could take in response?",
      "Is there someone you could share this passage with?"
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "text",
@@ -348,7 +365,8 @@
      "Where might God already be at work here?",
      "Is there someone we should pray for or follow up with?",
      "What is one simple next step we could take together?"
-    ]
+    ],
+    "arrows": true
    }
   ]
  }

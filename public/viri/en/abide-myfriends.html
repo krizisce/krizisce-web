@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -241,6 +244,28 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -285,7 +310,7 @@ footer a{text-underline-offset:3px}
 <p data-key="b2.3.2">Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father&#x27;s love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God&#x27;s love becomes tangible and people can begin to &quot;come and see&quot; what life with Jesus looks like.</p>
 <p data-key="b2.3.3"><b>Return to your Oikos Map. Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them.</b></p>
 <ul><li><a href="/viri/en/oikos-map">Oikos Map</a></li></ul></div></div></section>
-  <section><div class="wrap"><div class="next"><small>This week</small><span data-key="b3">Write down one step you’ll take this week and when you’ll take it.</span></div></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">This week</h2><p data-key="b3">Write down one step you’ll take this week and when you’ll take it.</p></div></div></div></section>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">
     <div class="wrap">

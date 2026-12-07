@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -185,6 +188,28 @@ footer a{text-underline-offset:3px}
 .tool-notes .head{margin-bottom:16px}
 .notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
 .notes-list>li+li{margin-top:10px}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -215,7 +240,7 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Molitveni koledar je preprosto orodje, ki vam pomaga vsak dan v mesecu zavestno moliti za določene ljudi. Vzame le nekaj minut in vam pomaga vztrajati v molitvi za vaš oikos in ljudi, ki jih je Bog postavil v vaše življenje.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Sestavite seznam</h3><p data-key="b2.1">Uporabite oštevilčeni seznam v PDF-ju ali na list papirja v stolpec zapišite številke od 1 do 30.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Zapišite imena</h3><p data-key="b2.2">Vzemite si nekaj trenutkov za razmislek in molitev. Ob vsaki številki napišite ime <b>prijatelja, družinskega člana, sodelavca ali soseda</b>. Začnete lahko z imeni na svojem zemljevidu oikos, vključite pa lahko tudi ljudi, ki že sledijo Jezusu. Morda boste težko našli 30 imen, vendar jih zapišite čim več.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Stopite v stik</h3><p data-key="b2.3">Poglejte, kateri dan v mesecu je, in na seznamu poiščite številko, ki ustreza današnjemu datumu. Vzemite si nekaj minut in stopite v stik z osebo ob tej številki. Lahko jo pokličete ali ji pošljete sporočilo, na primer:</p><p class="quote" data-key="b2.3q">»Živjo, danes si na mojem molitvenem koledarju, kar pomeni, da molim posebej zate. Kako lahko molim zate ali za tvojo družino?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Molite takoj</h3><p data-key="b2.4">Takoj molite za to, za kar vas je oseba prosila, in ji omogočite, da molitev sliši ali prebere – molite na glas po telefonu ali napišite kratko molitev in jo pošljite kot sporočilo. Molitev naj bo kratka, konkretna in polna vere. Deljenje molitve spodbuja prijatelja, kaže, kako molimo, ter vam pomaga opaziti Božji odgovor in mu dati slavo, ko se pozneje znova oglasite.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Ponovite vsak dan</h3><p data-key="b2.5">Naslednji dan ponovite postopek z naslednjim imenom na seznamu. Če se kdo vztrajno ne odziva ali teh sporočil ne želi prejemati, ga zamenjajte z nekom drugim.</p></li></ol></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Sestavite seznam</h3><p data-key="b2.1">Uporabite oštevilčeni seznam v PDF-ju ali na list papirja v stolpec zapišite številke od 1 do 30.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Zapišite imena</h3><p data-key="b2.2">Vzemite si nekaj trenutkov za razmislek in molitev. Ob vsaki številki napišite ime <b>prijatelja, družinskega člana, sodelavca ali soseda</b>. Začnete lahko z imeni na svojem zemljevidu oikos, vključite pa lahko tudi ljudi, ki že sledijo Jezusu. Morda boste težko našli 30 imen, vendar jih zapišite čim več.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Stopite v stik</h3><p data-key="b2.3">Poglejte, kateri dan v mesecu je, in na seznamu poiščite številko, ki ustreza današnjemu datumu. Vzemite si nekaj minut in stopite v stik z osebo ob tej številki. Lahko jo pokličete ali ji pošljete sporočilo, na primer:</p><p class="quote" data-key="b2.3q">»Živjo, danes si na mojem molitvenem koledarju, kar pomeni, da molim posebej zate. Kako lahko molim zate ali za tvojo družino?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Molite takoj</h3><p data-key="b2.4">Takoj molite za to, za kar vas je oseba prosila, in ji omogočite, da molitev sliši ali prebere – molite na glas po telefonu ali napišite kratko molitev in jo pošljite kot sporočilo. Molitev naj bo kratka, konkretna in polna vere. Deljenje molitve spodbuja prijatelja, kaže, kako molimo, ter vam pomaga opaziti Božji odgovor in mu dati slavo, ko se pozneje znova oglasite.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Ponovite vsak dan</h3><p data-key="b2.5">Naslednji dan ponovite postopek z naslednjim imenom na seznamu. Če se kdo vztrajno ne odziva ali teh sporočil ne želi prejemati, ga zamenjajte z nekom drugim.</p></li></ol></div></section>
   <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Opombe</h2></div><ul class="notes-list"><li data-key="b3.1">Na kratko zapišite prošnjo, da jo boste lahko pozneje znova omenili.</li><li data-key="b3.2">Če je nekdo duhovno odprt, bodite pripravljeni narediti naslednji korak: deliti zgodbo, skupaj moliti, mu pomagati povezati se z Jezusom ali, ko je čas pravi, pomagati zbrati druge za odkrivanje Jezusa skozi <a href="/viri/odkrivanje-svetega-pisma">Odkrivanje Svetega pisma</a>.</li><li data-key="b3.3">Če en dan izpustite, ne odnehajte – nadaljujte z imenom za današnji datum.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">

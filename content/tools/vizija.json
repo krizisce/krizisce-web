@@ -40,10 +40,12 @@
      "**Množenje:** Kako lahko poskrbite, da se vam bodo drugi lahko pridružili pri tem, kar delate, ali da bodo to lahko počeli tudi sami?"
     ],
     "heading_html": "Kaj si želite, da bi Bog <em>storil?</em>",
-    "lead": "Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Prepoznati moramo, kje Jezus deluje in kako nas vabi, da se mu pridružimo. Vzemite si čas za molitev, poslušanje in razmislek:"
+    "lead": "Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Prepoznati moramo, kje Jezus deluje in kako nas vabi, da se mu pridružimo. Vzemite si čas za molitev, poslušanje in razmislek:",
+    "arrows": true
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Ubesedite svojo vizijo",
     "text": "V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«"
    },
@@ -89,10 +91,12 @@
      "**Multiplication:** How can you ensure the work you do is done in a way that others can join you or do it themselves?"
     ],
     "heading_html": "What Do You Long to See God <em>Do?</em>",
-    "lead": "Our shared vision takes shape as ordinary people respond to Jesus among the people and places He has entrusted to them. We need to recognize where He is at work and how He is inviting us to join Him. Take time to pray, listen, and consider:"
+    "lead": "Our shared vision takes shape as ordinary people respond to Jesus among the people and places He has entrusted to them. We need to recognize where He is at work and how He is inviting us to join Him. Take time to pray, listen, and consider:",
+    "arrows": true
    },
    {
     "type": "callout",
+    "action": true,
     "label": "Put Your Vision into Words",
     "text": "Write one or two sentences describing what you long to see God do. You could begin: \"I am trusting God to see...\""
    },

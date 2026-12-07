@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -182,6 +185,28 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -211,8 +236,9 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Molitveni <em>sprehod</em></h2><p data-key="b1-p">Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Molite za osebno zaščito</h3><p data-key="b1.1">Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Stopite vmes</h3><p data-key="b1.2">Zavestno se odločite posredovati za kraj in njegove ljudi. Molite z duhovno oblastjo, ki jo Jezus daje svojemu ljudstvu.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Poslušajte / vprašajte</h3><p data-key="b1.3">Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b1.4-h">Odstranjujte plevel</h3><p data-key="b1.4">Prosite Boga, naj vam pokaže, kaj bi lahko v tem kraju oviralo duhovno življenje: strah, razdeljenost, krivica, čaščenje lažnih bogov ali zatiranje. Če vas Duh vodi, molite z Jezusovo oblastjo, naj tema izgubi vpliv, resnica in mir pa rasteta.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b1.5-h">Sadite</h3><p data-key="b1.5">Med hojo blagoslavljajte, izrekajte mir in gradite kulturo Božjega kraljestva. Zavestno molite za:</p><ul><li data-key="b1.5.1">Ljudi: molite po imenu za določene ljudi, ki jih vidite ali vas Bog spomni nanje</li><li data-key="b1.5.2">Kraje: domove, šole, delovna mesta, skupnosti ljudi s skupnimi interesi in soseske</li><li data-key="b1.5.3">Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo</li></ul></li></ol></div></section>
-  <section><div class="wrap"><div class="next"><small>Primer molitve za osebno zaščito</small><span data-key="b2">Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen.</span></div></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Molitveni sprehod prinaša molitev v kraje, kjer želimo videti prihod Božjega kraljestva. Je praksa posredovanja, poslušanja in duhovne oblasti v službi poslanstva: sprašujemo, kaj Bog že dela, in se mu tam pridružujemo. Predstavljajte si ga kot obdelovanje vrta: molite proti temu, kar ovira duhovno življenje, ter sadite blagoslov in mir.</p></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Molite za osebno zaščito</h3><p data-key="b2.1">Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Stopite vmes</h3><p data-key="b2.2">Zavestno se odločite posredovati za kraj in njegove ljudi. Molite z duhovno oblastjo, ki jo Jezus daje svojemu ljudstvu.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Poslušajte / vprašajte</h3><p data-key="b2.3">Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Odstranjujte plevel</h3><p data-key="b2.4">Prosite Boga, naj vam pokaže, kaj bi lahko v tem kraju oviralo duhovno življenje: strah, razdeljenost, krivica, čaščenje lažnih bogov ali zatiranje. Če vas Duh vodi, molite z Jezusovo oblastjo, naj tema izgubi vpliv, resnica in mir pa rasteta.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Sadite</h3><p data-key="b2.5">Med hojo blagoslavljajte, izrekajte mir in gradite kulturo Božjega kraljestva. Zavestno molite za:</p><ul><li data-key="b2.5.1">Ljudi: molite po imenu za določene ljudi, ki jih vidite ali vas Bog spomni nanje</li><li data-key="b2.5.2">Kraje: domove, šole, delovna mesta, skupnosti ljudi s skupnimi interesi in soseske</li><li data-key="b2.5.3">Mir: prosite, naj ljudje izkusijo Božjo prisotnost, mir in blagoslov ter naj se ti množijo</li></ul></li></ol></div></section>
+  <section><div class="wrap"><div class="next"><small>Primer molitve za osebno zaščito</small><span data-key="b3">Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen.</span></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

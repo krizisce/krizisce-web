@@ -26,7 +26,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "POUK",
+    "paper": true,
+    "label": "Postopek",
     "lead": "",
     "items": [
      {
@@ -48,8 +49,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Opombe",
+    "type": "notes",
+    "label": "Opombe",
     "items": [
      "Cilj je, da druga oseba prevzema vse več pobude, vi pa jo vse manj usmerjate. Že zgodaj ji dajte priložnosti, da poskusi, pustite prostor za napake in se uprite skušnjavi, da bi prevzeli nadzor vsakič, ko postane težko. Ostanite dovolj blizu, da jo spodbujate, ji pomagate razmišljati o izkušnjah in ji nudite pomoč, ne da bi sebe ohranjali v središču.",
      "Skozi te stopnje napredujte s hitrostjo, ki ustreza osebi in veščini, ter se po potrebi vrnite k prikazu ali pomoči. Nekdo je lahko že pripravljen voditi Odkrivanje Svetega pisma, a še vedno potrebuje pomoč pri učenju molitve s prijateljem."
@@ -75,7 +76,8 @@
    },
    {
     "type": "steps",
-    "heading_html": "MAWL",
+    "paper": true,
+    "label": "The Process",
     "lead": "",
     "items": [
      {
@@ -97,8 +99,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Notes",
+    "type": "notes",
+    "label": "Notes",
     "items": [
      "The goal is for the other person to take increasing initiative while you provide less direction. Give opportunities to try early, allow room for mistakes, and resist taking over whenever something feels difficult. Stay close enough to encourage, reflect, and help without keeping yourself at the center.",
      "Move through these stages at a pace suited to the person and the skill, returning to modeling or assistance when needed. Someone may be ready to facilitate a Discovery Bible Study while still needing help learning to pray with a friend."

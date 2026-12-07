@@ -50,7 +50,7 @@ def render_recap(lang):
             f'<span aria-hidden="true">i</span></summary><p>{u["explanation"]}</p></details></div>')
 
 
-def render(b, key, lang, bookmark_pdf, rich, render_list):
+def render(b, key, lang, bookmark_pdf, rich, render_list, process_open):
     u = UI[lang]
     stages = b["stages"]
     stage_links = "".join(
@@ -63,7 +63,8 @@ def render(b, key, lang, bookmark_pdf, rich, render_list):
            f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>',
            f'<nav class="wrap dbs-jumps dbs-guide" aria-label="{esc(b["nav_label"])}">'
            f'{stage_links}<a href="#{key}-passages">{esc(b["passages_title"])}</a></nav>',
-           f'<div class="wrap dbs-guide dbs-intro"><p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></div>']
+           f'<div class="wrap dbs-guide dbs-intro"><p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></div>',
+           process_open]
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
         notes = {}
@@ -95,6 +96,7 @@ def render(b, key, lang, bookmark_pdf, rich, render_list):
                    f'data-key="{stage_id}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
                    f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{onward}{recap}</div></section>')
 
+    out.append('</div>')
     groups = []
     for i, group in enumerate(b["passages"]):
         tag = 'ol' if i == 1 else 'ul'

@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -182,6 +185,28 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
 
 </style>
 </head>
@@ -215,7 +240,8 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><p data-key="b1.1">Jesus builds His Church through what is often called the fivefold ministry, or APEST (Apostle, Prophet, Evangelist, Shepherd, and Teacher). These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ. As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything.</p></div></section>
   <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>How these voices serve</span><h2 data-key="b2-h">These five voices strengthen the Body of Christ in different ways:</h2></div><ul class="truths"><li><b data-key="b2.1-h">All five are needed.</b><span data-key="b2.1">No one voice is enough on its own.</span></li><li><b data-key="b2.2-h">They equip others.</b><span data-key="b2.2">They are not given so that a few gifted people do all the ministry.</span></li><li><b data-key="b2.3-h">They work together.</b><span data-key="b2.3">Healthy Spiritual Families, Local Teams, and networks need the voices to mature and serve in harmony.</span></li></ul></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">The Five Voices</h2><p data-key="b3-p">A helpful way to remember these five voices is to use the fingers of your hand:</p></div><ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolic <small>The thumb</small></h3><div><p data-key="b3.1">Opens new ground, builds simple pathways, and helps communities pursue multiplication.</p><p class="finger" data-key="b3.1f">Like the thumb, it supports and works with all the others.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Prophetic <small>The index finger</small></h3><div><p data-key="b3.2">Helps people hear God, stay aligned with His heart, and respond to His direction.</p><p class="finger" data-key="b3.2f">Like the index finger, it points and brings alignment.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistic <small>The middle finger</small></h3><div><p data-key="b3.3">Builds bridges, shares the gospel naturally, and helps new people move toward Jesus.</p><p class="finger" data-key="b3.3f">Like the middle finger, it reaches farthest.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Shepherding <small>The ring finger</small></h3><div><p data-key="b3.4">Builds belonging, care, and safety within a Spiritual Family.</p><p class="finger" data-key="b3.4f">Like the ring finger, it reflects covenant care and committed relationships.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Teaching <small>The little finger</small></h3><div><p data-key="b3.5">Grounds the community in Scripture, clarifies truth, and strengthens healthy foundations.</p><p class="finger" data-key="b3.5f">Like the little finger helping clear the ear, the teaching voice helps bring understanding and clarity.</p></div></li></ol></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Reflect</span><h2 data-key="b4-h">Discerning Your <em>Contribution</em></h2><p data-key="b4-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p></div><ol class="qs"><li data-key="b4.1">What burden do you tend to notice first?</li><li data-key="b4.2">What has God put on your heart that you cannot ignore?</li><li data-key="b4.3">Where has God consistently used you to bless others and bear fruit?</li><li data-key="b4.4">What do trusted followers of Jesus affirm in you?</li><li data-key="b4.5">What ministry work are you willing to keep doing, even when costly?</li></ol><div class="next"><small>Your next step</small><span data-key="b4-next">Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</span></div></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Reflect</span><h2 data-key="b4-h">Discerning Your <em>Contribution</em></h2><p data-key="b4-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p></div><ol class="qs"><li data-key="b4.1">What burden do you tend to notice first?</li><li data-key="b4.2">What has God put on your heart that you cannot ignore?</li><li data-key="b4.3">Where has God consistently used you to bless others and bear fruit?</li><li data-key="b4.4">What do trusted followers of Jesus affirm in you?</li><li data-key="b4.5">What ministry work are you willing to keep doing, even when costly?</li></ol></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b5-h">Your First Step</h2><p data-key="b5">Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</p></div></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

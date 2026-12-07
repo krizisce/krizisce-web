@@ -42,8 +42,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Opombe za skupine",
+    "type": "notes",
+    "label": "Opombe za skupine",
     "items": [
      "V skupini določite nekoga, ki bo spremljal čas in druge spodbujal h kratkim molitvam, da bodo lahko sodelovali vsi.",
      "Pri koraku Prisluhnite zapišite preprost korak »Jaz bom …«, če Bog kaj izpostavi.",
@@ -52,8 +52,9 @@
    },
    {
     "type": "prayer_wheel",
-    "heading_html": "Dvanajst korakov – vsak po približno pet minut",
-    "lead": "",
+    "paper": true,
+    "label": "Postopek",
+    "lead": "Dvanajst korakov – vsak po približno pet minut",
     "items": [
      {
       "h": "Hvalite",
@@ -145,8 +146,8 @@
     ]
    },
    {
-    "type": "list",
-    "heading_html": "Notes for Groups",
+    "type": "notes",
+    "label": "Notes for Groups",
     "items": [
      "In a group, assign a facilitator who can keep the time, and encourage others to keep prayers short so everyone can participate.",
      "When you reach the Listen step, write a simple \"I will...\" action if God highlights something.",
@@ -155,8 +156,9 @@
    },
    {
     "type": "prayer_wheel",
-    "heading_html": "Twelve steps — about five minutes each",
-    "lead": "",
+    "paper": true,
+    "label": "The Process",
+    "lead": "Twelve steps — about five minutes each",
     "items": [
      {
       "h": "Praise",

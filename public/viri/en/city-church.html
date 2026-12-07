@@ -110,6 +110,7 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
+.paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
@@ -146,6 +147,8 @@ footer a{text-underline-offset:3px}
 }
 
 /* block types added for the library */
+.paper+.process-section{padding-block-start:0}
+.paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
 .step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
@@ -187,10 +190,12 @@ footer a{text-underline-offset:3px}
 .dbs-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .dbs-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--rule);border-radius:999px;color:var(--navy);font:600 15px/1.25 var(--sans);text-decoration:none}
 .dbs-nav a:hover,.dbs-nav a:focus-visible{border-color:var(--navy);background:var(--paper)}
+.dbs-process{padding-block:clamp(24px,4vw,48px)}
+.dbs-process .head{margin-bottom:12px}
 .dbs-stage{padding-block:12px;scroll-margin-top:16px}
-.dbs-card{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:var(--paper)}
-.dbs-card h2{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);background:var(--navy);color:var(--ivory);font-size:clamp(23px,3vw,32px);line-height:1.2}
-.dbs-card h2 span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--ochre);color:var(--navy);font-size:18px}
+.dbs-card{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;background:#fff}
+.dbs-card h2{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,3vw,30px);color:var(--navy);font-size:clamp(23px,3vw,32px);line-height:1.2}
+.dbs-card h2 span{flex:none;color:var(--orange);font-size:clamp(26px,3vw,34px);font-weight:800}
 .dbs-prompts{margin:0;padding:4px clamp(16px,3vw,30px) 4px calc(clamp(16px,3vw,30px) + 32px)}
 .dbs-prompts li{padding:14px 0;font:500 clamp(17px,2vw,20px)/1.45 var(--sans)}
 .dbs-prompts li+li{border-top:1px solid var(--rule)}
@@ -210,11 +215,34 @@ footer a{text-underline-offset:3px}
 }
 @media print{
   .dbs-nav,.dbs-notes{display:none}
+  .dbs-process{padding-block:0}
   .dbs-card{break-inside:avoid}
   .dbs-card h2{background:none;color:#000}
 }
 
-.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}
+.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}@media screen and (min-width:881px){
+  /* Match the width of the numbered steps inside the shared page gutters. */
+  .head,
+  .intro p,
+  .next-action,
+  .arrow-list,
+  .list-closing,
+  .notes-list,
+  .groups.single-set,
+  .handbook-copy,
+  .dbs-notes p,
+  .dbs-notes dl,
+  .pathway-lead,
+  .pathway-context,
+  .pathway-resources p,
+  .pathway-movement-lead,
+  .finder-lead,
+  .challenge-preview p,
+  .app-lead,
+  .hymnal-stanza,
+  footer small{max-width:none}
+}
+
 </style>
 </head>
 <body>
@@ -243,7 +271,7 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <div class="wrap"><nav class="dbs-nav" aria-label="Meeting flow"><a href="#b1-stage-1" data-key="b1-nav-1">Looking Back</a><a href="#b1-stage-2" data-key="b1-nav-2">Looking Up</a><a href="#b1-stage-3" data-key="b1-nav-3">Looking Forward</a></nav></div><section class="dbs-stage" id="b1-stage-1"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-1-title"><span aria-hidden="true">1</span>Looking Back</h2><p class="dbs-context" data-key="b1-stage-1-lead">Begin as a larger group. Not everyone needs to answer every question, but make space for as many people to engage as would like to.</p><ol class="dbs-prompts"><li data-key="b1-stage-1-prompt-1">What is something you are thankful for this week?</li><li data-key="b1-stage-1-prompt-2">What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?</li><li data-key="b1-stage-1-prompt-3">How have you experienced God this week?</li><li data-key="b1-stage-1-prompt-4">How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord&#x27;s Prayer?</li><li data-key="b1-stage-1-prompt-5">Does anyone have a story of how God has been at work this month—through obedience, sharing, prayer, service, or someone experiencing Jesus?</li><li data-key="b1-stage-1-prompt-6">What do we want people around us to experience through our community, and how can that help bring God&#x27;s Kingdom near in our oikos, občina, and nation?</li></ol><p class="dbs-context" data-key="b1-stage-1-closing">At this point, split into groups of 3–5 people so everyone can participate. When possible, mix people from different microchurches rather than staying together.</p></div></div></section><section class="dbs-stage" id="b1-stage-2"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-2-title"><span aria-hidden="true">2</span>Looking Up</h2><ol class="dbs-prompts"><li data-key="b1-stage-2-prompt-1">Who will read the next passage out loud?</li><li data-key="b1-stage-2-prompt-2">Who will read it again?</li><li data-key="b1-stage-2-prompt-3">Who will retell the passage in your own words?</li><li data-key="b1-stage-2-prompt-4">What does this passage teach us about God?</li><li data-key="b1-stage-2-prompt-5">What does this passage teach us about people?</li><li data-key="b1-stage-2-prompt-6">What else stands out to you in the passage?</li></ol></div></div></section><section class="dbs-stage" id="b1-stage-3"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-3-title"><span aria-hidden="true">3</span>Looking Forward</h2><ol class="dbs-prompts"><li data-key="b1-stage-3-prompt-1">What step will you take this week to respond to this passage? Begin your statement with &quot;I will...&quot;</li><li data-key="b1-stage-3-prompt-2">With whom will you share how you experienced God or this passage?</li><li data-key="b1-stage-3-prompt-3">Is there a skill, tool, or spiritual gift we can practice today that will help us obey, share, and multiply more faithfully?</li><li data-key="b1-stage-3-prompt-4">Who will pray for us to take what we learned and experienced today and put it into practice this week?</li><li data-key="b1-stage-3-prompt-5">When are we meeting next?</li></ol></div></div></section>
+  <div class="wrap"><nav class="dbs-nav" aria-label="Meeting flow"><a href="#b1-stage-1" data-key="b1-nav-1">Looking Back</a><a href="#b1-stage-2" data-key="b1-nav-2">Looking Up</a><a href="#b1-stage-3" data-key="b1-nav-3">Looking Forward</a></nav></div><div class="dbs-process paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b1-process-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2></div></div><section class="dbs-stage" id="b1-stage-1"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-1-title"><span aria-hidden="true">1</span>Looking Back</h2><p class="dbs-context" data-key="b1-stage-1-lead">Begin as a larger group. Not everyone needs to answer every question, but make space for as many people to engage as would like to.</p><ol class="dbs-prompts"><li data-key="b1-stage-1-prompt-1">What is something you are thankful for this week?</li><li data-key="b1-stage-1-prompt-2">What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?</li><li data-key="b1-stage-1-prompt-3">How have you experienced God this week?</li><li data-key="b1-stage-1-prompt-4">How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord&#x27;s Prayer?</li><li data-key="b1-stage-1-prompt-5">Does anyone have a story of how God has been at work this month—through obedience, sharing, prayer, service, or someone experiencing Jesus?</li><li data-key="b1-stage-1-prompt-6">What do we want people around us to experience through our community, and how can that help bring God&#x27;s Kingdom near in our oikos, občina, and nation?</li></ol><p class="dbs-context" data-key="b1-stage-1-closing">At this point, split into groups of 3–5 people so everyone can participate. When possible, mix people from different microchurches rather than staying together.</p></div></div></section><section class="dbs-stage" id="b1-stage-2"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-2-title"><span aria-hidden="true">2</span>Looking Up</h2><ol class="dbs-prompts"><li data-key="b1-stage-2-prompt-1">Who will read the next passage out loud?</li><li data-key="b1-stage-2-prompt-2">Who will read it again?</li><li data-key="b1-stage-2-prompt-3">Who will retell the passage in your own words?</li><li data-key="b1-stage-2-prompt-4">What does this passage teach us about God?</li><li data-key="b1-stage-2-prompt-5">What does this passage teach us about people?</li><li data-key="b1-stage-2-prompt-6">What else stands out to you in the passage?</li></ol></div></div></section><section class="dbs-stage" id="b1-stage-3"><div class="wrap"><div class="dbs-card"><h2 data-key="b1-stage-3-title"><span aria-hidden="true">3</span>Looking Forward</h2><ol class="dbs-prompts"><li data-key="b1-stage-3-prompt-1">What step will you take this week to respond to this passage? Begin your statement with &quot;I will...&quot;</li><li data-key="b1-stage-3-prompt-2">With whom will you share how you experienced God or this passage?</li><li data-key="b1-stage-3-prompt-3">Is there a skill, tool, or spiritual gift we can practice today that will help us obey, share, and multiply more faithfully?</li><li data-key="b1-stage-3-prompt-4">Who will pray for us to take what we learned and experienced today and put it into practice this week?</li><li data-key="b1-stage-3-prompt-5">When are we meeting next?</li></ol></div></div></section></div>
   <section class="intro"><div class="wrap"><p data-key="b2.1">City Church is a monthly gathering of multiple Spiritual Families, including microchurches, within a local area or občina. It creates space for the wider spiritual family to worship, share stories, encourage one another, pray, receive simple equipping, and stay united in the mission of Jesus across the area.</p><p data-key="b2.2">Microchurches are real Spiritual Families, but they are not meant to live in isolation. City Church reminds them that they belong to a wider body and shared mission. As Spiritual Families gather, they celebrate what God is doing, learn from and pray for one another, and remember the larger vision of seeing disciples and Spiritual Families multiply across Slovenia.</p><p data-key="b2.3">This regular connection helps leaders and families avoid becoming discouraged, disconnected, or inward-focused. City Church is not meant to replace the life of the microchurch or become the center of the movement, but to strengthen the disciple-making and shared life already happening in homes, neighborhoods, workplaces, affinities, and občine.</p><p data-key="b2.4">City Church can meet wherever it fits the people gathering: in a home, rented room, café, community space, park, or other accessible place. Keep it simple, participatory, and reproducible, while making space for worship, stories, prayer, Scripture, obedience, simple equipping, and commissioning back into everyday life. Like Family Table, City Church can be shared over a meal, beginning with food and the Looking Back questions. It is also a natural time to share the Lord&#x27;s Supper together.</p><p data-key="b2.5">Begin City Church together with the Looking Back questions so everyone can share in the joys, needs, and stories of the wider community. Worship together, pray for one another, and celebrate how God is at work across the different Spiritual Families.</p><p data-key="b2.6">For the Looking Up questions, divide into smaller groups so everyone can participate, observe the passage, and respond to God&#x27;s Word. Mix the groups rather than keeping each microchurch together so people build relationships and learn across the wider community. For a shared theme or series, use a Scripture set from Discovery Bible Study.</p><p data-key="b2.7">In the smaller groups, complete the first 2 Looking Forward questions. Then gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting.</p></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
