@@ -17,7 +17,16 @@
   "category": "Prebivajmo",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Ko nadzor nad svojim življenjem predate Jezusu, zaupate Svetemu Duhu, da ga vodi. Če živimo po Duhu, smo poklicani, da sledimo njegovemu vodstvu: poslušamo, se odzivamo in hodimo v poslušnosti."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
+    "lead": "Da bi bili napolnjeni s Svetim Duhom, prejeli njegovo moč in mu dovolili, da vas vodi, si lahko zastavite ta vprašanja:",
     "items": [
      {
       "h": "Predajte se",
@@ -31,23 +40,31 @@
       "h": "Prepustite se",
       "t": "Ali ste pripravljeni, da vas on vodi in vam daje moč? (Janez 7,37–39)"
      }
-    ],
-    "heading_html": "Biti napolnjen s Svetim <em>Duhom</em>",
-    "lead": "Ko nadzor nad svojim življenjem predate Jezusu, zaupate Svetemu Duhu, da ga vodi. Če živimo po Duhu, smo poklicani, da sledimo njegovemu vodstvu: poslušamo, se odzivamo in hodimo v poslušnosti. Da bi bili napolnjeni s Svetim Duhom, prejeli njegovo moč in mu dovolili, da vas vodi, si lahko zastavite ta vprašanja:"
+    ]
    },
    {
     "type": "text",
     "paragraphs": [
-     "Če ste na zgornja vprašanja odgovorili pritrdilno in ste pripravljeni biti napolnjeni s Svetim Duhom, lahko to polnost sprejmete v veri, po Božji zapovedi (Efežanom 5,18) in obljubi (1 Janez 5,14–15). Ko hodimo v veri, lahko izkusimo polno in rodovitno življenje, ki ga je Jezus obljubil. Svojo željo lahko izrazite z molitvijo vere, kot je ta:"
+     "Če ste na zgornja vprašanja odgovorili pritrdilno in ste pripravljeni biti napolnjeni s Svetim Duhom, lahko to polnost sprejmete v veri, po Božji zapovedi (Efežanom 5,18) in obljubi (1 Janez 5,14–15). Ko hodimo v veri, lahko izkusimo polno in rodovitno življenje, ki ga je Jezus obljubil."
     ]
    },
    {
     "type": "callout",
     "label": "Molitev vere",
+    "lead": "Svojo željo lahko izrazite z molitvijo vere, kot je ta:",
     "text": "Oče, potrebujem te. Priznavam, da sem grešil proti tebi, ker sem svoje življenje vodil sam. Hvala ti, da si mi odpustil grehe po Kristusovi smrti na križu zame. Zdaj vabim Kristusa, da znova zavzame mesto, ki mu pripada, na prestolu mojega življenja. Napolni me s Svetim Duhom, kakor si mi zapovedal in kakor si v svoji besedi obljubil, da boš storil, če te prosim v veri. To molim v Jezusovem imenu. Hvala ti, da me zdaj napolnjuješ s Svetim Duhom in vodiš moje življenje. Amen."
    },
    {
+    "type": "text",
+    "heading_html": "Duhovno dihanje",
+    "paragraphs": [
+     "Včasih poskušamo nadzor spet prevzeti in ga moramo znova predati. Duhovno dihanje vam lahko pomaga, da se iz trenutka v trenutek zanašate na Duha in ves dan sledite njegovemu vodstvu."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "Postopek",
     "items": [
      {
       "h": "Izdihnite",
@@ -57,9 +74,7 @@
       "h": "Vdihnite",
       "t": "Predajte nadzor nad svojim življenjem Kristusu in se v veri zanesite na Svetega Duha, da vas napolni s svojo prisotnostjo in močjo v skladu z njegovo zapovedjo (Efežanom 5,18) in obljubo (1 Janez 5,14–15)."
      }
-    ],
-    "heading_html": "Duhovno <em>dihanje</em>",
-    "lead": "Včasih poskušamo nadzor spet prevzeti in ga moramo znova predati. Duhovno dihanje vam lahko pomaga, da se iz trenutka v trenutek zanašate na Duha in ves dan sledite njegovemu vodstvu."
+    ]
    }
   ]
  },
@@ -72,7 +87,16 @@
   "category": "Abide",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "When you surrender control of your life to Jesus, you are trusting the Holy Spirit to direct your life. If we live by the Spirit, we are called to keep in step with Him—to listen, respond, and walk in obedience."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
+    "lead": "To be filled, empowered, and directed by the Holy Spirit, you can ask yourself these questions:",
     "items": [
      {
       "h": "Surrender",
@@ -86,23 +110,31 @@
       "h": "Yield",
       "t": "Are you ready to be directed and empowered by Him? (John 7:37–39)"
      }
-    ],
-    "heading_html": "Being Filled with the Holy <em>Spirit</em>",
-    "lead": "When you surrender control of your life to Jesus, you are trusting the Holy Spirit to direct your life. If we live by the Spirit, we are called to keep in step with Him—to listen, respond, and walk in obedience. To be filled, empowered, and directed by the Holy Spirit, you can ask yourself these questions:"
+    ]
    },
    {
     "type": "text",
     "paragraphs": [
-     "If you answered yes to the questions above and are ready to be filled with the Holy Spirit, you can receive His filling by faith, according to God's command (Ephesians 5:18) and promise (1 John 5:14–15). As we walk by faith, we can experience the abundant and fruitful life Jesus promised. You can express your desire through a prayer of faith like this:"
+     "If you answered yes to the questions above and are ready to be filled with the Holy Spirit, you can receive His filling by faith, according to God's command (Ephesians 5:18) and promise (1 John 5:14–15). As we walk by faith, we can experience the abundant and fruitful life Jesus promised."
     ]
    },
    {
     "type": "callout",
     "label": "Prayer of Faith",
+    "lead": "You can express your desire through a prayer of faith like this:",
     "text": "Father, I need You. I acknowledge that I have sinned against You by directing my own life. I thank You that You have forgiven my sins through Christ's death on the cross for me. I now invite Christ to take His rightful place again on the throne of my life. Fill me with the Holy Spirit as You commanded me to be filled, and as You promised in Your Word that You would do if I asked in faith. I pray this in the name of Jesus. I now thank You for filling me with the Holy Spirit and directing my life. Amen."
    },
    {
+    "type": "text",
+    "heading_html": "Spiritual Breathing",
+    "paragraphs": [
+     "Sometimes we try to take back control and need to surrender it again. You can use Spiritual Breathing to help you experience moment-by-moment dependence on the Spirit and keep in step with Him throughout the day."
+    ]
+   },
+   {
     "type": "steps",
+    "paper": true,
+    "label": "The Process",
     "items": [
      {
       "h": "Exhale",
@@ -112,9 +144,7 @@
       "h": "Inhale",
       "t": "Surrender control of your life to Christ, and rely on the Holy Spirit to fill you with His presence and power by faith, according to His command (Ephesians 5:18) and promise (1 John 5:14–15)."
      }
-    ],
-    "heading_html": "Spiritual <em>Breathing</em>",
-    "lead": "Sometimes we try to take back control and need to surrender it again. You can use Spiritual Breathing to help you experience moment-by-moment dependence on the Spirit and keep in step with Him throughout the day."
+    ]
    }
   ]
  }
