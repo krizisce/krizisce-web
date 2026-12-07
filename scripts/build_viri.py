@@ -317,9 +317,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 main{--section-gap:clamp(44px,6.25vw,80px)}
 /* Match the space from the municipalities map to the About heading on desktop. */
 @media(width > 860px){main{--section-gap:clamp(56px,7vw,96px)}}
-.hero{padding-block:clamp(32px,5vw,72px) var(--section-gap)}
-.hero-label{display:flex;align-items:center;gap:10px;margin-bottom:16px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
-.hero-label .kz-s{width:11px;color:var(--orange)}
+.hero{padding-block:var(--resource-hero-top) var(--section-gap)}
 .hero-panel{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
   gap:24px clamp(24px,4vw,64px);align-items:center;

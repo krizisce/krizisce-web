@@ -35,9 +35,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
+/* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
+ul{list-style-type:disc}
+:where(ul:not(.blist)) ul{list-style-type:circle}
+:where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
@@ -48,15 +52,16 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
-.head h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
+.head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* hero */
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
-.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
-.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.crumb a:hover{color:var(--orange);border-color:var(--orange)}
-.hero h1{font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
+.tool-breadcrumb{align-items:flex-start}
+.tool-breadcrumb a{display:inline-flex;align-items:center;gap:inherit;text-decoration:none}
+.tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tool-breadcrumb a:hover span{text-decoration-color:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
@@ -67,7 +72,8 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -98,6 +104,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+.next-section{padding-block-start:0}
+.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action .head h2{margin-top:0}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -119,7 +128,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -144,7 +153,13 @@ footer a{text-underline-offset:3px}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.group{padding:20px 22px 12px}
+.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.single-set .group{padding-inline:0}
+.single-set .group+.group{border-top:1px solid var(--rule)}
+.single-set h3{display:flex;align-items:center;gap:8px}
+.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -167,8 +182,11 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/en/">Resources</a> &nbsp;/&nbsp; Harvest</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Tool · Harvest</span>
+      <p class="hero-label tool-breadcrumb">
+        <a href="/viri/en/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Resources</span></a>
+        <span aria-hidden="true">/</span>
+        <span>Harvest</span>
+      </p>
       <h1 data-key="title">The Fivefold <em>Ministry</em></h1>
       <div class="ctas">
         <a class="btn" href="/viri/en/pdf/fivefold-ministry.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF</a>
@@ -180,9 +198,9 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Jesus builds His Church through what is often called the fivefold ministry, or APEST (Apostle, Prophet, Evangelist, Shepherd, and Teacher). These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ. As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>How these voices serve</span><h2 data-key="b2-h">These five voices strengthen the Body of Christ in different ways:</h2></div><ul class="truths"><li><b data-key="b2.1-h">All five are needed.</b><span data-key="b2.1">No one voice is enough on its own.</span></li><li><b data-key="b2.2-h">They equip others.</b><span data-key="b2.2">They are not given so that a few gifted people do all the ministry.</span></li><li><b data-key="b2.3-h">They work together.</b><span data-key="b2.3">Healthy Spiritual Families, Local Teams, and networks need the voices to mature and serve in harmony.</span></li></ul></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>How these voices serve</span><h2 data-key="b2-h">These five voices strengthen the Body of Christ in different ways:</h2></div><ul class="truths"><li><b data-key="b2.1-h">All five are needed.</b><span data-key="b2.1">No one voice is enough on its own.</span></li><li><b data-key="b2.2-h">They equip others.</b><span data-key="b2.2">They are not given so that a few gifted people do all the ministry.</span></li><li><b data-key="b2.3-h">They work together.</b><span data-key="b2.3">Healthy Spiritual Families, Local Teams, and networks need the voices to mature and serve in harmony.</span></li></ul></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">The Five Voices</h2><p data-key="b3-p">A helpful way to remember these five voices is to use the fingers of your hand:</p></div><ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolic <small>The thumb</small></h3><div><p data-key="b3.1">Opens new ground, builds simple pathways, and helps communities pursue multiplication.</p><p class="finger" data-key="b3.1f">Like the thumb, it supports and works with all the others.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Prophetic <small>The index finger</small></h3><div><p data-key="b3.2">Helps people hear God, stay aligned with His heart, and respond to His direction.</p><p class="finger" data-key="b3.2f">Like the index finger, it points and brings alignment.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistic <small>The middle finger</small></h3><div><p data-key="b3.3">Builds bridges, shares the gospel naturally, and helps new people move toward Jesus.</p><p class="finger" data-key="b3.3f">Like the middle finger, it reaches farthest.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Shepherding <small>The ring finger</small></h3><div><p data-key="b3.4">Builds belonging, care, and safety within a Spiritual Family.</p><p class="finger" data-key="b3.4f">Like the ring finger, it reflects covenant care and committed relationships.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Teaching <small>The little finger</small></h3><div><p data-key="b3.5">Grounds the community in Scripture, clarifies truth, and strengthens healthy foundations.</p><p class="finger" data-key="b3.5f">Like the little finger helping clear the ear, the teaching voice helps bring understanding and clarity.</p></div></li></ol></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Reflect</span><h2 data-key="b4-h">Discerning Your <em>Contribution</em></h2><p data-key="b4-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p></div><ol class="qs"><li data-key="b4.1">What burden do you tend to notice first?</li><li data-key="b4.2">What has God put on your heart that you cannot ignore?</li><li data-key="b4.3">Where has God consistently used you to bless others and bear fruit?</li><li data-key="b4.4">What do trusted followers of Jesus affirm in you?</li><li data-key="b4.5">What ministry work are you willing to keep doing, even when costly?</li></ol><div class="next"><small>Your next step</small><span data-key="b4-next">Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</span></div></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Reflect</span><h2 data-key="b4-h">Discerning Your <em>Contribution</em></h2><p data-key="b4-p">Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.</p></div><ol class="qs"><li data-key="b4.1">What burden do you tend to notice first?</li><li data-key="b4.2">What has God put on your heart that you cannot ignore?</li><li data-key="b4.3">Where has God consistently used you to bless others and bear fruit?</li><li data-key="b4.4">What do trusted followers of Jesus affirm in you?</li><li data-key="b4.5">What ministry work are you willing to keep doing, even when costly?</li></ol><div class="next"><small>Your next step</small><span data-key="b4-next">Which one or two voices seem most evident in your life, and what examples support that? Discuss your reflections with a trusted follower of Jesus. Identify one way to develop your contribution and one person with a different gifting you could learn from or serve alongside.</span></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

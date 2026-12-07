@@ -26,7 +26,7 @@ UI = {
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
-KZ = '<i class="kz-s kz-s-orange" aria-hidden="true"></i>'
+KZ = '<i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
 MYFRIENDS_TRAINING = {
     "sl": {
         "heading": "Nadaljujte z MyFriends",
@@ -61,8 +61,14 @@ def pages_word(n, lang):
 # ---------- blocks ----------
 def head(b, key):
     out = '<div class="head">'
-    if b.get("label"): out += '<span class="label">%s%s</span>' % (KZ, esc(b["label"]))
-    if b.get("heading_html"): out += '<h2 data-key="%s-h">%s</h2>' % (key, b["heading_html"])
+    heading = b.get("heading_html")
+    if b.get("label"):
+        label = f'{KZ}{esc(b["label"])}'
+        if heading:
+            out += f'<span class="label">{label}</span>'
+        else:
+            out += f'<h2 class="label" data-key="{key}-h">{label}</h2>'
+    if heading: out += '<h2 data-key="%s-h">%s</h2>' % (key, heading)
     if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
     return out + "</div>"
 def section(b, inner, cls=""):
@@ -106,12 +112,17 @@ def b_steps(b, k):
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
 def b_list(b, k):
     return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
-def b_groups(b, k):
+def group_cards(b, k):
     gs = []
+    marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
         rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
-        gs.append('<div class="group"><h3 data-key="%s.%d-h">%s</h3><ul style="list-style:none;margin:0;padding:0">%s</ul></div>' % (k, gi, esc(g["h"]), rows))
-    return section(b, head(b, k) + '<div class="groups">%s</div>' % "".join(gs))
+        gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
+                  f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul></div>')
+    classes = "groups single-set" if b.get("single_set") else "groups"
+    return f'<div class="{classes}">{"".join(gs)}</div>'
+def b_groups(b, k):
+    return section(b, head(b, k) + group_cards(b, k))
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
 def b_questions(b, k):
@@ -122,6 +133,11 @@ def b_questions(b, k):
         nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
 def b_callout(b, k):
+    if link := b.get("link"):
+        return section(b, '<div class="next-action"><div class="head">'
+                       f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
+                       f'</div><a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
+                       f'{esc(link["label"])} {ICON_ARROW}</a></div>', "next-section")
     return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
 
 def b_municipalities(b, k):
@@ -319,14 +335,21 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
-def b_handbook(b, k):
+def b_handbook(b, k, lang):
     groups = b["sections"]
     content = [overview_nav(groups, b["nav_label"])]
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
         parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
-        for index, entry in enumerate(group["content"], 1):
+        if source_tool := group.get("source_tool"):
+            source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
+            scripture_set = next(block for block in source[lang]["blocks"]
+                                 if block["type"] == "groups" and block.get("id") == group["id"])
+            if scripture_set.get("lead"):
+                parts.append(f'<p data-key="{key}-lead">{rich(scripture_set["lead"])}</p>')
+            parts.append(group_cards(scripture_set, f"{key}-set"))
+        for index, entry in enumerate(group.get("content", []), 1):
             item_key = f"{key}.{index}"
             if isinstance(entry, str):
                 parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
@@ -449,14 +472,14 @@ def build(tool, lang):
         body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
-        body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang)}
+        body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">
 {download_button}        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
       </div>
       <p class="meta">{meta}</p>
 """
-    hero_kicker = "" if finder else f'      <span class="label">{KZ}{esc(c["kicker"])}</span>\n'
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
     if tool.get("app_url"):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
@@ -472,7 +495,6 @@ def build(tool, lang):
         css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
         page_class = ' class="pathway-skills"'
         hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
-        hero_kicker = ""
         print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
     return f"""<!doctype html>
@@ -515,8 +537,12 @@ def build(tool, lang):
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="{u['index']}">{esc(u['index_name'])}</a> &nbsp;/&nbsp; {esc(c['category'])}</p>
-{hero_kicker}      <h1 data-key="title">{c['title_html']}</h1>
+      <p class="hero-label tool-breadcrumb">
+        <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
+        <span aria-hidden="true">/</span>
+        <span>{esc(c['category'])}</span>
+      </p>
+      <h1 data-key="title">{c['title_html']}</h1>
 {hero_content}{verse}    </div>
   </section>
 

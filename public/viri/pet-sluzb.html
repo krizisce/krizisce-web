@@ -35,9 +35,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
+/* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
+ul{list-style-type:disc}
+:where(ul:not(.blist)) ul{list-style-type:circle}
+:where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
@@ -48,15 +52,16 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
-.head h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
+.head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* hero */
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
-.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
-.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.crumb a:hover{color:var(--orange);border-color:var(--orange)}
-.hero h1{font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
+.tool-breadcrumb{align-items:flex-start}
+.tool-breadcrumb a{display:inline-flex;align-items:center;gap:inherit;text-decoration:none}
+.tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tool-breadcrumb a:hover span{text-decoration-color:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
@@ -67,7 +72,8 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -98,6 +104,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+.next-section{padding-block-start:0}
+.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action .head h2{margin-top:0}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -119,7 +128,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -144,7 +153,13 @@ footer a{text-underline-offset:3px}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.group{padding:20px 22px 12px}
+.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.single-set .group{padding-inline:0}
+.single-set .group+.group{border-top:1px solid var(--rule)}
+.single-set h3{display:flex;align-items:center;gap:8px}
+.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -167,8 +182,11 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Žetev</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Orodje · Žetev</span>
+      <p class="hero-label tool-breadcrumb">
+        <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
+        <span aria-hidden="true">/</span>
+        <span>Žetev</span>
+      </p>
       <h1 data-key="title">Pet <em>služb</em></h1>
       <div class="ctas">
         <a class="btn" href="/viri/pdf/pet-sluzb.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Prenesi PDF</a>
@@ -180,9 +198,9 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo Pet služb (APEST): Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost. Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse.</p></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Kako ti glasovi služijo</span><h2 data-key="b2-h">Teh pet glasov na različne načine krepi Kristusovo telo:</h2></div><ul class="truths"><li><b data-key="b2.1-h">Potrebnih je vseh pet.</b><span data-key="b2.1">Noben glas sam po sebi ni dovolj.</span></li><li><b data-key="b2.2-h">Opremljajo druge.</b><span data-key="b2.2">Niso dani zato, da nekaj obdarjenih ljudi opravi vse služenje.</span></li><li><b data-key="b2.3-h">Delujejo skupaj.</b><span data-key="b2.3">Zdrave duhovne družine, lokalne ekipe in mreže potrebujejo zrele glasove, ki usklajeno služijo.</span></li></ul></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kako ti glasovi služijo</span><h2 data-key="b2-h">Teh pet glasov na različne načine krepi Kristusovo telo:</h2></div><ul class="truths"><li><b data-key="b2.1-h">Potrebnih je vseh pet.</b><span data-key="b2.1">Noben glas sam po sebi ni dovolj.</span></li><li><b data-key="b2.2-h">Opremljajo druge.</b><span data-key="b2.2">Niso dani zato, da nekaj obdarjenih ljudi opravi vse služenje.</span></li><li><b data-key="b2.3-h">Delujejo skupaj.</b><span data-key="b2.3">Zdrave duhovne družine, lokalne ekipe in mreže potrebujejo zrele glasove, ki usklajeno služijo.</span></li></ul></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">Pet glasov</h2><p data-key="b3-p">Teh pet glasov si lahko zapomnite s prsti svoje roke:</p></div><ol class="voices"><li class="voice"><span class="n" aria-hidden="true">1</span><h3>Apostolski <small>Palec</small></h3><div><p data-key="b3.1">Odpira nova področja, gradi preproste poti in pomaga skupnostim težiti k množenju.</p><p class="finger" data-key="b3.1f">Kakor palec podpira vse druge in sodeluje z njimi.</p></div></li><li class="voice"><span class="n" aria-hidden="true">2</span><h3>Preroški <small>Kazalec</small></h3><div><p data-key="b3.2">Pomaga ljudem, da slišijo Boga, ostajajo usklajeni z njegovim srcem in se odzivajo na njegovo vodstvo.</p><p class="finger" data-key="b3.2f">Kakor kazalec kaže smer in pomaga pri usklajevanju.</p></div></li><li class="voice"><span class="n" aria-hidden="true">3</span><h3>Evangelistični <small>Sredinec</small></h3><div><p data-key="b3.3">Gradi mostove, naravno deli evangelij in pomaga novim ljudem približati se Jezusu.</p><p class="finger" data-key="b3.3f">Kakor sredinec sega najdlje.</p></div></li><li class="voice"><span class="n" aria-hidden="true">4</span><h3>Pastirski <small>Prstanec</small></h3><div><p data-key="b3.4">Gradi pripadnost, skrb in varnost v duhovni družini.</p><p class="finger" data-key="b3.4f">Kakor prstanec odseva skrb, ki izvira iz zaveze, in predane odnose.</p></div></li><li class="voice"><span class="n" aria-hidden="true">5</span><h3>Učiteljski <small>Mezinec</small></h3><div><p data-key="b3.5">Skupnost ukoreninja v Svetem pismu, pojasnjuje resnico in krepi zdrave temelje.</p><p class="finger" data-key="b3.5f">Kakor mezinec pomaga očistiti uho, učiteljski glas prinaša razumevanje in jasnost.</p></div></li></ol></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Razmislek</span><h2 data-key="b4-h">Odkrijte, kje lahko <em>največ prispevate</em></h2><p data-key="b4-p">Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.</p></div><ol class="qs"><li data-key="b4.1">Katera potreba vas običajno najprej nagovori?</li><li data-key="b4.2">Kaj vam je Bog položil na srce, česar ne morete prezreti?</li><li data-key="b4.3">Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?</li><li data-key="b4.4">Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?</li><li data-key="b4.5">Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?</li></ol><div class="next"><small>Vaš naslednji korak</small><span data-key="b4-next">Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže. O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.</span></div></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Razmislek</span><h2 data-key="b4-h">Odkrijte, kje lahko <em>največ prispevate</em></h2><p data-key="b4-p">Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.</p></div><ol class="qs"><li data-key="b4.1">Katera potreba vas običajno najprej nagovori?</li><li data-key="b4.2">Kaj vam je Bog položil na srce, česar ne morete prezreti?</li><li data-key="b4.3">Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?</li><li data-key="b4.4">Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?</li><li data-key="b4.5">Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?</li></ol><div class="next"><small>Vaš naslednji korak</small><span data-key="b4-next">Kateri od teh petih glasov najbolj pride do izraza v vašem življenju? Izberite enega ali dva in pomislite na konkretne primere, kjer se to kaže. O svojih razmišljanjih se pogovorite z nekom, ki sledi Jezusu in mu zaupate. Razmislite, kako bi lahko svoje darove še naprej razvijali, in poiščite nekoga, ki ima drugačne darove kot vi, da bi se od njega kaj naučili ali skupaj z njim služili drugim.</span></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

@@ -2,11 +2,11 @@
 .handbook-section .wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,4vw,48px)}
 .handbook-copy{max-width:70ch}
 .handbook-copy h2{font-size:clamp(28px,3.8vw,42px);line-height:1.13;color:var(--navy)}
-.handbook-copy h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
+.handbook-copy>h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
 .handbook-copy > * + *{margin-block:14px 0}
-.handbook-copy h3:not(:first-child){margin-top:24px}
+.handbook-copy>h3:not(:first-child){margin-top:24px}
 .handbook-copy :is(ul,ol){padding-inline-start:1.35em}
-.handbook-copy li + li{margin-top:6px}
+.handbook-copy>:is(ul,ol) li + li{margin-top:6px}
 .handbook-copy li::marker{color:var(--orange)}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -35,9 +35,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
+/* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
+ul{list-style-type:disc}
+:where(ul:not(.blist)) ul{list-style-type:circle}
+:where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
@@ -48,15 +52,16 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
-.head h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
+.head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* hero */
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
-.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
-.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.crumb a:hover{color:var(--orange);border-color:var(--orange)}
-.hero h1{font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
+.tool-breadcrumb{align-items:flex-start}
+.tool-breadcrumb a{display:inline-flex;align-items:center;gap:inherit;text-decoration:none}
+.tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tool-breadcrumb a:hover span{text-decoration-color:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
@@ -67,7 +72,8 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -98,6 +104,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+.next-section{padding-block-start:0}
+.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action .head h2{margin-top:0}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -119,7 +128,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -144,7 +153,13 @@ footer a{text-underline-offset:3px}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.group{padding:20px 22px 12px}
+.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.single-set .group{padding-inline:0}
+.single-set .group+.group{border-top:1px solid var(--rule)}
+.single-set h3{display:flex;align-items:center;gap:8px}
+.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -167,8 +182,11 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/en/">Resources</a> &nbsp;/&nbsp; Serve</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Tool · Serve</span>
+      <p class="hero-label tool-breadcrumb">
+        <a href="/viri/en/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Resources</span></a>
+        <span aria-hidden="true">/</span>
+        <span>Serve</span>
+      </p>
       <h1 data-key="title"><em>Gatherings</em></h1>
       <div class="ctas">
         <a class="btn" href="/viri/en/pdf/gatherings.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF</a>
@@ -181,7 +199,7 @@ footer a{text-underline-offset:3px}
   <section class="intro"><div class="wrap"><p data-key="b1.1">Gatherings are simple, welcoming spaces that Regional Teams may convene when there is a helpful opportunity to bring people together. Disciple-Makers, Discovery Groups, Spiritual Families, microchurches, and Local Teams can invite friends, neighbors, and people from their oikos to experience community, hospitality, prayer, service, stories of God at work, and a taste of life in God&#x27;s Kingdom.</p><p data-key="b1.2">Gatherings are an occasional low-barrier entry space in the wider network. They are more intentional than a party, but less structured than City Church, Family Table, or a full Discovery Bible Study. They are not another required rhythm or program, and should not compete with everyday disciple-making, Spiritual Family life, or City Church. Use them when there is capacity and a clear purpose.</p><p data-key="b1.3">Through food, conversation, practical care, simple Scripture, prayer, and shared activity, Gatherings help people experience the love of Jesus and take an appropriate next step toward Him and His people.</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b2-h">Basic Elements of a Gathering</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Welcome and Food / Coffee / Activity</h3><p data-key="b2.1">Begin with space for people to arrive, eat, drink coffee, play, talk, and settle in. This is not filler. The goal is to help people experience warmth, normal friendship, hospitality, and a community where they feel welcome.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Main Focus</h3><p data-key="b2.2">Choose one model for the Gathering: Vision, Community, Worship, Nurture, or Mission. Do not try to do all five. Choose one clear focus and do it well.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Scripture Anchor</h3><p data-key="b2.3">Include a short Scripture that tethers the Gathering to God&#x27;s Word. This may be one verse, or a short passage.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Discussion or Activity</h3><p data-key="b2.4">Choose a few questions or plan an activity that fits the model. Aim for conversation that is open, meaningful, relational, and connected to God&#x27;s Kingdom. Include at least one outward-facing question about others, your oikos, your neighborhood, or your občina.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Close and Next Step</h3><p data-key="b2.5">End with a clear closing moment so people know the structured part is finished and are free to leave. Include one clear next step when appropriate, such as the next Gathering, a service opportunity, an invitation to a Discovery Group, or an offer to pray with someone.</p></li></ol></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b3-h">Planning a Gathering</h2><p data-key="b3-p">Use the steps below to plan a Gathering that is simple, welcoming, and participatory. Adapt the place, format, and activities to the people you hope to gather.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b3.1-h">Plan the Place and Hospitality</h3><p data-key="b3.1">Decide where the Gathering will happen and how people will be welcomed. Coordinate food, coffee, activities, games, or other practical details. Think especially about children, families, and people who may be new or far from God. Ask: What will help people feel comfortable when they arrive?</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b3.2-h">Choose the Model</h3><p data-key="b3.2">Select one primary focus from the Gathering Models below that fits the people and purpose of this Gathering.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b3.3-h">Prepare the Discussion or Activity</h3><p data-key="b3.3">Choose a few questions or plan an activity that fits the model. The questions in this guide are examples, not a script. Aim for conversation that is open, meaningful, relational, and easy for spiritually curious people to enter.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b3.4-h">Clarify the Close and Next Step</h3><p data-key="b3.4">Plan a simple closing moment so people know when the structured part is finished and whether they are welcome to stay. When appropriate, offer one clear next step that fits where people are: pray with someone, invite that person to a Discovery Group, offer a service opportunity, invite people to the next Gathering, or give a simple challenge to bless someone that week.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b3.5-h">Keep the Gathering Connected to Our DNA</h3><p data-key="b3.5">Before finalizing the plan, ensure the DNA is present in the time. These do not need to become formal agenda items. Keep them simple and natural. Consider:</p><ul><li data-key="b3.5.1">Divine Truth — How will we turn attention toward Jesus through God&#x27;s Word and prayer, listen for where God is at work, and respond to Him?</li><li data-key="b3.5.2">Nurturing Relationships — How will people experience welcome, connection, encouragement, and practical care?</li><li data-key="b3.5.3">Apostolic Mission — How will we notice where God is at work beyond ourselves and turn outward through prayer, care, service, invitation, or sharing the good news?</li></ul></li></ol></div></section>
-  <section class="intro"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Gathering Models</span><h2 data-key="b4-h">Vision Gathering</h2></div><p data-key="b4.1">A Vision Gathering helps people see their community, občina, region, or nation through the lens of God&#x27;s Kingdom. Talk about what is good, what is broken, and where God may already be at work, asking how we can join Him.</p><p data-key="b4.2">Scripture Options: Matthew 9:36–38; Matthew 5:14–16; Jeremiah 29:7; Acts 17:26–27; Habakkuk 2:14; 1 Thessalonians 1:6–8</p></div></section>
+  <section class="intro"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Gathering Models</span><h2 data-key="b4-h">Vision Gathering</h2></div><p data-key="b4.1">A Vision Gathering helps people see their community, občina, region, or nation through the lens of God&#x27;s Kingdom. Talk about what is good, what is broken, and where God may already be at work, asking how we can join Him.</p><p data-key="b4.2">Scripture Options: Matthew 9:36–38; Matthew 5:14–16; Jeremiah 29:7; Acts 17:26–27; Habakkuk 2:14; 1 Thessalonians 1:6–8</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b5-h">Possible Questions:</h2></div><ul class="blist"><li data-key="b5.1">What is something good you see in our community?</li><li data-key="b5.2">What is one need or challenge people around us are facing?</li><li data-key="b5.3">Where might God already be at work?</li><li data-key="b5.4">What is one simple way we could bring hope or blessing?</li><li data-key="b5.5">Would anyone like prayer for something specific?</li></ul></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b6-h">Community Gathering</h2></div><p data-key="b6.1">A Community Gathering creates a relaxed space for relationship and belonging. Use food, games, a picnic, a hike, or another simple activity to help people enjoy one another and experience the warmth and care of a healthy Spiritual Family.</p><p data-key="b6.2">Scripture Options: Acts 2:42–47; John 13:34–35; Romans 12:9–18; Galatians 6:2; 1 Peter 4:8–10; Hebrews 10:24–25</p></div></section>
   <section><div class="wrap"><div class="head"><h2 data-key="b7-h">Possible Questions:</h2></div><ul class="blist"><li data-key="b7.1">How are you doing—really?</li><li data-key="b7.2">What has brought you joy or encouragement recently?</li><li data-key="b7.3">Where do people around us experience loneliness or disconnection?</li><li data-key="b7.4">How can we be a community where people feel seen and cared for?</li><li data-key="b7.5">Who could we naturally welcome into our life together?</li></ul></div></section>

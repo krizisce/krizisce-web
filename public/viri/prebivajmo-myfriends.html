@@ -35,9 +35,13 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
+/* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
+ul{list-style-type:disc}
+:where(ul:not(.blist)) ul{list-style-type:circle}
+:where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
@@ -48,15 +52,16 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
-.head h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
+.head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 
 /* hero */
-.hero{padding-block:clamp(12px,2.4vw,32px) clamp(32px,4vw,56px)}
-.crumb{font:500 14px/1.2 var(--sans);color:var(--ink-soft);margin-bottom:22px}
-.crumb a{text-decoration:none;border-bottom:1px solid var(--rule)}
-.crumb a:hover{color:var(--orange);border-color:var(--orange)}
-.hero h1{font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
+.hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
+.tool-breadcrumb{align-items:flex-start}
+.tool-breadcrumb a{display:inline-flex;align-items:center;gap:inherit;text-decoration:none}
+.tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tool-breadcrumb a:hover span{text-decoration-color:currentColor}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
@@ -67,7 +72,8 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--serif);color:var(--ink);max-width:36em}
+section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
+.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -98,6 +104,9 @@ section{padding-block:clamp(40px,5vw,72px)}
 .qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+.next-section{padding-block-start:0}
+.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action .head h2{margin-top:0}
 
 /* related resources */
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
@@ -119,7 +128,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,.crumb,footer img{display:none!important}
+  .top,.ctas,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
@@ -144,7 +153,13 @@ footer a{text-underline-offset:3px}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.group{background:#fff;border-radius:var(--r);padding:20px 22px 12px;box-shadow:inset 0 0 0 1px var(--rule)}
+.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.group{padding:20px 22px 12px}
+.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.single-set .group{padding-inline:0}
+.single-set .group+.group{border-top:1px solid var(--rule)}
+.single-set h3{display:flex;align-items:center;gap:8px}
+.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
@@ -202,11 +217,11 @@ footer a{text-underline-offset:3px}
 .handbook-section .wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,4vw,48px)}
 .handbook-copy{max-width:70ch}
 .handbook-copy h2{font-size:clamp(28px,3.8vw,42px);line-height:1.13;color:var(--navy)}
-.handbook-copy h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
+.handbook-copy>h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
 .handbook-copy > * + *{margin-block:14px 0}
-.handbook-copy h3:not(:first-child){margin-top:24px}
+.handbook-copy>h3:not(:first-child){margin-top:24px}
 .handbook-copy :is(ul,ol){padding-inline-start:1.35em}
-.handbook-copy li + li{margin-top:6px}
+.handbook-copy>:is(ul,ol) li + li{margin-top:6px}
 .handbook-copy li::marker{color:var(--orange)}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -226,8 +241,11 @@ footer a{text-underline-offset:3px}
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="crumb"><a href="/viri/">Viri</a> &nbsp;/&nbsp; Prebivajmo</p>
-      <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Orodje · Prebivajmo</span>
+      <p class="hero-label tool-breadcrumb">
+        <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
+        <span aria-hidden="true">/</span>
+        <span>Prebivajmo</span>
+      </p>
       <h1 data-key="title">Prebivajmo&nbsp;· <em>MyFriends</em></h1>
       <div class="ctas">
         <button class="tlink" type="button" onclick="window.print()">Natisni to stran</button>

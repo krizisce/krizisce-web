@@ -1,8 +1,7 @@
 .dbs-resource [hidden]{display:none!important}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
-.dbs-resource .hero{padding-block:26px 20px}
-.dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);margin-block:0;line-height:1.04}
-.dbs-resource:not(.dbs-leading) .hero h1{margin-top:10px}
+.dbs-resource .hero{padding-bottom:20px}
+.dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04}
 .dbs-resource .dbs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-bottom:12px}
 .dbs-modes,.dbs-sets{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--paper)}
 .dbs-resource button:not(.btn),.dbs-dock a{min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
