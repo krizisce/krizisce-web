@@ -72,6 +72,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
+section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
@@ -158,7 +159,7 @@ footer a{text-underline-offset:3px}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
 .single-set h3{display:flex;align-items:center;gap:8px}
-.single-set h3 .kz-s{width:11px;color:var(--orange);transform:rotate(90deg)}
+.single-set h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 .group h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
