@@ -67,8 +67,9 @@
    },
    {
     "type": "callout",
-    "label": "Vaš naslednji korak",
-    "text": "Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?"
+    "label": "Vaš prvi korak",
+    "text": "Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?",
+    "instruction": "Izberite osebo, v katero želite bolj načrtno vlagati, in zapišite naslednji zvesti korak, ki ga lahko naredite ta teden. K zemljevidu se redno vračajte, ko se odnosi razvijajo in se odpirajo nove priložnosti."
    }
   ]
  },
@@ -131,8 +132,9 @@
    },
    {
     "type": "callout",
-    "label": "Your next step",
-    "text": "Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?"
+    "label": "Your First Step",
+    "text": "Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?",
+    "instruction": "Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge."
    }
   ]
  }
