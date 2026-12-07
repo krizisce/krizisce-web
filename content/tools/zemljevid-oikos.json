@@ -46,7 +46,11 @@
      },
      {
       "h": "Narišite svoj zemljevid odnosov.",
-      "t": "Na sredino lista napišite svoje ime. Okoli njega zapišite skupine ali okolja, ki so del vašega vsakdanjega življenja. To so lahko na primer vaša družina, starši otrok iz šole, športna ekipa ali soseska. Vsako skupino oziroma okolje s črto povežite s svojim imenom. Nato okoli posameznih skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom naravno povezan in kje se različni krogi odnosov prepletajo."
+      "bullets": [
+       "Na sredino lista napišite svoje ime.",
+       "Okoli imena zapišite skupine ali okolja iz svojega vsakdanjega življenja, na primer družino, starše otrok iz šole, športno ekipo ali sosesko. Vsako skupino ali okolje s črto povežite s svojim imenom.",
+       "Okoli skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom povezan in kje se odnosi prepletajo."
+      ]
      }
     ]
    },
@@ -117,7 +121,11 @@
      },
      {
       "h": "Map it.",
-      "t": "On a sheet of paper, write your name in the center. Around it, write the groups or settings that are part of your everyday life. These might include your family, school parents, a sports team, or your neighborhood. Connect each group or setting to your name with a line. Then add people’s names around the relevant groups and connect them with lines. This helps you see who is naturally connected and where relationships overlap."
+      "bullets": [
+       "Write your name in the center of a sheet of paper.",
+       "Around your name, write the groups or settings that are part of your everyday life, such as your family, school parents, a sports team, or your neighborhood. Connect each one to your name with a line.",
+       "Add people’s names around their groups and connect them with lines. This helps you see who is connected and where relationships overlap."
+      ]
      }
     ]
    },
