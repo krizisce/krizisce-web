@@ -149,7 +149,14 @@ def b_callout(b, k):
         return section(b, f'<div class="{classes}"><div class="head">'
                        f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
                        f'{followup}</div>{button}</div>', "next-section")
-    return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
+    if paragraphs := b.get("paragraphs"):
+        body = "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>' for i, p in enumerate(paragraphs, 1))
+    else:
+        body = f'<span data-key="{k}">{rich(b["text"])}</span>'
+    callout = f'<div class="next"><small>{esc(b.get("label", ""))}</small>{body}</div>'
+    if lead := b.get("lead"):
+        return section(b, f'<p data-key="{k}-lead">{rich(lead)}</p>' + callout, "intro callout-with-lead")
+    return section(b, callout)
 
 def b_municipalities(b, k):
     source = (ROOT / "public/assets/slovenia.js").read_text(encoding="utf-8")
@@ -417,7 +424,7 @@ def myfriends_training_section(lang):
   </section>
   """
 
-def related_section(tool_id, lang):
+def related_section(tool_id, lang, divider=False):
     slugs = RELATED_TOOLS.get(tool_id, [])
     if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
         raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
@@ -425,9 +432,10 @@ def related_section(tool_id, lang):
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
     u = UI[lang]
+    section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <h2 id="related-heading">{esc(u['related'])}</h2>
+{section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
       {tool_cards(tools, lang)}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
@@ -509,6 +517,13 @@ def build(tool, lang):
         hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
         print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
+    last_block = c["blocks"][-1] if c["blocks"] else {}
+    related_divider = last_block.get("type") == "steps" and last_block.get("paper") and not (print_section or training)
+    divider_scripts = """
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
+""".lstrip() if related_divider else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -533,7 +548,7 @@ def build(tool, lang):
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
-<style>
+{divider_scripts}<style>
 {css}
 </style>
 </head>
@@ -560,7 +575,7 @@ def build(tool, lang):
 
   {body}
 
-{print_section}  {training}{related_section(tool["id"], lang)}
+{print_section}  {training}{related_section(tool["id"], lang, related_divider)}
 </main>
 
 <footer>

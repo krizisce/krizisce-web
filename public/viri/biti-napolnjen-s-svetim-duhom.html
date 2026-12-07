@@ -24,6 +24,9 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -104,6 +107,11 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
+.next p{max-width:none;color:inherit;font:inherit}
+.next p+p{margin-top:16px}
+.callout-with-lead{padding-block:0}
+.callout-with-lead .wrap{padding-block-end:clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
+.callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
 .next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
@@ -111,6 +119,8 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
 
 /* related resources */
+.tool-related:has(.kz-break){padding-block-start:0}
+.tool-related .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
 
 .related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -204,13 +214,16 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Biti napolnjen s Svetim <em>Duhom</em></h2><p data-key="b1-p">Ko nadzor nad svojim življenjem predate Jezusu, zaupate Svetemu Duhu, da ga vodi. Če živimo po Duhu, smo poklicani, da sledimo njegovemu vodstvu: poslušamo, se odzivamo in hodimo v poslušnosti. Da bi bili napolnjeni s Svetim Duhom, prejeli njegovo moč in mu dovolili, da vas vodi, si lahko zastavite ta vprašanja:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b1.1-h">Predajte se</h3><p data-key="b1.1">Ali ste pripravljeni nadzor nad svojim življenjem predati Jezusu? (Rimljanom 12,1–2)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b1.2-h">Priznajte</h3><p data-key="b1.2">Ali ste pripravljeni priznati svoje grehe? (1 Janez 1,9)</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b1.3-h">Prepustite se</h3><p data-key="b1.3">Ali ste pripravljeni, da vas on vodi in vam daje moč? (Janez 7,37–39)</p></li></ol></div></section>
-  <section class="intro"><div class="wrap"><p data-key="b2.1">Če ste na zgornja vprašanja odgovorili pritrdilno in ste pripravljeni biti napolnjeni s Svetim Duhom, lahko to polnost sprejmete v veri, po Božji zapovedi (Efežanom 5,18) in obljubi (1 Janez 5,14–15). Ko hodimo v veri, lahko izkusimo polno in rodovitno življenje, ki ga je Jezus obljubil. Svojo željo lahko izrazite z molitvijo vere, kot je ta:</p></div></section>
-  <section><div class="wrap"><div class="next"><small>Molitev vere</small><span data-key="b3">Oče, potrebujem te. Priznavam, da sem grešil proti tebi, ker sem svoje življenje vodil sam. Hvala ti, da si mi odpustil grehe po Kristusovi smrti na križu zame. Zdaj vabim Kristusa, da znova zavzame mesto, ki mu pripada, na prestolu mojega življenja. Napolni me s Svetim Duhom, kakor si mi zapovedal in kakor si v svoji besedi obljubil, da boš storil, če te prosim v veri. To molim v Jezusovem imenu. Hvala ti, da me zdaj napolnjuješ s Svetim Duhom in vodiš moje življenje. Amen.</span></div></div></section>
-  <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Duhovno <em>dihanje</em></h2><p data-key="b4-p">Včasih poskušamo nadzor spet prevzeti in ga moramo znova predati. Duhovno dihanje vam lahko pomaga, da se iz trenutka v trenutek zanašate na Duha in ves dan sledite njegovemu vodstvu.</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b4.1-h">Izdihnite</h3><p data-key="b4.1">Priznajte svoj greh takoj, ko se ga zaveste, in se zahvalite Bogu za odpuščanje. Priznanje zahteva kesanje – spremembo v drži in ravnanju. (1 Janez 1,9; Hebrejcem 10,1–25)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b4.2-h">Vdihnite</h3><p data-key="b4.2">Predajte nadzor nad svojim življenjem Kristusu in se v veri zanesite na Svetega Duha, da vas napolni s svojo prisotnostjo in močjo v skladu z njegovo zapovedjo (Efežanom 5,18) in obljubo (1 Janez 5,14–15).</p></li></ol></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Ko nadzor nad svojim življenjem predate Jezusu, zaupate Svetemu Duhu, da ga vodi. Če živimo po Duhu, smo poklicani, da sledimo njegovemu vodstvu: poslušamo, se odzivamo in hodimo v poslušnosti.</p></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2><p data-key="b2-p">Da bi bili napolnjeni s Svetim Duhom, prejeli njegovo moč in mu dovolili, da vas vodi, si lahko zastavite ta vprašanja:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Predajte se</h3><p data-key="b2.1">Ali ste pripravljeni nadzor nad svojim življenjem predati Jezusu? (Rimljanom 12,1–2)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Priznajte</h3><p data-key="b2.2">Ali ste pripravljeni priznati svoje grehe? (1 Janez 1,9)</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Prepustite se</h3><p data-key="b2.3">Ali ste pripravljeni, da vas on vodi in vam daje moč? (Janez 7,37–39)</p></li></ol></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b3.1">Če ste na zgornja vprašanja odgovorili pritrdilno in ste pripravljeni biti napolnjeni s Svetim Duhom, lahko to polnost sprejmete v veri, po Božji zapovedi (Efežanom 5,18) in obljubi (1 Janez 5,14–15). Ko hodimo v veri, lahko izkusimo polno in rodovitno življenje, ki ga je Jezus obljubil.</p></div></section>
+  <section class="intro callout-with-lead"><div class="wrap"><p data-key="b4-lead">Svojo željo lahko izrazite z molitvijo vere, kot je ta:</p><div class="next"><small>Molitev vere</small><p data-key="b4.1">Oče, potrebujem te. Priznavam, da sem grešil proti tebi, ker sem svoje življenje vodil sam. Hvala ti, da si mi odpustil grehe po Kristusovi smrti na križu zame.</p><p data-key="b4.2">Zdaj vabim Kristusa, da znova zavzame mesto, ki mu pripada, na prestolu mojega življenja. Napolni me s Svetim Duhom, kakor si mi zapovedal in kakor si v svoji besedi obljubil, da boš storil, če te prosim v veri.</p><p data-key="b4.3">To molim v Jezusovem imenu. Hvala ti, da me zdaj napolnjuješ s Svetim Duhom in vodiš moje življenje. Amen.</p></div></div></section>
+  <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b5-h">Duhovno dihanje</h2></div><p data-key="b5.1">Včasih poskušamo nadzor spet prevzeti in ga moramo znova predati. Duhovno dihanje vam lahko pomaga, da se iz trenutka v trenutek zanašate na Duha in ves dan sledite njegovemu vodstvu.</p></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b6-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b6.1-h">Izdihnite</h3><p data-key="b6.1">Priznajte svoj greh takoj, ko se ga zaveste, in se zahvalite Bogu za odpuščanje. Priznanje zahteva kesanje – spremembo v drži in ravnanju. (1 Janez 1,9; Hebrejcem 10,1–25)</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b6.2-h">Vdihnite</h3><p data-key="b6.2">Predajte nadzor nad svojim življenjem Kristusu in se v veri zanesite na Svetega Duha, da vas napolni s svojo prisotnostjo in močjo v skladu z njegovo zapovedjo (Efežanom 5,18) in obljubo (1 Janez 5,14–15).</p></li></ol></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
       <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/cas-z-bogom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/molitev-za-svobodo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev za svobodo</span><span class="tool-desc">Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico.</span></a></li></ul>
       <div class="related-actions">
