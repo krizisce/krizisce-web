@@ -34,11 +34,11 @@
      },
      {
       "h": "Zapišite imena.",
-      "t": "Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: prijatelje, sorodnike, sosede, sodelavce ali sošolce."
+      "t": "Pomislite predvsem na ljudi, ki še ne sledijo Jezusu: **prijatelje, sorodnike, sosede, sodelavce ali sošolce**."
      },
      {
       "h": "Razmišljajte širše.",
-      "t": "Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo skupni interesi, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska."
+      "t": "Vaš oikos vključuje tesne odnose in širše mreže v vsakdanjem življenju. Vključite ljudi, s katerimi vas povezujejo **skupni interesi**, dejavnosti, kraji ali življenjski ritmi, na primer fitnes, delo, šola, hobi ali soseska."
      },
      {
       "h": "Presojajte.",
@@ -48,20 +48,6 @@
       "h": "Narišite svoj zemljevid odnosov.",
       "t": "Na sredino lista napišite svoje ime. Okoli njega zapišite skupine ali okolja, ki so del vašega vsakdanjega življenja. To so lahko na primer vaša družina, starši otrok iz šole, športna ekipa ali soseska. Vsako skupino oziroma okolje s črto povežite s svojim imenom. Nato okoli posameznih skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom naravno povezan in kje se različni krogi odnosov prepletajo."
      }
-    ]
-   },
-   {
-    "type": "chips",
-    "label": "Skupine ljudi",
-    "heading_html": "Na koga <em>pomisliti?</em>",
-    "lead": "Te skupine vam lahko pomagajo, da se spomnite ljudi:",
-    "items": [
-     "Prijatelji",
-     "Sorodniki",
-     "Ljudje s skupnimi interesi",
-     "Sosedje",
-     "Sodelavci / sošolci",
-     "Ljudje iz prejšnjih obdobij življenja"
     ]
    },
    {
@@ -112,11 +98,11 @@
      },
      {
       "h": "Write names.",
-      "t": "Think especially about people who do not yet follow Jesus: friends, relatives, neighbors, coworkers or classmates."
+      "t": "Think especially about people who do not yet follow Jesus: **friends, relatives, neighbors, coworkers or classmates**."
      },
      {
       "h": "Think wider.",
-      "t": "Your oikos includes both close relationships and wider networks in everyday life. Include your affinities—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood."
+      "t": "Your oikos includes both close relationships and wider networks in everyday life. Include your **affinities**—people connected to you through a shared interest, activity, place, or rhythm of life, such as a gym, workplace, school, hobby, or neighborhood."
      },
      {
       "h": "Discern.",
@@ -126,20 +112,6 @@
       "h": "Map it.",
       "t": "On a sheet of paper, write your name in the center. Around it, write the groups or settings that are part of your everyday life. These might include your family, school parents, a sports team, or your neighborhood. Connect each group or setting to your name with a line. Then add people’s names around the relevant groups and connect them with lines. This helps you see who is naturally connected and where relationships overlap."
      }
-    ]
-   },
-   {
-    "type": "chips",
-    "label": "Groups of people",
-    "heading_html": "Who <em>to think of?</em>",
-    "lead": "These groups can help you remember people:",
-    "items": [
-     "Friends",
-     "Relatives",
-     "Affinities",
-     "Neighbors",
-     "Coworkers / Classmates",
-     "People from Earlier in Life"
     ]
    },
    {
