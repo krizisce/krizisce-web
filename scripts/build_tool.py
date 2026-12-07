@@ -26,7 +26,7 @@ UI = {
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
-KZ = '<i class="kz-s kz-s-orange" aria-hidden="true"></i>'
+KZ = '<i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
 MYFRIENDS_TRAINING = {
     "sl": {
         "heading": "Nadaljujte z MyFriends",
@@ -61,8 +61,14 @@ def pages_word(n, lang):
 # ---------- blocks ----------
 def head(b, key):
     out = '<div class="head">'
-    if b.get("label"): out += '<span class="label">%s%s</span>' % (KZ, esc(b["label"]))
-    if b.get("heading_html"): out += '<h2 data-key="%s-h">%s</h2>' % (key, b["heading_html"])
+    heading = b.get("heading_html")
+    if b.get("label"):
+        label = f'{KZ}{esc(b["label"])}'
+        if heading:
+            out += f'<span class="label">{label}</span>'
+        else:
+            out += f'<h2 class="label" data-key="{key}-h">{label}</h2>'
+    if heading: out += '<h2 data-key="%s-h">%s</h2>' % (key, heading)
     if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
     return out + "</div>"
 def section(b, inner, cls=""):
@@ -514,7 +520,7 @@ def build(tool, lang):
   <section class="hero">
     <div class="wrap">
       <p class="hero-label tool-breadcrumb">
-        <a href="{u['index']}"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>{esc(u['index_name'])}</span></a>
+        <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
         <span aria-hidden="true">/</span>
         <span>{esc(c['category'])}</span>
       </p>

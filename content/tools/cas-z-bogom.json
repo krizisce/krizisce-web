@@ -25,8 +25,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Ritem",
-    "heading_html": "15–30 minut <em>z Bogom.</em>",
+    "label": "Postopek",
     "lead": "Uporabite ta preprost ritem za 15–30 minut z Bogom:",
     "items": [
      {
@@ -185,8 +184,7 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "The rhythm",
-    "heading_html": "15–30 minutes <em>with God.</em>",
+    "label": "The Process",
     "lead": "Use this simple rhythm to spend 15–30 minutes with God:",
     "items": [
      {
