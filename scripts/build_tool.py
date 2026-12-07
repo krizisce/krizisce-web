@@ -117,7 +117,8 @@ def b_groups(b, k):
     for gi, g in enumerate(b["groups"], 1):
         rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
         gs.append('<div class="group"><h3 data-key="%s.%d-h">%s</h3><ul style="list-style:none;margin:0;padding:0">%s</ul></div>' % (k, gi, esc(g["h"]), rows))
-    return section(b, head(b, k) + '<div class="groups">%s</div>' % "".join(gs))
+    classes = "groups single-set" if b.get("single_set") else "groups"
+    return section(b, head(b, k) + f'<div class="{classes}">{"".join(gs)}</div>')
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
 def b_questions(b, k):

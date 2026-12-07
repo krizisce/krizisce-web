@@ -77,6 +77,7 @@
    },
    {
     "type": "groups",
+    "single_set": true,
     "label": "Začetni svetopisemski sklop",
     "heading_html": "Začnimo <em>z Jezusom.</em>",
     "lead": "Ti odlomki vam bodo pomagali vzpostaviti reden ritem preživljanja časa z Bogom, ob tem pa boste odkrivali Jezusov značaj in se učili hoditi za njim. Vsak dan preberite en odlomek in sledite korakom Časa z Bogom. Vzemite si čas, da prisluhnete, se odzovete in to, kar vam govori, prenesete v svoje vsakdanje življenje. Pri enem odlomku se lahko ustavite tudi več dni.",
@@ -236,6 +237,7 @@
    },
    {
     "type": "groups",
+    "single_set": true,
     "label": "Starting Scripture set",
     "heading_html": "Beginning <em>with Jesus.</em>",
     "lead": "These passages will help you begin a regular rhythm of spending time with God while discovering Jesus' character and learning to follow Him. Read one passage each day using the Time With God rhythm. Take time to listen, respond, and put what you discover into practice. You can spend more than one day with a passage.",
