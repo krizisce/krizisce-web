@@ -24,6 +24,9 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -116,7 +119,8 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
 
 /* related resources */
-.paper:has(>.wrap>.step-list)+.tool-related{border-block-start:4px solid var(--rule)}
+.tool-related:has(.kz-break){padding-block-start:0}
+.tool-related .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
 
 .related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
@@ -219,6 +223,7 @@ footer a{text-underline-offset:3px}
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
       <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/cas-z-bogom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/molitev-za-svobodo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev za svobodo</span><span class="tool-desc">Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico.</span></a></li></ul>
       <div class="related-actions">

@@ -116,7 +116,8 @@ section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
 
 /* related resources */
-.paper:has(>.wrap>.step-list)+.tool-related{border-block-start:4px solid var(--rule)}
+.tool-related:has(.kz-break){padding-block-start:0}
+.tool-related .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 .tool-related h2{margin-bottom:20px;font-size:clamp(26px,3.8vw,40px);line-height:1.15}
 
 .related-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
