@@ -52,7 +52,6 @@
    },
    {
     "type": "list",
-    "paper": true,
     "arrows": true,
     "heading_html": "Poglejte z mislijo <em>na množenje</em>",
     "lead": "Vsak človek na vašem zemljevidu ima svoj krog odnosov. V molitvi razmislite:",
@@ -117,7 +116,6 @@
    },
    {
     "type": "list",
-    "paper": true,
     "arrows": true,
     "heading_html": "Look toward <em>multiplication</em>",
     "lead": "Each person on your map has their own relational world. Prayerfully consider:",
