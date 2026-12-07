@@ -149,7 +149,11 @@ def b_callout(b, k):
         return section(b, f'<div class="{classes}"><div class="head">'
                        f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
                        f'{followup}</div>{button}</div>', "next-section")
-    callout = '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"]))
+    if paragraphs := b.get("paragraphs"):
+        body = "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>' for i, p in enumerate(paragraphs, 1))
+    else:
+        body = f'<span data-key="{k}">{rich(b["text"])}</span>'
+    callout = f'<div class="next"><small>{esc(b.get("label", ""))}</small>{body}</div>'
     if lead := b.get("lead"):
         return section(b, f'<p data-key="{k}-lead">{rich(lead)}</p>' + callout, "intro callout-with-lead")
     return section(b, callout)

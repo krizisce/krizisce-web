@@ -52,7 +52,11 @@
     "type": "callout",
     "label": "Molitev vere",
     "lead": "Svojo željo lahko izrazite z molitvijo vere, kot je ta:",
-    "text": "Oče, potrebujem te. Priznavam, da sem grešil proti tebi, ker sem svoje življenje vodil sam. Hvala ti, da si mi odpustil grehe po Kristusovi smrti na križu zame. Zdaj vabim Kristusa, da znova zavzame mesto, ki mu pripada, na prestolu mojega življenja. Napolni me s Svetim Duhom, kakor si mi zapovedal in kakor si v svoji besedi obljubil, da boš storil, če te prosim v veri. To molim v Jezusovem imenu. Hvala ti, da me zdaj napolnjuješ s Svetim Duhom in vodiš moje življenje. Amen."
+    "paragraphs": [
+     "Oče, potrebujem te. Priznavam, da sem grešil proti tebi, ker sem svoje življenje vodil sam. Hvala ti, da si mi odpustil grehe po Kristusovi smrti na križu zame.",
+     "Zdaj vabim Kristusa, da znova zavzame mesto, ki mu pripada, na prestolu mojega življenja. Napolni me s Svetim Duhom, kakor si mi zapovedal in kakor si v svoji besedi obljubil, da boš storil, če te prosim v veri.",
+     "To molim v Jezusovem imenu. Hvala ti, da me zdaj napolnjuješ s Svetim Duhom in vodiš moje življenje. Amen."
+    ]
    },
    {
     "type": "text",
@@ -122,7 +126,11 @@
     "type": "callout",
     "label": "Prayer of Faith",
     "lead": "You can express your desire through a prayer of faith like this:",
-    "text": "Father, I need You. I acknowledge that I have sinned against You by directing my own life. I thank You that You have forgiven my sins through Christ's death on the cross for me. I now invite Christ to take His rightful place again on the throne of my life. Fill me with the Holy Spirit as You commanded me to be filled, and as You promised in Your Word that You would do if I asked in faith. I pray this in the name of Jesus. I now thank You for filling me with the Holy Spirit and directing my life. Amen."
+    "paragraphs": [
+     "Father, I need You. I acknowledge that I have sinned against You by directing my own life. I thank You that You have forgiven my sins through Christ's death on the cross for me.",
+     "I now invite Christ to take His rightful place again on the throne of my life. Fill me with the Holy Spirit as You commanded me to be filled, and as You promised in Your Word that You would do if I asked in faith.",
+     "I pray this in the name of Jesus. I now thank You for filling me with the Holy Spirit and directing my life. Amen."
+    ]
    },
    {
     "type": "text",
