@@ -24,6 +24,9 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -186,65 +189,20 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
-
-.overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
-.pathway{display:block;width:100%;height:auto}
-.pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
-.pathway .m{fill:var(--navy);transition:fill .25s}.pathway .mt{fill:var(--ivory);font-size:19px}.pathway .mt.long{font-size:15px;letter-spacing:.02em}
-.pathway .seg:hover .m,.pathway .seg:focus-visible .m{fill:var(--mid)}
-.pathway .ring path{fill:var(--paper);stroke:var(--mid);stroke-width:2;transition:fill .25s}
-.pathway .ring text{fill:var(--mid);font-size:17px}
-.pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
-.pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
-.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.overview-section,.challenge-group{scroll-margin-top:16px}
-.overview-section+ .overview-section,.challenge-group+.challenge-group{padding-top:8px}
-.overview-nav{display:flex;flex-wrap:wrap;gap:8px}
-.overview-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
-.overview-nav a:hover,.overview-nav a:focus-visible{border-color:var(--navy)}
-.overview-tools{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px}
-.challenge{margin:0 0 8px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);scroll-margin-top:18px}
-.challenge summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;font-weight:600;cursor:pointer;min-height:48px;list-style:none}
-.challenge summary::-webkit-details-marker{display:none}
-.challenge summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
-.challenge[open] summary::after{transform:rotate(225deg)}
-.challenge[open]{border-color:var(--mid)}
-.challenge-preview{padding:16px 18px 20px;border-top:1px solid var(--rule)}
-.challenge-preview h3{margin-bottom:8px;font-size:19px}
-.challenge-preview p{max-width:65ch}
-.challenge-resource{display:block;margin-top:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--ivory);text-decoration:none}
-.challenge-resource:hover,.challenge-resource:focus-visible{border-color:var(--navy)}
-.challenge-resource span{display:block;color:var(--ink-soft);font-size:15px}
-@media (prefers-reduced-motion:no-preference){
- .challenge[open] .challenge-preview{animation:challenge-in .24s ease-out both}
- @keyframes challenge-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.intro .pullquote{
+  max-inline-size:52rem;
+  margin:clamp(20px,3vw,34px) auto;
+  padding:clamp(18px,3vw,32px) clamp(18px,4vw,48px);
+  border-radius:var(--r);
+  background:var(--paper);
+  text-align:center;
 }
-@media(prefers-reduced-motion:reduce){.challenge summary::after,.pathway path{transition:none}}
-.reflection-prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.reflection-prompt{border:1px solid var(--rule);border-radius:var(--r);padding:18px;background:var(--paper)}
-.reflection-prompt h3{font-size:22px;line-height:1.2}
-.reflection-prompt p{margin-block:8px 12px}
-.reflection-lines{height:5.25rem;background:repeating-linear-gradient(to bottom,transparent 0 calc(1.75rem - 1px),var(--rule) calc(1.75rem - 1px) 1.75rem)}
-@media print{
- .overview-nav{display:none}
- .reflection-prompt{break-inside:avoid}
- .reflection-lines{background:none;border-block-end:1px solid #999}
- .reflection-lines::before{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
- .reflection-lines::after{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
+.intro .pullquote p{
+  max-width:none;
+  font:italic 400 clamp(22px,2.4vw,30px)/1.3 var(--serif);
+  text-wrap:pretty;
 }
-.handbook-section{padding-block:clamp(28px,4vw,48px)}
-.handbook-section .wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,4vw,48px)}
-.handbook-copy{max-width:70ch}
-.handbook-copy h2{font-size:clamp(28px,3.8vw,42px);line-height:1.13;color:var(--navy)}
-.handbook-copy>h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
-.handbook-copy > * + *{margin-block:14px 0}
-.handbook-copy>h3:not(:first-child){margin-top:24px}
-.handbook-copy :is(ul,ol){padding-inline-start:1.35em}
-.handbook-copy>:is(ul,ol) li + li{margin-top:6px}
-.handbook-copy li::marker{color:var(--orange)}
-.handbook-copy a{text-underline-offset:4px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+@media print{.intro .pullquote{break-inside:avoid}}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -295,42 +253,14 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#spiritual-family">Duhovna družina in mikrocerkev</a><a href="#worship-community-mission">Slavljenje, skupnost in poslanstvo</a><a href="#signs-of-growth">Rast duhovne družine</a><a href="#related">Sorodna orodja</a></nav></div>
-<section class="handbook-section" id="spiritual-family-section" aria-labelledby="spiritual-family"><div class="wrap"><div class="handbook-copy"><h2 id="spiritual-family" tabindex="-1" data-key="b1.1-h">Duhovna družina in mikrocerkev</h2>
-<p data-key="b1.1.1">Ko skupina odkrivanja zori, se lahko tisti, ki se predajo Jezusu, začnejo posvečati skupnemu življenju kot duhovna družina.</p>
-<p data-key="b1.1.2">Duhovna družina je majhna skupina običajnih ljudi, ki so se predali Jezusu, v vsakdanu živijo v skupnosti, ki jo oblikuje evangelij, in prevzemajo odgovornost za Jezusovo poslanstvo v mreži odnosov. Lahko raste znotraj obstoječe cerkve ali zavestno živi kot mikrocerkev.</p>
-<p data-key="b1.1.3">Mikrocerkev je duhovna družina, ki zavestno živi kot preprost in ponovljiv izraz Cerkve ter prevzema odgovornost za skupno življenje cerkvene družine.</p>
-<p data-key="b1.1.4">Ta skupna odgovornost mikrocerkev opredeljuje ne glede na njeno velikost, kraj ali način srečevanja. Člani prepoznajo, da skupaj pripadajo Jezusu in drug drugemu.</p>
-<p data-key="b1.1.5">Duhovne družine pogosto nastajajo skozi delanje učencev, ko se evangelij ukoreninja v mrežah odnosov, ki jih Nova zaveza imenuje oikos. Ljudi ne želimo vleči ven iz njihovih obstoječih odnosov, ampak videti oblikovanje učencev in nastajanje duhovnih družin tam, kamor jih je Bog že postavil. Mikrocerkve so zato lahko zelo lokalne, znotraj soseske, ali močno povezane v okolju odnosov, kot je delovno mesto, skupnost ljudi s skupnimi interesi ali oikos.</p>
-<p data-key="b1.1.6">Hkrati nobena mikrocerkev ni namenjena delovanju kot neodvisna cerkev. Vsaka pripada širšemu Kristusovemu telesu in v naši mreži ostaja povezana skozi skupne odnose, poslanstvo in voditeljstvo. Zato prepoznani diakoni in starešine služijo duhovnim družinam po vsej mreži, namesto da bi bili določeni za vsako posamezno mikrocerkev.</p>
-<p data-key="b1.1.7">Mikrocerkev so ljudje – duhovna družina – ne prostor ali srečanje. Njena srečanja in ritmi družini pomagajo živeti skupno identiteto in poslanstvo.</p>
-<p data-key="b1.1.8">Te identitete in poslanstva ni mogoče živeti skozi eno tedensko srečanje. Kakor v vsaki zdravi družini je pomembno vsakdanje skupno življenje: skupni obroki, medsebojna pomoč, služenje, praznovanje, priznavanje grehov, odpuščanje, spodbujanje in skupna hoja skozi težka obdobja. Ko zdrava duhovna družina tako z veseljem živi skupaj, lahko njeno življenje in odnosi pritegnejo ljudi zunaj skupine ter odprejo nove priložnosti za evangelij.</p></div></div></section>
-<section class="handbook-section" id="worship-community-mission-section" aria-labelledby="worship-community-mission"><div class="wrap"><div class="handbook-copy"><h2 id="worship-community-mission" tabindex="-1" data-key="b1.2-h">Slavljenje, skupnost in poslanstvo</h2>
-<p data-key="b1.2.1">Da mikrocerkev ostane zdrava, mora njeno skupno življenje oblikovati isti DNK, ki nas oblikuje kot Jezusove učence. V življenju cerkvene družine se ta DNK izraža skozi slavljenje, skupnost in poslanstvo:</p>
-<ul><li data-key="b1.2.2.1"><b>Duhovna resnica – Slavljenje:</b> Hodimo z Jezusom, prebivamo v Očetovi ljubezni in dovolimo Božji besedi, da nas oblikuje. V molitvi se zanašamo na Boga, mu prisluhnemo, da prepoznamo, kje že deluje, in se odzivamo z vero in poslušnostjo. Kot duhovna družina to izražamo z življenjem slavljenja, ko se zbiramo okoli njegove besede, molimo, poslušamo in ubogamo.</li><li data-key="b1.2.2.2"><b>Negovalni odnosi – Skupnost:</b> Živimo v odnosih, ki jih zaznamujeta veselje pripadnosti in požrtvovalna skupnost. Kot duhovna družina z vodenjem, ki služi, živimo svetopisemsko življenje »drug z drugim«: se ljubimo, nosimo bremena, poučujemo, spodbujamo, odpuščamo in drug za drugega praktično skrbimo. Medsebojno se opremljamo, da dobro ljubimo in služimo.</li><li data-key="b1.2.2.3"><b>Kraljevsko poslanstvo – Poslanstvo:</b> Jezusu se pridružujemo v njegovem odrešenjskem poslanstvu in sejemo semena Božjega kraljestva, da ga lahko spoznajo ljudje, ki so daleč od Boga. Kot duhovna družina v svojem oikosu, med ljudmi s skupnimi interesi, v soseski in občini delimo dobro novico, naredimo Božjo ljubezen oprijemljivo in se zanašamo na Svetega Duha, da nas vodi in nam daje moč, ko delamo učence ter ljudem pomagamo doživeti njegovo kraljestvo.</li></ul>
-<p data-key="b1.2.3">Te tri sestavine – slavljenje, skupnost in poslanstvo – so nepogrešljivo jedro življenja cerkvene družine in oblikujejo skupno življenje mikrocerkve.</p>
-<p data-key="b1.2.4">Ritem 2–2–2 pomaga duhovnim družinam zavestno živeti to jedro. Daje jim preprosto, vsakdanjo in prilagodljivo mesečno oporo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Življenju, ki ga družina že deli, daje strukturo in pomaga te prioritete ohraniti tudi sredi zaposlenosti in razpršenega vsakdana.</p>
-<ul><li><a href="/viri/ritem-222">Ritem 2–2–2</a></li></ul></div></div></section>
-<section class="handbook-section" id="signs-of-growth-section" aria-labelledby="signs-of-growth"><div class="wrap"><div class="handbook-copy"><h2 id="signs-of-growth" tabindex="-1" data-key="b1.3-h">Rast duhovne družine</h2>
-<p data-key="b1.3.1">To gibanje ustreza Jezusovemu klicu, naj postanemo »ribiči ljudi«. Ko novi Jezusovi učenci rastejo, duhovni starši negujejo njihovo rast proti zrelosti in jim pomagajo skupaj slaviti Boga, živeti v skupnosti in ostajati dejavni pri uresničevanju poslanstva.</p>
-<p data-key="b1.3.2">Duhovni starši družini pomagajo rasti v slavljenju, skupnosti in poslanstvu. Osebno vlagajo vanjo s pogovorom, molitvijo, skrbjo, spodbudo, opominjanjem in zgledom. Pomagajo ji prisluhniti Jezusu skozi njegovo besedo, molitev in Svetega Duha ter se odzvati s poslušnostjo. Živijo svetopisemsko življenje »drug z drugim«, odgovarjajo na praktične potrebe in vsem članom pomagajo živeti kot učenci, ki delajo učence, v svojem oikosu. Po potrebi uporabite Temelje vere, Življenje drug z drugim ali Lajfstajl delanja učencev.</p>
-<p data-key="b1.3.3">Če duhovna družina živi kot mikrocerkev, uporablja Ritem 2–2–2 kot svojo osnovo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Duhovni starši zgodaj delijo vodenje, s POUK-om razvijajo druge in družino ohranjajo usmerjeno navzven ter pripravljeno na množenje.</p>
-<p data-key="b1.3.4">Voditelji lokalnih ekip duhovnim staršem pomagajo graditi zdrave ritme, skrbeti za ljudi, razvijati nastajajoče voditelje in ohranjati delanje učencev v središču. Spodbujajte skupno odgovornost namesto odvisnosti od enega voditelja in pomagajte obravnavati težave v odnosih, poslanstvu ali zdravju družine. Ko se začenjajo nove skupine odkrivanja in duhovne družine, duhovnim staršem pomagajte prepoznati in pripraviti nove voditelje. Množenje ni razcep, ampak pošiljanje: novi duhovni starši so poslani v nove mreže odnosov in ostajajo povezani z molitvijo, coachingom, skrbjo in skupnim poslanstvom.</p>
-<h3 data-key="b1.3.5">Znaki rasti</h3>
-<ul><li data-key="b1.3.6.1">Jezusovi učenci, predani njemu, drug drugemu in skupnemu poslanstvu.</li><li data-key="b1.3.6.2">Redno zbiranje okoli Božje besede in molitve, skupno poslušanje Jezusa, medsebojna skrb in odzivanje s poslušnostjo.</li><li data-key="b1.3.6.3">Rast v veselju pripadnosti, ko vsak dan živijo v ljubezni, radodarnosti, priznavanju grehov, odpuščanju, spodbudi in osebni skrbi.</li><li data-key="b1.3.6.4">Skupna odgovornost namesto odvisnosti od enega voditelja.</li><li data-key="b1.3.6.5">Člani še naprej živijo kot učenci, ki delajo učence, v svojem oikosu.</li><li data-key="b1.3.6.6">Začenjajo nastajati nove skupine odkrivanja in duhovne družine.</li></ul>
-<p data-key="b1.3.7">To stopnjo lahko potrdite z besedami:</p>
-<p data-key="b1.3.8">Vidim, kako rastete kot duhovna družina, ki slavi Jezusa, se medsebojno ljubi in skupaj živi poslanstvo.</p>
-<h3 data-key="b1.3.9">Naslednji korak</h3>
-<p data-key="b1.3.10">Duhovne družine se množijo, ko iz njih nastajajo nove skupine odkrivanja in duhovne družine. Ko voditelji ostajajo povezani, se oblikujejo lokalne ekipe: povezane skupine voditeljev, po katerih se delo množi in ki služijo novim skupinam, družinam in mrežam odnosov.</p>
-<p data-key="b1.3.11">Duhovni starši lahko nato začnejo služiti kot voditelji lokalnih ekip. Nastajajočim voditeljem pomagajo ohranjati podporo, ko se žetev širi. Ti voditelji se zbirajo za molitev, coaching, skrb, spodbudo in skupno poslanstvo.</p>
-<p data-key="b1.3.12">Voditelji lokalnih ekip nadaljujejo isti lajfstajl delanja učencev: prebivajo, sejejo, ljudem pomagajo, da se ukoreninijo, negujejo duhovne družine in množijo žetev. Pri tem pomagajo tudi drugim voditeljem.</p></div></div></section>
-<section class="handbook-section" id="related-section" aria-labelledby="related"><div class="wrap"><div class="handbook-copy"><h2 id="related" tabindex="-1" data-key="b1.4-h">Sorodna orodja</h2>
-<ul><li><a href="/viri/druzinska-miza">Družinska miza</a></li><li><a href="/viri/ritem-222">Ritem 2–2–2</a></li><li><a href="/viri/nastajanje-in-mnozenje-mikrocerkva">Nastajanje in množenje mikrocerkva</a></li><li><a href="/viri/prakse-mikrocerkve">Prakse mikrocerkve</a></li></ul></div></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Ko skupina odkrivanja zori, se lahko tisti, ki se predajo Jezusu, začnejo posvečati skupnemu življenju kot duhovna družina.</p><p data-key="b1.2">Duhovna družina je majhna skupina običajnih ljudi, ki so se predali Jezusu, v vsakdanu živijo v skupnosti, ki jo oblikuje evangelij, in prevzemajo odgovornost za Jezusovo poslanstvo v mreži odnosov. Lahko raste znotraj obstoječe cerkve ali zavestno živi kot mikrocerkev.</p><blockquote class="pullquote"><p data-key="b1.3">Mikrocerkev je duhovna družina, ki zavestno živi kot preprost in ponovljiv izraz Cerkve ter prevzema odgovornost za skupno življenje cerkvene družine.</p></blockquote><p data-key="b1.4">Ta skupna odgovornost mikrocerkev opredeljuje ne glede na njeno velikost, kraj ali način srečevanja. Člani prepoznajo, da skupaj pripadajo Jezusu in drug drugemu.</p><p data-key="b1.5">Duhovne družine pogosto nastajajo skozi delanje učencev, ko se evangelij ukoreninja v mrežah odnosov, ki jih Nova zaveza imenuje oikos. Ljudi ne želimo vleči ven iz njihovih obstoječih odnosov, ampak videti oblikovanje učencev in nastajanje duhovnih družin tam, kamor jih je Bog že postavil. Mikrocerkve so zato lahko zelo lokalne, znotraj soseske, ali močno povezane v okolju odnosov, kot je delovno mesto, skupnost ljudi s skupnimi interesi ali oikos.</p><p data-key="b1.6"><b>Hkrati nobena mikrocerkev ni namenjena delovanju kot neodvisna cerkev.</b> Vsaka pripada širšemu Kristusovemu telesu in v naši mreži ostaja povezana skozi skupne odnose, poslanstvo in voditeljstvo. Zato prepoznani diakoni in starešine služijo duhovnim družinam po vsej mreži, namesto da bi bili določeni za vsako posamezno mikrocerkev.</p><p data-key="b1.7"><b>Mikrocerkev so ljudje – duhovna družina – ne prostor ali srečanje.</b> Njena srečanja in ritmi družini pomagajo živeti skupno identiteto in poslanstvo.</p><p data-key="b1.8"><b>Te identitete in poslanstva ni mogoče živeti skozi eno tedensko srečanje.</b> Kakor v vsaki zdravi družini je pomembno vsakdanje skupno življenje: skupni obroki, medsebojna pomoč, služenje, praznovanje, priznavanje grehov, odpuščanje, spodbujanje in skupna hoja skozi težka obdobja. Ko zdrava duhovna družina tako z veseljem živi skupaj, lahko njeno življenje in odnosi pritegnejo ljudi zunaj skupine ter odprejo nove priložnosti za evangelij.</p></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b2-h">Slavljenje, skupnost in poslanstvo</h2><p data-key="b2-p">Da mikrocerkev ostane zdrava, mora njeno skupno življenje oblikovati isti <b>DNK</b>, ki nas oblikuje kot Jezusove učence. V življenju cerkvene družine se ta <b>DNK</b> izraža skozi slavljenje, skupnost in poslanstvo:</p></div><ul class="truths"><li><b data-key="b2.1-h">Duhovna resnica – Slavljenje</b><span data-key="b2.1">Hodimo z Jezusom, prebivamo v Očetovi ljubezni in dovolimo Božji besedi, da nas oblikuje. V molitvi se zanašamo na Boga, mu prisluhnemo, da prepoznamo, kje že deluje, in se odzivamo z vero in poslušnostjo. Kot duhovna družina to izražamo z življenjem slavljenja, ko se zbiramo okoli njegove besede, molimo, poslušamo in ubogamo.</span></li><li><b data-key="b2.2-h">Negovalni odnosi – Skupnost</b><span data-key="b2.2">Živimo v odnosih, ki jih zaznamujeta veselje pripadnosti in požrtvovalna skupnost. Kot duhovna družina z vodenjem, ki služi, živimo svetopisemsko življenje »drug z drugim«: se ljubimo, nosimo bremena, poučujemo, spodbujamo, odpuščamo in drug za drugega praktično skrbimo. Medsebojno se opremljamo, da dobro ljubimo in služimo.</span></li><li><b data-key="b2.3-h">Kraljevsko poslanstvo – Poslanstvo</b><span data-key="b2.3">Jezusu se pridružujemo v njegovem odrešenjskem poslanstvu in sejemo semena Božjega kraljestva, da ga lahko spoznajo ljudje, ki so daleč od Boga. Kot duhovna družina v svojem oikosu, med ljudmi s skupnimi interesi, v soseski in občini delimo dobro novico, naredimo Božjo ljubezen oprijemljivo in se zanašamo na Svetega Duha, da nas vodi in nam daje moč, ko delamo učence ter ljudem pomagamo doživeti njegovo kraljestvo.</span></li></ul><p class="list-closing" data-key="b2-closing-1"><b>Te tri sestavine – slavljenje, skupnost in poslanstvo – so nepogrešljivo jedro življenja cerkvene družine in oblikujejo skupno življenje mikrocerkve.</b></p><p class="list-closing" data-key="b2-closing-2"><a href="/viri/ritem-222"><b>Ritem 2–2–2</b></a> pomaga duhovnim družinam zavestno živeti to jedro. Daje jim preprosto, vsakdanjo in prilagodljivo mesečno oporo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Življenju, ki ga družina že deli, daje strukturo in pomaga te prioritete ohraniti tudi sredi zaposlenosti in razpršenega vsakdana.</p></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/prakse-mikrocerkve"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prakse mikrocerkve</span><span class="tool-desc">Veroizpovedi, otroci v mikrocerkvi, Gospodova večerja, krst ter smernice za zaščito, skrb in radodarnost.</span></a></li><li><a class="tool-card" href="/viri/ritem-222"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/nastajanje-in-mnozenje-mikrocerkva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Nastajanje in množenje mikrocerkva</span><span class="tool-desc">Ob Apostolskih delih 2 presodite, kako postati mikrocerkev, razvijati voditelje in jih poslati v nove duhovne družine.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/prakse-mikrocerkve"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prakse mikrocerkve</span><span class="tool-desc">Veroizpovedi, otroci v mikrocerkvi, Gospodova večerja, krst ter smernice za zaščito, skrb in radodarnost.</span></a></li><li><a class="tool-card" href="/viri/ritem-222"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/kako-postati-mikrocerkev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kako postati mikrocerkev</span><span class="tool-desc">Ob Apostolskih delih 2 presodite, kako lahko vaša duhovna družina zaživi kot mikrocerkev.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>

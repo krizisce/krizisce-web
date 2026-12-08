@@ -62,6 +62,11 @@ def pages_word(n, lang):
     return "%d %s" % (n, "page" if n == 1 else "pages")
 
 # ---------- blocks ----------
+def lead_paragraphs(lead, key):
+    paragraphs = [lead] if isinstance(lead, str) else lead
+    return "".join(f'<p data-key="{key + (f".{i}" if i > 1 else "")}">{rich(t)}</p>'
+                   for i, t in enumerate(paragraphs, 1))
+
 def head(b, key):
     out = '<div class="head">'
     heading = b.get("heading_html")
@@ -72,7 +77,7 @@ def head(b, key):
         else:
             out += f'<h2 class="label" data-key="{key}-h">{label}</h2>'
     if heading: out += '<h2 data-key="%s-h">%s</h2>' % (key, heading)
-    if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
+    if b.get("lead"): out += lead_paragraphs(b["lead"], f"{key}-p")
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
@@ -84,8 +89,19 @@ def li_html(item, key, marker=""):
     return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
 
 def b_text(b, k):
-    paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
-    return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+    paragraphs = []
+    for i, entry in enumerate(b["paragraphs"], 1):
+        key = f"{k}.{i}"
+        if isinstance(entry, str):
+            paragraphs.append(f'<p data-key="{key}">{rich(entry)}</p>')
+        else:
+            paragraphs.append(f'<blockquote class="pullquote"><p data-key="{key}">'
+                              f'{rich(entry["quote"])}</p></blockquote>')
+    if summary := b.get("count_summary"):
+        counts = "".join(f'<li><b>{esc(str(item["count"]))}</b><span>{esc(item["title"])}</span></li>'
+                         for item in summary["items"])
+        paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
+    return section(b, (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs), "intro")
 def b_illustration(b, k):
     return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
                    f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
@@ -101,12 +117,14 @@ def b_screenshots(b, k):
 
 def b_triplet(b, k):
     items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
-    return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
+    closing = "".join(f'<p class="list-closing" data-key="{k}-closing-{i}">{rich(t)}</p>'
+                      for i, t in enumerate(b.get("closing", []), 1))
+    return section(b, head(b, k) + f'<ul class="truths">{items}</ul>' + closing)
 def b_cards(b, k):
     items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
                     % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))
     return section(b, head(b, k) + '<ol class="voices">%s</ol>' % items)
-def b_steps(b, k):
+def b_steps(b, k, topics=None):
     out = []
     for i, s in enumerate(b["items"], 1):
         body = ""
@@ -116,7 +134,17 @@ def b_steps(b, k):
                 f'<p data-key="{k}.{i}p{j}">{rich(paragraph)}</p>'
                 for j, paragraph in enumerate(paragraphs, 1)
             ) + "</div>"
-        if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
+        if s.get("bullets"):
+            bullets = "<ul>%s</ul>" % "".join(li_html(x, f"{k}.{i}.{j}") for j, x in enumerate(s["bullets"], 1))
+            if image := s.get("bullet_image"):
+                bullets = (f'<div class="step-bullet-illustration">{bullets}'
+                           f'<img src="{esc(image["src"])}" alt="{esc(image["alt"])}" '
+                           f'width="{image["width"]}" height="{image["height"]}" loading="lazy"></div>')
+            body += bullets
+        if s.get("topic_intro"):
+            links = overview_links([dict(href="#" + topic["id"], title=topic["title"]) for topic in topics["items"]])
+            body += (f'<div class="step-topics"><p data-key="{k}.{i}-topic-intro">{rich(s["topic_intro"])}</p>'
+                     f'<nav class="topic-links" aria-label="{esc(topics["heading_html"])}">{links}</nav></div>')
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
@@ -134,17 +162,43 @@ def b_list(b, k):
 def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
+def scripture_practice_rows(group, key, columns):
+    headers = "".join(f'<th scope="col">{esc(label)}</th>' for label in columns)
+    rows = []
+    for i, item in enumerate(group["items"], 1):
+        practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
+        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{esc(item["t"])}</th>'
+                    f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
+    return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
+            f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+def b_topics(b, k):
+    topics = []
+    for i, topic in enumerate(b["items"], 1):
+        paragraphs = "".join(f'<p data-key="{k}.{i}.{j}">{rich(t)}</p>'
+                             for j, t in enumerate(topic["paragraphs"], 1))
+        topics.append(f'<div class="tool-topic"><h3 id="{esc(topic["id"])}" tabindex="-1" '
+                      f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
+    response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>'
+    return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
+        if columns := b.get("practice_columns"):
+            key = f"{k}.{gi}"
+            gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
+                      + scripture_practice_rows(g, key, columns) + '</div>')
+            continue
         rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
         gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
                   f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul></div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
-    return section(b, head(b, k) + group_cards(b, k))
+    inner = head(b, k) + group_cards(b, k)
+    if b.get("practice_columns"):
+        inner = f'<div id="{esc(b["id"])}">{inner}</div>'
+    return section(b, inner)
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
 def b_questions(b, k):
@@ -262,6 +316,18 @@ def b_dbs(b, k, lang):
 
 
 def b_three_circles(b, k):
+    if image := b.get("image"):
+        video = b["video"]
+        return section(
+            b,
+            f'<p data-key="{k}-intro">{rich(b["intro"])}</p>'
+            f'<figure><img src="{esc(image["src"])}" alt="{esc(b["description"])}" '
+            f'width="{image["width"]}" height="{image["height"]}"></figure>'
+            f'<p data-key="{k}-closing">{rich(b["closing"])}</p>'
+            f'<p data-key="{k}-video"><a href="{esc(video["href"])}">{esc(video["label"])}</a>'
+            f' {esc(video["followup"])}</p>',
+            "intro circles-static",
+        )
     template = (ROOT / "scripts/three-circles.svg").read_text(encoding="utf-8")
     fields = {name: esc(b[name]) for name in ("title", "description", "design", "brokenness", "jesus")}
     art = template.format(key=k, **fields)
@@ -400,7 +466,9 @@ def b_reflection_form(b, k):
 
 def b_handbook(b, k, lang):
     groups = b["sections"]
-    content = [overview_nav(groups, b["nav_label"])]
+    content = []
+    if nav_label := b.get("nav_label"):
+        content.append(overview_nav(groups, nav_label))
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
@@ -410,7 +478,7 @@ def b_handbook(b, k, lang):
             scripture_set = next(block for block in source[lang]["blocks"]
                                  if block["type"] == "groups" and block.get("id") == group["id"])
             if scripture_set.get("lead"):
-                parts.append(f'<p data-key="{key}-lead">{rich(scripture_set["lead"])}</p>')
+                parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
             parts.append(group_cards(scripture_set, f"{key}-set"))
         for index, entry in enumerate(group.get("content", []), 1):
             item_key = f"{key}.{index}"
@@ -453,7 +521,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -517,9 +585,13 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
+        css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
+    if any(b.get("count_summary") for b in c["blocks"]):
+        css += (ROOT / "scripts/count-summary.css").read_text(encoding="utf-8")
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
-                                   ("illustration", "illustration.css"), ("notes", "notes.css"),
+                                   ("illustration", "illustration.css"), ("notes", "notes.css"), ("topics", "topics.css"),
                                    ("municipalities", "municipalities-map.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
@@ -527,6 +599,11 @@ def build(tool, lang):
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
+    if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
+           for b in c["blocks"]):
+        css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
+    if any(item.get("bullet_image") for b in c["blocks"] if b["type"] == "steps" for item in b["items"]):
+        css += (ROOT / "scripts/step-illustration.css").read_text(encoding="utf-8")
     if "hymnal" in block_types:
         css += (ROOT / "scripts/hymnal.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")
@@ -539,8 +616,9 @@ def build(tool, lang):
                                dbs_process_open(lang, "b1"))
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
+        topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
         renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
-                     "group_map": lambda b, k: b_group_map(b, k, lang)}
+                     "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">

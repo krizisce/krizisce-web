@@ -19,10 +19,9 @@
    {
     "type": "text",
     "paragraphs": [
-     "**Preprost potek molitve**",
      "Molitev preobrazbe je preprost način, kako pod vodstvom Svetega Duha osebi pomagati, da svojo bolečino, ujetost ali ponavljajoče se stiske prinese pred Jezusa, jih izpostavi njegovi luči ter zaživi v večji resnici in svobodi (Luka 4,18–19; Janez 8,31–36). Namesto da se le še bolj trudimo spremeniti, povabimo Jezusa v to, kar se dogaja pod površjem, in se nanj odzovemo z odpuščanjem, kesanjem, vero in poslušnostjo.",
      "Jezus je tisti, ki ozdravlja, Sveti Duh pa vodi molitev. Osebi, ki pomaga, ni treba postavljati diagnoze, dajati nasvetov ali imeti vseh odgovorov. Njena vloga je poslušati, postavljati preprosta vprašanja, drugi osebi pomagati obrniti se k Jezusu in slediti njegovemu vodstvu.",
-     "Ko vam nekdo pove za svojo potrebo, navadno začnite s preprosto molitvijo in pričakovanjem, da bo Bog deloval. Če bolečina ali ponavljajoča se stiska potrebuje več pozornosti in si oseba želi pomoči, lahko skupaj nadaljujete po spodnjih korakih. Če se pokaže laž, lahko uporabite molitev za svobodo. Na naslednji strani najdete smernice za druge težave.",
+     "Ko vam nekdo pove za svojo potrebo, navadno začnite s preprosto molitvijo in pričakovanjem, da bo Bog deloval. Če bolečina ali ponavljajoča se stiska potrebuje več pozornosti in si oseba želi pomoči, lahko skupaj nadaljujete po spodnjih korakih. Če se pokaže laž, lahko uporabite molitev za svobodo. Spodaj najdete smernice za druge težave.",
      "Več težav je lahko povezanih, vendar vam ni treba odkriti vsega ali najti določenega dogodka iz preteklosti. Upoštevajte, na kaj je oseba pripravljena, in obravnavajte eno težavo naenkrat. Dajte ji čas, da prisluhne Jezusu in prejme njegovo resnico, tolažbo, odpuščanje in ljubezen. Prosite Svetega Duha, naj jo napolni in okrepi."
     ]
    },
@@ -33,7 +32,8 @@
      "Spoštujte svobodo osebe. Sama se odloči, kaj bo povedala, in se lahko kadar koli ustavi ali konča. Pojasnite ji korake, ki jih ne pozna, in jo povabite k odzivu, ki ga razume in za katerega se sama odloči. Bolečih izkušenj ji ni treba opisovati v nepotrebnih podrobnostih.",
      "O tem, kar zaznate, govorite ponižno. Lahko rečete: »Sprašujem se, ali …« ali »Zdi se mi …« Osebo povabite, naj to, kar poveste, preveri v luči Svetega pisma, in ji pustite, da se z vami ne strinja. Vtisa ne uporabite za pritisk nanjo, usmerjanje njenega ravnanja ali nadzor nad njo.",
      "Redna molitev, Sveto pismo, duhovna družina in coaching pomagajo, da se resnica ukorenini in oblikuje vsakdanje življenje. Pomembni so tako veliki preboji kot vsakdanji koraki vere in poslušnosti."
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "steps",
@@ -46,15 +46,15 @@
      },
      {
       "h": "Molite",
-      "t": "Povabite Svetega Duha, naj vas vodi. Če vam pride na misel svetopisemski odlomek, ki se nanaša na to, ga skupaj preberite. Osebi pomagajte, da Jezusa vpraša: »Kaj želiš, da o tem razumem?« Vzemite si čas za poslušanje, nato jo vprašajte, kaj je opazila. Če je v pomoč, jo povabite, naj vpraša: »Kaj v tej situaciji verjamem o sebi ali o tebi?« Ko se pokaže laž ali vzorec greha, jo vodite skozi molitev za svobodo in ji dajte čas, da se odzove s svojimi besedami:",
+      "t": "Povabite Svetega Duha, naj vas vodi. Če vam pride na misel svetopisemski odlomek, ki se nanaša na to, ga skupaj preberite. Osebi pomagajte, da Jezusa vpraša: »Kaj želiš, da o tem razumem?« Vzemite si čas za poslušanje, nato jo vprašajte, kaj je opazila. Če je v pomoč, jo povabite, naj vpraša: »Kaj v tej situaciji verjamem o sebi ali o tebi?« Ko se pokaže laž ali vzorec greha, jo vodite skozi [molitev za svobodo](/viri/molitev-za-svobodo) in ji dajte čas, da se odzove s svojimi besedami:",
       "bullets": [
-       "Prepoznajte: Odkrijte laž.",
-       "Pokesajte se: Prosite Boga, naj vam odpusti, ker ste verjeli laži in živeli po njej. Povejte mu, da se želite spremeniti, in zavrnite laž v Jezusovem imenu. Kesanje vključuje priznanje in odločitev, da se od laži obrnete.",
-       "Prejmite: Zahvalite se Bogu za odpuščanje in ga sprejmite.",
-       "Prekličite: Odpovejte se laži in vsakemu strinjanju z njo ter se uprite sovražniku v Jezusovem imenu. Ko verjamemo lažem, damo sovražniku vpliv v svojem življenju, ki ga moramo zavrniti.",
-       "Postavite resnico: Prosite Boga, naj laž nadomesti s svojo resnico. Prisluhnite odgovoru Svetega Duha. Zahvalite se za Božjo resnico in jo razglašajte nad svojim življenjem.",
-       "Če se pokažejo druge težave, uporabite smernice spodaj. Osebi pomagajte, da se odzove na to, kar postane jasno. Vsake stiske ni treba obravnavati po istem vzorcu."
-      ]
+       "**Prepoznajte:** Odkrijte laž.",
+       "**Pokesajte se:** Prosite Boga, naj vam odpusti, ker ste verjeli laži in živeli po njej. Povejte mu, da se želite spremeniti, in zavrnite laž v Jezusovem imenu. Kesanje vključuje priznanje in odločitev, da se od laži obrnete.",
+       "**Prejmite:** Zahvalite se Bogu za odpuščanje in ga sprejmite.",
+       "**Prekličite:** Odpovejte se laži in vsakemu strinjanju z njo ter se uprite sovražniku v Jezusovem imenu. Ko verjamemo lažem, damo sovražniku vpliv v svojem življenju, ki ga moramo zavrniti.",
+       "**Postavite resnico:** Prosite Boga, naj laž nadomesti s svojo resnico. Prisluhnite odgovoru Svetega Duha. Zahvalite se za Božjo resnico in jo razglašajte nad svojim življenjem."
+      ],
+      "topic_intro": "Če se pokažejo druge težave, uporabite smernice spodaj. Osebi pomagajte, da se odzove na to, kar postane jasno. Vsake stiske ni treba obravnavati po istem vzorcu."
      },
      {
       "h": "Preverite",
@@ -71,41 +71,71 @@
     ]
    },
    {
-    "type": "list",
-    "items": [
-     "Osebi pomagajte, da se primerno odzove na to, kar postane jasno. Kjer je potrebno kesanje, ji pomagajte poimenovati, od česa se bo odvrnila in kako se bo obrnila k Bogu. Kjer je bolečina, ji dajte čas, da žaluje in prejme njegovo tolažbo. Spodbudite jo k osebnemu odzivu vere. Lahko sprejme njegovo odpuščanje, zaupa v Božji značaj, verjame njegovi resnici ali naredi konkreten korak poslušnosti.",
-     {
-      "t": "**Neodpuščanje:** Osebi pomagajte poimenovati, kaj jo je prizadelo in kaj je bilo izgubljeno, poškodovano ali odvzeto. Dajte ji prostor, da prizna svojo žalost in jezo. Ko je pripravljena, jo povabite, naj odpusti, osebo in dolg prepusti Bogu ter se odpove maščevanju. Prosite Jezusa za tolažbo, modrost in zdrave meje (Matej 18,21–35; Efežanom 4,31–32).",
-      "sub": [
-       "Odpuščanje ne pomeni, da zlo imenujemo dobro. Ne odpravi ustreznih posledic, samo po sebi ne obnovi zaupanja in ne zahteva takojšnje sprave."
-      ]
-     },
-     "**Greh:** Osebi pomagajte iskreno poimenovati greh, ga priznati Bogu in se odločiti, da se od njega odvrne (1 Janez 1,9). Pomagajte ji sprejeti odpuščanje, ki ji ga je Jezus že pridobil, da ne ostane pod obsodbo (Rimljanom 8,1). Prosite Svetega Duha za moč, da bo lahko živela drugače. Kadar je primerno, skupaj poiščite praktičen korak. Lahko greh prizna drugemu človeku, povrne škodo, odstrani to, kar ji omogoča, da podleže skušnjavi, ali začne razvijati novo navado poslušnosti.",
-     "**Laži:** Osebi pomagajte prepoznati prepričanje, ki je v ozadju stiske, na primer: »Sam sem«, »Nič nisem vreden«, »Bogu ni mogoče zaupati« ali »Nikoli se ne bom spremenil«. Uporabite molitev za svobodo zgoraj, da ji pomagate zavrniti laž, sprejeti Božjo resnico in živeti po njej. Vsak vtis preverite v luči Svetega pisma (Janez 8,31–32.44).",
-     "**Malikovanje:** Osebi pomagajte opaziti, na kaj se zanaša namesto na Boga, ko išče varnost, nadzor, odobravanje, občutek lastne vrednosti, tolažbo, pobeg ali upanje. Povabite jo, naj to prizna in preda Jezusu. Razmislite, katere navade ali odločitve ohranjajo to odvisnost in kaj bi pomenilo zaupati Bogu na tem področju. Prosite Svetega Duha, naj na novo uredi njene želje in ji pokaže praktičen korak poslušnosti (Matej 6,24.33).",
-     "**Notranje zaobljube:** Osebi pomagajte prepoznati notranje obljube, s katerimi se je skušala zaščititi ali ohraniti nadzor, na primer: »Nikoli več ne bom nikomur zaupal« ali »Vedno moram imeti nadzor«. Ko se katera pokaže, si vzemite čas za bolečino ali strah, ki sta v ozadju. Pomagajte ji, da se zaobljubi odpove, to področje preda Jezusu in ga prosi za resnico ter za nov odziv zaupanja in poslušnosti. Razlikujte med takimi zaobljubami in modrimi mejami, ki osebo varujejo pred nadaljnjo škodo.",
-     {
-      "t": "**Rane:** Osebi pomagajte prinesti bolečino pred Jezusa. Dajte ji čas, da izrazi žalost in prejme njegovo resnico, tolažbo in skrb (Psalm 147,3). Če se pokažejo povezane težave, kot so neodpuščanje, laž, zaobljuba ali grešni odzivi, jih obravnavajte z njenim dovoljenjem.",
-      "sub": [
-       "Za ozdravljenje se ni treba vračati k določenemu spominu. Osebi ne nakazujte podrobnosti. Vtisov ne jemljite kot dokaz preteklih dogodkov in ji ne govorite, kaj je Jezus ob nekem preteklem dogodku delal ali govoril."
-      ]
-     },
-     {
-      "t": "**Duhovno zatiranje:** Kadar vas skrbi, da gre za duhovno zatiranje, osebi pomagajte, da se podredi Jezusu. Če jasno prepozna greh, vpletenost v okultno ali strinjanje s temo, ji pomagajte, da se odzove s kesanjem, odpuščanjem, odpovedjo in resnico. Uprite se sovražniku v Jezusovem imenu in prosite Svetega Duha, naj osebo napolni s svojo prisotnostjo, resnico in mirom ter jo okrepi (Jakob 4,7; Efežanom 6,10–18).",
-      "sub": [
-       "Ne predpostavljajte, da je vsaka stiska demonska. Stiske, neželenih misli ali telesnih simptomov ne jemljite kot dokaz duhovnega zatiranja. Ne osredotočajte se na prepoznavanje duhov. V posebej intenzivnih ali zapletenih okoliščinah poiščite pomoč zrelih ljudi, ki jim zaupate."
-      ]
-     }
-    ],
-    "heading_html": "Pogoste težave, ki jih obravnavamo",
-    "lead": "Spodaj so pogoste težave, ki se lahko pokažejo med molitvijo. Ni treba iti skozi vse. Začnite s tem, kar je jasno, in osebi pomagajte, da se odzove Jezusu ter se loti ene težave naenkrat."
-   },
-   {
     "type": "notes",
     "label": "Opombe",
     "items": [
      "To, da je oseba ranjena ali da se ji pojavi neželena misel, samo po sebi ni greh. Razlikujte med tem, kjer oseba potrebuje tolažbo in resnico, ter grešnim strinjanjem ali odzivi, ki jih sama prepozna in se odloči priznati.",
      "Prepoznajte, kdaj je potrebna dodatna pomoč. Molitev preobrazbe je eden od načinov skrbi za ljudi. Pri zlorabi, hudi travmi, nevarnosti samopoškodovanja ali drugih zapletenih potrebah naj bo varnost na prvem mestu. Razširite krog podpore in vključite ustrezno strokovno pomoč."
+    ]
+   },
+   {
+    "type": "topics",
+    "heading_html": "Pogoste težave, ki jih obravnavamo",
+    "lead": "Spodaj so pogoste težave, ki se lahko pokažejo med molitvijo. Ni treba iti skozi vse. Začnite s tem, kar je jasno, in osebi pomagajte, da se odzove Jezusu ter se loti ene težave naenkrat.",
+    "response": "Osebi pomagajte, da se primerno odzove na to, kar postane jasno. Kjer je potrebno kesanje, ji pomagajte poimenovati, od česa se bo odvrnila in kako se bo obrnila k Bogu. Kjer je bolečina, ji dajte čas, da žaluje in prejme njegovo tolažbo. Spodbudite jo k osebnemu odzivu vere. Lahko sprejme njegovo odpuščanje, zaupa v Božji značaj, verjame njegovi resnici ali naredi konkreten korak poslušnosti.",
+    "items": [
+     {
+      "id": "neodpuscanje",
+      "title": "Neodpuščanje",
+      "paragraphs": [
+       "Osebi pomagajte poimenovati, kaj jo je prizadelo in kaj je bilo izgubljeno, poškodovano ali odvzeto. Dajte ji prostor, da prizna svojo žalost in jezo. Ko je pripravljena, jo povabite, naj odpusti, osebo in dolg prepusti Bogu ter se odpove maščevanju. Prosite Jezusa za tolažbo, modrost in zdrave meje (Matej 18,21–35; Efežanom 4,31–32).",
+       "Odpuščanje ne pomeni, da zlo imenujemo dobro. Ne odpravi ustreznih posledic, samo po sebi ne obnovi zaupanja in ne zahteva takojšnje sprave."
+      ]
+     },
+     {
+      "id": "greh",
+      "title": "Greh",
+      "paragraphs": [
+       "Osebi pomagajte iskreno poimenovati greh, ga priznati Bogu in se odločiti, da se od njega odvrne (1 Janez 1,9). Pomagajte ji sprejeti odpuščanje, ki ji ga je Jezus že pridobil, da ne ostane pod obsodbo (Rimljanom 8,1). Prosite Svetega Duha za moč, da bo lahko živela drugače. Kadar je primerno, skupaj poiščite praktičen korak. Lahko greh prizna drugemu človeku, povrne škodo, odstrani to, kar ji omogoča, da podleže skušnjavi, ali začne razvijati novo navado poslušnosti."
+      ]
+     },
+     {
+      "id": "lazi",
+      "title": "Laži",
+      "paragraphs": [
+       "Osebi pomagajte prepoznati prepričanje, ki je v ozadju stiske, na primer: »Sam sem«, »Nič nisem vreden«, »Bogu ni mogoče zaupati« ali »Nikoli se ne bom spremenil«. Uporabite molitev za svobodo zgoraj, da ji pomagate zavrniti laž, sprejeti Božjo resnico in živeti po njej. Vsak vtis preverite v luči Svetega pisma (Janez 8,31–32.44)."
+      ]
+     },
+     {
+      "id": "malikovanje",
+      "title": "Malikovanje",
+      "paragraphs": [
+       "Osebi pomagajte opaziti, na kaj se zanaša namesto na Boga, ko išče varnost, nadzor, odobravanje, občutek lastne vrednosti, tolažbo, pobeg ali upanje. Povabite jo, naj to prizna in preda Jezusu. Razmislite, katere navade ali odločitve ohranjajo to odvisnost in kaj bi pomenilo zaupati Bogu na tem področju. Prosite Svetega Duha, naj na novo uredi njene želje in ji pokaže praktičen korak poslušnosti (Matej 6,24.33)."
+      ]
+     },
+     {
+      "id": "notranje-zaobljube",
+      "title": "Notranje zaobljube",
+      "paragraphs": [
+       "Osebi pomagajte prepoznati notranje obljube, s katerimi se je skušala zaščititi ali ohraniti nadzor, na primer: »Nikoli več ne bom nikomur zaupal« ali »Vedno moram imeti nadzor«. Ko se katera pokaže, si vzemite čas za bolečino ali strah, ki sta v ozadju. Pomagajte ji, da se zaobljubi odpove, to področje preda Jezusu in ga prosi za resnico ter za nov odziv zaupanja in poslušnosti. Razlikujte med takimi zaobljubami in modrimi mejami, ki osebo varujejo pred nadaljnjo škodo."
+      ]
+     },
+     {
+      "id": "rane",
+      "title": "Rane",
+      "paragraphs": [
+       "Osebi pomagajte prinesti bolečino pred Jezusa. Dajte ji čas, da izrazi žalost in prejme njegovo resnico, tolažbo in skrb (Psalm 147,3). Če se pokažejo povezane težave, kot so neodpuščanje, laž, zaobljuba ali grešni odzivi, jih obravnavajte z njenim dovoljenjem.",
+       "Za ozdravljenje se ni treba vračati k določenemu spominu. Osebi ne nakazujte podrobnosti. Vtisov ne jemljite kot dokaz preteklih dogodkov in ji ne govorite, kaj je Jezus ob nekem preteklem dogodku delal ali govoril."
+      ]
+     },
+     {
+      "id": "duhovno-zatiranje",
+      "title": "Duhovno zatiranje",
+      "paragraphs": [
+       "Kadar vas skrbi, da gre za duhovno zatiranje, osebi pomagajte, da se podredi Jezusu. Če jasno prepozna greh, vpletenost v okultno ali strinjanje s temo, ji pomagajte, da se odzove s kesanjem, odpuščanjem, odpovedjo in resnico. Uprite se sovražniku v Jezusovem imenu in prosite Svetega Duha, naj osebo napolni s svojo prisotnostjo, resnico in mirom ter jo okrepi (Jakob 4,7; Efežanom 6,10–18).",
+       "Ne predpostavljajte, da je vsaka stiska demonska. Stiske, neželenih misli ali telesnih simptomov ne jemljite kot dokaz duhovnega zatiranja. Ne osredotočajte se na prepoznavanje duhov. V posebej intenzivnih ali zapletenih okoliščinah poiščite pomoč zrelih ljudi, ki jim zaupate."
+      ]
+     }
     ]
    }
   ]
@@ -121,10 +151,9 @@
    {
     "type": "text",
     "paragraphs": [
-     "**A Simple Prayer Process**",
      "Transformational Prayer is a simple, Spirit-led way of helping a person bring pain, bondage, or repeated struggle into the light of Jesus and walk in greater truth and freedom (Luke 4:18–19; John 8:31–36). Rather than simply trying harder to change, we invite Jesus into what is happening beneath the surface and respond to Him with forgiveness, repentance, faith, and obedience.",
      "Jesus is the healer and the Holy Spirit leads the prayer. The person helping does not need to diagnose the problem, give advice, or have all the answers. The role is to listen, ask simple questions, help the person turn toward Jesus, and follow where He leads.",
-     "Most prayer opportunities begin with a simple, expectant prayer for the need someone shares. When pain or a repeated struggle needs further attention and the person wants help, use the process below to walk further together. Freedom Prayer provides a familiar response when a lie becomes clear; the following page offers guidance for other issues.",
+     "Most prayer opportunities begin with a simple, expectant prayer for the need someone shares. When pain or a repeated struggle needs further attention and the person wants help, use the process below to walk further together. Freedom Prayer provides a familiar response when a lie becomes clear. See below for guidance on other issues.",
      "Several issues may be connected, but you do not need to uncover everything or identify a past event. Follow the person’s readiness and address one issue at a time. Give room to listen and receive Jesus’ truth, comfort, forgiveness, and love, asking the Holy Spirit to fill and strengthen them."
     ]
    },
@@ -135,7 +164,8 @@
      "Respect the person’s freedom. The person decides what to share and may pause or stop at any time. Explain unfamiliar steps and invite responses that are understood and genuinely chosen. There is no need to describe painful experiences in unnecessary detail.",
      "Offer impressions humbly. Say, “I wonder whether…” or “I sense…” rather than claiming certainty. Invite the person to weigh what you share against Scripture and give them freedom to disagree. Do not use an impression to pressure, direct, or control them.",
      "Continued prayer, Scripture, Spiritual Family, and coaching help truth take root and shape everyday life. Both significant breakthroughs and daily steps of faith and obedience matter."
-    ]
+    ],
+    "arrows": true
    },
    {
     "type": "steps",
@@ -148,15 +178,15 @@
      },
      {
       "h": "Pray",
-      "t": "Invite the Holy Spirit to lead. If a relevant Scripture comes to mind, read it together. Help the person ask Jesus, “What do You want me to understand about this?” Pause to listen, then ask what they noticed. If helpful, ask, “What am I believing about myself or about You in this situation?” When a lie or sin pattern becomes clear, guide them through Freedom Prayer, giving them time to respond in their own words:",
+      "t": "Invite the Holy Spirit to lead. If a relevant Scripture comes to mind, read it together. Help the person ask Jesus, “What do You want me to understand about this?” Pause to listen, then ask what they noticed. If helpful, ask, “What am I believing about myself or about You in this situation?” When a lie or sin pattern becomes clear, guide them through [Freedom Prayer](/viri/en/freedom-prayer), giving them time to respond in their own words:",
       "bullets": [
-       "Recognize: Identify the lie.",
-       "Repent: Ask God to forgive you for believing the lie and living according to it. Tell Him you want to change, and reject the lie in the name of Jesus. Repentance includes both confession and a commitment to turn away from the lie.",
-       "Receive: Thank God for His forgiveness and receive it.",
-       "Rebuke: Renounce the lie and any agreement you have made with it, and resist the enemy in Jesus' name. When we believe lies, we give the enemy influence in our lives that must be rejected.",
-       "Replace: Ask God to replace the lie with His truth. Listen to the Holy Spirit for His answer. Give thanks for God's truth and declare it over your life.",
-       "For other issues that arise, use the guidance below. Help the person respond to what becomes clear without forcing every struggle into the same pattern."
-      ]
+       "**Recognize:** Identify the lie.",
+       "**Repent:** Ask God to forgive you for believing the lie and living according to it. Tell Him you want to change, and reject the lie in the name of Jesus. Repentance includes both confession and a commitment to turn away from the lie.",
+       "**Receive:** Thank God for His forgiveness and receive it.",
+       "**Rebuke:** Renounce the lie and any agreement you have made with it, and resist the enemy in Jesus' name. When we believe lies, we give the enemy influence in our lives that must be rejected.",
+       "**Replace:** Ask God to replace the lie with His truth. Listen to the Holy Spirit for His answer. Give thanks for God's truth and declare it over your life."
+      ],
+      "topic_intro": "For other issues that arise, use the guidance below. Help the person respond to what becomes clear without forcing every struggle into the same pattern."
      },
      {
       "h": "Check",
@@ -173,41 +203,71 @@
     ]
    },
    {
-    "type": "list",
-    "items": [
-     "Help the person respond appropriately to what becomes clear. Where repentance is needed, help them name what they are turning from and how they will turn toward God. Where there is pain, make room to grieve and receive His comfort. Encourage a personal response of faith—receiving His forgiveness, trusting His character, believing His truth, or taking a concrete step of obedience.",
-     {
-      "t": "**Unforgiveness:** Help the person name the hurt and what was lost, damaged, or taken. Give room to acknowledge grief and anger. When ready, invite them to forgive and entrust the person and the debt to God, releasing personal revenge. Ask Jesus for comfort, wisdom, and healthy boundaries (Matthew 18:21–35; Ephesians 4:31–32).",
-      "sub": [
-       "Forgiveness does not call evil good, remove appropriate consequences, automatically restore trust, or require immediate reconciliation."
-      ]
-     },
-     "**Sin:** Help the person name the sin honestly, confess it to God, and choose to turn from it (1 John 1:9). Help them receive the forgiveness Jesus has already purchased rather than remain under condemnation (Romans 8:1). Ask the Holy Spirit for strength to walk differently. Identify a practical step where appropriate, such as confession to another person, restitution, removing access to temptation, or beginning a new pattern of obedience.",
-     "**Lies:** Help the person identify the belief beneath the struggle—such as “I am alone,” “I am worthless,” “God cannot be trusted,” or “I will never change.” Use Freedom Prayer above to help them reject the lie, receive God’s truth, and put it into practice. Test any impressions against Scripture (John 8:31–32, 44).",
-     "**Idolatry:** Help the person notice anything they rely on instead of God for security, control, approval, worth, comfort, escape, or hope. Invite them to confess and surrender it to Jesus. Consider what habits or choices sustain that dependence, and what it would mean to trust God in that area. Ask the Holy Spirit to reorder their desires and reveal a practical step of obedience (Matthew 6:24, 33).",
-     "**Inner Vows:** Help the person recognize any inner promise through which they have tried to secure their own protection or control, such as “I will never trust anyone again” or “I must always stay in control.” When one becomes clear, acknowledge the pain or fear behind it. Help them renounce the vow, surrender that area to Jesus, and ask Him for truth and a new response of trust and obedience. Distinguish such vows from wise boundaries that protect against further harm.",
-     {
-      "t": "**Wounds:** Help the person bring the pain itself to Jesus. Give time to express grief and receive His truth, comfort, and care (Psalm 147:3). If connected issues such as unforgiveness, a lie, a vow, or sinful responses become clear, address them with the person’s permission.",
-      "sub": [
-       "There is no need to revisit a particular memory for healing to occur. Do not suggest details, treat impressions as proof of past events, or tell the person what Jesus was doing or saying in a past event."
-      ]
-     },
-     {
-      "t": "**Spiritual Oppression:** Where spiritual oppression is a concern, help the person submit to Jesus and address any clearly recognized sin, occult involvement, or agreements with darkness through repentance, forgiveness, renunciation, and truth. Resist the enemy in Jesus’ name and ask the Holy Spirit to fill and strengthen the person with His presence, truth, and peace (James 4:7; Ephesians 6:10–18).",
-      "sub": [
-       "Do not assume every struggle is demonic or treat distress, unwanted thoughts, or physical symptoms as proof of spiritual oppression. Do not become preoccupied with identifying spirits. In unusually intense or complex situations, involve mature, trusted help."
-      ]
-     }
-    ],
-    "heading_html": "Common Issues to Address",
-    "lead": "The following are common areas that may arise during prayer, not a checklist to work through. Begin with what is clear and help the person respond to Jesus one issue at a time."
-   },
-   {
     "type": "notes",
     "label": "Notes",
     "items": [
      "Being wounded or experiencing an unwanted thought is not itself a sin. Distinguish what needs comfort and truth from sinful agreements or responses the person recognizes and chooses to confess.",
      "Recognize when more help is needed. Transformational Prayer is one way of caring for people. Where abuse, serious trauma, risk of self-harm, or other complex needs are involved, prioritize safety, widen the circle of support, and involve appropriate professional care."
+    ]
+   },
+   {
+    "type": "topics",
+    "heading_html": "Common Issues to Address",
+    "lead": "The following are common areas that may arise during prayer, not a checklist to work through. Begin with what is clear and help the person respond to Jesus one issue at a time.",
+    "response": "Help the person respond appropriately to what becomes clear. Where repentance is needed, help them name what they are turning from and how they will turn toward God. Where there is pain, make room to grieve and receive His comfort. Encourage a personal response of faith—receiving His forgiveness, trusting His character, believing His truth, or taking a concrete step of obedience.",
+    "items": [
+     {
+      "id": "unforgiveness",
+      "title": "Unforgiveness",
+      "paragraphs": [
+       "Help the person name the hurt and what was lost, damaged, or taken. Give room to acknowledge grief and anger. When ready, invite them to forgive and entrust the person and the debt to God, releasing personal revenge. Ask Jesus for comfort, wisdom, and healthy boundaries (Matthew 18:21–35; Ephesians 4:31–32).",
+       "Forgiveness does not call evil good, remove appropriate consequences, automatically restore trust, or require immediate reconciliation."
+      ]
+     },
+     {
+      "id": "sin",
+      "title": "Sin",
+      "paragraphs": [
+       "Help the person name the sin honestly, confess it to God, and choose to turn from it (1 John 1:9). Help them receive the forgiveness Jesus has already purchased rather than remain under condemnation (Romans 8:1). Ask the Holy Spirit for strength to walk differently. Identify a practical step where appropriate, such as confession to another person, restitution, removing access to temptation, or beginning a new pattern of obedience."
+      ]
+     },
+     {
+      "id": "lies",
+      "title": "Lies",
+      "paragraphs": [
+       "Help the person identify the belief beneath the struggle—such as “I am alone,” “I am worthless,” “God cannot be trusted,” or “I will never change.” Use Freedom Prayer above to help them reject the lie, receive God’s truth, and put it into practice. Test any impressions against Scripture (John 8:31–32, 44)."
+      ]
+     },
+     {
+      "id": "idolatry",
+      "title": "Idolatry",
+      "paragraphs": [
+       "Help the person notice anything they rely on instead of God for security, control, approval, worth, comfort, escape, or hope. Invite them to confess and surrender it to Jesus. Consider what habits or choices sustain that dependence, and what it would mean to trust God in that area. Ask the Holy Spirit to reorder their desires and reveal a practical step of obedience (Matthew 6:24, 33)."
+      ]
+     },
+     {
+      "id": "inner-vows",
+      "title": "Inner Vows",
+      "paragraphs": [
+       "Help the person recognize any inner promise through which they have tried to secure their own protection or control, such as “I will never trust anyone again” or “I must always stay in control.” When one becomes clear, acknowledge the pain or fear behind it. Help them renounce the vow, surrender that area to Jesus, and ask Him for truth and a new response of trust and obedience. Distinguish such vows from wise boundaries that protect against further harm."
+      ]
+     },
+     {
+      "id": "wounds",
+      "title": "Wounds",
+      "paragraphs": [
+       "Help the person bring the pain itself to Jesus. Give time to express grief and receive His truth, comfort, and care (Psalm 147:3). If connected issues such as unforgiveness, a lie, a vow, or sinful responses become clear, address them with the person’s permission.",
+       "There is no need to revisit a particular memory for healing to occur. Do not suggest details, treat impressions as proof of past events, or tell the person what Jesus was doing or saying in a past event."
+      ]
+     },
+     {
+      "id": "spiritual-oppression",
+      "title": "Spiritual Oppression",
+      "paragraphs": [
+       "Where spiritual oppression is a concern, help the person submit to Jesus and address any clearly recognized sin, occult involvement, or agreements with darkness through repentance, forgiveness, renunciation, and truth. Resist the enemy in Jesus’ name and ask the Holy Spirit to fill and strengthen the person with His presence, truth, and peace (James 4:7; Ephesians 6:10–18).",
+       "Do not assume every struggle is demonic or treat distress, unwanted thoughts, or physical symptoms as proof of spiritual oppression. Do not become preoccupied with identifying spirits. In unusually intense or complex situations, involve mature, trusted help."
+      ]
+     }
     ]
    }
   ]

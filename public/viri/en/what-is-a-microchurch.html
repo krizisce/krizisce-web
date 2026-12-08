@@ -24,6 +24,9 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -186,65 +189,20 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
-
-.overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
-.pathway{display:block;width:100%;height:auto}
-.pathway text{font-family:var(--display);font-weight:700;letter-spacing:.04em;pointer-events:none}
-.pathway .m{fill:var(--navy);transition:fill .25s}.pathway .mt{fill:var(--ivory);font-size:19px}.pathway .mt.long{font-size:15px;letter-spacing:.02em}
-.pathway .seg:hover .m,.pathway .seg:focus-visible .m{fill:var(--mid)}
-.pathway .ring path{fill:var(--paper);stroke:var(--mid);stroke-width:2;transition:fill .25s}
-.pathway .ring text{fill:var(--mid);font-size:17px}
-.pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
-.pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
-.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.overview-section,.challenge-group{scroll-margin-top:16px}
-.overview-section+ .overview-section,.challenge-group+.challenge-group{padding-top:8px}
-.overview-nav{display:flex;flex-wrap:wrap;gap:8px}
-.overview-nav a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
-.overview-nav a:hover,.overview-nav a:focus-visible{border-color:var(--navy)}
-.overview-tools{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px}
-.challenge{margin:0 0 8px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);scroll-margin-top:18px}
-.challenge summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;font-weight:600;cursor:pointer;min-height:48px;list-style:none}
-.challenge summary::-webkit-details-marker{display:none}
-.challenge summary::after{content:"";flex:none;width:9px;height:9px;border:solid var(--navy);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
-.challenge[open] summary::after{transform:rotate(225deg)}
-.challenge[open]{border-color:var(--mid)}
-.challenge-preview{padding:16px 18px 20px;border-top:1px solid var(--rule)}
-.challenge-preview h3{margin-bottom:8px;font-size:19px}
-.challenge-preview p{max-width:65ch}
-.challenge-resource{display:block;margin-top:12px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--ivory);text-decoration:none}
-.challenge-resource:hover,.challenge-resource:focus-visible{border-color:var(--navy)}
-.challenge-resource span{display:block;color:var(--ink-soft);font-size:15px}
-@media (prefers-reduced-motion:no-preference){
- .challenge[open] .challenge-preview{animation:challenge-in .24s ease-out both}
- @keyframes challenge-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.intro .pullquote{
+  max-inline-size:52rem;
+  margin:clamp(20px,3vw,34px) auto;
+  padding:clamp(18px,3vw,32px) clamp(18px,4vw,48px);
+  border-radius:var(--r);
+  background:var(--paper);
+  text-align:center;
 }
-@media(prefers-reduced-motion:reduce){.challenge summary::after,.pathway path{transition:none}}
-.reflection-prompts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.reflection-prompt{border:1px solid var(--rule);border-radius:var(--r);padding:18px;background:var(--paper)}
-.reflection-prompt h3{font-size:22px;line-height:1.2}
-.reflection-prompt p{margin-block:8px 12px}
-.reflection-lines{height:5.25rem;background:repeating-linear-gradient(to bottom,transparent 0 calc(1.75rem - 1px),var(--rule) calc(1.75rem - 1px) 1.75rem)}
-@media print{
- .overview-nav{display:none}
- .reflection-prompt{break-inside:avoid}
- .reflection-lines{background:none;border-block-end:1px solid #999}
- .reflection-lines::before{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
- .reflection-lines::after{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
+.intro .pullquote p{
+  max-width:none;
+  font:italic 400 clamp(22px,2.4vw,30px)/1.3 var(--serif);
+  text-wrap:pretty;
 }
-.handbook-section{padding-block:clamp(28px,4vw,48px)}
-.handbook-section .wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,4vw,48px)}
-.handbook-copy{max-width:70ch}
-.handbook-copy h2{font-size:clamp(28px,3.8vw,42px);line-height:1.13;color:var(--navy)}
-.handbook-copy>h3{font-size:clamp(19px,2.4vw,25px);line-height:1.25;color:var(--navy)}
-.handbook-copy > * + *{margin-block:14px 0}
-.handbook-copy>h3:not(:first-child){margin-top:24px}
-.handbook-copy :is(ul,ol){padding-inline-start:1.35em}
-.handbook-copy>:is(ul,ol) li + li{margin-top:6px}
-.handbook-copy li::marker{color:var(--orange)}
-.handbook-copy a{text-underline-offset:4px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+@media print{.intro .pullquote{break-inside:avoid}}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -295,42 +253,14 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <div class="wrap"><nav class="overview-nav" aria-label="On this page"><a href="#spiritual-family">Spiritual Family and microchurch</a><a href="#worship-community-mission">Worship, community, and mission</a><a href="#signs-of-growth">Growing as a Spiritual Family</a><a href="#related">Related tools</a></nav></div>
-<section class="handbook-section" id="spiritual-family-section" aria-labelledby="spiritual-family"><div class="wrap"><div class="handbook-copy"><h2 id="spiritual-family" tabindex="-1" data-key="b1.1-h">Spiritual Family and microchurch</h2>
-<p data-key="b1.1.1">As a Discovery Group matures, those who surrender to Jesus may begin committing to life together as a Spiritual Family.</p>
-<p data-key="b1.1.2">A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus&#x27; mission within a network of relationships. It may grow within an existing church or intentionally live as a microchurch.</p>
-<p data-key="b1.1.3">A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.</p>
-<p data-key="b1.1.4">This shared responsibility distinguishes a microchurch, whatever its size, location, or meeting style. Its members recognize that together they belong to Jesus and to one another.</p>
-<p data-key="b1.1.5">Spiritual Families often emerge through disciple-making as the gospel takes root in relational networks—which the New Testament calls oikos. Rather than pulling people out of their existing relationships, we want to see disciples formed and Spiritual Families emerge where God has already placed them. Microchurches may therefore be very local, within a neighborhood, or very connected within a relational space such as a workplace, affinity, or oikos.</p>
-<p data-key="b1.1.6">At the same time, no microchurch is meant to function as an independent church. Each belongs to the wider Body of Christ and, within our network, remains connected through shared relationships, mission, and leadership. Because of this, recognized Deacons and Elders serve Spiritual Families across the network rather than being assigned to every individual microchurch.</p>
-<p data-key="b1.1.7">A microchurch is the people—a Spiritual Family—not the place or the meeting. Its gatherings and rhythms help the family practice its shared identity and mission.</p>
-<p data-key="b1.1.8">This identity and mission cannot be lived out through a single weekly meeting. Like any healthy family, everyday shared life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, encouraging, and walking through hard seasons side by side. As a healthy Spiritual Family joyfully lives this way together, its shared life and relationships may draw others from outside the group, opening new opportunities for the gospel.</p></div></div></section>
-<section class="handbook-section" id="worship-community-mission-section" aria-labelledby="worship-community-mission"><div class="wrap"><div class="handbook-copy"><h2 id="worship-community-mission" tabindex="-1" data-key="b1.2-h">Worship, community, and mission</h2>
-<p data-key="b1.2.1">For a microchurch to remain healthy, its shared life needs to be shaped by the same DNA that forms us as followers of Jesus. In church-family life, this DNA is expressed through worship, community, and mission:</p>
-<ul><li data-key="b1.2.2.1"><b>Divine Truth — Worship:</b> We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience. As a Spiritual Family, we express this through lives of worship as we gather around His Word, pray, listen, and obey.</li><li data-key="b1.2.2.2"><b>Nurturing Relationships — Community:</b> We live in relationships marked by joyful belonging and sacrificial community. As a Spiritual Family, through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture—loving, bearing burdens, teaching, encouraging, forgiving, and caring for one another in practical ways—and equip one another to love and serve well.</li><li data-key="b1.2.2.3"><b>Apostolic Mission — Mission:</b> We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. As a Spiritual Family, in our oikos, affinity, neighborhood, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we make disciples and help people experience His Kingdom.</li></ul>
-<p data-key="b1.2.3">These three elements—worship, community, and mission—are the irreducible core of church-family life, shaping how a microchurch lives together.</p>
-<p data-key="b1.2.4">To help Spiritual Families live this core with intention, the 2–2–2 Rhythm provides a simple, ordinary, and flexible monthly trellis for shared worship, connection with the wider body, and outward mission. It gives structure to the life the family is already sharing and helps these priorities remain present even in the midst of busy, scattered lives.</p>
-<ul><li><a href="/viri/en/222-rhythm">2–2–2 Rhythm</a></li></ul></div></div></section>
-<section class="handbook-section" id="signs-of-growth-section" aria-labelledby="signs-of-growth"><div class="wrap"><div class="handbook-copy"><h2 id="signs-of-growth" tabindex="-1" data-key="b1.3-h">Growing as a Spiritual Family</h2>
-<p data-key="b1.3.1">This movement corresponds to Jesus&#x27; call to become &quot;fishers of men.&quot; As new followers of Jesus grow, Spiritual Parents nurture them toward maturity, helping them worship, live in community, and stay on mission together.</p>
-<p data-key="b1.3.2">Spiritual Parents help the family grow in worship, community, and mission. They invest personally through conversation, prayer, care, encouragement, correction, and modeling. They help the family listen to Jesus through His Word, prayer, and the Holy Spirit and respond in obedience. They practice the &quot;one another&quot; life, meet practical needs, and help all members live as Disciple-Makers in their own oikos. Use Foundations of Faith, The One Another Life, or Disciple-Making Lifestyle as needed.</p>
-<p data-key="b1.3.3">If a Spiritual Family lives as a microchurch, it practices the 2–2–2 Rhythm as our baseline for worship, connection with the wider body, and outward mission. Spiritual Parents share leadership early, use MAWL to develop others, and keep the family outward-focused and ready to multiply.</p>
-<p data-key="b1.3.4">Local Team Leaders help Spiritual Parents build healthy rhythms, care for people, develop emerging leaders, and keep disciple-making central. Encourage shared ownership rather than dependence on one leader, and help address challenges in the family&#x27;s relationships, mission, or health. As new Discovery Groups and Spiritual Families begin, help Spiritual Parents recognize and prepare new leaders. Multiplication is not a split, but a sending: new Spiritual Parents are released into new relational networks while staying connected through prayer, coaching, care, and shared mission.</p>
-<h3 data-key="b1.3.5">Signs of growth</h3>
-<ul><li data-key="b1.3.6.1">Followers of Jesus committed to Him, one another, and shared mission.</li><li data-key="b1.3.6.2">Gathering consistently around God&#x27;s Word and prayer, listening to Jesus together, caring for one another, and responding with obedience.</li><li data-key="b1.3.6.3">Growing in joyful belonging as they practice love, generosity, confession, forgiveness, encouragement, and personal care in everyday life.</li><li data-key="b1.3.6.4">Shared ownership rather than dependence on one leader.</li><li data-key="b1.3.6.5">Members continuing to live as Disciple-Makers in their own oikos.</li><li data-key="b1.3.6.6">New Discovery Groups and Spiritual Families beginning to emerge.</li></ul>
-<p data-key="b1.3.7">A helpful way to affirm this stage is:</p>
-<p data-key="b1.3.8">I see you growing as a Spiritual Family that worships Jesus, loves one another, and lives together on mission.</p>
-<h3 data-key="b1.3.9">Next Step</h3>
-<p data-key="b1.3.10">Spiritual Families multiply as new Discovery Groups and Spiritual Families emerge from them. As leaders stay connected, they become Local Teams—connected groups of multiplying leaders serving new groups, families, and relational networks.</p>
-<p data-key="b1.3.11">Spiritual Parents may then begin serving as Local Team Leaders, helping emerging leaders stay supported as the harvest expands. These leaders gather for prayer, coaching, care, encouragement, and shared mission.</p>
-<p data-key="b1.3.12">Local Team Leaders continue the same disciple-making life—abiding, sowing, helping people take root, nurturing Spiritual Families, and multiplying the harvest—while helping other leaders do the same.</p></div></div></section>
-<section class="handbook-section" id="related-section" aria-labelledby="related"><div class="wrap"><div class="handbook-copy"><h2 id="related" tabindex="-1" data-key="b1.4-h">Related tools</h2>
-<ul><li><a href="/viri/en/family-table">Family Table</a></li><li><a href="/viri/en/222-rhythm">2–2–2 Rhythm</a></li><li><a href="/viri/en/becoming-and-multiplying-microchurches">Becoming and Multiplying Microchurches</a></li><li><a href="/viri/en/microchurch-practices">Microchurch Practices</a></li></ul></div></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">As a Discovery Group matures, those who surrender to Jesus may begin committing to life together as a Spiritual Family.</p><p data-key="b1.2">A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus&#x27; mission within a network of relationships. It may grow within an existing church or intentionally live as a microchurch.</p><blockquote class="pullquote"><p data-key="b1.3">A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.</p></blockquote><p data-key="b1.4">This shared responsibility distinguishes a microchurch, whatever its size, location, or meeting style. Its members recognize that together they belong to Jesus and to one another.</p><p data-key="b1.5">Spiritual Families often emerge through disciple-making as the gospel takes root in relational networks—which the New Testament calls oikos. Rather than pulling people out of their existing relationships, we want to see disciples formed and Spiritual Families emerge where God has already placed them. Microchurches may therefore be very local, within a neighborhood, or very connected within a relational space such as a workplace, affinity, or oikos.</p><p data-key="b1.6"><b>At the same time, no microchurch is meant to function as an independent church.</b> Each belongs to the wider Body of Christ and, within our network, remains connected through shared relationships, mission, and leadership. Because of this, recognized Deacons and Elders serve Spiritual Families across the network rather than being assigned to every individual microchurch.</p><p data-key="b1.7"><b>A microchurch is the people—a Spiritual Family—not the place or the meeting.</b> Its gatherings and rhythms help the family practice its shared identity and mission.</p><p data-key="b1.8"><b>This identity and mission cannot be lived out through a single weekly meeting.</b> Like any healthy family, everyday shared life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, encouraging, and walking through hard seasons side by side. As a healthy Spiritual Family joyfully lives this way together, its shared life and relationships may draw others from outside the group, opening new opportunities for the gospel.</p></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b2-h">Worship, community, and mission</h2><p data-key="b2-p">For a microchurch to remain healthy, its shared life needs to be shaped by the same <b>DNA</b> that forms us as followers of Jesus. In church-family life, this <b>DNA</b> is expressed through worship, community, and mission:</p></div><ul class="truths"><li><b data-key="b2.1-h">Divine Truth — Worship</b><span data-key="b2.1">We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience. As a Spiritual Family, we express this through lives of worship as we gather around His Word, pray, listen, and obey.</span></li><li><b data-key="b2.2-h">Nurturing Relationships — Community</b><span data-key="b2.2">We live in relationships marked by joyful belonging and sacrificial community. As a Spiritual Family, through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture—loving, bearing burdens, teaching, encouraging, forgiving, and caring for one another in practical ways—and equip one another to love and serve well.</span></li><li><b data-key="b2.3-h">Apostolic Mission — Mission</b><span data-key="b2.3">We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. As a Spiritual Family, in our oikos, affinity, neighborhood, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we make disciples and help people experience His Kingdom.</span></li></ul><p class="list-closing" data-key="b2-closing-1"><b>These three elements—worship, community, and mission—are the irreducible core of church-family life, shaping how a microchurch lives together.</b></p><p class="list-closing" data-key="b2-closing-2">To help Spiritual Families live this core with intention, the <a href="/viri/en/222-rhythm"><b>2–2–2 Rhythm</b></a> provides a simple, ordinary, and flexible monthly trellis for shared worship, connection with the wider body, and outward mission. It gives structure to the life the family is already sharing and helps these priorities remain present even in the midst of busy, scattered lives.</p></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/microchurch-practices"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Microchurch Practices</span><span class="tool-desc">Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity.</span></a></li><li><a class="tool-card" href="/viri/en/222-rhythm"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>2–2–2 Rhythm</span><span class="tool-desc">A monthly rhythm of two times for worship, two connections with the wider body, and two acts of mission.</span></a></li><li><a class="tool-card" href="/viri/en/becoming-and-multiplying-microchurches"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Becoming and Multiplying Microchurches</span><span class="tool-desc">Use Acts 2 to discern how to become a microchurch, develop leaders, and send them into new Spiritual Families.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/microchurch-practices"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Microchurch Practices</span><span class="tool-desc">Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity.</span></a></li><li><a class="tool-card" href="/viri/en/222-rhythm"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>2–2–2 Rhythm</span><span class="tool-desc">A monthly rhythm of two times for worship, two connections with the wider body, and two acts of mission.</span></a></li><li><a class="tool-card" href="/viri/en/becoming-a-microchurch"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Becoming a Microchurch</span><span class="tool-desc">Use Acts 2 to discern how your Spiritual Family can begin living as a microchurch.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>

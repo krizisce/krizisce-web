@@ -24,9 +24,8 @@
  "molitev-preobrazbe": ["molitev-za-svobodo", "molitev-poslusanja", "druzinska-miza"],
  "svetopisemski-sklopi": ["odkrivanje-svetega-pisma", "dbs-zaznamek", "druzinska-miza"],
  "druzinska-miza": ["prakse-mikrocerkve", "ritem-222", "pesmarica"],
- "kaj-je-mikrocerkev": ["prakse-mikrocerkve", "ritem-222", "nastajanje-in-mnozenje-mikrocerkva"],
+ "kaj-je-mikrocerkev": ["prakse-mikrocerkve", "ritem-222", "kako-postati-mikrocerkev"],
  "ritem-222": ["druzinska-miza", "mestna-cerkev", "molitveni-sprehod"],
- "nastajanje-in-mnozenje-mikrocerkva": ["kaj-je-mikrocerkev", "pot-voditeljstva", "mentorski-coaching"],
  "prakse-mikrocerkve": ["druzinska-miza", "ritem-222", "pesmarica"],
  "pesmarica": ["druzinska-miza", "prakse-mikrocerkve", "skupni-cas-molitve"],
  "pet-sluzb": ["zdrave-ekipe", "pot-voditeljstva", "mestna-cerkev"],
@@ -37,6 +36,8 @@
  "kolegialni-coaching": ["mentorski-coaching", "pocitek-in-obnova", "zdrave-ekipe"],
  "skupni-cas-molitve": ["srecanja", "duhovniska-molitev", "pesmarica"],
  "srecanja": ["skupni-cas-molitve", "zdrave-ekipe", "mestna-cerkev"],
- "spremljanje-gibanja": ["pot-delanja-ucencev", "nastajanje-in-mnozenje-mikrocerkva", "mentorski-coaching"],
- "zaveza-partnerstva": ["kdo-smo", "mestna-cerkev", "zdrave-ekipe"]
+ "spremljanje-gibanja": ["pot-delanja-ucencev", "mnozenje-mikrocerkva", "mentorski-coaching"],
+ "zaveza-partnerstva": ["kdo-smo", "mestna-cerkev", "zdrave-ekipe"],
+ "kako-postati-mikrocerkev": ["kaj-je-mikrocerkev", "prakse-mikrocerkve", "mnozenje-mikrocerkva"],
+ "mnozenje-mikrocerkva": ["kako-postati-mikrocerkev", "pot-voditeljstva", "mentorski-coaching"]
 }
