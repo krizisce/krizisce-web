@@ -400,7 +400,9 @@ def b_reflection_form(b, k):
 
 def b_handbook(b, k, lang):
     groups = b["sections"]
-    content = [overview_nav(groups, b["nav_label"])]
+    content = []
+    if nav_label := b.get("nav_label"):
+        content.append(overview_nav(groups, nav_label))
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
