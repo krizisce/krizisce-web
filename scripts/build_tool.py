@@ -82,7 +82,8 @@ def head(b, key):
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
-    return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
+    anchor = f' id="{esc(b["section_id"])}"' if b.get("section_id") else ""
+    return '<section%s%s><div class="wrap">%s</div></section>' % (anchor, ' class="%s"' % c if c else "", inner)
 
 def li_html(item, key, marker=""):
     if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
@@ -255,16 +256,35 @@ def b_questions(b, k):
     if b.get("next"):
         nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
+def region_directory(config):
+    regions = json.loads((ROOT / "content" / "tracking-regions.json").read_text(encoding="utf-8"))
+    rows = []
+    for region in regions:
+        names = "".join(f'<li>{esc(name)}</li>' for name in region["places"])
+        districts = f'<small>{esc(config["districts_label"])}</small>' if region.get("districts") else ""
+        rows.append(f'<div class="region-row"><dt><span lang="sl">{esc(region["name"])}</span>{districts}</dt>'
+                    f'<dd><ul lang="sl" role="list">{names}</ul></dd></div>')
+    return (f'<details class="region-directory"><summary>{esc(config["label"])}'
+            '<span class="region-toggle" aria-hidden="true">+</span></summary>'
+            f'<dl>{"".join(rows)}</dl></details>')
+
 def b_callout(b, k):
     link, instruction = b.get("link"), b.get("instruction")
     if link or instruction or b.get("action"):
         classes = "next-action next-reflection" if instruction else "next-action"
+        body = lead_paragraphs(b.get("paragraphs") or b["text"], k)
+        if directory := b.get("region_directory"):
+            paragraphs = b["paragraphs"]
+            after = directory["after_paragraph"]
+            body = (lead_paragraphs(paragraphs[:after], k) + region_directory(directory)
+                    + "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>'
+                              for i, p in enumerate(paragraphs[after:], after + 1)))
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
         heading = f'<h2 data-key="{k}-h">{esc(b["label"])}</h2>' if b.get("label") else ""
         return section(b, f'<div class="{classes}"><div class="head">'
-                       f'{heading}<p data-key="{k}">{rich(b["text"])}</p>'
+                       f'{heading}{body}'
                        f'{followup}</div>{button}</div>', "next-section")
     if paragraphs := b.get("paragraphs"):
         body = "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>' for i, p in enumerate(paragraphs, 1))
@@ -659,6 +679,8 @@ def build(tool, lang):
         css += (ROOT / "scripts/arrow-colors.css").read_text(encoding="utf-8")
     if any(b.get("stacked_titles") or b.get("questions_heading") for b in c["blocks"]):
         css += (ROOT / "scripts/gatherings.css").read_text(encoding="utf-8")
+    if any(b.get("region_directory") for b in c["blocks"]):
+        css += (ROOT / "scripts/region-directory.css").read_text(encoding="utf-8")
     if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     if any(b.get("count_summary") for b in c["blocks"]):
