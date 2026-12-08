@@ -238,8 +238,9 @@ def b_callout(b, k):
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
+        heading = f'<h2 data-key="{k}-h">{esc(b["label"])}</h2>' if b.get("label") else ""
         return section(b, f'<div class="{classes}"><div class="head">'
-                       f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
+                       f'{heading}<p data-key="{k}">{rich(b["text"])}</p>'
                        f'{followup}</div>{button}</div>', "next-section")
     if paragraphs := b.get("paragraphs"):
         body = "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>' for i, p in enumerate(paragraphs, 1))
