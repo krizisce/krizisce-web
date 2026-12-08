@@ -111,6 +111,11 @@ def b_steps(b, k):
     for i, s in enumerate(b["items"], 1):
         body = ""
         if s.get("t"): body += '<p data-key="%s.%d">%s</p>' % (k, i, rich(s["t"]))
+        if paragraphs := s.get("paragraphs"):
+            body += "<div>" + "".join(
+                f'<p data-key="{k}.{i}p{j}">{rich(paragraph)}</p>'
+                for j, paragraph in enumerate(paragraphs, 1)
+            ) + "</div>"
         if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
@@ -118,10 +123,14 @@ def b_steps(b, k):
     return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out), "process-section")
 def b_list(b, k):
     arrows = b.get("arrows")
-    attrs = 'class="arrow-list" role="list"' if arrows else 'class="blist"'
+    attrs = ' class="blist"'
+    if arrows:
+        attrs = ' class="arrow-list" role="list"'
+    elif b.get("bullets"):
+        attrs = ""
     items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
     closing = f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
-    return section(b, head(b, k) + f'<ul {attrs}>{items}</ul>' + closing)
+    return section(b, head(b, k) + f'<ul{attrs}>{items}</ul>' + closing)
 def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
