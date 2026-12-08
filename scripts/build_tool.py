@@ -44,7 +44,7 @@ MYFRIENDS_TRAINING = {
 
 def rich(t):  # **bold** and links to resource paths; everything else escaped
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+)\)", r'<a href="\2">\1</a>', bold)
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?)\)", r'<a href="\2">\1</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -86,7 +86,17 @@ def section(b, inner, cls=""):
 def li_html(item, key, marker=""):
     if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
     sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
-    return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+    nested = f"<ul>{sub}</ul>" if sub else ""
+    if dialogue := item.get("dialogue"):
+        leader = esc(dialogue["leader"])
+        people = esc(dialogue["people"])
+        pairs = "".join(
+            f'<li><div class="dialogue-pair"><p><b>{leader}:</b> {rich(prompt)}</p>'
+            f'<p><b>{people}:</b> {rich(response)}</p></div></li>'
+            for prompt, response in dialogue["pairs"]
+        )
+        nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
+    return f'<li data-key="{key}">{marker}{rich(item["t"])}{nested}</li>'
 
 def b_text(b, k):
     paragraphs = []
@@ -167,7 +177,7 @@ def scripture_practice_rows(group, key, columns):
     rows = []
     for i, item in enumerate(group["items"], 1):
         practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
-        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{esc(item["t"])}</th>'
+        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{rich(item["t"])}</th>'
                     f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
     return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
@@ -468,7 +478,11 @@ def b_handbook(b, k, lang):
     groups = b["sections"]
     content = []
     if nav_label := b.get("nav_label"):
+        if intro := b.get("nav_intro"):
+            content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
         content.append(overview_nav(groups, nav_label))
+        if b.get("nav_divider"):
+            content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
@@ -485,7 +499,8 @@ def b_handbook(b, k, lang):
             if isinstance(entry, str):
                 parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
             elif "heading" in entry:
-                parts.append(f'<h3 data-key="{item_key}">{esc(entry["heading"])}</h3>')
+                subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
+                parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
             elif "links" in entry:
                 links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
                 parts.append(f'<ul>{links}</ul>')
@@ -493,7 +508,12 @@ def b_handbook(b, k, lang):
                 tag = "ol" if "steps" in entry else "ul"
                 items = entry["steps"] if tag == "ol" else entry["items"]
                 parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
-        content.append(f'<section class="handbook-section" id="{anchor}-section" aria-labelledby="{anchor}">'
+        classes = "handbook-section"
+        if b.get("banded"):
+            classes += " handbook-band"
+            if group_index % 2 == 0:
+                classes += " paper"
+        content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        '<div class="wrap"><div class="handbook-copy">' + "\n".join(parts)
                        + '</div></div></section>')
     return "\n".join(content)
@@ -599,6 +619,8 @@ def build(tool, lang):
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
+    if any(b["type"] == "handbook" and b.get("banded") for b in c["blocks"]):
+        css += (ROOT / "scripts/handbook-bands.css").read_text(encoding="utf-8")
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
@@ -646,12 +668,13 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
+    has_divider = related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
     has_group_map = "group_map" in block_types
-    brand_script = '<script src="/assets/brand.js" defer></script>\n' if related_divider or has_group_map else ""
+    brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
-""".lstrip() if related_divider else ""
+""".lstrip() if has_divider else ""
     map_assets = """
 <link rel="stylesheet" href="/assets/municipality-map.css">
 <script src="/assets/groups.js" defer></script>
