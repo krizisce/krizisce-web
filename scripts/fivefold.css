@@ -6,8 +6,7 @@
 .voice-arrows .voice:nth-child(2){--voice-accent:var(--blue)}
 .voice-arrows .voice:nth-child(3){--voice-accent:var(--mid)}
 .voice-arrows .voice:nth-child(4){--voice-accent:var(--orange)}
-/* Darken ochre enough to read as a heading against ivory. */
-.voice-arrows .voice:nth-child(5){--voice-accent:color-mix(in srgb,var(--ochre) 72%,var(--navy))}
+.voice-arrows .voice:nth-child(5){--voice-accent:var(--ochre)}
 .voice-arrows .voice>h3,.voice-arrows .voice>.kz-s{color:var(--voice-accent,var(--navy))}
 .voice-arrows .voice>.kz-s{grid-row:span 2;width:11px;margin-top:.7em;transform:rotate(90deg)}
 .process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
