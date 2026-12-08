@@ -6,6 +6,7 @@ Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
 import sys, json, re, html, pathlib, subprocess
+from xml.etree import ElementTree
 from dbs_lead import render as render_dbs_lead
 from resource_cards import TOOLS_BY_SLUG, tool_cards
 
@@ -354,7 +355,20 @@ def b_prayer_wheel(b, k):
     anchor_prefix = "b5"
     wheel = (f'<img class="prayer-wheel" src="{esc(b["artwork"])}" '
              f'alt="{esc(b["heading_html"])}" width="1000" height="1000">')
-    figure = f'<figure class="prayer-wheel-figure">{wheel}</figure>'
+    svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+    # The first layer groups the wedges by color. Read them clockwise from the start arrow.
+    wedges = svg.find("svg:g", ns).findall("./svg:g//svg:path", ns)
+    clockwise = (0, 8, 4, 2, 6, 10, 1, 9, 5, 3, 7, 11)
+    if len(wedges) != len(clockwise) or len(b["items"]) != len(clockwise):
+        raise ValueError(f'Expected 12 Prayer Wheel wedges and steps for {b["artwork"]}')
+    links = []
+    for i, index in enumerate(clockwise, 1):
+        label = f'{i}. {b["items"][i - 1]["h"]}'
+        path = esc(wedges[index].attrib["d"])
+        links.append(f'<a href="#{anchor_prefix}-step-{i}" tabindex="0" aria-label="{esc(label)}"><path d="{path}"/></a>')
+    controls = f'<svg class="prayer-wheel-links" viewBox="{esc(svg.attrib["viewBox"])}">{"".join(links)}</svg>'
+    figure = f'<figure class="prayer-wheel-figure">{wheel}{controls}</figure>'
     return b_steps(b, k, before_steps=figure, anchor_prefix=anchor_prefix)
 
 
