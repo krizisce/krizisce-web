@@ -194,7 +194,8 @@
         "t": "Pot",
         "ref": "Janez 14,1–14"
        }
-      ]
+      ],
+      "id": "life-principles"
      },
      {
       "h": "Od Geneze do Jezusa",
@@ -287,7 +288,8 @@
         "t": "Nikodem",
         "ref": "Janez 3,1–21"
        }
-      ]
+      ],
+      "id": "genesis-to-jesus"
      }
     ],
     "tips_title": "Nasveti za pogovor:",
@@ -498,7 +500,8 @@
         "t": "The Way",
         "ref": "John 14:1–14"
        }
-      ]
+      ],
+      "id": "life-principles"
      },
      {
       "h": "Genesis to Jesus",
@@ -591,7 +594,8 @@
         "t": "Nicodemus",
         "ref": "John 3:1–21"
        }
-      ]
+      ],
+      "id": "genesis-to-jesus"
      }
     ],
     "tips_title": "Conversation Tips:",

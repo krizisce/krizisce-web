@@ -119,7 +119,8 @@
        "Kaj nosiš v sebi, kar bi rad/-a prinesel/-la pred Boga?",
        "Bi kdo želel molitev za kaj konkretnega?",
        "Ali nam Bog med molitvijo ali slavljenjem prikliče v misli koga, ki naj ga spodbudimo, mu služimo ali zanj molimo?"
-      ]
+      ],
+      "resource": "[Pesmarica](/viri/pesmarica)"
      },
      {
       "id": "nurture",
@@ -127,7 +128,7 @@
       "paragraphs": [
        "Srečanje za negovanje pomaga ljudem srečati Boga v njegovi besedi. Preberite kratek, dostopen odlomek in uporabite nekaj preprostih vprašanj, da ljudem pomagate odkriti, kaj govori, in se osebno odzvati."
       ],
-      "scripture": "Življenjska načela",
+      "scripture": "[Življenjska načela](/viri/svetopisemski-sklopi#life-principles)",
       "questions": [
        "Kaj nas ta odlomek uči o Bogu?",
        "Kaj nas uči o ljudeh?",
@@ -266,7 +267,8 @@
        "What are you carrying that you would like to bring before God?",
        "Would anyone like prayer for something specific?",
        "As we pray or worship, is God bringing someone to mind whom we should encourage, serve, or pray for?"
-      ]
+      ],
+      "resource": "[Hymnal](/viri/en/hymnal)"
      },
      {
       "id": "nurture",
@@ -274,7 +276,7 @@
       "paragraphs": [
        "A Nurture Gathering helps people encounter God through His Word. Read a short, accessible passage and use a few simple questions to help people discover what it says and respond for themselves."
       ],
-      "scripture": "Life Principles",
+      "scripture": "[Life Principles](/viri/en/scripture-sets#life-principles)",
       "questions": [
        "What does this passage teach us about God?",
        "What does it teach us about people?",

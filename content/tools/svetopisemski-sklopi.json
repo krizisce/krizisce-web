@@ -383,6 +383,16 @@
       "id": "acts-2-scripture-set",
       "title": "Življenje cerkvene družine v Apostolskih delih 2",
       "source_tool": "kako-postati-mikrocerkev"
+     },
+     {
+      "id": "life-principles",
+      "title": "Življenjska načela",
+      "passages_from": "odkrivanje-svetega-pisma"
+     },
+     {
+      "id": "genesis-to-jesus",
+      "title": "Od Geneze do Jezusa",
+      "passages_from": "odkrivanje-svetega-pisma"
      }
     ]
    }
@@ -767,6 +777,16 @@
       "id": "acts-2-scripture-set",
       "title": "Acts 2 Church-Family Life",
       "source_tool": "kako-postati-mikrocerkev"
+     },
+     {
+      "id": "life-principles",
+      "title": "Life Principles",
+      "passages_from": "odkrivanje-svetega-pisma"
+     },
+     {
+      "id": "genesis-to-jesus",
+      "title": "Genesis to Jesus",
+      "passages_from": "odkrivanje-svetega-pisma"
      }
     ]
    }

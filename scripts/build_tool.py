@@ -191,6 +191,8 @@ def b_topics(b, k):
         if scripture := topic.get("scripture"):
             paragraphs += (f'<h4>{esc(b["scripture_heading"])}</h4>'
                            f'<p data-key="{k}.{i}-scripture">{rich(scripture)}</p>')
+        if resource := topic.get("resource"):
+            paragraphs += f'<h4 data-key="{k}.{i}-resource">{rich(resource)}</h4>'
         if questions := topic.get("questions"):
             items = "".join(li_html(question, f"{k}.{i}-q{j}", KZ) for j, question in enumerate(questions, 1))
             paragraphs += f'<h4>{esc(b["questions_heading"])}</h4><ul class="arrow-list" role="list">{items}</ul>'
@@ -198,6 +200,11 @@ def b_topics(b, k):
                       f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
     response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>' if b.get("response") else ""
     return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
+def scripture_group_rows(items, key):
+    rows = "".join('<li><em style="font-style:normal" data-key="%s.%d">%s</em><span>%s</span></li>'
+                   % (key, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(items, 1))
+    return f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul>'
+
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
@@ -207,9 +214,8 @@ def group_cards(b, k):
             gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
                       + scripture_practice_rows(g, key, columns) + '</div>')
             continue
-        rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
         gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
-                  f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul></div>')
+                  + scripture_group_rows(g["items"], f"{k}.{gi}") + '</div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
@@ -502,6 +508,12 @@ def b_handbook(b, k, lang):
             if scripture_set.get("lead"):
                 parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
             parts.append(group_cards(scripture_set, f"{key}-set"))
+        if source_tool := group.get("passages_from"):
+            source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
+            passages = next(passage for block in source[lang]["blocks"] if block["type"] == "dbs"
+                            for passage in block["passages"] if passage.get("id") == group["id"])
+            rows = scripture_group_rows(passages["items"], f"{key}-set")
+            parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
         for index, entry in enumerate(group.get("content", []), 1):
             item_key = f"{key}.{index}"
             if isinstance(entry, str):
