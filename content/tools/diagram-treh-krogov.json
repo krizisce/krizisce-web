@@ -18,47 +18,62 @@
   "attribution": "Prirejeno po NoPlaceLeft",
   "blocks": [
    {
-    "type": "text",
-    "paragraphs": [
-     "Ko hodite z drugimi in jim pomagate doživeti Jezusa, se povezati z njim ter skozi Sveto pismo odkriti, kdo je, lahko pridejo do točke, ko evangelij razumejo, vendar potrebujejo pomoč, da celotno sporočilo povežejo in se odločijo, kako se bodo odzvali. Takrat je lahko Diagram treh krogov kratek način za povzetek Božje zgodbe, pojasnilo njenega pomena za njihovo življenje in povabilo, naj se spreobrnejo in verujejo, tako da se predajo Jezusu."
-    ]
-   },
-   {
     "type": "three_circles",
     "title": "Diagram treh krogov",
     "description": "Puščice vodijo od Božjega načrta prek greha v zlomljenost, od tam k Jezusu ter nazaj k življenju po Božjem načrtu.",
     "design": "Božji načrt",
     "brokenness": "Zlomljenost",
     "jesus": "Jezus",
-    "replay": "Predvajaj prikaz znova"
+    "replay": "Predvajaj prikaz znova",
+    "image": {
+     "src": "/assets/three-circles-diagram.svg",
+     "width": 289,
+     "height": 225
+    },
+    "intro": "Ko hodite z drugimi in jim pomagate doživeti Jezusa, se povezati z njim ter skozi Sveto pismo odkriti, kdo je, lahko pridejo do točke, ko evangelij razumejo, vendar potrebujejo pomoč, da celotno sporočilo povežejo in se odločijo, kako se bodo odzvali. Takrat je lahko Diagram treh krogov kratek način za povzetek Božje zgodbe, pojasnilo njenega pomena za njihovo življenje in povabilo, naj se spreobrnejo in verujejo, tako da se predajo Jezusu.",
+    "closing": "To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv.",
+    "video": {
+     "href": "https://youtu.be/5W8ynRMr59k?si=j18QtjLXMkDlkwgl",
+     "label": "Oglejte si prikaz uporabe diagrama treh krogov",
+     "followup": "ali sledite spodnjim korakom."
+    }
    },
    {
-    "type": "text",
-    "paragraphs": [
-     "To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv."
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "Ko rišete Diagram treh krogov, ga lahko pojasnite tako:",
+    "type": "steps",
+    "paper": true,
+    "label": "Ko rišete",
     "items": [
-     "Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.",
-     "Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.",
-     "Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas.",
-     "Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem.",
-     "Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti."
+     {
+      "h": "Božji načrt",
+      "t": "Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil."
+     },
+     {
+      "h": "Greh",
+      "t": "Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt."
+     },
+     {
+      "h": "Zlomljenost",
+      "t": "Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas."
+     },
+     {
+      "h": "Jezus",
+      "t": "Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem."
+     },
+     {
+      "h": "Spreobrnite se in verujte",
+      "t": "Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti."
+     }
     ]
    },
    {
     "type": "list",
-    "heading_html": "Nato lahko postavite vprašanja, kot so:",
+    "heading_html": "Nato lahko vprašate",
     "items": [
      "Kateri krog najbolje predstavlja vaše življenje zdaj?",
      "Kateri krog predstavlja življenje, kakršnega si želite?",
      "Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?",
      "Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?"
     ],
-    "paper": true,
     "arrows": true
    }
   ]
@@ -73,47 +88,62 @@
   "attribution": "Adapted from NoPlaceLeft",
   "blocks": [
    {
-    "type": "text",
-    "paragraphs": [
-     "As you journey with others and help them experience Jesus, connect with Him, and discover who He is through the Bible, they may reach a point where they understand the gospel but need help bringing the whole message together and deciding how they will respond. At that point, the 3 Circles Diagram can be a concise way to summarize God's story, clarify what it means for their lives, and invite them to repent and believe by surrendering to Jesus."
-    ]
-   },
-   {
     "type": "three_circles",
     "title": "3 Circles",
     "description": "Arrows lead from God’s design through sin into brokenness, from brokenness to Jesus, and back toward life according to God’s design.",
     "design": "God’s design",
     "brokenness": "Brokenness",
     "jesus": "Jesus",
-    "replay": "Replay diagram"
+    "replay": "Replay diagram",
+    "image": {
+     "src": "/assets/three-circles-diagram.svg",
+     "width": 289,
+     "height": 225
+    },
+    "intro": "As you journey with others and help them experience Jesus, connect with Him, and discover who He is through the Bible, they may reach a point where they understand the gospel but need help bringing the whole message together and deciding how they will respond. At that point, the 3 Circles Diagram can be a concise way to summarize God's story, clarify what it means for their lives, and invite them to repent and believe by surrendering to Jesus.",
+    "closing": "This is not usually the first step in someone's journey with Jesus, and it does not replace the need for people to experience Him personally and discover the truth of His Word for themselves. Instead, it brings what they have been discovering together into a simple picture and gives them a clear opportunity to respond.",
+    "video": {
+     "href": "https://youtu.be/5W8ynRMr59k?si=j18QtjLXMkDlkwgl",
+     "label": "Watch how to use the 3 Circles Diagram",
+     "followup": "or follow the steps below."
+    }
    },
    {
-    "type": "text",
-    "paragraphs": [
-     "This is not usually the first step in someone's journey with Jesus, and it does not replace the need for people to experience Him personally and discover the truth of His Word for themselves. Instead, it brings what they have been discovering together into a simple picture and gives them a clear opportunity to respond."
-    ]
-   },
-   {
-    "type": "list",
-    "heading_html": "As you draw the 3 Circles Diagram, you can explain it like this:",
+    "type": "steps",
+    "paper": true,
+    "label": "As You Draw",
     "items": [
-     "The Bible tells us that God has a good design for the world and for each of our lives. He cares about every part of life—our families, work, relationships, identity, and purpose. When we live according to His design, we experience His blessing and life as He intended it.",
-     "But all of us have departed from God's design. We choose our own way instead of His way, and the Bible calls this sin. Sin separates us from God and leads to brokenness and, ultimately, death.",
-     "We can see brokenness all around us—war, death, broken relationships, injustice, and pain. We also feel it personally through emptiness, guilt, shame, rejection, regret, loneliness, and fear. In response, people try many ways to escape or fix their brokenness. Some chase success. Some look for meaning in relationships. Some turn to substances or distractions. Some try to earn their way out through religion or good behavior. But no matter what we try on our own, we end up returning to the same cycle of brokenness. The change we need does not come from inside us. It comes through the good news of what Jesus has done for us.",
-     "God loves us and does not want us to remain in sin, brokenness, and pain, so He sent Jesus. Jesus is the Son of God. He lived fully according to God's design and never sinned. He came to restore our relationship with God and to pay the price for our sin. When Jesus died on the cross, He took our sin upon Himself and bore the punishment we deserved. But Jesus did not remain dead. He rose again, proving that God had accepted His sacrifice and opening the way for us to be forgiven and receive new life in Him.",
-     "Jesus calls us to repent and believe. To repent means to turn from our sin and our own way. To believe means to trust Jesus—His death, resurrection, forgiveness, and lordship. When we repent and believe, we are forgiven, made new, restored to relationship with God, and empowered by the Holy Spirit to begin to recover and pursue God's design."
+     {
+      "h": "God’s Design",
+      "t": "The Bible tells us that God has a good design for the world and for each of our lives. He cares about every part of life—our families, work, relationships, identity, and purpose. When we live according to His design, we experience His blessing and life as He intended it."
+     },
+     {
+      "h": "Sin",
+      "t": "But all of us have departed from God's design. We choose our own way instead of His way, and the Bible calls this sin. Sin separates us from God and leads to brokenness and, ultimately, death."
+     },
+     {
+      "h": "Brokenness",
+      "t": "We can see brokenness all around us—war, death, broken relationships, injustice, and pain. We also feel it personally through emptiness, guilt, shame, rejection, regret, loneliness, and fear. In response, people try many ways to escape or fix their brokenness. Some chase success. Some look for meaning in relationships. Some turn to substances or distractions. Some try to earn their way out through religion or good behavior. But no matter what we try on our own, we end up returning to the same cycle of brokenness. The change we need does not come from inside us. It comes through the good news of what Jesus has done for us."
+     },
+     {
+      "h": "Jesus",
+      "t": "God loves us and does not want us to remain in sin, brokenness, and pain, so He sent Jesus. Jesus is the Son of God. He lived fully according to God's design and never sinned. He came to restore our relationship with God and to pay the price for our sin. When Jesus died on the cross, He took our sin upon Himself and bore the punishment we deserved. But Jesus did not remain dead. He rose again, proving that God had accepted His sacrifice and opening the way for us to be forgiven and receive new life in Him."
+     },
+     {
+      "h": "Repent and Believe",
+      "t": "Jesus calls us to repent and believe. To repent means to turn from our sin and our own way. To believe means to trust Jesus—His death, resurrection, forgiveness, and lordship. When we repent and believe, we are forgiven, made new, restored to relationship with God, and empowered by the Holy Spirit to begin to recover and pursue God's design."
+     }
     ]
    },
    {
     "type": "list",
-    "heading_html": "Afterward, you can follow up with questions like:",
+    "heading_html": "Follow-Up Questions",
     "items": [
      "Which circle best represents your life right now?",
      "Which circle would you like your life to reflect?",
      "What is keeping you from repenting and believing in Jesus?",
      "Are you ready to turn from sin, trust Jesus, and surrender to Him as Lord?"
     ],
-    "paper": true,
     "arrows": true
    }
   ]

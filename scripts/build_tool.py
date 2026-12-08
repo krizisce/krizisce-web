@@ -262,6 +262,18 @@ def b_dbs(b, k, lang):
 
 
 def b_three_circles(b, k):
+    if image := b.get("image"):
+        video = b["video"]
+        return section(
+            b,
+            f'<p data-key="{k}-intro">{rich(b["intro"])}</p>'
+            f'<figure><img src="{esc(image["src"])}" alt="{esc(b["description"])}" '
+            f'width="{image["width"]}" height="{image["height"]}"></figure>'
+            f'<p data-key="{k}-closing">{rich(b["closing"])}</p>'
+            f'<p data-key="{k}-video"><a href="{esc(video["href"])}">{esc(video["label"])}</a>'
+            f' {esc(video["followup"])}</p>',
+            "intro circles-static",
+        )
     template = (ROOT / "scripts/three-circles.svg").read_text(encoding="utf-8")
     fields = {name: esc(b[name]) for name in ("title", "description", "design", "brokenness", "jesus")}
     art = template.format(key=k, **fields)
