@@ -210,7 +210,13 @@
       "items": [
        {
         "t": "Znamenja in čudeži",
-        "ref": "Luka 5,17–26"
+        "ref": "Luka 5,17–26",
+        "practice": [
+         {
+          "title": "Molitveni sprehod",
+          "href": "/viri/molitveni-sprehod"
+         }
+        ]
        },
        {
         "t": "Duhovni darovi",
@@ -230,10 +236,6 @@
         "t": "Poslanstvo",
         "ref": "Luka 10,1–11",
         "practice": [
-         {
-          "title": "Molitveni sprehod",
-          "href": "/viri/molitveni-sprehod"
-         },
          {
           "title": "Zemljevid oikos",
           "href": "/viri/zemljevid-oikos"
@@ -452,7 +454,13 @@
       "items": [
        {
         "t": "Signs and Wonders",
-        "ref": "Luke 5:17–26"
+        "ref": "Luke 5:17–26",
+        "practice": [
+         {
+          "title": "Prayer Walking",
+          "href": "/viri/en/prayer-walking"
+         }
+        ]
        },
        {
         "t": "Spiritual Gifts",
@@ -472,10 +480,6 @@
         "t": "Mission",
         "ref": "Luke 10:1–11",
         "practice": [
-         {
-          "title": "Prayer Walking",
-          "href": "/viri/en/prayer-walking"
-         },
          {
           "title": "Oikos Map",
           "href": "/viri/en/oikos-map"
