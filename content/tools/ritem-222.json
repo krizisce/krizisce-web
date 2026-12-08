@@ -14,58 +14,28 @@
   "attribution": "Prirejeno po KC Underground",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "Ritem 2–2–2 je naša osnova za ohranjanje skupnega slavljenja, povezanosti s širšim telesom in poslanstva navzven v življenju mikrocerkve vsak mesec. To ne zahteva šestih ločenih dogodkov. Družinska miza lahko poteka ob obroku, običajno srečanje s prijatelji lahko postane odprta zabava, služenje pa lahko združite z drugim skupnim časom. Mikrocerkve lahko počnejo več, vendar vsako mikrocerkev v naši mreži prosimo, da živi to preprosto osnovo. **Cilj ni opraviti programa, ampak te prioritete ohranjati kot skupen način življenja.**"
+    ]
+   },
+   {
     "type": "handbook",
-    "nav_label": "Na tej strani",
     "sections": [
-     {
-      "id": "monthly-rhythm",
-      "title": "Mesečni ritem mikrocerkve",
-      "content": [
-       "Ritem 2–2–2 je naša osnova za ohranjanje skupnega slavljenja, povezanosti s širšim telesom in poslanstva navzven v življenju mikrocerkve vsak mesec. To ne zahteva šestih ločenih dogodkov. Družinska miza lahko poteka ob obroku, običajno srečanje s prijatelji lahko postane odprta zabava, služenje pa lahko združite z drugim skupnim časom. Mikrocerkve lahko počnejo več, vendar vsako mikrocerkev v naši mreži prosimo, da živi to preprosto osnovo. Cilj ni opraviti programa, ampak te prioritete ohranjati kot skupen način življenja."
-      ]
-     },
      {
       "id": "worship",
       "title": "2 Slavljenje",
       "content": [
-       "Vsaj dvakrat mesečno naj se vaša mikrocerkev zbere za zavesten čas slavljenja, Besede, molitve, skrbi in poslanstva. Ta čas, ki ga imenujemo Družinska miza, temelji na okviru Odkrivanja Svetega pisma. Dodatne sestavine mikrocerkvi pomagajo živeti to, kar vidimo v Apostolskih delih 2 in prvi cerkvi.",
-       "Družinska miza ni le srečanje, ki ga opravimo, ali seznam vprašanj, ki jih obdelamo. Je zavesten del skupnega življenja duhovne družine. Ko se zberete za Družinsko mizo, ustvarite prostor za vsakdanji pogovor, skupne obroke, veselje, iskrenost, ranljivost, spodbudo in molitev. Ti trenutki vam pomagajo rasti kot družina, ki v vsakdanjem življenju skupaj slavi Jezusa.",
-       {
-        "links": [
-         {
-          "title": "Družinska miza",
-          "href": "/viri/druzinska-miza"
-         },
-         {
-          "title": "Odkrivanje Svetega pisma",
-          "href": "/viri/odkrivanje-svetega-pisma"
-         }
-        ]
-       }
+       "Vsaj dvakrat mesečno naj se vaša mikrocerkev zbere za zavesten čas slavljenja, Besede, molitve, skrbi in poslanstva. Ta čas, ki ga imenujemo [Družinska miza](/viri/druzinska-miza), temelji na okviru Odkrivanja Svetega pisma. Dodatne sestavine mikrocerkvi pomagajo živeti to, kar vidimo v Apostolskih delih 2 in prvi cerkvi.",
+       "Družinska miza ni le srečanje, ki ga opravimo, ali seznam vprašanj, ki jih obdelamo. Je zavesten del skupnega življenja duhovne družine. Ko se zberete za Družinsko mizo, ustvarite prostor za vsakdanji pogovor, skupne obroke, veselje, iskrenost, ranljivost, spodbudo in molitev. Ti trenutki vam pomagajo rasti kot družina, ki v vsakdanjem življenju skupaj slavi Jezusa."
       ]
      },
      {
       "id": "wider-community",
       "title": "2 Širša skupnost",
       "content": [
-       "Vsaj dvakrat mesečno naj se vsaka mikrocerkev poveže s širšim Kristusovim telesom v mreži. Te povezave nas spominjajo, da smo del nečesa večjega od dogajanja v svoji soseski, skupnosti ljudi s skupnimi interesi, občini ali mreži odnosov. To lahko vključuje Mestno cerkev, skupne obroke z drugimi duhovnimi družinami ter, kadar so na voljo, Skupni čas molitve ali Srečanja.",
-       "Te širše povezave krepijo enotnost, preprečujejo izolacijo, omogočajo praznovanje Božjega dela in vsako mikrocerkev ohranjajo usklajeno s širšo vizijo množenja učencev in duhovnih družin po vsej Sloveniji. Nekatere, na primer Srečanja, ustvarjajo tudi lahko dostopne priložnosti za vključitev duhovno radovednih ljudi.",
-       {
-        "links": [
-         {
-          "title": "Mestna cerkev",
-          "href": "/viri/mestna-cerkev"
-         },
-         {
-          "title": "Skupni čas molitve",
-          "href": "/viri/skupni-cas-molitve"
-         },
-         {
-          "title": "Srečanja",
-          "href": "/viri/srecanja"
-         }
-        ]
-       }
+       "Vsaj dvakrat mesečno naj se vsaka mikrocerkev poveže s širšim Kristusovim telesom v mreži. Te povezave nas spominjajo, da smo del nečesa večjega od dogajanja v svoji soseski, skupnosti ljudi s skupnimi interesi, občini ali mreži odnosov. To lahko vključuje [Mestno cerkev](/viri/mestna-cerkev), skupne obroke z drugimi duhovnimi družinami ter, kadar so na voljo, [Skupni čas molitve](/viri/skupni-cas-molitve) ali [Srečanja](/viri/srecanja).",
+       "Te širše povezave krepijo enotnost, preprečujejo izolacijo, omogočajo praznovanje Božjega dela in vsako mikrocerkev ohranjajo usklajeno s širšo vizijo množenja učencev in duhovnih družin po vsej Sloveniji. Nekatere, na primer Srečanja, ustvarjajo tudi lahko dostopne priložnosti za vključitev duhovno radovednih ljudi."
       ]
      },
      {
@@ -85,20 +55,8 @@
       "id": "shared-life",
       "title": "Skupno življenje in poslanstvo",
       "content": [
-       "Ritem 2–2–2 pomaga oblikovati naše skupno življenje, vendar cilj ni sam ritem. Vsak del ima svoj glavni poudarek, toda v vseh naj bo prisoten celoten DNK. Duhovna resnica, Negovalni odnosi in Kraljevsko poslanstvo naj oblikujejo vsakdanje skupno življenje, ne le načrtovanih srečanj.",
-       "Poleg tega naj člani mikrocerkve še naprej živijo kot učenci, ki delajo učence, v svojem oikosu in skupnostih s skupnimi interesi. Še naprej sejejo semena Božjega kraljestva, zbirajo duhovno odprte ljudi okoli Božje besede v novih skupinah odkrivanja in drugim pomagajo enako živeti v njihovem oikosu. Zdrava mikrocerkev se ne ustavi pri sebi. Ko nastajajo novi učenci in se začenjajo nove skupine odkrivanja, lahko nastajajo nove duhovne družine in se množijo v novih mrežah odnosov.",
-       {
-        "links": [
-         {
-          "title": "Kaj je mikrocerkev?",
-          "href": "/viri/kaj-je-mikrocerkev"
-         },
-         {
-          "title": "Množenje mikrocerkva",
-          "href": "/viri/mnozenje-mikrocerkva"
-         }
-        ]
-       }
+       "**Ritem 2–2–2 pomaga oblikovati naše skupno življenje, vendar cilj ni sam ritem.** Vsak del ima svoj glavni poudarek, toda v vseh naj bo prisoten celoten DNK. Duhovna resnica, Negovalni odnosi in Kraljevsko poslanstvo naj oblikujejo vsakdanje skupno življenje, ne le načrtovanih srečanj.",
+       "Poleg tega naj člani mikrocerkve še naprej živijo kot učenci, ki delajo učence, v svojem oikosu in skupnostih s skupnimi interesi. Še naprej sejejo semena Božjega kraljestva, zbirajo duhovno odprte ljudi okoli Božje besede v novih skupinah odkrivanja in drugim pomagajo enako živeti v njihovem oikosu. **Zdrava mikrocerkev se ne ustavi pri sebi.** Ko nastajajo novi učenci in se začenjajo nove skupine odkrivanja, lahko nastajajo nove duhovne družine in se množijo v novih mrežah odnosov."
       ]
      }
     ]
@@ -115,58 +73,28 @@
   "attribution": "Adapted from KC Underground",
   "blocks": [
    {
+    "type": "text",
+    "paragraphs": [
+     "The 2–2–2 Rhythm is our baseline for keeping shared worship, connection with the wider body, and outward mission present in the life of a microchurch each month. These do not need to be six separate events. A Family Table may happen over a meal, a normal gathering with friends can become an open party, or serving can happen alongside another time together. Microchurches may do more, but we ask every microchurch in our network to practice this simple baseline. **The goal is not to complete a program, but to keep these priorities present as a shared way of life.**"
+    ]
+   },
+   {
     "type": "handbook",
-    "nav_label": "On this page",
     "sections": [
-     {
-      "id": "monthly-rhythm",
-      "title": "A monthly rhythm for microchurches",
-      "content": [
-       "The 2–2–2 Rhythm is our baseline for keeping shared worship, connection with the wider body, and outward mission present in the life of a microchurch each month. These do not need to be six separate events. A Family Table may happen over a meal, a normal gathering with friends can become an open party, or serving can happen alongside another time together. Microchurches may do more, but we ask every microchurch in our network to practice this simple baseline. The goal is not to complete a program, but to keep these priorities present as a shared way of life."
-      ]
-     },
      {
       "id": "worship",
       "title": "2 Worship",
       "content": [
-       "At least twice a month, your microchurch should come together for an intentional time of worship, Word, prayer, care, and mission. This time—called Family Table—is based on the Discovery Bible Study (DBS) framework, with additional elements that help the microchurch embody the life we see in Acts 2 and the early church.",
-       "Family Table is not just a meeting to complete or a set of questions to get through. It is an intentional part of shared life as a Spiritual Family. When you come together for Family Table, make space for ordinary conversation, shared meals, joy, honesty, vulnerability, encouragement, and prayer. These times help you grow as a family that worships Jesus together in everyday life.",
-       {
-        "links": [
-         {
-          "title": "Family Table",
-          "href": "/viri/en/family-table"
-         },
-         {
-          "title": "Discovery Bible Study",
-          "href": "/viri/en/discovery-bible-study"
-         }
-        ]
-       }
+       "At least twice a month, your microchurch should come together for an intentional time of worship, Word, prayer, care, and mission. This time—called [Family Table](/viri/en/family-table)—is based on the Discovery Bible Study (DBS) framework, with additional elements that help the microchurch embody the life we see in Acts 2 and the early church.",
+       "Family Table is not just a meeting to complete or a set of questions to get through. It is an intentional part of shared life as a Spiritual Family. When you come together for Family Table, make space for ordinary conversation, shared meals, joy, honesty, vulnerability, encouragement, and prayer. These times help you grow as a family that worships Jesus together in everyday life."
       ]
      },
      {
       "id": "wider-community",
       "title": "2 Wider Community",
       "content": [
-       "At least twice a month, each microchurch should connect with the wider body of Christ across the network. These connections remind us that we are part of something larger than what is happening in our own neighborhood, affinity, občina, or relational network. This can include City Church, shared meals with other Spiritual Families, and, when available, Prayer Times or Gatherings.",
-       "These wider connections help strengthen unity, prevent isolation, celebrate what God is doing, and keep each microchurch aligned with the larger vision of seeing disciples and Spiritual Families multiply across Slovenia. Some, such as Gatherings, may also create low-barrier entry points for spiritually curious people.",
-       {
-        "links": [
-         {
-          "title": "City Church",
-          "href": "/viri/en/city-church"
-         },
-         {
-          "title": "Prayer Times",
-          "href": "/viri/en/prayer-times"
-         },
-         {
-          "title": "Gatherings",
-          "href": "/viri/en/gatherings"
-         }
-        ]
-       }
+       "At least twice a month, each microchurch should connect with the wider body of Christ across the network. These connections remind us that we are part of something larger than what is happening in our own neighborhood, affinity, občina, or relational network. This can include [City Church](/viri/en/city-church), shared meals with other Spiritual Families, and, when available, [Prayer Times](/viri/en/prayer-times) or [Gatherings](/viri/en/gatherings).",
+       "These wider connections help strengthen unity, prevent isolation, celebrate what God is doing, and keep each microchurch aligned with the larger vision of seeing disciples and Spiritual Families multiply across Slovenia. Some, such as Gatherings, may also create low-barrier entry points for spiritually curious people."
       ]
      },
      {
@@ -186,20 +114,8 @@
       "id": "shared-life",
       "title": "Shared life and mission",
       "content": [
-       "The 2–2–2 Rhythm helps structure our shared life, but the goal is not the rhythm itself. Each part has a primary emphasis, but our full DNA should be present throughout. Divine Truth, Nurturing Relationships, and Apostolic Mission should shape everyday life together—not only planned gatherings.",
-       "In addition, members of the microchurch should continue living as Disciple-Makers within their own oikos and affinities. They keep sowing seeds of the Kingdom, gathering spiritually open people around God's Word in new Discovery Groups, and helping others do the same in their own oikos. A healthy microchurch does not stop with itself. As new disciples are formed and new Discovery Groups begin, new Spiritual Families can emerge and multiply into new relational networks.",
-       {
-        "links": [
-         {
-          "title": "What is a Microchurch?",
-          "href": "/viri/en/what-is-a-microchurch"
-         },
-         {
-          "title": "Multiplying Microchurches",
-          "href": "/viri/en/multiplying-microchurches"
-         }
-        ]
-       }
+       "**The 2–2–2 Rhythm helps structure our shared life, but the goal is not the rhythm itself.** Each part has a primary emphasis, but our full DNA should be present throughout. Divine Truth, Nurturing Relationships, and Apostolic Mission should shape everyday life together—not only planned gatherings.",
+       "In addition, members of the microchurch should continue living as Disciple-Makers within their own oikos and affinities. They keep sowing seeds of the Kingdom, gathering spiritually open people around God's Word in new Discovery Groups, and helping others do the same in their own oikos. **A healthy microchurch does not stop with itself.** As new disciples are formed and new Discovery Groups begin, new Spiritual Families can emerge and multiply into new relational networks."
       ]
      }
     ]
