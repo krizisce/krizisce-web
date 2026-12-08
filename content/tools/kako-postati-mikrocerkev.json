@@ -44,7 +44,13 @@
        "Radodarnost (v. 45)",
        "Poslanstvo (v. 47)",
        "Znamenja in čudeži (v. 43)"
-      ]
+      ],
+      "bullet_image": {
+       "src": "/assets/acts-2-church-circle.svg",
+       "alt": "Ročno narisan krog s preprostimi simboli za trinajst značilnosti življenja cerkvene družine iz Apostolskih del 2.",
+       "width": 560,
+       "height": 560
+      }
      },
      {
       "h": "Narišite, kaj že živite",
@@ -72,11 +78,12 @@
     "type": "groups",
     "id": "acts-2-scripture-set",
     "single_set": true,
-    "label": "Svetopisemski sklop",
+    "label": "Začetni svetopisemski sklop",
     "heading_html": "Življenje cerkvene družine v Apostolskih delih 2",
     "lead": [
-     "Ta svetopisemski sklop pomaga novim ali zorečim duhovnim družinam utrditi življenje cerkvene družine, ki ga vidimo v Apostolskih delih 2. Vsaka tema vključuje ključni odlomek in po potrebi tudi dodatno praktično orodje, ki skupini pomaga preprosto in na ponovljiv način živeti v skladu s svetopisemsko resničnostjo.",
-     "Novim duhovnim družinam priporočamo, da po dejavnosti iz Apostolskih del 2,36–47 začnejo s tem sklopom. Cilj je oblikovati skupen jezik in zdrave ritme duhovne družine, ki jo oblikuje Sveto pismo in se zanaša na Duha. Te odlomke uporabite pri [Družinski mizi](/viri/druzinska-miza)."
+     "Ta svetopisemski sklop pomaga novim ali zorečim duhovnim družinam utrditi življenje cerkvene družine, ki ga vidimo v Apostolskih delih 2.",
+     "Novim duhovnim družinam priporočamo, da po dejavnosti iz Apostolskih del 2,36–47 začnejo s tem sklopom. Cilj je oblikovati skupen jezik in zdrave ritme duhovne družine, ki jo oblikuje Sveto pismo in se zanaša na Duha. Te odlomke uporabite pri [Družinski mizi](/viri/druzinska-miza).",
+     "Pri nekaterih odlomkih najdete povezave do orodij, ki jih lahko preizkusite skupaj in z njimi rastete kot cerkvena družina."
     ],
     "practice_columns": [
      "Tema",
@@ -236,15 +243,6 @@
       ]
      }
     ]
-   },
-   {
-    "type": "callout",
-    "label": "Prakse mikrocerkve",
-    "text": "Uporabite pregled praks mikrocerkve, ko se odločate za naslednji korak.",
-    "link": {
-     "href": "/viri/prakse-mikrocerkve",
-     "label": "Prakse mikrocerkve"
-    }
    }
   ]
  },
@@ -288,7 +286,13 @@
        "Generosity (v. 45)",
        "Mission (v. 47)",
        "Signs and wonders (v. 43)"
-      ]
+      ],
+      "bullet_image": {
+       "src": "/assets/acts-2-church-circle.svg",
+       "alt": "A hand-drawn circle with simple symbols for the thirteen features of church-family life in Acts 2.",
+       "width": 560,
+       "height": 560
+      }
      },
      {
       "h": "Draw What Is Already Present",
@@ -316,11 +320,12 @@
     "type": "groups",
     "id": "acts-2-scripture-set",
     "single_set": true,
-    "label": "Scripture Set",
+    "label": "Starting Scripture set",
     "heading_html": "Acts 2 Church-Family Life",
     "lead": [
-     "This Scripture set helps new or maturing Spiritual Families become established in the church-family life we see in Acts 2. Each theme includes a key passage and, when helpful, an optional practice tool that can help the group live out that biblical reality in a simple, reproducible way.",
-     "We recommend that new Spiritual Families begin with this set after completing the Acts 2:36–47 activity. The goal is to establish shared language and healthy rhythms as a Spiritual Family—shaped by Scripture and dependent on the Spirit. Use these passages in your [Family Table](/viri/en/family-table) times."
+     "This Scripture set helps new or maturing Spiritual Families become established in the church-family life we see in Acts 2.",
+     "We recommend that new Spiritual Families begin with this set after completing the Acts 2:36–47 activity. The goal is to establish shared language and healthy rhythms as a Spiritual Family—shaped by Scripture and dependent on the Spirit. Use these passages in your [Family Table](/viri/en/family-table) times.",
+     "Some passages link to tools you can practice together as you grow into church-family life."
     ],
     "practice_columns": [
      "Theme",
@@ -480,15 +485,6 @@
       ]
      }
     ]
-   },
-   {
-    "type": "callout",
-    "label": "Microchurch Practices",
-    "text": "Use the Microchurch Practices guide as you choose a next step together.",
-    "link": {
-     "href": "/viri/en/microchurch-practices",
-     "label": "Microchurch Practices"
-    }
    }
   ]
  }

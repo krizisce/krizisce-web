@@ -121,7 +121,13 @@ def b_steps(b, k):
                 f'<p data-key="{k}.{i}p{j}">{rich(paragraph)}</p>'
                 for j, paragraph in enumerate(paragraphs, 1)
             ) + "</div>"
-        if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
+        if s.get("bullets"):
+            bullets = "<ul>%s</ul>" % "".join(li_html(x, f"{k}.{i}.{j}") for j, x in enumerate(s["bullets"], 1))
+            if image := s.get("bullet_image"):
+                bullets = (f'<div class="step-bullet-illustration">{bullets}'
+                           f'<img src="{esc(image["src"])}" alt="{esc(image["alt"])}" '
+                           f'width="{image["width"]}" height="{image["height"]}" loading="lazy"></div>')
+            body += bullets
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
@@ -146,7 +152,7 @@ def scripture_practice_rows(group, key, columns):
         practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
         rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{esc(item["t"])}</th>'
                     f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
-    return (f'<table class="scripture-practice" aria-labelledby="{key}-heading">'
+    return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
 def group_cards(b, k):
     gs = []
@@ -552,6 +558,8 @@ def build(tool, lang):
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
+    if any(item.get("bullet_image") for b in c["blocks"] if b["type"] == "steps" for item in b["items"]):
+        css += (ROOT / "scripts/step-illustration.css").read_text(encoding="utf-8")
     if "hymnal" in block_types:
         css += (ROOT / "scripts/hymnal.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")
