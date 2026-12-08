@@ -21,27 +21,51 @@
     "paragraphs": [
      "Verjamemo, da si Bog želi, da vsak človek v Sloveniji spozna Očetovo ljubezen, se po Jezusu spravi z njim, hodi v moči Svetega Duha in raste kot učenec v skupnosti njegovega ljudstva. Jezus s svojo smrtjo in vstajenjem odpira pot v to življenje. Pošilja svojo Cerkev delat učence iz vseh narodov in jih učit izpolnjevati vse, kar je zapovedal.",
      "Naša vizija je, da bi vsak človek v Sloveniji poznal nekoga, ki resnično sledi Jezusu, in imel vedno znova priložnost, da se sreča z dobro novico in se nanjo odzove.",
-     "Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.",
+     "**Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.**",
      "Ko se ljudje spravijo z Bogom in se skupaj učijo živeti na Jezusov način, verjamemo, da bo evangelij obrodil viden sad tam, kjer živijo: v obnovljenih odnosih, praktični skrbi, radodarnosti, miru in upanju."
     ]
    },
    {
     "type": "municipalities",
-    "title": "Zemljevid Slovenije z mejami vseh 212 občin",
-    "credit": "Zemljevid: geoBoundaries (CC BY 4.0)."
+    "title": "Zemljevid Slovenije z mejami vseh 212 občin in poudarjenimi mejami regij",
+    "src": "/viri/images/slovenia-regions.svg",
+    "width": 542,
+    "height": 354
    },
    {
-    "type": "list",
+    "type": "text",
+    "heading_html": "Prepoznajte svojo vizijo",
+    "paragraphs": [
+     "Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Prepoznati moramo, kje Jezus deluje in kako nas vabi, da se mu pridružimo."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "Postopek",
+    "lead": "Vzemite si čas za molitev, poslušanje in razmislek:",
     "items": [
-     "**Ljudje in kraji:** Koga vam je Bog položil na srce? Pomislite na svoj oikos, sosesko, delovno mesto, ljudi s skupnimi interesi ali občino.",
-     "**Sad kraljestva:** Katere spremembe želite videti, ko ti ljudje spoznavajo Jezusa in se učijo hoditi za njim? Kako bi izgledalo, če bi njegova ljubezen in kraljestvo tam postala vidna?",
-     "**Božje delovanje:** Kje že opažate duhovno odprtost, poglabljanje odnosov ali priložnosti za služenje?",
-     "**Vaš prispevek:** Kako bi Bog lahko uporabil vaše darove, izkušnje in odnose? V kakšno vlogo vas morda vabi?",
-     "**Množenje:** Kako lahko poskrbite, da se vam bodo drugi lahko pridružili pri tem, kar delate, ali da bodo to lahko počeli tudi sami?"
-    ],
-    "heading_html": "Kaj si želite, da bi Bog <em>storil?</em>",
-    "lead": "Naša skupna vizija dobiva obliko, ko se običajni ljudje odzivajo na Jezusa med ljudmi in v krajih, ki jim jih je zaupal. Prepoznati moramo, kje Jezus deluje in kako nas vabi, da se mu pridružimo. Vzemite si čas za molitev, poslušanje in razmislek:",
-    "arrows": true
+     {
+      "h": "Ljudje in kraji",
+      "t": "Koga vam je Bog položil na srce? Pomislite na svoj oikos, sosesko, delovno mesto, ljudi s skupnimi interesi ali občino."
+     },
+     {
+      "h": "Sad kraljestva",
+      "t": "Katere spremembe želite videti, ko ti ljudje spoznavajo Jezusa in se učijo hoditi za njim? Kako bi izgledalo, če bi njegova ljubezen in kraljestvo tam postala vidna?"
+     },
+     {
+      "h": "Božje delovanje",
+      "t": "Kje že opažate duhovno odprtost, poglabljanje odnosov ali priložnosti za služenje?"
+     },
+     {
+      "h": "Vaš prispevek",
+      "t": "Kako bi Bog lahko uporabil vaše darove, izkušnje in odnose? V kakšno vlogo vas morda vabi?"
+     },
+     {
+      "h": "Množenje",
+      "t": "Kako lahko poskrbite, da se vam bodo drugi lahko pridružili pri tem, kar delate, ali da bodo to lahko počeli tudi sami?"
+     }
+    ]
    },
    {
     "type": "callout",
@@ -51,8 +75,8 @@
    },
    {
     "type": "text",
+    "heading_html": "Vaš prvi korak",
     "paragraphs": [
-     "**Naredite naslednji zvesti korak**",
      "Svojo nastajajočo vizijo delite z Jezusovim sledilcem, ki mu zaupate, in skupaj molite zanjo. S kom bi lahko začeli hoditi skupaj in kateri praktičen korak bi lahko naredili ta teden? Zapišite izjavo »Jaz bom …«.",
      "Preden začnete, vam ni treba videti celotne slike. Svojo vizijo še naprej prinašajte pred Boga, jo preverjajte v luči Svetega pisma in jo izpopolnjujte, ko se učite skozi poslušnost."
     ]
@@ -72,27 +96,51 @@
     "paragraphs": [
      "We believe God's heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life, and sends His Church to make disciples of all nations, teaching them to obey everything He commanded.",
      "Our vision is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.",
-     "We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God's Word.",
+     "**We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God's Word.**",
      "As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through restored relationships, practical care, generosity, peace, and hope."
     ]
    },
    {
     "type": "municipalities",
-    "title": "Map of Slovenia showing the boundaries of all 212 municipalities",
-    "credit": "Map: geoBoundaries (CC BY 4.0)."
+    "title": "Map of Slovenia showing all 212 municipalities, with thicker lines marking regions",
+    "src": "/viri/images/slovenia-regions.svg",
+    "width": 542,
+    "height": 354
    },
    {
-    "type": "list",
+    "type": "text",
+    "heading_html": "Discerning Your Vision",
+    "paragraphs": [
+     "Our shared vision takes shape as ordinary people respond to Jesus among the people and places He has entrusted to them. We need to recognize where He is at work and how He is inviting us to join Him."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "The Process",
+    "lead": "Take time to pray, listen, and consider:",
     "items": [
-     "**People and places:** Who has God placed on your heart? Consider your oikos, neighborhood, workplace, affinity, or municipality.",
-     "**Kingdom fruit:** What do you long to see change as these people encounter Jesus and learn to follow Him? What would it look like for His love and Kingdom to become visible there?",
-     "**God's work:** Where do you already see spiritual openness, relationships deepening, or opportunities to serve?",
-     "**Your contribution:** How might God use your gifts, experiences, and relationships? What part might He be inviting you to play?",
-     "**Multiplication:** How can you ensure the work you do is done in a way that others can join you or do it themselves?"
-    ],
-    "heading_html": "What Do You Long to See God <em>Do?</em>",
-    "lead": "Our shared vision takes shape as ordinary people respond to Jesus among the people and places He has entrusted to them. We need to recognize where He is at work and how He is inviting us to join Him. Take time to pray, listen, and consider:",
-    "arrows": true
+     {
+      "h": "People and places",
+      "t": "Who has God placed on your heart? Consider your oikos, neighborhood, workplace, affinity, or municipality."
+     },
+     {
+      "h": "Kingdom fruit",
+      "t": "What do you long to see change as these people encounter Jesus and learn to follow Him? What would it look like for His love and Kingdom to become visible there?"
+     },
+     {
+      "h": "God's work",
+      "t": "Where do you already see spiritual openness, relationships deepening, or opportunities to serve?"
+     },
+     {
+      "h": "Your contribution",
+      "t": "How might God use your gifts, experiences, and relationships? What part might He be inviting you to play?"
+     },
+     {
+      "h": "Multiplication",
+      "t": "How can you ensure the work you do is done in a way that others can join you or do it themselves?"
+     }
+    ]
    },
    {
     "type": "callout",
@@ -102,8 +150,8 @@
    },
    {
     "type": "text",
+    "heading_html": "Your First Step",
     "paragraphs": [
-     "**Take a Faithful Next Step**",
      "Share your emerging vision with a trusted follower of Jesus and pray about it together. Who could you begin walking with, and what is one practical step you could take this week? Write an \"I will...\" statement.",
      "You do not need to see the whole picture before beginning. Keep bringing your vision before God, weighing it against Scripture, and refining it as you learn through obedience."
     ]

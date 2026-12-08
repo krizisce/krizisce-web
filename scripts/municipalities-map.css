@@ -1,0 +1,4 @@
+.intro:has(+.municipalities-map){padding-block-end:clamp(16px,2.4vw,36px)}
+.municipalities-map{padding-block-start:0}
+.municipalities-map figure{max-width:760px;margin:0 auto}
+.municipalities-map img{display:block;width:100%;height:auto}
