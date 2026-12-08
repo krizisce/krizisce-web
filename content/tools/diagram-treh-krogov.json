@@ -41,7 +41,8 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "Ko rišete",
+    "label": "Postopek",
+    "lead": "Ko rišete Diagram treh krogov, ga lahko pojasnite tako:",
     "items": [
      {
       "h": "Božji načrt",
@@ -111,7 +112,8 @@
    {
     "type": "steps",
     "paper": true,
-    "label": "As You Draw",
+    "label": "The Process",
+    "lead": "As you draw the 3 Circles Diagram, you can explain it like this:",
     "items": [
      {
       "h": "God’s Design",
