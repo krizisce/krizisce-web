@@ -10,6 +10,12 @@
 .circles-route{stroke:#255b82}
 .circles-replay[hidden]{display:none}
 .circles-replay{margin:4px 0 0 8px}
+.circles-static figure{max-width:360px;margin:12px auto}
+.circles-static img{width:100%;height:auto;display:block}
+.circles-static + .process-section + section .head h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+@media screen and (min-width:881px){
+  .circles-static figure{max-width:540px}
+}
 .circles-figure.is-playing .circles-route{stroke-dasharray:1;animation:draw-circles-route .5s ease-out both}
 .circles-figure.is-playing .circles-node{animation:reveal-circles-node .3s ease-out both}
 .circles-figure.is-playing .circles-sin{animation-delay:.15s}
@@ -24,7 +30,7 @@
   .circles-replay{display:none}
 }
 @media print{
-  .circles-figure{break-inside:avoid}
+  .circles-figure,.circles-static figure{break-inside:avoid}
   .circles-replay{display:none}
   .circles-figure.is-playing .circles-route,.circles-figure.is-playing .circles-node{animation:none}
 }

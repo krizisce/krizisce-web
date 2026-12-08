@@ -198,6 +198,12 @@ footer a{text-underline-offset:3px}
 .circles-route{stroke:#255b82}
 .circles-replay[hidden]{display:none}
 .circles-replay{margin:4px 0 0 8px}
+.circles-static figure{max-width:360px;margin:12px auto}
+.circles-static img{width:100%;height:auto;display:block}
+.circles-static + .process-section + section .head h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2}
+@media screen and (min-width:881px){
+  .circles-static figure{max-width:540px}
+}
 .circles-figure.is-playing .circles-route{stroke-dasharray:1;animation:draw-circles-route .5s ease-out both}
 .circles-figure.is-playing .circles-node{animation:reveal-circles-node .3s ease-out both}
 .circles-figure.is-playing .circles-sin{animation-delay:.15s}
@@ -212,7 +218,7 @@ footer a{text-underline-offset:3px}
   .circles-replay{display:none}
 }
 @media print{
-  .circles-figure{break-inside:avoid}
+  .circles-figure,.circles-static figure{break-inside:avoid}
   .circles-replay{display:none}
   .circles-figure.is-playing .circles-route,.circles-figure.is-playing .circles-node{animation:none}
 }
@@ -267,40 +273,9 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section class="intro"><div class="wrap"><p data-key="b1.1">Ko hodite z drugimi in jim pomagate doživeti Jezusa, se povezati z njim ter skozi Sveto pismo odkriti, kdo je, lahko pridejo do točke, ko evangelij razumejo, vendar potrebujejo pomoč, da celotno sporočilo povežejo in se odločijo, kako se bodo odzvali. Takrat je lahko Diagram treh krogov kratek način za povzetek Božje zgodbe, pojasnilo njenega pomena za njihovo življenje in povabilo, naj se spreobrnejo in verujejo, tako da se predajo Jezusu.</p></div></section>
-  <section><div class="wrap"><figure class="circles-figure"><svg class="circles-art" viewBox="0 0 640 495" role="img" aria-labelledby="b2-title b2-description">
-  <title id="b2-title">Diagram treh krogov</title>
-  <desc id="b2-description">Puščice vodijo od Božjega načrta prek greha v zlomljenost, od tam k Jezusu ter nazaj k življenju po Božjem načrtu.</desc>
-  <defs>
-    <marker id="b2-arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto" markerUnits="strokeWidth">
-      <path d="M1 1L5 4 1 7" fill="none" stroke="#255b82" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <g class="circles-node circles-origin" transform="translate(144 148)">
-    <circle r="105"/>
-    <path class="circles-heart" d="M0 22C-15 9-45-9-43-32C-41-55-13-61 0-40C13-61 41-55 43-32C45-9 15 9 0 22Z"/>
-    <text y="61" data-key="b2-design">Božji načrt</text>
-  </g>
-  <path class="circles-route circles-sin" pathLength="1" d="M258 142 Q320 111 382 142" marker-end="url(#b2-arrow)"/>
-  <g class="circles-node circles-broken" transform="translate(496 148)">
-    <circle r="105"/>
-    <path class="circles-zigzag" d="M-50 7L-22-40-26 12 9-46 5 11 42-28 33 12 52-2"/>
-    <path class="circles-escape" d="M-47-94q-15-19 9-18t-4-20 M0-105q-18-15 0-20t6-19 M49-94q-9-20 11-18t11-15"/>
-    <text y="61" data-key="b2-brokenness">Zlomljenost</text>
-  </g>
-  <path class="circles-route circles-repent" pathLength="1" d="M482 263 Q465 328 426 359" marker-end="url(#b2-arrow)"/>
-  <g class="circles-node circles-gospel" transform="translate(320 375)">
-    <circle r="105"/>
-    <path class="circles-crown" d="M-31-65L-35-88-13-77 0-103 13-77 35-88 31-65Z"/>
-    <path class="circles-cross" d="M0-38V15M-16-22H16 M-51 8V-26m-9 9 9-9 9 9 M51-26V8m-9-9 9 9 9-9"/>
-    <text y="61" data-key="b2-jesus">Jezus</text>
-  </g>
-  <path class="circles-route circles-return" pathLength="1" d="M211 359 Q173 330 158 263" marker-end="url(#b2-arrow)"/>
-</svg>
-<button type="button" class="tlink circles-replay" data-key="b2-replay" hidden>Predvajaj prikaz znova</button></figure><script src="/viri/three-circles.js" defer></script></div></section>
-  <section class="intro"><div class="wrap"><p data-key="b3.1">To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv.</p></div></section>
-  <section><div class="wrap"><div class="head"><h2 data-key="b4-h">Ko rišete Diagram treh krogov, ga lahko pojasnite tako:</h2></div><ul class="blist"><li data-key="b4.1">Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.</li><li data-key="b4.2">Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.</li><li data-key="b4.3">Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas.</li><li data-key="b4.4">Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem.</li><li data-key="b4.5">Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti.</li></ul></div></section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Nato lahko postavite vprašanja, kot so:</h2></div><ul class="arrow-list" role="list"><li data-key="b5.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog najbolje predstavlja vaše življenje zdaj?</li><li data-key="b5.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog predstavlja življenje, kakršnega si želite?</li><li data-key="b5.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?</li><li data-key="b5.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?</li></ul></div></section>
+  <section class="intro circles-static"><div class="wrap"><p data-key="b1-intro">Ko hodite z drugimi in jim pomagate doživeti Jezusa, se povezati z njim ter skozi Sveto pismo odkriti, kdo je, lahko pridejo do točke, ko evangelij razumejo, vendar potrebujejo pomoč, da celotno sporočilo povežejo in se odločijo, kako se bodo odzvali. Takrat je lahko Diagram treh krogov kratek način za povzetek Božje zgodbe, pojasnilo njenega pomena za njihovo življenje in povabilo, naj se spreobrnejo in verujejo, tako da se predajo Jezusu.</p><figure><img src="/assets/three-circles-diagram.svg" alt="Puščice vodijo od Božjega načrta prek greha v zlomljenost, od tam k Jezusu ter nazaj k življenju po Božjem načrtu." width="289" height="225"></figure><p data-key="b1-closing">To običajno ni prvi korak na človekovi poti z Jezusom in ne nadomesti potrebe, da ga osebno doživi ter sam odkrije resnico njegove besede. Poveže pa to, kar je odkrival, v preprosto sliko in mu da jasno priložnost za odziv.</p><p data-key="b1-video"><a href="https://youtu.be/5W8ynRMr59k?si=j18QtjLXMkDlkwgl">Oglejte si prikaz uporabe diagrama treh krogov</a> ali sledite spodnjim korakom.</p></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2><p data-key="b2-p">Ko rišete Diagram treh krogov, ga lahko pojasnite tako:</p></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Božji načrt</h3><p data-key="b2.1">Sveto pismo nam pravi, da ima Bog dober načrt za svet in za naše življenje. Pomemben mu je vsak del življenja: naše družine, delo, odnosi, identiteta in namen. Ko živimo po njegovem načrtu, doživljamo njegov blagoslov in življenje, kakor si ga je zamislil.</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Greh</h3><p data-key="b2.2">Toda vsi smo se oddaljili od Božjega načrta. Izbiramo svojo pot namesto njegove in Sveto pismo to imenuje greh. Greh nas loči od Boga ter vodi v zlomljenost in nazadnje v smrt.</p></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Zlomljenost</h3><p data-key="b2.3">Zlomljenost vidimo povsod okoli sebe – v vojnah, smrti, porušenih odnosih, krivicah in bolečini. Doživljamo jo tudi osebno kot praznino, krivdo, sram, zavrnitev, obžalovanje, osamljenost in strah. Ljudje na različne načine poskušajo pobegniti pred vsem tem ali popraviti, kar je narobe. Nekateri lovijo uspeh. Drugi iščejo smisel v odnosih. Nekateri se zatekajo k omamnim snovem ali dejavnostim, ki jih zamotijo. Nekateri pa mislijo, da si lahko z verskimi praksami ali dobrimi deli zaslužijo rešitev iz zlomljenosti. A karkoli poskušamo sami, se vračamo v isti krog bolečine in zlomljenosti. Sprememba, ki jo zares potrebujemo, ne prihaja iz nas samih. Prihaja po dobri novici o tem, kaj je Jezus naredil za nas.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Jezus</h3><p data-key="b2.4">Bog nas ljubi in ne želi, da ostanemo v grehu, zlomljenosti in bolečini, zato je poslal Jezusa. Jezus je Božji Sin. Živel je po Božjem načrtu in nikoli ni grešil. Prišel je obnovit naš odnos z Bogom in plačat ceno za naš greh. Ko je umrl na križu, je nase vzel naš greh in prestal kazen, ki smo si jo zaslužili mi. Toda ni ostal mrtev. Vstal je od mrtvih in pokazal, da je Bog sprejel njegovo daritev, ter odprl pot do odpuščanja in novega življenja v njem.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Spreobrnite se in verujte</h3><p data-key="b2.5">Jezus nas kliče, naj se spreobrnemo in verujemo. Spreobrniti se pomeni obrniti se od svojega greha in svoje poti. Verovati pomeni zaupati Jezusu – njegovi smrti, vstajenju, odpuščanju in gospostvu. Ko se spreobrnemo in verujemo, nam je odpuščeno, smo prenovljeni, naš odnos z Bogom je obnovljen in Sveti Duh nam daje moč, da začnemo znova živeti po Božjem načrtu in mu slediti.</p></li></ol></div></section>
+  <section><div class="wrap"><div class="head"><h2 data-key="b3-h">Nato lahko vprašate</h2></div><ul class="arrow-list" role="list"><li data-key="b3.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog najbolje predstavlja vaše življenje zdaj?</li><li data-key="b3.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kateri krog predstavlja življenje, kakršnega si želite?</li><li data-key="b3.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj vas zadržuje, da bi se spreobrnili in verovali v Jezusa?</li><li data-key="b3.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ali ste pripravljeni obrniti se od greha, zaupati Jezusu in se mu predati kot Gospodu?</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
