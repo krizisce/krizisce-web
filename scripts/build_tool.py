@@ -84,8 +84,15 @@ def li_html(item, key, marker=""):
     return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
 
 def b_text(b, k):
-    paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
-    return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+    paragraphs = []
+    for i, entry in enumerate(b["paragraphs"], 1):
+        key = f"{k}.{i}"
+        if isinstance(entry, str):
+            paragraphs.append(f'<p data-key="{key}">{rich(entry)}</p>')
+        else:
+            paragraphs.append(f'<blockquote class="pullquote"><p data-key="{key}">'
+                              f'{rich(entry["quote"])}</p></blockquote>')
+    return section(b, (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs), "intro")
 def b_illustration(b, k):
     return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
                    f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
@@ -519,6 +526,8 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
+        css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
                                    ("illustration", "illustration.css"), ("notes", "notes.css"),
