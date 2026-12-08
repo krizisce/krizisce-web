@@ -96,7 +96,8 @@ def li_html(item, key, marker=""):
             for prompt, response in dialogue["pairs"]
         )
         nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
-    return f'<li data-key="{key}">{marker}{rich(item["t"])}{nested}</li>'
+    accent = f' style="--arrow-accent:var(--{esc(item["arrow_color"])})"' if marker and item.get("arrow_color") else ""
+    return f'<li data-key="{key}"{accent}>{marker}{rich(item["t"])}{nested}</li>'
 
 def b_text(b, k):
     paragraphs = []
@@ -158,7 +159,10 @@ def b_steps(b, k, topics=None):
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
-    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out), "process-section")
+    closing = list_closing(b, k)
+    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out) + closing, "process-section")
+def list_closing(b, k):
+    return f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
 def b_list(b, k):
     arrows = b.get("arrows")
     attrs = ' class="blist"'
@@ -167,8 +171,7 @@ def b_list(b, k):
     elif b.get("bullets"):
         attrs = ""
     items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
-    closing = f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
-    return section(b, head(b, k) + f'<ul{attrs}>{items}</ul>' + closing)
+    return section(b, head(b, k) + f'<ul{attrs}>{items}</ul>' + list_closing(b, k))
 def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
@@ -605,6 +608,9 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if any(isinstance(item, dict) and item.get("arrow_color")
+           for b in c["blocks"] if b["type"] == "list" and b.get("arrows") for item in b["items"]):
+        css += (ROOT / "scripts/arrow-colors.css").read_text(encoding="utf-8")
     if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     if any(b.get("count_summary") for b in c["blocks"]):
