@@ -30,7 +30,8 @@
        "Verujem v Svetega Duha, sveto vesoljno Cerkev, občestvo svetih, odpuščanje grehov, vstajenje telesa in večno življenje. Amen.",
        "Opomba: Beseda »katoliška« v izvirnem besedilu te veroizpovedi pomeni »vesoljna« in se nanaša na Cerkev po vsem svetu.",
        {
-        "heading": "Nicejsko-carigrajska veroizpoved"
+        "heading": "Nicejsko-carigrajska veroizpoved",
+        "id": "nicene-creed"
        },
        "Verujemo v enega Boga, Očeta vsemogočnega, Stvarnika nebes in zemlje, vseh vidnih in nevidnih stvari.",
        "In v enega Gospoda Jezusa Kristusa, edinorojenega Sina Božjega, ki je iz Očeta rojen pred vsemi veki, Boga od Boga, Luč od Luči, pravega Boga od pravega Boga; rojenega, ne ustvarjenega, enega bistva z Očetom; po njem je vse ustvarjeno.",
@@ -61,7 +62,7 @@
        {
         "items": [
          "Začnite s skupnim obrokom. Obroki naravno vključujejo otroke in utrjujejo zavest, da smo družina.",
-         "Naj bo slavljenje preprosto in naj vključuje vse. Kratka pesem, psalm ali molitev Oče naš so primerni tudi za otroke. Jezus je sprejel otroško hvalo in njihovo sodelovanje nas spominja, da takšnim pripada Božje kraljestvo.",
+         "Naj bo slavljenje preprosto in naj vključuje vse. [Kratka pesem](/viri/pesmarica), psalm ali molitev Oče naš so primerni tudi za otroke. Jezus je sprejel otroško hvalo in njihovo sodelovanje nas spominja, da takšnim pripada Božje kraljestvo.",
          "Otrokom omogočite sodelovanje pri odkrivanju Svetega pisma na njim primeren način. Ko preberete odlomek, jih vprašajte, kaj so opazili. Lahko jih tudi povabite, da narišejo del zgodbe, jo odigrajo, preprosto obnovijo ali odgovorijo na eno preprosto vprašanje iz odlomka.",
          "Molite za blagoslov otrok. Z dovoljenjem staršev redno molite preproste molitve blagoslova za otroke po Jezusovem zgledu v Marku 10,13–16.",
          "Pomagajte otrokom oblikovati preproste korake »Jaz bom …«. Spodbudite jih k enemu majhnemu dejanju poslušnosti, ki ga lahko naredijo v tem tednu: da so prijazni, nekomu odpustijo, molijo za prijatelja, pomagajo doma ali povedo nekaj, kar so se naučili o Jezusu.",
@@ -97,7 +98,7 @@
          }
         ]
        },
-       "Otrokom ni treba vsakič početi vsega, kar počnejo odrasli. Pri nekaterih delih Družinske mize lahko neposredno sodelujejo, pri drugih pa jim lahko bolj ustreza preprosta dejavnost v bližini. Bistveno je, da ohranimo občutek: smo ena družina.",
+       "Otrokom ni treba vsakič početi vsega, kar počnejo odrasli. Pri nekaterih delih [Družinske mize](/viri/druzinska-miza) lahko neposredno sodelujejo, pri drugih pa jim lahko bolj ustreza preprosta dejavnost v bližini. Bistveno je, da ohranimo občutek: smo ena družina.",
        "**Nekatere mikrocerkve bodo:**",
        {
         "items": [
@@ -139,11 +140,11 @@
        },
        "Sveto pismo nas svari, naj Gospodove večerje ne obhajamo nevredno (1 Korinčanom 11,27–29). To ne pomeni, da moramo biti pred tem popolni. Pomeni pa, da pridemo iskreno.",
        "Pridemo s kesanjem za grehe, z zaupanjem v Kristusa in s prepoznavanjem telesa – z Jezusom in njegovim ljudstvom ravnamo spoštljivo in ljubeče. Pri Gospodovi večerji ni prostora za pretvarjanje. Namenjena je Jezusovim sledilcem, ki vedo, da potrebujejo usmiljenje.",
-       "Pred obhajanjem Gospodove večerje si vzemite čas, da priznate grehe, odpustite drugim, poiščete spravo, kjer je potrebna, se spomnite evangelija in se zahvalite, da nas Kristus sprejema po milosti.",
+       "Pred obhajanjem Gospodove večerje si vzemite čas, da priznate grehe, odpustite drugim, poiščete [spravo](/viri/prakse-mikrocerkve#reconciliation), kjer je potrebna, se spomnite evangelija in se zahvalite, da nas Kristus sprejema po milosti.",
        {
         "heading": "Kako obhajamo Gospodovo večerjo"
        },
-       "Gospodovo večerjo lahko preprosto in spoštljivo obhajamo doma, ob mizi ali v drugem primernem okolju. Ta čas lahko vodi zrel Jezusov sledilec ali moderator Družinske mize.",
+       "Gospodovo večerjo lahko preprosto in spoštljivo obhajamo doma, ob mizi ali v drugem primernem okolju. Ta čas lahko vodi zrel Jezusov sledilec ali moderator [Družinske mize](/viri/druzinska-miza).",
        "Ko mikrocerkev obhaja Gospodovo večerjo, uporabite kruh in kelih. Tradicionalno se uporablja vino; po potrebi je sprejemljiva alternativa grozdni sok. Na začetku pripravite kruh in napolnite kelih.",
        "**Ta čas vodite takole:**",
        {
@@ -156,7 +157,7 @@
           ]
          },
          {
-          "t": "**Povabite člane skupine, naj preiščejo svoja srca.** Če so med njimi razdori ali nerazrešen greh, jih spodbudite k spravi. Lahko rečete:",
+          "t": "**Povabite člane skupine, naj preiščejo svoja srca.** Če so med njimi razdori ali nerazrešen greh, jih spodbudite k [spravi](/viri/prakse-mikrocerkve#reconciliation). Lahko rečete:",
           "sub": [
            "Preden jemo in pijemo, si vzemimo trenutek, da preiščemo svoja srca, priznamo svoje grehe, poiščemo spravo in prejmemo njegovo milost."
           ]
@@ -198,7 +199,7 @@
          "praznovanje z duhovno družino in oikosom krščenca"
         ]
        },
-       "Krst nas ne odrešuje. Odrešenje je Božji dar milosti, ki ga prejmemo po veri v Jezusa Kristusa. Ko Nicejsko-carigrajska veroizpoved govori o »enem krstu v odpuščanje grehov«, povzema svetopisemski jezik, ki krst tesno povezuje z evangeljsko obljubo odpuščanja. Ne izraža pa zamisli, da si z vodo samo prislužimo odrešenje ali da ga voda povzroči.",
+       "Krst nas ne odrešuje. Odrešenje je Božji dar milosti, ki ga prejmemo po veri v Jezusa Kristusa. Ko [Nicejsko-carigrajska veroizpoved](/viri/prakse-mikrocerkve#nicene-creed) govori o »enem krstu v odpuščanje grehov«, povzema svetopisemski jezik, ki krst tesno povezuje z evangeljsko obljubo odpuščanja. Ne izraža pa zamisli, da si z vodo samo prislužimo odrešenje ali da ga voda povzroči.",
        {
         "heading": "Kdo naj se krsti?"
        },
@@ -248,7 +249,8 @@
        "Mikrocerkve so duhovne družine, vendar niso namenjene delovanju kot terapevtske skupine, krizni centri ali finančne ustanove. Želimo dobro ljubiti drug drugega, hoditi v luči, skrbeti za ranljive in graditi zaupanje v mreži. Te smernice pomagajo zaščititi ljudi in voditelje ter ohranjati zdravo skupno življenje.",
        "Mikrocerkve še naprej vodijo lokalni voditelji, vendar niso izolirane. Ko težava preseže to, kar najbližji lahko modro in varno obravnavajo, razširite krog podpore – od zaupanja vrednih lokalnih voditeljev do diakonov v regionalnih ekipah ali starešin v državni ekipi, kakor je potrebno. Cilj je zagotoviti zaščito, modrost, odgovornost in zdravo samostojnost na lokalni ravni, ne pa nadzora.",
        {
-        "heading": "1. Skrb, priznavanje grehov in zaupnost"
+        "heading": "1. Skrb, priznavanje grehov in zaupnost",
+        "id": "confidentiality"
        },
        "Želimo, da so mikrocerkve prostor, kjer lahko ljudje stvari prinesejo na svetlo, prejmejo molitev ter izkusijo milost, odpuščanje in svobodo. Pri tem moramo ravnati modro in skrbno.",
        {
@@ -275,7 +277,8 @@
        },
        "Cilj ni strah, temveč zvesta skrb. Zdrava duhovna družina naj bo varen kraj za otroke, ranljive odrasle in vsakogar, ki je lahko ogrožen.",
        {
-        "heading": "3. Spor in sprava"
+        "heading": "3. Spor in sprava",
+        "id": "reconciliation"
        },
        "Ker so mikrocerkve družine, bodo nastajali tudi spori. Naš cilj je sprava, ne izogibanje. Želimo govoriti resnico v ljubezni, odpuščati, kakor je bilo odpuščeno nam, in varovati edinost, ne da bi prezrli greh ali škodo.",
        "**Preprosti koraki iz Mateja 18,15–17:**",
@@ -288,10 +291,11 @@
        },
        "Vsi spori niso enaki. Običajno nesoglasje rešujemo ponižno in z neposrednim pogovorom. Pri vzorcih manipulacije, prisile, groženj, zlorabe ali povzročanja škode pa je treba takoj vključiti širšo podporo. Sprave nikoli ne smemo uporabiti za pritisk na nekoga, naj ostane v nevarni situaciji.",
        {
-        "heading": "4. Radodarnost in varovala pri ravnanju z denarjem"
+        "heading": "4. Radodarnost in varovala pri ravnanju z denarjem",
+        "id": "generosity"
        },
        "Radodarnost živimo kot slavljenje, hkrati pa varujemo poštenost in se izogibamo pritisku. Denar ne sme nikoli postati vir nadzora, favoriziranja, zmede ali manipulacije.",
-       "Mikrocerkve naj med Družinsko mizo ne zbirajo ali hranijo denarja.",
+       "Mikrocerkve naj med [Družinsko mizo](/viri/druzinska-miza) ne zbirajo ali hranijo denarja.",
        {
         "items": [
          "Ne podajajte košarice za darove.",
@@ -346,7 +350,8 @@
        "I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and the life everlasting. Amen.",
        "Note: \"catholic\" here means \"universal,\" referring to the worldwide Church.",
        {
-        "heading": "Nicene Creed"
+        "heading": "Nicene Creed",
+        "id": "nicene-creed"
        },
        "We believe in one God, the Father Almighty, Maker of heaven and earth, of all things visible and invisible.",
        "We believe in one Lord Jesus Christ, the only Son of God, begotten from the Father before all ages, God from God, Light from Light, true God from true God, begotten, not made; of the same essence as the Father. Through Him all things were made.",
@@ -377,7 +382,7 @@
        {
         "items": [
          "Begin with a shared meal. Meals naturally include children and reinforce that we are a family.",
-         "Keep worship simple and participatory. A short song, a Psalm, or the Lord's Prayer works well for children. Jesus welcomed the praise of children, and their participation reminds us that the Kingdom belongs to such as these.",
+         "Keep worship simple and participatory. [A short song](/viri/en/hymnal), a Psalm, or the Lord's Prayer works well for children. Jesus welcomed the praise of children, and their participation reminds us that the Kingdom belongs to such as these.",
          "Invite kid-friendly engagement with Scripture. After the passage is read, ask children what they noticed. You can also invite them to draw part of the story, act it out, retell it simply, or answer one simple question from the passage.",
          "Pray blessing over children. With parent permission, regularly pray simple blessing prayers over children, following the example of Jesus in Mark 10:13–16.",
          "Help children form simple \"I will\" steps. Encourage one small act of obedience they can practice that week, such as showing kindness, forgiving someone, praying for a friend, helping at home, or sharing something they learned about Jesus.",
@@ -413,7 +418,7 @@
          }
         ]
        },
-       "Children do not need to do everything adults do every time. Some parts of Family Table may include children directly, while other parts may work better with a simple activity nearby. The key is to keep the tone: we are one family.",
+       "Children do not need to do everything adults do every time. Some parts of [Family Table](/viri/en/family-table) may include children directly, while other parts may work better with a simple activity nearby. The key is to keep the tone: we are one family.",
        "**Some microchurches will:**",
        {
         "items": [
@@ -455,11 +460,11 @@
        },
        "Scripture warns us not to take the Lord's Supper in an unworthy manner (1 Corinthians 11:27–29). This does not mean we must be perfect before coming. It does mean we come honestly.",
        "We come repenting of sin, trusting in Christ, and discerning the body—treating both Jesus and His people with reverence and love. The Table is not for pretending. It is for followers of Jesus who know they need mercy.",
-       "Before sharing the Lord's Supper, make space to confess sin, forgive others, seek reconciliation where needed, remember the gospel, and give thanks that Christ welcomes us by grace.",
+       "Before sharing the Lord's Supper, make space to confess sin, forgive others, seek [reconciliation](/viri/en/microchurch-practices#reconciliation) where needed, remember the gospel, and give thanks that Christ welcomes us by grace.",
        {
         "heading": "How we practice the Lord's Supper"
        },
-       "The Lord's Supper can be shared simply and reverently in a home, around a table, or in another appropriate setting. A mature follower of Jesus or Family Table facilitator may lead the time.",
+       "The Lord's Supper can be shared simply and reverently in a home, around a table, or in another appropriate setting. A mature follower of Jesus or [Family Table](/viri/en/family-table) facilitator may lead the time.",
        "When a microchurch shares the Lord's Supper, use bread and the cup. Wine is traditional; grape juice is an acceptable alternative where needed. As you begin, prepare the bread and pour the cup.",
        "**Lead the time like this:**",
        {
@@ -472,7 +477,7 @@
           ]
          },
          {
-          "t": "**Invite group members to examine their hearts.** Where needed, encourage reconciliation if there is division or unresolved sin. You can say:",
+          "t": "**Invite group members to examine their hearts.** Where needed, encourage [reconciliation](/viri/en/microchurch-practices#reconciliation) if there is division or unresolved sin. You can say:",
           "sub": [
            "Before we eat and drink, let us take a moment to examine our hearts, confess our sins, seek reconciliation, and receive His grace."
           ]
@@ -514,7 +519,7 @@
          "a celebration with the Spiritual Family and a person's oikos"
         ]
        },
-       "Baptism does not save us. Salvation is God's gift of grace, received through faith in Jesus Christ. When the Nicene Creed speaks of \"one baptism for the forgiveness of sins,\" it reflects the biblical language that closely connects baptism with the gospel promise of forgiveness, not the idea that water itself earns or produces salvation.",
+       "Baptism does not save us. Salvation is God's gift of grace, received through faith in Jesus Christ. When the [Nicene Creed](/viri/en/microchurch-practices#nicene-creed) speaks of \"one baptism for the forgiveness of sins,\" it reflects the biblical language that closely connects baptism with the gospel promise of forgiveness, not the idea that water itself earns or produces salvation.",
        {
         "heading": "Who should be baptized?"
        },
@@ -564,7 +569,8 @@
        "Microchurches are Spiritual Families, but they are not meant to function as therapy groups, crisis centers, or financial institutions. We want to love one another well, walk in the light, care for the vulnerable, and build trust across the network. These guidelines help protect people, protect leaders, and keep our shared life healthy.",
        "Microchurches remain locally led, but they are not isolated. When a concern is beyond the wisdom, safety, or capacity of those closest to it, widen the circle of support—from trusted local leaders to Deacons serving on Regional Teams or Elders serving on the National Team as needed. The goal is protection, wisdom, accountability, and healthy local ownership, not control.",
        {
-        "heading": "1. Care, confession, and confidentiality"
+        "heading": "1. Care, confession, and confidentiality",
+        "id": "confidentiality"
        },
        "We want microchurches to be places where people can bring things into the light, receive prayer, and experience grace, forgiveness, and freedom. At the same time, this must be handled with wisdom and care.",
        {
@@ -591,7 +597,8 @@
        },
        "The goal is not fear, but faithful care. A healthy Spiritual Family should be a safe place for children, vulnerable adults, and anyone who may be at risk.",
        {
-        "heading": "3. Conflict and reconciliation"
+        "heading": "3. Conflict and reconciliation",
+        "id": "reconciliation"
        },
        "Because microchurches are family, conflict will happen. Our aim is reconciliation, not avoidance. We want to speak truth in love, forgive as we have been forgiven, and protect unity without ignoring sin or harm.",
        "**A simple path from Matthew 18:15–17:**",
@@ -604,10 +611,11 @@
        },
        "Not every conflict is the same. A normal disagreement should be handled with humility and direct conversation. But patterns of manipulation, coercion, threats, abuse, or harm should be escalated immediately. Reconciliation should never be used to pressure someone to remain in an unsafe situation.",
        {
-        "heading": "4. Generosity and money safeguards"
+        "heading": "4. Generosity and money safeguards",
+        "id": "generosity"
        },
        "We practice generosity as worship, but we also protect integrity and avoid pressure. Money should never become a source of control, favoritism, confusion, or manipulation.",
-       "Microchurches should not collect or store money during Family Table.",
+       "Microchurches should not collect or store money during [Family Table](/viri/en/family-table).",
        {
         "items": [
          "No passing a plate.",

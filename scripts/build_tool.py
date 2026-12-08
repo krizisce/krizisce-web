@@ -44,7 +44,7 @@ MYFRIENDS_TRAINING = {
 
 def rich(t):  # **bold** and links to resource paths; everything else escaped
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+)\)", r'<a href="\2">\1</a>', bold)
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?)\)", r'<a href="\2">\1</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -177,7 +177,7 @@ def scripture_practice_rows(group, key, columns):
     rows = []
     for i, item in enumerate(group["items"], 1):
         practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
-        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{esc(item["t"])}</th>'
+        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{rich(item["t"])}</th>'
                     f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
     return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
@@ -499,7 +499,8 @@ def b_handbook(b, k, lang):
             if isinstance(entry, str):
                 parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
             elif "heading" in entry:
-                parts.append(f'<h3 data-key="{item_key}">{esc(entry["heading"])}</h3>')
+                subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
+                parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
             elif "links" in entry:
                 links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
                 parts.append(f'<ul>{links}</ul>')
