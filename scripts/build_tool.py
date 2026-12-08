@@ -101,7 +101,9 @@ def b_screenshots(b, k):
 
 def b_triplet(b, k):
     items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
-    return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
+    closing = "".join(f'<p class="list-closing" data-key="{k}-closing-{i}">{rich(t)}</p>'
+                      for i, t in enumerate(b.get("closing", []), 1))
+    return section(b, head(b, k) + f'<ul class="truths">{items}</ul>' + closing)
 def b_cards(b, k):
     items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
                     % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))

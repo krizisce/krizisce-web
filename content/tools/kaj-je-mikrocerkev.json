@@ -13,104 +13,40 @@
   "kicker": "Orodje · Rastimo",
   "blocks": [
    {
-    "type": "handbook",
-    "nav_label": "Na tej strani",
-    "sections": [
+    "type": "text",
+    "paragraphs": [
+     "Ko skupina odkrivanja zori, se lahko tisti, ki se predajo Jezusu, začnejo posvečati skupnemu življenju kot duhovna družina.",
+     "Duhovna družina je majhna skupina običajnih ljudi, ki so se predali Jezusu, v vsakdanu živijo v skupnosti, ki jo oblikuje evangelij, in prevzemajo odgovornost za Jezusovo poslanstvo v mreži odnosov. Lahko raste znotraj obstoječe cerkve ali zavestno živi kot mikrocerkev.",
+     "**Mikrocerkev je duhovna družina, ki zavestno živi kot preprost in ponovljiv izraz Cerkve ter prevzema odgovornost za skupno življenje cerkvene družine.**",
+     "Ta skupna odgovornost mikrocerkev opredeljuje ne glede na njeno velikost, kraj ali način srečevanja. Člani prepoznajo, da skupaj pripadajo Jezusu in drug drugemu.",
+     "Duhovne družine pogosto nastajajo skozi delanje učencev, ko se evangelij ukoreninja v mrežah odnosov, ki jih Nova zaveza imenuje oikos. Ljudi ne želimo vleči ven iz njihovih obstoječih odnosov, ampak videti oblikovanje učencev in nastajanje duhovnih družin tam, kamor jih je Bog že postavil. Mikrocerkve so zato lahko zelo lokalne, znotraj soseske, ali močno povezane v okolju odnosov, kot je delovno mesto, skupnost ljudi s skupnimi interesi ali oikos.",
+     "**Hkrati nobena mikrocerkev ni namenjena delovanju kot neodvisna cerkev.** Vsaka pripada širšemu Kristusovemu telesu in v naši mreži ostaja povezana skozi skupne odnose, poslanstvo in voditeljstvo. Zato prepoznani diakoni in starešine služijo duhovnim družinam po vsej mreži, namesto da bi bili določeni za vsako posamezno mikrocerkev.",
+     "**Mikrocerkev so ljudje – duhovna družina – ne prostor ali srečanje.** Njena srečanja in ritmi družini pomagajo živeti skupno identiteto in poslanstvo.",
+     "**Te identitete in poslanstva ni mogoče živeti skozi eno tedensko srečanje.** Kakor v vsaki zdravi družini je pomembno vsakdanje skupno življenje: skupni obroki, medsebojna pomoč, služenje, praznovanje, priznavanje grehov, odpuščanje, spodbujanje in skupna hoja skozi težka obdobja. Ko zdrava duhovna družina tako z veseljem živi skupaj, lahko njeno življenje in odnosi pritegnejo ljudi zunaj skupine ter odprejo nove priložnosti za evangelij."
+    ]
+   },
+   {
+    "type": "triplet",
+    "paper": true,
+    "heading_html": "Slavljenje, skupnost in poslanstvo",
+    "lead": "Da mikrocerkev ostane zdrava, mora njeno skupno življenje oblikovati isti **DNK**, ki nas oblikuje kot Jezusove učence. V življenju cerkvene družine se ta **DNK** izraža skozi slavljenje, skupnost in poslanstvo:",
+    "items": [
      {
-      "id": "spiritual-family",
-      "title": "Duhovna družina in mikrocerkev",
-      "content": [
-       "Ko skupina odkrivanja zori, se lahko tisti, ki se predajo Jezusu, začnejo posvečati skupnemu življenju kot duhovna družina.",
-       "Duhovna družina je majhna skupina običajnih ljudi, ki so se predali Jezusu, v vsakdanu živijo v skupnosti, ki jo oblikuje evangelij, in prevzemajo odgovornost za Jezusovo poslanstvo v mreži odnosov. Lahko raste znotraj obstoječe cerkve ali zavestno živi kot mikrocerkev.",
-       "Mikrocerkev je duhovna družina, ki zavestno živi kot preprost in ponovljiv izraz Cerkve ter prevzema odgovornost za skupno življenje cerkvene družine.",
-       "Ta skupna odgovornost mikrocerkev opredeljuje ne glede na njeno velikost, kraj ali način srečevanja. Člani prepoznajo, da skupaj pripadajo Jezusu in drug drugemu.",
-       "Duhovne družine pogosto nastajajo skozi delanje učencev, ko se evangelij ukoreninja v mrežah odnosov, ki jih Nova zaveza imenuje oikos. Ljudi ne želimo vleči ven iz njihovih obstoječih odnosov, ampak videti oblikovanje učencev in nastajanje duhovnih družin tam, kamor jih je Bog že postavil. Mikrocerkve so zato lahko zelo lokalne, znotraj soseske, ali močno povezane v okolju odnosov, kot je delovno mesto, skupnost ljudi s skupnimi interesi ali oikos.",
-       "Hkrati nobena mikrocerkev ni namenjena delovanju kot neodvisna cerkev. Vsaka pripada širšemu Kristusovemu telesu in v naši mreži ostaja povezana skozi skupne odnose, poslanstvo in voditeljstvo. Zato prepoznani diakoni in starešine služijo duhovnim družinam po vsej mreži, namesto da bi bili določeni za vsako posamezno mikrocerkev.",
-       "Mikrocerkev so ljudje – duhovna družina – ne prostor ali srečanje. Njena srečanja in ritmi družini pomagajo živeti skupno identiteto in poslanstvo.",
-       "Te identitete in poslanstva ni mogoče živeti skozi eno tedensko srečanje. Kakor v vsaki zdravi družini je pomembno vsakdanje skupno življenje: skupni obroki, medsebojna pomoč, služenje, praznovanje, priznavanje grehov, odpuščanje, spodbujanje in skupna hoja skozi težka obdobja. Ko zdrava duhovna družina tako z veseljem živi skupaj, lahko njeno življenje in odnosi pritegnejo ljudi zunaj skupine ter odprejo nove priložnosti za evangelij."
-      ]
+      "h": "Duhovna resnica – Slavljenje",
+      "t": "Hodimo z Jezusom, prebivamo v Očetovi ljubezni in dovolimo Božji besedi, da nas oblikuje. V molitvi se zanašamo na Boga, mu prisluhnemo, da prepoznamo, kje že deluje, in se odzivamo z vero in poslušnostjo. Kot duhovna družina to izražamo z življenjem slavljenja, ko se zbiramo okoli njegove besede, molimo, poslušamo in ubogamo."
      },
      {
-      "id": "worship-community-mission",
-      "title": "Slavljenje, skupnost in poslanstvo",
-      "content": [
-       "Da mikrocerkev ostane zdrava, mora njeno skupno življenje oblikovati isti DNK, ki nas oblikuje kot Jezusove učence. V življenju cerkvene družine se ta DNK izraža skozi slavljenje, skupnost in poslanstvo:",
-       {
-        "items": [
-         "**Duhovna resnica – Slavljenje:** Hodimo z Jezusom, prebivamo v Očetovi ljubezni in dovolimo Božji besedi, da nas oblikuje. V molitvi se zanašamo na Boga, mu prisluhnemo, da prepoznamo, kje že deluje, in se odzivamo z vero in poslušnostjo. Kot duhovna družina to izražamo z življenjem slavljenja, ko se zbiramo okoli njegove besede, molimo, poslušamo in ubogamo.",
-         "**Negovalni odnosi – Skupnost:** Živimo v odnosih, ki jih zaznamujeta veselje pripadnosti in požrtvovalna skupnost. Kot duhovna družina z vodenjem, ki služi, živimo svetopisemsko življenje »drug z drugim«: se ljubimo, nosimo bremena, poučujemo, spodbujamo, odpuščamo in drug za drugega praktično skrbimo. Medsebojno se opremljamo, da dobro ljubimo in služimo.",
-         "**Kraljevsko poslanstvo – Poslanstvo:** Jezusu se pridružujemo v njegovem odrešenjskem poslanstvu in sejemo semena Božjega kraljestva, da ga lahko spoznajo ljudje, ki so daleč od Boga. Kot duhovna družina v svojem oikosu, med ljudmi s skupnimi interesi, v soseski in občini delimo dobro novico, naredimo Božjo ljubezen oprijemljivo in se zanašamo na Svetega Duha, da nas vodi in nam daje moč, ko delamo učence ter ljudem pomagamo doživeti njegovo kraljestvo."
-        ]
-       },
-       "Te tri sestavine – slavljenje, skupnost in poslanstvo – so nepogrešljivo jedro življenja cerkvene družine in oblikujejo skupno življenje mikrocerkve.",
-       "Ritem 2–2–2 pomaga duhovnim družinam zavestno živeti to jedro. Daje jim preprosto, vsakdanjo in prilagodljivo mesečno oporo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Življenju, ki ga družina že deli, daje strukturo in pomaga te prioritete ohraniti tudi sredi zaposlenosti in razpršenega vsakdana.",
-       {
-        "links": [
-         {
-          "title": "Ritem 2–2–2",
-          "href": "/viri/ritem-222"
-         }
-        ]
-       }
-      ]
+      "h": "Negovalni odnosi – Skupnost",
+      "t": "Živimo v odnosih, ki jih zaznamujeta veselje pripadnosti in požrtvovalna skupnost. Kot duhovna družina z vodenjem, ki služi, živimo svetopisemsko življenje »drug z drugim«: se ljubimo, nosimo bremena, poučujemo, spodbujamo, odpuščamo in drug za drugega praktično skrbimo. Medsebojno se opremljamo, da dobro ljubimo in služimo."
      },
      {
-      "id": "signs-of-growth",
-      "title": "Rast duhovne družine",
-      "content": [
-       "To gibanje ustreza Jezusovemu klicu, naj postanemo »ribiči ljudi«. Ko novi Jezusovi učenci rastejo, duhovni starši negujejo njihovo rast proti zrelosti in jim pomagajo skupaj slaviti Boga, živeti v skupnosti in ostajati dejavni pri uresničevanju poslanstva.",
-       "Duhovni starši družini pomagajo rasti v slavljenju, skupnosti in poslanstvu. Osebno vlagajo vanjo s pogovorom, molitvijo, skrbjo, spodbudo, opominjanjem in zgledom. Pomagajo ji prisluhniti Jezusu skozi njegovo besedo, molitev in Svetega Duha ter se odzvati s poslušnostjo. Živijo svetopisemsko življenje »drug z drugim«, odgovarjajo na praktične potrebe in vsem članom pomagajo živeti kot učenci, ki delajo učence, v svojem oikosu. Po potrebi uporabite Temelje vere, Življenje drug z drugim ali Lajfstajl delanja učencev.",
-       "Če duhovna družina živi kot mikrocerkev, uporablja Ritem 2–2–2 kot svojo osnovo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Duhovni starši zgodaj delijo vodenje, s POUK-om razvijajo druge in družino ohranjajo usmerjeno navzven ter pripravljeno na množenje.",
-       "Voditelji lokalnih ekip duhovnim staršem pomagajo graditi zdrave ritme, skrbeti za ljudi, razvijati nastajajoče voditelje in ohranjati delanje učencev v središču. Spodbujajte skupno odgovornost namesto odvisnosti od enega voditelja in pomagajte obravnavati težave v odnosih, poslanstvu ali zdravju družine. Ko se začenjajo nove skupine odkrivanja in duhovne družine, duhovnim staršem pomagajte prepoznati in pripraviti nove voditelje. Množenje ni razcep, ampak pošiljanje: novi duhovni starši so poslani v nove mreže odnosov in ostajajo povezani z molitvijo, coachingom, skrbjo in skupnim poslanstvom.",
-       {
-        "heading": "Znaki rasti"
-       },
-       {
-        "items": [
-         "Jezusovi učenci, predani njemu, drug drugemu in skupnemu poslanstvu.",
-         "Redno zbiranje okoli Božje besede in molitve, skupno poslušanje Jezusa, medsebojna skrb in odzivanje s poslušnostjo.",
-         "Rast v veselju pripadnosti, ko vsak dan živijo v ljubezni, radodarnosti, priznavanju grehov, odpuščanju, spodbudi in osebni skrbi.",
-         "Skupna odgovornost namesto odvisnosti od enega voditelja.",
-         "Člani še naprej živijo kot učenci, ki delajo učence, v svojem oikosu.",
-         "Začenjajo nastajati nove skupine odkrivanja in duhovne družine."
-        ]
-       },
-       "To stopnjo lahko potrdite z besedami:",
-       "Vidim, kako rastete kot duhovna družina, ki slavi Jezusa, se medsebojno ljubi in skupaj živi poslanstvo.",
-       {
-        "heading": "Naslednji korak"
-       },
-       "Duhovne družine se množijo, ko iz njih nastajajo nove skupine odkrivanja in duhovne družine. Ko voditelji ostajajo povezani, se oblikujejo lokalne ekipe: povezane skupine voditeljev, po katerih se delo množi in ki služijo novim skupinam, družinam in mrežam odnosov.",
-       "Duhovni starši lahko nato začnejo služiti kot voditelji lokalnih ekip. Nastajajočim voditeljem pomagajo ohranjati podporo, ko se žetev širi. Ti voditelji se zbirajo za molitev, coaching, skrb, spodbudo in skupno poslanstvo.",
-       "Voditelji lokalnih ekip nadaljujejo isti lajfstajl delanja učencev: prebivajo, sejejo, ljudem pomagajo, da se ukoreninijo, negujejo duhovne družine in množijo žetev. Pri tem pomagajo tudi drugim voditeljem."
-      ]
-     },
-     {
-      "id": "related",
-      "title": "Sorodna orodja",
-      "content": [
-       {
-        "links": [
-         {
-          "title": "Družinska miza",
-          "href": "/viri/druzinska-miza"
-         },
-         {
-          "title": "Ritem 2–2–2",
-          "href": "/viri/ritem-222"
-         },
-         {
-          "title": "Nastajanje in množenje mikrocerkva",
-          "href": "/viri/nastajanje-in-mnozenje-mikrocerkva"
-         },
-         {
-          "title": "Prakse mikrocerkve",
-          "href": "/viri/prakse-mikrocerkve"
-         }
-        ]
-       }
-      ]
+      "h": "Kraljevsko poslanstvo – Poslanstvo",
+      "t": "Jezusu se pridružujemo v njegovem odrešenjskem poslanstvu in sejemo semena Božjega kraljestva, da ga lahko spoznajo ljudje, ki so daleč od Boga. Kot duhovna družina v svojem oikosu, med ljudmi s skupnimi interesi, v soseski in občini delimo dobro novico, naredimo Božjo ljubezen oprijemljivo in se zanašamo na Svetega Duha, da nas vodi in nam daje moč, ko delamo učence ter ljudem pomagamo doživeti njegovo kraljestvo."
      }
+    ],
+    "closing": [
+     "**Te tri sestavine – slavljenje, skupnost in poslanstvo – so nepogrešljivo jedro življenja cerkvene družine in oblikujejo skupno življenje mikrocerkve.**",
+     "[**Ritem 2–2–2**](/viri/ritem-222) pomaga duhovnim družinam zavestno živeti to jedro. Daje jim preprosto, vsakdanjo in prilagodljivo mesečno oporo za skupno slavljenje, povezanost s širšim telesom in poslanstvo navzven. Življenju, ki ga družina že deli, daje strukturo in pomaga te prioritete ohraniti tudi sredi zaposlenosti in razpršenega vsakdana."
     ]
    }
   ]
@@ -124,104 +60,40 @@
   "kicker": "Tool · Grow",
   "blocks": [
    {
-    "type": "handbook",
-    "nav_label": "On this page",
-    "sections": [
+    "type": "text",
+    "paragraphs": [
+     "As a Discovery Group matures, those who surrender to Jesus may begin committing to life together as a Spiritual Family.",
+     "A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus' mission within a network of relationships. It may grow within an existing church or intentionally live as a microchurch.",
+     "**A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.**",
+     "This shared responsibility distinguishes a microchurch, whatever its size, location, or meeting style. Its members recognize that together they belong to Jesus and to one another.",
+     "Spiritual Families often emerge through disciple-making as the gospel takes root in relational networks—which the New Testament calls oikos. Rather than pulling people out of their existing relationships, we want to see disciples formed and Spiritual Families emerge where God has already placed them. Microchurches may therefore be very local, within a neighborhood, or very connected within a relational space such as a workplace, affinity, or oikos.",
+     "**At the same time, no microchurch is meant to function as an independent church.** Each belongs to the wider Body of Christ and, within our network, remains connected through shared relationships, mission, and leadership. Because of this, recognized Deacons and Elders serve Spiritual Families across the network rather than being assigned to every individual microchurch.",
+     "**A microchurch is the people—a Spiritual Family—not the place or the meeting.** Its gatherings and rhythms help the family practice its shared identity and mission.",
+     "**This identity and mission cannot be lived out through a single weekly meeting.** Like any healthy family, everyday shared life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, encouraging, and walking through hard seasons side by side. As a healthy Spiritual Family joyfully lives this way together, its shared life and relationships may draw others from outside the group, opening new opportunities for the gospel."
+    ]
+   },
+   {
+    "type": "triplet",
+    "paper": true,
+    "heading_html": "Worship, community, and mission",
+    "lead": "For a microchurch to remain healthy, its shared life needs to be shaped by the same **DNA** that forms us as followers of Jesus. In church-family life, this **DNA** is expressed through worship, community, and mission:",
+    "items": [
      {
-      "id": "spiritual-family",
-      "title": "Spiritual Family and microchurch",
-      "content": [
-       "As a Discovery Group matures, those who surrender to Jesus may begin committing to life together as a Spiritual Family.",
-       "A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus' mission within a network of relationships. It may grow within an existing church or intentionally live as a microchurch.",
-       "A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.",
-       "This shared responsibility distinguishes a microchurch, whatever its size, location, or meeting style. Its members recognize that together they belong to Jesus and to one another.",
-       "Spiritual Families often emerge through disciple-making as the gospel takes root in relational networks—which the New Testament calls oikos. Rather than pulling people out of their existing relationships, we want to see disciples formed and Spiritual Families emerge where God has already placed them. Microchurches may therefore be very local, within a neighborhood, or very connected within a relational space such as a workplace, affinity, or oikos.",
-       "At the same time, no microchurch is meant to function as an independent church. Each belongs to the wider Body of Christ and, within our network, remains connected through shared relationships, mission, and leadership. Because of this, recognized Deacons and Elders serve Spiritual Families across the network rather than being assigned to every individual microchurch.",
-       "A microchurch is the people—a Spiritual Family—not the place or the meeting. Its gatherings and rhythms help the family practice its shared identity and mission.",
-       "This identity and mission cannot be lived out through a single weekly meeting. Like any healthy family, everyday shared life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, encouraging, and walking through hard seasons side by side. As a healthy Spiritual Family joyfully lives this way together, its shared life and relationships may draw others from outside the group, opening new opportunities for the gospel."
-      ]
+      "h": "Divine Truth — Worship",
+      "t": "We walk with Jesus, abide in the Father's love, and are formed by God's Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience. As a Spiritual Family, we express this through lives of worship as we gather around His Word, pray, listen, and obey."
      },
      {
-      "id": "worship-community-mission",
-      "title": "Worship, community, and mission",
-      "content": [
-       "For a microchurch to remain healthy, its shared life needs to be shaped by the same DNA that forms us as followers of Jesus. In church-family life, this DNA is expressed through worship, community, and mission:",
-       {
-        "items": [
-         "**Divine Truth — Worship:** We walk with Jesus, abide in the Father's love, and are formed by God's Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience. As a Spiritual Family, we express this through lives of worship as we gather around His Word, pray, listen, and obey.",
-         "**Nurturing Relationships — Community:** We live in relationships marked by joyful belonging and sacrificial community. As a Spiritual Family, through servant-hearted leadership, we practice the \"one another\" life of Scripture—loving, bearing burdens, teaching, encouraging, forgiving, and caring for one another in practical ways—and equip one another to love and serve well.",
-         "**Apostolic Mission — Mission:** We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. As a Spiritual Family, in our oikos, affinity, neighborhood, and občina, we share the good news, make God's love tangible, and depend on the Holy Spirit to lead and empower us as we make disciples and help people experience His Kingdom."
-        ]
-       },
-       "These three elements—worship, community, and mission—are the irreducible core of church-family life, shaping how a microchurch lives together.",
-       "To help Spiritual Families live this core with intention, the 2–2–2 Rhythm provides a simple, ordinary, and flexible monthly trellis for shared worship, connection with the wider body, and outward mission. It gives structure to the life the family is already sharing and helps these priorities remain present even in the midst of busy, scattered lives.",
-       {
-        "links": [
-         {
-          "title": "2–2–2 Rhythm",
-          "href": "/viri/en/222-rhythm"
-         }
-        ]
-       }
-      ]
+      "h": "Nurturing Relationships — Community",
+      "t": "We live in relationships marked by joyful belonging and sacrificial community. As a Spiritual Family, through servant-hearted leadership, we practice the \"one another\" life of Scripture—loving, bearing burdens, teaching, encouraging, forgiving, and caring for one another in practical ways—and equip one another to love and serve well."
      },
      {
-      "id": "signs-of-growth",
-      "title": "Growing as a Spiritual Family",
-      "content": [
-       "This movement corresponds to Jesus' call to become \"fishers of men.\" As new followers of Jesus grow, Spiritual Parents nurture them toward maturity, helping them worship, live in community, and stay on mission together.",
-       "Spiritual Parents help the family grow in worship, community, and mission. They invest personally through conversation, prayer, care, encouragement, correction, and modeling. They help the family listen to Jesus through His Word, prayer, and the Holy Spirit and respond in obedience. They practice the \"one another\" life, meet practical needs, and help all members live as Disciple-Makers in their own oikos. Use Foundations of Faith, The One Another Life, or Disciple-Making Lifestyle as needed.",
-       "If a Spiritual Family lives as a microchurch, it practices the 2–2–2 Rhythm as our baseline for worship, connection with the wider body, and outward mission. Spiritual Parents share leadership early, use MAWL to develop others, and keep the family outward-focused and ready to multiply.",
-       "Local Team Leaders help Spiritual Parents build healthy rhythms, care for people, develop emerging leaders, and keep disciple-making central. Encourage shared ownership rather than dependence on one leader, and help address challenges in the family's relationships, mission, or health. As new Discovery Groups and Spiritual Families begin, help Spiritual Parents recognize and prepare new leaders. Multiplication is not a split, but a sending: new Spiritual Parents are released into new relational networks while staying connected through prayer, coaching, care, and shared mission.",
-       {
-        "heading": "Signs of growth"
-       },
-       {
-        "items": [
-         "Followers of Jesus committed to Him, one another, and shared mission.",
-         "Gathering consistently around God's Word and prayer, listening to Jesus together, caring for one another, and responding with obedience.",
-         "Growing in joyful belonging as they practice love, generosity, confession, forgiveness, encouragement, and personal care in everyday life.",
-         "Shared ownership rather than dependence on one leader.",
-         "Members continuing to live as Disciple-Makers in their own oikos.",
-         "New Discovery Groups and Spiritual Families beginning to emerge."
-        ]
-       },
-       "A helpful way to affirm this stage is:",
-       "I see you growing as a Spiritual Family that worships Jesus, loves one another, and lives together on mission.",
-       {
-        "heading": "Next Step"
-       },
-       "Spiritual Families multiply as new Discovery Groups and Spiritual Families emerge from them. As leaders stay connected, they become Local Teams—connected groups of multiplying leaders serving new groups, families, and relational networks.",
-       "Spiritual Parents may then begin serving as Local Team Leaders, helping emerging leaders stay supported as the harvest expands. These leaders gather for prayer, coaching, care, encouragement, and shared mission.",
-       "Local Team Leaders continue the same disciple-making life—abiding, sowing, helping people take root, nurturing Spiritual Families, and multiplying the harvest—while helping other leaders do the same."
-      ]
-     },
-     {
-      "id": "related",
-      "title": "Related tools",
-      "content": [
-       {
-        "links": [
-         {
-          "title": "Family Table",
-          "href": "/viri/en/family-table"
-         },
-         {
-          "title": "2–2–2 Rhythm",
-          "href": "/viri/en/222-rhythm"
-         },
-         {
-          "title": "Becoming and Multiplying Microchurches",
-          "href": "/viri/en/becoming-and-multiplying-microchurches"
-         },
-         {
-          "title": "Microchurch Practices",
-          "href": "/viri/en/microchurch-practices"
-         }
-        ]
-       }
-      ]
+      "h": "Apostolic Mission — Mission",
+      "t": "We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. As a Spiritual Family, in our oikos, affinity, neighborhood, and občina, we share the good news, make God's love tangible, and depend on the Holy Spirit to lead and empower us as we make disciples and help people experience His Kingdom."
      }
+    ],
+    "closing": [
+     "**These three elements—worship, community, and mission—are the irreducible core of church-family life, shaping how a microchurch lives together.**",
+     "To help Spiritual Families live this core with intention, the [**2–2–2 Rhythm**](/viri/en/222-rhythm) provides a simple, ordinary, and flexible monthly trellis for shared worship, connection with the wider body, and outward mission. It gives structure to the life the family is already sharing and helps these priorities remain present even in the midst of busy, scattered lives."
     ]
    }
   ]
