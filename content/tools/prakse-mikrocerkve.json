@@ -315,6 +315,7 @@
      }
     ],
     "banded": true,
+    "nav_divider": true,
     "nav_intro": "Ta vodnik prinaša napotke za skupno življenje in prakse mikrocerkve. Izberite razdelek, ki ga potrebujete."
    }
   ]
@@ -630,6 +631,7 @@
      }
     ],
     "banded": true,
+    "nav_divider": true,
     "nav_intro": "Use this guide for common practices and questions in microchurch life. Choose a section to jump to the guidance you need."
    }
   ]

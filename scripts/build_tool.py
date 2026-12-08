@@ -481,6 +481,8 @@ def b_handbook(b, k, lang):
         if intro := b.get("nav_intro"):
             content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
         content.append(overview_nav(groups, nav_label))
+        if b.get("nav_divider"):
+            content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
@@ -665,12 +667,13 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
+    has_divider = related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
     has_group_map = "group_map" in block_types
-    brand_script = '<script src="/assets/brand.js" defer></script>\n' if related_divider or has_group_map else ""
+    brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
-""".lstrip() if related_divider else ""
+""".lstrip() if has_divider else ""
     map_assets = """
 <link rel="stylesheet" href="/assets/municipality-map.css">
 <script src="/assets/groups.js" defer></script>
