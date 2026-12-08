@@ -167,13 +167,20 @@ def b_callout(b, k):
 def b_municipalities(b, k):
     source = (ROOT / "public/assets/slovenia.js").read_text(encoding="utf-8")
     geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().removesuffix(";"))
-    paths = "".join('<path d="%s"><title>%s</title></path>' % (esc(m["d"]), esc(m["n"]))
-                    for m in geometry["o"])
+    coast, clip = set(), ""
+    if b.get("land_only"):
+        mask = json.loads((ROOT / "scripts/vision-land-mask.json").read_text(encoding="utf-8"))
+        coast = set(mask["coastal_municipalities"])
+        clip = f'<defs><clipPath id="{k}-land"><path d="{esc(mask["path"])}" clip-rule="evenodd"/></clipPath></defs>'
+    paths = []
+    for municipality in geometry["o"]:
+        attrs = f' clip-path="url(#{k}-land)"' if municipality["n"] in coast else ""
+        paths.append(f'<path d="{esc(municipality["d"])}"{attrs}><title>{esc(municipality["n"])}</title></path>')
     viewbox = f'-10 -10 {geometry["w"] + 20} {geometry["h"] + 20}'
     map_svg = (f'<svg viewBox="{viewbox}" width="100%" role="img" aria-labelledby="{k}-map-title" '
                'style="display:block;max-width:760px;height:auto">'
                f'<title id="{k}-map-title" data-key="{k}-title">{esc(b["title"])}</title>'
-               f'<g fill="#1A3656" stroke="#F8F5ED" stroke-width=".8" stroke-linejoin="round">{paths}</g></svg>')
+               f'{clip}<g fill="#1A3656" stroke="#F8F5ED" stroke-width=".8" stroke-linejoin="round">{"".join(paths)}</g></svg>')
     return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
 
 
