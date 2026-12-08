@@ -5,13 +5,12 @@
 .prayer-wheel-figure{max-width:620px;margin:0 auto clamp(24px,4vw,48px);position:relative}
 .prayer-wheel{display:block;width:100%;height:auto}
 .prayer-wheel-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.prayer-wheel-links a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prayer-wheel-links,.prayer-wheel-links :is(a,path){outline:none;-webkit-tap-highlight-color:transparent}
+.prayer-wheel-links a{cursor:pointer}
 .prayer-wheel-links path{fill:var(--ivory);fill-opacity:0;pointer-events:fill}
-.prayer-wheel-links a:focus-visible{outline:none}
 .prayer-wheel-links a:is(:hover,:focus-visible) path{fill-opacity:.16}
 .prayer-wheel-links a:active path{fill-opacity:.24}
 .step[id]{scroll-margin-top:22px}
-.step:target{background:var(--ivory)}
 
 @media print{
   .prayer-wheel-figure{break-inside:avoid}

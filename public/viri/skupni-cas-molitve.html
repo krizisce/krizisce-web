@@ -24,9 +24,6 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
-<script src="/assets/brand.js" defer></script>
-<script src="/assets/kit.js" defer></script>
-<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -196,13 +193,12 @@ footer a{text-underline-offset:3px}
 .prayer-wheel-figure{max-width:620px;margin:0 auto clamp(24px,4vw,48px);position:relative}
 .prayer-wheel{display:block;width:100%;height:auto}
 .prayer-wheel-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.prayer-wheel-links a{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prayer-wheel-links,.prayer-wheel-links :is(a,path){outline:none;-webkit-tap-highlight-color:transparent}
+.prayer-wheel-links a{cursor:pointer}
 .prayer-wheel-links path{fill:var(--ivory);fill-opacity:0;pointer-events:fill}
-.prayer-wheel-links a:focus-visible{outline:none}
 .prayer-wheel-links a:is(:hover,:focus-visible) path{fill-opacity:.16}
 .prayer-wheel-links a:active path{fill-opacity:.24}
 .step[id]{scroll-margin-top:22px}
-.step:target{background:var(--ivory)}
 
 @media print{
   .prayer-wheel-figure{break-inside:avoid}
@@ -268,7 +264,6 @@ footer a{text-underline-offset:3px}
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
       <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/srecanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Srečanja</span><span class="tool-desc">Pripravite regionalno srečanje za skupnost, molitev, odkrivanje Svetega pisma, služenje in doživljanje Božjega kraljestva.</span></a></li><li><a class="tool-card" href="/viri/duhovniska-molitev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Duhovniška molitev</span><span class="tool-desc">V molitvi posredujte za ljudi in kraje, upirajte se temi in blagoslavljajte to, kar odseva Božje kraljestvo.</span></a></li><li><a class="tool-card" href="/viri/pesmarica"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pesmarica</span><span class="tool-desc">Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.</span></a></li></ul>
       <div class="related-actions">
