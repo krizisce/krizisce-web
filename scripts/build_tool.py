@@ -62,6 +62,11 @@ def pages_word(n, lang):
     return "%d %s" % (n, "page" if n == 1 else "pages")
 
 # ---------- blocks ----------
+def lead_paragraphs(lead, key):
+    paragraphs = [lead] if isinstance(lead, str) else lead
+    return "".join(f'<p data-key="{key + (f".{i}" if i > 1 else "")}">{rich(t)}</p>'
+                   for i, t in enumerate(paragraphs, 1))
+
 def head(b, key):
     out = '<div class="head">'
     heading = b.get("heading_html")
@@ -72,7 +77,7 @@ def head(b, key):
         else:
             out += f'<h2 class="label" data-key="{key}-h">{label}</h2>'
     if heading: out += '<h2 data-key="%s-h">%s</h2>' % (key, heading)
-    if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
+    if b.get("lead"): out += lead_paragraphs(b["lead"], f"{key}-p")
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
@@ -134,17 +139,34 @@ def b_list(b, k):
 def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
+def scripture_practice_rows(group, key, columns):
+    headers = "".join(f'<th scope="col">{esc(label)}</th>' for label in columns)
+    rows = []
+    for i, item in enumerate(group["items"], 1):
+        practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
+        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{esc(item["t"])}</th>'
+                    f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
+    return (f'<table class="scripture-practice" aria-labelledby="{key}-heading">'
+            f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
+        if columns := b.get("practice_columns"):
+            key = f"{k}.{gi}"
+            gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
+                      + scripture_practice_rows(g, key, columns) + '</div>')
+            continue
         rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
         gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
                   f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul></div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
-    return section(b, head(b, k) + group_cards(b, k))
+    inner = head(b, k) + group_cards(b, k)
+    if b.get("practice_columns"):
+        inner = f'<div id="{esc(b["id"])}">{inner}</div>'
+    return section(b, inner)
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
 def b_questions(b, k):
@@ -410,7 +432,7 @@ def b_handbook(b, k, lang):
             scripture_set = next(block for block in source[lang]["blocks"]
                                  if block["type"] == "groups" and block.get("id") == group["id"])
             if scripture_set.get("lead"):
-                parts.append(f'<p data-key="{key}-lead">{rich(scripture_set["lead"])}</p>')
+                parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
             parts.append(group_cards(scripture_set, f"{key}-set"))
         for index, entry in enumerate(group.get("content", []), 1):
             item_key = f"{key}.{index}"
@@ -527,6 +549,9 @@ def build(tool, lang):
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
+    if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
+           for b in c["blocks"]):
+        css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
     if "hymnal" in block_types:
         css += (ROOT / "scripts/hymnal.css").read_text(encoding="utf-8")
     if any(stage.get("lead") or stage.get("closing")

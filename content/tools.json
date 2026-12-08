@@ -368,18 +368,32 @@
    "url_en": "/viri/en/222-rhythm"
   },
   {
-   "slug_sl": "nastajanje-in-mnozenje-mikrocerkva",
-   "title_sl": "Nastajanje in množenje mikrocerkva",
-   "title_en": "Becoming and Multiplying Microchurches",
-   "card_sl": "Ob Apostolskih delih 2 presodite, kako postati mikrocerkev, razvijati voditelje in jih poslati v nove duhovne družine.",
-   "card_en": "Use Acts 2 to discern how to become a microchurch, develop leaders, and send them into new Spiritual Families.",
+   "slug_sl": "kako-postati-mikrocerkev",
+   "title_sl": "Kako postati mikrocerkev",
+   "title_en": "Becoming a Microchurch",
+   "card_sl": "Ob Apostolskih delih 2 presodite, kako lahko vaša duhovna družina zaživi kot mikrocerkev.",
+   "card_en": "Use Acts 2 to discern how your Spiritual Family can begin living as a microchurch.",
    "movement": "grow",
    "ring": null,
    "kind": "handbook",
-   "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/nastajanje-in-mnozenje-mikrocerkva.json",
+   "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/kako-postati-mikrocerkev.json",
    "status": "built (sl + en)",
-   "url_sl": "/viri/nastajanje-in-mnozenje-mikrocerkva",
-   "url_en": "/viri/en/becoming-and-multiplying-microchurches"
+   "url_sl": "/viri/kako-postati-mikrocerkev",
+   "url_en": "/viri/en/becoming-a-microchurch"
+  },
+  {
+   "slug_sl": "mnozenje-mikrocerkva",
+   "title_sl": "Množenje mikrocerkva",
+   "title_en": "Multiplying Microchurches",
+   "card_sl": "Prepoznajte, kdaj je mikrocerkev pripravljena na množenje, in pošljite voditelje v nove duhovne družine.",
+   "card_en": "Recognize when a microchurch is ready to multiply and send leaders into new Spiritual Families.",
+   "movement": "grow",
+   "ring": null,
+   "kind": "handbook",
+   "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/mnozenje-mikrocerkva.json",
+   "status": "built (sl + en)",
+   "url_sl": "/viri/mnozenje-mikrocerkva",
+   "url_en": "/viri/en/multiplying-microchurches"
   },
   {
    "slug_sl": "prakse-mikrocerkve",

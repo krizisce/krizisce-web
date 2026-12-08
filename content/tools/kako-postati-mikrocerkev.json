@@ -1,0 +1,495 @@
+{
+ "id": "kako-postati-mikrocerkev",
+ "slug": {
+  "sl": "kako-postati-mikrocerkev",
+  "en": "becoming-a-microchurch"
+ },
+ "sl": {
+  "title_plain": "Kako postati mikrocerkev",
+  "title_html": "Kako postati mikrocerkev",
+  "desc": "Ob Apostolskih delih 2 presodite, kako lahko vaša duhovna družina zaživi kot mikrocerkev.",
+  "og_desc": "Ob Apostolskih delih 2 presodite, kako lahko vaša duhovna družina zaživi kot mikrocerkev.",
+  "category": "Rastimo",
+  "kicker": "Orodje · Rastimo",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "Ta vaja skupini odkrivanja, ki postaja duhovna družina, ali obstoječi duhovni družini pomaga presoditi, kaj pomeni prevzeti odgovornost za življenje cerkvene družine. Ko skupaj razmišljate, prepoznajte, katere značilnosti so že prisotne, katere je treba še okrepiti in ali Jezus to duhovno družino vabi, da zavestno živi kot mikrocerkev."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "Postopek",
+    "items": [
+     {
+      "h": "Preberite",
+      "t": "Apostolska dela 2,36–47"
+     },
+     {
+      "h": "Opazujte življenje cerkvene družine",
+      "t": "Katere dejavnosti ali značilnosti življenja cerkvene družine vidite? Vsako omenjeno značilnost zapišite ali narišite s preprostim simbolom na papir ali tablo. Prepoznati bi morali naslednje:",
+      "bullets": [
+       "Evangelij (v. 36)",
+       "Spreobrnjenje (v. 38)",
+       "Krst (v. 38)",
+       "Sveti Duh (v. 38)",
+       "Božja beseda (v. 42)",
+       "Molitev (v. 42)",
+       "Slavljenje (v. 47)",
+       "Zbiranje (v. 46)",
+       "Skupnost / ljubezen (v. 42)",
+       "Gospodova večerja (v. 42.46)",
+       "Radodarnost (v. 45)",
+       "Poslanstvo (v. 47)",
+       "Znamenja in čudeži (v. 43)"
+      ]
+     },
+     {
+      "h": "Narišite, kaj že živite",
+      "t": "Kaj od tega že postaja del našega skupnega življenja? Na list narišite krog. V njem zapišite ali narišite značilnosti, ki jih prepoznate."
+     },
+     {
+      "h": "Prepoznajte, kaj je treba okrepiti",
+      "t": "Kaj od tega še ni del našega skupnega življenja ali se mora okrepiti? To zapišite ali narišite zunaj kroga."
+     },
+     {
+      "h": "Skupaj molite",
+      "t": "Prosite Gospoda, naj vam pokaže, kako lahko vaša skupina raste kot duhovna družina, ki skupaj živi slavljenje, skupnost in poslanstvo."
+     },
+     {
+      "h": "Predstavite vizijo življenja mikrocerkve",
+      "t": "Pogovorite se, kaj bi pomenilo, da ta duhovna družina zavestno živi kot preprost in ponovljiv izraz Cerkve. Razmislite o praksah in ritmih, ki bi vam pomagali to identiteto in poslanstvo zvesto živeti skupaj."
+     },
+     {
+      "h": "Izberite en naslednji korak",
+      "t": "Kateri preprost korak lahko naredimo ta mesec, da okrepimo skupno življenje kot takšna duhovna družina? Če skupina še nima izkušenj s krstom, z Gospodovo večerjo, radodarnostjo ali skupnim služenjem, ji lahko ta vaja pomaga prepoznati kaj od tega kot naslednji korak. Skupaj izberite en korak in se odločite, kdaj ga boste udejanjili."
+     }
+    ]
+   },
+   {
+    "type": "groups",
+    "id": "acts-2-scripture-set",
+    "single_set": true,
+    "label": "Svetopisemski sklop",
+    "heading_html": "Življenje cerkvene družine v Apostolskih delih 2",
+    "lead": [
+     "Ta svetopisemski sklop pomaga novim ali zorečim duhovnim družinam utrditi življenje cerkvene družine, ki ga vidimo v Apostolskih delih 2. Vsaka tema vključuje ključni odlomek in po potrebi tudi dodatno praktično orodje, ki skupini pomaga preprosto in na ponovljiv način živeti v skladu s svetopisemsko resničnostjo.",
+     "Novim duhovnim družinam priporočamo, da po dejavnosti iz Apostolskih del 2,36–47 začnejo s tem sklopom. Cilj je oblikovati skupen jezik in zdrave ritme duhovne družine, ki jo oblikuje Sveto pismo in se zanaša na Duha. Te odlomke uporabite pri [Družinski mizi](/viri/druzinska-miza)."
+    ],
+    "practice_columns": [
+     "Tema",
+     "Odlomek",
+     "Izbirna praktična orodja"
+    ],
+    "groups": [
+     {
+      "h": "Temelji evangelija",
+      "items": [
+       {
+        "t": "Evangelij",
+        "ref": "Luka 19,1–10",
+        "practice": [
+         {
+          "title": "Diagram treh krogov",
+          "href": "/viri/diagram-treh-krogov"
+         }
+        ]
+       },
+       {
+        "t": "Spreobrnjenje",
+        "ref": "Janez 3,1–21"
+       },
+       {
+        "t": "Odpuščanje",
+        "ref": "Matej 18,21–35",
+        "practice": [
+         {
+          "title": "Molitev za svobodo",
+          "href": "/viri/molitev-za-svobodo"
+         }
+        ]
+       },
+       {
+        "t": "Krst",
+        "ref": "Apostolska dela 8,26–40",
+        "practice": [
+         {
+          "title": "Krst",
+          "href": "/viri/prakse-mikrocerkve#baptism"
+         }
+        ]
+       },
+       {
+        "t": "Sveti Duh",
+        "ref": "Janez 14,15–26",
+        "practice": [
+         {
+          "title": "Duhovno dihanje",
+          "href": "/viri/biti-napolnjen-s-svetim-duhom"
+         }
+        ]
+       },
+       {
+        "t": "Sad Duha",
+        "ref": "Galačanom 5,16–26"
+       }
+      ]
+     },
+     {
+      "h": "Življenje cerkvene družine",
+      "items": [
+       {
+        "t": "Beseda",
+        "ref": "2 Timotej 3,14–17",
+        "practice": [
+         {
+          "title": "Čas z Bogom",
+          "href": "/viri/cas-z-bogom"
+         }
+        ]
+       },
+       {
+        "t": "Molitev",
+        "ref": "Matej 6,5–15",
+        "practice": [
+         {
+          "title": "Molitev poslušanja",
+          "href": "/viri/molitev-poslusanja"
+         }
+        ]
+       },
+       {
+        "t": "Slavljenje",
+        "ref": "Luka 7,36–50"
+       },
+       {
+        "t": "Zbiranje",
+        "ref": "Hebrejcem 10,19–25",
+        "practice": [
+         {
+          "title": "Družinska miza",
+          "href": "/viri/druzinska-miza"
+         }
+        ]
+       },
+       {
+        "t": "Ljubezen",
+        "ref": "Janez 13,1–17"
+       },
+       {
+        "t": "Gospodova večerja",
+        "ref": "Luka 22,7–20",
+        "practice": [
+         {
+          "title": "Gospodova večerja",
+          "href": "/viri/prakse-mikrocerkve#lords-supper"
+         }
+        ]
+       },
+       {
+        "t": "Radodarnost",
+        "ref": "Apostolska dela 4,32–35"
+       },
+       {
+        "t": "Sprava",
+        "ref": "Matej 18,15–20"
+       }
+      ]
+     },
+     {
+      "h": "Poslanstvo in moč",
+      "items": [
+       {
+        "t": "Znamenja in čudeži",
+        "ref": "Luka 5,17–26"
+       },
+       {
+        "t": "Duhovni darovi",
+        "ref": "1 Korinčanom 12,4–11"
+       },
+       {
+        "t": "Pet služb",
+        "ref": "Efežanom 4,11–16",
+        "practice": [
+         {
+          "title": "Pet služb",
+          "href": "/viri/pet-sluzb"
+         }
+        ]
+       },
+       {
+        "t": "Poslanstvo",
+        "ref": "Luka 10,1–11",
+        "practice": [
+         {
+          "title": "Molitveni sprehod",
+          "href": "/viri/molitveni-sprehod"
+         },
+         {
+          "title": "Zemljevid oikos",
+          "href": "/viri/zemljevid-oikos"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Prakse mikrocerkve",
+    "text": "Uporabite pregled praks mikrocerkve, ko se odločate za naslednji korak.",
+    "link": {
+     "href": "/viri/prakse-mikrocerkve",
+     "label": "Prakse mikrocerkve"
+    }
+   }
+  ]
+ },
+ "en": {
+  "title_plain": "Becoming a Microchurch",
+  "title_html": "Becoming a Microchurch",
+  "desc": "Use Acts 2 to discern how your Spiritual Family can begin living as a microchurch.",
+  "og_desc": "Use Acts 2 to discern how your Spiritual Family can begin living as a microchurch.",
+  "category": "Grow",
+  "kicker": "Tool · Grow",
+  "blocks": [
+   {
+    "type": "text",
+    "paragraphs": [
+     "This exercise helps a Discovery Group that is becoming a Spiritual Family—or an existing Spiritual Family—discern what it means to take responsibility for church-family life. As you reflect together, identify what characteristics are already present, what still needs to be strengthened, and whether Jesus is inviting this Spiritual Family to intentionally live as a microchurch."
+    ]
+   },
+   {
+    "type": "steps",
+    "paper": true,
+    "label": "The Process",
+    "items": [
+     {
+      "h": "Read",
+      "t": "Acts 2:36–47"
+     },
+     {
+      "h": "Notice Church-Family Life",
+      "t": "What activities or characteristics of church-family life do you see? As each one is mentioned, write it down or draw a simple symbol on a piece of paper or whiteboard. You should identify the following characteristics:",
+      "bullets": [
+       "Gospel (v. 36)",
+       "Repentance (v. 38)",
+       "Baptism (v. 38)",
+       "Holy Spirit (v. 38)",
+       "God's Word (v. 42)",
+       "Prayer (v. 42)",
+       "Worship (v. 47)",
+       "Gathering (v. 46)",
+       "Fellowship / love (v. 42)",
+       "The Lord's Supper (v. 42, 46)",
+       "Generosity (v. 45)",
+       "Mission (v. 47)",
+       "Signs and wonders (v. 43)"
+      ]
+     },
+     {
+      "h": "Draw What Is Already Present",
+      "t": "Which of these are already becoming part of our life together? Draw a circle on the page. Write or draw the ones you identify inside the circle."
+     },
+     {
+      "h": "Identify What Needs Strengthening",
+      "t": "Which of these are not yet part of our life together, or need to become stronger? Write or draw those outside the circle."
+     },
+     {
+      "h": "Pray Together",
+      "t": "Ask the Lord how your group can grow as a Spiritual Family that practices worship, community, and mission together."
+     },
+     {
+      "h": "Discuss the Vision for Microchurch Life",
+      "t": "Discuss what it would mean for this Spiritual Family to intentionally live as a simple and reproducible expression of the Church. Consider the practices and rhythms that could help you faithfully live out that identity and mission together."
+     },
+     {
+      "h": "Choose One Next Step",
+      "t": "What is one simple step we can take this month to strengthen our life together as this kind of Spiritual Family? If the group has not yet practiced baptism, the Lord's Supper, generosity, or serving together, this exercise may help the group recognize one of those as a next step. Choose one step together and decide when you will practice it."
+     }
+    ]
+   },
+   {
+    "type": "groups",
+    "id": "acts-2-scripture-set",
+    "single_set": true,
+    "label": "Scripture Set",
+    "heading_html": "Acts 2 Church-Family Life",
+    "lead": [
+     "This Scripture set helps new or maturing Spiritual Families become established in the church-family life we see in Acts 2. Each theme includes a key passage and, when helpful, an optional practice tool that can help the group live out that biblical reality in a simple, reproducible way.",
+     "We recommend that new Spiritual Families begin with this set after completing the Acts 2:36–47 activity. The goal is to establish shared language and healthy rhythms as a Spiritual Family—shaped by Scripture and dependent on the Spirit. Use these passages in your [Family Table](/viri/en/family-table) times."
+    ],
+    "practice_columns": [
+     "Theme",
+     "Passage",
+     "Optional Practice Tools"
+    ],
+    "groups": [
+     {
+      "h": "Gospel Foundations",
+      "items": [
+       {
+        "t": "Gospel",
+        "ref": "Luke 19:1–10",
+        "practice": [
+         {
+          "title": "3 Circles Diagram",
+          "href": "/viri/en/3-circles"
+         }
+        ]
+       },
+       {
+        "t": "Repentance",
+        "ref": "John 3:1–21"
+       },
+       {
+        "t": "Forgiveness",
+        "ref": "Matthew 18:21–35",
+        "practice": [
+         {
+          "title": "Freedom Prayer",
+          "href": "/viri/en/freedom-prayer"
+         }
+        ]
+       },
+       {
+        "t": "Baptism",
+        "ref": "Acts 8:26–40",
+        "practice": [
+         {
+          "title": "Baptism",
+          "href": "/viri/en/microchurch-practices#baptism"
+         }
+        ]
+       },
+       {
+        "t": "Holy Spirit",
+        "ref": "John 14:15–26",
+        "practice": [
+         {
+          "title": "Spiritual Breathing",
+          "href": "/viri/en/being-filled-with-the-holy-spirit"
+         }
+        ]
+       },
+       {
+        "t": "Fruit of the Spirit",
+        "ref": "Galatians 5:16–26"
+       }
+      ]
+     },
+     {
+      "h": "Church-Family Life",
+      "items": [
+       {
+        "t": "Word",
+        "ref": "2 Timothy 3:14–17",
+        "practice": [
+         {
+          "title": "Time With God",
+          "href": "/viri/en/time-with-god"
+         }
+        ]
+       },
+       {
+        "t": "Prayer",
+        "ref": "Matthew 6:5–15",
+        "practice": [
+         {
+          "title": "Listening Prayer",
+          "href": "/viri/en/listening-prayer"
+         }
+        ]
+       },
+       {
+        "t": "Worship",
+        "ref": "Luke 7:36–50"
+       },
+       {
+        "t": "Gathering",
+        "ref": "Hebrews 10:19–25",
+        "practice": [
+         {
+          "title": "Family Table",
+          "href": "/viri/en/family-table"
+         }
+        ]
+       },
+       {
+        "t": "Love",
+        "ref": "John 13:1–17"
+       },
+       {
+        "t": "Lord's Supper",
+        "ref": "Luke 22:7–20",
+        "practice": [
+         {
+          "title": "Lord's Supper",
+          "href": "/viri/en/microchurch-practices#lords-supper"
+         }
+        ]
+       },
+       {
+        "t": "Generosity",
+        "ref": "Acts 4:32–35"
+       },
+       {
+        "t": "Reconciliation",
+        "ref": "Matthew 18:15–20"
+       }
+      ]
+     },
+     {
+      "h": "Mission and Power",
+      "items": [
+       {
+        "t": "Signs and Wonders",
+        "ref": "Luke 5:17–26"
+       },
+       {
+        "t": "Spiritual Gifts",
+        "ref": "1 Corinthians 12:4–11"
+       },
+       {
+        "t": "Fivefold Ministry",
+        "ref": "Ephesians 4:11–16",
+        "practice": [
+         {
+          "title": "The Fivefold Ministry",
+          "href": "/viri/en/fivefold-ministry"
+         }
+        ]
+       },
+       {
+        "t": "Mission",
+        "ref": "Luke 10:1–11",
+        "practice": [
+         {
+          "title": "Prayer Walking",
+          "href": "/viri/en/prayer-walking"
+         },
+         {
+          "title": "Oikos Map",
+          "href": "/viri/en/oikos-map"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "callout",
+    "label": "Microchurch Practices",
+    "text": "Use the Microchurch Practices guide as you choose a next step together.",
+    "link": {
+     "href": "/viri/en/microchurch-practices",
+     "label": "Microchurch Practices"
+    }
+   }
+  ]
+ }
+}
