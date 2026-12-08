@@ -5,7 +5,8 @@ Usage (repo root):  python3 scripts/build_tool.py            # all tools
 Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
-import sys, json, re, html, pathlib, subprocess, math
+import sys, json, re, html, pathlib, subprocess
+from xml.etree import ElementTree
 from dbs_lead import render as render_dbs_lead
 from resource_cards import TOOLS_BY_SLUG, tool_cards
 
@@ -112,6 +113,9 @@ def b_text(b, k):
         else:
             paragraphs.append(f'<blockquote class="pullquote"><p data-key="{key}">'
                               f'{rich(entry["quote"])}</p></blockquote>')
+    if bullets := b.get("bullets"):
+        items = "".join(li_html(item, f"{k}-bullet-{i}") for i, item in enumerate(bullets, 1))
+        paragraphs.append(f'<ul class="intro-bullets">{items}</ul>')
     if summary := b.get("count_summary"):
         counts = "".join(f'<li><b>{esc(str(item["count"]))}</b><span>{esc(item["title"])}</span></li>'
                          for item in summary["items"])
@@ -148,7 +152,7 @@ def b_cards(b, k):
     body = "".join(items)
     listing = f'<ul class="voices voice-arrows" role="list">{body}</ul>' if arrows else f'<ol class="voices">{body}</ol>'
     return section(b, head(b, k) + listing)
-def b_steps(b, k, topics=None):
+def b_steps(b, k, topics=None, *, before_steps="", anchor_prefix=None):
     out = []
     for i, s in enumerate(b["items"], 1):
         body = ""
@@ -170,10 +174,10 @@ def b_steps(b, k, topics=None):
             body += (f'<div class="step-topics"><p data-key="{k}.{i}-topic-intro">{rich(s["topic_intro"])}</p>'
                      f'<nav class="topic-links" aria-label="{esc(topics["heading_html"])}">{links}</nav></div>')
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
-        anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
+        anchor = f' id="{anchor_prefix}-step-{i}"' if anchor_prefix else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     closing = list_closing(b, k)
-    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out) + closing, "process-section")
+    return section(b, head(b, k) + before_steps + '<ol class="step-list">%s</ol>' % "".join(out) + closing, "process-section")
 def list_closing(b, k):
     return f'<p class="list-closing" data-key="{k}-closing">{rich(b["closing"])}</p>' if b.get("closing") else ""
 def b_list(b, k):
@@ -367,24 +371,25 @@ def b_three_circles(b, k):
 
 
 def b_prayer_wheel(b, k):
-    items = b["items"]
-    sectors = []
-    for i, item in enumerate(items):
-        start = i * 2 * math.pi / len(items) - math.pi / 2
-        end = start + 2 * math.pi / len(items)
-        mid = (start + end) / 2
-        x1, y1 = 160 + 138 * math.cos(start), 160 + 138 * math.sin(start)
-        x2, y2 = 160 + 138 * math.cos(end), 160 + 138 * math.sin(end)
-        x, y = 160 + 105 * math.cos(mid), 160 + 105 * math.sin(mid)
-        path = f"M160 160L{x1:.2f} {y1:.2f}A138 138 0 0 1 {x2:.2f} {y2:.2f}Z"
-        label = f'{i + 1}. {item["h"]}'
-        sectors.append(f'<a href="#{k}-step-{i + 1}" aria-label="{esc(label)}" style="--step:{i}">'
-                       f'<title>{esc(label)}</title><path d="{path}"/><text x="{x:.2f}" y="{y:.2f}">{i + 1}</text></a>')
-    wheel = (f'<svg class="prayer-wheel" viewBox="0 0 320 320" aria-label="{esc(b["wheel_title"])}">'
-             f'<text class="prayer-wheel-start" x="160" y="12" data-key="{k}-start">{esc(b["start"])}</text>'
-             f'{"".join(sectors)}<circle cx="160" cy="160" r="48"/>'
-             f'<text class="prayer-wheel-time" x="160" y="160" data-key="{k}-minutes">{esc(b["time"])}</text></svg>')
-    return section(b, wheel, "prayer-wheel-block") + b_steps(dict(b, anchors=True), k)
+    # Preserve the original fragments when the process moves higher on the page.
+    anchor_prefix = "b5"
+    wheel = (f'<img class="prayer-wheel" src="{esc(b["artwork"])}" '
+             f'alt="{esc(b["heading_html"])}" width="1000" height="1000">')
+    svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+    # The first layer groups the wedges by color. Read them clockwise from the start arrow.
+    wedges = svg.find("svg:g", ns).findall("./svg:g//svg:path", ns)
+    clockwise = (0, 8, 4, 2, 6, 10, 1, 9, 5, 3, 7, 11)
+    if len(wedges) != len(clockwise) or len(b["items"]) != len(clockwise):
+        raise ValueError(f'Expected 12 Prayer Wheel wedges and steps for {b["artwork"]}')
+    links = []
+    for i, index in enumerate(clockwise, 1):
+        label = f'{i}. {b["items"][i - 1]["h"]}'
+        path = esc(wedges[index].attrib["d"])
+        links.append(f'<a href="#{anchor_prefix}-step-{i}" tabindex="0" aria-label="{esc(label)}"><path d="{path}"/></a>')
+    controls = f'<svg class="prayer-wheel-links" viewBox="{esc(svg.attrib["viewBox"])}">{"".join(links)}</svg>'
+    figure = f'<figure class="prayer-wheel-figure">{wheel}{controls}</figure>'
+    return b_steps(b, k, before_steps=figure, anchor_prefix=anchor_prefix)
 
 
 def overview_links(links):
