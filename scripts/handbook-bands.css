@@ -1,0 +1,12 @@
+.handbook-nav-intro p{max-width:65ch;margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .handbook-nav-intro{display:none}
+  .dialogue-pair{break-inside:avoid}
+}

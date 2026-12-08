@@ -86,7 +86,17 @@ def section(b, inner, cls=""):
 def li_html(item, key, marker=""):
     if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
     sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
-    return '<li data-key="%s">%s%s%s</li>' % (key, marker, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+    nested = f"<ul>{sub}</ul>" if sub else ""
+    if dialogue := item.get("dialogue"):
+        leader = esc(dialogue["leader"])
+        people = esc(dialogue["people"])
+        pairs = "".join(
+            f'<li><div class="dialogue-pair"><p><b>{leader}:</b> {rich(prompt)}</p>'
+            f'<p><b>{people}:</b> {rich(response)}</p></div></li>'
+            for prompt, response in dialogue["pairs"]
+        )
+        nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
+    return f'<li data-key="{key}">{marker}{rich(item["t"])}{nested}</li>'
 
 def b_text(b, k):
     paragraphs = []
@@ -468,6 +478,8 @@ def b_handbook(b, k, lang):
     groups = b["sections"]
     content = []
     if nav_label := b.get("nav_label"):
+        if intro := b.get("nav_intro"):
+            content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
         content.append(overview_nav(groups, nav_label))
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
@@ -493,7 +505,12 @@ def b_handbook(b, k, lang):
                 tag = "ol" if "steps" in entry else "ul"
                 items = entry["steps"] if tag == "ol" else entry["items"]
                 parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
-        content.append(f'<section class="handbook-section" id="{anchor}-section" aria-labelledby="{anchor}">'
+        classes = "handbook-section"
+        if b.get("banded"):
+            classes += " handbook-band"
+            if group_index % 2 == 0:
+                classes += " paper"
+        content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        '<div class="wrap"><div class="handbook-copy">' + "\n".join(parts)
                        + '</div></div></section>')
     return "\n".join(content)
@@ -599,6 +616,8 @@ def build(tool, lang):
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
+    if any(b["type"] == "handbook" and b.get("banded") for b in c["blocks"]):
+        css += (ROOT / "scripts/handbook-bands.css").read_text(encoding="utf-8")
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
