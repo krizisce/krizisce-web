@@ -1,0 +1,13 @@
+.intro .verse p{color:inherit;max-width:none}
+.voice-arrows{gap:0}
+.voice-arrows .voice{grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:18px 0;border-radius:0}
+.voice-arrows .voice+.voice{border-top:1px solid var(--rule)}
+.voice-arrows .voice:nth-child(1){--voice-accent:var(--navy)}
+.voice-arrows .voice:nth-child(2){--voice-accent:var(--blue)}
+.voice-arrows .voice:nth-child(3){--voice-accent:var(--mid)}
+.voice-arrows .voice:nth-child(4){--voice-accent:var(--orange)}
+.voice-arrows .voice:nth-child(5){--voice-accent:var(--ochre)}
+.voice-arrows .voice>h3,.voice-arrows .voice>.kz-s{color:var(--voice-accent,var(--navy))}
+.voice-arrows .voice>.kz-s{grid-row:span 2;width:11px;margin-top:.7em;transform:rotate(90deg)}
+.process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
+.next-section .next-action{padding:0;background:none}

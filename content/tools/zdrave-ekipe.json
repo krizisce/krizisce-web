@@ -23,54 +23,84 @@
     ]
    },
    {
-    "type": "list",
+    "type": "steps",
     "heading_html": "Dogovori v ekipi",
     "lead": "Tudi skupno vodenje potrebuje jasnost. Preprosti dogovori ljudem pomagajo, da delujejo svobodno, obenem pa ostajajo povezani in odgovorni. Cilj ni vsega formalizirati, temveč razjasniti pomembne stvari.",
     "items": [
-     "Namen: Kaj je Bog zaupal tej ekipi? Komu služimo in kakšna je naša odgovornost? Kaj sodi k tej ekipi in kaj ne?",
-     "Ljudje: Katere odgovornosti in darove Petih služb prinaša vsak posameznik? Kateri glasovi so močni, tihi ali manjkajo? Kdo potrebuje več zaupanja ali priložnosti za vodenje?",
-     "Ritmi: Kdaj in kako bomo molili, se srečevali, komunicirali in delili pomembne informacije? Kdaj mora sodelovati celotna ekipa?",
-     "Odnosi: Kako bomo skrbeli drug za drugega, dajali iskrene povratne informacije, izražali skrbi in reševali spore?",
-     "Odločitve: O čem lahko posamezniki odločajo v okviru svoje odgovornosti? Kaj potrebuje širši prispevek ali odločitev ekipe? Kaj presega pristojnost ekipe?"
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Dogovor naj bo dovolj preprost za uporabo. Znova ga preglejte, ko se ekipa spremeni, odgovornosti zrastejo ali način dela ne služi več dobro poslanstvu."
-    ]
+     {
+      "h": "Namen",
+      "t": "Kaj je Bog zaupal tej ekipi? Komu služimo in kakšna je naša odgovornost? Kaj sodi k tej ekipi in kaj ne?"
+     },
+     {
+      "h": "Ljudje",
+      "t": "Katere odgovornosti in darove Petih služb prinaša vsak posameznik? Kateri glasovi so močni, tihi ali manjkajo? Kdo potrebuje več zaupanja ali priložnosti za vodenje?"
+     },
+     {
+      "h": "Ritmi",
+      "t": "Kdaj in kako bomo molili, se srečevali, komunicirali in delili pomembne informacije? Kdaj mora sodelovati celotna ekipa?"
+     },
+     {
+      "h": "Odnosi",
+      "t": "Kako bomo skrbeli drug za drugega, dajali iskrene povratne informacije, izražali skrbi in reševali spore?"
+     },
+     {
+      "h": "Odločitve",
+      "t": "O čem lahko posamezniki odločajo v okviru svoje odgovornosti? Kaj potrebuje širši prispevek ali odločitev ekipe? Kaj presega pristojnost ekipe?"
+     }
+    ],
+    "paper": true,
+    "label": "Postopek",
+    "closing": "Dogovor naj bo dovolj preprost za uporabo. Znova ga preglejte, ko se ekipa spremeni, odgovornosti zrastejo ali način dela ne služi več dobro poslanstvu."
    },
    {
     "type": "list",
     "heading_html": "Prisluhnite celotni ekipi",
     "lead": "Pet služb lahko ekipi pomaga slišati poglede, ki bi jih sicer spregledala. Pri načrtovanju, reševanju težave ali presojanju pomembne odločitve upoštevajte vsak glas:",
     "items": [
-     "Pastir: Kako bo to vplivalo na ljudi in kako lahko dobro poskrbimo zanje?",
-     "Prerok: Kam nas Bog vodi in kaj je treba znova uskladiti z njim?",
-     "Učitelj: Kaj pravi Sveto pismo in kaj smo spregledali?",
-     "Evangelist: Koga želimo doseči in kako lahko vzpostavimo stik?",
-     "Apostol: Kateri je naslednji zvesti korak k množenju?"
-    ]
+     {
+      "t": "**Pastir:** Kako bo to vplivalo na ljudi in kako lahko dobro poskrbimo zanje?",
+      "arrow_color": "orange"
+     },
+     {
+      "t": "**Prerok:** Kam nas Bog vodi in kaj je treba znova uskladiti z njim?",
+      "arrow_color": "blue"
+     },
+     {
+      "t": "**Učitelj:** Kaj pravi Sveto pismo in kaj smo spregledali?",
+      "arrow_color": "ochre"
+     },
+     {
+      "t": "**Evangelist:** Koga želimo doseči in kako lahko vzpostavimo stik?",
+      "arrow_color": "mid"
+     },
+     {
+      "t": "**Apostol:** Kateri je naslednji zvesti korak k množenju?",
+      "arrow_color": "navy"
+     }
+    ],
+    "arrows": true,
+    "closing": "Zaporedje je orodje, ne formula. Tudi kadar neki dar ni močno zastopan, postavite njegovo vprašanje. Bodite pozorni na spregledane glasove in ne dovolite, da prevlada en dar, osebnost ali položaj."
    },
    {
-    "type": "text",
-    "paragraphs": [
-     "Zaporedje je orodje, ne formula. Tudi kadar neki dar ni močno zastopan, postavite njegovo vprašanje. Bodite pozorni na spregledane glasove in ne dovolite, da prevlada en dar, osebnost ali položaj."
-    ]
-   },
-   {
-    "type": "list",
+    "type": "triplet",
     "heading_html": "Odločajte jasno",
     "lead": "Pred pomembno odločitvijo razjasnite, o čem odločate, kdo nosi odgovornost in čigav prispevek potrebujete. Vsaka odločitev ne potrebuje celotne ekipe.",
     "items": [
-     "Zaupane odločitve: Kadar nekaj sodi v dogovorjeno odgovornost posameznika, naj običajno odloči ta oseba. Poiščite nasvet pri ljudeh, na katere bo odločitev vplivala ali imajo ustrezno modrost, nato se odločite in odločitev sporočite.",
-     "Odločitve ekipe: Kadar odločitev pomembno vpliva na skupno smer, odnose, odgovornosti ali vire, jo presojajte skupaj. Iščite enotnost in razjasnite, kdo bo sprejel končno odločitev, če se ne boste uskladili.",
-     "Širše odločitve: Kadar gre za skupni nauk ali DNK, zaščito ljudi, pomembno pravno ali finančno odgovornost ali zadeve zunaj pristojnosti ekipe, razširite krog podpore na ustrezne voditelje širše mreže."
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+     {
+      "h": "Zaupane odločitve",
+      "t": "Kadar nekaj sodi v dogovorjeno odgovornost posameznika, naj običajno odloči ta oseba. Poiščite nasvet pri ljudeh, na katere bo odločitev vplivala ali imajo ustrezno modrost, nato se odločite in odločitev sporočite."
+     },
+     {
+      "h": "Odločitve ekipe",
+      "t": "Kadar odločitev pomembno vpliva na skupno smer, odnose, odgovornosti ali vire, jo presojajte skupaj. Iščite enotnost in razjasnite, kdo bo sprejel končno odločitev, če se ne boste uskladili."
+     },
+     {
+      "h": "Širše odločitve",
+      "t": "Kadar gre za skupni nauk ali DNK, zaščito ljudi, pomembno pravno ali finančno odgovornost ali zadeve zunaj pristojnosti ekipe, razširite krog podpore na ustrezne voditelje širše mreže."
+     }
+    ],
+    "paper": true,
+    "closing": [
      "Odločitve sprejemajte čim bližje delu, kolikor to odgovornost dopušča. Lokalna odgovornost ne pomeni izolacije in širše vodenje naj ne prevzema odločitev, ki sodijo na lokalno raven."
     ]
    },
@@ -86,6 +116,7 @@
    {
     "type": "list",
     "heading_html": "Občasno se vprašajte:",
+    "panel": true,
     "items": [
      "Ali jasno razumemo svoj namen in svoje odgovornosti?",
      "Ali uživamo v družbi drug drugega in delamo prostor za praznovanje in zabavo?",
@@ -115,54 +146,84 @@
     ]
    },
    {
-    "type": "list",
+    "type": "steps",
     "heading_html": "Team Agreements",
     "lead": "Shared leadership still needs clarity. Simple agreements help people act with freedom while remaining connected and accountable. The goal is not to formalize everything, but to make the important things clear.",
     "items": [
-     "Purpose: What has God entrusted to this team? Who are we serving, and what is our responsibility? What belongs to this team, and what does not?",
-     "People: What responsibilities and APEST gifts does each person bring? Which voices are strong, quiet, or missing? Who needs greater trust or opportunity to lead?",
-     "Rhythms: When and how will we pray, meet, communicate, and share important information? What requires the whole team?",
-     "Relationships: How will we care for one another, give honest feedback, raise concerns, and address conflict?",
-     "Decisions: What can people decide within their responsibility? What needs wider input or a team decision? What is beyond the team?"
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Keep the agreement simple enough to use. Revisit it when the team changes, responsibilities grow, or the way you are working no longer serves the mission well."
-    ]
+     {
+      "h": "Purpose",
+      "t": "What has God entrusted to this team? Who are we serving, and what is our responsibility? What belongs to this team, and what does not?"
+     },
+     {
+      "h": "People",
+      "t": "What responsibilities and APEST gifts does each person bring? Which voices are strong, quiet, or missing? Who needs greater trust or opportunity to lead?"
+     },
+     {
+      "h": "Rhythms",
+      "t": "When and how will we pray, meet, communicate, and share important information? What requires the whole team?"
+     },
+     {
+      "h": "Relationships",
+      "t": "How will we care for one another, give honest feedback, raise concerns, and address conflict?"
+     },
+     {
+      "h": "Decisions",
+      "t": "What can people decide within their responsibility? What needs wider input or a team decision? What is beyond the team?"
+     }
+    ],
+    "paper": true,
+    "label": "The Process",
+    "closing": "Keep the agreement simple enough to use. Revisit it when the team changes, responsibilities grow, or the way you are working no longer serves the mission well."
    },
    {
     "type": "list",
     "heading_html": "Listen to the Whole Team",
     "lead": "APEST can help a team hear perspectives it might otherwise miss. When planning, solving a problem, or discerning an important decision, consider each voice:",
     "items": [
-     "Shepherd: How will this affect people, and how can we care well?",
-     "Prophet: Where is God leading, and what needs to realign?",
-     "Teacher: What does Scripture say, and what are we missing?",
-     "Evangelist: Who are we trying to reach, and how can we connect?",
-     "Apostle: What is the faithful next step toward multiplication?"
-    ]
+     {
+      "t": "**Shepherd:** How will this affect people, and how can we care well?",
+      "arrow_color": "orange"
+     },
+     {
+      "t": "**Prophet:** Where is God leading, and what needs to realign?",
+      "arrow_color": "blue"
+     },
+     {
+      "t": "**Teacher:** What does Scripture say, and what are we missing?",
+      "arrow_color": "ochre"
+     },
+     {
+      "t": "**Evangelist:** Who are we trying to reach, and how can we connect?",
+      "arrow_color": "mid"
+     },
+     {
+      "t": "**Apostle:** What is the faithful next step toward multiplication?",
+      "arrow_color": "navy"
+     }
+    ],
+    "arrows": true,
+    "closing": "The sequence is a tool, not a formula. Even when a gift is not strongly represented, ask its question. Pay attention to overlooked voices, and do not let one gifting, personality, or position dominate."
    },
    {
-    "type": "text",
-    "paragraphs": [
-     "The sequence is a tool, not a formula. Even when a gift is not strongly represented, ask its question. Pay attention to overlooked voices, and do not let one gifting, personality, or position dominate."
-    ]
-   },
-   {
-    "type": "list",
+    "type": "triplet",
     "heading_html": "Make Decisions Clearly",
     "lead": "Before a significant decision, clarify what is being decided, who carries responsibility, and whose input is needed. Not every decision needs the whole team.",
     "items": [
-     "Entrusted Decisions: When something falls within a person's agreed responsibility, that person should normally decide. Seek advice from those affected or with relevant wisdom, then decide and communicate.",
-     "Team Decisions: When a decision significantly affects shared direction, relationships, responsibilities, or resources, discern it together. Seek unity and clarify who will make the final decision if agreement does not emerge.",
-     "Wider Decisions: When something concerns shared doctrine or DNA, safeguarding, significant legal or financial responsibility, or matters beyond the team's authority, widen the circle of support to the appropriate wider leaders."
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+     {
+      "h": "Entrusted Decisions",
+      "t": "When something falls within a person's agreed responsibility, that person should normally decide. Seek advice from those affected or with relevant wisdom, then decide and communicate."
+     },
+     {
+      "h": "Team Decisions",
+      "t": "When a decision significantly affects shared direction, relationships, responsibilities, or resources, discern it together. Seek unity and clarify who will make the final decision if agreement does not emerge."
+     },
+     {
+      "h": "Wider Decisions",
+      "t": "When something concerns shared doctrine or DNA, safeguarding, significant legal or financial responsibility, or matters beyond the team's authority, widen the circle of support to the appropriate wider leaders."
+     }
+    ],
+    "paper": true,
+    "closing": [
      "Make decisions as close to the work as responsibly possible. Local ownership does not mean isolation, and wider leadership should not take over decisions that belong locally."
     ]
    },
@@ -178,6 +239,7 @@
    {
     "type": "list",
     "heading_html": "Periodically ask:",
+    "panel": true,
     "items": [
      "Are we clear about our purpose and responsibilities?",
      "Are we enjoying one another and making room for celebration and fun?",

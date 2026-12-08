@@ -28,14 +28,21 @@
     ]
    },
    {
-    "type": "list",
-    "paper": true,
-    "label": "Ritmi",
-    "heading_html": "Dnevno, tedensko, <em>v posameznih obdobjih.</em>",
+    "type": "triplet",
+    "heading_html": "Ritmi počitka",
     "items": [
-     "**Vsak dan:** Določite reden čas, ko se delo konča. Naredite prostor za spanje, molitev, obroke, odnose, gibanje, tišino in druge navade, ki vas obnavljajo. Pustite si dovolj prostega prostora, da se vsak del življenja ne spremeni v delo.",
-     "**Vsak teden:** Vzpostavite reden ritem sobotnega počitka, ko prenehate z običajnim delom. Kadar je mogoče, si rezervirajte cel dan. Pripravite se vnaprej, da vas nedokončane naloge ne vlečejo vedno znova nazaj. Počivajte, slavite, uživajte v Božjih darovih, preživljajte čas z ljudmi, ki jih imate radi, in naredite prostor za dejavnosti, ki vas obnavljajo in razveseljujejo.",
-     "**V posameznih obdobjih:** Med letom načrtujte daljši odmik od običajnih odgovornosti z dopustom, duhovnim umikom ali drugim načrtnim premorom. Ne čakajte, da vas izčrpanost prisili v počitek."
+     {
+      "h": "Vsak dan",
+      "t": "Določite reden čas, ko se delo konča. Naredite prostor za spanje, molitev, obroke, odnose, gibanje, tišino in druge navade, ki vas obnavljajo. Pustite si dovolj prostega prostora, da se vsak del življenja ne spremeni v delo."
+     },
+     {
+      "h": "Vsak teden",
+      "t": "Vzpostavite reden ritem sobotnega počitka, ko prenehate z običajnim delom. Kadar je mogoče, si rezervirajte cel dan. Pripravite se vnaprej, da vas nedokončane naloge ne vlečejo vedno znova nazaj. Počivajte, slavite, uživajte v Božjih darovih, preživljajte čas z ljudmi, ki jih imate radi, in naredite prostor za dejavnosti, ki vas obnavljajo in razveseljujejo."
+     },
+     {
+      "h": "V posameznih obdobjih",
+      "t": "Med letom načrtujte daljši odmik od običajnih odgovornosti z dopustom, duhovnim umikom ali drugim načrtnim premorom. Ne čakajte, da vas izčrpanost prisili v počitek."
+     }
     ]
    },
    {
@@ -68,9 +75,7 @@
    },
    {
     "type": "questions",
-    "paper": true,
-    "label": "Pogled na celotno življenje",
-    "heading_html": "Kako je <em>z vami?</em>",
+    "heading_html": "Pogled na celotno življenje",
     "lead": "Počitek je en del zdravega vodenja. Občasno – zlasti pri mentorskem coachingu – se upočasnite in opazujte, kaj se dogaja na vseh področjih vašega življenja:",
     "items": [
      "Kakšno je trenutno moje življenje z Jezusom?",
@@ -84,7 +89,6 @@
    {
     "type": "callout",
     "action": true,
-    "label": "Za konec",
     "text": "Ne čakajte na izgorelost, preden kaj spremenite. Včasih zvestoba pomeni vztrajati; včasih pa pomeni upočasniti se, počivati, sprejeti pomoč, deliti odgovornost ali reči ne, da bi lahko dolgoročno ostali zdravi in zvesti."
    }
   ]
@@ -109,14 +113,21 @@
     ]
    },
    {
-    "type": "list",
-    "paper": true,
-    "label": "Rhythms",
-    "heading_html": "Daily, weekly, <em>seasonally.</em>",
+    "type": "triplet",
+    "heading_html": "Rhythms of Rest",
     "items": [
-     "**Daily:** Create regular points when work ends. Make room for sleep, prayer, meals, relationships, movement, quiet, and other practices that restore you. Protect enough margin that every part of life does not become work.",
-     "**Weekly:** Establish a regular Sabbath rhythm when you cease from ordinary work. When possible, protect a full day. Prepare beforehand so unfinished tasks do not continually pull you back. Rest, worship, enjoy God's gifts, spend time with people you love, and make space for activities that restore and delight you.",
-     "**Seasonally:** Plan longer times during the year to step away from normal responsibilities through vacation, retreat, or another intentional break. Do not wait until exhaustion makes rest unavoidable."
+     {
+      "h": "Daily",
+      "t": "Create regular points when work ends. Make room for sleep, prayer, meals, relationships, movement, quiet, and other practices that restore you. Protect enough margin that every part of life does not become work."
+     },
+     {
+      "h": "Weekly",
+      "t": "Establish a regular Sabbath rhythm when you cease from ordinary work. When possible, protect a full day. Prepare beforehand so unfinished tasks do not continually pull you back. Rest, worship, enjoy God's gifts, spend time with people you love, and make space for activities that restore and delight you."
+     },
+     {
+      "h": "Seasonally",
+      "t": "Plan longer times during the year to step away from normal responsibilities through vacation, retreat, or another intentional break. Do not wait until exhaustion makes rest unavoidable."
+     }
     ]
    },
    {
@@ -149,9 +160,7 @@
    },
    {
     "type": "questions",
-    "paper": true,
-    "label": "A Whole-Person Check-In",
-    "heading_html": "How are <em>you?</em>",
+    "heading_html": "A Whole-Person Check-In",
     "lead": "Rest is one part of healthy leadership. From time to time—especially in Mentor Coaching—slow down and notice what is happening across your life:",
     "items": [
      "How is my life with Jesus right now?",
@@ -165,7 +174,6 @@
    {
     "type": "callout",
     "action": true,
-    "label": "Finally",
     "text": "Do not wait for burnout before making a change. Sometimes faithfulness means persevering; sometimes it means slowing down, resting, receiving help, sharing responsibility, or saying no so that you can remain healthy and faithful over time."
    }
   ]

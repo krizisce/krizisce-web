@@ -1,0 +1,2 @@
+.list-panel{max-width:52rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.list-panel .head h2{margin-top:0}
