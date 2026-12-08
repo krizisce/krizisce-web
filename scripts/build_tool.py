@@ -352,15 +352,8 @@ def b_three_circles(b, k):
 def b_prayer_wheel(b, k):
     # Preserve the original fragments when the process moves higher on the page.
     anchor_prefix = "b5"
-    artwork = (ROOT / "content" / "illustrations" / b["artwork"]).read_text(encoding="utf-8").strip()
-
-    def link_wedge(match):
-        i = int(match["step"])
-        label = f'{i}. {b["items"][i - 1]["h"]}'
-        return (f'<a href="#{anchor_prefix}-step-{i}" aria-label="{esc(label)}">'
-                f'<title>{esc(label)}</title>{match[0]}</a>')
-
-    wheel = re.sub(r'<path [^>]+ data-step="(?P<step>\d+)" />', link_wedge, artwork)
+    wheel = (f'<img class="prayer-wheel" src="{esc(b["artwork"])}" '
+             f'alt="{esc(b["heading_html"])}" width="1000" height="1000">')
     figure = f'<figure class="prayer-wheel-figure">{wheel}</figure>'
     return b_steps(b, k, before_steps=figure, anchor_prefix=anchor_prefix)
 

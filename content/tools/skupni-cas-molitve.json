@@ -85,7 +85,7 @@
      }
     ],
     "heading_html": "Molitveno kolo",
-    "artwork": "prayer-wheel-sl.svg"
+    "artwork": "/assets/prayer-wheel-sl.svg"
    },
    {
     "type": "notes",
@@ -176,7 +176,7 @@
      }
     ],
     "heading_html": "The Prayer Wheel",
-    "artwork": "prayer-wheel-en.svg"
+    "artwork": "/assets/prayer-wheel-en.svg"
    },
    {
     "type": "notes",
