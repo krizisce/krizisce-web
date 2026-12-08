@@ -171,7 +171,10 @@ def b_list(b, k):
     elif b.get("bullets"):
         attrs = ""
     items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
-    return section(b, head(b, k) + f'<ul{attrs}>{items}</ul>' + list_closing(b, k))
+    inner = head(b, k) + f'<ul{attrs}>{items}</ul>' + list_closing(b, k)
+    if b.get("panel"):
+        inner = f'<div class="list-panel">{inner}</div>'
+    return section(b, inner)
 def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
@@ -608,6 +611,8 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if any(b["type"] == "list" and b.get("panel") for b in c["blocks"]):
+        css += (ROOT / "scripts/list-panel.css").read_text(encoding="utf-8")
     if any(isinstance(item, dict) and item.get("arrow_color")
            for b in c["blocks"] if b["type"] == "list" and b.get("arrows") for item in b["items"]):
         css += (ROOT / "scripts/arrow-colors.css").read_text(encoding="utf-8")

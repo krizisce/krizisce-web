@@ -116,6 +116,7 @@
    {
     "type": "list",
     "heading_html": "Občasno se vprašajte:",
+    "panel": true,
     "items": [
      "Ali jasno razumemo svoj namen in svoje odgovornosti?",
      "Ali uživamo v družbi drug drugega in delamo prostor za praznovanje in zabavo?",
@@ -238,6 +239,7 @@
    {
     "type": "list",
     "heading_html": "Periodically ask:",
+    "panel": true,
     "items": [
      "Are we clear about our purpose and responsibilities?",
      "Are we enjoying one another and making room for celebration and fun?",
