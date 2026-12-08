@@ -29,7 +29,7 @@
     "type": "steps",
     "paper": true,
     "label": "Postopek",
-    "lead": "",
+    "lead": "Postopek si lahko zapomnite po petih korakih:",
     "items": [
      {
       "h": "Prepoznajte",
@@ -51,12 +51,6 @@
       "h": "Postavite resnico",
       "t": "Prosite Boga, naj laž nadomesti s svojo resnico. Prisluhnite odgovoru Svetega Duha. Zahvalite se za Božjo resnico in jo razglašajte nad svojim življenjem."
      }
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Postopek si lahko zapomnite po petih korakih: prepoznajte, pokesajte se, prejmite, prekličite, postavite resnico."
     ]
    },
    {
@@ -90,7 +84,7 @@
     "type": "steps",
     "paper": true,
     "label": "The Process",
-    "lead": "",
+    "lead": "You can remember the process through the five R's:",
     "items": [
      {
       "h": "Recognize",
@@ -112,12 +106,6 @@
       "h": "Replace",
       "t": "Ask God to replace the lie with His truth. Listen to the Holy Spirit for His answer. Give thanks for God's truth and declare it over your life."
      }
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "You can remember the process through the five R's: recognize, repent, receive, rebuke, replace."
     ]
    },
    {
