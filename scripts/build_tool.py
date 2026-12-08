@@ -178,10 +178,11 @@ def b_municipalities(b, k):
         paths.append(f'<path d="{esc(municipality["d"])}"{attrs}><title>{esc(municipality["n"])}</title></path>')
     viewbox = f'-10 -10 {geometry["w"] + 20} {geometry["h"] + 20}'
     map_svg = (f'<svg viewBox="{viewbox}" width="100%" role="img" aria-labelledby="{k}-map-title" '
-               'style="display:block;max-width:760px;height:auto">'
+               'style="display:block;height:auto">'
                f'<title id="{k}-map-title" data-key="{k}-title">{esc(b["title"])}</title>'
                f'{clip}<g fill="#1A3656" stroke="#F8F5ED" stroke-width=".8" stroke-linejoin="round">{"".join(paths)}</g></svg>')
-    return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
+    return section(b, '<figure style="max-width:760px;margin:0 auto">' + map_svg
+                   + f'<figcaption><small data-key="{k}-credit">{esc(b["credit"])}</small></figcaption></figure>')
 
 
 def b_group_map(b, k, lang):
