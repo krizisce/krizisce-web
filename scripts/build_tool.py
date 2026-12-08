@@ -111,7 +111,7 @@ def b_cards(b, k):
     items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
                     % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))
     return section(b, head(b, k) + '<ol class="voices">%s</ol>' % items)
-def b_steps(b, k):
+def b_steps(b, k, topics=None):
     out = []
     for i, s in enumerate(b["items"], 1):
         body = ""
@@ -128,6 +128,10 @@ def b_steps(b, k):
                            f'<img src="{esc(image["src"])}" alt="{esc(image["alt"])}" '
                            f'width="{image["width"]}" height="{image["height"]}" loading="lazy"></div>')
             body += bullets
+        if s.get("topic_intro"):
+            links = overview_links([dict(href="#" + topic["id"], title=topic["title"]) for topic in topics["items"]])
+            body += (f'<div class="step-topics"><p data-key="{k}.{i}-topic-intro">{rich(s["topic_intro"])}</p>'
+                     f'<nav class="topic-links" aria-label="{esc(topics["heading_html"])}">{links}</nav></div>')
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
@@ -154,6 +158,15 @@ def scripture_practice_rows(group, key, columns):
                     f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
     return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+def b_topics(b, k):
+    topics = []
+    for i, topic in enumerate(b["items"], 1):
+        paragraphs = "".join(f'<p data-key="{k}.{i}.{j}">{rich(t)}</p>'
+                             for j, t in enumerate(topic["paragraphs"], 1))
+        topics.append(f'<div class="tool-topic"><h3 id="{esc(topic["id"])}" tabindex="-1" '
+                      f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
+    response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>'
+    return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
 def group_cards(b, k):
     gs = []
     marker = KZ if b.get("single_set") else ""
@@ -481,7 +494,7 @@ def b_hymnal(b, k):
     return "\n".join(content)
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -547,7 +560,7 @@ def build(tool, lang):
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
-                                   ("illustration", "illustration.css"), ("notes", "notes.css"),
+                                   ("illustration", "illustration.css"), ("notes", "notes.css"), ("topics", "topics.css"),
                                    ("municipalities", "municipalities-map.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
@@ -572,8 +585,9 @@ def build(tool, lang):
                                dbs_process_open(lang, "b1"))
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
+        topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
         renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
-                     "group_map": lambda b, k: b_group_map(b, k, lang)}
+                     "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">
