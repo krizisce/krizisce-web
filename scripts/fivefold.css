@@ -1,0 +1,5 @@
+.intro .verse p{color:inherit;max-width:none}
+.voice-arrows{gap:0}
+.voice-arrows .voice{grid-template-columns:12px minmax(0,1fr);column-gap:12px;padding:18px 0;border-radius:0}
+.voice-arrows .voice+.voice{border-top:1px solid var(--rule)}
+.voice-arrows .voice>.kz-s{grid-row:span 2;width:11px;margin-top:.7em;color:var(--blue);transform:rotate(90deg)}

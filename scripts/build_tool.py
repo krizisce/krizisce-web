@@ -98,6 +98,10 @@ def li_html(item, key, marker=""):
         nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
     return f'<li data-key="{key}">{marker}{rich(item["t"])}{nested}</li>'
 
+def verse_figure(verse):
+    return (f'<figure class="verse"><blockquote><p data-key="verse">{esc(verse["text"])}</p></blockquote>'
+            f'<figcaption>{esc(verse["ref"])}</figcaption></figure>')
+
 def b_text(b, k):
     paragraphs = []
     for i, entry in enumerate(b["paragraphs"], 1):
@@ -111,6 +115,8 @@ def b_text(b, k):
         counts = "".join(f'<li><b>{esc(str(item["count"]))}</b><span>{esc(item["title"])}</span></li>'
                          for item in summary["items"])
         paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
+    if verse := b.get("verse"):
+        paragraphs.append(verse_figure(verse))
     return section(b, (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs), "intro")
 def b_illustration(b, k):
     return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
@@ -131,9 +137,16 @@ def b_triplet(b, k):
                       for i, t in enumerate(b.get("closing", []), 1))
     return section(b, head(b, k) + f'<ul class="truths">{items}</ul>' + closing)
 def b_cards(b, k):
-    items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
-                    % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))
-    return section(b, head(b, k) + '<ol class="voices">%s</ol>' % items)
+    arrows = b.get("arrows")
+    items = []
+    for i, voice in enumerate(b["items"], 1):
+        marker = KZ if arrows else f'<span class="n" aria-hidden="true">{i}</span>'
+        items.append(f'<li class="voice">{marker}<h3>{esc(voice["name"])} <small>{esc(voice["sub"])}</small></h3>'
+                     f'<div><p data-key="{k}.{i}">{rich(voice["text"])}</p>'
+                     f'<p class="finger" data-key="{k}.{i}f">{rich(voice["note"])}</p></div></li>')
+    body = "".join(items)
+    listing = f'<ul class="voices voice-arrows" role="list">{body}</ul>' if arrows else f'<ol class="voices">{body}</ol>'
+    return section(b, head(b, k) + listing)
 def b_steps(b, k, topics=None):
     out = []
     for i, s in enumerate(b["items"], 1):
@@ -602,9 +615,11 @@ def build(tool, lang):
     if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
     verse = ""
     if c.get("verse"):
-        verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
+        verse = f'      {verse_figure(c["verse"])}\n'
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if tool["id"] == "pet-sluzb":
+        css += (ROOT / "scripts/fivefold.css").read_text(encoding="utf-8")
     if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     if any(b.get("count_summary") for b in c["blocks"]):

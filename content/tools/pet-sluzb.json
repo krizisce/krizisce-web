@@ -15,21 +15,20 @@
   "og_desc": "Pet glasov, eno telo. Kratko orodje za odkrivanje vašega prispevka.",
   "kicker": "Orodje · Žetev",
   "category": "Žetev",
-  "verse": {
-   "text": "In on je dal, da so nekateri apostoli, drugi preroki, spet drugi evangelisti, spet drugi pastirji in učitelji, da se sveti usposobijo za delo služenja, za izgrajevanje Kristusovega telesa, dokler vsi ne pridemo do edinosti vere in do spoznanja Božjega Sina, do popolnega človeka, do mere doraslosti Kristusove polnosti …",
-   "ref": "Efežanom 4,11–13 (SSP)"
-  },
   "blocks": [
    {
     "type": "text",
     "paragraphs": [
      "Jezus gradi svojo Cerkev s tem, kar pogosto imenujemo Pet služb (APEST): Apostol, Prerok, Evangelist, Pastir in Učitelj. To niso nazivi za nekaj posebnih ljudi, ampak darovi, ki jih Jezus daje svojemu telesu, da so sveti opremljeni, Cerkev zori in vsa skupnost odseva Kristusovo polnost. Ko želimo pomnožiti žetev, se tega ne smemo lotevati sami, se zanašati le na eno vrsto obdarjenosti ali pričakovati, da bo en voditelj nosil vse."
-    ]
+    ],
+    "verse": {
+     "text": "In on je dal, da so nekateri apostoli, drugi preroki, spet drugi evangelisti, spet drugi pastirji in učitelji, da se sveti usposobijo za delo služenja, za izgrajevanje Kristusovega telesa, dokler vsi ne pridemo do edinosti vere in do spoznanja Božjega Sina, do popolnega človeka, do mere doraslosti Kristusove polnosti …",
+     "ref": "Efežanom 4,11–13 (SSP)"
+    }
    },
    {
     "type": "triplet",
     "paper": true,
-    "label": "Kako ti glasovi služijo",
     "heading_html": "Teh pet glasov na različne načine krepi Kristusovo telo:",
     "items": [
      {
@@ -81,20 +80,31 @@
       "text": "Skupnost ukoreninja v Svetem pismu, pojasnjuje resnico in krepi zdrave temelje.",
       "note": "Kakor mezinec pomaga očistiti uho, učiteljski glas prinaša razumevanje in jasnost."
      }
-    ]
+    ],
+    "arrows": true
    },
    {
-    "type": "questions",
+    "type": "steps",
     "paper": true,
-    "label": "Razmislek",
+    "label": "Postopek",
     "heading_html": "Odkrijte, kje lahko <em>največ prispevate</em>",
     "lead": "Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.",
     "items": [
-     "Katera potreba vas običajno najprej nagovori?",
-     "Kaj vam je Bog položil na srce, česar ne morete prezreti?",
-     "Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?",
-     "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?",
-     "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
+     {
+      "h": "Katera potreba vas običajno najprej nagovori?"
+     },
+     {
+      "h": "Kaj vam je Bog položil na srce, česar ne morete prezreti?"
+     },
+     {
+      "h": "Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?"
+     },
+     {
+      "h": "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?"
+     },
+     {
+      "h": "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
+     }
     ]
    },
    {
@@ -112,21 +122,20 @@
   "og_desc": "Five voices, one Body. A short tool for discerning your contribution.",
   "kicker": "Tool · Harvest",
   "category": "Harvest",
-  "verse": {
-   "text": "And He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry, for building up the body of Christ, until we all attain to the unity of the faith and of the knowledge of the Son of God, to mature manhood, to the measure of the stature of the fullness of Christ.",
-   "ref": "Ephesians 4:11–13 (ESV)"
-  },
   "blocks": [
    {
     "type": "text",
     "paragraphs": [
      "Jesus builds His Church through what is often called the fivefold ministry, or APEST (Apostle, Prophet, Evangelist, Shepherd, and Teacher). These are not titles for a few special people, but gifts Jesus gives to His Body so the saints are equipped, the Church matures, and the whole community reflects the fullness of Christ. As we seek to multiply the harvest, we must not try to do it alone, rely on only one kind of gifting, or expect one leader to carry everything."
-    ]
+    ],
+    "verse": {
+     "text": "And He gave the apostles, the prophets, the evangelists, the shepherds and teachers, to equip the saints for the work of ministry, for building up the body of Christ, until we all attain to the unity of the faith and of the knowledge of the Son of God, to mature manhood, to the measure of the stature of the fullness of Christ.",
+     "ref": "Ephesians 4:11–13 (ESV)"
+    }
    },
    {
     "type": "triplet",
     "paper": true,
-    "label": "How these voices serve",
     "heading_html": "These five voices strengthen the Body of Christ in different ways:",
     "items": [
      {
@@ -178,20 +187,31 @@
       "text": "Grounds the community in Scripture, clarifies truth, and strengthens healthy foundations.",
       "note": "Like the little finger helping clear the ear, the teaching voice helps bring understanding and clarity."
      }
-    ]
+    ],
+    "arrows": true
    },
    {
-    "type": "questions",
+    "type": "steps",
     "paper": true,
-    "label": "Reflect",
+    "label": "The Process",
     "heading_html": "Discerning Your <em>Contribution</em>",
     "lead": "Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.",
     "items": [
-     "What burden do you tend to notice first?",
-     "What has God put on your heart that you cannot ignore?",
-     "Where has God consistently used you to bless others and bear fruit?",
-     "What do trusted followers of Jesus affirm in you?",
-     "What ministry work are you willing to keep doing, even when costly?"
+     {
+      "h": "What burden do you tend to notice first?"
+     },
+     {
+      "h": "What has God put on your heart that you cannot ignore?"
+     },
+     {
+      "h": "Where has God consistently used you to bless others and bear fruit?"
+     },
+     {
+      "h": "What do trusted followers of Jesus affirm in you?"
+     },
+     {
+      "h": "What ministry work are you willing to keep doing, even when costly?"
+     }
     ]
    },
    {
