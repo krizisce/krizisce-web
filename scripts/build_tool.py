@@ -166,9 +166,8 @@ def b_callout(b, k):
 
 def b_municipalities(b, k):
     image = (f'<img src="{esc(b["src"])}" alt="{esc(b["title"])}" data-key="{k}-title" '
-             f'width="{b["width"]}" height="{b["height"]}" style="display:block;width:100%;height:auto">')
-    return section(b, '<figure style="max-width:760px;margin:0 auto">' + image
-                   + f'<figcaption><small data-key="{k}-credit">{esc(b["credit"])}</small></figcaption></figure>')
+             f'width="{b["width"]}" height="{b["height"]}">')
+    return section(b, f'<figure>{image}</figure>', "municipalities-map")
 
 
 def b_group_map(b, k, lang):
@@ -511,7 +510,8 @@ def build(tool, lang):
     block_types = {b["type"] for b in c["blocks"]}
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
-                                   ("illustration", "illustration.css"), ("notes", "notes.css")):
+                                   ("illustration", "illustration.css"), ("notes", "notes.css"),
+                                   ("municipalities", "municipalities-map.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:

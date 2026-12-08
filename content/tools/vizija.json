@@ -30,8 +30,7 @@
     "title": "Zemljevid Slovenije z mejami vseh 212 občin in poudarjenimi mejami regij",
     "src": "/viri/images/slovenia-regions.svg",
     "width": 542,
-    "height": 354,
-    "credit": "Zemljevid: delovni zvezek MyFriends."
+    "height": 354
    },
    {
     "type": "text",
@@ -106,8 +105,7 @@
     "title": "Map of Slovenia showing all 212 municipalities, with thicker lines marking regions",
     "src": "/viri/images/slovenia-regions.svg",
     "width": 542,
-    "height": 354,
-    "credit": "Map: MyFriends workbook."
+    "height": 354
    },
    {
     "type": "text",
