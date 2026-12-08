@@ -219,11 +219,29 @@ def b_questions(b, k):
     if b.get("next"):
         nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
     return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
+def region_directory(config):
+    regions = json.loads((ROOT / "content" / "tracking-regions.json").read_text(encoding="utf-8"))
+    rows = []
+    for region in regions:
+        names = "".join(f'<li>{esc(name)}</li>' for name in region["places"])
+        districts = f'<small>{esc(config["districts_label"])}</small>' if region.get("districts") else ""
+        rows.append(f'<div class="region-row"><dt><span lang="sl">{esc(region["name"])}</span>{districts}</dt>'
+                    f'<dd><ul lang="sl" role="list">{names}</ul></dd></div>')
+    return (f'<details class="region-directory"><summary>{esc(config["label"])}'
+            '<span class="region-toggle" aria-hidden="true">+</span></summary>'
+            f'<dl>{"".join(rows)}</dl></details>')
+
 def b_callout(b, k):
     link, instruction = b.get("link"), b.get("instruction")
     if link or instruction or b.get("action"):
         classes = "next-action next-reflection" if instruction else "next-action"
         body = lead_paragraphs(b.get("paragraphs") or b["text"], k)
+        if directory := b.get("region_directory"):
+            paragraphs = b["paragraphs"]
+            after = directory["after_paragraph"]
+            body = (lead_paragraphs(paragraphs[:after], k) + region_directory(directory)
+                    + "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>'
+                              for i, p in enumerate(paragraphs[after:], after + 1)))
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
@@ -607,6 +625,8 @@ def build(tool, lang):
         verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    if any(b.get("region_directory") for b in c["blocks"]):
+        css += (ROOT / "scripts/region-directory.css").read_text(encoding="utf-8")
     if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     if any(b.get("count_summary") for b in c["blocks"]):

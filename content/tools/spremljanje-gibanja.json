@@ -29,7 +29,12 @@
      "Slovenske statistične regije uporabljamo kot skupni okvir za molitev, coaching, skrb, spremljanje in usklajevanje. Pomagajo nam videti napredek pri viziji 212 in razdeliti državo na obvladljiva območja, ob tem pa delanje učencev ostaja lokalno in temelji na odnosih. Ne določajo, kje ali kako se mora delanje učencev dogajati.",
      "Zaradi velikosti in števila prebivalcev Mestna občina Ljubljana deluje kot dodatna regija in se lahko za lokalno voditeljstvo in usklajevanje razdeli na območja po soseskah.",
      "Vsaka skupina odkrivanja in duhovna družina, tudi mikrocerkev, je za potrebe spremljanja povezana z občino. Upoštevajte kraj, kjer se skupina običajno srečuje; če to ne ustreza, kraj, kjer živi večina udeležencev; če še vedno ni jasno, občino glavnega vodiča odkrivanja ali duhovnega starša. Kadar je koristno, zabeležite tudi oikos, skupne interese, sosesko, delovno mesto ali drugo okolje odnosov."
-    ]
+    ],
+    "region_directory": {
+     "label": "Regije in občine",
+     "districts_label": "Četrtne skupnosti",
+     "after_paragraph": 2
+    }
    },
    {
     "type": "steps",
@@ -138,7 +143,12 @@
      "We use Slovenia's statistical regions as a shared framework for prayer, coaching, care, tracking, and coordination. They help us see progress toward the 212 vision and divide the country into manageable areas while allowing disciple-making to remain local and relational. They do not determine where or how disciple-making must happen.",
      "Because of its size and population, Mestna občina Ljubljana functions as an additional region and may be divided into neighborhood-based areas for local leadership and coordination.",
      "Each Discovery Group and Spiritual Family, including microchurches, is connected to a municipality for tracking. Use where the group normally meets; if that does not apply, where most participants live; if still unclear, the municipality of the primary Discovery Guide or Spiritual Parent. When helpful, also note the oikos, affinity, neighborhood, workplace, or other relational context."
-    ]
+    ],
+    "region_directory": {
+     "label": "Regions and municipalities",
+     "districts_label": "Districts",
+     "after_paragraph": 2
+    }
    },
    {
     "type": "steps",
