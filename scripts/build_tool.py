@@ -81,7 +81,8 @@ def head(b, key):
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
-    return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
+    anchor = f' id="{esc(b["section_id"])}"' if b.get("section_id") else ""
+    return '<section%s%s><div class="wrap">%s</div></section>' % (anchor, ' class="%s"' % c if c else "", inner)
 
 def li_html(item, key, marker=""):
     if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
@@ -222,11 +223,12 @@ def b_callout(b, k):
     link, instruction = b.get("link"), b.get("instruction")
     if link or instruction or b.get("action"):
         classes = "next-action next-reflection" if instruction else "next-action"
+        body = lead_paragraphs(b.get("paragraphs") or b["text"], k)
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
         return section(b, f'<div class="{classes}"><div class="head">'
-                       f'<h2 data-key="{k}-h">{esc(b["label"])}</h2><p data-key="{k}">{rich(b["text"])}</p>'
+                       f'<h2 data-key="{k}-h">{esc(b["label"])}</h2>{body}'
                        f'{followup}</div>{button}</div>', "next-section")
     if paragraphs := b.get("paragraphs"):
         body = "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>' for i, p in enumerate(paragraphs, 1))

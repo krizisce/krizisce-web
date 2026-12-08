@@ -13,110 +13,103 @@
   "kicker": "Orodje · Oskrbujmo",
   "blocks": [
    {
-    "type": "handbook",
-    "nav_label": "Na tej strani",
-    "sections": [
+    "type": "text",
+    "section_id": "purpose",
+    "paragraphs": [
+     "Spremljanje gibanja nam pomaga biti pozorni na to, kar Bog dela, da lahko molimo, se učimo, praznujemo sad in se odzovemo tam, kjer rast zastaja. Pomaga nam videti ne le, kje skupine obstajajo, temveč tudi, ali delanje učencev napreduje po poti – od sejanja in skupin odkrivanja do duhovnih družin, množenja voditeljev in nove žetve. Številke nam pomagajo videti vzorce, vendar nikoli ne opišejo celotne slike. Želimo opaziti tudi, ali so učenci, duhovne družine in voditelji zdravi, ali se odgovornost prevzema lokalno in ali se množenje vse bolj dogaja brez odvisnosti od zunanje podpore.",
+     "Spremljanje naj bo preprosto. Zbirajte informacije, ki voditeljem pomagajo moliti, nuditi coaching, se učiti ali sprejeti zvesto odločitev. Cilj ni zbrati vsega, kar bi lahko vedeli, temveč opaziti to, kar nam pomaga razumeti gibanje in se zvesto odzvati. Ko gibanje raste, bo morda moralo rasti tudi spremljanje."
+    ]
+   },
+   {
+    "type": "callout",
+    "section_id": "geographic-framework",
+    "action": true,
+    "label": "Geografski okvir",
+    "paragraphs": [
+     "Slovenske statistične regije uporabljamo kot skupni okvir za molitev, coaching, skrb, spremljanje in usklajevanje. Pomagajo nam videti napredek pri viziji 212 in razdeliti državo na obvladljiva območja, ob tem pa delanje učencev ostaja lokalno in temelji na odnosih. Ne določajo, kje ali kako se mora delanje učencev dogajati.",
+     "Zaradi velikosti in števila prebivalcev Mestna občina Ljubljana deluje kot dodatna regija in se lahko za lokalno voditeljstvo in usklajevanje razdeli na območja po soseskah.",
+     "Vsaka skupina odkrivanja in duhovna družina, tudi mikrocerkev, je za potrebe spremljanja povezana z občino. Upoštevajte kraj, kjer se skupina običajno srečuje; če to ne ustreza, kraj, kjer živi večina udeležencev; če še vedno ni jasno, občino glavnega vodiča odkrivanja ali duhovnega starša. Kadar je koristno, zabeležite tudi oikos, skupne interese, sosesko, delovno mesto ali drugo okolje odnosov."
+    ]
+   },
+   {
+    "type": "steps",
+    "section_id": "what-to-track",
+    "paper": true,
+    "label": "Postopek",
+    "heading_html": "Kaj spremljamo",
+    "items": [
      {
-      "id": "purpose",
-      "title": "Namen spremljanja",
-      "content": [
-       "Spremljanje gibanja nam pomaga biti pozorni na to, kar Bog dela, da lahko molimo, se učimo, praznujemo sad in se odzovemo tam, kjer rast zastaja. Pomaga nam videti ne le, kje skupine obstajajo, temveč tudi, ali delanje učencev napreduje po poti – od sejanja in skupin odkrivanja do duhovnih družin, množenja voditeljev in nove žetve. Številke nam pomagajo videti vzorce, vendar nikoli ne opišejo celotne slike. Želimo opaziti tudi, ali so učenci, duhovne družine in voditelji zdravi, ali se odgovornost prevzema lokalno in ali se množenje vse bolj dogaja brez odvisnosti od zunanje podpore.",
-       "Spremljanje naj bo preprosto. Zbirajte informacije, ki voditeljem pomagajo moliti, nuditi coaching, se učiti ali sprejeti zvesto odločitev. Cilj ni zbrati vsega, kar bi lahko vedeli, temveč opaziti to, kar nam pomaga razumeti gibanje in se zvesto odzvati. Ko gibanje raste, bo morda moralo rasti tudi spremljanje."
+      "h": "Trenutno stanje",
+      "t": "Vedite, kaj obstaja in kje ostajajo vrzeli.",
+      "bullets": [
+       "Dejavne skupine odkrivanja",
+       "Duhovne družine z navedbo, katere so mikrocerkve",
+       "Lokalne ekipe in širše voditeljstvo",
+       "Skupine, ki so nove, začasno ne delujejo ali so se zaključile",
+       "Kraje ali mreže, kjer se delanje učencev še ni ukoreninilo"
       ]
      },
      {
-      "id": "geographic-framework",
-      "title": "Geografski okvir",
-      "content": [
-       "Slovenske statistične regije uporabljamo kot skupni okvir za molitev, coaching, skrb, spremljanje in usklajevanje. Pomagajo nam videti napredek pri viziji 212 in razdeliti državo na obvladljiva območja, ob tem pa delanje učencev ostaja lokalno in temelji na odnosih. Ne določajo, kje ali kako se mora delanje učencev dogajati.",
-       "Zaradi velikosti in števila prebivalcev Mestna občina Ljubljana deluje kot dodatna regija in se lahko za lokalno voditeljstvo in usklajevanje razdeli na območja po soseskah.",
-       "Vsaka skupina odkrivanja in duhovna družina, tudi mikrocerkev, je za potrebe spremljanja povezana z občino. Upoštevajte kraj, kjer se skupina običajno srečuje; če to ne ustreza, kraj, kjer živi večina udeležencev; če še vedno ni jasno, občino glavnega vodiča odkrivanja ali duhovnega starša. Kadar je koristno, zabeležite tudi oikos, skupne interese, sosesko, delovno mesto ali drugo okolje odnosov."
+      "h": "Množenje",
+      "t": "Spremljajte generacije in odnose, ne le skupnih števil.",
+      "bullets": [
+       "Katera oseba ali skupina je pomagala tej skupini začeti?",
+       "Katere nove skupine odkrivanja, duhovne družine ali voditelji so nastali?",
+       "Ali so novi voditelji prepoznani, prejemajo coaching, zaupanje in svobodo za delovanje?",
+       "Koliko generacij množenja postaja vidnih?"
       ]
      },
      {
-      "id": "what-to-track",
-      "title": "Kaj spremljamo",
-      "content": [
-       {
-        "heading": "Trenutno stanje: Vedite, kaj obstaja in kje ostajajo vrzeli."
-       },
-       {
-        "items": [
-         "Dejavne skupine odkrivanja",
-         "Duhovne družine z navedbo, katere so mikrocerkve",
-         "Lokalne ekipe in širše voditeljstvo",
-         "Skupine, ki so nove, začasno ne delujejo ali so se zaključile",
-         "Kraje ali mreže, kjer se delanje učencev še ni ukoreninilo"
-        ]
-       },
-       {
-        "heading": "Množenje: Spremljajte generacije in odnose, ne le skupnih števil."
-       },
-       {
-        "items": [
-         "Katera oseba ali skupina je pomagala tej skupini začeti?",
-         "Katere nove skupine odkrivanja, duhovne družine ali voditelji so nastali?",
-         "Ali so novi voditelji prepoznani, prejemajo coaching, zaupanje in svobodo za delovanje?",
-         "Koliko generacij množenja postaja vidnih?"
-        ]
-       },
-       {
-        "heading": "Pot: Opazujte, ali delanje učencev napreduje."
-       },
-       {
-        "items": [
-         "Ali ljudje sejejo med tistimi, ki so daleč od Boga, in zbirajo duhovno odprte ljudi v skupine odkrivanja?",
-         "Ali se ljudje predajajo Jezusu, ga ubogajo in se krščujejo?",
-         "Ali Jezusovi sledilci rastejo v zdrave duhovne družine?",
-         "Ali duhovne družine množijo nove učence, skupine in voditelje?",
-         "Ali voditelji nadaljujejo v novo žetev, namesto da bi postali ozko grlo?"
-        ]
-       },
-       {
-        "heading": "Zdravje gibanja: Opazujte, česa številke same ne morejo pokazati."
-       },
-       {
-        "items": [
-         "Ali molitev in zanašanje na Boga vodita delo?",
-         "Ali voditelji predajajo odgovornost in krepijo njeno lokalno prevzemanje?",
-         "Ali so orodja preprosta, svetopisemska, ponovljiva in prilagodljiva?",
-         "Ali strukture nastajajo iz sadu, namesto da bi jih gradili vnaprej?",
-         "Ali so voditelji in odnosi zdravi?",
-         "Ali apostolski in evangelistični darovi še naprej odpirajo nova območja?",
-         "Ali se iskreno učimo iz sadu, neuspehov in tega, kar ne deluje?"
-        ]
-       },
-       {
-        "heading": "Sad Božjega kraljestva: Iščite znake, da se evangelij ukoreninja."
-       },
-       {
-        "items": [
-         "Ljudje se spravljajo z Bogom in Jezus jih preobraža.",
-         "Odnosi se obnavljajo in družine postajajo bolj zdrave.",
-         "Rastejo skrb, radodarnost, gostoljubje in služenje, tudi do ljudi, ki jih zlahka spregledamo.",
-         "Duhovne družine postajajo blagoslov v svojem oikosu in skupnosti.",
-         "Božji mir, svoboda, ozdravljenje, upanje in dobrota postajajo oprijemljivi."
-        ]
-       }
+      "h": "Pot",
+      "t": "Opazujte, ali delanje učencev napreduje.",
+      "bullets": [
+       "Ali ljudje sejejo med tistimi, ki so daleč od Boga, in zbirajo duhovno odprte ljudi v skupine odkrivanja?",
+       "Ali se ljudje predajajo Jezusu, ga ubogajo in se krščujejo?",
+       "Ali Jezusovi sledilci rastejo v zdrave duhovne družine?",
+       "Ali duhovne družine množijo nove učence, skupine in voditelje?",
+       "Ali voditelji nadaljujejo v novo žetev, namesto da bi postali ozko grlo?"
       ]
      },
      {
-      "id": "review-and-respond",
-      "title": "Preglejte in se odzovite: Spremljanje spremenite v molitev, učenje in dejanja.",
-      "content": [
-       {
-        "items": [
-         "Kje Bog deluje in kaj se množi?",
-         "Kje pot zastaja?",
-         "Kaj se učimo?",
-         "Kakšna molitev, coaching, opremljanje, pionirsko delo ali podpora so potrebni?",
-         "Kateri je en zvest odziv?"
-        ]
-       },
-       "Praznujte, kar je Bog naredil, in z informacijami ravnajte ponižno. Spremljanje gibanja služi ljudem in poslanstvu, ne nadzoru. Spremljajte le to, kar je koristno, in z osebnimi ali občutljivimi informacijami ravnajte odgovorno."
+      "h": "Zdravje gibanja",
+      "t": "Opazujte, česa številke same ne morejo pokazati.",
+      "bullets": [
+       "Ali molitev in zanašanje na Boga vodita delo?",
+       "Ali voditelji predajajo odgovornost in krepijo njeno lokalno prevzemanje?",
+       "Ali so orodja preprosta, svetopisemska, ponovljiva in prilagodljiva?",
+       "Ali strukture nastajajo iz sadu, namesto da bi jih gradili vnaprej?",
+       "Ali so voditelji in odnosi zdravi?",
+       "Ali apostolski in evangelistični darovi še naprej odpirajo nova območja?",
+       "Ali se iskreno učimo iz sadu, neuspehov in tega, kar ne deluje?"
+      ]
+     },
+     {
+      "h": "Sad Božjega kraljestva",
+      "t": "Iščite znake, da se evangelij ukoreninja.",
+      "bullets": [
+       "Ljudje se spravljajo z Bogom in Jezus jih preobraža.",
+       "Odnosi se obnavljajo in družine postajajo bolj zdrave.",
+       "Rastejo skrb, radodarnost, gostoljubje in služenje, tudi do ljudi, ki jih zlahka spregledamo.",
+       "Duhovne družine postajajo blagoslov v svojem oikosu in skupnosti.",
+       "Božji mir, svoboda, ozdravljenje, upanje in dobrota postajajo oprijemljivi."
       ]
      }
     ]
+   },
+   {
+    "type": "list",
+    "section_id": "review-and-respond",
+    "heading_html": "Preglejte in se odzovite",
+    "lead": "Spremljanje spremenite v molitev, učenje in dejanja.",
+    "arrows": true,
+    "items": [
+     "Kje Bog deluje in kaj se množi?",
+     "Kje pot zastaja?",
+     "Kaj se učimo?",
+     "Kakšna molitev, coaching, opremljanje, pionirsko delo ali podpora so potrebni?",
+     "Kateri je en zvest odziv?"
+    ],
+    "closing": "Praznujte, kar je Bog naredil, in z informacijami ravnajte ponižno. Spremljanje gibanja služi ljudem in poslanstvu, ne nadzoru. Spremljajte le to, kar je koristno, in z osebnimi ali občutljivimi informacijami ravnajte odgovorno."
    }
   ]
  },
@@ -129,110 +122,103 @@
   "kicker": "Tool · Steward",
   "blocks": [
    {
-    "type": "handbook",
-    "nav_label": "On this page",
-    "sections": [
+    "type": "text",
+    "section_id": "purpose",
+    "paragraphs": [
+     "Movement tracking helps us pay attention to what God is doing so we can pray, learn, celebrate fruit, and respond where growth is getting stuck. It helps us see not only where groups exist, but whether disciple-making is moving through the pathway—from sowing and Discovery Groups to Spiritual Families, multiplying leaders, and new harvest. Numbers help us see patterns, but they never tell the whole story. We also want to notice whether disciples, Spiritual Families, and leaders are healthy, whether responsibility is owned locally, and whether multiplication increasingly happens without outside dependence.",
+     "Keep tracking simple. Collect information that helps leaders pray, coach, learn, or make a faithful decision. The goal is not to collect everything we could know, but to notice what helps us understand the movement and respond faithfully. As the movement grows, tracking may need to grow too."
+    ]
+   },
+   {
+    "type": "callout",
+    "section_id": "geographic-framework",
+    "action": true,
+    "label": "Geographic Framework",
+    "paragraphs": [
+     "We use Slovenia's statistical regions as a shared framework for prayer, coaching, care, tracking, and coordination. They help us see progress toward the 212 vision and divide the country into manageable areas while allowing disciple-making to remain local and relational. They do not determine where or how disciple-making must happen.",
+     "Because of its size and population, Mestna občina Ljubljana functions as an additional region and may be divided into neighborhood-based areas for local leadership and coordination.",
+     "Each Discovery Group and Spiritual Family, including microchurches, is connected to a municipality for tracking. Use where the group normally meets; if that does not apply, where most participants live; if still unclear, the municipality of the primary Discovery Guide or Spiritual Parent. When helpful, also note the oikos, affinity, neighborhood, workplace, or other relational context."
+    ]
+   },
+   {
+    "type": "steps",
+    "section_id": "what-to-track",
+    "paper": true,
+    "label": "The Process",
+    "heading_html": "What to Track",
+    "items": [
      {
-      "id": "purpose",
-      "title": "Purpose of tracking",
-      "content": [
-       "Movement tracking helps us pay attention to what God is doing so we can pray, learn, celebrate fruit, and respond where growth is getting stuck. It helps us see not only where groups exist, but whether disciple-making is moving through the pathway—from sowing and Discovery Groups to Spiritual Families, multiplying leaders, and new harvest. Numbers help us see patterns, but they never tell the whole story. We also want to notice whether disciples, Spiritual Families, and leaders are healthy, whether responsibility is owned locally, and whether multiplication increasingly happens without outside dependence.",
-       "Keep tracking simple. Collect information that helps leaders pray, coach, learn, or make a faithful decision. The goal is not to collect everything we could know, but to notice what helps us understand the movement and respond faithfully. As the movement grows, tracking may need to grow too."
+      "h": "Current Picture",
+      "t": "Know what exists and where gaps remain.",
+      "bullets": [
+       "Active Discovery Groups",
+       "Spiritual Families, noting which are microchurches",
+       "Local Teams and wider leadership",
+       "Groups that are new, paused, or have ended",
+       "Places or networks where disciple-making has not yet taken root"
       ]
      },
      {
-      "id": "geographic-framework",
-      "title": "Geographic Framework",
-      "content": [
-       "We use Slovenia's statistical regions as a shared framework for prayer, coaching, care, tracking, and coordination. They help us see progress toward the 212 vision and divide the country into manageable areas while allowing disciple-making to remain local and relational. They do not determine where or how disciple-making must happen.",
-       "Because of its size and population, Mestna občina Ljubljana functions as an additional region and may be divided into neighborhood-based areas for local leadership and coordination.",
-       "Each Discovery Group and Spiritual Family, including microchurches, is connected to a municipality for tracking. Use where the group normally meets; if that does not apply, where most participants live; if still unclear, the municipality of the primary Discovery Guide or Spiritual Parent. When helpful, also note the oikos, affinity, neighborhood, workplace, or other relational context."
+      "h": "Multiplication",
+      "t": "Track generations and relationships, not only totals.",
+      "bullets": [
+       "What person or group helped this group begin?",
+       "What new Discovery Groups, Spiritual Families, or leaders have emerged?",
+       "Are new leaders being recognized, coached, trusted, and released?",
+       "How many generations of multiplication are becoming visible?"
       ]
      },
      {
-      "id": "what-to-track",
-      "title": "What to Track",
-      "content": [
-       {
-        "heading": "Current Picture: Know what exists and where gaps remain."
-       },
-       {
-        "items": [
-         "Active Discovery Groups",
-         "Spiritual Families, noting which are microchurches",
-         "Local Teams and wider leadership",
-         "Groups that are new, paused, or have ended",
-         "Places or networks where disciple-making has not yet taken root"
-        ]
-       },
-       {
-        "heading": "Multiplication: Track generations and relationships, not only totals."
-       },
-       {
-        "items": [
-         "What person or group helped this group begin?",
-         "What new Discovery Groups, Spiritual Families, or leaders have emerged?",
-         "Are new leaders being recognized, coached, trusted, and released?",
-         "How many generations of multiplication are becoming visible?"
-        ]
-       },
-       {
-        "heading": "The Pathway: Notice whether disciple-making is moving forward."
-       },
-       {
-        "items": [
-         "Are people sowing among those far from God and gathering spiritually open people into Discovery Groups?",
-         "Are people surrendering to Jesus, obeying Him, and being baptized?",
-         "Are followers of Jesus growing into healthy Spiritual Families?",
-         "Are Spiritual Families multiplying new disciples, groups, and leaders?",
-         "Are leaders continuing into new harvest instead of becoming bottlenecks?"
-        ]
-       },
-       {
-        "heading": "Movement Health: Notice what numbers alone cannot show."
-       },
-       {
-        "items": [
-         "Are prayer and dependence on God driving the work?",
-         "Are leaders releasing responsibility and increasing local ownership?",
-         "Are tools simple, biblical, reproducible, and adaptable?",
-         "Are structures emerging from fruit rather than being built in advance?",
-         "Are leaders and relationships healthy?",
-         "Are apostolic and evangelistic gifts continuing to open new ground?",
-         "Are we learning honestly from fruit, failure, and what is not working?"
-        ]
-       },
-       {
-        "heading": "Kingdom Fruit: Look for evidence that the gospel is taking root."
-       },
-       {
-        "items": [
-         "People being reconciled to God and transformed by Jesus",
-         "Relationships being reconciled and families becoming healthier",
-         "Care, generosity, hospitality, and service increasing, including toward people easily overlooked",
-         "Spiritual Families becoming a blessing in their oikos and community",
-         "God's peace, freedom, healing, hope, and goodness becoming tangible"
-        ]
-       }
+      "h": "The Pathway",
+      "t": "Notice whether disciple-making is moving forward.",
+      "bullets": [
+       "Are people sowing among those far from God and gathering spiritually open people into Discovery Groups?",
+       "Are people surrendering to Jesus, obeying Him, and being baptized?",
+       "Are followers of Jesus growing into healthy Spiritual Families?",
+       "Are Spiritual Families multiplying new disciples, groups, and leaders?",
+       "Are leaders continuing into new harvest instead of becoming bottlenecks?"
       ]
      },
      {
-      "id": "review-and-respond",
-      "title": "Review and Respond: Turn tracking into prayer, learning, and action.",
-      "content": [
-       {
-        "items": [
-         "Where is God at work and what is multiplying?",
-         "Where is the pathway getting stuck?",
-         "What are we learning?",
-         "What prayer, coaching, equipping, pioneering, or support is needed?",
-         "What is one faithful response?"
-        ]
-       },
-       "Celebrate what God has done and hold the information humbly. Movement tracking serves people and the mission, not control. Track only what is useful, and handle personal or sensitive information responsibly."
+      "h": "Movement Health",
+      "t": "Notice what numbers alone cannot show.",
+      "bullets": [
+       "Are prayer and dependence on God driving the work?",
+       "Are leaders releasing responsibility and increasing local ownership?",
+       "Are tools simple, biblical, reproducible, and adaptable?",
+       "Are structures emerging from fruit rather than being built in advance?",
+       "Are leaders and relationships healthy?",
+       "Are apostolic and evangelistic gifts continuing to open new ground?",
+       "Are we learning honestly from fruit, failure, and what is not working?"
+      ]
+     },
+     {
+      "h": "Kingdom Fruit",
+      "t": "Look for evidence that the gospel is taking root.",
+      "bullets": [
+       "People being reconciled to God and transformed by Jesus",
+       "Relationships being reconciled and families becoming healthier",
+       "Care, generosity, hospitality, and service increasing, including toward people easily overlooked",
+       "Spiritual Families becoming a blessing in their oikos and community",
+       "God's peace, freedom, healing, hope, and goodness becoming tangible"
       ]
      }
     ]
+   },
+   {
+    "type": "list",
+    "section_id": "review-and-respond",
+    "heading_html": "Review and Respond",
+    "lead": "Turn tracking into prayer, learning, and action.",
+    "arrows": true,
+    "items": [
+     "Where is God at work and what is multiplying?",
+     "Where is the pathway getting stuck?",
+     "What are we learning?",
+     "What prayer, coaching, equipping, pioneering, or support is needed?",
+     "What is one faithful response?"
+    ],
+    "closing": "Celebrate what God has done and hold the information humbly. Movement tracking serves people and the mission, not control. Track only what is useful, and handle personal or sensitive information responsibly."
    }
   ]
  }
