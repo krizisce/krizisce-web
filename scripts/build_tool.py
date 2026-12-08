@@ -152,7 +152,8 @@ def b_steps(b, k, topics=None):
                            f'width="{image["width"]}" height="{image["height"]}" loading="lazy"></div>')
             body += bullets
         if s.get("topic_intro") or s.get("topic_links"):
-            links = overview_links([dict(href="#" + topic["id"], title=topic["title"]) for topic in topics["items"]])
+            links = overview_links([dict(href="#" + topic["id"], title=topic.get("link_label", topic["title"]))
+                                    for topic in topics["items"]])
             intro = f'<p data-key="{k}.{i}-topic-intro">{rich(s["topic_intro"])}</p>' if s.get("topic_intro") else ""
             body += (f'<div class="step-topics">{intro}'
                      f'<nav class="topic-links" aria-label="{esc(topics["heading_html"])}">{links}</nav></div>')

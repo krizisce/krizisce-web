@@ -80,6 +80,7 @@
      {
       "id": "vision",
       "title": "Srečanje za vizijo",
+      "link_label": "Vizija",
       "paragraphs": [
        "Srečanje za vizijo pomaga ljudem videti svojo skupnost, občino, regijo ali narod v luči Božjega kraljestva. Pogovarjajte se o tem, kaj je dobro, kaj je zlomljeno in kje Bog morda že deluje, ter se vprašajte, kako se mu lahko pridružite."
       ],
@@ -95,6 +96,7 @@
      {
       "id": "community",
       "title": "Srečanje za skupnost",
+      "link_label": "Skupnost",
       "paragraphs": [
        "Srečanje za skupnost ustvarja sproščen prostor za odnose in pripadnost. S hrano, z igrami, s piknikom, pohodom ali drugo preprosto dejavnostjo pomagajte ljudem uživati v družbi drug drugega ter izkusiti toplino in skrb zdrave duhovne družine."
       ],
@@ -110,6 +112,7 @@
      {
       "id": "worship",
       "title": "Srečanje za slavljenje",
+      "link_label": "Slavljenje",
       "paragraphs": [
        "Srečanje za slavljenje pomaga ljudem usmeriti pozornost k Bogu s petjem, Svetim pismom, molitvijo, zahvaljevanjem, pričevanjem ali razmislekom. Naj bo preprosto in dostopno, da lahko ljudje svobodno opazujejo ali sodelujejo."
       ],
@@ -125,6 +128,7 @@
      {
       "id": "nurture",
       "title": "Srečanje za negovanje",
+      "link_label": "Negovanje",
       "paragraphs": [
        "Srečanje za negovanje pomaga ljudem srečati Boga v njegovi besedi. Preberite kratek, dostopen odlomek in uporabite nekaj preprostih vprašanj, da ljudem pomagate odkriti, kaj govori, in se osebno odzvati."
       ],
@@ -140,6 +144,7 @@
      {
       "id": "mission",
       "title": "Srečanje za poslanstvo",
+      "link_label": "Poslanstvo",
       "paragraphs": [
        "Srečanje za poslanstvo povezuje ljudi, da praktično služijo drugim in jih blagoslovijo. To je lahko čiščenje lokalnega parka, pomoč nekomu s praktično potrebo, služenje šoli ali priprava nečesa za ljudi v stiski. Dejavnost naj bo preprosta, nato pa premislite, kaj ste opazili, kje Bog morda že deluje in kako bi lahko nadaljevali služenje."
       ],
@@ -228,6 +233,7 @@
      {
       "id": "vision",
       "title": "Vision Gathering",
+      "link_label": "Vision",
       "paragraphs": [
        "A Vision Gathering helps people see their community, občina, region, or nation through the lens of God's Kingdom. Talk about what is good, what is broken, and where God may already be at work, asking how we can join Him."
       ],
@@ -243,6 +249,7 @@
      {
       "id": "community",
       "title": "Community Gathering",
+      "link_label": "Community",
       "paragraphs": [
        "A Community Gathering creates a relaxed space for relationship and belonging. Use food, games, a picnic, a hike, or another simple activity to help people enjoy one another and experience the warmth and care of a healthy Spiritual Family."
       ],
@@ -258,6 +265,7 @@
      {
       "id": "worship",
       "title": "Worship Gathering",
+      "link_label": "Worship",
       "paragraphs": [
        "A Worship Gathering helps people turn their attention toward God through singing, Scripture, prayer, thanksgiving, testimony, or reflection. Keep it simple and accessible, allowing people to observe or participate freely."
       ],
@@ -273,6 +281,7 @@
      {
       "id": "nurture",
       "title": "Nurture Gathering",
+      "link_label": "Nurture",
       "paragraphs": [
        "A Nurture Gathering helps people encounter God through His Word. Read a short, accessible passage and use a few simple questions to help people discover what it says and respond for themselves."
       ],
@@ -288,6 +297,7 @@
      {
       "id": "mission",
       "title": "Mission Gathering",
+      "link_label": "Mission",
       "paragraphs": [
        "A Mission Gathering brings people together to serve and bless others in a practical way. This might include cleaning a local park, helping someone with a practical need, serving a school, or preparing something for people in need. Keep the activity simple, then reflect on what you noticed, where God may already be at work, and how you could continue serving."
       ],
