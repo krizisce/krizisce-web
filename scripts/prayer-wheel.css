@@ -1,21 +1,31 @@
+.intro-bullets{margin:12px 0 0;padding-inline-start:1.35em;font-size:clamp(17px,1.8vw,20px)}
+.intro-bullets li+li{margin-top:4px}
+.intro-bullets li::marker{color:var(--orange)}
 
-.prayer-wheel-block{padding-block:20px}
-.prayer-wheel-block+section{padding-top:24px}
-.prayer-wheel{display:block;width:min(100%,390px);height:auto;margin-inline:auto}
-.prayer-wheel a{fill:#255b82}
-.prayer-wheel a:nth-of-type(even){fill:var(--navy)}
-.prayer-wheel a:hover,.prayer-wheel a:focus-visible{fill:#315f81;outline:none}
-.prayer-wheel a:focus-visible path{stroke:var(--ochre);stroke-width:4}
-.prayer-wheel path{stroke:var(--ivory);stroke-width:2}
-.prayer-wheel text{font:700 19px var(--sans);text-anchor:middle;dominant-baseline:central;fill:var(--ivory);pointer-events:none}
-.prayer-wheel .prayer-wheel-start{fill:var(--navy);font-size:13px}
-.prayer-wheel circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2;pointer-events:none}
-.prayer-wheel .prayer-wheel-time{fill:var(--navy);font-size:21px}
-.step[id]{scroll-margin-top:24px}
+.prayer-wheel-figure{max-width:620px;margin:0 auto clamp(24px,4vw,48px)}
+.prayer-wheel{display:block;width:100%;height:auto}
+.prayer-wheel text{font:700 30.2px var(--display);fill:var(--navy);pointer-events:none}
+.prayer-wheel [aria-hidden]{pointer-events:none}
+.prayer-wheel [data-step],.prayer-wheel .st5{stroke:var(--paper);stroke-width:8.6;stroke-linejoin:round}
+.prayer-wheel .st0{fill:var(--blue)}
+.prayer-wheel .st3{fill:var(--mid)}
+.prayer-wheel .st4{fill:var(--navy)}
+.prayer-wheel .st5{fill:var(--ivory)}
+.prayer-wheel .st7{fill:#8fb3d1}
+.prayer-wheel .st9{fill:var(--ivory);text-anchor:middle;dominant-baseline:central;font-size:33px}
+.prayer-wheel .wheel-dark-label{fill:var(--navy)}
+.prayer-wheel .st1,.prayer-wheel .st2{fill:none;stroke:var(--navy);stroke-width:8.6;stroke-linecap:round}
+.prayer-wheel .st2{stroke-width:13}
+.prayer-wheel polygon{fill:var(--navy)}
+.prayer-wheel text .st12{font-size:49.7px}
+.prayer-wheel .st13{font-size:21.6px}
+.prayer-wheel .st14{font-size:35px}
+.prayer-wheel .wheel-start{font-size:32px;text-anchor:middle}
+.prayer-wheel a:hover [data-step],.prayer-wheel a:focus-visible [data-step]{stroke:var(--ochre)}
+.prayer-wheel a:focus-visible{outline:none}
+.step[id]{scroll-margin-top:22px}
 .step:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:4px}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .prayer-wheel a{animation:wheel-reveal linear both;animation-timeline:view();animation-range:entry calc(var(--step) * 4%) entry calc(25% + var(--step) * 4%)}
-    @keyframes wheel-reveal{from{opacity:.55}to{opacity:1}}
-  }
+
+@media print{
+  .prayer-wheel-figure{break-inside:avoid}
 }

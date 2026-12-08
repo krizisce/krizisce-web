@@ -189,26 +189,36 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.intro-bullets{margin:12px 0 0;padding-inline-start:1.35em;font-size:clamp(17px,1.8vw,20px)}
+.intro-bullets li+li{margin-top:4px}
+.intro-bullets li::marker{color:var(--orange)}
 
-.prayer-wheel-block{padding-block:20px}
-.prayer-wheel-block+section{padding-top:24px}
-.prayer-wheel{display:block;width:min(100%,390px);height:auto;margin-inline:auto}
-.prayer-wheel a{fill:#255b82}
-.prayer-wheel a:nth-of-type(even){fill:var(--navy)}
-.prayer-wheel a:hover,.prayer-wheel a:focus-visible{fill:#315f81;outline:none}
-.prayer-wheel a:focus-visible path{stroke:var(--ochre);stroke-width:4}
-.prayer-wheel path{stroke:var(--ivory);stroke-width:2}
-.prayer-wheel text{font:700 19px var(--sans);text-anchor:middle;dominant-baseline:central;fill:var(--ivory);pointer-events:none}
-.prayer-wheel .prayer-wheel-start{fill:var(--navy);font-size:13px}
-.prayer-wheel circle{fill:var(--ivory);stroke:var(--navy);stroke-width:2;pointer-events:none}
-.prayer-wheel .prayer-wheel-time{fill:var(--navy);font-size:21px}
-.step[id]{scroll-margin-top:24px}
+.prayer-wheel-figure{max-width:620px;margin:0 auto clamp(24px,4vw,48px)}
+.prayer-wheel{display:block;width:100%;height:auto}
+.prayer-wheel text{font:700 30.2px var(--display);fill:var(--navy);pointer-events:none}
+.prayer-wheel [aria-hidden]{pointer-events:none}
+.prayer-wheel [data-step],.prayer-wheel .st5{stroke:var(--paper);stroke-width:8.6;stroke-linejoin:round}
+.prayer-wheel .st0{fill:var(--blue)}
+.prayer-wheel .st3{fill:var(--mid)}
+.prayer-wheel .st4{fill:var(--navy)}
+.prayer-wheel .st5{fill:var(--ivory)}
+.prayer-wheel .st7{fill:#8fb3d1}
+.prayer-wheel .st9{fill:var(--ivory);text-anchor:middle;dominant-baseline:central;font-size:33px}
+.prayer-wheel .wheel-dark-label{fill:var(--navy)}
+.prayer-wheel .st1,.prayer-wheel .st2{fill:none;stroke:var(--navy);stroke-width:8.6;stroke-linecap:round}
+.prayer-wheel .st2{stroke-width:13}
+.prayer-wheel polygon{fill:var(--navy)}
+.prayer-wheel text .st12{font-size:49.7px}
+.prayer-wheel .st13{font-size:21.6px}
+.prayer-wheel .st14{font-size:35px}
+.prayer-wheel .wheel-start{font-size:32px;text-anchor:middle}
+.prayer-wheel a:hover [data-step],.prayer-wheel a:focus-visible [data-step]{stroke:var(--ochre)}
+.prayer-wheel a:focus-visible{outline:none}
+.step[id]{scroll-margin-top:22px}
 .step:target{outline:2px solid var(--blue);outline-offset:6px;border-radius:4px}
-@media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
-    .prayer-wheel a{animation:wheel-reveal linear both;animation-timeline:view();animation-range:entry calc(var(--step) * 4%) entry calc(25% + var(--step) * 4%)}
-    @keyframes wheel-reveal{from{opacity:.55}to{opacity:1}}
-  }
+
+@media print{
+  .prayer-wheel-figure{break-inside:avoid}
 }
 .tool-notes .head{margin-bottom:16px}
 .notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
@@ -264,11 +274,81 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section class="intro"><div class="wrap"><p data-key="b1.1">Prayer Times help followers of Jesus across the network seek God together in dependence on Him for the work of disciple-making across Slovenia. We listen for where He is already at work, intercede for people and places, and ask Him to advance His Kingdom and raise up laborers for the harvest.</p><p data-key="b1.2">Prayer Times should remain simple, flexible, and reproducible. Regional Teams may convene them when there is capacity and a clear opportunity to strengthen prayer across the region. They should not require complicated planning or a polished program. Ordinary followers of Jesus should be able to gather, pray, listen, and respond to God together.</p><p data-key="b1.3">One simple form a Prayer Time could take is the Prayer Wheel.</p></div></section>
-  <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b2-h">The Prayer Wheel</h2></div><p data-key="b2.1">The Prayer Wheel is a simple tool for practicing prayer. You can use it on your own, with a prayer partner, or in a group. In twelve steps, about five minutes each, it guides you through twelve biblical categories of prayer. Many people are surprised how quickly an hour passes when prayer has structure.</p></div></section>
-  <section><div class="wrap"><div class="head"><p data-key="b3-p">The Prayer Wheel helps you:</p></div><ul class="blist"><li data-key="b3.1">practice a balanced prayer life, not just one kind of prayer;</li><li data-key="b3.2">build endurance in prayer over time;</li><li data-key="b3.3">pray as a community with others.</li></ul></div></section>
-  <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b4-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Notes for Groups</h2></div><ul class="notes-list"><li data-key="b4.1">In a group, assign a facilitator who can keep the time, and encourage others to keep prayers short so everyone can participate.</li><li data-key="b4.2">When you reach the Listen step, write a simple &quot;I will...&quot; action if God highlights something.</li><li data-key="b4.3">If you sense something for someone else, hold it humbly, weigh it against Scripture, and never use it to pressure or control that person.</li></ul></div></section>
-  <section class="prayer-wheel-block paper"><div class="wrap"><svg class="prayer-wheel" viewBox="0 0 320 320" aria-label="The Prayer Wheel"><text class="prayer-wheel-start" x="160" y="12" data-key="b5-start">Start</text><a href="#b5-step-1" aria-label="1. Praise" style="--step:0"><title>1. Praise</title><path d="M160 160L160.00 22.00A138 138 0 0 1 229.00 40.49Z"/><text x="187.18" y="58.58">1</text></a><a href="#b5-step-2" aria-label="2. Wait and Confess" style="--step:1"><title>2. Wait and Confess</title><path d="M160 160L229.00 40.49A138 138 0 0 1 279.51 91.00Z"/><text x="234.25" y="85.75">2</text></a><a href="#b5-step-3" aria-label="3. Read the Word" style="--step:2"><title>3. Read the Word</title><path d="M160 160L279.51 91.00A138 138 0 0 1 298.00 160.00Z"/><text x="261.42" y="132.82">3</text></a><a href="#b5-step-4" aria-label="4. Thanksgiving" style="--step:3"><title>4. Thanksgiving</title><path d="M160 160L298.00 160.00A138 138 0 0 1 279.51 229.00Z"/><text x="261.42" y="187.18">4</text></a><a href="#b5-step-5" aria-label="5. Ask — Those Far From God" style="--step:4"><title>5. Ask — Those Far From God</title><path d="M160 160L279.51 229.00A138 138 0 0 1 229.00 279.51Z"/><text x="234.25" y="234.25">5</text></a><a href="#b5-step-6" aria-label="6. Ask — Laborers and Followers of Jesus" style="--step:5"><title>6. Ask — Laborers and Followers of Jesus</title><path d="M160 160L229.00 279.51A138 138 0 0 1 160.00 298.00Z"/><text x="187.18" y="261.42">6</text></a><a href="#b5-step-7" aria-label="7. Intercession — Needs Around You" style="--step:6"><title>7. Intercession — Needs Around You</title><path d="M160 160L160.00 298.00A138 138 0 0 1 91.00 279.51Z"/><text x="132.82" y="261.42">7</text></a><a href="#b5-step-8" aria-label="8. Intercession — Personal Needs" style="--step:7"><title>8. Intercession — Personal Needs</title><path d="M160 160L91.00 279.51A138 138 0 0 1 40.49 229.00Z"/><text x="85.75" y="234.25">8</text></a><a href="#b5-step-9" aria-label="9. Worship" style="--step:8"><title>9. Worship</title><path d="M160 160L40.49 229.00A138 138 0 0 1 22.00 160.00Z"/><text x="58.58" y="187.18">9</text></a><a href="#b5-step-10" aria-label="10. Pray the Word" style="--step:9"><title>10. Pray the Word</title><path d="M160 160L22.00 160.00A138 138 0 0 1 40.49 91.00Z"/><text x="58.58" y="132.82">10</text></a><a href="#b5-step-11" aria-label="11. Listen" style="--step:10"><title>11. Listen</title><path d="M160 160L40.49 91.00A138 138 0 0 1 91.00 40.49Z"/><text x="85.75" y="85.75">11</text></a><a href="#b5-step-12" aria-label="12. Praise" style="--step:11"><title>12. Praise</title><path d="M160 160L91.00 40.49A138 138 0 0 1 160.00 22.00Z"/><text x="132.82" y="58.58">12</text></a><circle cx="160" cy="160" r="48"/><text class="prayer-wheel-time" x="160" y="160" data-key="b5-minutes">5 min</text></svg></div></section><section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b5-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</h2><p data-key="b5-p">Twelve steps — about five minutes each</p></div><ol class="step-list"><li class="step" id="b5-step-1"><span class="n" aria-hidden="true">1</span><h3 data-key="b5.1-h">Praise</h3><p data-key="b5.1">Praise the Lord for who He is and for what He has done.</p></li><li class="step" id="b5-step-2"><span class="n" aria-hidden="true">2</span><h3 data-key="b5.2-h">Wait and Confess</h3><p data-key="b5.2">Ask the Holy Spirit to search your heart. Confess sin quickly and receive forgiveness.</p></li><li class="step" id="b5-step-3"><span class="n" aria-hidden="true">3</span><h3 data-key="b5.3-h">Read the Word</h3><p data-key="b5.3">Read Scripture aloud, especially passages that shape faith, repentance, obedience, or mission.</p></li><li class="step" id="b5-step-4"><span class="n" aria-hidden="true">4</span><h3 data-key="b5.4-h">Thanksgiving</h3><p data-key="b5.4">Thank God for His goodness, provision, faithfulness, and answered prayer.</p></li><li class="step" id="b5-step-5"><span class="n" aria-hidden="true">5</span><h3 data-key="b5.5-h">Ask — Those Far From God</h3><p data-key="b5.5">Pray for people across Slovenia who are far from God.</p></li><li class="step" id="b5-step-6"><span class="n" aria-hidden="true">6</span><h3 data-key="b5.6-h">Ask — Laborers and Followers of Jesus</h3><p data-key="b5.6">Pray for followers of Jesus to be strengthened, for God to raise up workers for the harvest, for the health of His Church, and for the 212 vision across Slovenia.</p></li><li class="step" id="b5-step-7"><span class="n" aria-hidden="true">7</span><h3 data-key="b5.7-h">Intercession — Needs Around You</h3><p data-key="b5.7">Pray for specific needs around you: family, oikos, communities, and občine.</p></li><li class="step" id="b5-step-8"><span class="n" aria-hidden="true">8</span><h3 data-key="b5.8-h">Intercession — Personal Needs</h3><p data-key="b5.8">Bring your own needs to the Lord and pray for others with you.</p></li><li class="step" id="b5-step-9"><span class="n" aria-hidden="true">9</span><h3 data-key="b5.9-h">Worship</h3><p data-key="b5.9">Worship the Lord in song, or pray or recite a Psalm.</p></li><li class="step" id="b5-step-10"><span class="n" aria-hidden="true">10</span><h3 data-key="b5.10-h">Pray the Word</h3><p data-key="b5.10">Share a Psalm, promise, or prayer passage that you can pray together.</p></li><li class="step" id="b5-step-11"><span class="n" aria-hidden="true">11</span><h3 data-key="b5.11-h">Listen</h3><p data-key="b5.11">Ask God to speak, then wait quietly. Write down what you sense and any next step He may be inviting you to take.</p></li><li class="step" id="b5-step-12"><span class="n" aria-hidden="true">12</span><h3 data-key="b5.12-h">Praise</h3><p data-key="b5.12">End with praise, honoring God&#x27;s holiness, glory, and worth.</p></li></ol></div></section>
+  <section class="intro"><div class="wrap"><p data-key="b1.1">Prayer Times help followers of Jesus across the network seek God together in dependence on Him for the work of disciple-making across Slovenia. We listen for where He is already at work, intercede for people and places, and ask Him to advance His Kingdom and raise up laborers for the harvest.</p><p data-key="b1.2">Prayer Times should remain simple, flexible, and reproducible. Regional Teams may convene them when there is capacity and a clear opportunity to strengthen prayer across the region. They should not require complicated planning or a polished program. Ordinary followers of Jesus should be able to gather, pray, listen, and respond to God together.</p><p data-key="b1.3">One simple form a Prayer Time could take is the Prayer Wheel.</p><ul class="intro-bullets"><li data-key="b1-bullet-1">Practice a balanced prayer life, not just one kind of prayer.</li><li data-key="b1-bullet-2">Build endurance in prayer over time.</li><li data-key="b1-bullet-3">Pray as a community with others.</li></ul></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Process</span><h2 data-key="b2-h">The Prayer Wheel</h2><p data-key="b2-p">The Prayer Wheel is a simple tool for practicing prayer. You can use it on your own, with a prayer partner, or in a group. In twelve steps, about five minutes each, it guides you through twelve biblical categories of prayer. Many people are surprised how quickly an hour passes when prayer has structure.</p></div><figure class="prayer-wheel-figure"><svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 -42 1000 1042" class="prayer-wheel">
+  <defs>
+    <path id="prayer-wheel-guide-1" d="M55.6,381.1L388.3,470.3" />
+    <path id="prayer-wheel-guide-2" d="M174.5,824.7L418,581.2" />
+    <path id="prayer-wheel-guide-3" d="M380.4,943.6L469.5,610.9" />
+    <path id="prayer-wheel-guide-4" d="M528.9,610.9l89.2,332.7" />
+    <path id="prayer-wheel-guide-5" d="M580.4,581.2l243.6,243.5" />
+    <path id="prayer-wheel-guide-6" d="M610.1,529.7l332.7,89.2" />
+    <path id="prayer-wheel-guide-7" d="M610.1,470.3l332.7-89.2" />
+    <path id="prayer-wheel-guide-8" d="M580.4,418.8l243.6-243.5" />
+    <path id="prayer-wheel-guide-9" d="M528.9,389.1l89.2-332.7" />
+    <path id="prayer-wheel-guide-10" d="M380.4,56.4L469.5,389.1" />
+    <path id="prayer-wheel-guide-11" d="M174.5,175.3l243.5,243.5" />
+    <path id="prayer-wheel-guide-12" d="M55.6,618.9L388.3,529.7" />
+  </defs>
+  <a href="#b5-step-1" aria-label="1. Praise"><title>1. Praise</title><path class="st7" d="M728.9,102.3l-172.3,298.3c-17.3-10-37-15.4-57.4-15.4V40.8c57.9,0,115.2,10.9,169.1,32.2C689.2,81.3,709.5,91.1,728.9,102.3Z" data-step="1" /></a>
+  <a href="#b5-step-2" aria-label="2. Wait and Confess"><title>2. Wait and Confess</title><path class="st3" d="M896.9,270.4l-298.2,172.2c-5-8.6-11.1-16.6-18.3-23.8-7.2-7.2-15.2-13.3-23.8-18.2l172.3-298.3c34.6,20,66.6,44.5,95.1,73C852.4,203.7,876.9,235.7,896.9,270.4Z" data-step="2" /></a>
+  <a href="#b5-step-3" aria-label="3. Read the Word"><title>3. Read the Word</title><path class="st0" d="M958.5,500h-344.5c0-20.4-5.3-40.1-15.3-57.4l298.2-172.2c11.2,19.4,21,39.6,29.3,60.6C947.5,384.8,958.5,442.1,958.5,500Z" data-step="3" /></a>
+  <a href="#b5-step-4" aria-label="4. Thanksgiving"><title>4. Thanksgiving</title><path class="st4" d="M958.5,500c0,57.9-11,115.2-32.3,169-8.3,21-18.1,41.2-29.3,60.6l-298.2-172.2c10-17.3,15.3-37,15.3-57.4H958.5Z" data-step="4" /></a>
+  <a href="#b5-step-5" aria-label="5. Ask — Those Far From God"><title>5. Ask — Those Far From God</title><path class="st0" d="M896.9,729.6c-20,34.7-44.5,66.7-73,95.1-28.4,28.5-60.4,53-95,73l-172.3-298.3c8.6-4.9,16.6-11,23.8-18.2,7.2-7.2,13.3-15.2,18.3-23.8" data-step="5" /></a>
+  <a href="#b5-step-6" aria-label="6. Ask — Laborers and Followers of Jesus"><title>6. Ask — Laborers and Followers of Jesus</title><path class="st3" d="M728.9,897.7q-29.1,16.8-60.6,29.3c-53.9,21.3-111.2,32.2-169.1,32.2v-344.4c20.4,0,40.1-5.4,57.4-15.4L728.9,897.7Z" data-step="6" /></a>
+  <a href="#b5-step-7" aria-label="7. Intercession — Needs Around You"><title>7. Intercession — Needs Around You</title><path class="st7" d="M499.2,614.8v344.4c-57.9,0-115.2-10.9-169-32.2-20.9-8.3-41.2-18.1-60.6-29.3l172.2-298.3C459.1,609.4,478.9,614.8,499.2,614.8Z" data-step="7" /></a>
+  <a href="#b5-step-8" aria-label="8. Intercession — Personal Needs"><title>8. Intercession — Personal Needs</title><path class="st3" d="M441.8,599.4l-172.2,298.3c-34.7-20-66.6-44.5-95.1-73-28.4-28.4-53-60.4-73-95.1l298.3-172.2c5,8.6,11.1,16.6,18.2,23.8C425.2,588.4,433.2,594.5,441.8,599.4Z" data-step="8" /></a>
+  <a href="#b5-step-9" aria-label="9. Worship"><title>9. Worship</title><path class="st0" d="M399.8,557.4l-298.3,172.2c-11.2-19.4-21-39.7-29.2-60.6-21.4-53.8-32.3-111.1-32.3-169h344.4C384.4,520.4,389.8,540.1,399.8,557.4Z" data-step="9" /></a>
+  <a href="#b5-step-10" aria-label="10. Pray the Word"><title>10. Pray the Word</title><path class="st4" d="M399.8,442.6c-10,17.3-15.4,37-15.4,57.4H40c0-57.9,10.9-115.2,32.3-169,8.2-21,18-41.2,29.2-60.6L399.8,442.6Z" data-step="10" /></a>
+  <a href="#b5-step-11" aria-label="11. Listen"><title>11. Listen</title><path class="st0" d="M441.8,400.6c-8.6,5-16.6,11.1-23.7,18.2s-13.3,15.2-18.3,23.8L101.5,270.4c20-34.7,44.6-66.7,73-95.1,28.5-28.5,60.4-53,95.1-73L441.8,400.6Z" data-step="11" /></a>
+  <a href="#b5-step-12" aria-label="12. Praise"><title>12. Praise</title><path class="st3" d="M499.2,40.8v344.4c-20.3,0-40.1,5.4-57.4,15.4L269.6,102.3h0c19.4-11.2,39.7-21,60.6-29.3C384,51.7,441.3,40.8,499.2,40.8Z" data-step="12" /></a>
+      <g aria-hidden="true">
+    <path class="st5" d="M614,500c0,20.4-5.3,40.1-15.3,57.4-5,8.6-11.1,16.6-18.3,23.8-7.2,7.2-15.2,13.3-23.8,18.2-17.3,10-37,15.4-57.4,15.4s-40.1-5.4-57.4-15.4c-8.6-4.9-16.6-11-23.8-18.2-7.1-7.2-13.2-15.2-18.2-23.8-10-17.3-15.4-37-15.4-57.4s5.4-40.1,15.4-57.4c5-8.6,11.1-16.6,18.3-23.8s15.1-13.2,23.7-18.2c17.3-10,37.1-15.4,57.4-15.4s40.1,5.4,57.4,15.4c8.6,4.9,16.6,11,23.8,18.2,7.2,7.2,13.3,15.2,18.3,23.8C608.7,459.9,614,479.6,614,500Z" />
+    <g>
+      <g>
+        <path class="st2" d="M459.7,582.9c34.4,16.4,76.4,10.1,104.5-18,33.6-33.6,36-87.5,5.4-123.9" />
+        <polygon class="st11" points="455.5 598.8 440.2 570.4 472.5 571.3 455.5 598.8" />
+      </g>
+      <g>
+        <path class="st2" d="M538.7,417.1c-34.3-16.4-76.4-10.1-104.4,18-33.7,33.6-36,87.5-5.4,123.9" />
+        <polygon class="st11" points="542.9 401.2 558.3 429.6 526 428.7 542.9 401.2" />
+      </g>
+    </g>
+    <text class="st8" transform="translate(429 505.5)"><tspan class="st12"><tspan x="0" y="0">5 MIN</tspan></tspan><tspan class="st13"><tspan x=".9" y="25.9">INCREMENTS</tspan></tspan></text>
+  </g>
+  <g aria-hidden="true">
+    <g>
+      <path class="st1" transform="rotate(-30 499.2 500)" d="M739.6,83.6c31.9,18.4,61.6,40.4,88.5,65.7" />
+      <polygon transform="rotate(-30 499.2 500)" class="st12" points="818.3 154.9 839.2 160 833.2 139.3 818.3 154.9" />
+    </g>
+    <text class="wheel-start" x="790" y="96" transform="rotate(-30 499.2 500) rotate(37 790 96)">START</text>
+    <text>
+      <textPath href="#prayer-wheel-guide-1" class="st9" startOffset="50%">PRAY THE WORD</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-2" class="st9" startOffset="50%">INTERCESSION</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-3" class="st9 wheel-dark-label" startOffset="50%">INTERCESSION</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-4" class="st9" startOffset="50%">ASK</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-5" class="st9" startOffset="50%">ASK</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-6" class="st9" startOffset="50%">THANKSGIVING</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-7" class="st9" startOffset="50%">READ THE WORD</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-8" class="st9" startOffset="50%">WAIT &amp; CONFESS</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-9" class="st9 wheel-dark-label" startOffset="50%">PRAISE</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-10" class="st9" startOffset="50%">PRAISE</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-11" class="st9" startOffset="50%">LISTEN</textPath></text>
+    <text>
+      <textPath href="#prayer-wheel-guide-12" class="st9" startOffset="50%">WORSHIP</textPath></text>
+  </g>
+</svg></figure><ol class="step-list"><li class="step" id="b5-step-1"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Praise</h3><p data-key="b2.1">Praise the Lord for who He is and for what He has done.</p></li><li class="step" id="b5-step-2"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Wait and Confess</h3><p data-key="b2.2">Ask the Holy Spirit to search your heart. Confess sin quickly and receive forgiveness.</p></li><li class="step" id="b5-step-3"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Read the Word</h3><p data-key="b2.3">Read Scripture aloud, especially passages that shape faith, repentance, obedience, or mission.</p></li><li class="step" id="b5-step-4"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Thanksgiving</h3><p data-key="b2.4">Thank God for His goodness, provision, faithfulness, and answered prayer.</p></li><li class="step" id="b5-step-5"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Ask — Those Far From God</h3><p data-key="b2.5">Pray for people across Slovenia who are far from God.</p></li><li class="step" id="b5-step-6"><span class="n" aria-hidden="true">6</span><h3 data-key="b2.6-h">Ask — Laborers and Followers of Jesus</h3><p data-key="b2.6">Pray for followers of Jesus to be strengthened, for God to raise up workers for the harvest, for the health of His Church, and for the 212 vision across Slovenia.</p></li><li class="step" id="b5-step-7"><span class="n" aria-hidden="true">7</span><h3 data-key="b2.7-h">Intercession — Needs Around You</h3><p data-key="b2.7">Pray for specific needs around you: family, oikos, communities, and občine.</p></li><li class="step" id="b5-step-8"><span class="n" aria-hidden="true">8</span><h3 data-key="b2.8-h">Intercession — Personal Needs</h3><p data-key="b2.8">Bring your own needs to the Lord and pray for others with you.</p></li><li class="step" id="b5-step-9"><span class="n" aria-hidden="true">9</span><h3 data-key="b2.9-h">Worship</h3><p data-key="b2.9">Worship the Lord in song, or pray or recite a Psalm.</p></li><li class="step" id="b5-step-10"><span class="n" aria-hidden="true">10</span><h3 data-key="b2.10-h">Pray the Word</h3><p data-key="b2.10">Share a Psalm, promise, or prayer passage that you can pray together.</p></li><li class="step" id="b5-step-11"><span class="n" aria-hidden="true">11</span><h3 data-key="b2.11-h">Listen</h3><p data-key="b2.11">Ask God to speak, then wait quietly. Write down what you sense and any next step He may be inviting you to take.</p></li><li class="step" id="b5-step-12"><span class="n" aria-hidden="true">12</span><h3 data-key="b2.12-h">Praise</h3><p data-key="b2.12">End with praise, honoring God&#x27;s holiness, glory, and worth.</p></li></ol></div></section>
+  <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Notes for Groups</h2></div><ul class="notes-list"><li data-key="b3.1">In a group, assign a facilitator who can keep the time, and encourage others to keep prayers short so everyone can participate.</li><li data-key="b3.2">When you reach the Listen step, write a simple &quot;I will...&quot; action if God highlights something.</li><li data-key="b3.3">If you sense something for someone else, hold it humbly, weigh it against Scripture, and never use it to pressure or control that person.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
