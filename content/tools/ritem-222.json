@@ -17,7 +17,24 @@
     "type": "text",
     "paragraphs": [
      "Ritem 2–2–2 je naša osnova za ohranjanje skupnega slavljenja, povezanosti s širšim telesom in poslanstva navzven v življenju mikrocerkve vsak mesec. To ne zahteva šestih ločenih dogodkov. Družinska miza lahko poteka ob obroku, običajno srečanje s prijatelji lahko postane odprta zabava, služenje pa lahko združite z drugim skupnim časom. Mikrocerkve lahko počnejo več, vendar vsako mikrocerkev v naši mreži prosimo, da živi to preprosto osnovo. **Cilj ni opraviti programa, ampak te prioritete ohranjati kot skupen način življenja.**"
-    ]
+    ],
+    "count_summary": {
+     "label": "Mesečni ritem na kratko",
+     "items": [
+      {
+       "count": 2,
+       "title": "Slavljenje"
+      },
+      {
+       "count": 2,
+       "title": "Širša skupnost"
+      },
+      {
+       "count": 2,
+       "title": "Poslanstvo"
+      }
+     ]
+    }
    },
    {
     "type": "handbook",
@@ -76,7 +93,24 @@
     "type": "text",
     "paragraphs": [
      "The 2–2–2 Rhythm is our baseline for keeping shared worship, connection with the wider body, and outward mission present in the life of a microchurch each month. These do not need to be six separate events. A Family Table may happen over a meal, a normal gathering with friends can become an open party, or serving can happen alongside another time together. Microchurches may do more, but we ask every microchurch in our network to practice this simple baseline. **The goal is not to complete a program, but to keep these priorities present as a shared way of life.**"
-    ]
+    ],
+    "count_summary": {
+     "label": "Monthly rhythm at a glance",
+     "items": [
+      {
+       "count": 2,
+       "title": "Worship"
+      },
+      {
+       "count": 2,
+       "title": "Wider Community"
+      },
+      {
+       "count": 2,
+       "title": "Mission"
+      }
+     ]
+    }
    },
    {
     "type": "handbook",

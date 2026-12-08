@@ -97,6 +97,10 @@ def b_text(b, k):
         else:
             paragraphs.append(f'<blockquote class="pullquote"><p data-key="{key}">'
                               f'{rich(entry["quote"])}</p></blockquote>')
+    if summary := b.get("count_summary"):
+        counts = "".join(f'<li><b>{esc(str(item["count"]))}</b><span>{esc(item["title"])}</span></li>'
+                         for item in summary["items"])
+        paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
     return section(b, (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs), "intro")
 def b_illustration(b, k):
     return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
@@ -583,6 +587,8 @@ def build(tool, lang):
     block_types = {b["type"] for b in c["blocks"]}
     if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
+    if any(b.get("count_summary") for b in c["blocks"]):
+        css += (ROOT / "scripts/count-summary.css").read_text(encoding="utf-8")
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
                                    ("illustration", "illustration.css"), ("notes", "notes.css"), ("topics", "topics.css"),
