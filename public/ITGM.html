@@ -14,27 +14,29 @@
 <meta property="og:description" content="Devettedensko usposabljanje za delanje učencev, ki delajo učence, in nastajanje novih skupnosti vere. Začetek: 8. februar 2027, vsak ponedeljek ob 20.15 prek Zooma.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="sl_SI">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/shapes.css">
+<link rel="alternate" hreflang="sl" href="https://krizisce.com/ITGM">
+<link rel="alternate" hreflang="en" href="https://krizisce.com/en/ITGM">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/shapes.css">
+<link rel="stylesheet" href="/assets/resources-layout.css">
+<link rel="stylesheet" href="/assets/training-layout.css">
+<script src="/assets/resources-header.js" defer></script>
 <style>
 :root{
-  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --ochre:#E9A009; --sky:#8FB3D1;
-  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15);
+  --sky:#8FB3D1;
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
   --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
-  --gut:max(24px,env(safe-area-inset-left,0px)); --gutr:max(24px,env(safe-area-inset-right,0px));
   --r:20px; color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
@@ -44,12 +46,6 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 .btn.ghost:hover{background:var(--navy);color:var(--ivory)}
 .btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
 section{padding-block:clamp(48px,6vw,88px)}
-
-/* header */
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:92px}
-.top img{height:40px;width:auto;display:block}
-.top .btn{padding:12px 18px}
-@media (max-width:640px){.top .wrap{height:72px}.top img{height:32px}.top .btn{padding:10px 14px;font-size:14px}}
 
 /* hero */
 .hero{padding-block:clamp(20px,4vw,56px) clamp(40px,5vw,72px)}
@@ -212,12 +208,15 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="training-page itgm-training">
 
 <header class="top">
   <div class="wrap">
-    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
-    <a class="btn" href="#prijava">Prijavite se na ITGM</a>
+    <a href="/" aria-label="Križišče – domov"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <div class="training-actions">
+      <a class="btn" href="#prijava" aria-label="Prijavite se na ITGM"><span class="training-cta-long">Prijavite se na ITGM</span><span class="training-cta-short">Prijava</span></a>
+      <nav class="lang" aria-label="Jezik / Language"><a href="/ITGM" lang="sl" hreflang="sl" aria-current="page">SL</a><a href="/en/ITGM" lang="en" hreflang="en">EN</a></nav>
+    </div>
   </div>
 </header>
 
@@ -320,7 +319,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 </svg>
 
       </figure>
-      <p class="cycle-controls"><button class="btn ghost" type="button" id="play-cycle" hidden>Zaženite animacijo</button></p>
+      <p class="cycle-controls"><button class="btn ghost" type="button" id="play-cycle" data-stop-label="Ustavite animacijo" hidden>Zaženite animacijo</button></p>
       <ol class="steps" aria-label="Teden za tednom">
           <li style="--c:var(--navy);--tc:#fff"><b>Uvod</b><span>Sanjajmo o tem, kaj lahko Bog stori po nas, ko hodimo v veri.</span></li>
           <li style="--c:var(--orange);--tc:#fff"><b>Zamislimo si drugače</b><span>Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.</span></li>
@@ -398,7 +397,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
 <footer>
   <div class="wrap">
-    <a href="/" aria-label="Križišče – domov"><img src="assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
+    <a href="/" aria-label="Križišče – domov"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <p>Vsebina programa Invitation to God’s Movement: <a href="https://twofoureight.org" rel="noopener">Two Four Eight</a>. · <a href="/zasebnost">Zasebnost</a></p>
   </div>
 </footer>
@@ -412,6 +411,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   const cycle = document.querySelector('#cycle');
   const play = document.querySelector('#play-cycle');
+  const playLabel = play.textContent;
   const nodes = [...cycle.querySelectorAll('.node')];
   const captions = [...cycle.querySelectorAll('.capg')];
   const arrows = [...cycle.querySelectorAll('.arrow')];
@@ -440,7 +440,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     timer = undefined;
     cycle.classList.remove('revealing', 'opening', 'restarting');
     for (const part of parts) part.classList.remove('revealed');
-    play.textContent = 'Zaženite animacijo';
+    play.textContent = playLabel;
   }
 
   function openCloud() {
@@ -503,7 +503,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     cycle.classList.add('revealing');
     openCloud();
     timer = setInterval(next, 2800);
-    play.textContent = 'Ustavite animacijo';
+    play.textContent = play.dataset.stopLabel;
   }
 
   play.addEventListener('click', () => {
