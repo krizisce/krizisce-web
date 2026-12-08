@@ -27,9 +27,11 @@
    },
    {
     "type": "municipalities",
-    "title": "Zemljevid Slovenije z mejami vseh 212 občin",
-    "land_only": true,
-    "credit": "Zemljevid: geoBoundaries (CC BY 4.0). Obala: Direkcija Republike Slovenije za vode."
+    "title": "Zemljevid Slovenije z mejami vseh 212 občin in poudarjenimi mejami regij",
+    "src": "/viri/images/slovenia-regions.svg",
+    "width": 542,
+    "height": 354,
+    "credit": "Zemljevid: delovni zvezek MyFriends."
    },
    {
     "type": "text",
@@ -101,9 +103,11 @@
    },
    {
     "type": "municipalities",
-    "title": "Map of Slovenia showing the boundaries of all 212 municipalities",
-    "land_only": true,
-    "credit": "Map: geoBoundaries (CC BY 4.0). Coastline: Slovenian Water Agency."
+    "title": "Map of Slovenia showing all 212 municipalities, with thicker lines marking regions",
+    "src": "/viri/images/slovenia-regions.svg",
+    "width": 542,
+    "height": 354,
+    "credit": "Map: MyFriends workbook."
    },
    {
     "type": "text",
