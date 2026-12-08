@@ -1,0 +1,2 @@
+.stacked-list .blist li>b:first-child{display:block;font:700 clamp(18px,2vw,22px)/1.25 var(--display);margin-bottom:5px}
+.tool-topic h4{margin:clamp(16px,2vw,24px) 0 6px;font:700 17px/1.35 var(--display);break-after:avoid}
