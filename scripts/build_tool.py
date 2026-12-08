@@ -177,6 +177,36 @@ def b_municipalities(b, k):
     return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
 
 
+def b_group_map(b, k, lang):
+    if lang == "en":
+        field, placeholder, search = "Your municipality", "e.g. Kamnik", "Search"
+        legend = ("a group already meets here", "a group is forming", "something new could start here")
+    else:
+        field, placeholder, search = "Vaša občina", "npr. Kamnik", "Poiščite"
+        legend = ("skupina že obstaja", "skupina se oblikuje", "tukaj se lahko začne nekaj novega")
+    return f'''<section class="mapsec" id="obcine" aria-labelledby="{k}-title" data-resource-municipality-map>
+    <div class="wrap">
+      <div class="maphead">
+        <h2 id="{k}-title" data-key="{k}-title">{esc(b['title'])}</h2>
+        <form class="finder" id="finder" autocomplete="off">
+          <label class="municipality-field-label" for="obcina">{esc(field)}</label>
+          <input id="obcina" list="obcine-list" placeholder="{esc(placeholder)}">
+          <datalist id="obcine-list"></datalist><button class="btn" type="submit">{esc(search)}</button>
+        </form>
+      </div>
+      <div class="mapstage">
+        <div class="gmap" id="gmap"></div>
+        <div class="mcard" id="mcard" hidden role="status"><span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p><a class="btn warm" id="mBtn"></a></div>
+      </div>
+      <div class="legend">
+        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#F9F3E7"/></svg><b id="nE">0</b> {esc(legend[0])}</span>
+        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#E9A009"/></svg><b id="nF">0</b> {esc(legend[1])}</span>
+        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> {esc(legend[2])}</span>
+      </div>
+    </div>
+  </section>'''
+
+
 def dbs_process_open(lang, k):
     return ('<div class="dbs-process paper"><div class="wrap">'
             + head({"label": UI[lang]["process"]}, f"{k}-process") + '</div>')
@@ -506,7 +536,8 @@ def build(tool, lang):
                                dbs_process_open(lang, "b1"))
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
-        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang)}
+        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
+                     "group_map": lambda b, k: b_group_map(b, k, lang)}
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if lead_dbs else ""
     print_controls = f"""      <div class="ctas">
@@ -532,13 +563,20 @@ def build(tool, lang):
         print_section = ('  <section class="pathway-print"><div class="wrap">\n'
                          + print_controls + '  </div></section>\n')
     last_block = c["blocks"][-1] if c["blocks"] else {}
-    related_divider = (last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper")
-                       and not (print_section or training))
+    related_divider = tool.get("related_divider") or (
+        last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
+    has_group_map = "group_map" in block_types
+    brand_script = '<script src="/assets/brand.js" defer></script>\n' if related_divider or has_group_map else ""
     divider_scripts = """
-<script src="/assets/brand.js" defer></script>
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 """.lstrip() if related_divider else ""
+    map_assets = """
+<link rel="stylesheet" href="/assets/municipality-map.css">
+<script src="/assets/groups.js" defer></script>
+<script src="/assets/slovenia.js" defer></script>
+<script src="/assets/municipality-map.js" defer></script>
+""".lstrip() if has_group_map else ""
     css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -564,7 +602,7 @@ def build(tool, lang):
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
-{divider_scripts}<style>
+{brand_script}{divider_scripts}{map_assets}<style>
 {css}
 </style>
 </head>
