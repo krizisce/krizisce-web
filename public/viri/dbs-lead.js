@@ -5,28 +5,8 @@
   const firstMeeting = controls.querySelector('input');
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
-  const choose = page.querySelector('.dbs-choose');
-  const reference = page.querySelector('.dbs-reference');
-  const dialog = page.querySelector('.dbs-dialog');
-  const sets = [...dialog.querySelectorAll('[data-set]')];
-  const results = dialog.querySelector('.dbs-results');
-  const list = results.querySelector('ol');
-  const search = results.querySelector('input');
-  const empty = results.querySelector('[role="status"]');
-  const custom = dialog.querySelector('.dbs-custom');
-  const customInput = custom.querySelector('input');
-  const clear = dialog.querySelector('.dbs-clear');
-  const collections = [...page.querySelectorAll('.dbs-library .group')].map(collection =>
-    [...collection.querySelectorAll('li')].map(row => ({
-      topic: row.querySelector('em').textContent,
-      reference: row.querySelector('span').textContent,
-    }))
-  );
   const stepNote = page.querySelector('#dbs-i-will-note');
   const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
-
-  let selected = '';
-  let set = '0';
 
   function showMode(mode) {
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
@@ -50,7 +30,34 @@
     if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
     showMode(mode);
   }));
-  firstMeeting.addEventListener('change', updateMeeting);
+  firstMeeting?.addEventListener('change', updateMeeting);
+  if (firstMeeting) updateMeeting();
+  showMode(location.hash ? 'guide' : 'facilitate');
+  controls.hidden = false;
+})();
+
+(() => {
+  const page = document.querySelector('.dbs-resource');
+  const choose = page.querySelector('.dbs-choose');
+  if (!choose) return;
+  const reference = page.querySelector('.dbs-reference');
+  const dialog = page.querySelector('.dbs-dialog');
+  const sets = [...dialog.querySelectorAll('[data-set]')];
+  const results = dialog.querySelector('.dbs-results');
+  const list = results.querySelector('ol');
+  const search = results.querySelector('input');
+  const empty = results.querySelector('[role="status"]');
+  const custom = dialog.querySelector('.dbs-custom');
+  const customInput = custom.querySelector('input');
+  const clear = dialog.querySelector('.dbs-clear');
+  const collections = [...page.querySelectorAll('.dbs-library .group')].map(collection =>
+    [...collection.querySelectorAll('li')].map(row => ({
+      topic: row.querySelector('em').textContent,
+      reference: row.querySelector('span').textContent,
+    }))
+  );
+  let selected = '';
+  let set = '0';
 
   // Accept accents, ordinary hyphens and either chapter/verse separator in search.
   function normalize(value) {
@@ -110,14 +117,12 @@
   });
   dialog.addEventListener('close', () => choose.focus());
 
-  controls.hidden = false;
   choose.hidden = false;
-  updateMeeting();
-  showMode(location.hash ? 'guide' : 'facilitate');
 })();
 
 (() => {
   const recap = document.querySelector('.dbs-recap');
+  if (!recap) return;
   const entries = recap.querySelector('.dbs-entries');
   const template = recap.querySelector('template');
   const add = recap.querySelector('.dbs-add');
