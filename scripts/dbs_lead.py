@@ -60,7 +60,7 @@ def render_modes(lang, facilitate=None):
             f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
 
 
-def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro, extra_guide=""):
+def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro, note_extras, extra_guide=""):
     u = UI[lang]
     stages = b["stages"]
     subtitle = b.get("guide_subtitle")
@@ -86,10 +86,13 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro,
             if j in notes:
                 number, note = notes[j]
                 anchor = f' id="{esc(note["id"])}"' if note.get("id") else ""
+                note_key = f"{stage_id}-note-{number}"
+                note_body = f'<p data-key="{note_key}">{rich(note["text"])}</p>'
+                if extras := note_extras(note, note_key):
+                    note_body = f'<div class="dbs-note-body">{note_body}{extras}</div>'
                 details = (f'<details class="dbs-note"{anchor}>'
                            f'<summary class="dbs-toggle" aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
-                           f'{DISCLOSURE_ICON}</summary>'
-                           f'<p data-key="{stage_id}-note-{number}">{rich(note["text"])}</p></details>')
+                           f'{DISCLOSURE_ICON}</summary>{note_body}</details>')
             question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
             if i == 2 and j == 1:
                 prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'

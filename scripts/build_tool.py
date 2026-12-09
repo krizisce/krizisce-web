@@ -8,7 +8,7 @@ so it can later be matched to a Google Sheet row. A tool may have only "sl" or o
 import sys, json, re, html, pathlib, subprocess
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
-from resource_cards import TOOLS_BY_SLUG, tool_cards
+from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -539,6 +539,40 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
+def handbook_content(entries, key):
+    parts = []
+    for index, entry in enumerate(entries, 1):
+        item_key = f"{key}.{index}"
+        if isinstance(entry, str):
+            parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
+        elif "heading" in entry:
+            subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
+            parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
+        elif "links" in entry:
+            links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
+            parts.append(f'<ul>{links}</ul>')
+        else:
+            tag = "ol" if "steps" in entry else "ul"
+            items = entry["steps"] if tag == "ol" else entry["items"]
+            parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+    return parts
+
+
+def meeting_note_extras(note, key, lang):
+    parts = handbook_content([{"items": note["items"]}], f"{key}-bullets") if note.get("items") else []
+    if guide := note.get("handbook_guide"):
+        source = json.loads((ROOT / "content/tools" / f'{guide["tool"]}.json').read_text(encoding="utf-8"))
+        entries = next(group["content"] for block in source[lang]["blocks"] if block["type"] == "handbook"
+                       for group in block["sections"] if group["id"] == guide["section"])
+        start = next(i for i, entry in enumerate(entries) if isinstance(entry, dict) and entry.get("id") == guide["id"])
+        end = next((i for i in range(start + 1, len(entries))
+                    if isinstance(entries[i], dict) and "heading" in entries[i]), len(entries))
+        guide_body = "".join(handbook_content(entries[start + 1:end], f"{key}-guide"))
+        parts.append(f'<details class="dbs-note-guide"><summary class="dbs-toggle">'
+                     f'{esc(entries[start]["heading"])}{DISCLOSURE_ICON}</summary>{guide_body}</details>')
+    return "".join(parts)
+
+
 def b_handbook(b, k, lang):
     groups = b["sections"]
     content = []
@@ -563,20 +597,7 @@ def b_handbook(b, k, lang):
                             for passage in block["passages"] if passage.get("id") == group["id"])
             rows = scripture_group_rows(passages["items"], f"{key}-set")
             parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
-        for index, entry in enumerate(group.get("content", []), 1):
-            item_key = f"{key}.{index}"
-            if isinstance(entry, str):
-                parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
-            elif "heading" in entry:
-                subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
-                parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
-            elif "links" in entry:
-                links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
-                parts.append(f'<ul>{links}</ul>')
-            else:
-                tag = "ol" if "steps" in entry else "ul"
-                items = entry["steps"] if tag == "ol" else entry["items"]
-                parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+        parts.extend(handbook_content(group.get("content", []), key))
         classes = "handbook-section"
         if b.get("banded"):
             classes += " handbook-band"
@@ -730,6 +751,7 @@ def build(tool, lang):
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
+                               note_extras=lambda note, key: meeting_note_extras(note, key, lang),
                                extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
