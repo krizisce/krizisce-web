@@ -50,7 +50,7 @@
     if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
     showMode(mode);
   }));
-  firstMeeting.addEventListener('change', updateMeeting);
+  firstMeeting?.addEventListener('change', updateMeeting);
 
   // Accept accents, ordinary hyphens and either chapter/verse separator in search.
   function normalize(value) {
@@ -112,7 +112,7 @@
 
   controls.hidden = false;
   choose.hidden = false;
-  updateMeeting();
+  if (firstMeeting) updateMeeting();
   showMode(location.hash ? 'guide' : 'facilitate');
 })();
 

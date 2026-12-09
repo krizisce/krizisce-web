@@ -230,6 +230,37 @@ def source_scripture_set(tool_id, set_id, lang):
                 if block["type"] == "groups" and block.get("id") == set_id)
 
 
+def meeting_passages(source, lang):
+    if set_id := source.get("id"):
+        scripture_set = source_scripture_set(source["tool"], set_id, lang)
+        items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
+                 for group in scripture_set["groups"] for item in group["items"]]
+        return [dict(h=scripture_set["heading_html"], items=items)]
+    tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
+    return next(block["passages"] for block in tool[lang]["blocks"] if block["type"] == "dbs")
+
+
+def meeting_stages_with_shared_notes(stages, source_tool, lang):
+    tool = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
+    source_stages = next(block["stages"] for block in tool[lang]["blocks"] if block["type"] == "dbs")
+    shared = {}
+    for stage in source_stages:
+        for note in stage.get("notes", []):
+            entry = dict(note)
+            if anchor := entry.pop("anchor_prompt", None):
+                entry["prompt"] = stage["prompts"][anchor - 1]
+            shared[entry["prompt"]] = entry
+    result = []
+    for stage in stages:
+        local = {note["prompt"]: note for note in stage.get("notes", [])}
+        notes = [
+            {**shared.get(prompt, {}), **local.get(prompt, {})}
+            for prompt in stage["prompts"] if prompt in shared or prompt in local
+        ]
+        result.append({**stage, "notes": notes})
+    return result
+
+
 def scripture_group_rows(items, key):
     rows = "".join('<li><em style="font-style:normal" data-key="%s.%d">%s</em><span>%s</span></li>'
                    % (key, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(items, 1))
@@ -746,10 +777,9 @@ def build(tool, lang):
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
         if source := meeting.get("passages_from"):
-            scripture_set = source_scripture_set(source["tool"], source["id"], lang)
-            items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
-                     for group in scripture_set["groups"] for item in group["items"]]
-            meeting = {**meeting, "passages": [dict(h=scripture_set["heading_html"], items=items)]}
+            meeting = {**meeting, "passages": meeting_passages(source, lang)}
+        if note_source := meeting.get("notes_from"):
+            meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
@@ -767,7 +797,8 @@ def build(tool, lang):
 """
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
     if has_meeting_modes:
-        hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"))}\n{hero_content}'
+        first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
+        hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'
     if tool.get("app_url"):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
                         f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
