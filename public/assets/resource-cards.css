@@ -9,7 +9,7 @@
   border:1px solid var(--rule);border-radius:12px;
   background:#FFFBF4;text-decoration:none;transition:background-color .2s,border-color .2s;
 }
-a.tool-card:is(:hover,:focus-visible){
+a.tool-card:is(:hover,:focus-visible),.tool-card.is-emphasized{
   background:color-mix(in srgb,var(--card-accent) 15%,#FFFBF4);
   border-color:var(--card-accent);
 }

@@ -29,6 +29,6 @@ def tool_card(tool, lang, *, soon="", featured=""):
     return f'<li><div class="tool-card soon">{label}</div></li>'
 
 
-def tool_cards(tools, lang, *, soon=""):
+def tool_cards(tools, lang, *, soon="", leading_card=""):
     cards = "".join(tool_card(tool, lang, soon=soon) for tool in tools)
-    return f'<ul class="tool-cards" role="list">{cards}</ul>'
+    return f'<ul class="tool-cards" role="list">{leading_card}{cards}</ul>'

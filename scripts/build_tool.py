@@ -618,7 +618,8 @@ def b_challenges(b, k, lang):
         cards = []
         for j, item in enumerate(group["items"], 1):
             item_key = f"{key}-{j}"
-            prompt = f'<summary data-key="{item_key}-prompt">{esc(item["prompt"])}</summary>'
+            indicator = DISCLOSURE_ICON if finder else ""
+            prompt = f'<summary data-key="{item_key}-prompt">{esc(item["prompt"])}{indicator}</summary>'
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
             if finder:
                 item_id = esc(item.get("id", item_key))
@@ -630,13 +631,15 @@ def b_challenges(b, k, lang):
                     }
                     for resource in item["resources"]
                 ]
+                next_step = (
+                    f'<li><div class="tool-card challenge-next is-emphasized">'
+                    f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
+                    f'<span class="tool-desc" data-key="{item_key}-action">{rich(item["action"])}</span>'
+                    '</div></li>')
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
-                    f'<div class="challenge-preview"><div class="challenge-next">'
-                    f'<h3 data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</h3>'
-                    f'<p data-key="{item_key}-action">{rich(item["action"])}</p></div>'
-                    f'<div class="challenge-guidance">{guidance}</div>'
-                    f'<div class="challenge-resources">{tool_cards(resources, lang)}</div>'
+                    f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
+                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step)}</div>'
                     '</div></details>')
             else:
                 resources = "".join(
