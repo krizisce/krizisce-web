@@ -19,7 +19,7 @@
    {
     "type": "dbs",
     "nav_label": "Potek srečanja",
-    "passages_title": "Svetopisemski odlomki",
+    "passages_title": "Svetopisemski sklopi",
     "stages": [
      {
       "title": "Pogled nazaj",
@@ -332,7 +332,7 @@
    {
     "type": "dbs",
     "nav_label": "Meeting flow",
-    "passages_title": "Bible passages",
+    "passages_title": "Scripture Sets",
     "stages": [
      {
       "title": "Looking Back",
