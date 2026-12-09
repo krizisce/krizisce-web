@@ -52,7 +52,9 @@
 .challenge-list{padding:4px var(--challenge-gutter)}
 .challenge-finder .challenge{margin:0;border:0;border-radius:0;background:transparent}
 .challenge-finder .challenge:not([hidden]) ~ .challenge{border-top:1px solid var(--rule)}
-.challenge-finder .challenge>summary{padding:9px 0}
+.challenge-finder .challenge>summary{
+  padding:9px 0;font:italic 500 clamp(1.25rem,2vw,1.5rem)/1.3 var(--serif)
+}
 .challenge-finder .challenge>summary:active{color:var(--mid)}
 @media (hover:hover){
   .challenge-finder .challenge>summary:hover{color:var(--mid)}
@@ -66,7 +68,7 @@
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
 .challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
 .challenge-finder .challenge-guidance p{max-width:70ch;text-wrap:pretty;margin-bottom:12px}
-.challenge-next .tool-title .kz-s{transform:none}
+.challenge-next .tool-title .kz-s{transform:rotate(-90deg)}
 @media (prefers-reduced-motion:reduce){.challenge>summary .pm{transition:none}}
 .challenge-finder [hidden]{display:none!important}
 @media (max-width:950px){.finder-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
