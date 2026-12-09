@@ -64,8 +64,12 @@
 }
 .challenge>summary .pm svg{width:13px;height:13px}
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
-.challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
+.challenge-finder .challenge-preview{padding:4px 0 clamp(30px,4vw,44px);border:0}
 .challenge-finder .challenge-guidance p{max-width:70ch;text-wrap:pretty;margin-bottom:12px}
+.challenge-finder .challenge-next.tool-card{
+  background:color-mix(in srgb,var(--card-accent) 28%,var(--ivory));
+  border-color:var(--card-accent)
+}
 .challenge-next .tool-title .kz-s{transform:none}
 @media (prefers-reduced-motion:reduce){.challenge>summary .pm{transition:none}}
 .challenge-finder [hidden]{display:none!important}
