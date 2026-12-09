@@ -233,6 +233,12 @@ def source_scripture_set(tool_id, set_id, lang):
                 if block["type"] == "groups" and block.get("id") == set_id)
 
 
+def source_dbs_set(tool_id, set_id, lang):
+    source = json.loads((ROOT / "content/tools" / f"{tool_id}.json").read_text(encoding="utf-8"))
+    return next(collection for block in source[lang]["blocks"] if block["type"] == "dbs"
+                for collection in block["passages"] if collection["id"] == set_id)
+
+
 def handbook_scripture_groups(entries):
     groups = []
     title = None
@@ -251,6 +257,29 @@ def handbook_scripture_groups(entries):
         groups.append(dict(h=title, items=items, numbered=numbered))
         title = None
     return groups
+
+
+def other_dbs_sets(curated_ids, lang):
+    library = json.loads((ROOT / "content/tools/svetopisemski-sklopi.json").read_text(encoding="utf-8"))
+    sections = next(block["sections"] for block in library[lang]["blocks"] if block.get("scripture_cards"))
+    collections = []
+    for section in sections:
+        if section["id"] in curated_ids:
+            continue
+        if source := section.get("source_tool"):
+            groups = source_scripture_set(source, section["id"], lang)["groups"]
+        elif source := section.get("passages_from"):
+            groups = [{**source_dbs_set(source, section["id"], lang), "h": None}]
+        else:
+            groups = handbook_scripture_groups(section["content"])
+        passages = [
+            dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
+                 reference=item["ref"], theme=group.get("h") or "")
+            for group in groups for item in group["items"]
+        ]
+        collections.append(dict(title=section["title"], passages=passages,
+                                numbered=any(group.get("numbered") for group in groups)))
+    return collections
 
 
 def meeting_scripture_set(source, lang):
@@ -662,9 +691,7 @@ def b_handbook(b, k, lang):
                 parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
             parts.append(group_cards(scripture_set, f"{key}-set"))
         if source_tool := group.get("passages_from"):
-            source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
-            passages = next(passage for block in source[lang]["blocks"] if block["type"] == "dbs"
-                            for passage in block["passages"] if passage.get("id") == group["id"])
+            passages = source_dbs_set(source_tool, group["id"], lang)
             parts.append(group_cards(dict(single_set=True, groups=[{**passages, "h": None}]), f"{key}-set"))
         if scripture_cards:
             if passage_groups := handbook_scripture_groups(entries):
@@ -861,14 +888,17 @@ def build(tool, lang):
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
         scripture_set = None
+        curated_ids = {collection["id"] for collection in meeting.get("passages", [])}
         if source := meeting.get("passages_from"):
             scripture_set = meeting_scripture_set(source, lang)
+            curated_ids.add(source.get("section") or source["id"])
             if scripture_set.get("practice_columns"):
                 css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
         if meeting.get("passages") or scripture_set:
             meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
+        other_sets = other_dbs_sets(curated_ids, lang) if curated_ids else ()
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
@@ -876,7 +906,7 @@ def build(tool, lang):
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                guide_divider=meeting_guide_divider,
                                stage_icons=tool.get("stage_icons"),
-                               extra_guide=guide_body, scripture_set=scripture_set)
+                               extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
