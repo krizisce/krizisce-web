@@ -36,7 +36,7 @@ class Translation(HTMLParser):
         self.offsets = [0, *(match.end() for match in re.finditer("\n", source))]
 
     def translated(self, value):
-        if not any(char.isalpha() for char in value):
+        if "€" not in value and not any(char.isalpha() for char in value):
             return value
         self.keys[value] = None
         return value if self.copy is None else self.copy["strings"][value]
