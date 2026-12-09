@@ -138,12 +138,11 @@ section{padding-block:clamp(48px,6vw,88px)}
 .vis .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 .vis h2{font-size:clamp(30px,4vw,54px);line-height:1.06;margin-top:14px;text-wrap:pretty}
 .vis .head p{margin-top:16px;color:var(--ink-soft);font-size:18.5px}
-.grow{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.grow li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 18px;align-content:start;background:var(--ivory);border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
-.grow .n{grid-row:span 2;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
-.grow h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
-.grow p{color:var(--ink-soft);font-size:17px;line-height:1.55}
-@media (max-width:740px){.grow{grid-template-columns:1fr}.grow li{grid-template-columns:32px minmax(0,1fr);padding-inline:18px}.grow .n{font-size:32px}}
+.grow{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grow li:first-child{--step-number:var(--navy)}
+.grow li:nth-child(2){--step-number:var(--mid)}
+.grow li:nth-child(4){--step-number:var(--ochre)}
+@media (max-width:960px){.grow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -158,7 +157,7 @@ main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06
 
 .history .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--navy)}
 .history .tl li{display:grid;grid-template-columns:5.5em 1fr;gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:17.5px}
-.history .tl b{font:700 22px/1.2 var(--display);letter-spacing:-.03em;color:var(--clay)}
+.history .tl b{font:700 22px/1.2 var(--display);letter-spacing:-.03em;color:var(--orange)}
 .history .tl span{color:var(--ink-soft)}
 
 /* signup */
@@ -191,10 +190,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .fit a,.history a,.form-link a{text-underline-offset:4px;text-decoration-thickness:2px}
 #en-teden,#zemljevid,#prijava{scroll-margin-top:16px}
 .nine{background:var(--paper)}
-.week-rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-inline-start:24px}
-.week-rhythm li{padding-inline-end:12px;color:var(--ink-soft)}
-.week-rhythm li::marker{font-weight:700;color:var(--navy)}
-.week-rhythm b{display:block;color:var(--navy)}
+.process-cards{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;gap:14px}
+.process-cards li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 10px;align-content:start;background:var(--ivory);border-radius:var(--r);padding:20px 18px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
+.process-cards .n{grid-row:span 2;font:800 34px/1 var(--display);letter-spacing:-.05em;color:var(--step-number,var(--orange))}
+.process-cards h3{font-size:clamp(18px,1.7vw,22px);letter-spacing:-.02em;line-height:1.2}
+.process-cards p{color:var(--ink-soft);font-size:17px;line-height:1.55}
+.week-rhythm{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sample{margin-top:32px;padding:clamp(20px,4vw,36px);border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:20px clamp(24px,4vw,48px)}
 .sample-intro{max-width:34ch}
 .sample-intro p{color:var(--ink-soft)}
@@ -213,6 +214,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .formbox{min-height:0}
 .formbox iframe[hidden],#play-cycle[hidden]{display:none}
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
+@media (max-width:560px){.grow{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="training-page itgm-training">
@@ -221,7 +223,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <div class="wrap">
     <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <div class="training-actions">
-      <a class="btn" href="#prijava" aria-label="Register for ITGM"><span class="training-cta-long">Register for ITGM</span><span class="training-cta-short">Register</span></a>
+      <a class="btn warm" href="#prijava" aria-label="Register for ITGM"><span class="training-cta-long">Register for ITGM</span><span class="training-cta-short">Register</span></a>
       <nav class="lang" aria-label="Jezik / Language"><a href="/ITGM" lang="sl" hreflang="sl">SL</a><a href="/en/ITGM" lang="en" hreflang="en" aria-current="page">EN</a></nav>
     </div>
   </div>
@@ -273,10 +275,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2>What does a week look like?</h2>
         <p>Set aside time for five reflections during the week, 30–45 minutes each. We meet on Zoom for 75 minutes on Mondays.</p>
       </div>
-      <ol class="week-rhythm">
-        <li><b>Watch and reflect.</b> A short, two- to three-minute video and questions in the workbook help you listen to God.</li>
-        <li><b>Take a practical step.</b> Try something from the reflection in your relationships or where you live.</li>
-        <li><b>Talk it through together.</b> On Monday’s Zoom call, we share what we noticed, what we learned, and where we got stuck.</li>
+      <ol class="process-cards week-rhythm" role="list">
+        <li><span class="n" aria-hidden="true">1</span><h3>Watch and reflect.</h3><p>A short, two- to three-minute video and questions in the workbook help you listen to God.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Take a practical step.</h3><p>Try something from the reflection in your relationships or where you live.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Talk it through together.</h3><p>On Monday’s Zoom call, we share what we noticed, what we learned, and where we got stuck.</p></li>
       </ol>
       <aside class="sample" aria-labelledby="sample-title">
         <div class="sample-intro">
@@ -369,7 +371,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p>Imagine your city or town a few years from now. More people are getting to know Jesus. Small communities are forming where people share life, pray, and read God’s Word. Disciples help others become disciples, and new teams carry the work into other places.</p>
         <p>Making disciples goes beyond individual spiritual conversations. God loves to work through ordinary people in ordinary places, inviting us to trust Him and take the next step. We make no promises about numbers. We want to learn to follow Him faithfully.</p>
       </div>
-      <ol class="grow" role="list" aria-label="How God’s Kingdom spreads">
+      <ol class="process-cards grow" role="list" aria-label="How God’s Kingdom spreads">
         <li><span class="n" aria-hidden="true">1</span><h3>Disciples</h3><p>People learn to follow Jesus.</p></li>
         <li><span class="n" aria-hidden="true">2</span><h3>Disciples who make disciples</h3><p>People who have found Jesus help others find Him.</p></li>
         <li><span class="n" aria-hidden="true">3</span><h3>New faith communities</h3><p>Groups form where people pray, learn, and grow together.</p></li>
