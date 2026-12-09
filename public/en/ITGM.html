@@ -77,24 +77,23 @@ section{padding-block:clamp(48px,6vw,88px)}
 .cycle svg{display:block;width:100%;height:auto;overflow:visible}
 .vision{display:none;text-align:center;font:italic 400 19px/1.4 var(--serif);color:var(--navy);margin:2px auto 18px;max-width:22em}
 
-/* cloud colours (from the artwork) */
-/* blend of the artwork's earthy tones (sage, clay, slate, grey, silver) with the site palette (blue, orange, navy, ochre) */
-:root{--sage:#6D8C8E;--clay:#B56D36;--slate:#4B647B;--grey:#415365;--silver:#E0BC70}
+/* Circle fills from the supplied English and Slovene ITGM roadmaps. */
+:root{--sage:#9FAB97;--clay:#9A715B;--slate:#7A8790;--grey:#9A9A9A;--silver:#DADADA}
 .cycle .st0{fill:var(--sage)}
 .cycle .st1{fill:var(--navy)}
 .cycle .st2{fill:var(--sage)}
 .cycle .st3{fill:var(--navy)}
-.cycle .st4{fill:#1D3249}
+.cycle .st4{fill:var(--navy)}
 .cycle .st5{fill:var(--slate)}
 .cycle .st6{fill:var(--silver)}
-.cycle .st7{fill:#2A3D52}
-.cycle .st8{fill:#1D3249}
+.cycle .st7{fill:var(--navy)}
+.cycle .st8{fill:var(--navy)}
 .cycle .st9{fill:var(--grey)}
 .cycle .st10{fill:var(--clay)}
-.cycle .st11{fill:#C9CBC8}
+.cycle .st11{fill:#BBB}
 .cycle .st12{fill:var(--ivory)}
 .cycle .st13{fill:var(--navy)}
-.cycle .st14{fill:#EFE6D2}
+.cycle .st14{fill:var(--ivory)}
 .cycle .st15{fill:var(--ivory)}
 .node{cursor:pointer;outline:none}
 .node .halo{fill:transparent;stroke:var(--orange);stroke-width:9;stroke-opacity:0;transition:stroke-opacity .35s;pointer-events:all}
@@ -109,13 +108,6 @@ section{padding-block:clamp(48px,6vw,88px)}
 .cycle.revealing :is(.node,.capg,.arrow){opacity:0;visibility:hidden}
 .cycle.revealing .revealed{opacity:1;visibility:visible;animation:cycle-appear .4s ease-out}
 @keyframes cycle-appear{from{opacity:0}to{opacity:1}}
-.cycle.opening .cloudg{animation:cycle-cloud-draw 2.2s ease-out both}
-.cycle.opening :is(.ttlg,.vcap,.vision){animation:cycle-appear .7s .6s ease-out both}
-.cycle.restarting :is(.cloudg,.ttlg,.vcap,.vision){visibility:hidden}
-@keyframes cycle-cloud-draw{
-  from{clip-path:circle(0% at 50% 50%)}
-  to{clip-path:circle(75% at 50% 50%)}
-}
 
 /* the path, week by week: cards with a short description */
 .steps{list-style:none;margin:clamp(20px,3vw,34px) 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
@@ -339,22 +331,22 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
       </figure>
       <div class="cycle-controls">
-        <button class="btn ghost" type="button" id="play-cycle" data-stop-label="Stop animation" hidden>Start animation</button>
+        <button class="btn ghost" type="button" id="play-cycle" data-stop-label="Stop animation" data-replay-label="Replay animation" hidden>Start animation</button>
         <button class="btn ghost" type="button" id="toggle-weeks" aria-controls="week-details" aria-expanded="false" hidden>
           <span>Explore more</span>
           <span class="pm" aria-hidden="true"></span>
         </button>
       </div>
       <ol class="steps" id="week-details" aria-label="Week by week">
-          <li style="--c:var(--navy);--tc:#fff"><b>Introduction</b><span>Dream about what God could do through us as we walk by faith.</span></li>
-          <li style="--c:var(--orange);--tc:#fff"><b>Reimagine</b><span>Picture how the Kingdom comes to this place and these people.</span></li>
+          <li style="--c:var(--navy)"><b>Introduction</b><span>Dream about what God could do through us as we walk by faith.</span></li>
+          <li style="--c:var(--orange);--tc:var(--navy)"><b>Reimagine</b><span>Picture how the Kingdom comes to this place and these people.</span></li>
           <li style="--c:var(--ochre);--tc:var(--navy)"><b>Launch</b><span>Commit to joining God in what He is doing around us and invite others to join us.</span></li>
-          <li style="--c:var(--clay);--tc:#fff"><b>Pray</b><span>Talk to God and listen for His guidance.</span></li>
-          <li style="--c:var(--slate);--tc:#fff"><b>Engage</b><span>Move toward the broken and lost.</span></li>
-          <li style="--c:var(--sage);--tc:#fff"><b>Find</b><span>Find the people God has prepared.</span></li>
+          <li style="--c:var(--clay)"><b>Pray</b><span>Talk to God and listen for His guidance.</span></li>
+          <li style="--c:var(--slate);--tc:var(--navy)"><b>Engage</b><span>Move toward the broken and lost.</span></li>
+          <li style="--c:var(--sage);--tc:var(--navy)"><b>Find</b><span>Find the people God has prepared.</span></li>
           <li style="--c:var(--silver);--tc:var(--navy)"><b>Make Disciples</b><span>Make disciples who make disciples.</span></li>
-          <li style="--c:var(--sage);--tc:#fff"><b>Gather</b><span>Cultivate new faith communities.</span></li>
-          <li style="--c:var(--grey);--tc:#fff"><b>Do It Again</b><span>Launch new teams and begin again in new places.</span></li>
+          <li style="--c:var(--sage);--tc:var(--navy)"><b>Gather</b><span>Cultivate new faith communities.</span></li>
+          <li style="--c:var(--grey);--tc:var(--navy)"><b>Do It Again</b><span>Launch new teams and begin again in new places.</span></li>
       </ol>
     </div>
   </section>
@@ -475,46 +467,30 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   }
 
   function stop() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = undefined;
-    cycle.classList.remove('revealing', 'opening', 'restarting');
+    cycle.classList.remove('revealing');
     for (const part of parts) part.classList.remove('revealed');
-    play.textContent = playLabel;
-  }
-
-  function openCloud() {
-    frame = 0;
-    cycle.classList.remove('restarting');
-    cycle.classList.add('opening');
+    play.textContent = autoplayPending ? playLabel : play.dataset.replayLabel;
   }
 
   function next() {
-    if (cycle.classList.contains('restarting')) {
-      openCloud();
-      return;
-    }
-
-    cycle.classList.remove('opening');
-    if (frame === order.length) {
-      for (const part of parts) part.classList.remove('revealed');
-      cycle.classList.add('restarting');
-      return;
-    }
-
     const step = order[frame++];
     for (const part of [...nodes, ...captions]) {
       if (Number(part.dataset.i) === step) part.classList.add('revealed');
     }
     const arrow = arrows[arrowSteps.indexOf(step)];
     if (arrow) arrow.classList.add('revealed');
+    timer = frame === order.length ? setTimeout(stop, 400) : setTimeout(next, 2800);
   }
 
   function syncMotion() {
     play.hidden = motion.matches;
     if (motion.matches) {
       stop();
-    } else if (autoplayPending && cloudSeen) {
-      start();
+    } else if (autoplayPending) {
+      if (cloudSeen) start();
+      else cycle.classList.add('revealing');
     }
   }
 
@@ -539,9 +515,9 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   function start() {
     autoplayPending = false;
     select(-1);
+    frame = 0;
     cycle.classList.add('revealing');
-    openCloud();
-    timer = setInterval(next, 2800);
+    timer = setTimeout(next, 2800);
     play.textContent = play.dataset.stopLabel;
   }
 
