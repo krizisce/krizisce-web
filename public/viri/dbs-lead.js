@@ -41,9 +41,10 @@
   const choose = page.querySelector('.dbs-choose');
   if (!choose) return;
   const reference = page.querySelector('.dbs-reference');
-  const dialog = page.querySelector('.dbs-dialog');
-  const sets = [...dialog.querySelectorAll('[data-set]')];
-  const results = dialog.querySelector('.dbs-results');
+  const picker = page.querySelector('.dbs-picker');
+  if (!picker) return;
+  const sets = [...picker.querySelectorAll('[data-set]')];
+  const results = picker.querySelector('.dbs-results');
   const list = results.querySelector('ol');
   const search = results.querySelector('input');
   const searchLabel = search.closest('label');
@@ -53,9 +54,9 @@
   const otherData = results.querySelector('.dbs-other-data');
   const otherCollections = otherData ? JSON.parse(otherData.textContent) : [];
   const empty = results.querySelector('[role="status"]');
-  const custom = dialog.querySelector('.dbs-custom');
+  const custom = picker.querySelector('.dbs-custom');
   const customInput = custom.querySelector('input');
-  const clear = dialog.querySelector('.dbs-clear');
+  const clear = picker.querySelector('.dbs-clear');
   const cards = page.querySelector('.dbs-library .scripture-cards');
   const singleSet = cards.classList.contains('single-set');
   const setsInGuide = singleSet ? [cards] : [...cards.children];
@@ -108,6 +109,7 @@
       row.append(button);
       return row;
     }));
+    list.scrollTop = 0;
     empty.hidden = matches.length > 0 || (searchingAll && terms.length === 0);
   }
 
@@ -124,17 +126,30 @@
     if (set !== 'custom') renderResults();
   }
 
+  function setPickerOpen(open) {
+    picker.hidden = !open;
+    choose.setAttribute('aria-expanded', String(open));
+    if (open) {
+      clear.hidden = !selected;
+      showSet(set);
+      sets[0].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    } else {
+      choose.focus();
+    }
+  }
+
   function selectPassage(value) {
     selected = value;
     reference.textContent = selected;
-    dialog.close();
+    setPickerOpen(false);
   }
 
-  choose.addEventListener('click', () => {
-    clear.hidden = !selected;
-    showSet(set);
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  choose.addEventListener('click', () => setPickerOpen(picker.hidden));
+  choose.closest('.dbs-prompt-with-picker').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !picker.hidden && !event.defaultPrevented) {
+      event.preventDefault();
+      setPickerOpen(false);
+    }
   });
   sets.forEach(button => button.addEventListener('click', () => showSet(button.dataset.set)));
   search.addEventListener('input', renderResults);
@@ -148,8 +163,6 @@
     customInput.value = customInput.value.trim();
     if (customInput.reportValidity()) selectPassage(customInput.value);
   });
-  dialog.addEventListener('close', () => choose.focus());
-
   choose.hidden = false;
 })();
 

@@ -11,13 +11,13 @@ UI = {
                other="Other sets", other_search="Search by set, topic, or Scripture reference",
                scope="Scripture set", all_other="All other sets",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
-               use="Use passage", close="Close", clear="Remove selection", bookmark="Download bookmark PDF"),
+               use="Use passage", clear="Remove selection", bookmark="Download bookmark PDF"),
     "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
                choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
                other="Drugi sklopi", other_search="Išči po sklopu, temi ali svetopisemskem sklicu",
                scope="Svetopisemski sklop", all_other="Vsi drugi sklopi",
                empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
-               use="Uporabi odlomek", close="Zapri", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
+               use="Uporabi odlomek", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
 }
 
 
@@ -104,10 +104,11 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
                            f'{DISCLOSURE_ICON}</summary>{note_body}</details>')
             question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
             if passages and i == 2 and j == 1:
+                picker = render_passage_picker(b, key, lang, scripture_set, other_sets)
                 prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'
                                '<strong class="dbs-reference" aria-live="polite"></strong></div>'
-                               f'<button type="button" class="dbs-choose" aria-haspopup="dialog" hidden>'
-                               f'{u["choose"]}</button>{details}</li>')
+                               f'<button type="button" class="dbs-choose" aria-controls="{key}-picker" aria-expanded="false" hidden>'
+                               f'{u["choose"]}</button>{details}{picker}</li>')
             else:
                 divider = ' class="dbs-prompt-divider"' if j == stage.get("divider_before_prompt") else ""
                 prompts.append(f'<li{divider}{returning}>{question}{details}</li>')
@@ -130,26 +131,31 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
                                f"{key}-group-tips"))
     out.append(extra_guide)
     if passages:
-        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set, other_sets))
+        out.append(render_scripture_guide(b, key, rich, group_cards, guide_divider, scripture_set))
     else:
         out.append('</div>')
     out.append('<script src="/viri/dbs-lead.js" defer></script>')
     return "".join(out)
 
 
-def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set, other_sets):
-    u = UI[lang]
-    out = []
-    if guide_divider:
-        out.append('<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>')
+def render_scripture_guide(b, key, rich, group_cards, guide_divider, scripture_set):
+    divider = ('<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>'
+               if guide_divider else "")
     if scripture_set:
         title = scripture_set["heading_html"]
         collections = f'<h3 class="dbs-set-title">{title}</h3>' + group_cards(scripture_set, f"{key}-sets")
-        set_titles = [title]
     else:
         collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
-        set_titles = [esc(group["h"]) for group in b["passages"]]
     related = b["related"]
+    return (f'{divider}<section class="dbs-library" id="{key}-passages"><div class="wrap">'
+            f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
+            f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
+            '</div></section></div>')
+
+
+def render_passage_picker(b, key, lang, scripture_set, other_sets):
+    u = UI[lang]
+    set_titles = [scripture_set["heading_html"]] if scripture_set else [esc(group["h"]) for group in b["passages"]]
     other_tab, other_scope = "", ""
     search_label = u["search"]
     if other_sets:
@@ -161,14 +167,8 @@ def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, sc
                        f'<option value="">{u["all_other"]}</option>{options}</select></label>'
                        f'<script type="application/json" class="dbs-other-data">{data}</script>')
         search_label = f'<span data-other-label="{u["other_search"]}">{search_label}</span>'
-    out += [
-        f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
-        f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
-        f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
-        '</div></section></div>',
-        f'<dialog class="dbs-dialog" aria-labelledby="{key}-picker-title">'
-        f'<div class="dbs-dialog-head"><h2 id="{key}-picker-title">{u["choose"]}</h2>'
-        f'<form method="dialog"><button autofocus>{u["close"]}</button></form></div>'
+    return (
+        f'<div class="dbs-picker" id="{key}-picker" hidden>'
         f'<div class="dbs-sets" role="group" aria-label="{esc(b["passages_title"])}">'
         + "".join(f'<button type="button" data-set="{i}" aria-pressed="false">{title}</button>'
                   for i, title in enumerate(set_titles))
@@ -179,6 +179,5 @@ def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, sc
         f'<p role="status" hidden>{u["empty"]}</p><ol></ol></div>'
         f'<form class="dbs-custom" hidden><label>{u["custom"]}<input required maxlength="120" '
         f'placeholder="{u["example"]}"></label><button class="btn">{u["use"]}</button></form>'
-        f'<button type="button" class="dbs-clear" hidden>{u["clear"]}</button></dialog>',
-    ]
-    return "".join(out)
+        f'<button type="button" class="dbs-clear" hidden>{u["clear"]}</button></div>'
+    )
