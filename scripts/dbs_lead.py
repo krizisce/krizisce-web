@@ -1,5 +1,6 @@
 """Markup for the main DBS resource. Both modes use the same rendered stages."""
 from html import escape as esc
+from resource_cards import DISCLOSURE_ICON
 
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
@@ -46,8 +47,8 @@ def render_recap(lang):
             f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button></div>'
             f'<p role="status"></p><textarea class="dbs-copy-text" aria-label="{u["title"]}" rows="5" readonly hidden>'
             '</textarea></div></details>'
-            f'<details class="dbs-recap-info"><summary aria-label="{u["info"]}">'
-            f'<span aria-hidden="true">i</span></summary><p>{u["explanation"]}</p></details></div>')
+            f'<details class="dbs-recap-info"><summary class="dbs-toggle" aria-label="{u["info"]}">'
+            f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
 
 
 def render_modes(lang):
@@ -65,8 +66,9 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
            f'<h2 data-key="{key}-subtitle">{esc(b["guide_subtitle"])}</h2>'
            f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
            process_open,
-           f'<div class="wrap dbs-notes-intro">'
-           f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></div>']
+           '<div class="wrap dbs-notes-intro"><details>'
+           f'<summary class="dbs-toggle">{DISCLOSURE_ICON}{esc(b["notes_title"])}</summary>'
+           f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></details></div>']
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
         notes = {}
@@ -82,8 +84,9 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
             if j in notes:
                 number, note = notes[j]
                 anchor = f' id="{esc(note["id"])}"' if note.get("id") else ""
-                details = (f'<details class="dbs-note"{anchor}><summary aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
-                           f'<span aria-hidden="true">i</span></summary>'
+                details = (f'<details class="dbs-note"{anchor}>'
+                           f'<summary class="dbs-toggle" aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
+                           f'{DISCLOSURE_ICON}</summary>'
                            f'<p data-key="{stage_id}-note-{number}">{rich(note["text"])}</p></details>')
             prompts.append(f'<li{returning}><p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>{details}</li>')
         picker = (f'<div class="dbs-passage" hidden><div><span class="dbs-passage-label" '
