@@ -1,15 +1,16 @@
 """Markup for the main DBS resource. Both modes use the same rendered stages."""
 from html import escape as esc
+from resource_cards import DISCLOSURE_ICON
+
+STAGE_ICONS = ("looking-back", "looking-up", "looking-forward")
 
 UI = {
-    "en": dict(lead="Lead a DBS", guide="Full guide", first="First meeting", next="Next",
-               choose="Choose a passage", change="Change", optional="Passage · optional",
-               selected="Selected passage", search="Search by topic or Scripture reference",
+    "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
+               choose="Choose a passage", search="Search by topic or Scripture reference",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", close="Close", clear="Remove selection", bookmark="Download bookmark PDF"),
-    "sl": dict(lead="Vodi srečanje", guide="Celoten vodnik", first="Prvo srečanje", next="Naprej",
-               choose="Izberi odlomek", change="Zamenjaj", optional="Odlomek · po želji",
-               selected="Izbrani odlomek", search="Išči po temi ali svetopisemskem sklicu",
+    "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
+               choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
                empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
                use="Uporabi odlomek", close="Zapri", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
 }
@@ -46,25 +47,28 @@ def render_recap(lang):
             f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button></div>'
             f'<p role="status"></p><textarea class="dbs-copy-text" aria-label="{u["title"]}" rows="5" readonly hidden>'
             '</textarea></div></details>'
-            f'<details class="dbs-recap-info"><summary aria-label="{u["info"]}">'
-            f'<span aria-hidden="true">i</span></summary><p>{u["explanation"]}</p></details></div>')
+            f'<details class="dbs-recap-info"><summary class="dbs-toggle" aria-label="{u["info"]}">'
+            f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
 
 
-def render(b, key, lang, bookmark_pdf, rich, render_list, process_open):
+def render_modes(lang):
+    u = UI[lang]
+    return (f'<div class="dbs-controls" hidden>'
+            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{u["facilitate"]}</button>'
+            f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
+            f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
+
+
+def render(b, key, lang, rich, render_list, group_cards, process_open):
     u = UI[lang]
     stages = b["stages"]
-    stage_links = "".join(
-        f'<a href="#{key}-stage-{i}">{esc(stage["title"])}</a>'
-        for i, stage in enumerate(stages, 1)
-    )
-    out = [f'<div class="wrap dbs-controls" hidden>'
-           f'<div class="dbs-modes"><button type="button" data-mode="lead" aria-pressed="false">{u["lead"]}</button>'
-           f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
-           f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>',
-           f'<nav class="wrap dbs-jumps dbs-guide" aria-label="{esc(b["nav_label"])}">'
-           f'{stage_links}<a href="#{key}-passages">{esc(b["passages_title"])}</a></nav>',
-           f'<div class="wrap dbs-guide dbs-intro"><p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></div>',
-           process_open]
+    out = [f'<section class="dbs-guide dbs-intro"><div class="wrap">'
+           f'<h2 data-key="{key}-subtitle">{esc(b["guide_subtitle"])}</h2>'
+           f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
+           process_open,
+           '<div class="wrap dbs-notes-intro"><details>'
+           f'<summary class="dbs-toggle">{esc(b["notes_title"])}{DISCLOSURE_ICON}</summary>'
+           f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></details></div>']
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
         notes = {}
@@ -72,48 +76,48 @@ def render(b, key, lang, bookmark_pdf, rich, render_list, process_open):
             index = note.get("anchor_prompt")
             if index is None:
                 index = stage["prompts"].index(note["prompt"]) + 1
-            notes[index] = (j, note["text"])
+            notes[index] = (j, note)
         prompts = []
         for j, prompt in enumerate(stage["prompts"], 1):
             returning = ' data-returning' if j in stage.get("returning_prompts", []) else ''
             details = ''
             if j in notes:
                 number, note = notes[j]
-                details = (f'<details class="dbs-note"><summary aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
-                           f'<span aria-hidden="true">i</span></summary>'
-                           f'<p data-key="{stage_id}-note-{number}">{rich(note)}</p></details>')
-            prompts.append(f'<li{returning}><p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>{details}</li>')
-        picker = (f'<div class="dbs-passage" hidden><div><span class="dbs-passage-label" '
-                  f'data-optional="{u["optional"]}" data-selected="{u["selected"]}">{u["optional"]}</span>'
-                  f'<strong class="dbs-reference" aria-live="polite"></strong></div>'
-                  f'<button type="button" class="dbs-choose" data-choose="{u["choose"]}" '
-                  f'data-change="{u["change"]}">{u["choose"]}</button></div>') if i == 2 else ''
-        onward = (f'<button type="button" class="btn dbs-next" hidden data-next="{key}-stage-{i + 1}">'
-                  f'{u["next"]} · {esc(stages[i]["title"])}</button>') if i < len(stages) else ''
+                anchor = f' id="{esc(note["id"])}"' if note.get("id") else ""
+                details = (f'<details class="dbs-note"{anchor}>'
+                           f'<summary class="dbs-toggle" aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
+                           f'{DISCLOSURE_ICON}</summary>'
+                           f'<p data-key="{stage_id}-note-{number}">{rich(note["text"])}</p></details>')
+            question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
+            if i == 2 and j == 1:
+                prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'
+                               '<strong class="dbs-reference" aria-live="polite"></strong></div>'
+                               f'<button type="button" class="dbs-choose" aria-haspopup="dialog" hidden>'
+                               f'{u["choose"]}</button>{details}</li>')
+            else:
+                prompts.append(f'<li{returning}>{question}{details}</li>')
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
-                   f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" tabindex="-1" '
-                   f'data-key="{stage_id}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
-                   f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{onward}{recap}</div></section>')
+                   f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
+                   f'data-key="{stage_id}-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" '
+                   f'width="36" height="36" aria-hidden="true">'
+                   f'<use href="/assets/dbs-stages.svg#{STAGE_ICONS[i - 1]}"/></svg>{esc(stage["title"])}</h2>'
+                   f'<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
-    out.append('</div>')
-    groups = []
-    for i, group in enumerate(b["passages"]):
-        tag = 'ol' if i == 1 else 'ul'
-        rows = "".join(f'<li><span>{esc(item["t"])}</span><strong>{esc(item["ref"])}</strong></li>'
-                       for item in group["items"])
-        groups.append(f'<div class="dbs-collection"><h3>{esc(group["h"])}</h3><{tag}>{rows}</{tag}></div>')
+    tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
+    collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
+        f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
+        f'<ul>{tips}</ul></div></div>',
         '<div class="dbs-guide">',
-        render_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{key}-tips"),
+        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
+                    f"{key}-group-tips"),
+        '<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>',
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
-        f'<div class="dbs-collections">{"".join(groups)}</div></div></section>',
-        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"]), f"{key}-group-tips"),
-        f'<div class="wrap dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a>'
-        f'<a href="{esc(bookmark_pdf)}" download>{u["bookmark"]}</a></div></div>',
-        f'<nav class="dbs-dock" hidden aria-label="{esc(b["nav_label"])}"><div class="wrap">{stage_links}</div></nav>',
+        f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
+        '</div></section></div>',
         f'<dialog class="dbs-dialog" aria-labelledby="{key}-picker-title">'
         f'<div class="dbs-dialog-head"><h2 id="{key}-picker-title">{u["choose"]}</h2>'
         f'<form method="dialog"><button autofocus>{u["close"]}</button></form></div>'

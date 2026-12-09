@@ -4,7 +4,7 @@ Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
 import json, math, html, pathlib
 import xml.etree.ElementTree as ET
-from resource_cards import TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
+from resource_cards import DISCLOSURE_ICON, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
@@ -192,8 +192,6 @@ def groups(L):
     g.append(("leaders", L["leaders"], leadership))
     return g
 
-PLUS = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
-        '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
 ARROW_PATH = ("M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76"
               "H10Q4 76 4 70V10Q4 4 10 4Z")
 ARROW = ('<svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true">'
@@ -214,7 +212,7 @@ def movement_section(gid, name, tools, L):
         heading = (f'<button type="button" class="movement-heading movement-trigger" '
                    f'aria-controls="{gid}-tools" aria-expanded="false" disabled>{heading_content}</button>')
         more = (f'\n  <details class="movement-more" id="{gid}-tools">'
-                f'<summary aria-label="{more_label}">{PLUS}</summary>'
+                f'<summary aria-label="{more_label}">{DISCLOSURE_ICON}</summary>'
                 f'<div class="movement-tools">{tool_cards(tools[1:], L["lang"], soon=L["soon"])}</div></details>')
     else:
         heading = f'<span class="movement-heading">{heading_content}</span>'
@@ -240,7 +238,7 @@ def sections(L):
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
                      f'<p>{esc(handbook_intro[0])}</p></div>'
                      f'<details class="pathway-tools" id="pathway-tools"><summary>'
-                     f'{esc(L["start_tools"])}{PLUS}</summary><div class="movement-tools">{body}</div></details></section>')
+                     f'{esc(L["start_tools"])}{DISCLOSURE_ICON}</summary><div class="movement-tools">{body}</div></details></section>')
         else:
             movements.append(movement_section(gid, titles.get(gid, name), tools, L))
     expand = esc(L["expand_all"])

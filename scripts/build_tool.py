@@ -7,7 +7,7 @@ Each language has a list of "blocks" (see BLOCKS below). Every text element gets
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
 import sys, json, re, html, pathlib, subprocess
 from xml.etree import ElementTree
-from dbs_lead import render as render_dbs_lead
+from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
 from resource_cards import TOOLS_BY_SLUG, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,9 +43,9 @@ MYFRIENDS_TRAINING = {
     },
 }
 
-def rich(t):  # **bold** and links to resource paths; everything else escaped
+def rich(t):  # **bold** and links to resource paths or local anchors; everything else escaped
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?)\)", r'<a href="\2">\1</a>', bold)
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -709,8 +709,10 @@ def build(tool, lang):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
     lead_dbs = tool["id"] == "odkrivanje-svetega-pisma"
     if lead_dbs:
-        bookmark = json.loads((ROOT / "content/tools/dbs-zaznamek.json").read_text(encoding="utf-8"))
-        body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list,
+        bookmark_url = pdf_url({"pdf": tool["bookmark_pdf"]}, lang)
+        download_button += (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download>'
+                            f'{ICON_DL}{esc(DBS_UI[lang]["bookmark"])}</a>\n')
+        body = render_dbs_lead(c["blocks"][0], "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"))
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
@@ -725,6 +727,8 @@ def build(tool, lang):
       <p class="meta">{meta}</p>
 """
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
+    if lead_dbs:
+        hero_content = f'      {render_dbs_modes(lang)}\n{hero_content}'
     if tool.get("app_url"):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
                         f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
@@ -744,7 +748,7 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
-    has_divider = related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
+    has_divider = lead_dbs or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """

@@ -7,6 +7,8 @@ from pathlib import Path
 CATALOGUE = Path(__file__).resolve().parent.parent / "content/tools.json"
 TOOLS = json.loads(CATALOGUE.read_text(encoding="utf-8"))["tools"]
 TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
+DISCLOSURE_ICON = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
+                   '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
 esc = html.escape
 
 
