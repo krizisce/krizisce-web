@@ -40,6 +40,7 @@
   const page = document.querySelector('.dbs-resource');
   const choose = page.querySelector('.dbs-choose');
   if (!choose) return;
+  const stage = choose.closest('.dbs-stage');
   const reference = page.querySelector('.dbs-reference');
   const picker = page.querySelector('.dbs-picker');
   if (!picker) return;
@@ -96,13 +97,14 @@
       button.type = 'button';
       topic.textContent = item.topic;
       ref.textContent = item.reference;
-      button.append(topic, ref);
+      button.append(topic);
       const subtitle = searchingAll ? setTitle : item.theme;
       if (subtitle) {
         const caption = document.createElement('small');
         caption.textContent = subtitle;
         button.append(caption);
       }
+      button.append(ref);
       if (list.classList.contains('dbs-journey')) row.value = position;
       button.addEventListener('click', () => selectPassage(item.reference));
       row.append(button);
@@ -139,6 +141,7 @@
     reference.textContent = value;
     clear.hidden = !value;
     setPickerOpen(false);
+    if (value) stage.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
   choose.addEventListener('click', () => setPickerOpen(picker.hidden));

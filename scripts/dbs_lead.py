@@ -105,7 +105,7 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
             question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
             if passages and i == 2 and j == 1:
                 picker = render_passage_picker(b, key, lang, scripture_set, other_sets)
-                prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'
+                prompts.append(f'<li class="dbs-prompt-with-picker"><div class="dbs-passage-prompt">{question}'
                                '<strong class="dbs-reference" aria-live="polite"></strong></div>'
                                '<div class="dbs-picker-actions">'
                                f'<button type="button" class="dbs-choose" aria-controls="{key}-picker" aria-expanded="false" hidden>'
