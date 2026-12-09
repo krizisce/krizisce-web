@@ -58,7 +58,12 @@
       "notes": [
        {
         "prompt": "Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?",
-        "text": "Pomagajte učencu, ki dela učence, prepoznati eno glavno oviro, da pogovor ostane osredotočen. To je lahko strah, čas, napetost v odnosih, pomanjkanje jasnosti ali spretnosti, malodušje, duhovni odpor, spor ali kaj drugega. Izberite eno oviro in skupaj iščite rešitev. Koristna dodatna vprašanja so lahko: • Kaj misliš, da je v ozadju tega? • Kaj si že poskusil/-a? • Kako bi v tej situaciji izgledala zvestoba?"
+        "text": "Pomagajte učencu, ki dela učence, prepoznati eno glavno oviro, da pogovor ostane osredotočen. To je lahko strah, čas, napetost v odnosih, pomanjkanje jasnosti ali spretnosti, malodušje, duhovni odpor, spor ali kaj drugega. Izberite eno oviro in skupaj iščite rešitev. Koristna dodatna vprašanja so lahko:",
+        "items": [
+         "Kaj misliš, da je v ozadju tega?",
+         "Kaj si že poskusil/-a?",
+         "Kako bi v tej situaciji izgledala zvestoba?"
+        ]
        },
        {
         "prompt": "Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?",
@@ -156,7 +161,12 @@
       "notes": [
        {
         "prompt": "What is one of your biggest obstacles or challenges right now? What do you think is keeping you from moving forward?",
-        "text": "Help the Disciple-Maker identify one main barrier so the conversation stays focused. This may be fear, time, relational tension, lack of clarity, lack of skill, discouragement, spiritual resistance, conflict, or something else. Choose one obstacle and troubleshoot from there. Helpful follow-up questions may include: • What do you think is beneath that? • What have you already tried? • What would faithfulness look like in this situation?"
+        "text": "Help the Disciple-Maker identify one main barrier so the conversation stays focused. This may be fear, time, relational tension, lack of clarity, lack of skill, discouragement, spiritual resistance, conflict, or something else. Choose one obstacle and troubleshoot from there. Helpful follow-up questions may include:",
+        "items": [
+         "What do you think is beneath that?",
+         "What have you already tried?",
+         "What would faithfulness look like in this situation?"
+        ]
        },
        {
         "prompt": "What tool, habit, passage, or next step could help you respond faithfully? Would it help to practice something together now?",
