@@ -23,6 +23,9 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/training-layout.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <script>document.documentElement.className+=' js'</script>
 <style>
 :root{
@@ -38,7 +41,8 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 a{color:inherit}p{margin:0}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
 .btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .2s,transform .2s;min-height:48px}
@@ -46,15 +50,13 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-sp
 .btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .btn.ghost:hover{background:var(--navy);color:var(--ivory)}
-.btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
 section{padding-block:clamp(44px,5.6vw,80px)}
-.head{max-width:44em;margin-bottom:clamp(20px,3vw,36px)}
-.head h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px;max-width:36em}
+.head{margin-bottom:clamp(20px,3vw,36px)}
+.head h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;margin-top:14px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:18px;max-width:68ch}
 .paper{background:var(--paper)}
 .dark{background:var(--navy);color:var(--ivory)}
 .dark .label{color:var(--sky)}.dark .label .kz-s{color:var(--ochre)}
-.dark h2 em{color:var(--ochre)}.dark .head p{color:rgba(249,243,231,.8)}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*.09s)}
@@ -62,13 +64,14 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 
 /* hero */
 .hero{padding-block:clamp(16px,3vw,40px) 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:28px clamp(28px,5vw,72px);align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0}
-.hero .q{margin-top:18px;max-width:22em;font:italic 400 clamp(21px,2.2vw,28px)/1.35 var(--serif);color:var(--navy);text-wrap:balance}
-.hero .lead{margin-top:20px;font-size:18.5px;max-width:33em;color:var(--ink-soft)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px clamp(24px,4vw,64px);align-items:start}
+.hero h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0;text-wrap:pretty}
+.hero .lead{font-size:18.5px;max-width:66ch;color:var(--ink-soft)}
+.hero h1+.lead{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule)}
+.hero .lead+.lead{margin-top:12px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .wrap.fw2{display:block}
-.verse{margin:0;position:relative;overflow:hidden;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.4vw,48px)}
+.verse{margin:0;position:relative;overflow:hidden;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,40px)}
 .verse .setup{position:relative;font:italic 400 clamp(19px,1.9vw,24px)/1.4 var(--serif);color:var(--sky);padding-bottom:22px;border-bottom:1px solid rgba(249,243,231,.2)}
 .verse blockquote{position:relative;margin:24px 0 0;padding:0}
 .verse blockquote p{font:italic 400 clamp(26px,3vw,40px)/1.22 var(--serif);text-wrap:balance}
@@ -78,19 +81,28 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .facts li+li{padding-left:22px;border-left:1px solid var(--rule)}
 .facts b{font:800 clamp(34px,4vw,52px)/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
 .facts span{font:500 16px/1.3 var(--sans);color:var(--ink)}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
-@media (max-width:640px){.facts{grid-template-columns:1fr}.facts li+li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.facts li{padding:14px 0}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+@media (max-width:640px){
+  main{--gut:max(24px,env(safe-area-inset-left,0px));--gutr:max(24px,env(safe-area-inset-right,0px))}
+  .hero .lead{font-size:17px}
+  .facts{grid-template-columns:1fr}
+  .facts li+li{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .facts li{padding:14px 0}
+}
 
 /* journey */
+.journey{margin-top:clamp(36px,5vw,64px)}
+.journey .kz-break{min-height:37px;margin-bottom:clamp(24px,4vw,48px)}
+.journey .head p{max-width:none}
 .jrn{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px;position:relative;counter-reset:st}
 .jrn::before{content:"";position:absolute;left:10%;right:10%;top:43px;height:0;border-top:2px dashed rgba(6,37,65,.35)}
 .js .jrn::before{transform:scaleX(0);transform-origin:left;transition:transform 2.6s ease .3s}
 .js .jrn.in::before{transform:none}
 .jn{position:relative;text-align:center;counter-increment:st}
 .jn .node{position:relative;width:88px;height:88px;margin:0 auto 16px;border-radius:50%;background:var(--ivory);box-shadow:inset 0 0 0 2px var(--navy);display:grid;place-items:center}
-.jn .node::after{content:counter(st);position:absolute;top:-6px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--ivory);font:700 13px/26px var(--display);text-align:center}
+.jn .node::after{content:counter(st);position:absolute;top:-6px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--sky);color:var(--navy);font:700 13px/26px var(--display);text-align:center}
 .jn:last-child .node{background:var(--orange);box-shadow:none}
-.jn:last-child .node::after{background:var(--ochre);color:var(--navy)}
+.jn:last-child .node::after{background:var(--ochre)}
 .jn svg{width:54px;height:54px;display:block}
 .jn svg :is(path,circle){fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .jn svg .ac{stroke:var(--orange)}
@@ -132,37 +144,37 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 
 /* learn */
 .outs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.out{border-top:3px solid var(--orange);padding-top:16px;display:flex;flex-direction:column}
+.out{border-top:3px solid var(--orange);padding-top:16px}
 .out h3{font-size:19px;line-height:1.25;letter-spacing:-.02em}
-.out p{margin-top:8px;color:var(--ink-soft);font-size:16px;line-height:1.5}
-.out p.ex{color:var(--ink);margin-top:auto}
-.out .ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--paper);font:400 15px/1.5 var(--sans);color:var(--ink)}
-.out .ex b{display:block;font:600 11.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid);margin-bottom:4px}
+.out .ex{margin-top:12px;padding-inline:12px;border-radius:12px;background:var(--paper);font:400 15px/1.5 var(--sans)}
+.ex summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:44px;padding-block:6px;color:var(--blue);font-weight:600}
+.ex summary::-webkit-details-marker{display:none}
+.ex summary .kz-s,.cl5 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.ex .pm{display:grid;place-items:center;flex:none;width:28px;height:28px;margin-inline-start:auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);font-size:20px;line-height:1}
+.ex .pm::before{content:"+"}
+.ex[open] .pm{background:var(--navy);color:var(--ivory);box-shadow:none}
+.ex[open] .pm::before{content:"×"}
+.ex p{padding:0 0 12px;color:var(--ink-soft)}
 @media (max-width:980px){.outs{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.outs{grid-template-columns:1fr}}
 
-/* training rhythm: four linked boxes */
-.rhythm{display:block}
-.rlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.rlist li{position:relative;display:flex}
-.rlist li:not(:last-child)::after{content:"";position:absolute;right:-1px;top:50%;width:2px;height:2px}
-.rlist button{position:relative;display:grid;grid-template-columns:1fr;align-content:start;gap:6px;width:calc(100% - 34px);text-align:left;padding:20px 20px 22px;border:0;border-radius:16px;background:var(--ivory);color:var(--ink);cursor:pointer;font:inherit;box-shadow:inset 0 0 0 2px rgba(6,37,65,.12);transition:box-shadow .35s,background .35s,transform .35s}
-.rlist button i{font:700 14px var(--display);font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(6,37,65,.12);color:var(--navy);transition:background .35s,color .35s}
-.rlist button b{font:600 19px/1.25 var(--display);letter-spacing:-.02em;margin-top:6px}
-.rlist button span{color:var(--ink-soft);font-size:15.5px;line-height:1.45}
-.rlist li:not(:last-child) button::after{content:"";position:absolute;left:100%;top:50%;width:34px;height:2px;background:rgba(6,37,65,.25);transition:background .35s}
-.rlist li:not(:last-child) button::before{content:"";position:absolute;left:calc(100% + 24px);top:calc(50% - 5px);width:10px;height:10px;border-top:2px solid rgba(6,37,65,.25);border-right:2px solid rgba(6,37,65,.25);transform:rotate(45deg);transition:border-color .35s}
-.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--orange);background:var(--ivory);transform:translateY(-3px)}
-.rlist button[aria-pressed="true"] i{background:var(--orange);color:#fff}
-.rlist button[aria-pressed="true"]::after{background:var(--orange)}
-.rlist button[aria-pressed="true"]::before{border-color:var(--orange)}
-@media (max-width:860px){
-  .rlist{grid-template-columns:1fr;gap:34px}
-  .rlist button{width:100%}
-  .rlist li:not(:last-child) button::after{left:34px;top:100%;width:2px;height:34px}
-  .rlist li:not(:last-child) button::before{left:calc(34px - 4px);top:calc(100% + 24px)}
-  .rlist li:not(:last-child) button::before{transform:rotate(135deg)}
-}
+/* Numbered training and hosting cards */
+.rlist,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rlist li{display:flex}
+.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
+.rlist button,.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
+.rlist button{width:100%;text-align:left;border:0;color:var(--navy);cursor:pointer;font:inherit;transition:box-shadow .25s}
+.rlist button i,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--badge,var(--paper));color:var(--navy);font:700 14px/1 var(--display)}
+.rlist button b,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist button span,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.rlist li:nth-child(odd){--badge:var(--sky)}
+.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--orange)}
+.rlist button[aria-pressed="true"] i{background:var(--ochre)}
+.hs{counter-increment:h}
+.hs::before{content:counter(h)}
+@media (max-width:1040px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:740px){.rlist,.hsteps{grid-template-columns:1fr}}
 .bigq{font:italic 400 clamp(30px,4.4vw,58px)/1.15 var(--serif);color:var(--navy);max-width:20em;text-wrap:balance}
 .howp{margin:18px 0 0;max-width:36em;color:var(--ink-soft);font-size:18px}
 .between{margin:clamp(28px,4vw,44px) 0 clamp(24px,3vw,36px);padding:18px 22px;border-left:4px solid var(--orange);background:var(--ivory);border-radius:0 var(--r) var(--r) 0;font:italic 400 clamp(21px,2.4vw,30px)/1.3 var(--serif);color:var(--navy);max-width:28em;text-wrap:balance}
@@ -183,12 +195,12 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 @media (max-width:860px){.cq{grid-template-columns:1fr}}
 
 /* church */
-.church .cgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:28px clamp(32px,5vw,80px);align-items:center}
-.church h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;margin-top:14px}
-.church .lead{margin-top:14px;font-size:19px;color:var(--ink-soft);max-width:30em}
+.church .cgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px clamp(24px,4vw,64px);align-items:center}
+.church h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;margin-top:14px}
+.church .lead{margin-top:14px;font-size:18px;color:var(--ink-soft)}
 .cl5{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--navy)}
-.cl5 li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
-.cl5 .kz-s{width:15px;margin-top:6px;color:var(--orange);transform:rotate(90deg)}
+.cl5 li{display:grid;grid-template-columns:11px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
+.cl5 .kz-s{margin-top:8px}
 .cnote{margin-top:20px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink-soft);font-size:16.5px}
 .cnote b{color:var(--navy)}
 .cpic{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
@@ -211,23 +223,17 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 @media (max-width:900px){.church .cgrid{grid-template-columns:1fr}.cpic{order:-1}}
 .cpic .cap2{margin-top:14px;font:500 15px/1.5 var(--sans);color:var(--ink-soft);text-align:center;text-wrap:balance}
 
-/* hosting */
-.hsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:h}
-.hs{counter-increment:h;background:var(--ivory);border-radius:var(--r);padding:24px 22px 26px}
-.hs::before{content:counter(h);display:block;font:800 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.05em;color:var(--orange);margin-bottom:10px}
-.hs h3{font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
-.hs p{color:var(--ink-soft);font-size:16.5px;line-height:1.5}
 .hnote{margin-top:20px;max-width:40em;color:var(--ink-soft);font-size:16.5px}
 .hnote b{color:var(--navy)}
-@media (max-width:860px){.hsteps{grid-template-columns:1fr}}
 /* two pathways */
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(24px,3.4vw,40px);text-align:left}
 .pth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:rgba(249,243,231,.1);scroll-margin-top:24px}
 .pth .label{color:var(--sky)}
 .pth h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
-.pth p{font-size:16.5px;line-height:1.5;color:var(--ivory);flex:1}
-.pth .btn{margin-top:8px}
-.cta .btn.navy{background:var(--orange);color:var(--ivory)}.cta .btn.navy:hover{background:#B35A0E}
+.pth p{font-size:16.5px;line-height:1.5;color:var(--ivory);margin-top:auto}
+.pth .btn{margin-top:4px}
+.cta .btn.ghost{color:var(--ivory);box-shadow:inset 0 0 0 1px var(--ivory)}
+.cta .btn.ghost:hover{background:var(--ivory);color:var(--navy)}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
 /* ITGM cross-link */
 .itgm{padding-block:clamp(28px,4vw,44px)}
@@ -240,12 +246,10 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 /* final CTA */
 .cta{background:var(--navy);color:var(--ivory);text-align:center}
 .cta .wrap{max-width:820px}
-.cta .label{color:var(--sky)}.cta .label .kz-s{color:var(--ivory)}
+.cta .label{color:var(--sky)}.cta .label .kz-s{color:var(--ochre)}
 .cta h2{font-size:clamp(36px,5.4vw,72px);line-height:1.02;margin-top:14px}
-.cta h2 em{color:var(--ivory)}
 .cta p.big{margin:18px auto 0;max-width:30em;font:italic 400 clamp(21px,2.4vw,29px)/1.35 var(--serif);text-wrap:balance}
 .cta .ctas{justify-content:center}
-.cta .btn.light{color:var(--navy)}.cta .btn.light:hover{background:var(--ochre)}
 .cta .small{margin-top:16px;font-size:15px;color:var(--ivory)}
 .cta .small a{text-underline-offset:3px}
 
@@ -322,7 +326,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <div class="wrap">
     <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <div class="training-actions">
-      <a class="btn" href="#usposabljanje" aria-label="Host MyFriends"><span class="training-cta-long">Host MyFriends</span><span class="training-cta-short">Host</span></a>
+      <a class="btn warm" href="#usposabljanje" aria-label="Host MyFriends"><span class="training-cta-long">Host MyFriends</span><span class="training-cta-short">Host</span></a>
       <nav class="lang" aria-label="Jezik / Language"><a href="/myfriends" lang="sl" hreflang="sl">SL</a><a href="/en/myfriends" lang="en" hreflang="en" aria-current="page">EN</a></nav>
     </div>
   </div>
@@ -333,9 +337,9 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hero" id="zacetek">
     <div class="wrap">
       <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>MyFriends training</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MyFriends training</span>
         <h1>Help your friends <em>discover Jesus.</em></h1>
-        <p class="q">What if we could help friends encounter Jesus in the places we already share with them?</p>
+        <p class="lead">What if we could help friends encounter Jesus in the places we already share with them?</p>
         <p class="lead">MyFriends is practical training for followers of Jesus who want to help friends, family, neighbors, and coworkers discover Him. We learn to care for people around us, pray for them, share our stories naturally, discover Scripture together, and help them lead others to Jesus.</p>
         <div class="ctas">
           <a class="btn warm" href="#gostimo">Host MyFriends</a>
@@ -358,10 +362,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </section>
 
   <!-- JOURNEY -->
-  <section class="journey paper" id="vizija" style="margin-top:clamp(36px,5vw,64px)">
+  <section class="journey paper" id="vizija">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>One story</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>One story</span>
         <h2>What can God do <em>through one relationship?</em></h2>
         <p>Coffee with a friend, a conversation with a coworker, neighbors out in the yard. Here’s one way the story might unfold.</p>
       </div>
@@ -376,15 +381,15 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="learn" id="ucenje">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>What you’ll learn</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>What you’ll learn</span>
         <h2>Four things you can <em>start this week</em></h2>
         <p>Imagine talking about Jesus naturally with friends. You discover Scripture together, and they start telling others about Him too.</p>
       </div>
       <ul class="outs">
-        <li class="out rv" style="--i:0"><h3>Care for people, pray for them, and share your story</h3><p class="ex"><b>For example</b>After a coworker has had a hard week, you text to say you’re thinking of her and ask if you can pray for her.</p></li>
-        <li class="out rv" style="--i:1"><h3>Talk about faith naturally, without pressure or church jargon</h3><p class="ex"><b>For example</b>In your own words, you might say, “When things were hardest for me, I started praying and realized God was with me.”</p></li>
-        <li class="out rv" style="--i:2"><h3>Discover Scripture with friends</h3><p class="ex"><b>For example</b>Read the same passage together and ask: What’s happening here? What does it tell us about God and about us? What will we do in response?</p></li>
-        <li class="out rv" style="--i:3"><h3>Help friends lead others to Jesus</h3><p class="ex"><b>For example</b>A friend who has started discovering Jesus invites his brother to read the same story, and you come alongside to help.</p></li>
+        <li class="out rv" style="--i:0"><h3>Care for people, pray for them, and share your story</h3><details class="ex" id="primer-1"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>After a coworker has had a hard week, you text to say you’re thinking of her and ask if you can pray for her.</p></details></li>
+        <li class="out rv" style="--i:1"><h3>Talk about faith naturally, without pressure or church jargon</h3><details class="ex" id="primer-2"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>In your own words, you might say, “When things were hardest for me, I started praying and realized God was with me.”</p></details></li>
+        <li class="out rv" style="--i:2"><h3>Discover Scripture with friends</h3><details class="ex" id="primer-3"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>Read the same passage together and ask: What’s happening here? What does it tell us about God and about us? What will we do in response?</p></details></li>
+        <li class="out rv" style="--i:3"><h3>Help friends lead others to Jesus</h3><details class="ex" id="primer-4"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>A friend who has started discovering Jesus invites his brother to read the same story, and you come alongside to help.</p></details></li>
       </ul>
       <ul class="nots rv"><li>No theological training needed</li><li>You don’t have to be outgoing</li><li>Fits into the life of your church</li></ul>
     </div>
@@ -421,7 +426,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="how paper" id="poteka">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-mid" aria-hidden="true"></i>How it works</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>How it works</span>
         <h2>12 weeks. <em>A new lifestyle.</em></h2>
         <p>We meet for two hours each week to discover biblical principles, try simple tools, put them into practice in everyday relationships, and share what we’re learning.</p>
       </div>
@@ -453,7 +458,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <div class="cgrid">
         <div>
-          <span class="label rv"><i class="kz-s kz-s-orange" aria-hidden="true"></i>For churches</span>
+          <span class="label rv"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For churches</span>
           <h2 class="rv">Imagine a church whose mission <em>carries on beyond Sunday.</em></h2>
           <p class="lead rv">That mission reaches into the homes, workplaces, schools, and neighborhoods where your members already spend their days. Each of them knows people the church might otherwise never meet: neighbors, coworkers, classmates, and parents at the playground.</p>
           <ul class="cl5 rv">
@@ -478,7 +483,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hosting paper" id="gostiteljstvo">
     <div class="wrap">
       <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>For hosts</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For hosts</span>
         <h2>MyFriends in your church or group? <em>Start small.</em></h2>
         <p>Begin with a small group of people who are drawn to this.</p>
       </div>
@@ -501,13 +506,13 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <span class="label">For churches and groups</span>
           <h3>Host MyFriends</h3>
           <p>Could MyFriends work in your church or group? Let’s talk.</p>
-          <a class="btn light" data-mail="host" href="mailto:info@krizisce.com?subject=MyFriends%3A%20hosting%20the%20training&amp;body=Hello%2C%0A%0AWe%E2%80%99d%20like%20to%20explore%20hosting%20MyFriends.%0A%0AChurch%20or%20group%3A%0ATown%20or%20municipality%3A%0AApproximate%20number%20of%20people%20interested%3A%0AWhat%20we%E2%80%99re%20most%20interested%20in%3A%0A">Host MyFriends</a>
+          <a class="btn warm" data-mail="host" href="mailto:info@krizisce.com?subject=MyFriends%3A%20hosting%20the%20training&amp;body=Hello%2C%0A%0AWe%E2%80%99d%20like%20to%20explore%20hosting%20MyFriends.%0A%0AChurch%20or%20group%3A%0ATown%20or%20municipality%3A%0AApproximate%20number%20of%20people%20interested%3A%0AWhat%20we%E2%80%99re%20most%20interested%20in%3A%0A">Host MyFriends</a>
         </div>
         <div class="pth" id="udelezba">
           <span class="label">For individuals</span>
           <h3>I’d like to join</h3>
           <p>Interested in joining a future group? Let us know.</p>
-          <a class="btn navy" data-mail="join" href="mailto:info@krizisce.com?subject=MyFriends%3A%20I%E2%80%99d%20like%20to%20join&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20join%20a%20future%20MyFriends%20training%20group.%0A%0AName%3A%0ATown%20or%20municipality%3A%0AWhat%20I%E2%80%99m%20most%20interested%20in%3A%0A">I’d like to join</a>
+          <a class="btn ghost" data-mail="join" href="mailto:info@krizisce.com?subject=MyFriends%3A%20I%E2%80%99d%20like%20to%20join&amp;body=Hello%2C%0A%0AI%E2%80%99d%20like%20to%20join%20a%20future%20MyFriends%20training%20group.%0A%0AName%3A%0ATown%20or%20municipality%3A%0AWhat%20I%E2%80%99m%20most%20interested%20in%3A%0A">I’d like to join</a>
         </div>
       </div>
       <p class="small"><a data-mail="host" href="mailto:info@krizisce.com?subject=MyFriends%3A%20hosting%20the%20training&amp;body=Hello%2C%0A%0AWe%E2%80%99d%20like%20to%20explore%20hosting%20MyFriends.%0A%0AChurch%20or%20group%3A%0ATown%20or%20municipality%3A%0AApproximate%20number%20of%20people%20interested%3A%0AWhat%20we%E2%80%99re%20most%20interested%20in%3A%0A">info@krizisce.com</a> · opens an email with a suggested message</p>
