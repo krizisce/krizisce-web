@@ -6,6 +6,9 @@
 .hymnal-index[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory)}
 .hymnal-index summary:hover .pm{color:var(--orange)}
 .hymnal-index[open] summary:hover .pm{color:var(--ivory);background:var(--blue)}
+.hymnal-search{margin:0 20px 14px}
+.hymnal-search input{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:inherit}
+.hymnal-search p:not(:empty){margin-top:8px;color:var(--ink-soft)}
 .hymnal-index ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
 .hymnal-index li{border-top:1px solid var(--rule);padding-top:6px}
 .hymnal-index a{display:grid;grid-template-columns:2.1ch minmax(0,1fr);gap:.45em;padding-block:5px;text-decoration:none}
@@ -23,7 +26,8 @@
 .hymnal-stanza strong{font-weight:700}
 .hymnal-credit,.hymnal-recording{margin-top:24px}
 .hymnal-credit{color:var(--ink-soft);font-size:15px}
-.hymnal-recording .btn{min-height:44px;padding:10px 16px;line-height:1.3}
+.hymnal-recording .btn{min-height:44px;padding:10px 16px;border:1px solid var(--navy);background:var(--ivory);color:var(--navy);line-height:1.3}
+.hymnal-recording .btn:hover{background:var(--paper)}
 @media screen and (min-width:760px), print{
   .hymnal-lyrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2vw,28px)}
   .hymnal-translation{display:grid;grid-template-rows:subgrid;grid-row:span 2}

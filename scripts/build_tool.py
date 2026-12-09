@@ -49,7 +49,10 @@ def rich(t):  # **bold** and links to resource paths or local anchors; everythin
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
-    return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % tool["pdf"][lang]
+    filename = tool["pdf"][lang]
+    if filename.startswith("/viri/"):
+        return filename
+    return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % filename
 def pdf_info(tool, lang):
     p = ROOT / "public" / pdf_url(tool, lang).lstrip("/")
     kb = "%d KB" % round(p.stat().st_size / 1024)
@@ -707,10 +710,14 @@ def b_hymnal(b, k, tool, lang):
         classes = "hymnal-song paper" if i % 2 == 0 else "hymnal-song"
         sections.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}-sl {anchor}-en">'
                         f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div></div></section>')
+    search_label = esc(b["search_label"])
     index = (f'<div class="wrap"><details class="hymnal-index" id="song-index">'
-             f'<summary>{esc(b["nav_label"])}{DISCLOSURE_ICON}</summary><ul role="list">{"".join(links)}</ul></details>'
+             f'<summary>{esc(b["nav_label"])}{DISCLOSURE_ICON}</summary>'
+             f'<div class="hymnal-search" hidden><input type="search" aria-label="{search_label}" placeholder="{search_label}">'
+             f'<p role="status" data-empty="{esc(b["search_empty"])}"></p></div>'
+             f'<ul role="list">{"".join(links)}</ul></details>'
              '<div class="kz-break hymnal-divider" aria-hidden="true"></div></div>')
-    return "\n".join([index, *sections])
+    return "\n".join([index, *sections, '<script src="/viri/hymnal.js" defer></script>'])
 
 
 BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook)

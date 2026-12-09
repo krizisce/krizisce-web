@@ -4,6 +4,10 @@
   "sl": "pesmarica",
   "en": "hymnal"
  },
+ "pdf": {
+  "sl": "/viri/pdf/Pesmarica.pdf",
+  "en": "/viri/pdf/Pesmarica.pdf"
+ },
  "sl": {
   "title_plain": "Pesmarica",
   "title_html": "Pesmarica",
@@ -15,6 +19,8 @@
    {
     "type": "hymnal",
     "nav_label": "Prebrskaj pesmi",
+    "search_label": "Iščite po naslovu ali številki",
+    "search_empty": "Ni zadetkov.",
     "recording_label": "Poslušaj na YouTubu",
     "songs": [
      {
@@ -1504,6 +1510,8 @@
    {
     "type": "hymnal",
     "nav_label": "Browse songs",
+    "search_label": "Search by title or number",
+    "search_empty": "No matching songs.",
     "recording_label": "Listen on YouTube",
     "songs": [
      {
