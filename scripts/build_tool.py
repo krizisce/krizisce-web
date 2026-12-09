@@ -659,29 +659,61 @@ def b_handbook(b, k, lang):
     return "\n".join(content)
 
 
-def b_hymnal(b, k):
-    songs = b["songs"]
-    links = "".join(f'<li><a href="#{esc(song["id"])}">{esc(song["title"])}</a></li>' for song in songs)
-    content = [f'<div class="wrap"><details class="hymnal-index" id="song-index">'
-               f'<summary>{esc(b["nav_label"])}</summary><ol>{links}</ol></details></div>']
-    for i, song in enumerate(songs, 1):
-        anchor = esc(song["id"])
+def hymnal_title(song):
+    return f'<span class="hymnal-number">{song["number"]}.</span> <span>{esc(song["title"])}</span>'
+
+
+def hymnal_translation(song, lang, key):
+    anchor = f'{esc(song["id"])}-{lang}'
+    stanzas = []
+    cue = "Refren" if lang == "sl" else "Chorus"
+    for i, stanza in enumerate(song["stanzas"], 1):
+        chorus = i in song.get("chorus_stanzas", [])
+        refrain_lines = song.get("refrain_lines", {}).get(str(i), [])
+        lines = []
+        for j, line in enumerate(stanza, 1):
+            if j in refrain_lines or line == cue or line.startswith(f"{cue} ("):
+                lines.append(f'<strong>{esc(line)}</strong>')
+            else:
+                lines.append(esc(line))
+        lyrics = "\n".join(lines)
+        if chorus:
+            lyrics = f'<strong>{lyrics}</strong>'
+        stanzas.append(f'<p class="hymnal-stanza" data-key="{key}.{i}">{lyrics}</p>')
+    return (f'<article class="hymnal-translation" lang="{lang}">'
+            f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{hymnal_title(song)}</h2>'
+            f'<div>{"".join(stanzas)}</div></article>')
+
+
+def b_hymnal(b, k, tool, lang):
+    hymnal = {code: next(block for block in tool[code]["blocks"] if block["type"] == "hymnal")
+              for code in ("sl", "en")}
+    english_songs = {song["id"]: song for song in hymnal["en"]["songs"]}
+    pairs = [{"sl": song, "en": english_songs[song["id"]]} for song in hymnal["sl"]["songs"]]
+    links = []
+    sections = []
+    for i, pair in enumerate(pairs, 1):
+        anchor = esc(pair["sl"]["id"])
         key = f"{k}.{i}"
-        credit = f'<p class="hymnal-credit" data-key="{key}-credit">{esc(song["credit"])}</p>'
+        links.append('<li>' + "".join(
+            f'<a href="#{anchor}-{code}" lang="{code}">{hymnal_title(song)}</a>' for code, song in pair.items()) + '</li>')
+        song = pair[lang]
+        credit = f'<span data-key="{key}-credit">{esc(song["credit"])}</span>'
         recording = ""
         if song.get("recording"):
             recording = f'<a class="tlink hymnal-recording" href="{esc(song["recording"])}">{esc(b["recording_label"])}</a>'
-        verses = []
-        for j, stanza in enumerate(song["stanzas"], 1):
-            lines = esc("\n".join(stanza))
-            verses.append(f'<p class="hymnal-stanza" data-key="{key}.{j}">{lines}</p>')
-        content.append(f'<section class="hymnal-song" id="{anchor}-section" aria-labelledby="{anchor}">'
-                       f'<div class="wrap"><h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(song["title"])}</h2>'
-                       f'{credit}{recording}' + "\n".join(verses) + '</div></section>')
-    return "\n".join(content)
+        translations = "".join(hymnal_translation(version, code, f"{key}-{code}") for code, version in pair.items())
+        classes = "hymnal-song paper" if i % 2 == 0 else "hymnal-song"
+        sections.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}-sl {anchor}-en">'
+                        f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div>'
+                        f'<p class="hymnal-credit">{credit}{recording}</p></div></section>')
+    index = (f'<div class="wrap"><details class="hymnal-index" id="song-index">'
+             f'<summary>{esc(b["nav_label"])}{DISCLOSURE_ICON}</summary><ul role="list">{"".join(links)}</ul></details>'
+             '<div class="kz-break hymnal-divider" aria-hidden="true"></div></div>')
+    return "\n".join([index, *sections])
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook, hymnal=b_hymnal)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -789,6 +821,7 @@ def build(tool, lang):
                             f'{ICON_DL}{esc(DBS_UI[lang]["bookmark"])}</a>\n')
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
+                 "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
     meeting_guide_divider = False
     if has_meeting_modes:
@@ -839,7 +872,8 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
-    has_divider = meeting_guide_divider or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
+    has_divider = ("hymnal" in block_types or meeting_guide_divider or related_divider
+                   or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """
