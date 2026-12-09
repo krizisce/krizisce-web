@@ -6,6 +6,7 @@ Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
 import sys, json, re, html, pathlib, subprocess
+from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
 from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, tool_cards
@@ -992,6 +993,10 @@ def build(tool, lang):
 <script src="/assets/municipality-map.js" defer></script>
 """.lstrip() if has_group_map else ""
     css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
+    card_stylesheet = "/assets/resource-cards.css"
+    if finder:
+        card_styles = (ROOT / "public" / card_stylesheet.lstrip("/")).read_bytes()
+        card_stylesheet += f"?v={sha256(card_styles).hexdigest()[:12]}"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1012,7 +1017,7 @@ def build(tool, lang):
 <link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/shapes.css">
 <link rel="stylesheet" href="/assets/resources-layout.css">
-<link rel="stylesheet" href="/assets/resource-cards.css">
+<link rel="stylesheet" href="{card_stylesheet}">
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/viri/contact.js" defer></script>
