@@ -42,8 +42,16 @@
     stepNote.querySelector('summary').focus({ preventScroll: true });
   }
 
-  stepNoteLink.addEventListener('click', openStepNote);
-  if (location.hash === '#dbs-i-will-note') openStepNote();
+  stepNoteLink?.addEventListener('click', openStepNote);
+  if (stepNote && location.hash === '#dbs-i-will-note') openStepNote();
+
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.closest('.dbs-guide[hidden]')) {
+      showMode('guide');
+      target.scrollIntoView();
+    }
+  });
 
   modes.forEach(button => button.addEventListener('click', () => {
     const mode = button.dataset.mode;

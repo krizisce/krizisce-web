@@ -51,15 +51,16 @@ def render_recap(lang):
             f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
 
 
-def render_modes(lang):
+def render_modes(lang, facilitate=None):
     u = UI[lang]
+    label = esc(facilitate or u["facilitate"])
     return (f'<div class="dbs-controls" hidden>'
-            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{u["facilitate"]}</button>'
+            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{label}</button>'
             f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
             f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
 
 
-def render(b, key, lang, rich, render_list, group_cards, process_open):
+def render(b, key, lang, rich, render_list, group_cards, process_open, extra_guide=""):
     u = UI[lang]
     stages = b["stages"]
     out = [f'<section class="dbs-guide dbs-intro"><div class="wrap">'
@@ -104,15 +105,18 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
                    f'<use href="/assets/dbs-stages.svg#{STAGE_ICONS[i - 1]}"/></svg>{esc(stage["title"])}</h2>'
                    f'<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
-    tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
+    if b.get("tips"):
+        tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
+        out.append(f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
+                   f'<ul>{tips}</ul></div>')
+    out.extend(('</div>', '<div class="dbs-guide">'))
+    if b.get("group_tips"):
+        out.append(render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
+                               f"{key}-group-tips"))
+    out.append(extra_guide)
     collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
-        f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
-        f'<ul>{tips}</ul></div></div>',
-        '<div class="dbs-guide">',
-        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
-                    f"{key}-group-tips"),
         '<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>',
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
