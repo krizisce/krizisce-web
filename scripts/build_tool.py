@@ -250,16 +250,14 @@ def handbook_scripture_groups(entries):
     return groups
 
 
-def meeting_passages(source, lang):
+def meeting_scripture_set(source, lang):
     if section_id := source.get("section"):
         tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
         section = next(group for block in tool[lang]["blocks"] if block["type"] == "handbook"
                        for group in block["sections"] if group["id"] == section_id)
-        return [dict(h=section["title"], themes=handbook_scripture_groups(section["content"]))]
-    scripture_set = source_scripture_set(source["tool"], source["id"], lang)
-    items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
-             for group in scripture_set["groups"] for item in group["items"]]
-    return [dict(h=scripture_set["heading_html"], items=items)]
+        return dict(heading_html=esc(section["title"]), single_set=True,
+                    groups=handbook_scripture_groups(section["content"]))
+    return source_scripture_set(source["tool"], source["id"], lang)
 
 
 def meeting_stages_with_shared_notes(stages, source_tool, lang):
@@ -305,15 +303,10 @@ def group_cards(b, k):
                       + scripture_practice_rows(g, key, columns) + '</div>')
             continue
         key = f"{k}.{gi}"
-        if themes := g.get("themes"):
-            rows = "".join(f'<h4 data-key="{key}.{i}-h">{KZ}{esc(theme["h"])}</h4>'
-                           + scripture_group_rows(theme["items"], f"{key}.{i}")
-                           for i, theme in enumerate(themes, 1))
-        else:
-            rows = scripture_group_rows(g["items"], key, numbered=g.get("numbered", False))
+        rows = scripture_group_rows(g["items"], key, numbered=g.get("numbered", False))
         heading = f'<h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>' if g.get("h") else ""
         gs.append(f'<div class="group">{heading}{rows}</div>')
-    classes = "groups single-set" if b.get("single_set") else "groups"
+    classes = "groups scripture-cards single-set" if b.get("single_set") else "groups scripture-cards"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
     inner = head(b, k) + group_cards(b, k)
@@ -669,8 +662,7 @@ def b_handbook(b, k, lang):
             source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
             passages = next(passage for block in source[lang]["blocks"] if block["type"] == "dbs"
                             for passage in block["passages"] if passage.get("id") == group["id"])
-            rows = scripture_group_rows(passages["items"], f"{key}-set", numbered=group.get("numbered", False))
-            parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
+            parts.append(group_cards(dict(single_set=True, groups=[{**passages, "h": None}]), f"{key}-set"))
         if scripture_cards:
             if passage_groups := handbook_scripture_groups(entries):
                 parts.append(group_cards(dict(single_set=True, groups=passage_groups), f"{key}-set"))
@@ -805,7 +797,8 @@ def build(tool, lang):
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
-    if any(b.get("scripture_cards") for b in c["blocks"]):
+    if "groups" in block_types or any(b.get("scripture_cards") or b.get("passages") or b.get("passages_from")
+                                      for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-sets.css").read_text(encoding="utf-8")
     if any(item.get("bullet_image") for b in c["blocks"] if b["type"] == "steps" for item in b["items"]):
         css += (ROOT / "scripts/step-illustration.css").read_text(encoding="utf-8")
@@ -825,11 +818,14 @@ def build(tool, lang):
     meeting_guide_divider = False
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
+        scripture_set = None
         if source := meeting.get("passages_from"):
-            meeting = {**meeting, "passages": meeting_passages(source, lang)}
+            scripture_set = meeting_scripture_set(source, lang)
+            if scripture_set.get("practice_columns"):
+                css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
-        if meeting.get("passages"):
+        if meeting.get("passages") or scripture_set:
             meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
@@ -838,7 +834,7 @@ def build(tool, lang):
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                guide_divider=meeting_guide_divider,
                                stage_icons=tool.get("stage_icons"),
-                               extra_guide=guide_body)
+                               extra_guide=guide_body, scripture_set=scripture_set)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))

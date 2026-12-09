@@ -1,7 +1,8 @@
-.scripture-sets .group :is(li,.scripture-row){gap:6px 14px}
-.scripture-sets .group>:is(ul,ol):first-child>li:first-child{border-top:0}
-.scripture-sets .group li span{white-space:normal;text-align:end;overflow-wrap:anywhere}
-.scripture-sets .scripture-numbered{margin:0;padding-inline-start:2.4em}
-.scripture-sets .scripture-numbered>li{display:list-item}
-.scripture-sets .scripture-numbered>li::marker{color:var(--blue);font-weight:600}
-.scripture-sets .scripture-row{display:flex;justify-content:space-between}
+.scripture-cards .group :is(li,.scripture-row){gap:6px 14px}
+.scripture-cards .group>:is(ul,ol):first-child>li:first-child,
+.dbs-library .scripture-cards:not(.single-set) .group>:is(ul,ol)>li:first-child{border-top:0}
+.scripture-cards .group li span{white-space:normal;text-align:end;overflow-wrap:anywhere}
+.scripture-cards .scripture-numbered{margin:0;padding-inline-start:2.4em}
+.scripture-cards .scripture-numbered>li{display:list-item}
+.scripture-cards .scripture-numbered>li::marker{color:var(--blue);font-weight:600}
+.scripture-cards .scripture-row{display:flex;justify-content:space-between}

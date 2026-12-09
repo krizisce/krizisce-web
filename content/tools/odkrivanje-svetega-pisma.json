@@ -290,7 +290,8 @@
         "ref": "Janez 3,1–21"
        }
       ],
-      "id": "genesis-to-jesus"
+      "id": "genesis-to-jesus",
+      "numbered": true
      }
     ],
     "tips_title": "Nasveti za pogovor",
@@ -603,7 +604,8 @@
         "ref": "John 3:1–21"
        }
       ],
-      "id": "genesis-to-jesus"
+      "id": "genesis-to-jesus",
+      "numbered": true
      }
     ],
     "tips_title": "Conversation Tips",
