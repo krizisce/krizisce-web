@@ -1,9 +1,14 @@
 .challenge-finder .hero{padding-bottom:clamp(20px,3vw,36px)}
-.challenge-finder .finder-lead{max-width:62ch;margin-top:12px;font-size:clamp(1.075rem,2vw,1.3rem);color:var(--ink-soft)}
-.finder-reflection{max-width:65ch;margin-top:8px}
-.finder-reflection summary,.challenge-guidance summary{cursor:pointer;color:var(--navy);font-weight:600}
-.finder-reflection summary{align-content:center;min-height:44px}
-.finder-reflection p+p{margin-top:8px}
+.finder-intro{margin-bottom:clamp(24px,4vw,48px)}
+.finder-intro p{max-width:70ch;text-wrap:pretty}
+.finder-intro p+p{margin-top:14px}
+.finder-reflection strong{color:var(--navy)}
+/* Match the five movements on the resources index. */
+.challenge-finder :is(#abide,[data-topic="abide"]){--movement-color:var(--navy)}
+.challenge-finder :is(#sow,[data-topic="sow"]){--movement-color:var(--blue)}
+.challenge-finder :is(#root,[data-topic="root"]){--movement-color:var(--mid)}
+.challenge-finder :is(#grow,[data-topic="grow"]){--movement-color:var(--orange)}
+.challenge-finder :is(#harvest,[data-topic="harvest"]){--movement-color:var(--ochre)}
 .finder-controls{padding:0;scroll-margin-top:16px}
 .finder-panel{background:var(--paper);border-radius:var(--r);padding:clamp(16px,3vw,36px)}
 .finder-panel h2{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;text-wrap:pretty}
@@ -15,13 +20,12 @@
 #clear-search{position:absolute;inset-block:2px;inset-inline-end:5px;padding-inline:12px}
 .finder-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:14px}
 .finder-topics a{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--ivory);font-size:.92rem;font-weight:600;line-height:1.25;text-decoration:none}
-.finder-topics a:hover,.finder-topics a:focus-visible{border-color:var(--navy)}
-.finder-topics a[aria-current="true"]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
-.finder-topics i{width:.9rem}
-.finder-topics .kz-s-blue{color:var(--blue)}
-.finder-topics .kz-s-mid{color:var(--mid)}
-.finder-topics .kz-s-ochre{color:var(--ochre)}
-.finder-topics .kz-s-orange{color:var(--orange)}
+.finder-topics a:is(:hover,:focus-visible,[aria-current="true"]){
+  background:color-mix(in srgb,var(--movement-color,var(--navy)) 13%,var(--ivory));
+  border-color:var(--movement-color,var(--navy))
+}
+.finder-topics a[aria-current="true"]{box-shadow:inset 0 0 0 1px var(--movement-color,var(--navy))}
+.finder-topics .kz-s,.challenge-group .head .kz-s{width:.9rem;color:var(--movement-color)}
 .finder-topics a:last-child{justify-content:center;text-align:center}
 .finder-starter{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--navy);font-weight:600;text-underline-offset:4px}
 .finder-starter svg,.challenge-resource svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -29,15 +33,19 @@
 .challenge-finder .challenge-group{padding-block:clamp(20px,3vw,34px) 4px}
 .challenge-finder .challenge-group .head{margin-bottom:10px}
 .challenge-finder .challenge-group .head h2{margin-top:2px;font-size:clamp(1.25rem,3vw,1.85rem);text-wrap:pretty}
-.challenge-finder .challenge-group .head p{font-size:.9rem;margin-top:0}
+.challenge-finder .challenge-group .head p{display:flex;align-items:center;gap:8px;font-size:.9rem;margin-top:0}
+.challenge-finder .challenge-group .head + .challenge{border-top:2px solid var(--movement-color)}
 .challenge-finder .challenge{margin:0;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent}
 .challenge-finder .challenge:last-child{border-bottom:1px solid var(--rule)}
 .challenge-finder .challenge>summary{padding:12px 4px}
 .challenge-finder .challenge>summary:hover,.challenge-finder .challenge[open]>summary{color:var(--mid)}
 .challenge-finder .challenge>summary::after{margin-inline-end:5px;flex:none}
+.challenge-finder .challenge[open]>summary::after{border-color:var(--movement-color)}
 .challenge-finder .challenge-preview{padding:4px 0 12px;border:0}
-.challenge-next{background:var(--navy);color:var(--ivory);border-radius:14px;padding:clamp(14px,2.6vw,22px)}
-.challenge-finder .challenge-next h3{margin:0 0 4px;color:var(--ochre);font:600 .85rem/1.3 var(--sans);letter-spacing:.025em}
+.challenge-next{background:var(--action-bg,var(--movement-color));color:var(--action-ink,var(--ivory));border-radius:14px;padding:clamp(14px,2.6vw,22px)}
+.challenge-group:is(#grow,#harvest){--action-ink:var(--navy)}
+.challenge-group#grow{--action-bg:color-mix(in srgb,var(--movement-color) 88%,var(--ivory))}
+.challenge-finder .challenge-next h3{margin:0 0 4px;color:inherit;font:700 .85rem/1.3 var(--sans);letter-spacing:.025em}
 .challenge-finder .challenge-next p,.challenge-finder .challenge-guidance p{max-width:70ch;text-wrap:pretty}
 .challenge-guidance{margin-top:4px}
 .challenge-finder .challenge-guidance summary{display:list-item;min-height:44px;padding:8px 0;font-size:.95rem;list-style:revert;align-content:center}
@@ -45,21 +53,25 @@
 .challenge-finder .challenge-guidance summary::after{content:none}
 .challenge-guidance p{padding:0 0 10px}
 .challenge-resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:8px}
-.challenge-finder .challenge-resource{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:8px;margin:0;background:var(--paper)}
+.challenge-finder .challenge-resource{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:8px;margin:0;
+  background:color-mix(in srgb,var(--movement-color) 7%,var(--ivory))
+}
+.challenge-finder .challenge-resource:is(:hover,:focus-visible){
+  background:color-mix(in srgb,var(--movement-color) 15%,var(--ivory));
+  border-color:var(--movement-color)
+}
 .challenge-resource b,.challenge-resource span{grid-column:1}
 .challenge-resource svg{grid-column:2;grid-row:1 / span 2;align-self:center}
 .challenge-actions{display:flex;flex-wrap:wrap;column-gap:16px;margin-top:4px}
 .challenge-actions .tlink{min-height:44px;line-height:1.2}
 .challenge-link{width:min(100%,40rem);font:inherit}
 .challenge-copy-status{font-size:.9rem}
-.finder-print{padding-block:28px 8px}
-.finder-print .ctas{margin-top:0}
 .challenge-finder [hidden]{display:none!important}
 @media (max-width:950px){.finder-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:550px){.finder-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
-  .challenge-finder .finder-controls,.challenge-actions,.challenge-copy-status,.challenge-link,.finder-print{display:none!important}
+  .challenge-finder .finder-controls,.challenge-actions,.challenge-copy-status,.challenge-link{display:none!important}
   .challenge-finder .challenge{break-inside:avoid}
-  .challenge-next{background:none;color:var(--ink);padding:0}
+  .challenge-group .challenge-next{background:none;color:var(--ink);padding:0}
   .challenge-finder .challenge-next h3{color:inherit}
 }

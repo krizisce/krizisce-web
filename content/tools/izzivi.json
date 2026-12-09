@@ -545,11 +545,12 @@
      "copy": "Kopiraj povezavo do izziva",
      "link": "Povezava do izziva",
      "copied": "Povezava je kopirana.",
-     "about": "Kako uporabljati ta vodnik",
-     "reflection": [
-      "Ustavite se za molitev. Kje vidite, da Bog deluje v življenju ljudi okoli vas? Kje se vam zdi, da ste obtičali? Prosite Svetega Duha, naj vam pokaže naslednji korak.",
-      "Poiščite situacijo, ki ustreza vaši, in skupaj z nekom preizkusite eno orodje ali prakso. Pogovorite se o tem, kaj ste se naučili in kaj bi lahko poskusili naslednjič."
-     ]
+     "reflection": {
+      "invitation": "Ustavite se za molitev in razmislek:",
+      "questions": "Kje vidite Božje delovanje? Kje se vam zdi, da ste obtičali?"
+     },
+     "intro": "Presojanje in izvajanje naslednjega koraka z vsako osebo v vašem oikosu je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči.",
+     "instructions": "Poiščite situacijo, ki ustreza vaši, izberite eno orodje ali prakso in izbrano preizkusite skupaj z nekom. Skupaj razmislite o tem, kaj ste se naučili, in naredite naslednji korak, da boste zvesto sledili Jezusu."
     }
    },
    {
@@ -1112,11 +1113,12 @@
      "copy": "Copy link to this challenge",
      "link": "Link to this challenge",
      "copied": "Link copied.",
-     "about": "How to use this guide",
-     "reflection": [
-      "Pause to pray. Where do you see God at work in the people around you? Where do you feel stuck? Ask the Holy Spirit to show you a next step.",
-      "Find a situation that fits and try one tool or practice with someone. Talk together about what you learned and what you could try next."
-     ]
+     "reflection": {
+      "invitation": "Pause to pray and reflect:",
+      "questions": "Where do you see God at work? Where do you feel stuck?"
+     },
+     "intro": "Discerning and taking the next faithful step with each person in your oikos is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us.",
+     "instructions": "Find a situation that fits, choose one tool or practice, and try it with someone. Reflect together on what you learn and take the next faithful step."
     }
    }
   ]

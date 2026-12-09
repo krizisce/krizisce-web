@@ -587,13 +587,16 @@ def b_challenges(b, k):
     finder = b.get("finder")
     if finder:
         counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
-        colors = ("blue", "mid", "ochre", "orange", "navy")
         topics = "".join(
             f'<a href="#{esc(group["id"])}" data-topic="{esc(group["id"])}">'
-            f'<i class="kz-s kz-s-{color}" aria-hidden="true"></i>'
-            f'<span>{esc(group["topic_label"])}</span></a>'
-            for group, color in zip(b["groups"], colors))
-        content = (f'<section class="finder-controls" id="challenge-finder" aria-labelledby="{k}-heading">'
+            f'{KZ}<span>{esc(group["topic_label"])}</span></a>'
+            for group in b["groups"])
+        reflection = finder["reflection"]
+        content = (f'<div class="wrap finder-intro"><p>{esc(finder["intro"])}</p>'
+                   f'<p class="finder-reflection">{esc(reflection["invitation"])}<br>'
+                   f'<strong>{esc(reflection["questions"])}</strong></p>'
+                   f'<p>{esc(finder["instructions"])}</p></div>'
+                   f'<section class="finder-controls" id="challenge-finder" aria-labelledby="{k}-heading">'
                    f'<div class="wrap"><div class="finder-panel"><h2 id="{k}-heading" tabindex="-1">'
                    f'{esc(b["nav_label"])}</h2>'
                    f'<div id="finder-search" role="search" hidden>'
@@ -641,7 +644,7 @@ def b_challenges(b, k):
                              f'<div class="challenge-preview">{preview_title}{guidance}{resources}</div></details>')
         heading = head(dict(heading_html=esc(group["title"])), key)
         if finder:
-            heading = (f'<div class="head"><p>{esc(group["title"])}</p>'
+            heading = (f'<div class="head"><p>{KZ}{esc(group["title"])}</p>'
                        f'<h2>{esc(group["topic"])}</h2></div>')
         content += (f'<section class="challenge-group" id="{esc(group["id"])}"><div class="wrap">'
                     f'{heading}{"".join(cards)}</div></section>')
@@ -945,11 +948,6 @@ def build(tool, lang):
       <p class="meta">{meta}</p>
 """
     hero_content = print_controls
-    if finder:
-        reflection = "".join(f'<p>{esc(paragraph)}</p>' for paragraph in finder["reflection"])
-        hero_content = (f'      <p class="finder-lead">{esc(c["desc"])}</p>\n'
-                        f'      <details class="finder-reflection"><summary>{esc(finder["about"])}</summary>'
-                        f'{reflection}</details>\n')
     if has_meeting_modes:
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
         hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'
@@ -961,8 +959,6 @@ def build(tool, lang):
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
-        print_section = ('  <section class="finder-print"><div class="wrap">\n'
-                         + print_controls + '  </div></section>\n')
     if c.get("pathway_lead"):
         css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
         page_class = ' class="pathway-skills"'
