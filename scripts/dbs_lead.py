@@ -67,7 +67,7 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
            f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
            process_open,
            '<div class="wrap dbs-notes-intro"><details>'
-           f'<summary class="dbs-toggle">{DISCLOSURE_ICON}{esc(b["notes_title"])}</summary>'
+           f'<summary class="dbs-toggle">{esc(b["notes_title"])}{DISCLOSURE_ICON}</summary>'
            f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></details></div>']
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
