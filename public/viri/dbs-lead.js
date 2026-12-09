@@ -95,10 +95,11 @@
       topic.textContent = item.topic;
       ref.textContent = item.reference;
       button.append(topic, ref);
-      if (searchingAll) {
-        const title = document.createElement('small');
-        title.textContent = setTitle;
-        button.append(title);
+      const subtitle = searchingAll ? setTitle : item.theme;
+      if (subtitle) {
+        const caption = document.createElement('small');
+        caption.textContent = subtitle;
+        button.append(caption);
       }
       if (list.classList.contains('dbs-journey')) row.value = position;
       button.addEventListener('click', () => selectPassage(item.reference));
