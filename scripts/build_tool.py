@@ -669,7 +669,7 @@ def b_handbook(b, k, lang):
             source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
             passages = next(passage for block in source[lang]["blocks"] if block["type"] == "dbs"
                             for passage in block["passages"] if passage.get("id") == group["id"])
-            rows = scripture_group_rows(passages["items"], f"{key}-set")
+            rows = scripture_group_rows(passages["items"], f"{key}-set", numbered=group.get("numbered", False))
             parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
         if scripture_cards:
             if passage_groups := handbook_scripture_groups(entries):

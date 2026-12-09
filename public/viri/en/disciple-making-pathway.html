@@ -40,6 +40,7 @@ ul{list-style-type:disc}
 :where(ul:not(.blist)) ul{list-style-type:circle}
 :where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
+:target[tabindex="-1"]:focus{outline:none}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
@@ -248,7 +249,6 @@ footer a{text-underline-offset:3px}
 .pathway-movement .head h2{margin-top:0;font-size:clamp(1.6rem,4vw,2.4rem)}
 .pathway-movement-lead{max-width:65ch;margin-bottom:16px}
 .pathway-skill{margin-bottom:12px;padding:clamp(16px,3vw,24px);background:#fff;border:1px solid var(--rule);border-radius:16px}
-.pathway-skill:has(h3:target){border-color:var(--mid)}
 .pathway-skill h3{margin-bottom:6px;font-size:clamp(1.25rem,3vw,1.5rem);line-height:1.25;text-wrap:pretty}
 .pathway-skill ol{margin:12px 0;padding-inline-start:1.5em}
 .pathway-skill li+li{margin-top:4px}

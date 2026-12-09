@@ -286,7 +286,7 @@
       "content": [
        "Govor na gori nam daje eno najjasnejših podob življenja pod Jezusovim gospostvom. Ti odlomki nas po obvladljivih delih vodijo skozi Mateja 5–7 in ljudem pomagajo odkrivati ter uresničevati Jezusov nauk o značaju Božjega kraljestva, odnosih, molitvi in postu, denarju in prednostnih nalogah, zaupanju v Očeta, razločevanju in poslušnosti. Sklop uporabite od začetka do konca pri Odkrivanju Svetega pisma ali izberite posamezne odlomke, kadar mora duhovna družina ali skupina rasti na določenem področju. Cilj ni le razumeti Jezusov nauk, temveč z njegovim uresničevanjem graditi življenje na njegovih besedah.",
        {
-        "items": [
+        "steps": [
          "Blagoslovljeno življenje: Matej 5,1–12",
          "Sol in luč: Matej 5,13–16",
          "Jezus izpolnjuje postavo: Matej 5,17–20",
@@ -396,6 +396,7 @@
       "id": "genesis-to-jesus",
       "title": "Od Geneze do Jezusa",
       "passages_from": "odkrivanje-svetega-pisma",
+      "numbered": true,
       "content": [
        "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
       ]
@@ -688,7 +689,7 @@
       "content": [
        "The Sermon on the Mount gives one of the clearest pictures of life under the lordship of Jesus. These passages walk through Matthew 5–7 in manageable sections, helping people discover and practice Jesus' teaching about Kingdom character, relationships, prayer and fasting, money and priorities, trust in the Father, discernment, and obedience. Use the set from beginning to end with Discovery Bible Study, or choose individual passages when a Spiritual Family or group needs to grow in a particular area. The goal is not only to understand Jesus' teaching, but to build our lives on His words by putting them into practice.",
        {
-        "items": [
+        "steps": [
          "The Blessed Life: Matthew 5:1–12",
          "Salt and Light: Matthew 5:13–16",
          "Jesus Fulfills the Law: Matthew 5:17–20",
@@ -798,6 +799,7 @@
       "id": "genesis-to-jesus",
       "title": "Genesis to Jesus",
       "passages_from": "odkrivanje-svetega-pisma",
+      "numbered": true,
       "content": [
        "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
       ]
