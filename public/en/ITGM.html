@@ -204,10 +204,16 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .sample-questions{margin:12px 0 0;padding:0;list-style:none}
 .sample-questions li{position:relative;padding-inline-start:24px}
 .sample-questions li+li{margin-top:10px}
-.sample-questions .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em;width:11px;color:var(--blue);transform:rotate(90deg)}
+.sample-questions .kz-s,.cycle-disclosure summary .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.sample-questions .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
 @media (max-width:740px){.sample{grid-template-columns:1fr}}
 .cycle-disclosure{margin-top:22px;border:1px solid var(--rule);border-radius:var(--r);padding-inline:18px}
-.cycle-disclosure summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
+.cycle-disclosure summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
+.cycle-disclosure summary::-webkit-details-marker{display:none}
+.cycle-disclosure .pm{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-inline-start:auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);font-size:22px;line-height:1}
+.cycle-disclosure .pm::before{content:"+"}
+.cycle-disclosure[open] .pm{background:var(--navy);color:var(--ivory);box-shadow:none}
+.cycle-disclosure[open] .pm::before{content:"×"}
 .cycle-disclosure .tl{margin-block:12px 18px}
 .form-link{margin-top:12px;color:var(--ink-soft);font-size:.875rem}
 .formbox iframe[hidden]+.form-link{margin-top:0}
@@ -385,7 +391,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <h2>How ITGM began</h2>
       <p>ITGM grew out of research and experience in making disciples in cities around the world. The material comes from <a href="https://twofoureight.org">Two Four Eight</a>.</p>
       <details class="cycle-disclosure">
-        <summary>See the history of the training</summary>
+        <summary>
+          <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+          <span>See the history of the training</span>
+          <span class="pm" aria-hidden="true"></span>
+        </summary>
         <ol class="tl">
           <li><b>2010</b><span>An urban movement learning journey began in Africa, Asia, Europe, the UK, and the US.</span></li>
           <li><b>2020</b><span>ITGM launched during the COVID-19 lockdown in 60 cities and seven languages.</span></li>
