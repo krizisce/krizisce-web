@@ -104,13 +104,15 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
                    f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{onward}{recap}</div></section>')
 
     tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
-    collections = group_cards(dict(single_set=True, groups=b["passages"]), f"{key}-sets")
+    collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
         f'<div class="wrap dbs-guide dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
         f'<ul>{tips}</ul></div></div>',
         '<div class="dbs-guide">',
-        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"]), f"{key}-group-tips"),
+        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
+                    f"{key}-group-tips"),
+        '<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>',
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
         f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
