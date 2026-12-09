@@ -202,14 +202,14 @@ def b_notes(b, k):
     items = "".join(li_html(item, f"{k}.{i}") for i, item in enumerate(b["items"], 1))
     return section(b, head(b, k) + f'<ul class="notes-list">{items}</ul>', "tool-notes")
 def scripture_practice_rows(group, key, columns):
-    headers = "".join(f'<th scope="col">{esc(label)}</th>' for label in columns)
+    headers = "".join(f'<th role="columnheader" scope="col">{esc(label)}</th>' for label in columns)
     rows = []
     for i, item in enumerate(group["items"], 1):
         practice = "<br>".join(overview_links([link]) for link in item.get("practice", []))
-        rows.append(f'<tr><th scope="row" data-key="{key}.{i}">{rich(item["t"])}</th>'
-                    f'<td>{esc(item["ref"])}</td><td>{practice}</td></tr>')
-    return (f'<table class="scripture-practice" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
-            f'<thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table>')
+        rows.append(f'<tr role="row"><th role="rowheader" scope="row" data-key="{key}.{i}">{rich(item["t"])}</th>'
+                    f'<td role="cell">{esc(item["ref"])}</td><td role="cell">{practice}</td></tr>')
+    return (f'<table class="scripture-practice" role="table" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
+            f'<thead role="rowgroup"><tr role="row">{headers}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>')
 def b_topics(b, k):
     topics = []
     for i, topic in enumerate(b["items"], 1):

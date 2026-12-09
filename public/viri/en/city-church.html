@@ -229,6 +229,13 @@ footer a{text-underline-offset:3px}
 .scripture-cards .scripture-numbered>li{display:list-item}
 .scripture-cards .scripture-numbered>li::marker{color:var(--blue);font-weight:600}
 .scripture-cards .scripture-row{display:flex;justify-content:space-between}
+@media screen and (min-width:760px){
+  .groups.scripture-cards.single-set,.scripture-cards:not(.single-set)>.group{max-inline-size:40rem}
+}
+@media screen and (max-width:600px){
+  .scripture-cards .group :is(ul>li,.scripture-row){display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+  .scripture-cards .group li span{text-align:start}
+}
 
 .dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}.dbs-resource{--dbs-card-inset:16px}
 .dbs-resource [hidden]{display:none!important}
@@ -301,7 +308,7 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-library .head b{color:var(--navy)}
 .dbs-resources{margin-top:12px}
 .dbs-resources a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-.dbs-picker{grid-column:1/-1;min-width:0;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:#fffcf6;color:var(--navy);font-size:1rem}
+.dbs-picker{grid-column:1/-1;min-width:0;max-inline-size:40rem;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:#fffcf6;color:var(--navy);font-size:1rem}
 .dbs-picker-source{margin-bottom:10px}
 .dbs-picker label:not([hidden]){display:grid;gap:5px;font-size:.94rem}
 .dbs-picker :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
@@ -317,7 +324,6 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-results small{order:1;flex-basis:100%;color:var(--ink-soft)}
 @container dbs-prompt (inline-size <= 390px){
   .dbs-passage-prompt,.dbs-picker-actions{grid-column:1/-1}
-  .dbs-picker-actions{justify-items:start}
   .dbs-resource .dbs-results li button{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
   .dbs-results small{order:0}
 }

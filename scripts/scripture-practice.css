@@ -7,7 +7,10 @@
 .scripture-practice td:nth-child(2){color:var(--mid);font-weight:600}
 .scripture-practice td:last-child,.scripture-practice th:last-child{padding-inline-end:0}
 .scripture-practice a{text-underline-offset:3px}
-@media(max-width:560px){
-  .scripture-practice{font-size:14px}
-  .scripture-practice th,.scripture-practice td{padding-inline-end:6px}
+@media screen and (max-width:600px){
+  .scripture-practice,.scripture-practice tbody{display:block}
+  .scripture-practice colgroup{display:none}
+  .scripture-practice tbody tr{display:grid;padding-block:9px;border-top:1px solid var(--rule)}
+  .scripture-practice tbody :is(th,td){padding:0;border:0}
+  .scripture-practice tbody td:last-child:not(:empty){padding-block-start:2px}
 }
