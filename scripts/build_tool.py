@@ -797,13 +797,15 @@ def build(tool, lang):
             meeting = {**meeting, "passages": meeting_passages(source, lang)}
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
-        meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
+        if meeting.get("passages"):
+            meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                guide_divider=meeting_guide_divider,
+                               stage_icons=tool.get("stage_icons"),
                                extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
