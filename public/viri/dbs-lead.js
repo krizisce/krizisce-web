@@ -43,7 +43,7 @@
   const reference = page.querySelector('.dbs-reference');
   const picker = page.querySelector('.dbs-picker');
   if (!picker) return;
-  const sets = [...picker.querySelectorAll('[data-set]')];
+  const source = picker.querySelector('.dbs-source-select');
   const results = picker.querySelector('.dbs-results');
   const list = results.querySelector('ol');
   const search = results.querySelector('input');
@@ -56,7 +56,7 @@
   const empty = results.querySelector('[role="status"]');
   const custom = picker.querySelector('.dbs-custom');
   const customInput = custom.querySelector('input');
-  const clear = picker.querySelector('.dbs-clear');
+  const clear = page.querySelector('.dbs-clear');
   const cards = page.querySelector('.dbs-library .scripture-cards');
   const singleSet = cards.classList.contains('single-set');
   const setsInGuide = singleSet ? [cards] : [...cards.children];
@@ -68,7 +68,6 @@
       theme: singleSet ? row.closest('.group').querySelector('h3')?.textContent : undefined,
     })),
   }));
-  let selected = '';
   let set = '0';
   const queries = {};
 
@@ -117,7 +116,6 @@
     queries[set] = search.value;
     set = value;
     search.value = queries[set] ?? '';
-    sets.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.set === set)));
     results.hidden = set === 'custom';
     custom.hidden = set !== 'custom';
     searchLabel.hidden = set !== '0' && set !== 'other';
@@ -130,17 +128,16 @@
     picker.hidden = !open;
     choose.setAttribute('aria-expanded', String(open));
     if (open) {
-      clear.hidden = !selected;
-      showSet(set);
-      sets[0].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      showSet(source.value);
+      source.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     } else {
       choose.focus();
     }
   }
 
   function selectPassage(value) {
-    selected = value;
-    reference.textContent = selected;
+    reference.textContent = value;
+    clear.hidden = !value;
     setPickerOpen(false);
   }
 
@@ -151,7 +148,7 @@
       setPickerOpen(false);
     }
   });
-  sets.forEach(button => button.addEventListener('click', () => showSet(button.dataset.set)));
+  source.addEventListener('change', () => showSet(source.value));
   search.addEventListener('input', renderResults);
   scope?.addEventListener('change', () => {
     search.value = '';
