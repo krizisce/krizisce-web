@@ -2,6 +2,8 @@
 from html import escape as esc
 from resource_cards import DISCLOSURE_ICON
 
+STAGE_ICONS = ("looking-back", "looking-up", "looking-forward")
+
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
                choose="Choose a passage", search="Search by topic or Scripture reference",
@@ -97,7 +99,9 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
                    f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
-                   f'data-key="{stage_id}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
+                   f'data-key="{stage_id}-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" '
+                   f'width="36" height="36" aria-hidden="true">'
+                   f'<use href="/assets/dbs-stages.svg#{STAGE_ICONS[i - 1]}"/></svg>{esc(stage["title"])}</h2>'
                    f'<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
     tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
