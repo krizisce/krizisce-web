@@ -57,12 +57,14 @@
   const customInput = custom.querySelector('input');
   const clear = dialog.querySelector('.dbs-clear');
   const cards = page.querySelector('.dbs-library .scripture-cards');
-  const setsInGuide = cards.classList.contains('single-set') ? [cards] : [...cards.children];
+  const singleSet = cards.classList.contains('single-set');
+  const setsInGuide = singleSet ? [cards] : [...cards.children];
   const collections = setsInGuide.map(collection => ({
     numbered: Boolean(collection.querySelector('.scripture-numbered')),
     passages: [...collection.querySelectorAll('.group li, .group tbody tr')].map(row => ({
       topic: row.querySelector('em, th').textContent,
       reference: row.querySelector('span, td').textContent,
+      theme: singleSet ? row.closest('.group').querySelector('h3')?.textContent : undefined,
     })),
   }));
   let selected = '';
