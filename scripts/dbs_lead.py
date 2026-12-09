@@ -1,8 +1,8 @@
-"""Markup for the main DBS resource. Both modes use the same rendered stages."""
+"""Markup for meeting tools. Both modes use the same rendered stages."""
 from html import escape as esc
 from resource_cards import DISCLOSURE_ICON
 
-STAGE_ICONS = ("looking-back", "looking-up", "looking-forward")
+STAGE_ICONS = tuple(f"/assets/dbs-stages.svg#{stage}" for stage in ("looking-back", "looking-up", "looking-forward"))
 
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
@@ -51,20 +51,26 @@ def render_recap(lang):
             f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
 
 
-def render_modes(lang):
+def render_modes(lang, facilitate=None, *, first_meeting=True):
     u = UI[lang]
+    label = esc(facilitate or u["facilitate"])
+    first = f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label>' if first_meeting else ""
     return (f'<div class="dbs-controls" hidden>'
-            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{u["facilitate"]}</button>'
+            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{label}</button>'
             f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
-            f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
+            f'{first}</div>')
 
 
-def render(b, key, lang, rich, render_list, group_cards, process_open):
+def render(b, key, lang, rich, render_list, group_cards, process_open, *,
+           intro, note_extras, guide_divider, stage_icons=None, extra_guide=""):
     u = UI[lang]
     stages = b["stages"]
-    out = [f'<section class="dbs-guide dbs-intro"><div class="wrap">'
-           f'<h2 data-key="{key}-subtitle">{esc(b["guide_subtitle"])}</h2>'
-           f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
+    stage_icons = stage_icons or STAGE_ICONS
+    passages = b.get("passages")
+    subtitle = b.get("guide_subtitle")
+    intro_class = "dbs-guide dbs-intro" if subtitle else "dbs-guide dbs-intro intro"
+    heading = f'<h2 data-key="{key}-subtitle">{esc(subtitle)}</h2>' if subtitle else ""
+    out = [f'<section class="{intro_class}"><div class="wrap">{heading}{intro}</div></section>',
            process_open,
            '<div class="wrap dbs-notes-intro"><details>'
            f'<summary class="dbs-toggle">{esc(b["notes_title"])}{DISCLOSURE_ICON}</summary>'
@@ -72,7 +78,7 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
         notes = {}
-        for j, note in enumerate(stage["notes"], 1):
+        for j, note in enumerate(stage.get("notes", []), 1):
             index = note.get("anchor_prompt")
             if index is None:
                 index = stage["prompts"].index(note["prompt"]) + 1
@@ -84,36 +90,56 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
             if j in notes:
                 number, note = notes[j]
                 anchor = f' id="{esc(note["id"])}"' if note.get("id") else ""
+                note_key = f"{stage_id}-note-{number}"
+                note_body = f'<p data-key="{note_key}">{rich(note["text"])}</p>'
+                if extras := note_extras(note, note_key):
+                    note_body = f'<div class="dbs-note-body">{note_body}{extras}</div>'
                 details = (f'<details class="dbs-note"{anchor}>'
                            f'<summary class="dbs-toggle" aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
-                           f'{DISCLOSURE_ICON}</summary>'
-                           f'<p data-key="{stage_id}-note-{number}">{rich(note["text"])}</p></details>')
+                           f'{DISCLOSURE_ICON}</summary>{note_body}</details>')
             question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
-            if i == 2 and j == 1:
+            if passages and i == 2 and j == 1:
                 prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'
                                '<strong class="dbs-reference" aria-live="polite"></strong></div>'
                                f'<button type="button" class="dbs-choose" aria-haspopup="dialog" hidden>'
                                f'{u["choose"]}</button>{details}</li>')
             else:
-                prompts.append(f'<li{returning}>{question}{details}</li>')
-        recap = render_recap(lang) if i == len(stages) else ""
+                divider = ' class="dbs-prompt-divider"' if j == stage.get("divider_before_prompt") else ""
+                prompts.append(f'<li{divider}{returning}>{question}{details}</li>')
+        lead = f'<p class="dbs-context" data-key="{stage_id}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
+        recap = render_recap(lang) if i == len(stages) and b.get("record_responses", True) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
                    f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
                    f'data-key="{stage_id}-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" '
                    f'width="36" height="36" aria-hidden="true">'
-                   f'<use href="/assets/dbs-stages.svg#{STAGE_ICONS[i - 1]}"/></svg>{esc(stage["title"])}</h2>'
-                   f'<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
+                   f'<use href="{esc(stage_icons[i - 1])}"/></svg>{esc(stage["title"])}</h2>'
+                   f'{lead}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
-    tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
+    if b.get("tips"):
+        tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
+        out.append(f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
+                   f'<ul>{tips}</ul></div>')
+    out.extend(('</div>', '<div class="dbs-guide">'))
+    if b.get("group_tips"):
+        out.append(render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
+                               f"{key}-group-tips"))
+    out.append(extra_guide)
+    if passages:
+        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider))
+    else:
+        out.append('</div>')
+    out.append('<script src="/viri/dbs-lead.js" defer></script>')
+    return "".join(out)
+
+
+def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider):
+    u = UI[lang]
+    out = []
+    if guide_divider:
+        out.append('<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>')
     collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
-        f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
-        f'<ul>{tips}</ul></div></div>',
-        '<div class="dbs-guide">',
-        render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
-                    f"{key}-group-tips"),
-        '<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>',
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
         f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
@@ -130,6 +156,5 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
         f'<form class="dbs-custom" hidden><label>{u["custom"]}<input required maxlength="120" '
         f'placeholder="{u["example"]}"></label><button class="btn">{u["use"]}</button></form>'
         f'<button type="button" class="dbs-clear" hidden>{u["clear"]}</button></dialog>',
-        '<script src="/viri/dbs-lead.js" defer></script>',
     ]
     return "".join(out)

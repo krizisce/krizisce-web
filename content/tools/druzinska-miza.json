@@ -52,7 +52,18 @@
        },
        {
         "prompt": "Kako bomo danes skupaj slavili Jezusa: s pesmijo, branjem psalma ali molitvijo Očenaš?",
-        "text": "To vprašanje mikrocerkvi pomaga preprosto in z vključevanjem vseh skupaj slaviti Boga. Skupina naj običajno izbere vsaj eno od teh sestavin v skladu z Efežanom 5,19–20. Cilj ni nastop ali popolnost, ampak skupno slavljenje. Pesem: Skupaj zapojte [preprosto pesem slavljenja](/viri/pesmarica). Besedilo lahko natisnete, pojete brez spremljave, ob posnetku ali slavite na drug preprost način, pri katerem skupina lahko sodeluje. Psalm: Psalm preberite skupaj. Lahko ga vsi hkrati glasno berete ali pa ga berete izmenično, tako da se branje in odzivanje izmenjujeta. Oče naš: Skupaj molite tako, kot je Jezus učil v Mateju 6,9–13. [Gospodova večerja](/viri/prakse-mikrocerkve#lords-supper): Če mikrocerkev tisti teden obhaja Gospodovo večerjo, je to običajen čas zanjo. Naj bo preprosta in spoštljiva, po spodnjih smernicah za Gospodovo večerjo."
+        "text": "To vprašanje mikrocerkvi pomaga preprosto in z vključevanjem vseh skupaj slaviti Boga. Skupina naj običajno izbere vsaj eno od teh sestavin v skladu z Efežanom 5,19–20. Cilj ni nastop ali popolnost, ampak skupno slavljenje.",
+        "items": [
+         "**Pesem**: Skupaj zapojte [preprosto pesem slavljenja](/viri/pesmarica). Besedilo lahko natisnete, pojete brez spremljave, ob posnetku ali slavite na drug preprost način, pri katerem skupina lahko sodeluje.",
+         "**Psalm**: Psalm preberite skupaj. Lahko ga vsi hkrati glasno berete ali pa ga berete izmenično, tako da se branje in odzivanje izmenjujeta.",
+         "**Oče naš**: Skupaj molite tako, kot je Jezus učil v Mateju 6,9–13.",
+         "[Gospodova večerja](/viri/prakse-mikrocerkve#lords-supper): Če mikrocerkev tisti teden obhaja Gospodovo večerjo, je to običajen čas zanjo. Naj bo preprosta in spoštljiva, po smernicah za Gospodovo večerjo."
+        ],
+        "handbook_guide": {
+         "tool": "prakse-mikrocerkve",
+         "section": "lords-supper",
+         "id": "how-we-practice-the-lords-supper"
+        }
        },
        {
         "prompt": "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
@@ -63,13 +74,13 @@
         "text": "Po potrebi si vzemite čas za molitev za ljudi, s katerimi delite, da bi tudi oni spoznali Boga."
        },
        {
-        "prompt": "Ali ima kdo zgodbo o tem, kako je Bog deloval ta mesec: skozi poslušnost, deljenje, molitev, služenje ali tako, da je nekdo doživel Jezusa?",
-        "text": "To vprašanje je namenjeno samo [Mestni cerkvi](/viri/mestna-cerkev). Ker se Mestna cerkev z več mikrocerkvami zbira mesečno, nadomesti tedenska vprašanja o udejanjanju korakov in deljenju ter ustvari prostor za zgodbe, ki praznujejo Božje delo okoli nas. Te zgodbe spodbujajo telo in nas spominjajo, da Jezus dejavno deluje. Povabite h kratkim, konkretnim zgodbam in vključite več ljudi, kolikor čas dopušča."
-       },
-       {
         "prompt": "Kaj želimo, da ljudje okoli nas doživijo prek naše duhovne družine, in kako lahko s tem približamo Božje kraljestvo ljudem v našem oikosu, občini in državi?",
         "text": "To vprašanje mikrocerkvi pomaga ohranjati vizijo pred očmi, da skupina ostaja usklajena in deluje zavestno. Vizija je usmerjena navznoter in navzven: navznoter v to, kako živimo kot duhovna družina, navzven pa v to, kako želi Bog po nas doseči in blagosloviti druge. Z vprašanjem krepite identiteto, poslanstvo in množenje. Cilj ni vsakič dolg pogovor, ampak pomoč mikrocerkvi, da se spomni, zakaj obstaja. Kadar je primerno, naj več ljudi odgovori s svojimi besedami."
        }
+      ],
+      "returning_prompts": [
+       6,
+       7
       ]
      },
      {
@@ -85,7 +96,8 @@
       "notes": [
        {
         "prompt": "Kdo bo na glas prebral naslednji odlomek? Kdo ga bo prebral še enkrat? Kdo bo odlomek obnovil s svojimi besedami?",
-        "text": "Oseba, ki obnavlja odlomek, naj ga povzame po spominu in ga ne razlaga. Ni ji treba vključiti vsake podrobnosti. Po obnovi lahko vsakega v skupini vprašate: Katere podrobnosti bi še dodal/-a?"
+        "text": "Oseba, ki obnavlja odlomek, naj ga povzame po spominu in ga ne razlaga. Ni ji treba vključiti vsake podrobnosti. Po obnovi lahko vsakega v skupini vprašate: Katere podrobnosti bi še dodal/-a?",
+        "anchor_prompt": 3
        },
        {
         "prompt": "Kaj nas ta odlomek uči o Bogu?",
@@ -109,7 +121,7 @@
       "notes": [
        {
         "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. ODZIV je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili SMART: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen."
+        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. **ODZIV** je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili **SMART**: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen."
        },
        {
         "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
@@ -126,99 +138,22 @@
       ]
      }
     ],
-    "notes_intro": "Naslednje opombe ob posameznih vprašanjih Družinske mize moderatorju pomagajo jasno in sproščeno opravljati svojo nalogo. Za moderiranje Družinske mize niso nujne, lahko pa ponudijo koristne smernice, če se skupina zatakne pri vprašanju ali potrebuje pomoč pri nadaljevanju."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "[Gospodova večerja](/viri/prakse-mikrocerkve#lords-supper) je dar, ki ga je Jezus dal svojemu ljudstvu. Je preprosto in sveto dejanje slavljenja, pri katerem se Jezusovi sledilci spominjajo njegovega telesa, danega za nas, in njegove krvi, prelite v odpuščanje grehov (Luka 22,19–20; 1 Korinčanom 11,23–26). Ko skupaj jemljemo kruh in kelih, se spominjamo Kristusove smrti, se zahvaljujemo za njegovo milost in skupaj oznanjamo evangelij.",
-     "Gospodova večerja ni le osebna. Obhajamo jo kot duhovna družina. Spominja nas, da pripadamo Jezusu in drug drugemu."
-    ],
-    "heading_html": "Gospodova večerja"
-   },
-   {
-    "type": "list",
-    "lead": "V naši mreži Gospodovo večerjo razumemo kot:",
-    "items": [
-     "zapoved, ki jo je Jezus dal svojim učencem",
-     "spomin na Kristusovo smrt za nas",
-     "oznanjevanje evangelija, dokler se ne vrne",
-     "skupno dejanje slavljenja, zahvaljevanja in spominjanja zaveze",
-     "znamenje naše edinosti kot njegovega ljudstva"
-    ],
-    "paper": true
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Kruh in kelih nas ne odrešujeta. Odrešeni smo z milostjo po veri v Jezusa Kristusa. Hkrati Gospodova večerja ni nekaj vsakdanjega, kar jemljemo zlahka. Je sveto dejanje, ki ga je Jezus dal svojemu ljudstvu, da ga krepi in oblikuje, ko se ga v veri spominja."
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Gospodova večerja je namenjena Jezusovim sledilcem – tistim, ki so se mu predali in hodijo z njim. Zato spodbujamo vse, ki jo obhajajo, naj to počnejo z vero, s spreobrnjenjem in z iskrenostjo pred Gospodom.",
-     "H Gospodovi večerji ljudi ne vabimo kot k prvemu koraku k Jezusu, temveč kot k dejanju vere, v kateri že hodijo z njim. Tisti, ki Jezusu še ne zaupajo, so dobrodošli, da opazujejo, razmišljajo in molijo.",
-     "Otroci so del duhovne družine in naj bodo prisotni v življenju mikrocerkve. Spodbujamo jih k sodelovanju pri [Gospodovi večerji](/viri/prakse-mikrocerkve#lords-supper), ko sami zaupajo Jezusu in lahko kruh in kelih prejmejo z razumevanjem in spoštovanjem. Starši in voditelji naj jih pri tem usmerjajo z molitvijo, Svetim pismom in modrostjo."
-    ],
-    "heading_html": "Komu je namenjena"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Sveto pismo nas svari, naj Gospodove večerje ne obhajamo nevredno (1 Korinčanom 11,27–29). To ne pomeni, da moramo biti pred tem popolni. Pomeni pa, da pridemo iskreno.",
-     "Pridemo s kesanjem za grehe, z zaupanjem v Kristusa in s prepoznavanjem telesa – z Jezusom in njegovim ljudstvom ravnamo spoštljivo in ljubeče. Pri Gospodovi večerji ni prostora za pretvarjanje. Namenjena je Jezusovim sledilcem, ki vedo, da potrebujejo usmiljenje.",
-     "Pred obhajanjem Gospodove večerje si vzemite čas, da priznate grehe, odpustite drugim, poiščete [spravo](/viri/prakse-mikrocerkve#reconciliation), kjer je potrebna, se spomnite evangelija in se zahvalite, da nas Kristus sprejema po milosti."
-    ],
-    "heading_html": "Beseda o preizkušanju samega sebe"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Gospodovo večerjo lahko preprosto in spoštljivo obhajamo doma, ob mizi ali v drugem primernem okolju. Ta čas lahko vodi zrel Jezusov sledilec ali moderator Družinske mize.",
-     "Ko mikrocerkev obhaja Gospodovo večerjo, uporabite kruh in kelih. Tradicionalno se uporablja vino; po potrebi je sprejemljiva alternativa grozdni sok. Na začetku pripravite kruh in napolnite kelih."
-    ],
-    "heading_html": "Kako obhajamo Gospodovo večerjo"
-   },
-   {
-    "type": "steps",
-    "paper": true,
-    "label": "Postopek",
-    "items": [
-     {
-      "h": "Preberite 1 Korinčanom 11,23–29."
-     },
-     {
-      "h": "Pojasnite, komu je Gospodova večerja namenjena. Lahko rečete:",
-      "quote": "Danes se skupaj spominjamo Jezusa s hvaležnostjo in z vero. Ko vzamemo kruh in kelih, se spominjamo, kaj je Jezus storil za nas, in izražamo svoje zaupanje vanj. Če to velja zate, si dobrodošel/-la, da sodeluješ pri tem obroku. Če ne, je tudi to v redu. Ta čas lahko izkoristiš za opazovanje, razmislek in molitev."
-     },
-     {
-      "h": "Povabite člane skupine, naj preiščejo svoja srca. Če so med njimi razdori ali nerazrešen greh, jih spodbudite k spravi. Lahko rečete:",
-      "quote": "Preden jemo in pijemo, si vzemimo trenutek, da preiščemo svoja srca, priznamo svoje grehe, poiščemo spravo in prejmemo njegovo milost."
-     },
-     {
-      "h": "Skupaj vzemite kruh. Lahko rečete:",
-      "quote": "Skupaj vzemimo kruh v spomin na Jezusove besede: »To je moje telo za vas. To delajte v moj spomin.«"
-     },
-     {
-      "h": "Skupaj vzemite kelih. Lahko rečete:",
-      "quote": "Prav tako skupaj vzemimo kelih v spomin na Jezusove besede: »Ta kelih je nova zaveza v moji krvi. Kolikorkrat boste pili, delajte to v moj spomin.«"
-     },
-     {
-      "h": "Zaključite s kratko molitvijo. Zahvalite se Jezusu za njegovo žrtev in milost. Lahko rečete:",
-      "quote": "Jezus, spominjamo se tvoje žrtve, se zahvaljujemo za tvojo milost in pričakujemo tvojo vrnitev. Okrepi nas, da bomo kot tvoje ljudstvo živeli v veri, edinosti in ljubezni. Amen."
-     }
-    ],
-    "lead": "Ta čas vodite takole:"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "Naslednje opombe ob posameznih vprašanjih Družinske mize moderatorju pomagajo jasno in sproščeno opravljati svojo nalogo. Za moderiranje Družinske mize niso nujne, lahko pa ponudijo koristne smernice, če se skupina zatakne pri vprašanju ali potrebuje pomoč pri nadaljevanju. Za prikaz opombe kliknite znak plus ob vprašanju.",
+    "guide_intro": [
      "Družinska miza je pomembna, vendar ne predstavlja vsega življenja mikrocerkve. Ne želimo, da postane novo »bogoslužje«, ki nadomesti skupno življenje in poslanstvo. Cerkev so ljudje: duhovna družina, ki živi pod Jezusovim gospostvom ter skupaj živi slavljenje, skupnost in poslanstvo. Družinska miza družini pomaga, da ostaja osredotočena na Božjo besedo, vendar mora biti povezana s celotnim [Ritmom 2–2–2](/viri/ritem-222): skupnim slavljenjem, širšo skupnostjo in poslanstvom navzven.",
      "Večina srečanj Družinske mize naj ostane čas, namenjen družini, ko se duhovna družina zbere, je iskrena, skrbi drug za drugega in se skupaj odziva Bogu. Včasih pa se lahko mikrocerkev odloči pripraviti odprto Družinsko mizo ter prijatelje, sosede, sodelavce ali duhovno odprte ljudi povabi, da izkusijo življenje duhovne družine. Za to naj se odloči po skupnem dogovoru, z modrostjo in skrbjo, da gostje okusijo in vidijo Jezusovo ljubezen, družina pa ohrani prostor za iskrenost in rast v učeništvu.",
      "Družinska miza lahko poteka ob obroku. Postrezite hrano, nato začnite z vprašanji Pogleda nazaj, medtem ko ljudje jedo, delijo in se povezujejo. Cilj ni le obdelati vprašanja, ampak uživati v skupnosti in skupnem življenju."
     ],
-    "heading_html": "Družinska miza v življenju mikrocerkve"
+    "passages_title": "Svetopisemski sklopi",
+    "passages_intro": "Novim duhovnim družinam priporočamo ta sklop po skupni dejavnosti ob Apostolskih delih 2,36–47.",
+    "passages_from": {
+     "tool": "kako-postati-mikrocerkev",
+     "id": "acts-2-scripture-set"
+    },
+    "related": {
+     "url": "/viri/svetopisemski-sklopi",
+     "label": "Raziščite še druge svetopisemske sklope"
+    }
    },
    {
     "type": "list",
@@ -226,9 +161,12 @@
     "items": [
      "[Darovanje](/viri/prakse-mikrocerkve#generosity): Skupaj se zavežite, da boste na resnično potrebo odgovorili s preprosto in prostovoljno radodarnostjo. Ne podajajte košarice za darove in ne vzdržujte skupnega sklada. Namesto tega na potrebe odgovorite pregledno in praktično: kupite živila, podarite darilni bon, služite s časom in praktično pomočjo ali po potrebi neposredno plačajte račun.",
      "[Gospodova večerja](/viri/prakse-mikrocerkve#lords-supper): Preberite 1 Korinčanom 11,23–29 in skupaj obhajajte Gospodovo večerjo. Naj bo preprosta in spoštljiva: uporabite kruh in kelih, preiščite svoja srca, spomnite se Jezusove žrtve in se zahvalite za njegovo milost. Pri Družinski mizi je Gospodova večerja lahko del skupnega slavljenja. Namenjena je Jezusovim učencem: tistim, ki so se mu predali in hodijo z njim."
-    ]
+    ],
+    "heading_html": "Mesečne prakse",
+    "arrows": true
    }
-  ]
+  ],
+  "facilitation_label": "Moderiraj Družinsko mizo"
  },
  "en": {
   "title_plain": "Family Table",
@@ -274,7 +212,18 @@
        },
        {
         "prompt": "How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord's Prayer?",
-        "text": "This question helps the microchurch practice simple, participatory worship together. The group should normally choose at least one of these elements, according to Ephesians 5:19–20. The point is not performance or perfection, but shared worship. Song: Sing [a simple worship song](/viri/en/hymnal) together. You can print the words, sing a cappella, sing along with a recording, or worship in another simple way the group can participate in. Psalm: Read a Psalm together. This can be done with everyone reading aloud together, or in a simple call-and-response style. Lord's Prayer: Pray together as Jesus taught in Matthew 6:9–13. [Lord's Supper](/viri/en/microchurch-practices#lords-supper): If the microchurch is sharing the Lord's Supper that week, this is a natural time to practice it together. Keep it simple and reverent."
+        "text": "This question helps the microchurch practice simple, participatory worship together. The group should normally choose at least one of these elements, according to Ephesians 5:19–20. The point is not performance or perfection, but shared worship.",
+        "items": [
+         "**Song**: Sing [a simple worship song](/viri/en/hymnal) together. You can print the words, sing a cappella, sing along with a recording, or worship in another simple way the group can participate in.",
+         "**Psalm**: Read a Psalm together. This can be done with everyone reading aloud together, or in a simple call-and-response style.",
+         "**Lord's Prayer**: Pray together as Jesus taught in Matthew 6:9–13.",
+         "[Lord's Supper](/viri/en/microchurch-practices#lords-supper): If the microchurch is sharing the Lord's Supper that week, this is a natural time to practice it together. Keep it simple and reverent."
+        ],
+        "handbook_guide": {
+         "tool": "prakse-mikrocerkve",
+         "section": "lords-supper",
+         "id": "how-we-practice-the-lords-supper"
+        }
        },
        {
         "prompt": "How did it go with the \"I will\" step you shared last time?",
@@ -285,13 +234,13 @@
         "text": "As appropriate, take time to pray for the people you are sharing with, that they would also come to know God."
        },
        {
-        "prompt": "Does anyone have a story of how God has been at work this month—through obedience, sharing, prayer, service, or someone experiencing Jesus?",
-        "text": "This question is for [City Church](/viri/en/city-church) only. Since City Church gathers monthly with multiple microchurches, it replaces the weekly accountability questions and creates space for stories that celebrate how people have seen God at work around them. These stories encourage the body and remind us that Jesus is actively working. Invite short, specific stories, and let multiple people participate as time allows."
-       },
-       {
         "prompt": "What do we want people around us to experience through our Spiritual Family, and how can that help bring God's Kingdom near in our oikos, občina, and nation?",
         "text": "This question keeps vision in front of the microchurch so the group stays aligned and intentional. This vision has both an inward and outward focus: inward, in how we live as a Spiritual Family; outward, in how God wants to reach and bless others through us. Use this question to reinforce identity, mission, and multiplication. The goal is not to create a long discussion every time, but to help the microchurch remember why it exists. Let multiple people answer in their own words when appropriate."
        }
+      ],
+      "returning_prompts": [
+       6,
+       7
       ]
      },
      {
@@ -307,7 +256,8 @@
       "notes": [
        {
         "prompt": "Who will read the next passage out loud? Who will read it again? Who will retell the passage in your own words?",
-        "text": "The person retelling the passage should paraphrase it from memory, not interpret it, and should feel no pressure to include every detail. After the retelling, you can ask the group: What other details would you add?"
+        "text": "The person retelling the passage should paraphrase it from memory, not interpret it, and should feel no pressure to include every detail. After the retelling, you can ask the group: What other details would you add?",
+        "anchor_prompt": 3
        },
        {
         "prompt": "What does this passage teach us about God?",
@@ -331,7 +281,7 @@
       "notes": [
        {
         "prompt": "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. SPECK can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use SMART language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound."
+        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. **SPECK** can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use **SMART** language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound."
        },
        {
         "prompt": "With whom will you share how you experienced God or this passage?",
@@ -348,100 +298,23 @@
       ]
      }
     ],
-    "notes_intro": "The following notes on each Family Table question are meant to help the facilitator lead with clarity and ease. These notes are not necessary in order to lead a Family Table, but they may offer helpful insight if a group gets stuck on a question or needs help moving through the process."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "The [Lord's Supper](/viri/en/microchurch-practices#lords-supper) is a gift Jesus gave to His people. It is a simple and sacred act of worship in which followers of Jesus remember His body given for us and His blood poured out for the forgiveness of sins (Luke 22:19–20; 1 Corinthians 11:23–26). As we share the bread and the cup, we remember the death of Christ, give thanks for His grace, and proclaim the gospel together.",
-     "The Lord's Supper is not only personal. It is something we do as a Spiritual Family. It reminds us that we belong to Jesus and to one another."
-    ],
-    "heading_html": "The Lord's Supper"
-   },
-   {
-    "type": "list",
-    "lead": "In our network, the Lord's Supper is understood as:",
-    "items": [
-     "a command Jesus gave to His disciples",
-     "a remembrance of Christ's death for us",
-     "a proclamation of the gospel until He comes again",
-     "a shared act of worship, thanksgiving, and covenant remembrance",
-     "a sign of our unity as His people"
-    ],
-    "paper": true
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "The bread and the cup do not save us. Salvation is by grace through faith in Jesus Christ alone. At the same time, the Lord's Supper is not something casual. It is a holy act given by Jesus for the strengthening and formation of His people as they remember Him in faith."
-    ]
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "The Lord's Supper is for followers of Jesus—those who have surrendered to Him and are walking with Him. Because of this, we encourage those who share in it to do so with faith, repentance, and sincerity before the Lord.",
-     "We do not invite people to the Table as a first step toward Jesus, but as an act of ongoing faith in Jesus. Those who are not yet trusting in Jesus are welcome to observe, reflect, and pray.",
-     "Children are part of the Spiritual Family and should be present in the life of the microchurch. In general, we encourage children to participate in the [Lord's Supper](/viri/en/microchurch-practices#lords-supper) when they are personally trusting in Jesus and can receive the bread and cup with understanding and reverence. Parents and leaders should use prayer, Scripture, and wisdom as they guide them."
-    ],
-    "heading_html": "Who it is for"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "Scripture warns us not to take the Lord's Supper in an unworthy manner (1 Corinthians 11:27–29). This does not mean we must be perfect before coming. It does mean we come honestly.",
-     "We come repenting of sin, trusting in Christ, and discerning the body—treating both Jesus and His people with reverence and love. The Table is not for pretending. It is for followers of Jesus who know they need mercy.",
-     "Before sharing the Lord's Supper, make space to confess sin, forgive others, seek [reconciliation](/viri/en/microchurch-practices#reconciliation) where needed, remember the gospel, and give thanks that Christ welcomes us by grace."
-    ],
-    "heading_html": "A word about self-examination"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
-     "The Lord's Supper can be shared simply and reverently in a home, around a table, or in another appropriate setting. A mature follower of Jesus or Family Table facilitator may lead the time.",
-     "When a microchurch shares the Lord's Supper, use bread and the cup. Wine is traditional; grape juice is an acceptable alternative where needed. As you begin, prepare the bread and pour the cup."
-    ],
-    "heading_html": "How we practice the Lord's Supper"
-   },
-   {
-    "type": "steps",
-    "paper": true,
-    "label": "The Process",
-    "items": [
-     {
-      "h": "Read 1 Corinthians 11:23–29."
-     },
-     {
-      "h": "Explain who the Lord's Supper is for. You can say:",
-      "quote": "Today we remember Jesus together with gratitude and faith. By taking the bread and the cup, we remember what Jesus has done for us and express our trust in Him. If that is true of you, you are welcome to share this meal. If not, that is okay. You can take this time to observe, reflect, and pray."
-     },
-     {
-      "h": "Invite group members to examine their hearts. Where needed, encourage reconciliation if there is division or unresolved sin. You can say:",
-      "quote": "Before we eat and drink, let us take a moment to examine our hearts, confess our sins, seek reconciliation, and receive His grace."
-     },
-     {
-      "h": "Take the bread together. You can say:",
-      "quote": "Let us take the bread together in remembrance of Jesus' words: \"This is My body, which is for you. Do this in remembrance of Me.\""
-     },
-     {
-      "h": "Take the cup together. You can say:",
-      "quote": "In the same way, let us take the cup together in remembrance of Jesus' words: \"This cup is the new covenant in My blood. Do this, as often as you drink it, in remembrance of Me.\""
-     },
-     {
-      "h": "Conclude with a short prayer. Thank Jesus for His sacrifice and grace. You can say:",
-      "quote": "Jesus, we remember Your sacrifice, give thanks for Your grace, and look forward to Your return. Strengthen us to live as Your people in faith, unity, and love. Amen."
-     }
-    ],
-    "lead": "Lead the time like this:"
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "The following notes on each Family Table question are meant to help the facilitator lead with clarity and ease. These notes are not necessary in order to lead a Family Table, but they may offer helpful insight if a group gets stuck on a question or needs help moving through the process. Select the plus beside a question to open its note.",
+    "guide_intro": [
      "Family Table is important, but it is not the whole life of the microchurch. We do not want Family Table to become a new \"church service\" that replaces shared life and mission. The church is the people—a Spiritual Family living under the lordship of Jesus, practicing worship, community, and mission together. Family Table helps keep the family centered on God's Word, but it must be joined with the full [2–2–2 Rhythm](/viri/en/222-rhythm): shared worship, wider community, and outward mission.",
      "Most Family Table times should be protected as a time for the Spiritual Family to gather, be honest, care for one another, and respond to God together. At times, however, the microchurch may choose to host an open Family Table, where friends, neighbors, coworkers, or spiritually open people are invited to experience the life of the Spiritual Family. This should be done by agreement, with wisdom and care, so guests can taste and see the love of Jesus without the family losing its space for honesty and discipleship.",
      "A Family Table can be shared over a meal. Serve the food, then begin with the Looking Back questions as people eat, share, and connect. The goal is not simply to move through the questions, but to enjoy fellowship and shared life together.",
-     "For ready-to-use passages and longer DBS series, see the [Scripture sets](/viri/en/scripture-sets) in Discovery Bible Study."
+     "For ready-to-use passages and longer DBS series, see the [Scripture sets](/viri/en/scripture-sets)."
     ],
-    "heading_html": "Family Table in the life of a microchurch"
+    "passages_title": "Scripture Sets",
+    "passages_intro": "New Spiritual Families can begin with this Scripture set after exploring Acts 2:36–47 together.",
+    "passages_from": {
+     "tool": "kako-postati-mikrocerkev",
+     "id": "acts-2-scripture-set"
+    },
+    "related": {
+     "url": "/viri/en/scripture-sets",
+     "label": "Browse more Scripture sets"
+    }
    },
    {
     "type": "list",
@@ -449,8 +322,11 @@
     "items": [
      "[Giving](/viri/en/microchurch-practices#generosity): Commit together to meet a real need through simple, voluntary generosity. Do not pass a plate or keep a group fund. Instead, meet needs in transparent and practical ways: buy groceries, give a gift card, serve with time and practical help, or pay a bill directly when appropriate.",
      "The [Lord's Supper](/viri/en/microchurch-practices#lords-supper): Read 1 Corinthians 11:23–29 and share the Lord's Supper together. Keep it simple and reverent: use bread and the cup, examine your hearts, remember Jesus' sacrifice, and give thanks for His grace. When shared during Family Table, the Lord's Supper can be practiced as part of your worship time together. The Lord's Supper is for followers of Jesus—those who have surrendered to Him and are walking with Him."
-    ]
+    ],
+    "heading_html": "Monthly practices",
+    "arrows": true
    }
-  ]
+  ],
+  "facilitation_label": "Facilitate a Family Table"
  }
 }

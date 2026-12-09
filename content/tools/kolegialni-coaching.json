@@ -103,17 +103,15 @@
       ]
      }
     ],
-    "notes_intro": "Opombe za moderatorja so namenjene temu, da moderator pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da razumete namen vsakega vprašanja, ohranjate tok pogovora in pomagate osebi, ki prejema coaching, oditi s spodbudo, z jasnostjo in naslednjim korakom."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "Opombe za moderatorja so namenjene temu, da moderator pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da razumete namen vsakega vprašanja, ohranjate tok pogovora in pomagate osebi, ki prejema coaching, oditi s spodbudo, z jasnostjo in naslednjim korakom. Za prikaz opombe kliknite znak plus ob vprašanju.",
+    "guide_intro": [
      "Kolegialni coaching je preprost proces, ki voditelju pomaga pridobiti jasnost, širši pogled in zagon, ne da bi skupino spremenil v prostor za dajanje nasvetov ali reševanje težav. Krepi samostojno prevzemanje odgovornosti, izostri presojanje in gradi spodbudo v ekipi.",
      "Kolegialni coaching je posebej koristen za regionalne ekipe, državno ekipo in srečanja partnerjev mreže, kjer morajo voditelji dobro poslušati, skupaj razločevati in drug drugega spodbujati k zvesti poslušnosti.",
      "Kolegialni coaching povezuje voditelje s podobno stopnjo odgovornosti, da se učijo drug od drugega. V nasprotju z mentorskim coachingom nihče ne usmerja pogovora s položaja večje izkušenosti.",
      "Vsak pogovor coachinga se osredotoča na eno osebo in en izziv. Ta oseba odkrito deli, posluša vprašanja in opažanja skupine ter ohranja odgovornost za naslednji korak. Vsi drugi poslušajo z radovednostjo, postavljajo vprašanja, delijo opažanja in spodbudo ter ne prevzemajo reševanja težave. Sčasoma izmenjujte osebe, ki prejemajo coaching, da ima vsak priložnost dobiti podporo.",
      "Cilj ni, da skupina reši težavo namesto osebe, ki prejema coaching. Cilj je ustvariti osredotočen prostor, v katerem lahko ta oseba posluša Boga, jasneje vidi situacijo, se uči iz pogledov drugih in prepozna naslednji zvesti korak, pri tem pa ohrani odgovornost za odločitev."
-    ]
+    ],
+    "record_responses": false
    },
    {
     "type": "list",
@@ -126,10 +124,12 @@
      "Naj govori le ena oseba naenkrat. To ohranja osredotočenost in izkazuje spoštovanje osebi, ki prejema coaching.",
      "Pogovor obravnavajte kot zaupen, razen kadar skrb za varnost zahteva ustrezno nadaljnje ukrepanje.",
      "Izberite moderatorja pogovora. Moderator skrbi za čas, obliko in ton."
-    ]
+    ],
+    "arrows": true
    }
   ],
-  "attribution": "Prirejeno po Two Four Eight"
+  "attribution": "Prirejeno po Two Four Eight",
+  "facilitation_label": "Moderiraj kolegialni coaching"
  },
  "en": {
   "title_plain": "Peer Coaching",
@@ -226,17 +226,15 @@
       ]
      }
     ],
-    "notes_intro": "Facilitator notes are meant to help the facilitator lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to understand the purpose of each question, keep the conversation moving, and help the person being coached leave with encouragement, clarity, and a faithful next step."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "Facilitator notes are meant to help the facilitator lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to understand the purpose of each question, keep the conversation moving, and help the person being coached leave with encouragement, clarity, and a faithful next step. Select the plus beside a question to open its note.",
+    "guide_intro": [
      "Peer Coaching is a simple process that helps a leader gain clarity, perspective, and momentum without turning the group into advice-giving or problem-solving. It strengthens ownership, sharpens discernment, and builds encouragement within a team.",
      "Peer Coaching is especially useful for Regional Teams, the National Team, and Network Partner spaces where leaders need to listen well, discern together, and encourage one another toward faithful obedience.",
      "Peer Coaching brings together leaders with similar levels of responsibility to learn from one another. Unlike Mentor Coaching, no one person guides the conversation from a more experienced position.",
      "Each coaching conversation focuses on one person and one challenge. That person shares openly, listens to the questions and observations of the group, and retains ownership of the next step. Everyone else listens with curiosity, asks questions, offers observations and encouragement, and avoids taking over the problem. Over time, rotate who receives coaching so everyone has an opportunity to be supported.",
      "The goal is not for the group to solve the problem for the person being coached. The goal is to create focused space where that person can listen to God, see the situation more clearly, learn from the perspective of others, and identify a faithful next step while retaining ownership of the decision."
-    ]
+    ],
+    "record_responses": false
    },
    {
     "type": "list",
@@ -249,9 +247,16 @@
      "Let one person speak at a time. This protects focus and honors the person being coached.",
      "Assume confidentiality unless safety concerns require appropriate follow-up.",
      "Choose a facilitator for the discussion. The facilitator protects the time, format, and tone."
-    ]
+    ],
+    "arrows": true
    }
   ],
-  "attribution": "Adapted from Two Four Eight"
- }
+  "attribution": "Adapted from Two Four Eight",
+  "facilitation_label": "Facilitate Peer Coaching"
+ },
+ "stage_icons": [
+  "/assets/coaching-stages.svg#connect",
+  "/assets/coaching-stages.svg#coach",
+  "/assets/coaching-stages.svg#commission"
+ ]
 }

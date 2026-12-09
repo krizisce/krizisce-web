@@ -5,7 +5,41 @@
   const firstMeeting = controls.querySelector('input');
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
+  const stepNote = page.querySelector('#dbs-i-will-note');
+  const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
+
+  function showMode(mode) {
+    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+    guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
+  }
+
+  function updateMeeting() {
+    returning.forEach(item => { item.hidden = firstMeeting.checked; });
+  }
+
+  function openStepNote() {
+    stepNote.open = true;
+    stepNote.querySelector('summary').focus({ preventScroll: true });
+  }
+
+  stepNoteLink?.addEventListener('click', openStepNote);
+  if (stepNote && location.hash === '#dbs-i-will-note') openStepNote();
+
+  modes.forEach(button => button.addEventListener('click', () => {
+    const mode = button.dataset.mode;
+    if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    showMode(mode);
+  }));
+  firstMeeting?.addEventListener('change', updateMeeting);
+  if (firstMeeting) updateMeeting();
+  showMode(location.hash ? 'guide' : 'facilitate');
+  controls.hidden = false;
+})();
+
+(() => {
+  const page = document.querySelector('.dbs-resource');
   const choose = page.querySelector('.dbs-choose');
+  if (!choose) return;
   const reference = page.querySelector('.dbs-reference');
   const dialog = page.querySelector('.dbs-dialog');
   const sets = [...dialog.querySelectorAll('[data-set]')];
@@ -22,35 +56,8 @@
       reference: row.querySelector('span').textContent,
     }))
   );
-  const stepNote = page.querySelector('#dbs-i-will-note');
-  const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
-
   let selected = '';
   let set = '0';
-
-  function showMode(mode) {
-    modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-    guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
-  }
-
-  function updateMeeting() {
-    returning.forEach(item => { item.hidden = firstMeeting.checked; });
-  }
-
-  function openStepNote() {
-    stepNote.open = true;
-    stepNote.querySelector('summary').focus({ preventScroll: true });
-  }
-
-  stepNoteLink.addEventListener('click', openStepNote);
-  if (location.hash === '#dbs-i-will-note') openStepNote();
-
-  modes.forEach(button => button.addEventListener('click', () => {
-    const mode = button.dataset.mode;
-    if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-    showMode(mode);
-  }));
-  firstMeeting.addEventListener('change', updateMeeting);
 
   // Accept accents, ordinary hyphens and either chapter/verse separator in search.
   function normalize(value) {
@@ -110,14 +117,12 @@
   });
   dialog.addEventListener('close', () => choose.focus());
 
-  controls.hidden = false;
   choose.hidden = false;
-  updateMeeting();
-  showMode(location.hash ? 'guide' : 'facilitate');
 })();
 
 (() => {
   const recap = document.querySelector('.dbs-recap');
+  if (!recap) return;
   const entries = recap.querySelector('.dbs-entries');
   const template = recap.querySelector('template');
   const add = recap.querySelector('.dbs-add');

@@ -19,7 +19,7 @@
    {
     "type": "dbs",
     "nav_label": "Potek srečanja",
-    "passages_title": "Svetopisemski odlomki",
+    "passages_title": "Svetopisemski sklopi",
     "stages": [
      {
       "title": "Pogled nazaj",
@@ -93,7 +93,7 @@
       "notes": [
        {
         "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. ODZIV je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili SMART: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen.",
+        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. **ODZIV** je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili **SMART**: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen.",
         "id": "dbs-i-will-note"
        },
        {
@@ -332,7 +332,7 @@
    {
     "type": "dbs",
     "nav_label": "Meeting flow",
-    "passages_title": "Bible passages",
+    "passages_title": "Scripture Sets",
     "stages": [
      {
       "title": "Looking Back",
@@ -406,7 +406,7 @@
       "notes": [
        {
         "prompt": "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. SPECK can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use SMART language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound.",
+        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. **SPECK** can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use **SMART** language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound.",
         "id": "dbs-i-will-note"
        },
        {

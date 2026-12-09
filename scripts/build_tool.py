@@ -8,7 +8,7 @@ so it can later be matched to a Google Sheet row. A tool may have only "sl" or o
 import sys, json, re, html, pathlib, subprocess
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
-from resource_cards import TOOLS_BY_SLUG, tool_cards
+from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -224,6 +224,53 @@ def b_topics(b, k):
                       f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
     response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>' if b.get("response") else ""
     return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
+def source_scripture_set(tool_id, set_id, lang):
+    source = json.loads((ROOT / "content/tools" / f"{tool_id}.json").read_text(encoding="utf-8"))
+    return next(block for block in source[lang]["blocks"]
+                if block["type"] == "groups" and block.get("id") == set_id)
+
+
+def meeting_passages(source, lang):
+    if section_id := source.get("section"):
+        tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
+        section = next(group for block in tool[lang]["blocks"] if block["type"] == "handbook"
+                       for group in block["sections"] if group["id"] == section_id)
+        themes = []
+        for entry in section["content"]:
+            if isinstance(entry, dict) and "heading" in entry:
+                themes.append(dict(h=entry["heading"], items=[]))
+            elif isinstance(entry, dict) and "items" in entry:
+                for entry_text in entry["items"]:
+                    topic, reference = entry_text.split(": ", 1)
+                    themes[-1]["items"].append(dict(t=topic, ref=reference))
+        return [dict(h=section["title"], themes=themes)]
+    scripture_set = source_scripture_set(source["tool"], source["id"], lang)
+    items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
+             for group in scripture_set["groups"] for item in group["items"]]
+    return [dict(h=scripture_set["heading_html"], items=items)]
+
+
+def meeting_stages_with_shared_notes(stages, source_tool, lang):
+    tool = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
+    source_stages = next(block["stages"] for block in tool[lang]["blocks"] if block["type"] == "dbs")
+    shared = {}
+    for stage in source_stages:
+        for note in stage.get("notes", []):
+            entry = dict(note)
+            if anchor := entry.pop("anchor_prompt", None):
+                entry["prompt"] = stage["prompts"][anchor - 1]
+            shared[entry["prompt"]] = entry
+    result = []
+    for stage in stages:
+        local = {note["prompt"]: note for note in stage.get("notes", [])}
+        notes = [
+            {**shared.get(prompt, {}), **local.get(prompt, {})}
+            for prompt in stage["prompts"] if prompt in shared or prompt in local
+        ]
+        result.append({**stage, "notes": notes})
+    return result
+
+
 def scripture_group_rows(items, key):
     rows = "".join('<li><em style="font-style:normal" data-key="%s.%d">%s</em><span>%s</span></li>'
                    % (key, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(items, 1))
@@ -238,8 +285,14 @@ def group_cards(b, k):
             gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
                       + scripture_practice_rows(g, key, columns) + '</div>')
             continue
-        gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
-                  + scripture_group_rows(g["items"], f"{k}.{gi}") + '</div>')
+        key = f"{k}.{gi}"
+        if themes := g.get("themes"):
+            rows = "".join(f'<h4 data-key="{key}.{i}-h">{KZ}{esc(theme["h"])}</h4>'
+                           + scripture_group_rows(theme["items"], f"{key}.{i}")
+                           for i, theme in enumerate(themes, 1))
+        else:
+            rows = scripture_group_rows(g["items"], key)
+        gs.append(f'<div class="group"><h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>{rows}</div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
@@ -533,6 +586,43 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
+def handbook_content(entries, key):
+    parts = []
+    for index, entry in enumerate(entries, 1):
+        item_key = f"{key}.{index}"
+        if isinstance(entry, str):
+            parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
+        elif "heading" in entry:
+            subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
+            parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
+        elif "links" in entry:
+            links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
+            parts.append(f'<ul>{links}</ul>')
+        else:
+            tag = "ol" if "steps" in entry else "ul"
+            items = entry["steps"] if tag == "ol" else entry["items"]
+            parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+    return parts
+
+
+def meeting_note_extras(note, key, lang, page_url):
+    parts = handbook_content([{"items": note["items"]}], f"{key}-bullets") if note.get("items") else []
+    if guide := note.get("handbook_guide"):
+        source = json.loads((ROOT / "content/tools" / f'{guide["tool"]}.json').read_text(encoding="utf-8"))
+        entries = next(group["content"] for block in source[lang]["blocks"] if block["type"] == "handbook"
+                       for group in block["sections"] if group["id"] == guide["section"])
+        start = next(i for i, entry in enumerate(entries) if isinstance(entry, dict) and entry.get("id") == guide["id"])
+        end = next((i for i in range(start + 1, len(entries))
+                    if isinstance(entries[i], dict) and "heading" in entries[i]), len(entries))
+        self_link = re.compile(r"\[([^\[\]\n]+)\]\(" + re.escape(page_url) + r"\)")
+        guide_entries = [self_link.sub(r"\1", entry) if isinstance(entry, str) else entry
+                         for entry in entries[start + 1:end]]
+        guide_body = "".join(handbook_content(guide_entries, f"{key}-guide"))
+        parts.append(f'<details class="dbs-note-guide"><summary class="dbs-toggle">'
+                     f'{esc(entries[start]["heading"])}{DISCLOSURE_ICON}</summary>{guide_body}</details>')
+    return "".join(parts)
+
+
 def b_handbook(b, k, lang):
     groups = b["sections"]
     content = []
@@ -547,9 +637,7 @@ def b_handbook(b, k, lang):
         key = f"{k}.{group_index}"
         parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
         if source_tool := group.get("source_tool"):
-            source = json.loads((ROOT / "content/tools" / f"{source_tool}.json").read_text(encoding="utf-8"))
-            scripture_set = next(block for block in source[lang]["blocks"]
-                                 if block["type"] == "groups" and block.get("id") == group["id"])
+            scripture_set = source_scripture_set(source_tool, group["id"], lang)
             if scripture_set.get("lead"):
                 parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
             parts.append(group_cards(scripture_set, f"{key}-set"))
@@ -559,20 +647,7 @@ def b_handbook(b, k, lang):
                             for passage in block["passages"] if passage.get("id") == group["id"])
             rows = scripture_group_rows(passages["items"], f"{key}-set")
             parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
-        for index, entry in enumerate(group.get("content", []), 1):
-            item_key = f"{key}.{index}"
-            if isinstance(entry, str):
-                parts.append(f'<p data-key="{item_key}">{rich(entry)}</p>')
-            elif "heading" in entry:
-                subanchor = f' id="{esc(entry["id"])}" tabindex="-1"' if entry.get("id") else ""
-                parts.append(f'<h3{subanchor} data-key="{item_key}">{esc(entry["heading"])}</h3>')
-            elif "links" in entry:
-                links = "".join(f'<li>{overview_links([link])}</li>' for link in entry["links"])
-                parts.append(f'<ul>{links}</ul>')
-            else:
-                tag = "ol" if "steps" in entry else "ul"
-                items = entry["steps"] if tag == "ol" else entry["items"]
-                parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+        parts.extend(handbook_content(group.get("content", []), key))
         classes = "handbook-section"
         if b.get("banded"):
             classes += " handbook-band"
@@ -707,28 +782,44 @@ def build(tool, lang):
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
-    lead_dbs = tool["id"] == "odkrivanje-svetega-pisma"
-    if lead_dbs:
+    has_meeting_modes = tool["id"] == "odkrivanje-svetega-pisma" or bool(c.get("facilitation_label"))
+    if "bookmark_pdf" in tool:
         bookmark_url = pdf_url({"pdf": tool["bookmark_pdf"]}, lang)
         download_button += (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download>'
                             f'{ICON_DL}{esc(DBS_UI[lang]["bookmark"])}</a>\n')
-        body = render_dbs_lead(c["blocks"][0], "b1", lang, rich, b_list, group_cards,
-                               dbs_process_open(lang, "b1"))
+    topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
+    renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
+                 "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
+    meeting_guide_divider = False
+    if has_meeting_modes:
+        meeting, *guide_blocks = c["blocks"]
+        if source := meeting.get("passages_from"):
+            meeting = {**meeting, "passages": meeting_passages(source, lang)}
+        if note_source := meeting.get("notes_from"):
+            meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
+        if meeting.get("passages"):
+            meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
+        guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
+        body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
+                               dbs_process_open(lang, "b1"),
+                               intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
+                               note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
+                               guide_divider=meeting_guide_divider,
+                               stage_icons=tool.get("stage_icons"),
+                               extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
-        topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
-        renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
-                     "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
-    page_class = ' class="dbs-resource"' if lead_dbs else ""
+    page_class = ' class="dbs-resource"' if has_meeting_modes else ""
     print_controls = f"""      <div class="ctas">
 {download_button}        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
       </div>
       <p class="meta">{meta}</p>
 """
     hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
-    if lead_dbs:
-        hero_content = f'      {render_dbs_modes(lang)}\n{hero_content}'
+    if has_meeting_modes:
+        first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
+        hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'
     if tool.get("app_url"):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
                         f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
@@ -748,7 +839,7 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
-    has_divider = lead_dbs or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
+    has_divider = meeting_guide_divider or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """
