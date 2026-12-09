@@ -1,15 +1,16 @@
 .hymnal-index{background:var(--paper);border-radius:var(--r)}
-.hymnal-index summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;cursor:pointer;list-style:none;font:600 16px/1.4 var(--display)}
-.hymnal-index summary::-webkit-details-marker{display:none}
+.hymnal-browse{align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 20px;border:0;border-radius:var(--r);background:none;color:var(--navy);text-align:start;cursor:pointer;font:600 16px/1.4 var(--display)}
+.hymnal-browse:not([hidden]){display:flex}
 .hymnal-index .pm{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;color:var(--mid)}
 .hymnal-index .pm svg{width:11px;height:11px}
-.hymnal-index[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory)}
-.hymnal-index summary:hover .pm{color:var(--orange)}
-.hymnal-index[open] summary:hover .pm{color:var(--ivory);background:var(--blue)}
-.hymnal-search{margin:0 20px 14px}
+.hymnal-browse[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory)}
+.hymnal-browse:hover .pm{color:var(--orange)}
+.hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}
+.hymnal-search{padding:0 20px 14px}
 .hymnal-search input{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:inherit}
 .hymnal-search p:not(:empty){margin-top:8px;color:var(--ink-soft)}
-.hymnal-index ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
+.hymnal-index ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
+.hymnal-index ul:not([hidden]){display:grid}
 .hymnal-index li{border-top:1px solid var(--rule);padding-top:6px}
 .hymnal-index a{display:grid;grid-template-columns:2.1ch minmax(0,1fr);gap:.45em;padding-block:5px;text-decoration:none}
 .hymnal-index a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}

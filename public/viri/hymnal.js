@@ -1,5 +1,7 @@
 (() => {
   const index = document.querySelector('#song-index');
+  const browse = index.querySelector('.hymnal-browse');
+  const list = index.querySelector('#hymnal-song-list');
   const search = index.querySelector('.hymnal-search');
   const input = search.querySelector('input');
   const status = search.querySelector('[role="status"]');
@@ -9,7 +11,7 @@
       .replace(/(?<=\d),(?=\d)|[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   }
 
-  const songs = [...index.querySelectorAll('li')].map(row => ({
+  const songs = [...list.children].map(row => ({
     row,
     versions: [...row.querySelectorAll('a')].map(link => ({
       number: normalize(link.querySelector('.hymnal-number').textContent),
@@ -26,7 +28,18 @@
     status.textContent = songs.every(({ row }) => row.hidden) ? status.dataset.empty : '';
   }
 
-  search.hidden = false;
-  input.addEventListener('input', filterSongs);
+  function setListOpen(open) {
+    browse.setAttribute('aria-expanded', String(open));
+    list.hidden = !open;
+  }
+
+  browse.addEventListener('click', () => setListOpen(list.hidden));
+  input.addEventListener('input', () => {
+    filterSongs();
+    setListOpen(true);
+  });
   filterSongs();
+  setListOpen(Boolean(normalize(input.value)));
+  browse.hidden = false;
+  search.hidden = false;
 })();

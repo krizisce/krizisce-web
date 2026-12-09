@@ -711,11 +711,13 @@ def b_hymnal(b, k, tool, lang):
         sections.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}-sl {anchor}-en">'
                         f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div></div></section>')
     search_label = esc(b["search_label"])
-    index = (f'<div class="wrap"><details class="hymnal-index" id="song-index">'
-             f'<summary>{esc(b["nav_label"])}{DISCLOSURE_ICON}</summary>'
-             f'<div class="hymnal-search" hidden><input type="search" aria-label="{search_label}" placeholder="{search_label}">'
+    index = (f'<div class="wrap"><div class="hymnal-index" id="song-index">'
+             f'<button type="button" class="hymnal-browse" aria-expanded="true" aria-controls="hymnal-song-list" hidden>'
+             f'{esc(b["nav_label"])}{DISCLOSURE_ICON}</button>'
+             f'<div class="hymnal-search" hidden><input type="search" aria-label="{search_label}" '
+             f'placeholder="{search_label}" aria-controls="hymnal-song-list">'
              f'<p role="status" data-empty="{esc(b["search_empty"])}"></p></div>'
-             f'<ul role="list">{"".join(links)}</ul></details>'
+             f'<ul id="hymnal-song-list" role="list">{"".join(links)}</ul></div>'
              '<div class="kz-break hymnal-divider" aria-hidden="true"></div></div>')
     return "\n".join([index, *sections, '<script src="/viri/hymnal.js" defer></script>'])
 
