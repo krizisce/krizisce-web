@@ -4,6 +4,10 @@
   "sl": "pesmarica",
   "en": "hymnal"
  },
+ "pdf": {
+  "sl": "/viri/pdf/Pesmarica.pdf",
+  "en": "/viri/pdf/Pesmarica.pdf"
+ },
  "sl": {
   "title_plain": "Pesmarica",
   "title_html": "Pesmarica",
@@ -15,11 +19,14 @@
    {
     "type": "hymnal",
     "nav_label": "Prebrskaj pesmi",
+    "search_label": "Iščite po naslovu ali številki",
+    "search_empty": "Ni zadetkov.",
     "recording_label": "Poslušaj na YouTubu",
     "songs": [
      {
       "id": "how-deep-the-fathers-love-for-us",
       "title": "Kako naš Oče ljubi nas",
+      "number": 1,
       "credit": "Izvajalec: Selah",
       "recording": "https://www.youtube.com/watch?v=f3Qso_IOWIU",
       "stanzas": [
@@ -69,6 +76,8 @@
      {
       "id": "good-good-father",
       "title": "Dober, dober si Oče",
+      "number": 3,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Chris Tomlin",
       "recording": "https://www.youtube.com/watch?v=deofej2CtIs",
       "stanzas": [
@@ -122,6 +131,8 @@
      {
       "id": "man-of-sorrows",
       "title": "Mož trpljenja",
+      "number": 5,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Hillsong Worship",
       "stanzas": [
        [
@@ -169,6 +180,8 @@
      {
       "id": "jesus-paid-it-all",
       "title": "Jezus plačal je",
+      "number": 7,
+      "chorus_stanzas": [2],
       "credit": "Izvajalci: Passion / Kristian Stanfill",
       "recording": "https://www.youtube.com/watch?v=f10kCMfLojo",
       "stanzas": [
@@ -209,6 +222,7 @@
      {
       "id": "in-christ-alone",
       "title": "Le v Kristusu",
+      "number": 9,
       "credit": "Izvajalci: Keith & Kristyn Getty",
       "stanzas": [
        [
@@ -265,6 +279,8 @@
      {
       "id": "cornerstone",
       "title": "Kristus, temelj",
+      "number": 11,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Hillsong Worship",
       "recording": "https://www.youtube.com/watch?v=diRZm_kWhVs",
       "stanzas": [
@@ -305,6 +321,8 @@
      {
       "id": "yet-not-i-but-through-christ-in-me",
       "title": "Kristus v meni to storil je",
+      "number": 13,
+      "refrain_lines": {"1": [9], "2": [9], "3": [9], "5": [5]},
       "credit": "Izvajalec: CityAlight",
       "recording": "https://www.youtube.com/watch?v=yq5z1uv-tis",
       "stanzas": [
@@ -360,6 +378,8 @@
      {
       "id": "lead-me-to-the-cross",
       "title": "Vodi h križu me",
+      "number": 15,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Hillsong United",
       "stanzas": [
        [
@@ -408,6 +428,8 @@
      {
       "id": "jesus-at-the-center",
       "title": "Jezus v središču",
+      "number": 17,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Israel & New Breed",
       "stanzas": [
        [
@@ -451,6 +473,8 @@
      {
       "id": "the-heart-of-worship",
       "title": "Vračam se v srce slavljenja",
+      "number": 19,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Matt Redman",
       "stanzas": [
        [
@@ -501,6 +525,8 @@
      {
       "id": "open-the-eyes-of-my-heart",
       "title": "Odpri mi oči srca, moj Bog",
+      "number": 21,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Paul Baloche",
       "recording": "https://www.youtube.com/watch?v=__ZdHZtf1JA",
       "stanzas": [
@@ -536,6 +562,8 @@
      {
       "id": "your-word",
       "title": "Božja beseda",
+      "number": 23,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Parachute Band",
       "recording": "https://www.youtube.com/watch?v=B0-tdyzHnZU",
       "stanzas": [
@@ -579,6 +607,8 @@
      {
       "id": "here-i-am-to-worship",
       "title": "Tu sem, da slavim te",
+      "number": 25,
+      "chorus_stanzas": [3, 4],
       "credit": "Izvajalec: Tim Hughes",
       "stanzas": [
        [
@@ -623,6 +653,8 @@
      {
       "id": "build-my-life",
       "title": "Na ljubezni bom gradil",
+      "number": 27,
+      "chorus_stanzas": [3],
       "credit": "Izvajalci: Pat Barrett / Housefires",
       "stanzas": [
        [
@@ -672,6 +704,7 @@
      {
       "id": "be-thou-my-vision",
       "title": "Videnje moje",
+      "number": 29,
       "credit": "Izvajalec: Robin Mark (traditional hymn)",
       "stanzas": [
        [
@@ -703,6 +736,8 @@
      {
       "id": "worthy-of-it-all",
       "title": "Ti vreden vsega si",
+      "number": 31,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: David Brymer",
       "stanzas": [
        [
@@ -738,6 +773,8 @@
      {
       "id": "10-000-reasons-bless-the-lord",
       "title": "Več tisoč razlogov",
+      "number": 33,
+      "chorus_stanzas": [1],
       "credit": "Izvajalec: Matt Redman",
       "recording": "https://www.youtube.com/watch?v=DONsFTir5rE",
       "stanzas": [
@@ -773,6 +810,8 @@
      {
       "id": "how-great-is-our-god",
       "title": "Velik je Bog",
+      "number": 35,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Chris Tomlin",
       "stanzas": [
        [
@@ -818,6 +857,8 @@
      {
       "id": "great-are-you-lord",
       "title": "Velik si, Bog",
+      "number": 37,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: All Sons & Daughters",
       "stanzas": [
        [
@@ -854,6 +895,8 @@
      {
       "id": "what-a-beautiful-name",
       "title": "Čudovito ime imaš",
+      "number": 39,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Hillsong Worship",
       "recording": "https://www.youtube.com/watch?v=76DUIRozoFM",
       "stanzas": [
@@ -921,6 +964,8 @@
      {
       "id": "holy-forever",
       "title": "Svet si na veke",
+      "number": 41,
+      "chorus_stanzas": [3, 5, 7, 8],
       "credit": "Izvajalec: Chris Tomlin",
       "recording": "https://www.youtube.com/watch?v=ACz8nv0-wII",
       "stanzas": [
@@ -980,6 +1025,8 @@
      {
       "id": "revelation-song",
       "title": "Pesem Razodetja",
+      "number": 43,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Phillips, Craig & Dean",
       "recording": "https://www.youtube.com/watch?v=G6VMlJFMM0Q",
       "stanzas": [
@@ -1021,6 +1068,8 @@
      {
       "id": "i-know-a-name",
       "title": "Vem za ime",
+      "number": 45,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Elevation Worship",
       "stanzas": [
        [
@@ -1076,6 +1125,8 @@
      {
       "id": "hosanna",
       "title": "Hozana",
+      "number": 47,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Hillsong United",
       "recording": "https://www.youtube.com/watch?v=cg5MEtZSZqk",
       "stanzas": [
@@ -1122,6 +1173,8 @@
      {
       "id": "the-lords-prayer",
       "title": "Oče naš",
+      "number": 49,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Matt Maher",
       "recording": "https://www.youtube.com/watch?v=yM--UAXeHnc",
       "stanzas": [
@@ -1173,6 +1226,8 @@
      {
       "id": "heal-our-nation",
       "title": "Ozdravi naš narod",
+      "number": 51,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Sue Rinaldi (Heartbeat)",
       "recording": "https://www.youtube.com/watch?v=2SzPHGpk0cc",
       "stanzas": [
@@ -1202,6 +1257,8 @@
      {
       "id": "god-of-this-city",
       "title": "Bog tega mesta",
+      "number": 53,
+      "chorus_stanzas": [4],
       "credit": "Izvajalci: Bluetree / Chris Tomlin",
       "stanzas": [
        [
@@ -1252,6 +1309,8 @@
      {
       "id": "build-your-kingdom-here",
       "title": "Bog, zavladaj tu",
+      "number": 55,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Rend Collective",
       "stanzas": [
        [
@@ -1303,6 +1362,8 @@
      {
       "id": "hear-the-call-of-the-kingdom",
       "title": "Čujmo klic kraljestva",
+      "number": 57,
+      "chorus_stanzas": [3],
       "credit": "Izvajalec: Stuart Townend",
       "recording": "https://www.youtube.com/watch?v=FJ5OlAgcGx8",
       "stanzas": [
@@ -1347,6 +1408,8 @@
      {
       "id": "the-cause-of-christ",
       "title": "Le za Kristusa",
+      "number": 59,
+      "chorus_stanzas": [2],
       "credit": "Izvajalec: Kari Jobe",
       "stanzas": [
        [
@@ -1389,6 +1452,8 @@
      {
       "id": "the-blessing",
       "title": "Blagoslov",
+      "number": 61,
+      "refrain_lines": {"1": [6, 7], "5": [4, 5]},
       "credit": "Izvajalec: Elevation Worship",
       "recording": "https://www.youtube.com/watch?v=MojjDooQDcc",
       "stanzas": [
@@ -1445,11 +1510,14 @@
    {
     "type": "hymnal",
     "nav_label": "Browse songs",
+    "search_label": "Search by title or number",
+    "search_empty": "No matching songs.",
     "recording_label": "Listen on YouTube",
     "songs": [
      {
       "id": "how-deep-the-fathers-love-for-us",
       "title": "How Deep the Father's Love for Us",
+      "number": 2,
       "credit": "Artist: Selah",
       "recording": "https://www.youtube.com/watch?v=f3Qso_IOWIU",
       "stanzas": [
@@ -1499,6 +1567,8 @@
      {
       "id": "good-good-father",
       "title": "Good Good Father",
+      "number": 4,
+      "chorus_stanzas": [2],
       "credit": "Artist: Chris Tomlin",
       "recording": "https://www.youtube.com/watch?v=deofej2CtIs",
       "stanzas": [
@@ -1552,6 +1622,8 @@
      {
       "id": "man-of-sorrows",
       "title": "Man of Sorrows",
+      "number": 6,
+      "chorus_stanzas": [3],
       "credit": "Artist: Hillsong Worship",
       "stanzas": [
        [
@@ -1599,6 +1671,8 @@
      {
       "id": "jesus-paid-it-all",
       "title": "Jesus Paid It All",
+      "number": 8,
+      "chorus_stanzas": [2],
       "credit": "Artists: Passion / Kristian Stanfill",
       "recording": "https://www.youtube.com/watch?v=f10kCMfLojo",
       "stanzas": [
@@ -1639,6 +1713,7 @@
      {
       "id": "in-christ-alone",
       "title": "In Christ Alone",
+      "number": 10,
       "credit": "Artists: Keith & Kristyn Getty",
       "stanzas": [
        [
@@ -1695,6 +1770,8 @@
      {
       "id": "cornerstone",
       "title": "Cornerstone",
+      "number": 12,
+      "chorus_stanzas": [3],
       "credit": "Artist: Hillsong Worship",
       "recording": "https://www.youtube.com/watch?v=diRZm_kWhVs",
       "stanzas": [
@@ -1735,6 +1812,8 @@
      {
       "id": "yet-not-i-but-through-christ-in-me",
       "title": "Yet Not I but Through Christ in Me",
+      "number": 14,
+      "refrain_lines": {"1": [9], "2": [9], "3": [9], "5": [5]},
       "credit": "Artist: CityAlight",
       "recording": "https://www.youtube.com/watch?v=yq5z1uv-tis",
       "stanzas": [
@@ -1790,6 +1869,8 @@
      {
       "id": "lead-me-to-the-cross",
       "title": "Lead Me to the Cross",
+      "number": 16,
+      "chorus_stanzas": [3],
       "credit": "Artist: Hillsong United",
       "stanzas": [
        [
@@ -1838,6 +1919,8 @@
      {
       "id": "jesus-at-the-center",
       "title": "Jesus at the Center",
+      "number": 18,
+      "chorus_stanzas": [2],
       "credit": "Artist: Israel & New Breed",
       "stanzas": [
        [
@@ -1881,6 +1964,8 @@
      {
       "id": "the-heart-of-worship",
       "title": "The Heart of Worship",
+      "number": 20,
+      "chorus_stanzas": [3],
       "credit": "Artist: Matt Redman",
       "stanzas": [
        [
@@ -1931,6 +2016,8 @@
      {
       "id": "open-the-eyes-of-my-heart",
       "title": "Open the Eyes of My Heart",
+      "number": 22,
+      "chorus_stanzas": [2],
       "credit": "Artist: Paul Baloche",
       "recording": "https://www.youtube.com/watch?v=__ZdHZtf1JA",
       "stanzas": [
@@ -1966,6 +2053,8 @@
      {
       "id": "your-word",
       "title": "Your Word",
+      "number": 24,
+      "chorus_stanzas": [3],
       "credit": "Artist: Parachute Band",
       "recording": "https://www.youtube.com/watch?v=B0-tdyzHnZU",
       "stanzas": [
@@ -2009,6 +2098,8 @@
      {
       "id": "here-i-am-to-worship",
       "title": "Here I Am to Worship",
+      "number": 26,
+      "chorus_stanzas": [3, 4],
       "credit": "Artist: Tim Hughes",
       "stanzas": [
        [
@@ -2053,6 +2144,8 @@
      {
       "id": "build-my-life",
       "title": "Build My Life",
+      "number": 28,
+      "chorus_stanzas": [3],
       "credit": "Artists: Pat Barrett / Housefires",
       "stanzas": [
        [
@@ -2102,6 +2195,7 @@
      {
       "id": "be-thou-my-vision",
       "title": "Be Thou My Vision",
+      "number": 30,
       "credit": "Artist: Robin Mark (traditional hymn)",
       "stanzas": [
        [
@@ -2133,6 +2227,8 @@
      {
       "id": "worthy-of-it-all",
       "title": "Worthy of It All",
+      "number": 32,
+      "chorus_stanzas": [2],
       "credit": "Artist: David Brymer",
       "stanzas": [
        [
@@ -2168,6 +2264,8 @@
      {
       "id": "10-000-reasons-bless-the-lord",
       "title": "10,000 Reasons (Bless the Lord)",
+      "number": 34,
+      "chorus_stanzas": [1],
       "credit": "Artist: Matt Redman",
       "recording": "https://www.youtube.com/watch?v=DONsFTir5rE",
       "stanzas": [
@@ -2203,6 +2301,8 @@
      {
       "id": "how-great-is-our-god",
       "title": "How Great Is Our God",
+      "number": 36,
+      "chorus_stanzas": [3],
       "credit": "Artist: Chris Tomlin",
       "stanzas": [
        [
@@ -2248,6 +2348,8 @@
      {
       "id": "great-are-you-lord",
       "title": "Great Are You Lord",
+      "number": 38,
+      "chorus_stanzas": [2],
       "credit": "Artist: All Sons & Daughters",
       "stanzas": [
        [
@@ -2284,6 +2386,8 @@
      {
       "id": "what-a-beautiful-name",
       "title": "What a Beautiful Name",
+      "number": 40,
+      "chorus_stanzas": [2],
       "credit": "Artist: Hillsong Worship",
       "recording": "https://www.youtube.com/watch?v=76DUIRozoFM",
       "stanzas": [
@@ -2351,6 +2455,8 @@
      {
       "id": "holy-forever",
       "title": "Holy Forever",
+      "number": 42,
+      "chorus_stanzas": [3, 5, 7, 8],
       "credit": "Artist: Chris Tomlin",
       "recording": "https://www.youtube.com/watch?v=ACz8nv0-wII",
       "stanzas": [
@@ -2410,6 +2516,8 @@
      {
       "id": "revelation-song",
       "title": "Revelation Song",
+      "number": 44,
+      "chorus_stanzas": [2],
       "credit": "Artist: Phillips, Craig & Dean",
       "recording": "https://www.youtube.com/watch?v=G6VMlJFMM0Q",
       "stanzas": [
@@ -2451,6 +2559,8 @@
      {
       "id": "i-know-a-name",
       "title": "I Know a Name",
+      "number": 46,
+      "chorus_stanzas": [2],
       "credit": "Artist: Elevation Worship",
       "stanzas": [
        [
@@ -2506,6 +2616,8 @@
      {
       "id": "hosanna",
       "title": "Hosanna",
+      "number": 48,
+      "chorus_stanzas": [3],
       "credit": "Artist: Hillsong United",
       "recording": "https://www.youtube.com/watch?v=cg5MEtZSZqk",
       "stanzas": [
@@ -2552,6 +2664,8 @@
      {
       "id": "the-lords-prayer",
       "title": "The Lord's Prayer",
+      "number": 50,
+      "chorus_stanzas": [2],
       "credit": "Artist: Matt Maher",
       "recording": "https://www.youtube.com/watch?v=yM--UAXeHnc",
       "stanzas": [
@@ -2603,6 +2717,8 @@
      {
       "id": "heal-our-nation",
       "title": "Heal Our Nation",
+      "number": 52,
+      "chorus_stanzas": [2],
       "credit": "Artist: Sue Rinaldi (Heartbeat)",
       "recording": "https://www.youtube.com/watch?v=2SzPHGpk0cc",
       "stanzas": [
@@ -2632,6 +2748,8 @@
      {
       "id": "god-of-this-city",
       "title": "God of This City",
+      "number": 54,
+      "chorus_stanzas": [4],
       "credit": "Artists: Bluetree / Chris Tomlin",
       "stanzas": [
        [
@@ -2682,6 +2800,8 @@
      {
       "id": "build-your-kingdom-here",
       "title": "Build Your Kingdom Here",
+      "number": 56,
+      "chorus_stanzas": [3],
       "credit": "Artist: Rend Collective",
       "stanzas": [
        [
@@ -2733,6 +2853,8 @@
      {
       "id": "hear-the-call-of-the-kingdom",
       "title": "Hear the Call of the Kingdom",
+      "number": 58,
+      "chorus_stanzas": [3],
       "credit": "Artist: Stuart Townend",
       "recording": "https://www.youtube.com/watch?v=FJ5OlAgcGx8",
       "stanzas": [
@@ -2777,6 +2899,8 @@
      {
       "id": "the-cause-of-christ",
       "title": "The Cause of Christ",
+      "number": 60,
+      "chorus_stanzas": [2],
       "credit": "Artist: Kari Jobe",
       "stanzas": [
        [
@@ -2819,6 +2943,8 @@
      {
       "id": "the-blessing",
       "title": "The Blessing",
+      "number": 62,
+      "refrain_lines": {"1": [6, 7], "5": [4, 5]},
       "credit": "Artist: Elevation Worship",
       "recording": "https://www.youtube.com/watch?v=MojjDooQDcc",
       "stanzas": [
