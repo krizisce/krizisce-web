@@ -3,16 +3,21 @@ const search = document.querySelector('#challenge-search');
 const status = document.querySelector('#finder-status');
 const clear = document.querySelector('#clear-search');
 const empty = document.querySelector('#finder-empty');
-const starter = document.querySelector('#getting-started');
+const topics = [...document.querySelectorAll('.finder-topics a')];
+const starter = document.querySelector('#starter-link');
 const pluralRules = new Intl.PluralRules(document.documentElement.lang);
 const groups = [...document.querySelectorAll('.challenge-group')].map(section => ({
   section,
   cards: [...section.querySelectorAll('.challenge')].map(details => ({
     details,
-    text: normalize(`${section.querySelector('.head').textContent} ${details.textContent} ${details.dataset.search}`),
+    summary: details.querySelector('summary'),
+    text: normalize([section.querySelector('.head'), details.querySelector('summary'),
+      details.querySelector('.challenge-guidance p'), details.querySelector('.challenge-resources')].map(element => element.textContent)
+      .concat(details.dataset.search).join(' ')),
   })),
 }));
 const cards = groups.flatMap(group => group.cards);
+let activeTopic = '';
 
 function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -24,56 +29,87 @@ function filterChallenges() {
   for (const { section, cards } of groups) {
     let matches = 0;
     for (const { details, text } of cards) {
-      const match = words.every(word => text.includes(word));
+      const match = (!activeTopic || activeTopic === section.id) && words.every(word => text.includes(word));
       details.hidden = !match;
       matches += Number(match);
     }
     section.hidden = matches === 0;
     count += matches;
   }
+  for (const topic of topics) {
+    if (topic.dataset.topic === activeTopic) topic.setAttribute('aria-current', 'true');
+    else topic.removeAttribute('aria-current');
+  }
   clear.hidden = !search.value;
   empty.hidden = count !== 0;
   const countLabel = status.getAttribute(`data-count-${pluralRules.select(count)}`) || status.dataset.countOther;
-  status.textContent = words.length ? (count ? countLabel.replace('{count}', count) : status.dataset.empty) : '';
+  status.textContent = !count ? status.dataset.empty : words.length || activeTopic
+    ? countLabel.replace('{count}', count) : '';
 }
 
-function resetSearch() {
-  search.value = '';
-  filterChallenges();
+function openChallenge(card, focus = false) {
+  if (card.details.hidden) {
+    search.value = '';
+    activeTopic = card.details.closest('.challenge-group').id;
+    filterChallenges();
+  }
+  card.details.open = true;
+  if (focus) card.summary.focus({ preventScroll: true });
+  card.details.scrollIntoView();
+}
+
+function showHashTarget() {
+  const id = location.hash.slice(1);
+  const card = cards.find(({ details }) => details.id === id);
+  if (card) openChallenge(card);
+  else if (groups.some(({ section }) => section.id === id)) {
+    const section = document.getElementById(id);
+    if (section.hidden) {
+      activeTopic = id;
+      search.value = '';
+      filterChallenges();
+      section.scrollIntoView();
+    }
+  }
 }
 
 searchPanel.hidden = false;
 search.addEventListener('input', filterChallenges);
 clear.addEventListener('click', () => {
-  resetSearch();
+  search.value = '';
+  filterChallenges();
   search.focus();
 });
-empty.querySelector('a').addEventListener('click', resetSearch);
-for (const topic of document.querySelectorAll('.overview-nav a')) {
-  topic.addEventListener('click', resetSearch);
-}
-
-function showStarter() {
-  if (starter.hidden) resetSearch();
-  starter.open = true;
-}
-
-document.querySelector('#starter-link').addEventListener('click', showStarter);
-if (location.hash === '#getting-started') showStarter();
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#getting-started') showStarter();
+empty.querySelector('a').addEventListener('click', event => {
+  event.preventDefault();
+  search.value = '';
+  activeTopic = '';
+  filterChallenges();
+  search.focus();
 });
-
-for (const { details } of cards) {
-  details.querySelector('.challenge-back').addEventListener('click', event => {
+for (const topic of topics) {
+  topic.hidden = false;
+  topic.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    details.open = false;
-    details.querySelector('summary').focus();
+    activeTopic = topic.dataset.topic;
+    filterChallenges();
   });
 }
 
+starter.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== starter.hash) history.pushState(null, '', starter.hash);
+  openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)), true);
+});
+window.addEventListener('hashchange', showHashTarget);
+filterChallenges();
+showHashTarget();
+
 let printState;
 window.addEventListener('beforeprint', () => {
+  if (printState) return;
   printState = cards.map(({ details }) => details.open);
   for (const { section } of groups) section.hidden = false;
   for (const { details } of cards) {
@@ -83,7 +119,9 @@ window.addEventListener('beforeprint', () => {
 });
 window.addEventListener('afterprint', () => {
   if (!printState) return;
-  for (const [index, { details }] of cards.entries()) details.open = printState[index];
+  for (const [index, { details }] of cards.entries()) {
+    details.open = printState[index];
+  }
   printState = undefined;
   filterChallenges();
 });
