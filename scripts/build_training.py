@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("ITGM", "myfriends")
-TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label", "data-replay-label"}
+TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label", "data-replay-label", "data-hide-label"}
 LINKS = {
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
