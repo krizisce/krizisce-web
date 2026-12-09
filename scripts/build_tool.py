@@ -583,7 +583,7 @@ def b_pathway_overview(b, k):
     return content
 
 
-def b_challenges(b, k):
+def b_challenges(b, k, lang):
     finder = b.get("finder")
     if finder:
         counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
@@ -618,36 +618,41 @@ def b_challenges(b, k):
         cards = []
         for j, item in enumerate(group["items"], 1):
             item_key = f"{key}-{j}"
-            resources = "".join(
-                f'<a class="challenge-resource" href="{esc(resource["href"])}" data-key="{item_key}-resource-{n}">'
-                f'<b>{esc(resource.get("label", resource["title"]))}</b><span>{esc(resource["desc"])}</span>'
-                f'{ICON_ARROW if finder else ""}</a>' for n, resource in enumerate(item["resources"], 1))
             prompt = f'<summary data-key="{item_key}-prompt">{esc(item["prompt"])}</summary>'
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
-            preview_title = f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
             if finder:
                 item_id = esc(item.get("id", item_key))
+                resources = [
+                    TOOLS_BY_SLUG[resource] if isinstance(resource, str) else {
+                        f"url_{lang}": resource["href"],
+                        f"title_{lang}": resource.get("label", resource["title"]),
+                        f"card_{lang}": resource["desc"],
+                    }
+                    for resource in item["resources"]
+                ]
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
-                    f'<div class="challenge-preview"><div class="challenge-next">{preview_title}'
-                    f'<p data-key="{item_key}-action">{esc(item["action"])}</p></div>'
-                    f'<details class="challenge-guidance"><summary>{esc(finder["guidance"])}</summary>{guidance}</details>'
-                    f'<div class="challenge-resources">{resources}</div>'
-                    f'<div class="challenge-actions"><a class="tlink challenge-back" href="#challenge-finder">'
-                    f'{esc(finder["back"])}</a><button type="button" class="tlink challenge-copy" hidden>'
-                    f'{esc(finder["copy"])}</button></div>'
-                    f'<input class="challenge-link" aria-label="{esc(finder["link"])}" readonly hidden>'
-                    f'<p class="challenge-copy-status" role="status" data-copied="{esc(finder["copied"])}"></p>'
+                    f'<div class="challenge-preview"><div class="challenge-next">'
+                    f'<h3 data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</h3>'
+                    f'<p data-key="{item_key}-action">{rich(item["action"])}</p></div>'
+                    f'<div class="challenge-guidance">{guidance}</div>'
+                    f'<div class="challenge-resources">{tool_cards(resources, lang)}</div>'
                     '</div></details>')
             else:
+                resources = "".join(
+                    f'<a class="challenge-resource" href="{esc(resource["href"])}" data-key="{item_key}-resource-{n}">'
+                    f'<b>{esc(resource.get("label", resource["title"]))}</b><span>{esc(resource["desc"])}</span></a>'
+                    for n, resource in enumerate(item["resources"], 1))
+                preview_title = f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
                 cards.append(f'<details name="{k}-challenges" class="challenge">{prompt}'
                              f'<div class="challenge-preview">{preview_title}{guidance}{resources}</div></details>')
-        heading = head(dict(heading_html=esc(group["title"])), key)
+        section_body = head(dict(heading_html=esc(group["title"])), key) + "".join(cards)
         if finder:
-            heading = (f'<div class="head"><p>{KZ}{esc(group["title"])}</p>'
-                       f'<h2>{esc(group["topic"])}</h2></div>')
-        content += (f'<section class="challenge-group" id="{esc(group["id"])}"><div class="wrap">'
-                    f'{heading}{"".join(cards)}</div></section>')
+            section_body = (f'<div class="challenge-group-card"><div class="head"><p>{esc(group["title"])}</p>'
+                            f'<h2>{esc(group["topic"])}</h2></div>'
+                            f'<div class="challenge-list">{"".join(cards)}</div></div>')
+        content += (f'<section class="challenge-group" id="{esc(group["id"])}">'
+                    f'<div class="wrap">{section_body}</div></section>')
     script = "challenge-finder.js" if finder else "challenges.js"
     if finder:
         content += "</div>"
@@ -802,7 +807,7 @@ def b_hymnal(b, k, tool, lang):
     return "\n".join([index, *sections, '<script src="/viri/hymnal.js" defer></script>'])
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form, handbook=b_handbook)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, reflection_form=b_reflection_form, handbook=b_handbook)
 
 def myfriends_training_section(lang):
     copy = MYFRIENDS_TRAINING[lang]
@@ -914,6 +919,7 @@ def build(tool, lang):
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
+                 "challenges": lambda b, k: b_challenges(b, k, lang),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
     meeting_guide_divider = False
     if has_meeting_modes:

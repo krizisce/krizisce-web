@@ -10,7 +10,6 @@ const groups = [...document.querySelectorAll('.challenge-group')].map(section =>
   section,
   cards: [...section.querySelectorAll('.challenge')].map(details => ({
     details,
-    guidance: details.querySelector('.challenge-guidance'),
     summary: details.querySelector('summary'),
     text: normalize([section.querySelector('.head'), details.querySelector('summary'),
       details.querySelector('.challenge-guidance p'), details.querySelector('.challenge-resources')].map(element => element.textContent)
@@ -108,49 +107,20 @@ window.addEventListener('hashchange', showHashTarget);
 filterChallenges();
 showHashTarget();
 
-for (const { details } of cards) {
-  const back = details.querySelector('.challenge-back');
-  back.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const active = topics.find(topic => topic.dataset.topic === activeTopic);
-    active.focus();
-  });
-  const copy = details.querySelector('.challenge-copy');
-  const field = details.querySelector('.challenge-link');
-  const feedback = details.querySelector('.challenge-copy-status');
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    const url = new URL(location.href);
-    url.hash = details.id;
-    try {
-      await navigator.clipboard.writeText(url.href);
-      feedback.textContent = feedback.dataset.copied;
-      field.hidden = true;
-    } catch {
-      field.value = url.href;
-      field.hidden = false;
-      field.focus();
-      field.select();
-    }
-  });
-}
-
 let printState;
 window.addEventListener('beforeprint', () => {
   if (printState) return;
-  printState = cards.map(({ details, guidance }) => [details.open, guidance.open]);
+  printState = cards.map(({ details }) => details.open);
   for (const { section } of groups) section.hidden = false;
-  for (const { details, guidance } of cards) {
+  for (const { details } of cards) {
     details.hidden = false;
     details.open = true;
-    guidance.open = true;
   }
 });
 window.addEventListener('afterprint', () => {
   if (!printState) return;
-  for (const [index, { details, guidance }] of cards.entries()) {
-    [details.open, guidance.open] = printState[index];
+  for (const [index, { details }] of cards.entries()) {
+    details.open = printState[index];
   }
   printState = undefined;
   filterChallenges();
