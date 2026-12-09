@@ -1,4 +1,5 @@
 .scripture-sets .group :is(li,.scripture-row){gap:6px 14px}
+.scripture-sets .group>:is(ul,ol):first-child>li:first-child{border-top:0}
 .scripture-sets .group li span{white-space:normal;text-align:end;overflow-wrap:anywhere}
 .scripture-sets .scripture-numbered{margin:0;padding-inline-start:2.4em}
 .scripture-sets .scripture-numbered>li{display:list-item}

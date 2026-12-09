@@ -401,7 +401,8 @@
       ]
      }
     ],
-    "scripture_cards": true
+    "scripture_cards": true,
+    "banded": true
    }
   ]
  },
@@ -802,7 +803,8 @@
       ]
      }
     ],
-    "scripture_cards": true
+    "scripture_cards": true,
+    "banded": true
    }
   ]
  }
