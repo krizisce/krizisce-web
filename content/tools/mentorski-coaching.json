@@ -93,19 +93,18 @@
       ]
      }
     ],
-    "notes_intro": "Opombe za moderatorja so namenjene temu, da coach pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da učenec, ki dela učence, odide s spodbudo in z jasnostjo."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "Opombe za moderatorja so namenjene temu, da coach pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da učenec, ki dela učence, odide s spodbudo in z jasnostjo. Za prikaz opombe kliknite znak plus ob vprašanju.",
+    "guide_intro": [
      "Mentorski coaching pomaga voditeljem in učencem, ki delajo učence, rasti v zvestobi, duhovnem zdravju, spretnostih in množenju, ko se pridružujejo Jezusu v njegovem poslanstvu. Je preprost ritem coachinga, ki ga uporabljamo na celi Poti delanja učencev, da ljudem pomagamo opaziti, kaj Bog dela, se soočiti z resničnimi izzivi in narediti naslednji zvesti korak.",
      "Odkrivanje Svetega pisma in mentorski coaching imata različna namena. Voditelji naj še naprej sodelujejo pri Odkrivanju Svetega pisma s svojimi duhovnimi družinami in skupinami, kjer se vsi zbirajo ob Božji besedi, ubogajo, kar jim govori, in to delijo z drugimi. Mentorski coaching ustvarja drugačen prostor, v katerem se voditelji lahko bolj neposredno osredotočijo na lastno rast, ovire, odnose, spretnosti in odgovornosti. Ker se coaching ukvarja s tem, kar se dejansko dogaja, namesto da bi sledil vnaprej določeni lekciji, lahko pospeši učenje, poslušnost in zdravo množenje.",
      "Mentorski coaching običajno nudi nekdo, ki je že pridobil izkušnje v naslednjem delu poti in lahko drugi osebi pomaga rasti v tej smeri. Diakoni v regionalnih ekipah nudijo coaching voditeljem lokalnih ekip. Voditelji lokalnih ekip ga nudijo duhovnim staršem, vodičem odkrivanja, učencem, ki delajo učence, in drugim novim voditeljem. Coachu ni treba imeti vseh odgovorov ali prevzeti odgovornosti osebe, ki jo podpira. Posluša, postavlja dobra vprašanja, po potrebi deli izkušnje, skupaj vadi spretnosti in uporablja POUK, da osebi pomaga rasti v samostojnem prevzemanju odgovornosti in spretnostih.",
      "Cilj ni nadzor ali upravljanje, temveč spodbuda, odgovornost, molitev, praktična podpora in razvoj. Dober coaching pomaga voditeljem, da ostajajo zdravi, prepoznajo, kdaj potrebujejo počitek, podporo ali prilagoditev, se učijo iz sadov in neuspehov, premagujejo ovire ter napredujejo v zvestobi in množenju.",
      "Coach naj se pripravi vnaprej in po potrebi vodi preproste zapiske, da skozi čas spremlja napredek, ovire, molitvene potrebe in naslednje korake. Zapiski naj mu pomagajo dobro služiti osebi, ne pa ustvarjati pritiska ali jo po nepotrebnem nadzirati."
-    ]
+    ],
+    "record_responses": false
    }
-  ]
+  ],
+  "facilitation_label": "Moderiraj mentorski coaching"
  },
  "en": {
   "title_plain": "Mentor Coaching",
@@ -192,18 +191,22 @@
       ]
      }
     ],
-    "notes_intro": "Facilitator notes are meant to help the coach lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to help the Disciple-Maker leave with encouragement and clarity."
-   },
-   {
-    "type": "text",
-    "paragraphs": [
+    "notes_intro": "Facilitator notes are meant to help the coach lead the conversation with clarity, care, and focus. They do not need to be read aloud or followed rigidly. Use them to help the Disciple-Maker leave with encouragement and clarity. Select the plus beside a question to open its note.",
+    "guide_intro": [
      "Mentor Coaching helps Disciple-Makers and leaders grow in faithfulness, spiritual health, skill, and multiplication as they join Jesus in His mission. It is a simple coaching rhythm used throughout the Disciple-Making Pathway to help people notice what God is doing, work through real challenges, and take their next faithful step.",
      "Discovery Bible Study and Mentor Coaching serve different purposes. Leaders should continue participating in DBS with their Spiritual Families and groups, where everyone gathers around God's Word, obeys what He says, and shares with others. Mentor Coaching creates a different kind of space where leaders can focus more directly on their own growth, obstacles, relationships, skills, and responsibilities. By addressing what is actually happening rather than following a set lesson, coaching can accelerate learning, obedience, and healthy multiplication.",
      "Mentor Coaching is normally offered by someone who has already gained experience in the next part of the pathway and can help another person grow toward it. Deacons serving on Regional Teams coach Local Team Leaders. Local Team Leaders coach Spiritual Parents, Discovery Guides, Disciple-Makers, and other emerging leaders. The coach does not need to have every answer or take responsibility away from the person being coached. The coach listens, asks good questions, shares experience when helpful, practices skills together, and uses MAWL to help the person grow in ownership and skill.",
      "The goal is not control or management, but encouragement, accountability, prayer, practical support, and development. Good coaching helps leaders remain healthy, recognize when rest, support, or adjustment is needed, learn from both fruit and failure, overcome obstacles, and keep moving toward greater faithfulness and multiplication.",
      "The coach should prepare beforehand and, when appropriate, take simple notes to track progress, obstacles, prayer needs, and next steps over time. These notes should be used to serve the person well, not to create pressure or monitor the person unnecessarily."
-    ]
+    ],
+    "record_responses": false
    }
-  ]
- }
+  ],
+  "facilitation_label": "Facilitate Mentor Coaching"
+ },
+ "stage_icons": [
+  "/assets/coaching-stages.svg#connect",
+  "/assets/coaching-stages.svg#coach",
+  "/assets/coaching-stages.svg#commission"
+ ]
 }
