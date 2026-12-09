@@ -59,11 +59,12 @@ section{padding-block:clamp(48px,6vw,88px)}
 .hero .lead{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule);font-size:18.5px;max-width:34em;color:var(--ink-soft)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .facts{background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
-.facts h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ochre);margin-bottom:6px;font-family:var(--sans)}
+.hero .facts h2.label{color:var(--ochre);margin-bottom:6px}
+.facts h2 .kz-s{color:inherit}
 .facts dl{margin:0}
-.facts .row{display:grid;grid-template-columns:7.2em 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid rgba(249,243,231,.16)}
+.facts .row{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid rgba(249,243,231,.16)}
 .facts .row:last-child{border-bottom:0;padding-bottom:0}
-.facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky);padding-top:2px}
+.facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
 .facts dd{margin:0;font:600 18px/1.35 var(--display);letter-spacing:-.015em}
 .facts dd small{display:block;font:400 15px/1.45 var(--sans);letter-spacing:0;color:rgba(249,243,231,.78);margin-top:2px}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
@@ -157,6 +158,7 @@ main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06
 .signup{background:var(--paper)}
 .signup .cols{align-items:start}
 .signup .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
+.signup .language-note{margin-top:10px;color:var(--ink-soft);font-size:16.5px;max-width:36em}
 .signup .next{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--ivory);color:var(--ink-soft);font-size:16.5px}
 .signup .next b{color:var(--navy);font-family:var(--display);font-weight:600}
 .signup .more{margin-top:18px;color:var(--ink-soft);font-size:16.5px}
@@ -242,10 +244,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <a class="btn ghost" href="#en-teden">See what a week looks like</a>
         </div>
       </div>
-      <aside class="facts" aria-label="Details">
-        <h2>Details</h2>
+      <aside class="facts" aria-labelledby="itgm-details">
+        <h2 class="label" id="itgm-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Details</h2>
         <dl>
-          <div class="row"><dt>Starts</dt><dd>Monday, February 8, 2027</dd></div>
+          <div class="row"><dt>Start date</dt><dd>Monday, February 8, 2027</dd></div>
           <div class="row"><dt>Time</dt><dd>Mondays, 8:15–9:30 p.m. Slovenia time<small>on Zoom</small></dd></div>
           <div class="row"><dt>Length</dt><dd>9 weeks</dd></div>
           <div class="row"><dt>Preparation</dt><dd>5 reflections per week<small>30–45 minutes per reflection</small></dd></div>
@@ -357,12 +359,13 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Register</span>
         <h2>Join us</h2>
         <p class="intro">Starts Monday, February 8, 2027, at 8:15 p.m. Slovenia time on Zoom.</p>
+        <p class="language-note">The weekly Zoom sessions will be led in Slovene. We can provide workbook materials in English.</p>
         <p class="next"><b>What happens next?</b> After you register, we’ll send payment details (€20) and ask for the address where we should mail your printed workbook.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20questions">Questions about joining? Email us</a></p>
       </div>
       <div class="formbox">
-        <iframe data-tally-src="https://tally.so/embed/9NQolY?alignLeft=1&amp;transparentBackground=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="480" title="ITGM registration form in Slovene" hidden></iframe>
-        <p class="form-link">The registration form is in Slovene. If it doesn’t appear, <a href="https://tally.so/r/9NQolY">open it directly.</a></p>
+        <iframe data-tally-src="https://tally.so/embed/7XW0gP?alignLeft=1&amp;transparentBackground=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="480" title="ITGM registration form" hidden></iframe>
+        <p class="form-link">If the form doesn’t appear, <a href="https://tally.so/r/7XW0gP">open it directly.</a></p>
       </div>
     </div>
   </section>

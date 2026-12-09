@@ -17,6 +17,8 @@ TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label
 LINKS = {
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
+    "https://tally.so/r/9NQolY": "https://tally.so/r/7XW0gP",
+    "https://tally.so/embed/9NQolY": "https://tally.so/embed/7XW0gP",
     "https://biblija.net/biblija.cgi?id0=14&l=sl&m=Lk+15":
         "https://www.biblegateway.com/passage/?search=Luke+15%3A1-32&version=ESV",
     "mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja": "mailto:info@krizisce.com?subject=ITGM%20questions",
@@ -77,6 +79,9 @@ class Translation(HTMLParser):
                     if attrs.get("data-mail"):
                         subject, body = self.copy["mail"][attrs["data-mail"]]
                         updated = f"mailto:info@krizisce.com?subject={quote(subject)}&body={quote(body)}"
+                if name == "data-tally-src":
+                    url, separator, query = decoded.partition("?")
+                    updated = LINKS.get(url, url) + separator + query
                 if tag == "html" and name == "lang":
                     updated = "en"
                 if tag == "meta" and attrs.get("property") == "og:locale" and name == "content":

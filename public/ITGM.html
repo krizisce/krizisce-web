@@ -58,11 +58,12 @@ section{padding-block:clamp(48px,6vw,88px)}
 .hero .lead{margin-top:24px;padding-top:22px;border-top:1px solid var(--rule);font-size:18.5px;max-width:34em;color:var(--ink-soft)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .facts{background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
-.facts h2{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ochre);margin-bottom:6px;font-family:var(--sans)}
+.hero .facts h2.label{color:var(--ochre);margin-bottom:6px}
+.facts h2 .kz-s{color:inherit}
 .facts dl{margin:0}
-.facts .row{display:grid;grid-template-columns:7.2em 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid rgba(249,243,231,.16)}
+.facts .row{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid rgba(249,243,231,.16)}
 .facts .row:last-child{border-bottom:0;padding-bottom:0}
-.facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky);padding-top:2px}
+.facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
 .facts dd{margin:0;font:600 18px/1.35 var(--display);letter-spacing:-.015em}
 .facts dd small{display:block;font:400 15px/1.45 var(--sans);letter-spacing:0;color:rgba(249,243,231,.78);margin-top:2px}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
@@ -156,6 +157,7 @@ main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06
 .signup{background:var(--paper)}
 .signup .cols{align-items:start}
 .signup .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
+.signup .language-note{margin-top:10px;color:var(--ink-soft);font-size:16.5px;max-width:36em}
 .signup .next{margin-top:22px;padding:18px 22px;border-radius:var(--r);background:var(--ivory);color:var(--ink-soft);font-size:16.5px}
 .signup .next b{color:var(--navy);font-family:var(--display);font-weight:600}
 .signup .more{margin-top:18px;color:var(--ink-soft);font-size:16.5px}
@@ -232,7 +234,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>ITGM</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>ITGM – Invitation to God’s Movement</span>
         <h1>Povabilo v <em>Božje gibanje</em></h1>
         <p class="q">Kako bi izgledalo vaše mesto, če bi v njem vse več ljudi sledilo Jezusu?</p>
         <p class="lead">V devetih tednih boste z drugimi raziskovali, kaj Bog že dela v vašem kraju, in vsak teden naredili konkreten korak, da se mu pri tem pridružite.</p>
@@ -241,10 +243,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <a class="btn ghost" href="#en-teden">Poglejte, kako poteka en teden</a>
         </div>
       </div>
-      <aside class="facts" aria-label="Podrobnosti">
-        <h2>Podrobnosti</h2>
+      <aside class="facts" aria-labelledby="itgm-details">
+        <h2 class="label" id="itgm-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Podrobnosti</h2>
         <dl>
-          <div class="row"><dt>Začetek</dt><dd>ponedeljek, 8. februar 2027</dd></div>
+          <div class="row"><dt>Datum začetka</dt><dd>ponedeljek, 8. februar 2027</dd></div>
           <div class="row"><dt>Čas</dt><dd>vsak ponedeljek, 20.15–21.30<small>prek Zooma</small></dd></div>
           <div class="row"><dt>Trajanje</dt><dd>9 tednov</dd></div>
           <div class="row"><dt>Priprava</dt><dd>5 razmišljanj na teden<small>30–45 minut za vsako razmišljanje</small></dd></div>
@@ -356,6 +358,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prijava</span>
         <h2>Pridružite se nam</h2>
         <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 prek Zooma.</p>
+        <p class="language-note">Tedenska srečanja prek Zooma bodo potekala v slovenščini. Gradivo za delovni zvezek vam lahko zagotovimo v angleščini.</p>
         <p class="next"><b>Kaj sledi?</b> Po prijavi vam bomo poslali podatke za plačilo (20 €) in vas prosili za naslov, kamor vam pošljemo tiskan delovni zvezek.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanje o udeležbi? Pišite nam</a></p>
       </div>
