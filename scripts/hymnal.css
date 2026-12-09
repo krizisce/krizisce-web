@@ -23,7 +23,7 @@
 .hymnal-translation{padding:clamp(16px,2.5vw,30px);border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
 .hymnal-verses{margin-inline-start:calc(var(--song-number-width) + var(--song-title-gap))}
 .hymnal-stanza{margin-top:16px;white-space:pre-line}
-.hymnal-stanza strong{font-family:var(--display);font-weight:800}
+.hymnal-stanza strong{font-weight:700}
 .hymnal-credit,.hymnal-recording{margin-top:24px}
 .hymnal-credit{color:var(--ink-soft);font-size:15px}
 .hymnal-recording .btn{min-height:44px;padding:10px 16px;border:1px solid var(--navy);background:var(--ivory);color:var(--navy);line-height:1.3}
