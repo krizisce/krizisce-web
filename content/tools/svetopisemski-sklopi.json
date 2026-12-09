@@ -1,5 +1,6 @@
 {
  "id": "svetopisemski-sklopi",
+ "related_divider": true,
  "slug": {
   "sl": "svetopisemski-sklopi",
   "en": "scripture-sets"
@@ -404,7 +405,8 @@
      }
     ],
     "scripture_cards": true,
-    "banded": true
+    "banded": true,
+    "nav_divider": true
    }
   ]
  },
@@ -808,7 +810,8 @@
      }
     ],
     "scripture_cards": true,
-    "banded": true
+    "banded": true,
+    "nav_divider": true
    }
   ]
  }
