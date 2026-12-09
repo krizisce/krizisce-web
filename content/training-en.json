@@ -55,13 +55,13 @@
       "Kaj bi morali spremeniti?": "What might need to change?",
       "Poglejte vseh devet tednov": "Explore all nine weeks",
       "Najprej bomo odkrivali, kako bi lahko izgledalo naše mesto, če bi v njem vse več ljudi sledilo Jezusu. Nato bomo naredili konkretne korake: molili, gradili odnose, iskali ljudi, ki jih Bog že pripravlja, delali učence, oblikovali nove skupnosti vere in ustanavljali nove ekipe. Ko krog obhodimo, ga začnemo znova, z novimi ljudmi in novimi ekipami.": "We’ll start by imagining what our city could look like if more people followed Jesus. Then we’ll take practical steps: pray, build relationships, find people God is preparing, make disciples, cultivate new faith communities, and launch new teams. Then we begin again with new people and new teams.",
-      "Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.": "Picture how the Kingdom comes to this place and these people.",
-      "Naša pot skozi devet tednov: Zamislimo si drugače. Zbirajmo se, Molimo, Povežimo se, Poiščimo, Delajmo učence. V sredini: Ponovimo.": "The nine-week journey: Reimagine. Gather, Pray, Engage, Find, and Make Disciples. At the center: Do It Again.",
+      "Predstavljajmo si, kako Božje kraljestvo prihaja v ta kraj in med te ljudi.": "Picture how the Kingdom comes to this place and people.",
+      "Naša pot skozi devet tednov: Zamislimo si drugače. Zbirajmo se, Molimo, Povežimo se, Poiščimo, Delajmo učence. V sredini: Ponovimo.": "The nine-week journey: Re-imagine how the Kingdom comes to this place and people. Gather, Pray, Engage, Find, and Disciple. At the center: Do It Again.",
       "Zbirajmo se. Negujmo nove skupnosti vere.": "Gather. Cultivate new faith communities.",
-      "Molimo. Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.": "Pray. Talk to God and listen for His guidance.",
+      "Molimo. Pogovarjajmo se z Bogom in prisluhnimo njegovemu vodstvu.": "Pray. Talk to God and listen for His instructions.",
       "Povežimo se. Približajmo se ranjenim in izgubljenim.": "Engage. Move toward the broken and lost.",
       "Poiščimo. Poiščimo ljudi, ki jih je Bog pripravil.": "Find. Find the people God has prepared.",
-      "Delajmo učence. Delajmo učence, ki delajo učence.": "Make disciples. Make disciples who make disciples.",
+      "Delajmo učence. Delajmo učence, ki delajo učence.": "Disciple. Make disciples that make disciples.",
       "Ponovimo. Ustanovimo nove ekipe.": "Do it again. Launch new teams.",
       "Ustavite animacijo": "Stop animation",
       "Ponovite animacijo": "Replay animation",
@@ -120,44 +120,6 @@
       "Imate vprašanja? Pišite nam": "Questions? Email us",
       "Vsebina programa Invitation to God’s Movement:": "Invitation to God’s Movement material:",
       "Zasebnost": "Privacy"
-    },
-    "diagram": {
-      "heading": "Reimagine",
-      "vision": [
-        "Picture how the Kingdom comes",
-        "to this place and these people"
-      ],
-      "steps": [
-        [
-          "Gather",
-          "Cultivate new",
-          "faith communities"
-        ],
-        [
-          "Pray",
-          "Talk to God and",
-          "listen for His guidance"
-        ],
-        [
-          "Engage",
-          "Move toward the",
-          "broken and lost"
-        ],
-        [
-          "Find",
-          "Find the people",
-          "God has prepared"
-        ],
-        [
-          "Make Disciples",
-          "Make disciples",
-          "who make disciples"
-        ],
-        [
-          "Do It Again",
-          "Launch new teams"
-        ]
-      ]
     }
   },
   "myfriends": {

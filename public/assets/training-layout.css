@@ -7,9 +7,6 @@
 .training-page:not(.itgm-training) .hero h1 em{font-weight:inherit}
 .training-page .hero .label{color:var(--navy)}
 .restoring-language :is(main,footer){visibility:hidden}
-.itgm-diagram-heading,.itgm-diagram-label{fill:var(--navy);font:700 49px var(--display);text-anchor:middle}
-.n4 .itgm-diagram-label{font-size:41px}
-.itgm-diagram-subtitle{fill:var(--navy);font:500 35px var(--sans);text-anchor:middle}
 @media(max-width:540px){
   .top .wrap{gap:10px}
   .training-actions{gap:6px}
