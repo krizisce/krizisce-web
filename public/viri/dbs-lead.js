@@ -5,10 +5,8 @@
   const firstMeeting = controls.querySelector('input');
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
-  const passage = page.querySelector('.dbs-passage');
-  const choose = passage.querySelector('button');
-  const reference = passage.querySelector('strong');
-  const passageLabel = passage.querySelector('span');
+  const choose = page.querySelector('.dbs-choose');
+  const reference = page.querySelector('.dbs-reference');
   const dialog = page.querySelector('.dbs-dialog');
   const sets = [...dialog.querySelectorAll('[data-set]')];
   const results = dialog.querySelector('.dbs-results');
@@ -94,8 +92,6 @@
   function selectPassage(value) {
     selected = value;
     reference.textContent = selected;
-    passageLabel.textContent = selected ? passageLabel.dataset.selected : passageLabel.dataset.optional;
-    choose.textContent = selected ? choose.dataset.change : choose.dataset.choose;
     dialog.close();
   }
 
@@ -115,7 +111,7 @@
   dialog.addEventListener('close', () => choose.focus());
 
   controls.hidden = false;
-  passage.hidden = false;
+  choose.hidden = false;
   updateMeeting();
   showMode(location.hash ? 'guide' : 'facilitate');
 })();

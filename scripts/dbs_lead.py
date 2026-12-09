@@ -4,13 +4,11 @@ from resource_cards import DISCLOSURE_ICON
 
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
-               choose="Choose a passage", change="Change", optional="Passage · optional",
-               selected="Selected passage", search="Search by topic or Scripture reference",
+               choose="Choose a passage", search="Search by topic or Scripture reference",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", close="Close", clear="Remove selection", bookmark="Download bookmark PDF"),
     "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
-               choose="Izberi odlomek", change="Zamenjaj", optional="Odlomek · po želji",
-               selected="Izbrani odlomek", search="Išči po temi ali svetopisemskem sklicu",
+               choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
                empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
                use="Uporabi odlomek", close="Zapri", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
 }
@@ -88,17 +86,19 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
                            f'<summary class="dbs-toggle" aria-label="{esc(b["notes_title"])}: {esc(prompt)}">'
                            f'{DISCLOSURE_ICON}</summary>'
                            f'<p data-key="{stage_id}-note-{number}">{rich(note["text"])}</p></details>')
-            prompts.append(f'<li{returning}><p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>{details}</li>')
-        picker = (f'<div class="dbs-passage" hidden><div><span class="dbs-passage-label" '
-                  f'data-optional="{u["optional"]}" data-selected="{u["selected"]}">{u["optional"]}</span>'
-                  f'<strong class="dbs-reference" aria-live="polite"></strong></div>'
-                  f'<button type="button" class="dbs-choose" data-choose="{u["choose"]}" '
-                  f'data-change="{u["change"]}">{u["choose"]}</button></div>') if i == 2 else ''
+            question = f'<p data-key="{stage_id}-prompt-{j}">{rich(prompt)}</p>'
+            if i == 2 and j == 1:
+                prompts.append(f'<li class="dbs-prompt-with-picker"><div>{question}'
+                               '<strong class="dbs-reference" aria-live="polite"></strong></div>'
+                               f'<button type="button" class="dbs-choose" aria-haspopup="dialog" hidden>'
+                               f'{u["choose"]}</button>{details}</li>')
+            else:
+                prompts.append(f'<li{returning}>{question}{details}</li>')
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
                    f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
                    f'data-key="{stage_id}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
-                   f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
+                   f'<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
     tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
     collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
