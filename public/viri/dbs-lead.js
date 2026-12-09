@@ -3,14 +3,9 @@
   const controls = page.querySelector('.dbs-controls');
   const modes = [...controls.querySelectorAll('[data-mode]')];
   const firstMeeting = controls.querySelector('input');
-  const stages = [...page.querySelectorAll('.dbs-stage')];
-  const dock = page.querySelector('.dbs-dock');
-  const stageLinks = [...dock.querySelectorAll('a')];
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
-  const nextButtons = page.querySelectorAll('.dbs-next');
   const passage = page.querySelector('.dbs-passage');
-  const responseTools = page.querySelector('.dbs-response-tools');
   const choose = passage.querySelector('button');
   const reference = passage.querySelector('strong');
   const passageLabel = passage.querySelector('span');
@@ -32,37 +27,16 @@
   const stepNote = page.querySelector('#dbs-i-will-note');
   const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
 
-  const linkedStage = stages.findIndex(stage => '#' + stage.id === location.hash);
-  let current = Math.max(0, linkedStage);
-  let mode = location.hash ? 'guide' : 'lead';
   let selected = '';
   let set = '0';
 
-  function updateView() {
-    const leading = mode === 'lead';
-    page.classList.toggle('dbs-leading', leading);
+  function showMode(mode) {
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
-    guideContent.forEach(element => { element.hidden = leading; });
-    firstMeeting.closest('label').hidden = !leading;
-    returning.forEach(item => { item.hidden = leading && firstMeeting.checked; });
-    stages.forEach((stage, index) => { stage.hidden = leading && index !== current; });
-    stageLinks.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
-    });
-    nextButtons.forEach(button => { button.hidden = !leading; });
-    dock.hidden = !leading;
-    passage.hidden = !leading;
-    responseTools.hidden = !leading;
+    guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
   }
 
-  function showStage(id) {
-    current = stages.findIndex(stage => stage.id === id);
-    updateView();
-    const heading = stages[current].querySelector('h2');
-    heading.focus({ preventScroll: true });
-    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'auto';
-    stages[current].scrollIntoView({ block: 'start', behavior });
+  function updateMeeting() {
+    returning.forEach(item => { item.hidden = firstMeeting.checked; });
   }
 
   function openStepNote() {
@@ -74,16 +48,11 @@
   if (location.hash === '#dbs-i-will-note') openStepNote();
 
   modes.forEach(button => button.addEventListener('click', () => {
-    mode = button.dataset.mode;
-    if (mode === 'lead' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-    updateView();
+    const mode = button.dataset.mode;
+    if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    showMode(mode);
   }));
-  firstMeeting.addEventListener('change', updateView);
-  stageLinks.forEach(link => link.addEventListener('click', event => {
-    event.preventDefault();
-    showStage(link.hash.slice(1));
-  }));
-  nextButtons.forEach(button => button.addEventListener('click', () => showStage(button.dataset.next)));
+  firstMeeting.addEventListener('change', updateMeeting);
 
   // Accept accents, ordinary hyphens and either chapter/verse separator in search.
   function normalize(value) {
@@ -146,7 +115,9 @@
   dialog.addEventListener('close', () => choose.focus());
 
   controls.hidden = false;
-  updateView();
+  passage.hidden = false;
+  updateMeeting();
+  showMode(location.hash ? 'guide' : 'facilitate');
 })();
 
 (() => {
@@ -226,4 +197,5 @@
 
   addEntry();
   share.hidden = typeof navigator.share !== 'function';
+  recap.closest('.dbs-response-tools').hidden = false;
 })();

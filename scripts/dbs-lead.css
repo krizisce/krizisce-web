@@ -7,7 +7,7 @@
 .dbs-resource .btn.dbs-bookmark{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--mid)}
 .dbs-resource .btn.dbs-bookmark:hover{background:var(--paper)}
 .dbs-modes,.dbs-sets{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--paper)}
-.dbs-resource button:not(.btn),.dbs-dock a{min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
+.dbs-resource button:not(.btn){min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
 .dbs-modes button,.dbs-sets button{padding:8px 14px;border:0;border-radius:12px;background:none}
 .dbs-resource button[aria-pressed=true]{background:var(--navy);color:var(--ivory)}
 .dbs-first{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-inline:4px;font-size:.95rem;cursor:pointer}
@@ -32,13 +32,6 @@
 .dbs-note summary span{display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--mid);border-radius:50%;font:600 .85rem/1 var(--sans);color:var(--mid)}
 .dbs-note[open] summary span{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
 .dbs-note p{margin-top:9px;padding:12px 14px;background:var(--paper);border-inline-start:3px solid var(--ochre);border-radius:4px 10px 10px 4px;color:var(--ink-soft);font:400 1rem/1.55 var(--sans)}
-.dbs-next{margin-top:14px;justify-content:center;width:100%}
-.dbs-leading main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-.dbs-dock{position:fixed;z-index:5;inset:auto 0 0;background:var(--ivory);border-top:1px solid var(--rule);padding-block:8px calc(8px + env(safe-area-inset-bottom))}
-.dbs-dock .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.dbs-dock a{display:grid;place-items:center;padding:6px 4px;text-align:center;text-decoration:none;border:1px solid transparent;border-radius:12px;font-size:clamp(.81rem,3.4vw,.98rem)}
-.dbs-dock a[aria-current=step]{background:var(--navy);color:var(--ivory)}
-.dbs-dock a:hover:not([aria-current]){border-color:var(--rule)}
 .dbs-passage{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;padding:12px 16px;background:var(--paper)}
 .dbs-passage-label{display:block;color:var(--ink-soft);font-size:.875rem}
 .dbs-reference{display:block;overflow-wrap:anywhere;font-size:1.18rem;line-height:1.3}
@@ -69,17 +62,15 @@
 .dbs-custom .btn,.dbs-clear{margin-top:12px}
 @media(min-width:640px){
   .dbs-resource .dbs-prompts,.dbs-resource .dbs-card h2,.dbs-passage{padding-inline:24px}
-  .dbs-next{width:auto}
 }
 @media screen and (min-width:881px){
   .dbs-intro p,.dbs-notes-intro p,.dbs-conversation ul{max-width:none}
 }
 @media(prefers-reduced-motion:reduce){html:has(.dbs-resource){scroll-behavior:auto}.dbs-resource .btn{transition:none}}
 @media print{
-  .dbs-resource .dbs-controls,.dbs-resource .dbs-dock,.dbs-resource .dbs-next,.dbs-resource .dbs-passage,.dbs-resource .dbs-note summary{display:none!important}
-  .dbs-resource .dbs-stage[hidden],.dbs-resource .dbs-prompts li[hidden],.dbs-resource .dbs-guide[hidden]{display:revert!important}
+  .dbs-resource .dbs-controls,.dbs-resource .dbs-passage,.dbs-resource .dbs-note summary{display:none!important}
+  .dbs-resource .dbs-prompts li[hidden],.dbs-resource .dbs-guide[hidden]{display:revert!important}
   .dbs-prompts li:has(details)>p{min-height:0;padding:0}
-  .dbs-leading main{padding-bottom:0}
 }
 .dbs-response-tools{position:relative;margin-top:14px}
 .dbs-recap>summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-inline-end:54px;padding:10px 16px;border-radius:12px;background:var(--ochre);color:var(--navy);font-weight:700;cursor:pointer;list-style:none}

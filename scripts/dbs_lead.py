@@ -2,12 +2,12 @@
 from html import escape as esc
 
 UI = {
-    "en": dict(lead="Lead a DBS", guide="Full guide", first="First meeting", next="Next",
+    "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
                choose="Choose a passage", change="Change", optional="Passage · optional",
                selected="Selected passage", search="Search by topic or Scripture reference",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", close="Close", clear="Remove selection", bookmark="Download bookmark PDF"),
-    "sl": dict(lead="Vodi srečanje", guide="Celoten vodnik", first="Prvo srečanje", next="Naprej",
+    "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
                choose="Izberi odlomek", change="Zamenjaj", optional="Odlomek · po želji",
                selected="Izbrani odlomek", search="Išči po temi ali svetopisemskem sklicu",
                empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
@@ -53,7 +53,7 @@ def render_recap(lang):
 def render_modes(lang):
     u = UI[lang]
     return (f'<div class="dbs-controls" hidden>'
-            f'<div class="dbs-modes"><button type="button" data-mode="lead" aria-pressed="false">{u["lead"]}</button>'
+            f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{u["facilitate"]}</button>'
             f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
             f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
 
@@ -61,15 +61,11 @@ def render_modes(lang):
 def render(b, key, lang, rich, render_list, group_cards, process_open):
     u = UI[lang]
     stages = b["stages"]
-    stage_links = "".join(
-        f'<a href="#{key}-stage-{i}">{esc(stage["title"])}</a>'
-        for i, stage in enumerate(stages, 1)
-    )
     out = [f'<section class="dbs-guide dbs-intro"><div class="wrap">'
            f'<h2 data-key="{key}-subtitle">{esc(b["guide_subtitle"])}</h2>'
            f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
            process_open,
-           f'<div class="wrap dbs-guide dbs-notes-intro">'
+           f'<div class="wrap dbs-notes-intro">'
            f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></div>']
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
@@ -95,19 +91,17 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
                   f'<strong class="dbs-reference" aria-live="polite"></strong></div>'
                   f'<button type="button" class="dbs-choose" data-choose="{u["choose"]}" '
                   f'data-change="{u["change"]}">{u["choose"]}</button></div>') if i == 2 else ''
-        onward = (f'<button type="button" class="btn dbs-next" hidden data-next="{key}-stage-{i + 1}">'
-                  f'{u["next"]} · {esc(stages[i]["title"])}</button>') if i < len(stages) else ''
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
-                   f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" tabindex="-1" '
+                   f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
                    f'data-key="{stage_id}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
-                   f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{onward}{recap}</div></section>')
+                   f'{picker}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
     tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))
     collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
-        f'<div class="wrap dbs-guide dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
+        f'<div class="wrap dbs-conversation"><h3 data-key="{key}-tips-h">{esc(b["tips_title"])}</h3>'
         f'<ul>{tips}</ul></div></div>',
         '<div class="dbs-guide">',
         render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
@@ -117,7 +111,6 @@ def render(b, key, lang, rich, render_list, group_cards, process_open):
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
         f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
         '</div></section></div>',
-        f'<nav class="dbs-dock" hidden aria-label="{esc(b["nav_label"])}"><div class="wrap">{stage_links}</div></nav>',
         f'<dialog class="dbs-dialog" aria-labelledby="{key}-picker-title">'
         f'<div class="dbs-dialog-head"><h2 id="{key}-picker-title">{u["choose"]}</h2>'
         f'<form method="dialog"><button autofocus>{u["close"]}</button></form></div>'
