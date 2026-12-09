@@ -93,7 +93,8 @@
       "notes": [
        {
         "prompt": "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. ODZIV je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili SMART: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen."
+        "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. ODZIV je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili SMART: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen.",
+        "id": "dbs-i-will-note"
        },
        {
         "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
@@ -292,25 +293,31 @@
       "id": "genesis-to-jesus"
      }
     ],
-    "tips_title": "Nasveti za pogovor:",
+    "tips_title": "Nasveti za pogovor",
     "tips": [
      "Ostanite pri tem svetopisemskem odlomku.",
      "Dovolite različne poglede, ki izhajajo iz besedila.",
      "Vprašanja prinesite pred Jezusa."
     ],
     "related": {
-     "url": "/viri/dbs-zaznamek",
-     "label": "Odprite zaznamek"
+     "url": "/viri/svetopisemski-sklopi",
+     "label": "Raziščite še druge svetopisemske sklope"
     },
     "notes_title": "Opombe za moderatorja",
-    "passages_intro": "Ti svetopisemski sklopi so dobro izhodišče za novo skupino. S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu. Ko se skupina redno srečuje in želi nadaljevati, lahko odkrivate sklop Od Geneze do Jezusa, da ljudje razumejo širšo zgodbo Svetega pisma in evangelij.",
-    "group_tips_title": "Nasveti za skupine:",
+    "passages_intro": "Ti svetopisemski sklopi so dobro izhodišče za novo skupino. S sklopom **Življenjska načela** pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu. Ko se skupina redno srečuje in želi nadaljevati, lahko odkrivate sklop **Od Geneze do Jezusa**, da ljudje razumejo širšo zgodbo Svetega pisma in evangelij.",
+    "group_tips_title": "Nasveti za skupine",
     "group_tips": [
      "Primerna velikost skupine je 3–5 ljudi.",
      "Za vsako srečanje izberite moderatorja, ki bo skrbel za čas in po potrebi pomagal, da pogovor teče naprej. Vsakemu članu skupine poskusite omogočiti priložnost za moderiranje. Naloga moderatorja ni poučevati, ampak pomagati skupini pri pogovoru in zaupati Svetemu Duhu, da bo skupini pomagal odkriti resnico ter se nanjo odzvati.",
-     "Ostanite pri svetopisemskem odlomku. Izogibajte se sklicevanju na druge odlomke, da bodo lahko ljudje z manj poznavanja Svetega pisma prispevali enako kot tisti z več izkušnjami. Naj odlomek govori sam zase."
+     "Pogovor o osebnem življenju naj ne zavzame več kot tretjine časa srečanja.",
+     "Ostanite pri svetopisemskem odlomku. Izogibajte se sklicevanju na druge odlomke, da bodo lahko ljudje z manj poznavanja Svetega pisma prispevali enako kot tisti z več izkušnjami. Naj odlomek govori sam zase.",
+     "Ustvarite prostor, da vsak deli svoje misli.",
+     "Pred koncem poskrbite, da vsak deli konkreten korak »Jaz bom …«. Želimo biti uresničevalci Besede, ne le poslušalci, da Beseda oblikuje naše življenje. Poslušnost je ključna za rast. Več smernic za jasne in konkretne korake »Jaz bom …« najdete v [opombah pri Pogledu naprej](#dbs-i-will-note).",
+     "Če naletite na težave, molite in prosite Jezusa za pomoč."
     ],
-    "notes_intro": "Naslednje opombe ob posameznih vprašanjih Odkrivanja Svetega pisma pomagajo moderatorju jasno in z zaupanjem opravljati svojo nalogo. Za moderiranje srečanja niso nujne, lahko pa ponudijo koristne smernice, če se skupina zatakne pri vprašanju ali potrebuje pomoč pri nadaljevanju."
+    "notes_intro": "Naslednje opombe ob posameznih vprašanjih Odkrivanja Svetega pisma pomagajo moderatorju jasno in z zaupanjem opravljati svojo nalogo. Za moderiranje srečanja niso nujne, lahko pa ponudijo koristne smernice, če se skupina zatakne pri vprašanju ali potrebuje pomoč pri nadaljevanju.",
+    "guide_subtitle": "Branje, udejanjanje in deljenje Božje besede",
+    "guide_intro": "Odkrivanje Svetega pisma (ang. Discovery Bible Study – DBS) povezuje ključne prakse lajfstajla delanja učencev. Je preprost način, kako skupaj z drugimi odkrivamo Sveto pismo, in ne zahteva teološkega usposabljanja. Ustvarja prostor, da Sveti Duh vodi skupino in ljudem pokaže, kako se v vsakdanjem življenju odzvati na Božjo besedo."
    }
   ]
  },
@@ -399,7 +406,8 @@
       "notes": [
        {
         "prompt": "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. SPECK can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use SMART language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound."
+        "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. SPECK can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use SMART language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound.",
+        "id": "dbs-i-will-note"
        },
        {
         "prompt": "With whom will you share how you experienced God or this passage?",
@@ -598,26 +606,36 @@
       "id": "genesis-to-jesus"
      }
     ],
-    "tips_title": "Conversation Tips:",
+    "tips_title": "Conversation Tips",
     "tips": [
      "Stay within the Bible passage.",
      "Allow different perspectives from the text.",
      "Bring questions to Jesus."
     ],
     "related": {
-     "url": "/viri/en/dbs-bookmark",
-     "label": "Open the bookmark"
+     "url": "/viri/en/scripture-sets",
+     "label": "Browse more Scripture sets"
     },
     "notes_title": "Facilitator's Notes",
-    "passages_intro": "These Scripture sets are good places to begin with a new group. Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order. Once a group is meeting consistently and wants to continue, you can go through Genesis to Jesus together to help people understand the larger story of the Bible and the gospel.",
-    "group_tips_title": "Tips for groups:",
+    "passages_intro": "These Scripture sets are good places to begin with a new group. Use the **Life Principles** set to help people get a taste of Kingdom values. These passages are topical and can be done in any order. Once a group is meeting consistently and wants to continue, you can go through **Genesis to Jesus** together to help people understand the larger story of the Bible and the gospel.",
+    "group_tips_title": "Tips for groups",
     "group_tips": [
      "A good group size is 3–5 people.",
      "Choose a facilitator for each meeting who can manage the time and help move the conversation forward when needed. Try to give each member of the group opportunities to facilitate. The facilitator's role is not to teach, but to guide the discussion and trust the Holy Spirit to help the group discover truth and respond to it.",
-     "Stay within the Bible passage. Avoid referring to other passages so that people with less Bible knowledge can contribute just as fully as those with more experience. Let the passage speak for itself."
+     "Discussions about personal life should not take more than one-third of the meeting time.",
+     "Stay within the Bible passage. Avoid referring to other passages so that people with less Bible knowledge can contribute just as fully as those with more experience. Let the passage speak for itself.",
+     "Make space for everyone to share their thoughts.",
+     "Before ending, make sure everyone shares a practical \"I will\" step. We want to be doers of the Word, not hearers only, so the Word can shape our lives. Obedience is key to growth. For more guidance on clear and specific \"I will\" steps, see the [Looking Forward notes](#dbs-i-will-note).",
+     "If you face difficulties, pray and ask Jesus for help."
     ],
-    "notes_intro": "The following notes on each DBS question are meant to help the facilitator lead with clarity and confidence. These notes are not necessary in order to lead a DBS, but they may offer helpful insight if a group gets stuck on a question or needs help moving through the process."
+    "notes_intro": "The following notes on each DBS question are meant to help the facilitator lead with clarity and confidence. These notes are not necessary in order to lead a DBS, but they may offer helpful insight if a group gets stuck on a question or needs help moving through the process.",
+    "guide_subtitle": "Reading, Applying, and Sharing God's Word",
+    "guide_intro": "The Discovery Bible Study (DBS) brings together key practices of the disciple-making lifestyle. It is a simple way to engage with the Bible with others, and it does not require theological training. DBS creates space for the Holy Spirit to guide the group and show people how to respond to God's Word in everyday life."
    }
   ]
+ },
+ "bookmark_pdf": {
+  "en": "dbs-bookmark.pdf",
+  "sl": "dbs-zaznamek.pdf"
  }
 }

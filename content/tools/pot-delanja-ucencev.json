@@ -102,10 +102,6 @@
         "href": "/viri/odkrivanje-svetega-pisma"
        },
        {
-        "title": "Odkrivanje Svetega pisma: zaznamek",
-        "href": "/viri/dbs-zaznamek"
-       },
-       {
         "title": "Diagram treh krogov",
         "href": "/viri/diagram-treh-krogov"
        },
@@ -293,10 +289,6 @@
         "href": "/viri/en/discovery-bible-study"
        },
        {
-        "title": "DBS Bookmark",
-        "href": "/viri/en/dbs-bookmark"
-       },
-       {
         "title": "3 Circles",
         "href": "/viri/en/3-circles"
        },
@@ -332,8 +324,8 @@
          "Make time to check in next time. Ask how it went and what helped."
         ],
         "guide": {
-         "title": "Use the Discovery Bible Study bookmark",
-         "href": "/viri/en/dbs-bookmark"
+         "title": "See the Looking Forward notes",
+         "href": "/viri/en/discovery-bible-study#dbs-i-will-note"
         }
        }
       ]

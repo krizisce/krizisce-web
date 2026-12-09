@@ -6,7 +6,7 @@
   const stages = [...page.querySelectorAll('.dbs-stage')];
   const dock = page.querySelector('.dbs-dock');
   const stageLinks = [...dock.querySelectorAll('a')];
-  const guideContent = page.querySelectorAll('.dbs-guide, .hero .crumb, .hero .label, .hero .ctas, .hero .meta, .more, footer');
+  const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
   const nextButtons = page.querySelectorAll('.dbs-next');
   const passage = page.querySelector('.dbs-passage');
@@ -23,12 +23,14 @@
   const custom = dialog.querySelector('.dbs-custom');
   const customInput = custom.querySelector('input');
   const clear = dialog.querySelector('.dbs-clear');
-  const collections = [...page.querySelectorAll('.dbs-collection')].map(collection =>
+  const collections = [...page.querySelectorAll('.dbs-library .group')].map(collection =>
     [...collection.querySelectorAll('li')].map(row => ({
-      topic: row.querySelector('span').textContent,
-      reference: row.querySelector('strong').textContent,
+      topic: row.querySelector('em').textContent,
+      reference: row.querySelector('span').textContent,
     }))
   );
+  const stepNote = page.querySelector('#dbs-i-will-note');
+  const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
 
   const linkedStage = stages.findIndex(stage => '#' + stage.id === location.hash);
   let current = Math.max(0, linkedStage);
@@ -62,6 +64,14 @@
     const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'auto';
     stages[current].scrollIntoView({ block: 'start', behavior });
   }
+
+  function openStepNote() {
+    stepNote.open = true;
+    stepNote.querySelector('summary').focus({ preventScroll: true });
+  }
+
+  stepNoteLink.addEventListener('click', openStepNote);
+  if (location.hash === '#dbs-i-will-note') openStepNote();
 
   modes.forEach(button => button.addEventListener('click', () => {
     mode = button.dataset.mode;

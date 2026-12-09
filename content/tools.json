@@ -261,22 +261,6 @@
    "url_en": "/viri/en/root-myfriends"
   },
   {
-   "slug_sl": "dbs-zaznamek",
-   "title_sl": "Odkrivanje Svetega pisma: zaznamek",
-   "file_sl": "DBS  SLO Bookmark.pdf",
-   "title_en": "DBS Bookmark",
-   "card_sl": "Imejte vprašanja za Odkrivanje Svetega pisma in dva svetopisemska sklopa pri roki za svojo skupino odkrivanja.",
-   "card_en": "Keep the Discovery Bible Study questions and two Scripture sets handy for your Discovery Group.",
-   "file_en": "DBS ENG Bookmark.pdf",
-   "movement": "root",
-   "ring": null,
-   "kind": null,
-   "notes": "Built from content/tools/dbs-zaznamek.json",
-   "status": "built (sl + en)",
-   "url_sl": "/viri/dbs-zaznamek",
-   "url_en": "/viri/en/dbs-bookmark"
-  },
-  {
    "slug_sl": "diagram-treh-krogov",
    "title_sl": "Diagram treh krogov",
    "file_sl": "Diagram treh krogov.pdf",
