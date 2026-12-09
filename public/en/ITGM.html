@@ -73,7 +73,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 
 /* the map */
 .map{background:var(--ivory);padding-block:clamp(48px,6vw,96px)}
-.map .head{max-width:46em;margin-bottom:16px}
+.map .head{margin-bottom:16px}
 .map h2{margin-top:14px}
 .map .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 .cycle{margin:clamp(24px,4vw,40px) auto 0;max-width:980px}
@@ -118,9 +118,9 @@ section{padding-block:clamp(48px,6vw,88px)}
 .steps li:not(:has(span)){align-content:center}
 .steps li::before{content:counter(s);grid-row:1/3;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--navy);font:700 15px var(--display)}
 .steps li b{font:600 17px/1.3 var(--display);letter-spacing:-.015em;align-self:center}
-.cycle-controls{display:flex;justify-content:center;margin-top:8px}
-.cycle-controls .btn,#toggle-weeks{min-height:44px;padding:4px 12px;font-size:.875rem}
-#toggle-weeks .pm{width:1em;font-size:20px;text-align:center}
+.cycle-controls{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.cycle-controls .btn{justify-content:center;min-width:0;min-height:44px;padding:4px 12px;font-size:.875rem;line-height:1.2;text-align:center}
+.cycle-controls .pm{width:1em;flex:none;font-size:20px}
 .steps li span{color:var(--ink-soft);font-size:15.5px;line-height:1.45}
 @media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){
@@ -215,7 +215,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .form-link{margin-top:12px;color:var(--ink-soft);font-size:.875rem}
 .formbox iframe[hidden]+.form-link{margin-top:0}
 .formbox{min-height:0}
-.formbox iframe[hidden],.cycle-controls button[hidden],#toggle-weeks[hidden],.steps[hidden]{display:none}
+.formbox iframe[hidden],.cycle-controls button[hidden],.steps[hidden]{display:none}
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 @media (max-width:560px){.grow{grid-template-columns:1fr}}
 </style>
@@ -251,7 +251,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2 class="label" id="itgm-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Details</h2>
         <dl>
           <div class="row"><dt>Start date</dt><dd>Monday, February 8, 2027</dd></div>
-          <div class="row"><dt>Time</dt><dd>Mondays, 8:15–9:30 p.m. Slovenia time<small>on Zoom</small><small>Zoom sessions are in Slovene.</small></dd></div>
+          <div class="row"><dt>Time</dt><dd>Mondays, 8:15–9:30 p.m. Slovenia time<small>on Zoom</small></dd></div>
           <div class="row"><dt>Length</dt><dd>9 weeks</dd></div>
           <div class="row"><dt>Preparation</dt><dd>5 reflections per week<small>30–45 minutes per reflection</small></dd></div>
           <div class="row"><dt>Cost</dt><dd>€20<small>includes a printed workbook mailed to you</small></dd></div>
@@ -309,10 +309,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p>We’ll start by considering what it could look like for God’s Kingdom to come to life where we live. Then we’ll pray, build relationships, look for people God is already preparing, and learn to make disciples and form new faith communities. With new teams, we can start putting what we’ve learned into practice in other places too.</p>
       </div>
 
-      <button class="btn ghost" type="button" id="toggle-weeks" aria-controls="week-details" aria-expanded="false" data-hide-label="Hide the weekly outline" hidden>
-        <span class="toggle-label">Show all nine weeks</span>
-        <span class="pm" aria-hidden="true"></span>
-      </button>
       <ol class="steps" id="week-details" aria-label="Week by week">
           <li style="--c:var(--grey)"><b>Introduction</b><span>Dream about what God could do through us as we walk by faith.</span></li>
           <li style="--c:var(--sage)"><b>Re-imagine</b><span>Picture how the Kingdom comes to this place and people.</span></li>
@@ -324,6 +320,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <li style="--c:var(--sage)"><b>Gather</b><span>Cultivate new faith communities.</span></li>
           <li style="--c:var(--grey)"><b>Do It Again</b><span>Launch new teams and begin again in new places.</span></li>
       </ol>
+
+      <div class="cycle-controls">
+        <button class="btn ghost" type="button" id="play-cycle" data-stop-label="Stop animation" data-replay-label="Replay animation" hidden>Start animation</button>
+        <button class="btn ghost" type="button" id="toggle-weeks" aria-controls="week-details" aria-expanded="false" data-hide-label="Hide the weekly outline" hidden>
+          <span class="toggle-label">Show all nine weeks</span>
+          <span class="pm" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <figure class="cycle" id="cycle">
         <p class="vision">Picture how the Kingdom comes to this place and people.</p>
@@ -351,9 +355,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 </svg>
 
       </figure>
-      <div class="cycle-controls">
-        <button class="btn ghost" type="button" id="play-cycle" data-stop-label="Stop animation" data-replay-label="Replay animation" hidden>Start animation</button>
-      </div>
     </div>
   </section>
 
