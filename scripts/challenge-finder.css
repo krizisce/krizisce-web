@@ -33,7 +33,7 @@
 .finder-starter{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;color:var(--navy);font-weight:600;text-underline-offset:4px}
 .finder-starter svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #finder-status:not(:empty){margin-top:10px;color:var(--ink-soft)}
-#challenge-results{margin-top:clamp(20px,3vw,34px)}
+#challenge-results{margin-block:clamp(20px,3vw,34px) clamp(28px,5vw,56px)}
 .challenge-finder .challenge-group{padding:0}
 .challenge-finder .challenge-group:not([hidden]) ~ .challenge-group{margin-top:clamp(16px,3vw,32px)}
 .challenge-group-card{
@@ -64,12 +64,8 @@
 }
 .challenge>summary .pm svg{width:13px;height:13px}
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
-.challenge-finder .challenge-preview{padding:4px 0 clamp(30px,4vw,44px);border:0}
+.challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
 .challenge-finder .challenge-guidance p{max-width:70ch;text-wrap:pretty;margin-bottom:12px}
-.challenge-finder .challenge-next.tool-card{
-  background:color-mix(in srgb,var(--card-accent) 28%,var(--ivory));
-  border-color:var(--card-accent)
-}
 .challenge-next .tool-title .kz-s{transform:none}
 @media (prefers-reduced-motion:reduce){.challenge>summary .pm{transition:none}}
 .challenge-finder [hidden]{display:none!important}
