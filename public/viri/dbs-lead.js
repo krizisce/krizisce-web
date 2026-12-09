@@ -46,6 +46,12 @@
   const results = dialog.querySelector('.dbs-results');
   const list = results.querySelector('ol');
   const search = results.querySelector('input');
+  const searchLabel = search.closest('label');
+  const searchCaption = searchLabel.querySelector('[data-other-label]');
+  const defaultCaption = searchCaption?.textContent;
+  const scope = results.querySelector('select');
+  const otherData = results.querySelector('.dbs-other-data');
+  const otherCollections = otherData ? JSON.parse(otherData.textContent) : [];
   const empty = results.querySelector('[role="status"]');
   const custom = dialog.querySelector('.dbs-custom');
   const customInput = custom.querySelector('input');
@@ -61,6 +67,7 @@
   }));
   let selected = '';
   let set = '0';
+  const queries = {};
 
   // Accept accents, ordinary hyphens and either chapter/verse separator in search.
   function normalize(value) {
@@ -69,13 +76,17 @@
   }
 
   function renderResults() {
-    const terms = normalize(search.value).trim().split(/\s+/);
-    const collection = collections[Number(set)];
-    const matches = collection.passages.filter(item =>
-      set !== '0' || terms.every(term => normalize(item.topic + ' ' + item.reference).includes(term))
-    );
-    list.classList.toggle('dbs-journey', collection.numbered);
-    list.replaceChildren(...matches.map(item => {
+    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const searchingAll = set === 'other' && scope.value === '';
+    const active = searchingAll ? (terms.length ? otherCollections : []) :
+      [set === 'other' ? otherCollections[Number(scope.value)] : collections[Number(set)]];
+    list.classList.toggle('dbs-journey', !searchingAll && active[0].numbered);
+    const matches = active.flatMap(collection => collection.passages.flatMap((item, index) => {
+      const text = normalize([collection.title, item.theme, item.topic, item.reference].join(' '));
+      if (!searchLabel.hidden && !terms.every(term => text.includes(term))) return [];
+      return [{ item, position: index + 1, setTitle: collection.title }];
+    }));
+    list.replaceChildren(...matches.map(({ item, position, setTitle }) => {
       const row = document.createElement('li');
       const button = document.createElement('button');
       const topic = document.createElement('span');
@@ -84,19 +95,29 @@
       topic.textContent = item.topic;
       ref.textContent = item.reference;
       button.append(topic, ref);
+      if (searchingAll) {
+        const title = document.createElement('small');
+        title.textContent = setTitle;
+        button.append(title);
+      }
+      if (list.classList.contains('dbs-journey')) row.value = position;
       button.addEventListener('click', () => selectPassage(item.reference));
       row.append(button);
       return row;
     }));
-    empty.hidden = matches.length > 0;
+    empty.hidden = matches.length > 0 || (searchingAll && terms.length === 0);
   }
 
   function showSet(value) {
+    queries[set] = search.value;
     set = value;
+    search.value = queries[set] ?? '';
     sets.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.set === set)));
     results.hidden = set === 'custom';
     custom.hidden = set !== 'custom';
-    search.closest('label').hidden = set !== '0';
+    searchLabel.hidden = set !== '0' && set !== 'other';
+    if (searchCaption) searchCaption.textContent = set === 'other' ? searchCaption.dataset.otherLabel : defaultCaption;
+    if (scope) scope.closest('label').hidden = set !== 'other';
     if (set !== 'custom') renderResults();
   }
 
@@ -110,9 +131,14 @@
     clear.hidden = !selected;
     showSet(set);
     dialog.showModal();
+    dialog.scrollTop = 0;
   });
   sets.forEach(button => button.addEventListener('click', () => showSet(button.dataset.set)));
   search.addEventListener('input', renderResults);
+  scope?.addEventListener('change', () => {
+    search.value = '';
+    renderResults();
+  });
   clear.addEventListener('click', () => selectPassage(''));
   custom.addEventListener('submit', event => {
     event.preventDefault();

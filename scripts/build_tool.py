@@ -253,6 +253,28 @@ def handbook_scripture_groups(entries):
     return groups
 
 
+def other_dbs_sets(curated, lang):
+    curated_ids = {collection["id"] for collection in curated}
+    library = json.loads((ROOT / "content/tools/svetopisemski-sklopi.json").read_text(encoding="utf-8"))
+    sections = next(block["sections"] for block in library[lang]["blocks"] if block.get("scripture_cards"))
+    collections = []
+    for section in sections:
+        if section["id"] in curated_ids:
+            continue
+        if source := section.get("source_tool"):
+            groups = source_scripture_set(source, section["id"], lang)["groups"]
+        else:
+            groups = handbook_scripture_groups(section["content"])
+        passages = [
+            dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
+                 reference=item["ref"], theme=group.get("h") or "")
+            for group in groups for item in group["items"]
+        ]
+        collections.append(dict(title=section["title"], passages=passages,
+                                numbered=any(group.get("numbered") for group in groups)))
+    return collections
+
+
 def meeting_scripture_set(source, lang):
     if section_id := source.get("section"):
         tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
@@ -861,6 +883,7 @@ def build(tool, lang):
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
         scripture_set = None
+        other_sets = other_dbs_sets(meeting["passages"], lang) if tool["id"] == "odkrivanje-svetega-pisma" else ()
         if source := meeting.get("passages_from"):
             scripture_set = meeting_scripture_set(source, lang)
             if scripture_set.get("practice_columns"):
@@ -876,7 +899,7 @@ def build(tool, lang):
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                guide_divider=meeting_guide_divider,
                                stage_icons=tool.get("stage_icons"),
-                               extra_guide=guide_body, scripture_set=scripture_set)
+                               extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))

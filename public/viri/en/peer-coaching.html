@@ -296,8 +296,9 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 .dbs-dialog-head h2{font-size:clamp(1.15rem,4.6vw,1.55rem);text-align:left}
 .dbs-sets{flex-wrap:wrap;margin-bottom:12px}
-.dbs-dialog label{display:grid;gap:5px;font-size:.94rem}
-.dbs-dialog input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-dialog label:not([hidden]){display:grid;gap:5px;font-size:.94rem}
+.dbs-dialog :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-other-scope{margin-bottom:10px}
 .dbs-results ol{list-style:none;padding:0;margin:10px 0}
 .dbs-results .dbs-journey{list-style:decimal;padding-inline-start:27px}
 .dbs-results .dbs-journey li::marker{color:var(--blue);font-weight:600}
@@ -305,6 +306,7 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-results li button{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 12px;width:100%;padding:10px 6px;border:0;background:none;text-align:start}
 .dbs-results li button:hover{background:var(--paper)}
 .dbs-results strong{color:var(--mid);font-size:.9rem}
+.dbs-results small{flex-basis:100%;color:var(--ink-soft)}
 .dbs-results [role=status]{margin-block:12px}
 .dbs-custom .btn,.dbs-clear{margin-top:12px}
 @media(min-width:640px){

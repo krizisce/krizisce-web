@@ -1,4 +1,5 @@
 """Markup for meeting tools. Both modes use the same rendered stages."""
+import json
 from html import escape as esc
 from resource_cards import DISCLOSURE_ICON
 
@@ -7,10 +8,14 @@ STAGE_ICONS = tuple(f"/assets/dbs-stages.svg#{stage}" for stage in ("looking-bac
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
                choose="Choose a passage", search="Search by topic or Scripture reference",
+               other="Other sets", other_search="Search by set, topic, or Scripture reference",
+               scope="Scripture set", all_other="All other sets",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", close="Close", clear="Remove selection", bookmark="Download bookmark PDF"),
     "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
                choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
+               other="Drugi sklopi", other_search="Išči po sklopu, temi ali svetopisemskem sklicu",
+               scope="Svetopisemski sklop", all_other="Vsi drugi sklopi",
                empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
                use="Uporabi odlomek", close="Zapri", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
 }
@@ -62,7 +67,7 @@ def render_modes(lang, facilitate=None, *, first_meeting=True):
 
 
 def render(b, key, lang, rich, render_list, group_cards, process_open, *,
-           intro, note_extras, guide_divider, stage_icons=None, extra_guide="", scripture_set=None):
+           intro, note_extras, guide_divider, stage_icons=None, extra_guide="", scripture_set=None, other_sets=()):
     u = UI[lang]
     stages = b["stages"]
     stage_icons = stage_icons or STAGE_ICONS
@@ -125,14 +130,14 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
                                f"{key}-group-tips"))
     out.append(extra_guide)
     if passages:
-        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set))
+        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set, other_sets))
     else:
         out.append('</div>')
     out.append('<script src="/viri/dbs-lead.js" defer></script>')
     return "".join(out)
 
 
-def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set):
+def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set, other_sets):
     u = UI[lang]
     out = []
     if guide_divider:
@@ -145,6 +150,17 @@ def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, sc
         collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
         set_titles = [esc(group["h"]) for group in b["passages"]]
     related = b["related"]
+    other_tab, other_scope = "", ""
+    search_label = u["search"]
+    if other_sets:
+        options = "".join(f'<option value="{i}">{esc(collection["title"])}</option>'
+                          for i, collection in enumerate(other_sets))
+        data = json.dumps(other_sets, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        other_tab = f'<button type="button" data-set="other" aria-pressed="false">{u["other"]}</button>'
+        other_scope = (f'<label class="dbs-other-scope" hidden>{u["scope"]}<select>'
+                       f'<option value="">{u["all_other"]}</option>{options}</select></label>'
+                       f'<script type="application/json" class="dbs-other-data">{data}</script>')
+        search_label = f'<span data-other-label="{u["other_search"]}">{search_label}</span>'
     out += [
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
@@ -156,8 +172,10 @@ def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, sc
         f'<div class="dbs-sets" role="group" aria-label="{esc(b["passages_title"])}">'
         + "".join(f'<button type="button" data-set="{i}" aria-pressed="false">{title}</button>'
                   for i, title in enumerate(set_titles))
+        + other_tab
         + f'<button type="button" data-set="custom" aria-pressed="false">{u["custom"]}</button></div>'
-        f'<div class="dbs-results"><label>{u["search"]}<input type="search"></label>'
+        f'<div class="dbs-results">{other_scope}<label hidden>{search_label}'
+        '<input type="search"></label>'
         f'<p role="status" hidden>{u["empty"]}</p><ol></ol></div>'
         f'<form class="dbs-custom" hidden><label>{u["custom"]}<input required maxlength="120" '
         f'placeholder="{u["example"]}"></label><button class="btn">{u["use"]}</button></form>'
