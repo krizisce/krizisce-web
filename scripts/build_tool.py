@@ -287,7 +287,7 @@ def group_cards(b, k):
             continue
         key = f"{k}.{gi}"
         if themes := g.get("themes"):
-            rows = "".join(f'<h4 data-key="{key}.{i}-h">{esc(theme["h"])}</h4>'
+            rows = "".join(f'<h4 data-key="{key}.{i}-h">{KZ}{esc(theme["h"])}</h4>'
                            + scripture_group_rows(theme["items"], f"{key}.{i}")
                            for i, theme in enumerate(themes, 1))
         else:
@@ -790,17 +790,20 @@ def build(tool, lang):
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     renderers = {**BLOCKS, "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
+    meeting_guide_divider = False
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
         if source := meeting.get("passages_from"):
             meeting = {**meeting, "passages": meeting_passages(source, lang)}
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
+        meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
+                               guide_divider=meeting_guide_divider,
                                extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
@@ -834,7 +837,7 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
-    has_divider = has_meeting_modes or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
+    has_divider = meeting_guide_divider or related_divider or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"])
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """

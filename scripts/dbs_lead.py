@@ -61,7 +61,7 @@ def render_modes(lang, facilitate=None, *, first_meeting=True):
             f'{first}</div>')
 
 
-def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro, note_extras, extra_guide=""):
+def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro, note_extras, guide_divider, extra_guide=""):
     u = UI[lang]
     stages = b["stages"]
     subtitle = b.get("guide_subtitle")
@@ -121,10 +121,11 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro,
         out.append(render_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"], arrows=True),
                                f"{key}-group-tips"))
     out.append(extra_guide)
+    if guide_divider:
+        out.append('<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>')
     collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
     related = b["related"]
     out += [
-        '<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>',
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
         f'<div class="head"><h2>{esc(b["passages_title"])}</h2><p>{rich(b["passages_intro"])}</p></div>'
         f'{collections}<p class="dbs-resources"><a href="{esc(related["url"])}">{esc(related["label"])}</a></p>'
