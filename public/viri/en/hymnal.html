@@ -199,24 +199,25 @@ footer a{text-underline-offset:3px}
 .hymnal-index[open] summary:hover .pm{color:var(--ivory);background:var(--blue)}
 .hymnal-index ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
 .hymnal-index li{border-top:1px solid var(--rule);padding-top:6px}
-.hymnal-index a,.hymnal-song h2{display:grid;grid-template-columns:2.1ch minmax(0,1fr);gap:.45em}
-.hymnal-index a{padding-block:5px;text-decoration:none}
+.hymnal-index a{display:grid;grid-template-columns:2.1ch minmax(0,1fr);gap:.45em;padding-block:5px;text-decoration:none}
 .hymnal-index a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
 .hymnal-number{color:var(--orange);font-variant-numeric:tabular-nums}
 .hymnal-divider{min-block-size:37px;margin-block-start:clamp(22px,3vw,34px)}
-.hymnal-song{padding-block:clamp(28px,4vw,48px)}
-.hymnal-song h2{color:var(--navy);font-size:clamp(22px,2.7vw,34px);line-height:1.15;text-wrap:pretty}
+.hymnal-song{--song-number-width:clamp(2rem,4vw,3rem);--song-title-gap:.5rem;padding-block:clamp(28px,4vw,48px)}
+.hymnal-song h2{display:grid;grid-template-columns:var(--song-number-width) minmax(0,1fr);column-gap:var(--song-title-gap);color:var(--navy);font-size:clamp(22px,2.7vw,34px);line-height:1.15;text-wrap:pretty}
 .hymnal-song h2:target:focus{outline:none}
 .hymnal-song :is(h2,.wrap),.hymnal-index{scroll-margin-block-start:12px}
-.hymnal-translation+.hymnal-translation{margin-top:28px;padding-top:24px;border-top:1px solid var(--rule)}
+.hymnal-lyrics{display:grid;gap:16px}
+.hymnal-translation{padding:clamp(16px,2.5vw,30px);border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.hymnal-verses{margin-inline-start:calc(var(--song-number-width) + var(--song-title-gap))}
 .hymnal-stanza{margin-top:16px;white-space:pre-line}
 .hymnal-stanza strong{font-weight:700}
-.hymnal-credit{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 16px;margin-top:18px;color:var(--ink-soft);font-size:15px}
-.hymnal-recording{padding-inline:0}
+.hymnal-credit,.hymnal-recording{margin-top:24px}
+.hymnal-credit{color:var(--ink-soft);font-size:15px}
+.hymnal-recording .btn{min-height:44px;padding:10px 16px;line-height:1.3}
 @media screen and (min-width:760px), print{
-  .hymnal-lyrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,68px)}
+  .hymnal-lyrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(16px,2vw,28px)}
   .hymnal-translation{display:grid;grid-template-rows:subgrid;grid-row:span 2}
-  .hymnal-translation+.hymnal-translation{margin:0;padding:0;border:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
@@ -275,7 +276,7 @@ footer a{text-underline-offset:3px}
   </section>
 
   <div class="wrap"><details class="hymnal-index" id="song-index"><summary>Browse songs<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><ul role="list"><li><a href="#how-deep-the-fathers-love-for-us-sl" lang="sl"><span class="hymnal-number">1.</span> <span>Kako naš Oče ljubi nas</span></a><a href="#how-deep-the-fathers-love-for-us-en" lang="en"><span class="hymnal-number">2.</span> <span>How Deep the Father&#x27;s Love for Us</span></a></li><li><a href="#good-good-father-sl" lang="sl"><span class="hymnal-number">3.</span> <span>Dober, dober si Oče</span></a><a href="#good-good-father-en" lang="en"><span class="hymnal-number">4.</span> <span>Good Good Father</span></a></li><li><a href="#man-of-sorrows-sl" lang="sl"><span class="hymnal-number">5.</span> <span>Mož trpljenja</span></a><a href="#man-of-sorrows-en" lang="en"><span class="hymnal-number">6.</span> <span>Man of Sorrows</span></a></li><li><a href="#jesus-paid-it-all-sl" lang="sl"><span class="hymnal-number">7.</span> <span>Jezus plačal je</span></a><a href="#jesus-paid-it-all-en" lang="en"><span class="hymnal-number">8.</span> <span>Jesus Paid It All</span></a></li><li><a href="#in-christ-alone-sl" lang="sl"><span class="hymnal-number">9.</span> <span>Le v Kristusu</span></a><a href="#in-christ-alone-en" lang="en"><span class="hymnal-number">10.</span> <span>In Christ Alone</span></a></li><li><a href="#cornerstone-sl" lang="sl"><span class="hymnal-number">11.</span> <span>Kristus, temelj</span></a><a href="#cornerstone-en" lang="en"><span class="hymnal-number">12.</span> <span>Cornerstone</span></a></li><li><a href="#yet-not-i-but-through-christ-in-me-sl" lang="sl"><span class="hymnal-number">13.</span> <span>Kristus v meni to storil je</span></a><a href="#yet-not-i-but-through-christ-in-me-en" lang="en"><span class="hymnal-number">14.</span> <span>Yet Not I but Through Christ in Me</span></a></li><li><a href="#lead-me-to-the-cross-sl" lang="sl"><span class="hymnal-number">15.</span> <span>Vodi h križu me</span></a><a href="#lead-me-to-the-cross-en" lang="en"><span class="hymnal-number">16.</span> <span>Lead Me to the Cross</span></a></li><li><a href="#jesus-at-the-center-sl" lang="sl"><span class="hymnal-number">17.</span> <span>Jezus v središču</span></a><a href="#jesus-at-the-center-en" lang="en"><span class="hymnal-number">18.</span> <span>Jesus at the Center</span></a></li><li><a href="#the-heart-of-worship-sl" lang="sl"><span class="hymnal-number">19.</span> <span>Vračam se v srce slavljenja</span></a><a href="#the-heart-of-worship-en" lang="en"><span class="hymnal-number">20.</span> <span>The Heart of Worship</span></a></li><li><a href="#open-the-eyes-of-my-heart-sl" lang="sl"><span class="hymnal-number">21.</span> <span>Odpri mi oči srca, moj Bog</span></a><a href="#open-the-eyes-of-my-heart-en" lang="en"><span class="hymnal-number">22.</span> <span>Open the Eyes of My Heart</span></a></li><li><a href="#your-word-sl" lang="sl"><span class="hymnal-number">23.</span> <span>Božja beseda</span></a><a href="#your-word-en" lang="en"><span class="hymnal-number">24.</span> <span>Your Word</span></a></li><li><a href="#here-i-am-to-worship-sl" lang="sl"><span class="hymnal-number">25.</span> <span>Tu sem, da slavim te</span></a><a href="#here-i-am-to-worship-en" lang="en"><span class="hymnal-number">26.</span> <span>Here I Am to Worship</span></a></li><li><a href="#build-my-life-sl" lang="sl"><span class="hymnal-number">27.</span> <span>Na ljubezni bom gradil</span></a><a href="#build-my-life-en" lang="en"><span class="hymnal-number">28.</span> <span>Build My Life</span></a></li><li><a href="#be-thou-my-vision-sl" lang="sl"><span class="hymnal-number">29.</span> <span>Videnje moje</span></a><a href="#be-thou-my-vision-en" lang="en"><span class="hymnal-number">30.</span> <span>Be Thou My Vision</span></a></li><li><a href="#worthy-of-it-all-sl" lang="sl"><span class="hymnal-number">31.</span> <span>Ti vreden vsega si</span></a><a href="#worthy-of-it-all-en" lang="en"><span class="hymnal-number">32.</span> <span>Worthy of It All</span></a></li><li><a href="#10-000-reasons-bless-the-lord-sl" lang="sl"><span class="hymnal-number">33.</span> <span>Več tisoč razlogov</span></a><a href="#10-000-reasons-bless-the-lord-en" lang="en"><span class="hymnal-number">34.</span> <span>10,000 Reasons (Bless the Lord)</span></a></li><li><a href="#how-great-is-our-god-sl" lang="sl"><span class="hymnal-number">35.</span> <span>Velik je Bog</span></a><a href="#how-great-is-our-god-en" lang="en"><span class="hymnal-number">36.</span> <span>How Great Is Our God</span></a></li><li><a href="#great-are-you-lord-sl" lang="sl"><span class="hymnal-number">37.</span> <span>Velik si, Bog</span></a><a href="#great-are-you-lord-en" lang="en"><span class="hymnal-number">38.</span> <span>Great Are You Lord</span></a></li><li><a href="#what-a-beautiful-name-sl" lang="sl"><span class="hymnal-number">39.</span> <span>Čudovito ime imaš</span></a><a href="#what-a-beautiful-name-en" lang="en"><span class="hymnal-number">40.</span> <span>What a Beautiful Name</span></a></li><li><a href="#holy-forever-sl" lang="sl"><span class="hymnal-number">41.</span> <span>Svet si na veke</span></a><a href="#holy-forever-en" lang="en"><span class="hymnal-number">42.</span> <span>Holy Forever</span></a></li><li><a href="#revelation-song-sl" lang="sl"><span class="hymnal-number">43.</span> <span>Pesem Razodetja</span></a><a href="#revelation-song-en" lang="en"><span class="hymnal-number">44.</span> <span>Revelation Song</span></a></li><li><a href="#i-know-a-name-sl" lang="sl"><span class="hymnal-number">45.</span> <span>Vem za ime</span></a><a href="#i-know-a-name-en" lang="en"><span class="hymnal-number">46.</span> <span>I Know a Name</span></a></li><li><a href="#hosanna-sl" lang="sl"><span class="hymnal-number">47.</span> <span>Hozana</span></a><a href="#hosanna-en" lang="en"><span class="hymnal-number">48.</span> <span>Hosanna</span></a></li><li><a href="#the-lords-prayer-sl" lang="sl"><span class="hymnal-number">49.</span> <span>Oče naš</span></a><a href="#the-lords-prayer-en" lang="en"><span class="hymnal-number">50.</span> <span>The Lord&#x27;s Prayer</span></a></li><li><a href="#heal-our-nation-sl" lang="sl"><span class="hymnal-number">51.</span> <span>Ozdravi naš narod</span></a><a href="#heal-our-nation-en" lang="en"><span class="hymnal-number">52.</span> <span>Heal Our Nation</span></a></li><li><a href="#god-of-this-city-sl" lang="sl"><span class="hymnal-number">53.</span> <span>Bog tega mesta</span></a><a href="#god-of-this-city-en" lang="en"><span class="hymnal-number">54.</span> <span>God of This City</span></a></li><li><a href="#build-your-kingdom-here-sl" lang="sl"><span class="hymnal-number">55.</span> <span>Bog, zavladaj tu</span></a><a href="#build-your-kingdom-here-en" lang="en"><span class="hymnal-number">56.</span> <span>Build Your Kingdom Here</span></a></li><li><a href="#hear-the-call-of-the-kingdom-sl" lang="sl"><span class="hymnal-number">57.</span> <span>Čujmo klic kraljestva</span></a><a href="#hear-the-call-of-the-kingdom-en" lang="en"><span class="hymnal-number">58.</span> <span>Hear the Call of the Kingdom</span></a></li><li><a href="#the-cause-of-christ-sl" lang="sl"><span class="hymnal-number">59.</span> <span>Le za Kristusa</span></a><a href="#the-cause-of-christ-en" lang="en"><span class="hymnal-number">60.</span> <span>The Cause of Christ</span></a></li><li><a href="#the-blessing-sl" lang="sl"><span class="hymnal-number">61.</span> <span>Blagoslov</span></a><a href="#the-blessing-en" lang="en"><span class="hymnal-number">62.</span> <span>The Blessing</span></a></li></ul></details><div class="kz-break hymnal-divider" aria-hidden="true"></div></div>
-<section class="hymnal-song" id="how-deep-the-fathers-love-for-us-section" aria-labelledby="how-deep-the-fathers-love-for-us-sl how-deep-the-fathers-love-for-us-en"><div class="wrap" id="how-deep-the-fathers-love-for-us"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="how-deep-the-fathers-love-for-us-sl" tabindex="-1" data-key="b1.1-sl-h"><span class="hymnal-number">1.</span> <span>Kako naš Oče ljubi nas</span></h2><div><p class="hymnal-stanza" data-key="b1.1-sl.1">Kako naš Oče ljubi nas
+<section class="hymnal-song" id="how-deep-the-fathers-love-for-us-section" aria-labelledby="how-deep-the-fathers-love-for-us-sl how-deep-the-fathers-love-for-us-en"><div class="wrap" id="how-deep-the-fathers-love-for-us"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="how-deep-the-fathers-love-for-us-sl" tabindex="-1" data-key="b1.1-sl-h"><span class="hymnal-number">1.</span> <span>Kako naš Oče ljubi nas</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.1-sl.1">Kako naš Oče ljubi nas
 Nas ljubi neizmerno
 Je Sina svojega poslal
 Da reši izgubljeno</p><p class="hymnal-stanza" data-key="b1.1-sl.2">Očeta ranjeno srce
@@ -295,7 +296,7 @@ Saj tega nisem vreden?
 Hvaležno vedno bo srce
 Ker Sin me je odrešil
 (x2)</p><p class="hymnal-stanza" data-key="b1.1-sl.7">Hvaležno vedno bo srce
-Ker Sin me je odrešil</p></div></article><article class="hymnal-translation" lang="en"><h2 id="how-deep-the-fathers-love-for-us-en" tabindex="-1" data-key="b1.1-en-h"><span class="hymnal-number">2.</span> <span>How Deep the Father&#x27;s Love for Us</span></h2><div><p class="hymnal-stanza" data-key="b1.1-en.1">How deep the Father&#x27;s love for us
+Ker Sin me je odrešil</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=f3Qso_IOWIU">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="how-deep-the-fathers-love-for-us-en" tabindex="-1" data-key="b1.1-en-h"><span class="hymnal-number">2.</span> <span>How Deep the Father&#x27;s Love for Us</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.1-en.1">How deep the Father&#x27;s love for us
 How vast beyond all measure
 That He should give His only Son
 To make a wretch His treasure</p><p class="hymnal-stanza" data-key="b1.1-en.2">How great the pain of searing loss
@@ -315,8 +316,8 @@ I cannot give an answer
 But this I know with all my heart
 His wounds have paid my ransom
 (x2)</p><p class="hymnal-stanza" data-key="b1.1-en.7">But this I know with all my heart
-His wounds have paid my ransom</p></div></article></div><p class="hymnal-credit"><span data-key="b1.1-credit">Artist: Selah</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=f3Qso_IOWIU">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="good-good-father-section" aria-labelledby="good-good-father-sl good-good-father-en"><div class="wrap" id="good-good-father"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="good-good-father-sl" tabindex="-1" data-key="b1.2-sl-h"><span class="hymnal-number">3.</span> <span>Dober, dober si Oče</span></h2><div><p class="hymnal-stanza" data-key="b1.2-sl.1">O, slišal sem mnoge zgodbe
+His wounds have paid my ransom</p><p class="hymnal-credit" lang="en" data-key="b1.1-credit">Artist: Selah</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="good-good-father-section" aria-labelledby="good-good-father-sl good-good-father-en"><div class="wrap" id="good-good-father"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="good-good-father-sl" tabindex="-1" data-key="b1.2-sl-h"><span class="hymnal-number">3.</span> <span>Dober, dober si Oče</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.2-sl.1">O, slišal sem mnoge zgodbe
 O tem, kakšen naj bi bil
 A tvoj tih šepet ljubezni
 Mi v noči je govoril
@@ -343,7 +344,7 @@ Ko še globlje vabiš me (x3)
 V svoj ljubeč objem
 <strong>Refren (x2)</strong></p><p class="hymnal-stanza" data-key="b1.2-sl.6">Ker popolne so tvoje poti
 Ker popolne so tvoje poti
-Ker popolne so tvoje poti za nas</p></div></article><article class="hymnal-translation" lang="en"><h2 id="good-good-father-en" tabindex="-1" data-key="b1.2-en-h"><span class="hymnal-number">4.</span> <span>Good Good Father</span></h2><div><p class="hymnal-stanza" data-key="b1.2-en.1">Oh, I&#x27;ve heard a thousand stories
+Ker popolne so tvoje poti za nas</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=deofej2CtIs">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="good-good-father-en" tabindex="-1" data-key="b1.2-en-h"><span class="hymnal-number">4.</span> <span>Good Good Father</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.2-en.1">Oh, I&#x27;ve heard a thousand stories
 Of what they think You&#x27;re like
 But I&#x27;ve heard the tender whisper
 Of love in the dead of night
@@ -370,8 +371,8 @@ As You call me deeper still (x3)
 Into love, love, love
 <strong>Chorus (x2)</strong></p><p class="hymnal-stanza" data-key="b1.2-en.6">You are perfect in all of Your ways
 You are perfect in all of Your ways
-You are perfect in all of Your ways to us</p></div></article></div><p class="hymnal-credit"><span data-key="b1.2-credit">Artist: Chris Tomlin</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=deofej2CtIs">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="man-of-sorrows-section" aria-labelledby="man-of-sorrows-sl man-of-sorrows-en"><div class="wrap" id="man-of-sorrows"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="man-of-sorrows-sl" tabindex="-1" data-key="b1.3-sl-h"><span class="hymnal-number">5.</span> <span>Mož trpljenja</span></h2><div><p class="hymnal-stanza" data-key="b1.3-sl.1">Jagnje Božje, mož gorja
+You are perfect in all of Your ways to us</p><p class="hymnal-credit" lang="en" data-key="b1.2-credit">Artist: Chris Tomlin</p></div></article></div></div></section>
+<section class="hymnal-song" id="man-of-sorrows-section" aria-labelledby="man-of-sorrows-sl man-of-sorrows-en"><div class="wrap" id="man-of-sorrows"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="man-of-sorrows-sl" tabindex="-1" data-key="b1.3-sl-h"><span class="hymnal-number">5.</span> <span>Mož trpljenja</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.3-sl.1">Jagnje Božje, mož gorja
 Od svojih zapuščen
 Ves greh sveta in srd Boga
 Si, Jezus, nosil sam</p><p class="hymnal-stanza" data-key="b1.3-sl.2">Tiho sodbo si sprejel
@@ -393,7 +394,7 @@ Kogar osvobodiš, res svoboden je
 Glej, prazen zdaj je grob
 Aleluja, slavi ga
 Od mrtvih je vstal
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="man-of-sorrows-en" tabindex="-1" data-key="b1.3-en-h"><span class="hymnal-number">6.</span> <span>Man of Sorrows</span></h2><div><p class="hymnal-stanza" data-key="b1.3-en.1">Man of sorrows, Lamb of God
+<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="man-of-sorrows-en" tabindex="-1" data-key="b1.3-en-h"><span class="hymnal-number">6.</span> <span>Man of Sorrows</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.3-en.1">Man of sorrows, Lamb of God
 By His own betrayed
 The sin of man and wrath of God
 Has been on Jesus laid</p><p class="hymnal-stanza" data-key="b1.3-en.2">Silent as He stood accused
@@ -415,8 +416,8 @@ Whom the Son sets free, oh, is free indeed
 Behold the empty tomb
 Hallelujah, God be praised
 He&#x27;s risen from the grave
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.3-credit">Artist: Hillsong Worship</span></p></div></section>
-<section class="hymnal-song paper" id="jesus-paid-it-all-section" aria-labelledby="jesus-paid-it-all-sl jesus-paid-it-all-en"><div class="wrap" id="jesus-paid-it-all"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="jesus-paid-it-all-sl" tabindex="-1" data-key="b1.4-sl-h"><span class="hymnal-number">7.</span> <span>Jezus plačal je</span></h2><div><p class="hymnal-stanza" data-key="b1.4-sl.1">Slišim glas tvoj, moj Gospod
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.3-credit">Artist: Hillsong Worship</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="jesus-paid-it-all-section" aria-labelledby="jesus-paid-it-all-sl jesus-paid-it-all-en"><div class="wrap" id="jesus-paid-it-all"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="jesus-paid-it-all-sl" tabindex="-1" data-key="b1.4-sl-h"><span class="hymnal-number">7.</span> <span>Jezus plačal je</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.4-sl.1">Slišim glas tvoj, moj Gospod
 Ko nežno kličeš me:
 »Težka, dolga ta je pot
 Svoje breme daj mi vse«</p><p class="hymnal-stanza" data-key="b1.4-sl.2"><strong>Ceno za moj greh
@@ -433,7 +434,7 @@ Gospodu klanjam se
 <strong>Refren</strong></p><p class="hymnal-stanza" data-key="b1.4-sl.5">O, slavi ga, plačal je dolge
 Življenje iz smrti dvignil je!
 (x4)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="jesus-paid-it-all-en" tabindex="-1" data-key="b1.4-en-h"><span class="hymnal-number">8.</span> <span>Jesus Paid It All</span></h2><div><p class="hymnal-stanza" data-key="b1.4-en.1">I hear the Savior say
+<strong>Refren</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=f10kCMfLojo">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="jesus-paid-it-all-en" tabindex="-1" data-key="b1.4-en-h"><span class="hymnal-number">8.</span> <span>Jesus Paid It All</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.4-en.1">I hear the Savior say
 Thy strength indeed is small
 Child of weakness, watch and pray
 Find in Me thine all in all</p><p class="hymnal-stanza" data-key="b1.4-en.2"><strong>Jesus paid it all
@@ -450,8 +451,8 @@ My lips shall still repeat
 <strong>Chorus</strong></p><p class="hymnal-stanza" data-key="b1.4-en.5">O praise the One who paid my debt
 And raised this life up from the dead
 (x4)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.4-credit">Artists: Passion / Kristian Stanfill</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=f10kCMfLojo">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="in-christ-alone-section" aria-labelledby="in-christ-alone-sl in-christ-alone-en"><div class="wrap" id="in-christ-alone"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="in-christ-alone-sl" tabindex="-1" data-key="b1.5-sl-h"><span class="hymnal-number">9.</span> <span>Le v Kristusu</span></h2><div><p class="hymnal-stanza" data-key="b1.5-sl.1">Le v Kristusu je upanje
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.4-credit">Artists: Passion / Kristian Stanfill</p></div></article></div></div></section>
+<section class="hymnal-song" id="in-christ-alone-section" aria-labelledby="in-christ-alone-sl in-christ-alone-en"><div class="wrap" id="in-christ-alone"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="in-christ-alone-sl" tabindex="-1" data-key="b1.5-sl-h"><span class="hymnal-number">9.</span> <span>Le v Kristusu</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.5-sl.1">Le v Kristusu je upanje
 Luč, moja moč in pesem je
 Skala, ki se ne podre
 Mogočen v silni burji je</p><p class="hymnal-stanza" data-key="b1.5-sl.2">Ljubezen, mir me spremljata
@@ -476,7 +477,7 @@ V mojem življenju vladal bo</p><p class="hymnal-stanza" data-key="b1.5-sl.8">V 
 Nič me ne more uničiti
 Ko vrne se, pokliče me
 Stal bom v moči Kristusa
-(x2)</p></div></article><article class="hymnal-translation" lang="en"><h2 id="in-christ-alone-en" tabindex="-1" data-key="b1.5-en-h"><span class="hymnal-number">10.</span> <span>In Christ Alone</span></h2><div><p class="hymnal-stanza" data-key="b1.5-en.1">In Christ alone my hope is found
+(x2)</p></div></article><article class="hymnal-translation" lang="en"><h2 id="in-christ-alone-en" tabindex="-1" data-key="b1.5-en-h"><span class="hymnal-number">10.</span> <span>In Christ Alone</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.5-en.1">In Christ alone my hope is found
 He is my light, my strength, my song
 This Cornerstone, this solid ground
 Firm through the fiercest drought and storm</p><p class="hymnal-stanza" data-key="b1.5-en.2">What heights of love, what depths of peace
@@ -501,8 +502,8 @@ Jesus commands my destiny</p><p class="hymnal-stanza" data-key="b1.5-en.8">No po
 Can ever pluck me from His hand
 Till He returns or calls me home
 Here in the power of Christ I&#x27;ll stand!
-(x2)</p></div></article></div><p class="hymnal-credit"><span data-key="b1.5-credit">Artists: Keith &amp; Kristyn Getty</span></p></div></section>
-<section class="hymnal-song paper" id="cornerstone-section" aria-labelledby="cornerstone-sl cornerstone-en"><div class="wrap" id="cornerstone"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="cornerstone-sl" tabindex="-1" data-key="b1.6-sl-h"><span class="hymnal-number">11.</span> <span>Kristus, temelj</span></h2><div><p class="hymnal-stanza" data-key="b1.6-sl.1">Gradim vse svoje upanje
+(x2)</p><p class="hymnal-credit" lang="en" data-key="b1.5-credit">Artists: Keith &amp; Kristyn Getty</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="cornerstone-section" aria-labelledby="cornerstone-sl cornerstone-en"><div class="wrap" id="cornerstone"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="cornerstone-sl" tabindex="-1" data-key="b1.6-sl-h"><span class="hymnal-number">11.</span> <span>Kristus, temelj</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.6-sl.1">Gradim vse svoje upanje
 Na skali, ki sam Kristus je
 Zaupanje gre njemu le
 Trdno verujem Jezusu</p><p class="hymnal-stanza" data-key="b1.6-sl.2">Bog zatočišče je in moč
@@ -519,7 +520,7 @@ Te skale nikdar ne podro
 Ovenčan bom s pravičnostjo
 Pravičnost, ki je iz Boga
 Po veri v njega, v Kristusa
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="cornerstone-en" tabindex="-1" data-key="b1.6-en-h"><span class="hymnal-number">12.</span> <span>Cornerstone</span></h2><div><p class="hymnal-stanza" data-key="b1.6-en.1">My hope is built on nothing less
+<strong>Refren</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=diRZm_kWhVs">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="cornerstone-en" tabindex="-1" data-key="b1.6-en-h"><span class="hymnal-number">12.</span> <span>Cornerstone</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.6-en.1">My hope is built on nothing less
 Than Jesus&#x27; blood and righteousness
 I dare not trust the sweetest frame
 But wholly trust in Jesus&#x27; name</p><p class="hymnal-stanza" data-key="b1.6-en.2">My hope is built on nothing less
@@ -536,8 +537,8 @@ My anchor holds within the veil
 Oh, may I then in Him be found
 Dressed in His righteousness alone
 Faultless stand before the throne
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.6-credit">Artist: Hillsong Worship</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=diRZm_kWhVs">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="yet-not-i-but-through-christ-in-me-section" aria-labelledby="yet-not-i-but-through-christ-in-me-sl yet-not-i-but-through-christ-in-me-en"><div class="wrap" id="yet-not-i-but-through-christ-in-me"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="yet-not-i-but-through-christ-in-me-sl" tabindex="-1" data-key="b1.7-sl-h"><span class="hymnal-number">13.</span> <span>Kristus v meni to storil je</span></h2><div><p class="hymnal-stanza" data-key="b1.7-sl.1">Dar milosti je Jezus, moj Rešitelj
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.6-credit">Artist: Hillsong Worship</p></div></article></div></div></section>
+<section class="hymnal-song" id="yet-not-i-but-through-christ-in-me-section" aria-labelledby="yet-not-i-but-through-christ-in-me-sl yet-not-i-but-through-christ-in-me-en"><div class="wrap" id="yet-not-i-but-through-christ-in-me"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="yet-not-i-but-through-christ-in-me-sl" tabindex="-1" data-key="b1.7-sl-h"><span class="hymnal-number">13.</span> <span>Kristus v meni to storil je</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.7-sl.1">Dar milosti je Jezus, moj Rešitelj
 Najboljše, kar nam dalo je nebo
 On radost je, pravičnost in svoboda
 Ljubezen, mir brezmejen in globok
@@ -569,7 +570,7 @@ Slava vsa za vedno njemu gre
 Tek moj dopolni se
 A vzklikal bom še:
 <strong>»Kristus v meni to storil je!«</strong>
-(x2)</p></div></article><article class="hymnal-translation" lang="en"><h2 id="yet-not-i-but-through-christ-in-me-en" tabindex="-1" data-key="b1.7-en-h"><span class="hymnal-number">14.</span> <span>Yet Not I but Through Christ in Me</span></h2><div><p class="hymnal-stanza" data-key="b1.7-en.1">What gift of grace is Jesus my Redeemer
+(x2)</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=yq5z1uv-tis">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="yet-not-i-but-through-christ-in-me-en" tabindex="-1" data-key="b1.7-en-h"><span class="hymnal-number">14.</span> <span>Yet Not I but Through Christ in Me</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.7-en.1">What gift of grace is Jesus my Redeemer
 There is no more for heaven now to give
 He is my joy, my righteousness and freedom
 My steadfast love, my deep and boundless peace
@@ -601,8 +602,8 @@ All the glory evermore to Him
 When the race is complete
 Still my lips shall repeat
 <strong>Yet not I, but through Christ in me</strong>
-(x2)</p></div></article></div><p class="hymnal-credit"><span data-key="b1.7-credit">Artist: CityAlight</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=yq5z1uv-tis">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="lead-me-to-the-cross-section" aria-labelledby="lead-me-to-the-cross-sl lead-me-to-the-cross-en"><div class="wrap" id="lead-me-to-the-cross"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="lead-me-to-the-cross-sl" tabindex="-1" data-key="b1.8-sl-h"><span class="hymnal-number">15.</span> <span>Vodi h križu me</span></h2><div><p class="hymnal-stanza" data-key="b1.8-sl.1">Rešitelj moj
+(x2)</p><p class="hymnal-credit" lang="en" data-key="b1.7-credit">Artist: CityAlight</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="lead-me-to-the-cross-section" aria-labelledby="lead-me-to-the-cross-sl lead-me-to-the-cross-en"><div class="wrap" id="lead-me-to-the-cross"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="lead-me-to-the-cross-sl" tabindex="-1" data-key="b1.8-sl-h"><span class="hymnal-number">15.</span> <span>Vodi h križu me</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.8-sl.1">Rešitelj moj
 Dušo mi zdaj
 Pomiri
 Spomni se
@@ -625,7 +626,7 @@ Pomembno mi več ni
 Bliže h križu
 Vodi bliže h križu
 Vodi h križu me
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="lead-me-to-the-cross-en" tabindex="-1" data-key="b1.8-en-h"><span class="hymnal-number">16.</span> <span>Lead Me to the Cross</span></h2><div><p class="hymnal-stanza" data-key="b1.8-en.1">Savior, I come
+<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="lead-me-to-the-cross-en" tabindex="-1" data-key="b1.8-en-h"><span class="hymnal-number">16.</span> <span>Lead Me to the Cross</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.8-en.1">Savior, I come
 Quiet my soul
 Remember
 Redemption&#x27;s hill
@@ -648,8 +649,8 @@ I count it all as loss
 To Your heart
 Lead me to Your heart
 Lead me to Your heart
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.8-credit">Artist: Hillsong United</span></p></div></section>
-<section class="hymnal-song" id="jesus-at-the-center-section" aria-labelledby="jesus-at-the-center-sl jesus-at-the-center-en"><div class="wrap" id="jesus-at-the-center"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="jesus-at-the-center-sl" tabindex="-1" data-key="b1.9-sl-h"><span class="hymnal-number">17.</span> <span>Jezus v središču</span></h2><div><p class="hymnal-stanza" data-key="b1.9-sl.1">Jezus, ti središče vsega si
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.8-credit">Artist: Hillsong United</p></div></article></div></div></section>
+<section class="hymnal-song" id="jesus-at-the-center-section" aria-labelledby="jesus-at-the-center-sl jesus-at-the-center-en"><div class="wrap" id="jesus-at-the-center"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="jesus-at-the-center-sl" tabindex="-1" data-key="b1.9-sl-h"><span class="hymnal-number">17.</span> <span>Jezus v središču</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.9-sl.1">Jezus, ti središče vsega si
 Jezus, ti središče vsega si
 Na začetku, koncu, vmes
 Vedno boš le ti
@@ -670,7 +671,7 @@ Le zate gre, Bog, ja, le zate gre, Bog
 Središče cerkve, Jezus, bodi ti
 In vsak pokleknil bo
 In jezik vsak
-Te priznal bo, Jezus, Jezus</p></div></article><article class="hymnal-translation" lang="en"><h2 id="jesus-at-the-center-en" tabindex="-1" data-key="b1.9-en-h"><span class="hymnal-number">18.</span> <span>Jesus at the Center</span></h2><div><p class="hymnal-stanza" data-key="b1.9-en.1">Jesus at the center of it all
+Te priznal bo, Jezus, Jezus</p></div></article><article class="hymnal-translation" lang="en"><h2 id="jesus-at-the-center-en" tabindex="-1" data-key="b1.9-en-h"><span class="hymnal-number">18.</span> <span>Jesus at the Center</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.9-en.1">Jesus at the center of it all
 Jesus at the center of it all
 From beginning to the end
 It will always be
@@ -691,8 +692,8 @@ It&#x27;s all about You, yes it&#x27;s all about You
 Jesus be the center of Your church
 And every knee will bow
 And every tongue
-Shall confess You, Jesus, Jesus</p></div></article></div><p class="hymnal-credit"><span data-key="b1.9-credit">Artist: Israel &amp; New Breed</span></p></div></section>
-<section class="hymnal-song paper" id="the-heart-of-worship-section" aria-labelledby="the-heart-of-worship-sl the-heart-of-worship-en"><div class="wrap" id="the-heart-of-worship"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-heart-of-worship-sl" tabindex="-1" data-key="b1.10-sl-h"><span class="hymnal-number">19.</span> <span>Vračam se v srce slavljenja</span></h2><div><p class="hymnal-stanza" data-key="b1.10-sl.1">Ko pesem se konča
+Shall confess You, Jesus, Jesus</p><p class="hymnal-credit" lang="en" data-key="b1.9-credit">Artist: Israel &amp; New Breed</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="the-heart-of-worship-section" aria-labelledby="the-heart-of-worship-sl the-heart-of-worship-en"><div class="wrap" id="the-heart-of-worship"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-heart-of-worship-sl" tabindex="-1" data-key="b1.10-sl-h"><span class="hymnal-number">19.</span> <span>Vračam se v srce slavljenja</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.10-sl.1">Ko pesem se konča
 In blišč razbline se
 Ostanem sam s teboj
 Globoko hrepenim
@@ -720,7 +721,7 @@ Od mene več si želiš
 Poznaš vse skrite stvari
 Ki ne vidijo se
 Ti vidiš v moje srce
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-heart-of-worship-en" tabindex="-1" data-key="b1.10-en-h"><span class="hymnal-number">20.</span> <span>The Heart of Worship</span></h2><div><p class="hymnal-stanza" data-key="b1.10-en.1">When the music fades
+<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-heart-of-worship-en" tabindex="-1" data-key="b1.10-en-h"><span class="hymnal-number">20.</span> <span>The Heart of Worship</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.10-en.1">When the music fades
 All is stripped away
 And I simply come
 Longing just to bring
@@ -748,8 +749,8 @@ Is not what You have required
 You search much deeper within
 Through the way things appear
 You&#x27;re looking into my heart
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.10-credit">Artist: Matt Redman</span></p></div></section>
-<section class="hymnal-song" id="open-the-eyes-of-my-heart-section" aria-labelledby="open-the-eyes-of-my-heart-sl open-the-eyes-of-my-heart-en"><div class="wrap" id="open-the-eyes-of-my-heart"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="open-the-eyes-of-my-heart-sl" tabindex="-1" data-key="b1.11-sl-h"><span class="hymnal-number">21.</span> <span>Odpri mi oči srca, moj Bog</span></h2><div><p class="hymnal-stanza" data-key="b1.11-sl.1">Odpri mi oči srca, moj Bog
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.10-credit">Artist: Matt Redman</p></div></article></div></div></section>
+<section class="hymnal-song" id="open-the-eyes-of-my-heart-section" aria-labelledby="open-the-eyes-of-my-heart-sl open-the-eyes-of-my-heart-en"><div class="wrap" id="open-the-eyes-of-my-heart"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="open-the-eyes-of-my-heart-sl" tabindex="-1" data-key="b1.11-sl-h"><span class="hymnal-number">21.</span> <span>Odpri mi oči srca, moj Bog</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.11-sl.1">Odpri mi oči srca, moj Bog
 Odpri mi oči srca
 Rad bi te videl
 Rad bi te videl
@@ -764,7 +765,7 @@ Rad bi te videl
 Svet si, svet si, svet si
 Svet si, svet si, svet si
 Rad bi te videl
-(x2)</p></div></article><article class="hymnal-translation" lang="en"><h2 id="open-the-eyes-of-my-heart-en" tabindex="-1" data-key="b1.11-en-h"><span class="hymnal-number">22.</span> <span>Open the Eyes of My Heart</span></h2><div><p class="hymnal-stanza" data-key="b1.11-en.1">Open the eyes of my heart, Lord
+(x2)</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=__ZdHZtf1JA">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="open-the-eyes-of-my-heart-en" tabindex="-1" data-key="b1.11-en-h"><span class="hymnal-number">22.</span> <span>Open the Eyes of My Heart</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.11-en.1">Open the eyes of my heart, Lord
 Open the eyes of my heart
 I want to see You
 I want to see You
@@ -779,8 +780,8 @@ I want to see You
 Holy, holy, holy
 Holy, holy, holy
 I want to see You
-(x2)</p></div></article></div><p class="hymnal-credit"><span data-key="b1.11-credit">Artist: Paul Baloche</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=__ZdHZtf1JA">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="your-word-section" aria-labelledby="your-word-sl your-word-en"><div class="wrap" id="your-word"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="your-word-sl" tabindex="-1" data-key="b1.12-sl-h"><span class="hymnal-number">23.</span> <span>Božja beseda</span></h2><div><p class="hymnal-stanza" data-key="b1.12-sl.1">Božja beseda temelj je
+(x2)</p><p class="hymnal-credit" lang="en" data-key="b1.11-credit">Artist: Paul Baloche</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="your-word-section" aria-labelledby="your-word-sl your-word-en"><div class="wrap" id="your-word"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="your-word-sl" tabindex="-1" data-key="b1.12-sl-h"><span class="hymnal-number">23.</span> <span>Božja beseda</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.12-sl.1">Božja beseda temelj je
 Pokriva me in osvetljuje pot
 Milost se nikdar ne konča
 V življenju mojem upanje živi</p><p class="hymnal-stanza" data-key="b1.12-sl.2">Vžgal si ogenj v srcu mi
@@ -797,7 +798,7 @@ Beseda tvoja vodi naj me še</p><p class="hymnal-stanza" data-key="b1.12-sl.5">V
 <strong>Refren</strong></p><p class="hymnal-stanza" data-key="b1.12-sl.6">Hodil, o-o hodil
 Hodil bom za teboj
 (x4)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="your-word-en" tabindex="-1" data-key="b1.12-en-h"><span class="hymnal-number">24.</span> <span>Your Word</span></h2><div><p class="hymnal-stanza" data-key="b1.12-en.1">Your word, I can&#x27;t deny Your truth
+<strong>Refren</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=B0-tdyzHnZU">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="your-word-en" tabindex="-1" data-key="b1.12-en-h"><span class="hymnal-number">24.</span> <span>Your Word</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.12-en.1">Your word, I can&#x27;t deny Your truth
 It covers me and lights the way ahead
 Your ways of mercy never end
 My life surrounded by the hope within</p><p class="hymnal-stanza" data-key="b1.12-en.2">You&#x27;ve placed a fire within my heart
@@ -814,8 +815,8 @@ Oh, awakening desire for You
 <strong>Chorus</strong></p><p class="hymnal-stanza" data-key="b1.12-en.6">Follow, oh follow
 Follow, we follow You
 (x4)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.12-credit">Artist: Parachute Band</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=B0-tdyzHnZU">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="here-i-am-to-worship-section" aria-labelledby="here-i-am-to-worship-sl here-i-am-to-worship-en"><div class="wrap" id="here-i-am-to-worship"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="here-i-am-to-worship-sl" tabindex="-1" data-key="b1.13-sl-h"><span class="hymnal-number">25.</span> <span>Tu sem, da slavim te</span></h2><div><p class="hymnal-stanza" data-key="b1.13-sl.1">Luč sveta
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.12-credit">Artist: Parachute Band</p></div></article></div></div></section>
+<section class="hymnal-song" id="here-i-am-to-worship-section" aria-labelledby="here-i-am-to-worship-sl here-i-am-to-worship-en"><div class="wrap" id="here-i-am-to-worship"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="here-i-am-to-worship-sl" tabindex="-1" data-key="b1.13-sl-h"><span class="hymnal-number">25.</span> <span>Tu sem, da slavim te</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.13-sl.1">Luč sveta
 Ti v temo si stopil
 Odpri mi oči, da videl bom</p><p class="hymnal-stanza" data-key="b1.13-sl.2">Lepoto, ki
 Moje srce jo obožuje
@@ -831,7 +832,7 @@ Iz ljubezni si reven postal
 <strong>Refren</strong></p><p class="hymnal-stanza" data-key="b1.13-sl.7">Ko vedel bi za ceno to
 Ki na križu si odplačal jo
 (x2)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="here-i-am-to-worship-en" tabindex="-1" data-key="b1.13-en-h"><span class="hymnal-number">26.</span> <span>Here I Am to Worship</span></h2><div><p class="hymnal-stanza" data-key="b1.13-en.1">Light of the world
+<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="here-i-am-to-worship-en" tabindex="-1" data-key="b1.13-en-h"><span class="hymnal-number">26.</span> <span>Here I Am to Worship</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.13-en.1">Light of the world
 You stepped down into darkness
 Opened my eyes, let me see</p><p class="hymnal-stanza" data-key="b1.13-en.2">Beauty that made
 This heart adore You
@@ -847,8 +848,8 @@ All for love&#x27;s sake became poor
 <strong>Chorus</strong></p><p class="hymnal-stanza" data-key="b1.13-en.7">I&#x27;ll never know how much it cost
 To see my sin upon that cross
 (x2)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.13-credit">Artist: Tim Hughes</span></p></div></section>
-<section class="hymnal-song paper" id="build-my-life-section" aria-labelledby="build-my-life-sl build-my-life-en"><div class="wrap" id="build-my-life"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="build-my-life-sl" tabindex="-1" data-key="b1.14-sl-h"><span class="hymnal-number">27.</span> <span>Na ljubezni bom gradil</span></h2><div><p class="hymnal-stanza" data-key="b1.14-sl.1">Vreden si, da slavi vsaka pesem te
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.13-credit">Artist: Tim Hughes</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="build-my-life-section" aria-labelledby="build-my-life-sl build-my-life-en"><div class="wrap" id="build-my-life"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="build-my-life-sl" tabindex="-1" data-key="b1.14-sl-h"><span class="hymnal-number">27.</span> <span>Na ljubezni bom gradil</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.14-sl.1">Vreden si, da slavi vsaka pesem te
 Vreden največje slave, ki tebi gre
 Vreden, da vsak svoj dih zate vdihnem le
 Živim za te</p><p class="hymnal-stanza" data-key="b1.14-sl.2">Jezus, ime nad vsemi je vzvišeno
@@ -872,7 +873,7 @@ Vreden, da vsak svoj dih zate vdihnem le
 Trdno vate bom zaupal nič
 Od tebe me ne loči
 (x2)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="build-my-life-en" tabindex="-1" data-key="b1.14-en-h"><span class="hymnal-number">28.</span> <span>Build My Life</span></h2><div><p class="hymnal-stanza" data-key="b1.14-en.1">Worthy of every song we could ever sing
+<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="build-my-life-en" tabindex="-1" data-key="b1.14-en-h"><span class="hymnal-number">28.</span> <span>Build My Life</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.14-en.1">Worthy of every song we could ever sing
 Worthy of all the praise we could ever bring
 Worthy of every breath we could ever breathe
 We live for You</p><p class="hymnal-stanza" data-key="b1.14-en.2">Jesus, the name above every other name
@@ -896,8 +897,8 @@ It is a firm foundation
 And I will put my trust in You alone
 And I will not be shaken
 (x2)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.14-credit">Artists: Pat Barrett / Housefires</span></p></div></section>
-<section class="hymnal-song" id="be-thou-my-vision-section" aria-labelledby="be-thou-my-vision-sl be-thou-my-vision-en"><div class="wrap" id="be-thou-my-vision"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="be-thou-my-vision-sl" tabindex="-1" data-key="b1.15-sl-h"><span class="hymnal-number">29.</span> <span>Videnje moje</span></h2><div><p class="hymnal-stanza" data-key="b1.15-sl.1">Videnje moje, Gospod, bodi ti
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.14-credit">Artists: Pat Barrett / Housefires</p></div></article></div></div></section>
+<section class="hymnal-song" id="be-thou-my-vision-section" aria-labelledby="be-thou-my-vision-sl be-thou-my-vision-en"><div class="wrap" id="be-thou-my-vision"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="be-thou-my-vision-sl" tabindex="-1" data-key="b1.15-sl-h"><span class="hymnal-number">29.</span> <span>Videnje moje</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.15-sl.1">Videnje moje, Gospod, bodi ti
 Tebe edino srce si želi
 Misel najdražja ves dan si vso noč
 Tvoje obličje je žar ves sijoč</p><p class="hymnal-stanza" data-key="b1.15-sl.2">Moja modrost si, resnice si pot
@@ -909,7 +910,7 @@ V mojem osrčju prestol je tvoj
 Kralj si nebeški, zaklad večni moj</p><p class="hymnal-stanza" data-key="b1.15-sl.4">Kralj veličastni, ki zmago deliš
 Sonce z višav, ki veselje žariš
 Poveličujem tebe vsekdar
-Videnje moje si, večni Vladar</p></div></article><article class="hymnal-translation" lang="en"><h2 id="be-thou-my-vision-en" tabindex="-1" data-key="b1.15-en-h"><span class="hymnal-number">30.</span> <span>Be Thou My Vision</span></h2><div><p class="hymnal-stanza" data-key="b1.15-en.1">Be Thou my vision, O Lord of my heart
+Videnje moje si, večni Vladar</p></div></article><article class="hymnal-translation" lang="en"><h2 id="be-thou-my-vision-en" tabindex="-1" data-key="b1.15-en-h"><span class="hymnal-number">30.</span> <span>Be Thou My Vision</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.15-en.1">Be Thou my vision, O Lord of my heart
 Naught be all else to me, save that Thou art
 Thou my best thought, by day or by night
 Waking or sleeping, Thy presence my light</p><p class="hymnal-stanza" data-key="b1.15-en.2">Be Thou my wisdom and Thou my true word
@@ -921,8 +922,8 @@ Thou and Thou only, first in my heart
 High King of heaven, my treasure Thou art</p><p class="hymnal-stanza" data-key="b1.15-en.4">High King of heaven, my victory won
 May I reach heaven&#x27;s joys, O bright heaven&#x27;s Sun!
 Heart of my own heart, whatever befall
-Still be my vision, O Ruler of all</p></div></article></div><p class="hymnal-credit"><span data-key="b1.15-credit">Artist: Robin Mark (traditional hymn)</span></p></div></section>
-<section class="hymnal-song paper" id="worthy-of-it-all-section" aria-labelledby="worthy-of-it-all-sl worthy-of-it-all-en"><div class="wrap" id="worthy-of-it-all"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="worthy-of-it-all-sl" tabindex="-1" data-key="b1.16-sl-h"><span class="hymnal-number">31.</span> <span>Ti vreden vsega si</span></h2><div><p class="hymnal-stanza" data-key="b1.16-sl.1">Angeli in sveti
+Still be my vision, O Ruler of all</p><p class="hymnal-credit" lang="en" data-key="b1.15-credit">Artist: Robin Mark (traditional hymn)</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="worthy-of-it-all-section" aria-labelledby="worthy-of-it-all-sl worthy-of-it-all-en"><div class="wrap" id="worthy-of-it-all"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="worthy-of-it-all-sl" tabindex="-1" data-key="b1.16-sl-h"><span class="hymnal-number">31.</span> <span>Ti vreden vsega si</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.16-sl.1">Angeli in sveti
 Klanjajo se ti
 Krone dajejo pred prestol
 Jagnjeta in pojejo</p><p class="hymnal-stanza" data-key="b1.16-sl.2"><strong>Ti vreden vsega si
@@ -935,7 +936,7 @@ Krone dajejo pred prestol
 Jagnjeta in pojejo
 <strong>Refren</strong></p><p class="hymnal-stanza" data-key="b1.16-sl.4">Dan in noč, noč in dan
 Molitev dviga se</p><p class="hymnal-stanza" data-key="b1.16-sl.5">(x4)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="worthy-of-it-all-en" tabindex="-1" data-key="b1.16-en-h"><span class="hymnal-number">32.</span> <span>Worthy of It All</span></h2><div><p class="hymnal-stanza" data-key="b1.16-en.1">All the saints and angels
+<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="worthy-of-it-all-en" tabindex="-1" data-key="b1.16-en-h"><span class="hymnal-number">32.</span> <span>Worthy of It All</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.16-en.1">All the saints and angels
 They bow before Your throne
 All the elders cast their crowns
 Before the Lamb of God and sing</p><p class="hymnal-stanza" data-key="b1.16-en.2"><strong>You are worthy of it all
@@ -948,8 +949,8 @@ All the elders cast their crowns
 Before the Lamb of God and sing
 <strong>Chorus</strong></p><p class="hymnal-stanza" data-key="b1.16-en.4">Day and night, night and day
 Let incense arise</p><p class="hymnal-stanza" data-key="b1.16-en.5">(x4)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.16-credit">Artist: David Brymer</span></p></div></section>
-<section class="hymnal-song" id="10-000-reasons-bless-the-lord-section" aria-labelledby="10-000-reasons-bless-the-lord-sl 10-000-reasons-bless-the-lord-en"><div class="wrap" id="10-000-reasons-bless-the-lord"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="10-000-reasons-bless-the-lord-sl" tabindex="-1" data-key="b1.17-sl-h"><span class="hymnal-number">33.</span> <span>Več tisoč razlogov</span></h2><div><p class="hymnal-stanza" data-key="b1.17-sl.1"><strong>Blagoslavljaj Boga, duša vsa
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.16-credit">Artist: David Brymer</p></div></article></div></div></section>
+<section class="hymnal-song" id="10-000-reasons-bless-the-lord-section" aria-labelledby="10-000-reasons-bless-the-lord-sl 10-000-reasons-bless-the-lord-en"><div class="wrap" id="10-000-reasons-bless-the-lord"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="10-000-reasons-bless-the-lord-sl" tabindex="-1" data-key="b1.17-sl-h"><span class="hymnal-number">33.</span> <span>Več tisoč razlogov</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.17-sl.1"><strong>Blagoslavljaj Boga, duša vsa
 Slavi njegovo ime
 Poj kot nikdar poprej, hvali ga
 Slavil tvoje bom ime</strong></p><p class="hymnal-stanza" data-key="b1.17-sl.2">Je sonce vzšlo, nov dan se prebuja
@@ -964,7 +965,7 @@ Saj tisoče razlogov našel sem
 Življenje h koncu približa se
 Moja duša bo za vedno pela
 Več tisoč let in še za večnost vso
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="10-000-reasons-bless-the-lord-en" tabindex="-1" data-key="b1.17-en-h"><span class="hymnal-number">34.</span> <span>10,000 Reasons (Bless the Lord)</span></h2><div><p class="hymnal-stanza" data-key="b1.17-en.1"><strong>Bless the Lord, O my soul, O my soul
+<strong>Refren</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=DONsFTir5rE">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="10-000-reasons-bless-the-lord-en" tabindex="-1" data-key="b1.17-en-h"><span class="hymnal-number">34.</span> <span>10,000 Reasons (Bless the Lord)</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.17-en.1"><strong>Bless the Lord, O my soul, O my soul
 Worship His holy name
 Sing like never before, O my soul
 I&#x27;ll worship Your holy name</strong></p><p class="hymnal-stanza" data-key="b1.17-en.2">The sun comes up, it&#x27;s a new day dawning
@@ -979,8 +980,8 @@ Ten thousand reasons for my heart to find
 The end draws near and my time has come
 Still, my soul will sing Your praise unending
 Ten thousand years and then forevermore
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.17-credit">Artist: Matt Redman</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=DONsFTir5rE">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="how-great-is-our-god-section" aria-labelledby="how-great-is-our-god-sl how-great-is-our-god-en"><div class="wrap" id="how-great-is-our-god"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="how-great-is-our-god-sl" tabindex="-1" data-key="b1.18-sl-h"><span class="hymnal-number">35.</span> <span>Velik je Bog</span></h2><div><p class="hymnal-stanza" data-key="b1.18-sl.1">Odsev njegove moči
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.17-credit">Artist: Matt Redman</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="how-great-is-our-god-section" aria-labelledby="how-great-is-our-god-sl how-great-is-our-god-en"><div class="wrap" id="how-great-is-our-god"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="how-great-is-our-god-sl" tabindex="-1" data-key="b1.18-sl-h"><span class="hymnal-number">35.</span> <span>Velik je Bog</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.18-sl.1">Odsev njegove moči
 Lepote in časti
 Polni zemljo vso
 Polni zemljo vso</p><p class="hymnal-stanza" data-key="b1.18-sl.2">Naš Bog in večni kralj
@@ -1000,7 +1001,7 @@ Vredno vse časti
 Zato bom pel
 Da velik je Bog
 (x2)
-<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="how-great-is-our-god-en" tabindex="-1" data-key="b1.18-en-h"><span class="hymnal-number">36.</span> <span>How Great Is Our God</span></h2><div><p class="hymnal-stanza" data-key="b1.18-en.1">The splendor of the King
+<strong>Refren</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="how-great-is-our-god-en" tabindex="-1" data-key="b1.18-en-h"><span class="hymnal-number">36.</span> <span>How Great Is Our God</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.18-en.1">The splendor of the King
 Clothed in majesty
 Let all the earth rejoice
 All the earth rejoice</p><p class="hymnal-stanza" data-key="b1.18-en.2">He wraps Himself in light
@@ -1020,8 +1021,8 @@ Worthy of all praise
 My heart will sing
 How great is our God
 (x2)
-<strong>Chorus</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.18-credit">Artist: Chris Tomlin</span></p></div></section>
-<section class="hymnal-song" id="great-are-you-lord-section" aria-labelledby="great-are-you-lord-sl great-are-you-lord-en"><div class="wrap" id="great-are-you-lord"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="great-are-you-lord-sl" tabindex="-1" data-key="b1.19-sl-h"><span class="hymnal-number">37.</span> <span>Velik si, Bog</span></h2><div><p class="hymnal-stanza" data-key="b1.19-sl.1">Daješ dih, ljubiš nas
+<strong>Chorus</strong></p><p class="hymnal-credit" lang="en" data-key="b1.18-credit">Artist: Chris Tomlin</p></div></article></div></div></section>
+<section class="hymnal-song" id="great-are-you-lord-section" aria-labelledby="great-are-you-lord-sl great-are-you-lord-en"><div class="wrap" id="great-are-you-lord"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="great-are-you-lord-sl" tabindex="-1" data-key="b1.19-sl-h"><span class="hymnal-number">37.</span> <span>Velik si, Bog</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.19-sl.1">Daješ dih, ljubiš nas
 Ti temo razsvetljuješ
 Daješ up, obnoviš
 Vsako zlomljeno srce
@@ -1038,7 +1039,7 @@ Velik si, Bog!
 Vsa srca bodo pela ti:
 Velik si, Bog!
 (x3)
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="great-are-you-lord-en" tabindex="-1" data-key="b1.19-en-h"><span class="hymnal-number">38.</span> <span>Great Are You Lord</span></h2><div><p class="hymnal-stanza" data-key="b1.19-en.1">You give life, You are love
+<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="great-are-you-lord-en" tabindex="-1" data-key="b1.19-en-h"><span class="hymnal-number">38.</span> <span>Great Are You Lord</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.19-en.1">You give life, You are love
 You bring light to the darkness
 You give hope, You restore
 Every heart that is broken
@@ -1055,8 +1056,8 @@ Great are You, Lord
 Our hearts will cry, these bones will sing
 Great are You, Lord
 (x3)
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.19-credit">Artist: All Sons &amp; Daughters</span></p></div></section>
-<section class="hymnal-song paper" id="what-a-beautiful-name-section" aria-labelledby="what-a-beautiful-name-sl what-a-beautiful-name-en"><div class="wrap" id="what-a-beautiful-name"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="what-a-beautiful-name-sl" tabindex="-1" data-key="b1.20-sl-h"><span class="hymnal-number">39.</span> <span>Čudovito ime imaš</span></h2><div><p class="hymnal-stanza" data-key="b1.20-sl.1">V začetku ti si bil Beseda
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.19-credit">Artist: All Sons &amp; Daughters</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="what-a-beautiful-name-section" aria-labelledby="what-a-beautiful-name-sl what-a-beautiful-name-en"><div class="wrap" id="what-a-beautiful-name"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="what-a-beautiful-name-sl" tabindex="-1" data-key="b1.20-sl-h"><span class="hymnal-number">39.</span> <span>Čudovito ime imaš</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.20-sl.1">V začetku ti si bil Beseda
 Ti najvišji Bog, Gospod
 Božjo slavo skrito v stvarstvu
 Razodel si, Kristus, jo</p><p class="hymnal-stanza" data-key="b1.20-sl.2"><strong>Čudovito ime imaš
@@ -1088,7 +1089,7 @@ Ime naš Jezus Kristus, Kralj
 Moč v imenu je Jezus
 Neprimerljiva je
 Moč v imenu je Jezus
-Ime naš Jezus</p></div></article><article class="hymnal-translation" lang="en"><h2 id="what-a-beautiful-name-en" tabindex="-1" data-key="b1.20-en-h"><span class="hymnal-number">40.</span> <span>What a Beautiful Name</span></h2><div><p class="hymnal-stanza" data-key="b1.20-en.1">You were the Word at the beginning
+Ime naš Jezus</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=76DUIRozoFM">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="what-a-beautiful-name-en" tabindex="-1" data-key="b1.20-en-h"><span class="hymnal-number">40.</span> <span>What a Beautiful Name</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.20-en.1">You were the Word at the beginning
 One with God the Lord Most High
 Your hidden glory in creation
 Now revealed in You, our Christ</p><p class="hymnal-stanza" data-key="b1.20-en.2"><strong>What a beautiful name it is
@@ -1120,8 +1121,8 @@ The name of Jesus Christ my King
 What a powerful name it is
 Nothing can stand against
 What a powerful name it is
-The name of Jesus</p></div></article></div><p class="hymnal-credit"><span data-key="b1.20-credit">Artist: Hillsong Worship</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=76DUIRozoFM">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="holy-forever-section" aria-labelledby="holy-forever-sl holy-forever-en"><div class="wrap" id="holy-forever"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="holy-forever-sl" tabindex="-1" data-key="b1.21-sl-h"><span class="hymnal-number">41.</span> <span>Svet si na veke</span></h2><div><p class="hymnal-stanza" data-key="b1.21-sl.1">Nešteto generacij
+The name of Jesus</p><p class="hymnal-credit" lang="en" data-key="b1.20-credit">Artist: Hillsong Worship</p></div></article></div></div></section>
+<section class="hymnal-song" id="holy-forever-section" aria-labelledby="holy-forever-sl holy-forever-en"><div class="wrap" id="holy-forever"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="holy-forever-sl" tabindex="-1" data-key="b1.21-sl-h"><span class="hymnal-number">41.</span> <span>Svet si na veke</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.21-sl.1">Nešteto generacij
 Pada na kolena
 In poje večno pesem Jagnjetu
 In narodi vseh časov
@@ -1148,7 +1149,7 @@ Svet si na veke</strong></p><p class="hymnal-stanza" data-key="b1.21-sl.6">Saj t
 <strong>Refren</strong></p><p class="hymnal-stanza" data-key="b1.21-sl.7"><strong>Zbrani pojemo: »Svet si!«
 Tebi, kraljev Kralj: »Svet si!«</strong></p><p class="hymnal-stanza" data-key="b1.21-sl.8"><strong>Slavljen večni Bog, svet si
 Svet si na veke
-(x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="holy-forever-en" tabindex="-1" data-key="b1.21-en-h"><span class="hymnal-number">42.</span> <span>Holy Forever</span></h2><div><p class="hymnal-stanza" data-key="b1.21-en.1">A thousand generations
+(x2)</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=ACz8nv0-wII">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="holy-forever-en" tabindex="-1" data-key="b1.21-en-h"><span class="hymnal-number">42.</span> <span>Holy Forever</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.21-en.1">A thousand generations
 Falling down in worship
 To sing the song of ages to the Lamb
 And all who&#x27;ve gone before us
@@ -1175,8 +1176,8 @@ Holy forever</strong></p><p class="hymnal-stanza" data-key="b1.21-en.6">Your nam
 <strong>Chorus</strong></p><p class="hymnal-stanza" data-key="b1.21-en.7"><strong>Hear Your people sing holy
 To the King of kings, holy</strong></p><p class="hymnal-stanza" data-key="b1.21-en.8"><strong>You will always be holy
 Holy forever
-(x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.21-credit">Artist: Chris Tomlin</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=ACz8nv0-wII">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="revelation-song-section" aria-labelledby="revelation-song-sl revelation-song-en"><div class="wrap" id="revelation-song"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="revelation-song-sl" tabindex="-1" data-key="b1.22-sl-h"><span class="hymnal-number">43.</span> <span>Pesem Razodetja</span></h2><div><p class="hymnal-stanza" data-key="b1.22-sl.1">Vredno Jagnje žrtvovano
+(x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.21-credit">Artist: Chris Tomlin</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="revelation-song-section" aria-labelledby="revelation-song-sl revelation-song-en"><div class="wrap" id="revelation-song"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="revelation-song-sl" tabindex="-1" data-key="b1.22-sl-h"><span class="hymnal-number">43.</span> <span>Pesem Razodetja</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.22-sl.1">Vredno Jagnje žrtvovano
 Svet si, svet si, Gospod
 Pesem novo
 Mu zapojmo
@@ -1197,7 +1198,7 @@ Ko pomislim na Boga
 Tvoje ime je moč
 Dih, reke žive vode
 Čudovita je to skrivnost
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="revelation-song-en" tabindex="-1" data-key="b1.22-en-h"><span class="hymnal-number">44.</span> <span>Revelation Song</span></h2><div><p class="hymnal-stanza" data-key="b1.22-en.1">Worthy is the Lamb who was slain
+<strong>Refren (x2)</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=G6VMlJFMM0Q">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="revelation-song-en" tabindex="-1" data-key="b1.22-en-h"><span class="hymnal-number">44.</span> <span>Revelation Song</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.22-en.1">Worthy is the Lamb who was slain
 Holy, holy is He
 Sing a new song
 To Him who sits on
@@ -1218,8 +1219,8 @@ At the mention of Your name
 Jesus, Your name is power
 Breath and living water
 Such a marvelous mystery
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.22-credit">Artist: Phillips, Craig &amp; Dean</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=G6VMlJFMM0Q">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="i-know-a-name-section" aria-labelledby="i-know-a-name-sl i-know-a-name-en"><div class="wrap" id="i-know-a-name"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="i-know-a-name-sl" tabindex="-1" data-key="b1.23-sl-h"><span class="hymnal-number">45.</span> <span>Vem za ime</span></h2><div><p class="hymnal-stanza" data-key="b1.23-sl.1">Vem za ime
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.22-credit">Artist: Phillips, Craig &amp; Dean</p></div></article></div></div></section>
+<section class="hymnal-song" id="i-know-a-name-section" aria-labelledby="i-know-a-name-sl i-know-a-name-en"><div class="wrap" id="i-know-a-name"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="i-know-a-name-sl" tabindex="-1" data-key="b1.23-sl-h"><span class="hymnal-number">45.</span> <span>Vem za ime</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.23-sl.1">Vem za ime
 Ki nevihte umiri
 Vem za ime
 Ki vse mrtve obudi
@@ -1249,7 +1250,7 @@ Kje, o grob, zmaguješ ti?
 (x3)</p><p class="hymnal-stanza" data-key="b1.23-sl.6">Mrtvo oživi (x3)
 V imenu Jezus
 (x4)
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="i-know-a-name-en" tabindex="-1" data-key="b1.23-en-h"><span class="hymnal-number">46.</span> <span>I Know a Name</span></h2><div><p class="hymnal-stanza" data-key="b1.23-en.1">I know a name
+<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="i-know-a-name-en" tabindex="-1" data-key="b1.23-en-h"><span class="hymnal-number">46.</span> <span>I Know a Name</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.23-en.1">I know a name
 That can silence roaring waves
 I know a name
 That can empty out a grave
@@ -1279,8 +1280,8 @@ And where, O grave, your victory?
 (x3)</p><p class="hymnal-stanza" data-key="b1.23-en.6">Dead things come alive (x3)
 In the name of Jesus
 (x4)
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.23-credit">Artist: Elevation Worship</span></p></div></section>
-<section class="hymnal-song paper" id="hosanna-section" aria-labelledby="hosanna-sl hosanna-en"><div class="wrap" id="hosanna"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="hosanna-sl" tabindex="-1" data-key="b1.24-sl-h"><span class="hymnal-number">47.</span> <span>Hozana</span></h2><div><p class="hymnal-stanza" data-key="b1.24-sl.1">Zdaj zrem v Kralja slave
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.23-credit">Artist: Elevation Worship</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="hosanna-section" aria-labelledby="hosanna-sl hosanna-en"><div class="wrap" id="hosanna"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="hosanna-sl" tabindex="-1" data-key="b1.24-sl-h"><span class="hymnal-number">47.</span> <span>Hozana</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.24-sl.1">Zdaj zrem v Kralja slave
 Spušča na oblakih se
 Vsa zemlja pred njim trese se</p><p class="hymnal-stanza" data-key="b1.24-sl.2">Ljubezen izžareva
 Čisti nas od grehov vseh
@@ -1297,7 +1298,7 @@ In odpri oči za nevidne stvari
 Naj spoznam, kako me ti res ljubiš</p><p class="hymnal-stanza" data-key="b1.24-sl.7">Gani moje zdaj srce
 Naj počnem stvari, ki so tvoj namen
 Ko potujem po zemlji do večnosti
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="hosanna-en" tabindex="-1" data-key="b1.24-en-h"><span class="hymnal-number">48.</span> <span>Hosanna</span></h2><div><p class="hymnal-stanza" data-key="b1.24-en.1">I see the King of glory
+<strong>Refren (x2)</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=cg5MEtZSZqk">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="hosanna-en" tabindex="-1" data-key="b1.24-en-h"><span class="hymnal-number">48.</span> <span>Hosanna</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.24-en.1">I see the King of glory
 Coming on the clouds with fire
 The whole earth shakes, the whole earth shakes</p><p class="hymnal-stanza" data-key="b1.24-en.2">I see His love and mercy
 Washing over all our sin
@@ -1314,8 +1315,8 @@ Open up my eyes to the things unseen
 Show me how to love like You have loved me</p><p class="hymnal-stanza" data-key="b1.24-en.7">Break my heart for what breaks Yours
 Everything I am for Your kingdom&#x27;s cause
 As I walk from earth into eternity
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.24-credit">Artist: Hillsong United</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=cg5MEtZSZqk">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="the-lords-prayer-section" aria-labelledby="the-lords-prayer-sl the-lords-prayer-en"><div class="wrap" id="the-lords-prayer"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-lords-prayer-sl" tabindex="-1" data-key="b1.25-sl-h"><span class="hymnal-number">49.</span> <span>Oče naš</span></h2><div><p class="hymnal-stanza" data-key="b1.25-sl.1">Oče, pridi in kraljuj
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.24-credit">Artist: Hillsong United</p></div></article></div></div></section>
+<section class="hymnal-song" id="the-lords-prayer-section" aria-labelledby="the-lords-prayer-sl the-lords-prayer-en"><div class="wrap" id="the-lords-prayer"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-lords-prayer-sl" tabindex="-1" data-key="b1.25-sl-h"><span class="hymnal-number">49.</span> <span>Oče naš</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.25-sl.1">Oče, pridi in kraljuj
 Voljo svojo izvršuj
 V nebesih, na zemlji
 In v srcih vseh nas
@@ -1340,7 +1341,7 @@ Voljo svojo izvršuj
 V nebesih, na zemlji
 In v srcih vseh nas
 (x2)</p><p class="hymnal-stanza" data-key="b1.25-sl.6">V nebesih, na zemlji
-In v srcih vseh nas</p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-lords-prayer-en" tabindex="-1" data-key="b1.25-en-h"><span class="hymnal-number">50.</span> <span>The Lord&#x27;s Prayer</span></h2><div><p class="hymnal-stanza" data-key="b1.25-en.1">Father, let Your kingdom come
+In v srcih vseh nas</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=yM--UAXeHnc">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-lords-prayer-en" tabindex="-1" data-key="b1.25-en-h"><span class="hymnal-number">50.</span> <span>The Lord&#x27;s Prayer</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.25-en.1">Father, let Your kingdom come
 Father, let Your will be done
 On earth as in heaven
 Right here in my heart
@@ -1365,8 +1366,8 @@ Father, let Your will be done
 On earth as in heaven
 Right here in my heart
 (x2)</p><p class="hymnal-stanza" data-key="b1.25-en.6">On earth as in heaven
-Right here in my heart</p></div></article></div><p class="hymnal-credit"><span data-key="b1.25-credit">Artist: Matt Maher</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=yM--UAXeHnc">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="heal-our-nation-section" aria-labelledby="heal-our-nation-sl heal-our-nation-en"><div class="wrap" id="heal-our-nation"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="heal-our-nation-sl" tabindex="-1" data-key="b1.26-sl-h"><span class="hymnal-number">51.</span> <span>Ozdravi naš narod</span></h2><div><p class="hymnal-stanza" data-key="b1.26-sl.1">Božja moč naj tu med nami veje!
+Right here in my heart</p><p class="hymnal-credit" lang="en" data-key="b1.25-credit">Artist: Matt Maher</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="heal-our-nation-section" aria-labelledby="heal-our-nation-sl heal-our-nation-en"><div class="wrap" id="heal-our-nation"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="heal-our-nation-sl" tabindex="-1" data-key="b1.26-sl-h"><span class="hymnal-number">51.</span> <span>Ozdravi naš narod</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.26-sl.1">Božja moč naj tu med nami veje!
 Hrepenenje tli globoko v nas
 Daj, ozdravi svoje ljudstvo
 Pošlji svojega Duha med nas!</p><p class="hymnal-stanza" data-key="b1.26-sl.2"><strong>Ozdravi naš narod, to deželo!
@@ -1375,7 +1376,7 @@ Izlij Duha nad vso Slovenijo!</strong></p><p class="hymnal-stanza" data-key="b1.
 Silni val prodira na zemljo
 Nosi milost odpuščanja
 Molimo, Gospod, obnovi nas!
-<strong>Refren (x2)</strong></p><p class="hymnal-stanza" data-key="b1.26-sl.4">Izlij Duha nad vso Slovenijo! (x2)</p></div></article><article class="hymnal-translation" lang="en"><h2 id="heal-our-nation-en" tabindex="-1" data-key="b1.26-en-h"><span class="hymnal-number">52.</span> <span>Heal Our Nation</span></h2><div><p class="hymnal-stanza" data-key="b1.26-en.1">Lord, we long for You to move in power
+<strong>Refren (x2)</strong></p><p class="hymnal-stanza" data-key="b1.26-sl.4">Izlij Duha nad vso Slovenijo! (x2)</p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=2SzPHGpk0cc">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="heal-our-nation-en" tabindex="-1" data-key="b1.26-en-h"><span class="hymnal-number">52.</span> <span>Heal Our Nation</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.26-en.1">Lord, we long for You to move in power
 There&#x27;s a hunger deep within our hearts
 To see healing in our nation
 Send Your Spirit to revive us</p><p class="hymnal-stanza" data-key="b1.26-en.2"><strong>Heal our nation, heal our nation
@@ -1384,8 +1385,8 @@ Pour out Your Spirit on this land</strong></p><p class="hymnal-stanza" data-key=
 A mighty wave to break upon our land
 Bringing justice and forgiveness
 God, we cry to You, “Revive us!”
-<strong>Chorus (x2)</strong></p><p class="hymnal-stanza" data-key="b1.26-en.4">Pour out Your Spirit on this land (x2)</p></div></article></div><p class="hymnal-credit"><span data-key="b1.26-credit">Artist: Sue Rinaldi (Heartbeat)</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=2SzPHGpk0cc">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song" id="god-of-this-city-section" aria-labelledby="god-of-this-city-sl god-of-this-city-en"><div class="wrap" id="god-of-this-city"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="god-of-this-city-sl" tabindex="-1" data-key="b1.27-sl-h"><span class="hymnal-number">53.</span> <span>Bog tega mesta</span></h2><div><p class="hymnal-stanza" data-key="b1.27-sl.1">Ti si Bog tega mesta
+<strong>Chorus (x2)</strong></p><p class="hymnal-stanza" data-key="b1.26-en.4">Pour out Your Spirit on this land (x2)</p><p class="hymnal-credit" lang="en" data-key="b1.26-credit">Artist: Sue Rinaldi (Heartbeat)</p></div></article></div></div></section>
+<section class="hymnal-song" id="god-of-this-city-section" aria-labelledby="god-of-this-city-sl god-of-this-city-en"><div class="wrap" id="god-of-this-city"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="god-of-this-city-sl" tabindex="-1" data-key="b1.27-sl-h"><span class="hymnal-number">53.</span> <span>Bog tega mesta</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.27-sl.1">Ti si Bog tega mesta
 Ti si Kralj tega ljudstva
 Ti si Bog te dežele
 Ti si</p><p class="hymnal-stanza" data-key="b1.27-sl.2">Ti si luč v tej temi
@@ -1404,7 +1405,7 @@ Ti si</p><p class="hymnal-stanza" data-key="b1.27-sl.6">Ti si luč v tej temi
 Ti si upanje ubogim
 Ti si mir vsem nemirnim
 Ti si</p><p class="hymnal-stanza" data-key="b1.27-sl.7">Bog, nihče ni, kot si ti
-Bog, nihče ni, kot si ti</p><p class="hymnal-stanza" data-key="b1.27-sl.8"><strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="god-of-this-city-en" tabindex="-1" data-key="b1.27-en-h"><span class="hymnal-number">54.</span> <span>God of This City</span></h2><div><p class="hymnal-stanza" data-key="b1.27-en.1">You&#x27;re the God of this city
+Bog, nihče ni, kot si ti</p><p class="hymnal-stanza" data-key="b1.27-sl.8"><strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="god-of-this-city-en" tabindex="-1" data-key="b1.27-en-h"><span class="hymnal-number">54.</span> <span>God of This City</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.27-en.1">You&#x27;re the God of this city
 You&#x27;re the King of these people
 You&#x27;re the Lord of this nation
 You are</p><p class="hymnal-stanza" data-key="b1.27-en.2">You&#x27;re the light in this darkness
@@ -1423,8 +1424,8 @@ You are</p><p class="hymnal-stanza" data-key="b1.27-en.6">You&#x27;re the light 
 You&#x27;re the hope to the hopeless
 You&#x27;re the peace to the restless
 You are</p><p class="hymnal-stanza" data-key="b1.27-en.7">There is no one like our God
-There is no one like our God</p><p class="hymnal-stanza" data-key="b1.27-en.8"><strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.27-credit">Artists: Bluetree / Chris Tomlin</span></p></div></section>
-<section class="hymnal-song paper" id="build-your-kingdom-here-section" aria-labelledby="build-your-kingdom-here-sl build-your-kingdom-here-en"><div class="wrap" id="build-your-kingdom-here"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="build-your-kingdom-here-sl" tabindex="-1" data-key="b1.28-sl-h"><span class="hymnal-number">55.</span> <span>Bog, zavladaj tu</span></h2><div><p class="hymnal-stanza" data-key="b1.28-sl.1">Vzpostavi svojo moč
+There is no one like our God</p><p class="hymnal-stanza" data-key="b1.27-en.8"><strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.27-credit">Artists: Bluetree / Chris Tomlin</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="build-your-kingdom-here-section" aria-labelledby="build-your-kingdom-here-sl build-your-kingdom-here-en"><div class="wrap" id="build-your-kingdom-here"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="build-your-kingdom-here-sl" tabindex="-1" data-key="b1.28-sl-h"><span class="hymnal-number">55.</span> <span>Bog, zavladaj tu</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.28-sl.1">Vzpostavi svojo moč
 V naših srcih spet
 Povzdigni se v nas
 Odkrij nam naš namen
@@ -1456,7 +1457,7 @@ Prebudi speče seme v nas
 Ljubezen in moč Kristusa nam daj
 Cerkev smo mi
 Upanje za ta svet
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="build-your-kingdom-here-en" tabindex="-1" data-key="b1.28-en-h"><span class="hymnal-number">56.</span> <span>Build Your Kingdom Here</span></h2><div><p class="hymnal-stanza" data-key="b1.28-en.1">Come set Your rule and reign
+<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="build-your-kingdom-here-en" tabindex="-1" data-key="b1.28-en-h"><span class="hymnal-number">56.</span> <span>Build Your Kingdom Here</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.28-en.1">Come set Your rule and reign
 In our hearts again
 Increase in us we pray
 Unveil why we&#x27;re made
@@ -1488,8 +1489,8 @@ Awake the kingdom seed in us
 Fill us with the strength and love of Christ
 We are Your church
 We are the hope on earth
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.28-credit">Artist: Rend Collective</span></p></div></section>
-<section class="hymnal-song" id="hear-the-call-of-the-kingdom-section" aria-labelledby="hear-the-call-of-the-kingdom-sl hear-the-call-of-the-kingdom-en"><div class="wrap" id="hear-the-call-of-the-kingdom"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="hear-the-call-of-the-kingdom-sl" tabindex="-1" data-key="b1.29-sl-h"><span class="hymnal-number">57.</span> <span>Čujmo klic kraljestva</span></h2><div><p class="hymnal-stanza" data-key="b1.29-sl.1">Čujmo klic kraljestva
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.28-credit">Artist: Rend Collective</p></div></article></div></div></section>
+<section class="hymnal-song" id="hear-the-call-of-the-kingdom-section" aria-labelledby="hear-the-call-of-the-kingdom-sl hear-the-call-of-the-kingdom-en"><div class="wrap" id="hear-the-call-of-the-kingdom"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="hear-the-call-of-the-kingdom-sl" tabindex="-1" data-key="b1.29-sl-h"><span class="hymnal-number">57.</span> <span>Čujmo klic kraljestva</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.29-sl.1">Čujmo klic kraljestva
 Uprimo v Kralja oči
 Pesem ta v naših srcih
 Kot daritev zazveni
@@ -1513,7 +1514,7 @@ In sočutnost Boga
 Nosimo vest o spravi
 Miru, upanju
 Da vsi narodi ga sprejmejo!
-<strong>Refren (x2)</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="hear-the-call-of-the-kingdom-en" tabindex="-1" data-key="b1.29-en-h"><span class="hymnal-number">58.</span> <span>Hear the Call of the Kingdom</span></h2><div><p class="hymnal-stanza" data-key="b1.29-en.1">Hear the call of the kingdom
+<strong>Refren (x2)</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=FJ5OlAgcGx8">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="hear-the-call-of-the-kingdom-en" tabindex="-1" data-key="b1.29-en-h"><span class="hymnal-number">58.</span> <span>Hear the Call of the Kingdom</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.29-en.1">Hear the call of the kingdom
 Lift your eyes to the King
 Let His song rise within you
 As a fragrant offering
@@ -1537,8 +1538,8 @@ In the wonder of the cross
 Bringing peace and forgiveness
 And a hope yet to come
 Let the nations put their trust in Him
-<strong>Chorus (x2)</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.29-credit">Artist: Stuart Townend</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=FJ5OlAgcGx8">Listen on YouTube</a></p></div></section>
-<section class="hymnal-song paper" id="the-cause-of-christ-section" aria-labelledby="the-cause-of-christ-sl the-cause-of-christ-en"><div class="wrap" id="the-cause-of-christ"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-cause-of-christ-sl" tabindex="-1" data-key="b1.30-sl-h"><span class="hymnal-number">59.</span> <span>Le za Kristusa</span></h2><div><p class="hymnal-stanza" data-key="b1.30-sl.1">Naj vsi vedo, to si želim
+<strong>Chorus (x2)</strong></p><p class="hymnal-credit" lang="en" data-key="b1.29-credit">Artist: Stuart Townend</p></div></article></div></div></section>
+<section class="hymnal-song paper" id="the-cause-of-christ-section" aria-labelledby="the-cause-of-christ-sl the-cause-of-christ-en"><div class="wrap" id="the-cause-of-christ"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-cause-of-christ-sl" tabindex="-1" data-key="b1.30-sl-h"><span class="hymnal-number">59.</span> <span>Le za Kristusa</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.30-sl.1">Naj vsi vedo, to si želim
 Da le za Jezusa živim
 Njegovo cerkev bom gradil
 O njem po svetu govoril</p><p class="hymnal-stanza" data-key="b1.30-sl.2"><strong>Le za to živim
@@ -1558,7 +1559,7 @@ Pojem hvalo tebi le
 Človeške slave ne želim
 Le to o meni naj se ve
 Da sem živel
-Za tvoje sveto ime</p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-cause-of-christ-en" tabindex="-1" data-key="b1.30-en-h"><span class="hymnal-number">60.</span> <span>The Cause of Christ</span></h2><div><p class="hymnal-stanza" data-key="b1.30-en.1">The only thing I want in life
+Za tvoje sveto ime</p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-cause-of-christ-en" tabindex="-1" data-key="b1.30-en-h"><span class="hymnal-number">60.</span> <span>The Cause of Christ</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.30-en.1">The only thing I want in life
 Is to be known for loving Christ
 To build His church, to love His bride
 And make His name known far and wide</p><p class="hymnal-stanza" data-key="b1.30-en.2"><strong>For this cause I live
@@ -1578,8 +1579,8 @@ I will only sing Your praise
 Nor stature in my brother&#x27;s eye
 I pray it&#x27;s said about my life
 That I lived more
-To build Your name than mine</p></div></article></div><p class="hymnal-credit"><span data-key="b1.30-credit">Artist: Kari Jobe</span></p></div></section>
-<section class="hymnal-song" id="the-blessing-section" aria-labelledby="the-blessing-sl the-blessing-en"><div class="wrap" id="the-blessing"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-blessing-sl" tabindex="-1" data-key="b1.31-sl-h"><span class="hymnal-number">61.</span> <span>Blagoslov</span></h2><div><p class="hymnal-stanza" data-key="b1.31-sl.1">Naj Gospod te varuje
+To build Your name than mine</p><p class="hymnal-credit" lang="en" data-key="b1.30-credit">Artist: Kari Jobe</p></div></article></div></div></section>
+<section class="hymnal-song" id="the-blessing-section" aria-labelledby="the-blessing-sl the-blessing-en"><div class="wrap" id="the-blessing"><div class="hymnal-lyrics"><article class="hymnal-translation" lang="sl"><h2 id="the-blessing-sl" tabindex="-1" data-key="b1.31-sl-h"><span class="hymnal-number">61.</span> <span>Blagoslov</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.31-sl.1">Naj Gospod te varuje
 Blagoslavlja, obsije
 In ti bo milostljiv
 Naj razjasni obraz svoj
@@ -1600,7 +1601,7 @@ On je zate, on je zate</p><p class="hymnal-stanza" data-key="b1.31-sl.5">On je z
 On je zate, on je zate
 On je zate, on je zate
 <strong>Amen, amen, amen</strong>
-<strong>Amen, amen, amen</strong></p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-blessing-en" tabindex="-1" data-key="b1.31-en-h"><span class="hymnal-number">62.</span> <span>The Blessing</span></h2><div><p class="hymnal-stanza" data-key="b1.31-en.1">The Lord bless you and keep you
+<strong>Amen, amen, amen</strong></p><p class="hymnal-recording"><a class="btn" lang="en" href="https://www.youtube.com/watch?v=MojjDooQDcc">Listen on YouTube</a></p></div></article><article class="hymnal-translation" lang="en"><h2 id="the-blessing-en" tabindex="-1" data-key="b1.31-en-h"><span class="hymnal-number">62.</span> <span>The Blessing</span></h2><div class="hymnal-verses"><p class="hymnal-stanza" data-key="b1.31-en.1">The Lord bless you and keep you
 Make His face shine upon you
 And be gracious to you
 The Lord turn His face toward you
@@ -1621,7 +1622,7 @@ He is for you, He is for you</p><p class="hymnal-stanza" data-key="b1.31-en.5">H
 He is for you, He is for you
 He is for you, He is for you
 <strong>Amen, amen, amen</strong>
-<strong>Amen, amen, amen</strong></p></div></article></div><p class="hymnal-credit"><span data-key="b1.31-credit">Artist: Elevation Worship</span><a class="tlink hymnal-recording" href="https://www.youtube.com/watch?v=MojjDooQDcc">Listen on YouTube</a></p></div></section>
+<strong>Amen, amen, amen</strong></p><p class="hymnal-credit" lang="en" data-key="b1.31-credit">Artist: Elevation Worship</p></div></article></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">

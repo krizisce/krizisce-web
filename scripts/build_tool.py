@@ -663,7 +663,7 @@ def hymnal_title(song):
     return f'<span class="hymnal-number">{song["number"]}.</span> <span>{esc(song["title"])}</span>'
 
 
-def hymnal_translation(song, lang, key):
+def hymnal_translation(song, lang, key, details):
     anchor = f'{esc(song["id"])}-{lang}'
     stanzas = []
     cue = "Refren" if lang == "sl" else "Chorus"
@@ -682,7 +682,7 @@ def hymnal_translation(song, lang, key):
         stanzas.append(f'<p class="hymnal-stanza" data-key="{key}.{i}">{lyrics}</p>')
     return (f'<article class="hymnal-translation" lang="{lang}">'
             f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{hymnal_title(song)}</h2>'
-            f'<div>{"".join(stanzas)}</div></article>')
+            f'<div class="hymnal-verses">{"".join(stanzas)}{details}</div></article>')
 
 
 def b_hymnal(b, k, tool, lang):
@@ -697,16 +697,16 @@ def b_hymnal(b, k, tool, lang):
         key = f"{k}.{i}"
         links.append('<li>' + "".join(
             f'<a href="#{anchor}-{code}" lang="{code}">{hymnal_title(song)}</a>' for code, song in pair.items()) + '</li>')
-        song = pair[lang]
-        credit = f'<span data-key="{key}-credit">{esc(song["credit"])}</span>'
+        credit = f'<p class="hymnal-credit" lang="{lang}" data-key="{key}-credit">{esc(pair[lang]["credit"])}</p>'
         recording = ""
-        if song.get("recording"):
-            recording = f'<a class="tlink hymnal-recording" href="{esc(song["recording"])}">{esc(b["recording_label"])}</a>'
-        translations = "".join(hymnal_translation(version, code, f"{key}-{code}") for code, version in pair.items())
+        if recording_url := pair["sl"].get("recording"):
+            recording = (f'<p class="hymnal-recording"><a class="btn" lang="{lang}" href="{esc(recording_url)}">'
+                         f'{esc(b["recording_label"])}</a></p>')
+        translations = (hymnal_translation(pair["sl"], "sl", f"{key}-sl", recording)
+                        + hymnal_translation(pair["en"], "en", f"{key}-en", credit))
         classes = "hymnal-song paper" if i % 2 == 0 else "hymnal-song"
         sections.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}-sl {anchor}-en">'
-                        f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div>'
-                        f'<p class="hymnal-credit">{credit}{recording}</p></div></section>')
+                        f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div></div></section>')
     index = (f'<div class="wrap"><details class="hymnal-index" id="song-index">'
              f'<summary>{esc(b["nav_label"])}{DISCLOSURE_ICON}</summary><ul role="list">{"".join(links)}</ul></details>'
              '<div class="kz-break hymnal-divider" aria-hidden="true"></div></div>')
