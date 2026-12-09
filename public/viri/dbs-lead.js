@@ -50,12 +50,15 @@
   const custom = dialog.querySelector('.dbs-custom');
   const customInput = custom.querySelector('input');
   const clear = dialog.querySelector('.dbs-clear');
-  const collections = [...page.querySelectorAll('.dbs-library .group')].map(collection =>
-    [...collection.querySelectorAll('li')].map(row => ({
-      topic: row.querySelector('em').textContent,
-      reference: row.querySelector('span').textContent,
-    }))
-  );
+  const cards = page.querySelector('.dbs-library .scripture-cards');
+  const setsInGuide = cards.classList.contains('single-set') ? [cards] : [...cards.children];
+  const collections = setsInGuide.map(collection => ({
+    numbered: Boolean(collection.querySelector('.scripture-numbered')),
+    passages: [...collection.querySelectorAll('.group li, .group tbody tr')].map(row => ({
+      topic: row.querySelector('em, th').textContent,
+      reference: row.querySelector('span, td').textContent,
+    })),
+  }));
   let selected = '';
   let set = '0';
 
@@ -67,10 +70,11 @@
 
   function renderResults() {
     const terms = normalize(search.value).trim().split(/\s+/);
-    const matches = collections[Number(set)].filter(item =>
+    const collection = collections[Number(set)];
+    const matches = collection.passages.filter(item =>
       set !== '0' || terms.every(term => normalize(item.topic + ' ' + item.reference).includes(term))
     );
-    list.classList.toggle('dbs-journey', set === '1');
+    list.classList.toggle('dbs-journey', collection.numbered);
     list.replaceChildren(...matches.map(item => {
       const row = document.createElement('li');
       const button = document.createElement('button');

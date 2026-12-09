@@ -1,5 +1,6 @@
 {
  "id": "svetopisemski-sklopi",
+ "related_divider": true,
  "slug": {
   "sl": "svetopisemski-sklopi",
   "en": "scripture-sets"
@@ -15,6 +16,7 @@
    {
     "type": "handbook",
     "nav_label": "Na tej strani",
+    "nav_intro": "Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri Odkrivanju Svetega pisma lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timoteju 3,16–17). Spodaj izberite sklop glede na to, kaj želite odkrivati sami ali s svojo skupino.",
     "sections": [
      {
       "id": "disciple-making-lifestyle",
@@ -286,7 +288,7 @@
       "content": [
        "Govor na gori nam daje eno najjasnejših podob življenja pod Jezusovim gospostvom. Ti odlomki nas po obvladljivih delih vodijo skozi Mateja 5–7 in ljudem pomagajo odkrivati ter uresničevati Jezusov nauk o značaju Božjega kraljestva, odnosih, molitvi in postu, denarju in prednostnih nalogah, zaupanju v Očeta, razločevanju in poslušnosti. Sklop uporabite od začetka do konca pri Odkrivanju Svetega pisma ali izberite posamezne odlomke, kadar mora duhovna družina ali skupina rasti na določenem področju. Cilj ni le razumeti Jezusov nauk, temveč z njegovim uresničevanjem graditi življenje na njegovih besedah.",
        {
-        "items": [
+        "steps": [
          "Blagoslovljeno življenje: Matej 5,1–12",
          "Sol in luč: Matej 5,13–16",
          "Jezus izpolnjuje postavo: Matej 5,17–20",
@@ -387,14 +389,23 @@
      {
       "id": "life-principles",
       "title": "Življenjska načela",
-      "passages_from": "odkrivanje-svetega-pisma"
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu."
+      ]
      },
      {
       "id": "genesis-to-jesus",
       "title": "Od Geneze do Jezusa",
-      "passages_from": "odkrivanje-svetega-pisma"
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
+      ]
      }
-    ]
+    ],
+    "scripture_cards": true,
+    "banded": true,
+    "nav_divider": true
    }
   ]
  },
@@ -409,6 +420,7 @@
    {
     "type": "handbook",
     "nav_label": "On this page",
+    "nav_intro": "These Scripture sets are a starting point for helping people at different stages of disciple-making discover Scripture and put it into practice. You can use any passage for Discovery Bible Study. All Scripture is inspired by God and teaches, rebukes, corrects, and trains us in righteousness, equipping us for every good work (2 Timothy 3:16–17). Choose a set below based on what you or your group would like to explore next.",
     "sections": [
      {
       "id": "disciple-making-lifestyle",
@@ -680,7 +692,7 @@
       "content": [
        "The Sermon on the Mount gives one of the clearest pictures of life under the lordship of Jesus. These passages walk through Matthew 5–7 in manageable sections, helping people discover and practice Jesus' teaching about Kingdom character, relationships, prayer and fasting, money and priorities, trust in the Father, discernment, and obedience. Use the set from beginning to end with Discovery Bible Study, or choose individual passages when a Spiritual Family or group needs to grow in a particular area. The goal is not only to understand Jesus' teaching, but to build our lives on His words by putting them into practice.",
        {
-        "items": [
+        "steps": [
          "The Blessed Life: Matthew 5:1–12",
          "Salt and Light: Matthew 5:13–16",
          "Jesus Fulfills the Law: Matthew 5:17–20",
@@ -781,14 +793,23 @@
      {
       "id": "life-principles",
       "title": "Life Principles",
-      "passages_from": "odkrivanje-svetega-pisma"
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order."
+      ]
      },
      {
       "id": "genesis-to-jesus",
       "title": "Genesis to Jesus",
-      "passages_from": "odkrivanje-svetega-pisma"
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
+      ]
      }
-    ]
+    ],
+    "scripture_cards": true,
+    "banded": true,
+    "nav_divider": true
    }
   ]
  }

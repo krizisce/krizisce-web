@@ -14,7 +14,6 @@
 .pathway-movement .head h2{margin-top:0;font-size:clamp(1.6rem,4vw,2.4rem)}
 .pathway-movement-lead{max-width:65ch;margin-bottom:16px}
 .pathway-skill{margin-bottom:12px;padding:clamp(16px,3vw,24px);background:#fff;border:1px solid var(--rule);border-radius:16px}
-.pathway-skill:has(h3:target){border-color:var(--mid)}
 .pathway-skill h3{margin-bottom:6px;font-size:clamp(1.25rem,3vw,1.5rem);line-height:1.25;text-wrap:pretty}
 .pathway-skill ol{margin:12px 0;padding-inline-start:1.5em}
 .pathway-skill li+li{margin-top:4px}
