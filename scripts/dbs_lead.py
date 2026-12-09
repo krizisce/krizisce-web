@@ -103,21 +103,13 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro,
             else:
                 prompts.append(f'<li{returning}>{question}{details}</li>')
         lead = f'<p class="dbs-context" data-key="{stage_id}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
-        closing = (f'<p class="dbs-context dbs-handoff" data-key="{stage_id}-closing">{rich(stage["closing"])}</p>'
-                   if stage.get("closing") else "")
-        prompt_list = f'<ol class="dbs-prompts">{"".join(prompts)}</ol>'
-        if transition := stage.get("transition"):
-            before = transition["before_prompt"]
-            prompt_list = (f'<ol class="dbs-prompts">{"".join(prompts[:before - 1])}</ol>'
-                           f'<p class="dbs-context dbs-handoff" data-key="{stage_id}-transition">{rich(transition["text"])}</p>'
-                           f'<ol class="dbs-prompts" start="{before}">{"".join(prompts[before - 1:])}</ol>')
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'
                    f'<div class="wrap"><div class="dbs-card"><h2 id="{stage_id}-title" '
                    f'data-key="{stage_id}-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" '
                    f'width="36" height="36" aria-hidden="true">'
                    f'<use href="/assets/dbs-stages.svg#{STAGE_ICONS[i - 1]}"/></svg>{esc(stage["title"])}</h2>'
-                   f'{lead}{prompt_list}{closing}</div>{recap}</div></section>')
+                   f'{lead}<ol class="dbs-prompts">{"".join(prompts)}</ol></div>{recap}</div></section>')
 
     if b.get("tips"):
         tips = "".join(f'<li data-key="{key}-tips-{i}">{rich(tip)}</li>' for i, tip in enumerate(b["tips"], 1))

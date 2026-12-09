@@ -30,8 +30,6 @@
 .dbs-resource .dbs-card h2{padding:17px var(--dbs-card-inset);font-size:clamp(1.35rem,4.7vw,1.9rem)}
 .dbs-stage-icon{flex:none;width:clamp(39px,4.5vw,51px);height:auto;fill:var(--orange)}
 .dbs-resource .dbs-context{padding:10px var(--dbs-card-inset);color:var(--ink-soft)}
-.dbs-resource .dbs-handoff{margin:0 var(--dbs-card-inset);padding:10px 12px;border-inline-start:3px solid var(--ochre);background:var(--paper);color:var(--navy);font-weight:600}
-.dbs-resource .dbs-handoff:last-child{margin-bottom:var(--dbs-card-inset)}
 .dbs-resource .dbs-prompts{padding:0 var(--dbs-card-inset);list-style:none}
 .dbs-resource .dbs-prompts>li{position:relative;padding:14px 0;font:500 clamp(1.05rem,3.9vw,1.25rem)/1.46 var(--sans)}
 .dbs-prompts>li:has(.dbs-note)>p{min-height:44px;align-content:center;padding-inline-end:48px}

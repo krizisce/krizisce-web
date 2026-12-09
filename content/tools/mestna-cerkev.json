@@ -32,7 +32,6 @@
        "Kaj želimo, da ljudje okoli nas doživijo prek naše skupnosti, in kako lahko s tem približamo Božje kraljestvo ljudem v našem oikosu, občini in državi?"
       ],
       "lead": "Začnite v večji skupini. Ni treba, da vsak odgovori na vsako vprašanje, vendar naredite prostor za vse, ki bi radi sodelovali.",
-      "closing": "Zdaj se razdelite v skupine po tri do pet ljudi, da lahko vsi sodelujejo. Kadar je mogoče, premešajte ljudi iz različnih mikrocerkva, namesto da ostanete skupaj.",
       "notes": [
        {
         "prompt": "Kako bomo danes skupaj slavili Jezusa: s pesmijo, branjem psalma ali molitvijo Očenaš?",
@@ -63,7 +62,8 @@
        "Kaj nas ta odlomek uči o Bogu?",
        "Kaj nas ta odlomek uči o ljudeh?",
        "Kaj ti je v odlomku še posebej izstopalo?"
-      ]
+      ],
+      "lead": "Zdaj se razdelite v skupine po tri do pet ljudi, da lahko vsi sodelujejo. Kadar je mogoče, premešajte ljudi iz različnih mikrocerkva, namesto da ostanete skupaj."
      },
      {
       "title": "Pogled naprej",
@@ -74,11 +74,7 @@
        "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
        "Kdaj se spet dobimo?"
       ],
-      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah.",
-      "transition": {
-       "before_prompt": 3,
-       "text": "Znova se zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje."
-      }
+      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah. Znova se zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje."
      }
     ],
     "notes_from": "druzinska-miza",
@@ -126,7 +122,6 @@
        "What do we want people around us to experience through our community, and how can that help bring God's Kingdom near in our oikos, občina, and nation?"
       ],
       "lead": "Begin as a larger group. Not everyone needs to answer every question, but make space for as many people to engage as would like to.",
-      "closing": "At this point, split into groups of 3–5 people so everyone can participate. When possible, mix people from different microchurches rather than staying together.",
       "notes": [
        {
         "prompt": "How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord's Prayer?",
@@ -157,7 +152,8 @@
        "What does this passage teach us about God?",
        "What does this passage teach us about people?",
        "What else stands out to you in the passage?"
-      ]
+      ],
+      "lead": "At this point, split into groups of 3–5 people so everyone can participate. When possible, mix people from different microchurches rather than staying together."
      },
      {
       "title": "Looking Forward",
@@ -168,11 +164,7 @@
        "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
        "When are we meeting next?"
       ],
-      "lead": "Answer the first two questions in your small group.",
-      "transition": {
-       "before_prompt": 3,
-       "text": "Gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting."
-      }
+      "lead": "Answer the first two questions in your small group. Gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting."
      }
     ],
     "notes_from": "druzinska-miza",
