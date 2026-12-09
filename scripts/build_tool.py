@@ -231,13 +231,23 @@ def source_scripture_set(tool_id, set_id, lang):
 
 
 def meeting_passages(source, lang):
-    if set_id := source.get("id"):
-        scripture_set = source_scripture_set(source["tool"], set_id, lang)
-        items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
-                 for group in scripture_set["groups"] for item in group["items"]]
-        return [dict(h=scripture_set["heading_html"], items=items)]
-    tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
-    return next(block["passages"] for block in tool[lang]["blocks"] if block["type"] == "dbs")
+    if section_id := source.get("section"):
+        tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
+        section = next(group for block in tool[lang]["blocks"] if block["type"] == "handbook"
+                       for group in block["sections"] if group["id"] == section_id)
+        themes = []
+        for entry in section["content"]:
+            if isinstance(entry, dict) and "heading" in entry:
+                themes.append(dict(h=entry["heading"], items=[]))
+            elif isinstance(entry, dict) and "items" in entry:
+                for entry_text in entry["items"]:
+                    topic, reference = entry_text.split(": ", 1)
+                    themes[-1]["items"].append(dict(t=topic, ref=reference))
+        return [dict(h=section["title"], themes=themes)]
+    scripture_set = source_scripture_set(source["tool"], source["id"], lang)
+    items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
+             for group in scripture_set["groups"] for item in group["items"]]
+    return [dict(h=scripture_set["heading_html"], items=items)]
 
 
 def meeting_stages_with_shared_notes(stages, source_tool, lang):
@@ -275,8 +285,14 @@ def group_cards(b, k):
             gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
                       + scripture_practice_rows(g, key, columns) + '</div>')
             continue
-        gs.append(f'<div class="group"><h3 data-key="{k}.{gi}-h">{marker}{esc(g["h"])}</h3>'
-                  + scripture_group_rows(g["items"], f"{k}.{gi}") + '</div>')
+        key = f"{k}.{gi}"
+        if themes := g.get("themes"):
+            rows = "".join(f'<h4 data-key="{key}.{i}-h">{esc(theme["h"])}</h4>'
+                           + scripture_group_rows(theme["items"], f"{key}.{i}")
+                           for i, theme in enumerate(themes, 1))
+        else:
+            rows = scripture_group_rows(g["items"], key)
+        gs.append(f'<div class="group"><h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>{rows}</div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):

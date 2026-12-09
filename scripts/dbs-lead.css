@@ -32,6 +32,7 @@
 .dbs-resource .dbs-context{padding:10px var(--dbs-card-inset);color:var(--ink-soft)}
 .dbs-resource .dbs-prompts{padding:0 var(--dbs-card-inset);list-style:none}
 .dbs-resource .dbs-prompts>li{position:relative;padding:14px 0;font:500 clamp(1.05rem,3.9vw,1.25rem)/1.46 var(--sans)}
+.dbs-resource .dbs-prompts>.dbs-prompt-divider{border-top-width:2px}
 .dbs-prompts>li:has(.dbs-note)>p{min-height:44px;align-content:center;padding-inline-end:48px}
 .dbs-note>summary{position:absolute;inset:14px 0 auto auto;display:grid;place-items:center;width:44px;height:44px}
 .dbs-toggle{cursor:pointer;list-style:none}
@@ -61,6 +62,7 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-library{padding-block-start:clamp(24px,4vw,48px)}
 .dbs-library .groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));align-items:start}
 .dbs-library .group h3{font-weight:700}
+.dbs-library .group h4{margin:18px 0 6px;font-size:1rem}
 .dbs-library .group li span{white-space:normal;text-align:end}
 .dbs-library .head b{color:var(--navy)}
 .dbs-resources{margin-top:12px}

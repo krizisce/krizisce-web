@@ -101,7 +101,8 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro,
                                f'<button type="button" class="dbs-choose" aria-haspopup="dialog" hidden>'
                                f'{u["choose"]}</button>{details}</li>')
             else:
-                prompts.append(f'<li{returning}>{question}{details}</li>')
+                divider = ' class="dbs-prompt-divider"' if j == stage.get("divider_before_prompt") else ""
+                prompts.append(f'<li{divider}{returning}>{question}{details}</li>')
         lead = f'<p class="dbs-context" data-key="{stage_id}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
         recap = render_recap(lang) if i == len(stages) else ""
         out.append(f'<section class="dbs-stage" id="{stage_id}" aria-labelledby="{stage_id}-title">'

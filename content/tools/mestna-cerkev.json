@@ -74,7 +74,8 @@
        "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
        "Kdaj se spet dobimo?"
       ],
-      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah. Znova se zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje."
+      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah. Znova se zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje.",
+      "divider_before_prompt": 3
      }
     ],
     "notes_from": "druzinska-miza",
@@ -86,9 +87,10 @@
      "Mestna cerkev se lahko srečuje na katerem koli kraju, ki ustreza zbranim ljudem: doma, v najetem prostoru, kavarni, skupnostnem prostoru, parku ali drugem dostopnem kraju. Naj bo preprosta, vključujoča in ponovljiva ter naj daje prostor slavljenju, zgodbam, molitvi, Svetemu pismu, poslušnosti, preprostemu opremljanju in pošiljanju nazaj v vsakdanje življenje. Podobno kot Družinska miza lahko tudi Mestna cerkev poteka ob obroku; začnite s hrano in z vprašanji Pogleda nazaj. Je tudi naraven čas za skupno obhajanje Gospodove večerje."
     ],
     "passages_title": "Svetopisemski sklopi",
-    "passages_intro": "Za skupno temo ali niz srečanj izberite enega od svetopisemskih sklopov.",
+    "passages_intro": "Za skupno temo ali niz srečanj o ljubezni, edinosti, služenju in molitvi uporabite sklop Življenje »drug z drugim«.",
     "passages_from": {
-     "tool": "odkrivanje-svetega-pisma"
+     "tool": "svetopisemski-sklopi",
+     "section": "the-one-another-life"
     },
     "related": {
      "url": "/viri/svetopisemski-sklopi",
@@ -164,7 +166,8 @@
        "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
        "When are we meeting next?"
       ],
-      "lead": "Answer the first two questions in your small group. Gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting."
+      "lead": "Answer the first two questions in your small group. Gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting.",
+      "divider_before_prompt": 3
      }
     ],
     "notes_from": "druzinska-miza",
@@ -176,9 +179,10 @@
      "City Church can meet wherever it fits the people gathering: in a home, rented room, café, community space, park, or other accessible place. Keep it simple, participatory, and reproducible, while making space for worship, stories, prayer, Scripture, obedience, simple equipping, and commissioning back into everyday life. Like Family Table, City Church can be shared over a meal, beginning with food and the Looking Back questions. It is also a natural time to share the Lord's Supper together."
     ],
     "passages_title": "Scripture Sets",
-    "passages_intro": "Use a Scripture set for a shared theme or series.",
+    "passages_intro": "Use The One Another Life for a shared theme or series on love, unity, service, and prayer.",
     "passages_from": {
-     "tool": "odkrivanje-svetega-pisma"
+     "tool": "svetopisemski-sklopi",
+     "section": "the-one-another-life"
     },
     "related": {
      "url": "/viri/en/scripture-sets",
