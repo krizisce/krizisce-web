@@ -22,6 +22,9 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/training-layout.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --sky:#8FB3D1;
@@ -131,16 +134,15 @@ section{padding-block:clamp(48px,6vw,88px)}
 
 /* vision */
 .vis{background:var(--paper)}
-.vis .head{max-width:46em}
-.vis h2{font-size:clamp(30px,4vw,54px);line-height:1.06;margin-top:14px}
-.vis .head p{margin-top:16px;color:var(--ink-soft);font-size:18.5px;max-width:36em}
-.grow{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:g}
-.grow li{counter-increment:g;background:var(--ivory);border-radius:var(--r);padding:22px 22px 24px;border-top:4px solid var(--c)}
-.grow li::before{content:counter(g);display:block;font:800 34px/1 var(--display);letter-spacing:-.04em;color:var(--c);margin-bottom:10px}
-.grow b{display:block;font:600 19px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:6px}
-.grow span{color:var(--ink-soft);font-size:16px;line-height:1.5}
-@media (max-width:960px){.grow{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.grow{grid-template-columns:1fr}}
+.vis .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+.vis h2{font-size:clamp(30px,4vw,54px);line-height:1.06;margin-top:14px;text-wrap:pretty}
+.vis .head p{margin-top:16px;color:var(--ink-soft);font-size:18.5px}
+.grow{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grow li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 18px;align-content:start;background:var(--ivory);border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
+.grow .n{grid-row:span 2;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.grow h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
+.grow p{color:var(--ink-soft);font-size:17px;line-height:1.55}
+@media (max-width:740px){.grow{grid-template-columns:1fr}.grow li{grid-template-columns:32px minmax(0,1fr);padding-inline:18px}.grow .n{font-size:32px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -174,7 +176,6 @@ main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06
 .close p.big{font:italic 300 clamp(26px,3.2vw,40px)/1.3 var(--serif);text-wrap:balance}
 .close p.small{margin-top:18px;color:rgba(249,243,231,.78);font-size:17.5px}
 .close .ctas{justify-content:center;margin-top:30px}
-.close .kz-s{width:22px;color:var(--ochre);margin-bottom:18px}
 
 footer{padding-block:36px 48px;color:var(--ink-soft);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
@@ -188,16 +189,20 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .fit p,.history p{max-width:62ch;color:var(--ink-soft)}
 .fit a,.history a,.form-link a{text-underline-offset:4px;text-decoration-thickness:2px}
 #en-teden,#zemljevid,#prijava{scroll-margin-top:16px}
-.week-rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-inline-start:24px;max-width:1000px}
+.nine{background:var(--paper)}
+.week-rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-inline-start:24px}
 .week-rhythm li{padding-inline-end:12px;color:var(--ink-soft)}
 .week-rhythm li::marker{font-weight:700;color:var(--navy)}
 .week-rhythm b{display:block;color:var(--navy)}
-.sample{max-width:68rem;margin-top:32px;padding:clamp(20px,4vw,36px);border:1px solid var(--rule);border-inline-start:4px solid var(--orange);border-radius:var(--r);background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:20px clamp(24px,4vw,48px)}
+.sample{margin-top:32px;padding:clamp(20px,4vw,36px);border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:20px clamp(24px,4vw,48px)}
 .sample-intro{max-width:34ch}
 .sample-intro p{color:var(--ink-soft)}
 .sample-passage{margin-top:16px}
-.sample-questions{margin:0;padding:0;list-style:none}
-.sample-questions li+li{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.sample-exercise{color:var(--ink-soft);font-size:17.5px;line-height:1.55}
+.sample-questions{margin:12px 0 0;padding:0;list-style:none}
+.sample-questions li{position:relative;padding-inline-start:24px}
+.sample-questions li+li{margin-top:10px}
+.sample-questions .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em;width:11px;color:var(--blue);transform:rotate(90deg)}
 @media (max-width:740px){.sample{grid-template-columns:1fr}}
 .cycle-disclosure{margin-top:22px;border:1px solid var(--rule);border-radius:var(--r);padding-inline:18px}
 .cycle-disclosure summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:600}
@@ -226,7 +231,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>ITGM · Invitation to God’s Movement</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>ITGM</span>
         <h1>Povabilo v <em>Božje gibanje</em></h1>
         <p class="q">Kako bi izgledalo vaše mesto, če bi v njem vse več ljudi sledilo Jezusu?</p>
         <p class="lead">V devetih tednih boste z drugimi raziskovali, kaj Bog že dela v vašem kraju, in vsak teden naredili konkreten korak, da se mu pri tem pridružite.</p>
@@ -278,11 +283,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <p>To je ena od vaj iz programa ITGM. Pokaže, kako nam Sveto pismo pomaga razmisliti, kako danes delamo učence tam, kjer živimo.</p>
           <a class="btn ghost sample-passage" href="https://biblija.net/biblija.cgi?id0=14&amp;l=sl&amp;m=Lk+15">Preberite Luka 15,1–32</a>
         </div>
-        <ul class="sample-questions">
-          <li>Jezus pove tri zgodbe o tem, kako Bog išče ljudi. Kaj nam te zgodbe povedo o <strong>poslanstvu Jezusa in njegovega kraljestva</strong> pri uresničevanju Božje vizije?</li>
-          <li>Kako se te tri zgodbe že odražajo v vaši viziji ali služenju?</li>
-          <li>Kaj bi morali spremeniti?</li>
-        </ul>
+        <div class="sample-exercise">
+          <p>Jezus nam pove tri zgodbe o tem, kako Bog išče ljudi.</p>
+          <ul class="sample-questions" role="list">
+            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj nam te zgodbe povedo o <strong>poslanstvu Jezusa in njegovega kraljestva</strong> pri uresničevanju Božje vizije?</li>
+            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kako se te tri zgodbe že odražajo v vaši viziji ali služenju?</li>
+            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj bi morali spremeniti?</li>
+          </ul>
+        </div>
       </aside>
     </div>
   </section>
@@ -353,17 +361,18 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   <section class="vis" id="vizija">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head">
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Večja slika</span>
         <h2>Kaj, če bi se Božje kraljestvo širilo od osebe do osebe, od skupnosti do skupnosti?</h2>
         <p>Predstavljajte si svoje mesto ali kraj čez nekaj let. Vedno več ljudi spoznava Jezusa. Nastajajo majhne skupnosti, kjer se ljudje družijo, molijo in berejo Božjo besedo. Učenci pomagajo drugim, da postanejo učenci, nove ekipe pa delo nadaljujejo še drugje.</p>
         <p>Delanje učencev ni omejeno na posamezne duhovne pogovore. Bog rad deluje po običajnih ljudeh na običajnih krajih in nas vabi, da mu zaupamo in storimo naslednji korak. Ne obljubljamo številk; želimo se le naučiti vztrajno hoditi za njim.</p>
       </div>
-      <ol class="grow" aria-label="Kako se Božje kraljestvo širi">
-        <li style="--c:var(--orange)"><b>Učenci</b><span>Ljudje se učijo hoditi za Jezusom.</span></li>
-        <li style="--c:var(--mid)"><b>Učenci, ki delajo učence</b><span>Tisti, ki so našli, pomagajo najti druge.</span></li>
-        <li style="--c:var(--ochre)"><b>Nove skupnosti vere</b><span>Nastajajo skupine, kjer ljudje skupaj molijo, se učijo in rastejo.</span></li>
-        <li style="--c:var(--clay)"><b>Nove ekipe</b><span>Delo se nadaljuje še v drugih soseskah in mestih.</span></li>
+      <ol class="grow" role="list" aria-label="Kako se Božje kraljestvo širi">
+        <li><span class="n" aria-hidden="true">1</span><h3>Učenci</h3><p>Ljudje se učijo hoditi za Jezusom.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Učenci, ki delajo učence</h3><p>Tisti, ki so našli, pomagajo najti druge.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Nove skupnosti vere</h3><p>Nastajajo skupine, kjer ljudje skupaj molijo, se učijo in rastejo.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Nove ekipe</h3><p>Delo se nadaljuje še v drugih soseskah in mestih.</p></li>
       </ol>
     </div>
   </section>
@@ -388,7 +397,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <!-- CLOSE -->
   <section class="close">
     <div class="wrap">
-      <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
       <p class="big">Naša želja je, da ITGM ne bi bil le še eno usposabljanje, ampak začetek nečesa novega v vašem kraju. Želimo se učiti prepoznavati Božje delovanje, graditi odnose z ljudmi in pomagati novim Jezusovim učencem, da tudi sami vodijo druge k njemu.</p>
       <p class="small">Devet tednov mine, a poslušanje Boga, koraki poslušnosti in množenje učencev lahko postanejo način življenja. Veseli bomo, če se nam pridružite.</p>
       <div class="ctas"><a class="btn warm" href="#prijava">Prijavite se na ITGM</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanja? Pišite nam</a></div>
