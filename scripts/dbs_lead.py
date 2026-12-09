@@ -62,11 +62,11 @@ def render_modes(lang, facilitate=None, *, first_meeting=True):
 
 
 def render(b, key, lang, rich, render_list, group_cards, process_open, *,
-           intro, note_extras, guide_divider, stage_icons=None, extra_guide=""):
+           intro, note_extras, guide_divider, stage_icons=None, extra_guide="", scripture_set=None):
     u = UI[lang]
     stages = b["stages"]
     stage_icons = stage_icons or STAGE_ICONS
-    passages = b.get("passages")
+    passages = b.get("passages") or scripture_set
     subtitle = b.get("guide_subtitle")
     intro_class = "dbs-guide dbs-intro" if subtitle else "dbs-guide dbs-intro intro"
     heading = f'<h2 data-key="{key}-subtitle">{esc(subtitle)}</h2>' if subtitle else ""
@@ -125,19 +125,25 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
                                f"{key}-group-tips"))
     out.append(extra_guide)
     if passages:
-        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider))
+        out.append(render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set))
     else:
         out.append('</div>')
     out.append('<script src="/viri/dbs-lead.js" defer></script>')
     return "".join(out)
 
 
-def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider):
+def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider, scripture_set):
     u = UI[lang]
     out = []
     if guide_divider:
         out.append('<div class="wrap"><div class="kz-break dbs-guide-divider" aria-hidden="true"></div></div>')
-    collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
+    if scripture_set:
+        title = scripture_set["heading_html"]
+        collections = f'<h3 class="dbs-set-title">{title}</h3>' + group_cards(scripture_set, f"{key}-sets")
+        set_titles = [title]
+    else:
+        collections = group_cards(dict(groups=b["passages"]), f"{key}-sets")
+        set_titles = [esc(group["h"]) for group in b["passages"]]
     related = b["related"]
     out += [
         f'<section class="dbs-library" id="{key}-passages"><div class="wrap">'
@@ -148,8 +154,8 @@ def render_scripture_sections(b, key, lang, rich, group_cards, guide_divider):
         f'<div class="dbs-dialog-head"><h2 id="{key}-picker-title">{u["choose"]}</h2>'
         f'<form method="dialog"><button autofocus>{u["close"]}</button></form></div>'
         f'<div class="dbs-sets" role="group" aria-label="{esc(b["passages_title"])}">'
-        + "".join(f'<button type="button" data-set="{i}" aria-pressed="false">{esc(group["h"])}</button>'
-                  for i, group in enumerate(b["passages"]))
+        + "".join(f'<button type="button" data-set="{i}" aria-pressed="false">{title}</button>'
+                  for i, title in enumerate(set_titles))
         + f'<button type="button" data-set="custom" aria-pressed="false">{u["custom"]}</button></div>'
         f'<div class="dbs-results"><label>{u["search"]}<input type="search"></label>'
         f'<p role="status" hidden>{u["empty"]}</p><ol></ol></div>'
