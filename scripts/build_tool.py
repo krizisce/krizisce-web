@@ -558,7 +558,7 @@ def handbook_content(entries, key):
     return parts
 
 
-def meeting_note_extras(note, key, lang):
+def meeting_note_extras(note, key, lang, page_url):
     parts = handbook_content([{"items": note["items"]}], f"{key}-bullets") if note.get("items") else []
     if guide := note.get("handbook_guide"):
         source = json.loads((ROOT / "content/tools" / f'{guide["tool"]}.json').read_text(encoding="utf-8"))
@@ -567,7 +567,10 @@ def meeting_note_extras(note, key, lang):
         start = next(i for i, entry in enumerate(entries) if isinstance(entry, dict) and entry.get("id") == guide["id"])
         end = next((i for i in range(start + 1, len(entries))
                     if isinstance(entries[i], dict) and "heading" in entries[i]), len(entries))
-        guide_body = "".join(handbook_content(entries[start + 1:end], f"{key}-guide"))
+        self_link = re.compile(r"\[([^\[\]\n]+)\]\(" + re.escape(page_url) + r"\)")
+        guide_entries = [self_link.sub(r"\1", entry) if isinstance(entry, str) else entry
+                         for entry in entries[start + 1:end]]
+        guide_body = "".join(handbook_content(guide_entries, f"{key}-guide"))
         parts.append(f'<details class="dbs-note-guide"><summary class="dbs-toggle">'
                      f'{esc(entries[start]["heading"])}{DISCLOSURE_ICON}</summary>{guide_body}</details>')
     return "".join(parts)
@@ -751,7 +754,7 @@ def build(tool, lang):
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
                                dbs_process_open(lang, "b1"),
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
-                               note_extras=lambda note, key: meeting_note_extras(note, key, lang),
+                               note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
