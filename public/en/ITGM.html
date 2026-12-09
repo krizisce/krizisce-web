@@ -37,10 +37,10 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 a{color:inherit}p{margin:0}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
-.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
 .btn:hover{background:var(--blue);transform:translateY(-1px)}
 .btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
@@ -68,7 +68,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 /* the map */
 .map{background:var(--ivory);padding-block:clamp(48px,6vw,96px)}
 .map .head{max-width:46em;margin-bottom:clamp(20px,3vw,40px)}
-.map h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;margin-top:14px}
+.map h2{margin-top:14px}
 .map .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 .cycle{margin:0 auto;max-width:980px}
 .cycle svg{display:block;width:100%;height:auto;overflow:visible}
@@ -149,7 +149,8 @@ section{padding-block:clamp(48px,6vw,88px)}
 
 /* content blocks */
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,80px)}
-.cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
+main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06}
+.signup h2{margin-top:14px}
 .cols .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
 @media (max-width:860px){.cols{grid-template-columns:1fr}}
 
@@ -226,7 +227,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Nine-week training · ITGM</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Nine-week training · ITGM</span>
         <h1>Invitation to <em>God’s Movement</em></h1>
         <p class="q">What could your city look like if more and more people followed Jesus?</p>
         <p class="lead">Over nine weeks, you’ll explore what God is already doing where you live and take a practical step each week to join Him.</p>
@@ -251,7 +252,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="fit" id="komu">
     <div class="wrap cols">
       <div>
-        <h2>Who is it <em>for?</em></h2>
+        <h2>Who is it for?</h2>
         <p>ITGM is for anyone who wants to recognize what God is doing where they live and take practical steps toward making disciples who make disciples and starting new faith communities. You’re welcome whether you’re just getting started or already leading a group.</p>
       </div>
       <div>
@@ -264,7 +265,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="nine" id="en-teden">
     <div class="wrap">
       <div class="head">
-        <h2>What does a <em>week look like?</em></h2>
+        <h2>What does a week look like?</h2>
         <p>Set aside time for five reflections during the week, 30–45 minutes each. We meet on Zoom for 75 minutes on Mondays.</p>
       </div>
       <ol class="week-rhythm">
@@ -290,7 +291,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="map" id="zemljevid">
     <div class="wrap">
       <div class="head">
-        <h2>Explore all <em>nine weeks</em></h2>
+        <h2>Explore all nine weeks</h2>
         <p>We’ll start by imagining what our city could look like if more people followed Jesus. Then we’ll take practical steps: pray, build relationships, find people God is preparing, make disciples, cultivate new faith communities, and launch new teams. Then we begin again with new people and new teams.</p>
       </div>
 
@@ -338,8 +339,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="signup" id="prijava">
     <div class="wrap cols">
       <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Register</span>
-        <h2>Join <em>us</em></h2>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Register</span>
+        <h2>Join us</h2>
         <p class="intro">Starts Monday, February 8, 2027, at 8:15 p.m. Slovenia time on Zoom.</p>
         <p class="next"><b>What happens next?</b> After you register, we’ll send payment details (€20) and ask for the address where we should mail your printed workbook.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20questions">Questions about joining? Email us</a></p>
@@ -354,8 +355,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="vis" id="vizija">
     <div class="wrap">
       <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>The bigger picture</span>
-        <h2>What if God’s Kingdom spread <em>from person to person and community to community?</em></h2>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The bigger picture</span>
+        <h2>What if God’s Kingdom spread from person to person and community to community?</h2>
         <p>Imagine your city or town a few years from now. More people are getting to know Jesus. Small communities are forming where people share life, pray, and read God’s Word. Disciples help others become disciples, and new teams carry the work into other places.</p>
         <p>Making disciples goes beyond individual spiritual conversations. God loves to work through ordinary people in ordinary places, inviting us to trust Him and take the next step. We make no promises about numbers. We want to learn to follow Him faithfully.</p>
       </div>
@@ -370,7 +371,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   <section class="history">
     <div class="wrap">
-      <h2>How ITGM <em>began</em></h2>
+      <h2>How ITGM began</h2>
       <p>ITGM grew out of research and experience in making disciples in cities around the world. The material comes from <a href="https://twofoureight.org">Two Four Eight</a>.</p>
       <details class="cycle-disclosure">
         <summary>See the history of the training</summary>

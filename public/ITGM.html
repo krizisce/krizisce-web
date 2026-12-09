@@ -36,10 +36,10 @@ body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--s
 a{color:inherit}p{margin:0}
 :focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
-h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
 .label .kz-s{width:11px;color:var(--orange)}
-.btn{display:inline-flex;align-items:center;gap:.6em;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;font:500 15.5px/1 var(--sans);text-decoration:none;padding:15px 22px;border-radius:999px;background:var(--navy);color:var(--ivory);border:0;cursor:pointer;transition:background .25s,transform .25s}
 .btn:hover{background:var(--blue);transform:translateY(-1px)}
 .btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
@@ -67,7 +67,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 /* the map */
 .map{background:var(--ivory);padding-block:clamp(48px,6vw,96px)}
 .map .head{max-width:46em;margin-bottom:clamp(20px,3vw,40px)}
-.map h2{font-size:clamp(34px,4.4vw,60px);line-height:1.04;margin-top:14px}
+.map h2{margin-top:14px}
 .map .head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
 .cycle{margin:0 auto;max-width:980px}
 .cycle svg{display:block;width:100%;height:auto;overflow:visible}
@@ -148,7 +148,8 @@ section{padding-block:clamp(48px,6vw,88px)}
 
 /* content blocks */
 .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(32px,5vw,80px)}
-.cols h2{font-size:clamp(30px,3.6vw,48px);line-height:1.06;margin-top:14px}
+main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06}
+.signup h2{margin-top:14px}
 .cols .intro{margin-top:16px;color:var(--ink-soft);font-size:18px;max-width:30em}
 @media (max-width:860px){.cols{grid-template-columns:1fr}}
 
@@ -225,7 +226,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>ITGM · Invitation to God’s Movement</span>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>ITGM · Invitation to God’s Movement</span>
         <h1>Povabilo v <em>Božje gibanje</em></h1>
         <p class="q">Kako bi izgledalo vaše mesto, če bi v njem vse več ljudi sledilo Jezusu?</p>
         <p class="lead">V devetih tednih boste z drugimi raziskovali, kaj Bog že dela v vašem kraju, in vsak teden naredili konkreten korak, da se mu pri tem pridružite.</p>
@@ -250,7 +251,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="fit" id="komu">
     <div class="wrap cols">
       <div>
-        <h2>Komu je <em>namenjen?</em></h2>
+        <h2>Komu je namenjen?</h2>
         <p>ITGM je za vse, ki želijo skupaj z drugimi prepoznati Božje delovanje v svojem kraju in narediti praktične korake k množenju učencev in nastajanju novih skupnosti vere. Dobrodošli, če šele začenjate ali če že vodite skupino.</p>
       </div>
       <div>
@@ -263,7 +264,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="nine" id="en-teden">
     <div class="wrap">
       <div class="head">
-        <h2>Kako poteka <em>teden?</em></h2>
+        <h2>Kako poteka teden?</h2>
         <p>Med tednom si vzamete čas za pet razmišljanj, po 30–45 minut. Ob ponedeljkih se za 75 minut srečamo prek Zooma.</p>
       </div>
       <ol class="week-rhythm">
@@ -289,7 +290,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="map" id="zemljevid">
     <div class="wrap">
       <div class="head">
-        <h2>Poglejte vseh <em>devet tednov</em></h2>
+        <h2>Poglejte vseh devet tednov</h2>
         <p>Najprej bomo odkrivali, kako bi lahko izgledalo naše mesto, če bi v njem vse več ljudi sledilo Jezusu. Nato bomo naredili konkretne korake: molili, gradili odnose, iskali ljudi, ki jih Bog že pripravlja, delali učence, oblikovali nove skupnosti vere in ustanavljali nove ekipe. Ko krog obhodimo, ga začnemo znova, z novimi ljudmi in novimi ekipami.</p>
       </div>
 
@@ -337,8 +338,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="signup" id="prijava">
     <div class="wrap cols">
       <div>
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Prijava</span>
-        <h2>Pridružite se <em>nam</em></h2>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prijava</span>
+        <h2>Pridružite se nam</h2>
         <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 prek Zooma.</p>
         <p class="next"><b>Kaj sledi?</b> Po prijavi vam bomo poslali podatke za plačilo (20 €) in vas prosili za naslov, kamor vam pošljemo tiskan delovni zvezek.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanje o udeležbi? Pišite nam</a></p>
@@ -353,8 +354,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="vis" id="vizija">
     <div class="wrap">
       <div class="head">
-        <span class="label"><i class="kz-s kz-s-orange" aria-hidden="true"></i>Večja slika</span>
-        <h2>Kaj, če bi se Božje kraljestvo širilo <em>od osebe do osebe, od skupnosti do skupnosti?</em></h2>
+        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Večja slika</span>
+        <h2>Kaj, če bi se Božje kraljestvo širilo od osebe do osebe, od skupnosti do skupnosti?</h2>
         <p>Predstavljajte si svoje mesto ali kraj čez nekaj let. Vedno več ljudi spoznava Jezusa. Nastajajo majhne skupnosti, kjer se ljudje družijo, molijo in berejo Božjo besedo. Učenci pomagajo drugim, da postanejo učenci, nove ekipe pa delo nadaljujejo še drugje.</p>
         <p>Delanje učencev ni omejeno na posamezne duhovne pogovore. Bog rad deluje po običajnih ljudeh na običajnih krajih in nas vabi, da mu zaupamo in storimo naslednji korak. Ne obljubljamo številk; želimo se le naučiti vztrajno hoditi za njim.</p>
       </div>
@@ -369,7 +370,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   <section class="history">
     <div class="wrap">
-      <h2>Kako je ITGM <em>nastal</em></h2>
+      <h2>Kako je ITGM nastal</h2>
       <p>Program je zrasel iz raziskovanja in izkušenj delanja učencev v mestih po svetu. Vsebino pripravlja <a href="https://twofoureight.org">Two Four Eight</a>.</p>
       <details class="cycle-disclosure">
         <summary>Poglej zgodovino programa</summary>

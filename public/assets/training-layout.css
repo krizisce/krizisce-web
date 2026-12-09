@@ -3,8 +3,8 @@
 .training-actions .btn{min-height:44px;padding:12px 18px;white-space:nowrap}
 .training-cta-short{display:none}
 .training-page .hero{padding-block-start:var(--resource-hero-top)}
-.training-page .hero h1{font:500 clamp(42px,6vw,84px)/1.02 var(--serif);letter-spacing:-.03em}
-.training-page .hero h1 em{font-weight:inherit}
+.training-page:not(.itgm-training) .hero h1{font:500 clamp(42px,6vw,84px)/1.02 var(--serif);letter-spacing:-.03em}
+.training-page:not(.itgm-training) .hero h1 em{font-weight:inherit}
 .training-page .hero .label{color:var(--navy)}
 .restoring-language :is(main,footer){visibility:hidden}
 .itgm-diagram-heading,.itgm-diagram-label{fill:var(--navy);font:700 49px var(--display);text-anchor:middle}
