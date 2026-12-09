@@ -728,7 +728,9 @@ def build(tool, lang):
             meeting = {**meeting, "passages": [dict(h=scripture_set["heading_html"], items=items)]}
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
-                               dbs_process_open(lang, "b1"), guide_body)
+                               dbs_process_open(lang, "b1"),
+                               intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
+                               extra_guide=guide_body)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))

@@ -60,12 +60,13 @@ def render_modes(lang, facilitate=None):
             f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label></div>')
 
 
-def render(b, key, lang, rich, render_list, group_cards, process_open, extra_guide=""):
+def render(b, key, lang, rich, render_list, group_cards, process_open, *, intro, extra_guide=""):
     u = UI[lang]
     stages = b["stages"]
-    out = [f'<section class="dbs-guide dbs-intro"><div class="wrap">'
-           f'<h2 data-key="{key}-subtitle">{esc(b["guide_subtitle"])}</h2>'
-           f'<p data-key="{key}-intro">{rich(b["guide_intro"])}</p></div></section>',
+    subtitle = b.get("guide_subtitle")
+    intro_class = "dbs-guide dbs-intro" if subtitle else "dbs-guide dbs-intro intro"
+    heading = f'<h2 data-key="{key}-subtitle">{esc(subtitle)}</h2>' if subtitle else ""
+    out = [f'<section class="{intro_class}"><div class="wrap">{heading}{intro}</div></section>',
            process_open,
            '<div class="wrap dbs-notes-intro"><details>'
            f'<summary class="dbs-toggle">{esc(b["notes_title"])}{DISCLOSURE_ICON}</summary>'
