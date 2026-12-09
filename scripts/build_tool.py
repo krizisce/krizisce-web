@@ -585,17 +585,31 @@ def b_pathway_overview(b, k):
 
 def b_challenges(b, k):
     finder = b.get("finder")
-    content = overview_nav(b["groups"], b["nav_label"])
     if finder:
         counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
-        content = (f'<div class="wrap"><h2 id="challenge-finder" tabindex="-1">{esc(b["nav_label"])}</h2></div>'
-                   f'{content}<div class="wrap finder-controls">'
-                   f'<p><a id="starter-link" href="#getting-started">{esc(finder["starter"])}</a></p>'
-                   f'<div id="finder-search" hidden><label for="challenge-search">{esc(finder["search"])}</label>'
+        colors = ("blue", "mid", "ochre", "orange", "navy")
+        topics = "".join(
+            f'<a href="#{esc(group["id"])}" data-topic="{esc(group["id"])}">'
+            f'<i class="kz-s kz-s-{color}" aria-hidden="true"></i>'
+            f'<span>{esc(group["topic_label"])}</span></a>'
+            for group, color in zip(b["groups"], colors))
+        content = (f'<section class="finder-controls" id="challenge-finder" aria-labelledby="{k}-heading">'
+                   f'<div class="wrap"><div class="finder-panel"><h2 id="{k}-heading" tabindex="-1">'
+                   f'{esc(b["nav_label"])}</h2>'
+                   f'<div id="finder-search" role="search" hidden>'
+                   f'<label for="challenge-search" class="finder-visually-hidden">{esc(finder["search"])}</label>'
+                   f'<div class="finder-search-row">'
                    f'<input id="challenge-search" type="search" placeholder="{esc(finder["placeholder"])}">'
-                   f'<button class="tlink" id="clear-search" type="button" hidden>{esc(finder["clear"])}</button>'
-                   f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p></div>'
-                   f'<p id="finder-empty" hidden><a href="#challenge-finder">{esc(finder["browse"])}</a></p></div>')
+                   f'<button class="tlink" id="clear-search" type="button" hidden>{esc(finder["clear"])}</button></div></div>'
+                   f'<nav class="finder-topics" aria-labelledby="{k}-heading">{topics}'
+                   f'<a href="#challenge-results" data-topic="" hidden>{esc(finder["browse"])}</a></nav>'
+                   f'<a class="finder-starter" id="starter-link" href="#getting-started">'
+                   f'{esc(finder["starter"])} {ICON_ARROW}</a></div>'
+                   f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p>'
+                   f'<p id="finder-empty" hidden><a class="tlink" href="#challenge-finder">{esc(finder["reset"])}</a></p>'
+                   '</div></section><div id="challenge-results">')
+    else:
+        content = overview_nav(b["groups"], b["nav_label"])
     for i, group in enumerate(b["groups"], 1):
         key = f"{k}-group-{i}"
         cards = []
@@ -603,23 +617,37 @@ def b_challenges(b, k):
             item_key = f"{key}-{j}"
             resources = "".join(
                 f'<a class="challenge-resource" href="{esc(resource["href"])}" data-key="{item_key}-resource-{n}">'
-                f'<b>{esc(resource.get("label", resource["title"]))}</b><span>{esc(resource["desc"])}</span></a>'
-                for n, resource in enumerate(item["resources"], 1))
-            attrs = (f' id="{esc(item.get("id", item_key))}" data-search="{esc(item["search_terms"])}"'
-                     if finder else f' name="{k}-challenges"')
-            action = f'<p class="challenge-action">{esc(item["action"])}</p>' if finder else ""
-            back = f'<a class="tlink challenge-back" href="#challenge-finder">{esc(finder["back"])}</a>' if finder else ""
-            cards.append(f'<details{attrs} class="challenge"><summary data-key="{item_key}-prompt">'
-                         f'{esc(item["prompt"])}</summary><div class="challenge-preview">'
-                         f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
-                         f'{action}<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>{resources}{back}</div></details>')
+                f'<b>{esc(resource.get("label", resource["title"]))}</b><span>{esc(resource["desc"])}</span>'
+                f'{ICON_ARROW if finder else ""}</a>' for n, resource in enumerate(item["resources"], 1))
+            prompt = f'<summary data-key="{item_key}-prompt">{esc(item["prompt"])}</summary>'
+            guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
+            preview_title = f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
+            if finder:
+                item_id = esc(item.get("id", item_key))
+                cards.append(
+                    f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
+                    f'<div class="challenge-preview"><div class="challenge-next">{preview_title}'
+                    f'<p data-key="{item_key}-action">{esc(item["action"])}</p></div>'
+                    f'<details class="challenge-guidance"><summary>{esc(finder["guidance"])}</summary>{guidance}</details>'
+                    f'<div class="challenge-resources">{resources}</div>'
+                    f'<div class="challenge-actions"><a class="tlink challenge-back" href="#challenge-finder">'
+                    f'{esc(finder["back"])}</a><button type="button" class="tlink challenge-copy" hidden>'
+                    f'{esc(finder["copy"])}</button></div>'
+                    f'<input class="challenge-link" aria-label="{esc(finder["link"])}" readonly hidden>'
+                    f'<p class="challenge-copy-status" role="status" data-copied="{esc(finder["copied"])}"></p>'
+                    '</div></details>')
+            else:
+                cards.append(f'<details name="{k}-challenges" class="challenge">{prompt}'
+                             f'<div class="challenge-preview">{preview_title}{guidance}{resources}</div></details>')
         heading = head(dict(heading_html=esc(group["title"])), key)
         if finder:
-            heading = (f'<div class="head"><h2>{esc(group["topic"])}</h2>'
-                       f'<p>{esc(group["title"])}</p></div>')
+            heading = (f'<div class="head"><p>{esc(group["title"])}</p>'
+                       f'<h2>{esc(group["topic"])}</h2></div>')
         content += (f'<section class="challenge-group" id="{esc(group["id"])}"><div class="wrap">'
                     f'{heading}{"".join(cards)}</div></section>')
     script = "challenge-finder.js" if finder else "challenges.js"
+    if finder:
+        content += "</div>"
     return content + f'<script src="/viri/{script}" defer></script>'
 
 
@@ -916,7 +944,12 @@ def build(tool, lang):
       </div>
       <p class="meta">{meta}</p>
 """
-    hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
+    hero_content = print_controls
+    if finder:
+        reflection = "".join(f'<p>{esc(paragraph)}</p>' for paragraph in finder["reflection"])
+        hero_content = (f'      <p class="finder-lead">{esc(c["desc"])}</p>\n'
+                        f'      <details class="finder-reflection"><summary>{esc(finder["about"])}</summary>'
+                        f'{reflection}</details>\n')
     if has_meeting_modes:
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
         hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'

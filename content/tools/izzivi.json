@@ -11,15 +11,15 @@
  "sl": {
   "title_plain": "Naredimo naslednji korak",
   "title_html": "Naredimo naslednji <em>korak</em>",
-  "desc": "Praktična pomoč za hojo za Jezusom in za to, da na tej poti podpremo druge. Poiščite situacijo, ki jo poznate, in izberite en korak za ta teden.",
-  "og_desc": "Praktična pomoč za hojo za Jezusom in za to, da na tej poti podpremo druge. Poiščite situacijo, ki jo poznate, in izberite en korak za ta teden.",
+  "desc": "Poiščite situacijo, ki jo poznate, in izberite en konkreten korak, da boste sledili Jezusu ali pri tem pomagali komu drugemu.",
+  "og_desc": "Poiščite situacijo, ki jo poznate, in izberite en konkreten korak, da boste sledili Jezusu ali pri tem pomagali komu drugemu.",
   "category": "Začni tukaj",
   "kicker": "Začni tukaj",
   "blocks": [
    {
     "type": "challenges",
     "nav_label": "Pri čem potrebujete pomoč?",
-    "preview_title": "Naslednji korak",
+    "preview_title": "Korak, ki ga lahko naredite",
     "groups": [
      {
       "id": "abide",
@@ -93,7 +93,8 @@
         "search_terms": "krivda sram strah laži"
        }
       ],
-      "topic": "Vzemite si čas za Boga in molitev"
+      "topic": "Vzemite si čas za Boga in molitev",
+      "topic_label": "Molitev"
      },
      {
       "id": "sow",
@@ -245,6 +246,11 @@
           "href": "/viri/molitveni-sprehod"
          },
          {
+          "title": "Post",
+          "desc": "Vzemite si čas, da se zanesete na Boga ter molite za ljudi in kraje.",
+          "href": "/viri/post"
+         },
+         {
           "title": "Duhovniška molitev",
           "desc": "Posredujte za ljudi in kraje ter molite za Božji blagoslov, svobodo in mir.",
           "href": "/viri/duhovniska-molitev"
@@ -272,7 +278,8 @@
         "search_terms": "malodušje izgorelost izčrpan utrujen počitek"
        }
       ],
-      "topic": "Molite za prijatelje, skrbite zanje in se z njimi pogovarjajte"
+      "topic": "Molite za prijatelje, skrbite zanje in se z njimi pogovarjajte",
+      "topic_label": "Prijateljstva"
      },
      {
       "id": "root",
@@ -282,6 +289,11 @@
         "prompt": "Moji prijatelji so odprti za duhovne pogovore, vendar jih Sveto pismo ne zanima.",
         "guidance": "Vprašajte prijatelje, kaj si mislijo o Svetem pismu, in jim prisluhnite, da boste bolje razumeli, kaj jih morda moti ali zadržuje. Če so pripravljeni poslušati, v koraku Delimo z njimi delite kratko svetopisemsko zgodbo, ki se navezuje na njihova vprašanja ali na to, kar trenutno doživljajo. V svetopisemskem sklopu Življenjska načela boste našli praktične odlomke, ki jih lahko skupaj preberete in se o njih pogovorite.",
         "resources": [
+         {
+          "title": "Življenjska načela",
+          "desc": "Izberite kratek svetopisemski odlomek za skupno branje in pogovor.",
+          "href": "/viri/svetopisemski-sklopi#life-principles"
+         },
          {
           "title": "Odkrivanje Svetega pisma",
           "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
@@ -312,9 +324,14 @@
           "title": "Odkrivanje Svetega pisma",
           "desc": "Tri faze Odkrivanja Svetega pisma z vprašanji za skupino, opombami za moderatorja in dvema sklopoma odlomkov.",
           "href": "/viri/odkrivanje-svetega-pisma"
+         },
+         {
+          "title": "Življenjska načela",
+          "desc": "Izberite kratek svetopisemski odlomek za skupno branje in pogovor.",
+          "href": "/viri/svetopisemski-sklopi#life-principles"
          }
         ],
-        "action": "Vprašajte: »Bi ta teden skupaj prebrala kratko svetopisemsko zgodbo?« V spodnjem vodniku izberite odlomek in se pripravite na pogovor.",
+        "action": "Vprašajte: »Bi ta teden skupaj prebrala kratko svetopisemsko zgodbo?« Če prijatelja zanima, izberite odlomek iz sklopa Življenjska načela.",
         "search_terms": "zanimanje radovednost odkrivanje svetega pisma osp dbs"
        },
        {
@@ -371,11 +388,12 @@
           "href": "/viri/pot-delanja-ucencev#root"
          }
         ],
-        "action": "Preden končate, naj vsak pove, kaj bo ta teden naredil v odziv na odlomek. Na naslednjem srečanju si vzemite čas za pogovor o tem, kako je šlo.",
+        "action": "Preden končate, naj vsak pove, kaj bo naredil v odziv na odlomek in s kom bo to delil. Na naslednjem srečanju se pogovorite, kako je šlo.",
         "search_terms": "udejanjanje odgovornost odziv nadaljevanje jaz bom"
        }
       ],
-      "topic": "Raziskujte Sveto pismo z drugimi"
+      "topic": "Raziskujte Sveto pismo z drugimi",
+      "topic_label": "Svetopisemske skupine"
      },
      {
       "id": "grow",
@@ -389,6 +407,11 @@
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
           "href": "/viri/pot-delanja-ucencev#grow"
+         },
+         {
+          "title": "Kako postati mikrocerkev",
+          "desc": "Skupaj preberite Apostolska dela 2 in razmislite o skupnem slavljenju, odnosih in poslanstvu.",
+          "href": "/viri/kako-postati-mikrocerkev"
          }
         ],
         "action": "Ta teden povabite koga iz skupine na obrok in se pogovorita, kako bi se lahko podprla.",
@@ -402,13 +425,24 @@
           "title": "Zemljevid oikos",
           "desc": "Pet minut, da prepoznate ljudi, ki jih je Bog postavil v vaše življenje, in presodite naslednji zvesti korak.",
           "href": "/viri/zemljevid-oikos"
+         },
+         {
+          "title": "Lajfstajl delanja učencev",
+          "desc": "Berite odlomke o hoji za Jezusom in se pogovorite, kako pri tem pomagati drugim.",
+          "href": "/viri/svetopisemski-sklopi#disciple-making-lifestyle"
+         },
+         {
+          "title": "Ritem 2–2–2",
+          "desc": "Preglejte, kako vaša mikrocerkev živi ritem slavljenja, skupnosti in poslanstva.",
+          "href": "/viri/ritem-222"
          }
         ],
         "action": "Naj skupina izbere nekoga, za kogar bi lahko ta teden skupaj poskrbela. Dogovorite se za eno konkretno stvar, ki jo lahko naredite zanj.",
         "search_terms": "poslanstvo navzven služenje skrb"
        }
       ],
-      "topic": "Rastite skupaj kot duhovna družina"
+      "topic": "Rastite skupaj kot duhovna družina",
+      "topic_label": "Skupno življenje"
      },
      {
       "id": "harvest",
@@ -440,6 +474,11 @@
           "title": "POUK",
           "desc": "Pokažite veščino, pomagajte pri vaji, opazujte in spodbudite druge k samostojnosti.",
           "href": "/viri/pouk"
+         },
+         {
+          "title": "Množenje mikrocerkva",
+          "desc": "Pripravite in pošljite nove voditelje ter ostanite povezani.",
+          "href": "/viri/mnozenje-mikrocerkva"
          }
         ],
         "action": "Vprašajte nekoga, ki že navezuje stike z novimi prijatelji, ali bi mu lahko pomagali začeti srečanje z njimi.",
@@ -482,16 +521,17 @@
         "search_terms": "samozavest zastoj vaja vaditi"
        }
       ],
-      "topic": "Pomagajte drugim voditi in delati učence"
+      "topic": "Pomagajte drugim voditi in delati učence",
+      "topic_label": "Novi voditelji"
      }
     ],
     "finder": {
      "starter": "Ste šele na začetku? Poskusite z majhnim korakom",
      "search": "Poiščite izzive",
-     "placeholder": "Npr. malo časa, molitev ali skupina",
-     "clear": "Počisti iskanje",
-     "browse": "Prebrskajte vse izzive",
-     "back": "Nazaj na izzive",
+     "placeholder": "Poskusite »molitev« ali »skupina«",
+     "clear": "Počisti",
+     "browse": "Vse teme",
+     "back": "Nazaj na teme",
      "download": "Prenesi vodnik po izzivih (PDF)",
      "empty": "Noben izziv ne ustreza iskanju.",
      "counts": {
@@ -499,7 +539,17 @@
       "two": "Najdena sta {count} izziva.",
       "few": "Najdeni so {count} izzivi.",
       "other": "Najdenih je {count} izzivov."
-     }
+     },
+     "reset": "Počistite filtre in prikažite vse izzive",
+     "guidance": "Razmislite še o tem",
+     "copy": "Kopiraj povezavo do izziva",
+     "link": "Povezava do izziva",
+     "copied": "Povezava je kopirana.",
+     "about": "Kako uporabljati ta vodnik",
+     "reflection": [
+      "Ustavite se za molitev. Kje vidite, da Bog deluje v življenju ljudi okoli vas? Kje se vam zdi, da ste obtičali? Prosite Svetega Duha, naj vam pokaže naslednji korak.",
+      "Poiščite situacijo, ki ustreza vaši, in skupaj z nekom preizkusite eno orodje ali prakso. Pogovorite se o tem, kaj ste se naučili in kaj bi lahko poskusili naslednjič."
+     ]
     }
    },
    {
@@ -515,15 +565,15 @@
  "en": {
   "title_plain": "Take your next step",
   "title_html": "Take your next <em>step</em>",
-  "desc": "Practical help for following Jesus and helping others follow him. Find a situation you recognize and choose one thing to try this week.",
-  "og_desc": "Practical help for following Jesus and helping others follow him. Find a situation you recognize and choose one thing to try this week.",
+  "desc": "Find a situation you recognize and choose one practical step to follow Jesus or help someone else follow him.",
+  "og_desc": "Find a situation you recognize and choose one practical step to follow Jesus or help someone else follow him.",
   "category": "Start here",
   "kicker": "Start here",
   "blocks": [
    {
     "type": "challenges",
-    "nav_label": "What would you like help with?",
-    "preview_title": "Try this next",
+    "nav_label": "What could you use help with?",
+    "preview_title": "One step to try",
     "groups": [
      {
       "id": "abide",
@@ -536,14 +586,12 @@
          {
           "title": "Time With God",
           "desc": "Read a passage, pray in response, and choose one thing to put into practice.",
-          "href": "/viri/en/disciple-making-pathway#time-with-god",
-          "label": "Try a short rhythm for listening and responding to God"
+          "href": "/viri/en/time-with-god"
          },
          {
           "title": "Listening Prayer",
           "desc": "Make space to listen for where God is at work and how he may be inviting you to respond.",
-          "href": "/viri/en/listening-prayer",
-          "label": "Open the Listening Prayer guide"
+          "href": "/viri/en/listening-prayer"
          }
         ],
         "action": "Set aside a few minutes today. Read a short Bible passage, pray, and choose one way to respond.",
@@ -556,8 +604,7 @@
          {
           "title": "Being Filled with the Holy Spirit",
           "desc": "Surrender to Jesus and practice depending on the Holy Spirit through spiritual breathing.",
-          "href": "/viri/en/being-filled-with-the-holy-spirit",
-          "label": "Open the Being Filled with the Holy Spirit guide"
+          "href": "/viri/en/being-filled-with-the-holy-spirit"
          }
         ],
         "action": "Pause once today and ask Jesus to help you let go of something you are trying to control.",
@@ -576,8 +623,7 @@
          {
           "title": "Prayer Calendar",
           "desc": "A simple tool to help you pray intentionally for specific people each day of the month. The 1–30 list is in the PDF.",
-          "href": "/viri/en/prayer-calendar",
-          "label": "Open the Prayer Calendar guide"
+          "href": "/viri/en/prayer-calendar"
          }
         ],
         "action": "Write down the names of three people you see regularly. Pick one to pray for today.",
@@ -590,21 +636,20 @@
          {
           "title": "Freedom Prayer",
           "desc": "Recognize lies in prayer, receive forgiveness, and replace those lies with God’s truth.",
-          "href": "/viri/en/freedom-prayer",
-          "label": "Open the Freedom Prayer guide"
+          "href": "/viri/en/freedom-prayer"
          },
          {
           "title": "Transformational Prayer",
           "desc": "Begin with simple prayer and help a person bring recurring struggles to Jesus when they want to explore further.",
-          "href": "/viri/en/transformational-prayer",
-          "label": "Open the Transformational Prayer guide"
+          "href": "/viri/en/transformational-prayer"
          }
         ],
         "action": "Ask a trusted follower of Jesus if you can talk and pray together about one thing that is weighing on you.",
         "search_terms": "guilt shame lies fear"
        }
       ],
-      "topic": "Make time with God and pray"
+      "topic": "Make time with God and pray",
+      "topic_label": "Prayer"
      },
      {
       "id": "sow",
@@ -617,8 +662,7 @@
          {
           "title": "Vision",
           "desc": "Explore the shared vision for all 212 Slovenian municipalities and put into words what you long to see God do.",
-          "href": "/viri/en/vision",
-          "label": "Open the Vision guide"
+          "href": "/viri/en/vision"
          },
          {
           "title": "Oikos Map",
@@ -638,8 +682,7 @@
          {
           "title": "MAWL",
           "desc": "Model a skill, assist as someone tries it, watch them practice, and prepare them to pass it on.",
-          "href": "/viri/en/mawl",
-          "label": "Open the MAWL guide"
+          "href": "/viri/en/mawl"
          }
         ],
         "action": "Think of one way Jesus has helped you recently. Practice describing it in a sentence you could share with a friend.",
@@ -764,14 +807,17 @@
          {
           "title": "Prayer Walking",
           "desc": "Listen to God as you walk and pray for the people and places around you.",
-          "href": "/viri/en/prayer-walking",
-          "label": "Open the Prayer Walking guide"
+          "href": "/viri/en/prayer-walking"
+         },
+         {
+          "title": "Fasting",
+          "desc": "Set aside time to depend on God and pray for people and places.",
+          "href": "/viri/en/fasting"
          },
          {
           "title": "Priestly Prayer",
           "desc": "Intercede for people and places and pray for God’s blessing, freedom, and peace.",
-          "href": "/viri/en/priestly-prayer",
-          "label": "Open the Priestly Prayer guide"
+          "href": "/viri/en/priestly-prayer"
          }
         ],
         "action": "Take a short walk through your neighborhood. Pray for the people you pass and notice one way you could connect or serve.",
@@ -784,21 +830,20 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching",
-          "label": "Open the Mentor Coaching guide"
+          "href": "/viri/en/mentor-coaching"
          },
          {
           "title": "Rest and Renewal",
           "desc": "Work and rest belong together. Rhythms of rest, designing your Sabbath, and a whole-person check-in for leaders.",
-          "href": "/viri/en/rest-and-renewal",
-          "label": "Open the Rest and Renewal guide"
+          "href": "/viri/en/rest-and-renewal"
          }
         ],
         "action": "Ask someone you trust to help you reflect on one thing you have tried and decide whether to keep going, adjust, or rest.",
         "search_terms": "discouragement burnout exhausted"
        }
       ],
-      "topic": "Pray for, care for, and talk with friends"
+      "topic": "Pray for, care for, and talk with friends",
+      "topic_label": "Friendships"
      },
      {
       "id": "root",
@@ -809,10 +854,14 @@
         "guidance": "Ask how your friends see the Bible, and listen to understand any hesitation. When there is openness, Share a short Bible story connected to a question or need. The Life Principles Scripture set offers practical passages to explore together.",
         "resources": [
          {
+          "title": "Life Principles",
+          "desc": "Choose a short Bible passage to read and discuss together.",
+          "href": "/viri/en/scripture-sets#life-principles"
+         },
+         {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study",
-          "label": "Open the Discovery Bible Study guide"
+          "href": "/viri/en/discovery-bible-study"
          }
         ],
         "action": "Ask your friend what comes to mind when they think of the Bible. Listen and, if they’re interested, offer a short story that connects with their questions.",
@@ -839,11 +888,15 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study",
-          "label": "Open the Discovery Bible Study guide"
+          "href": "/viri/en/discovery-bible-study"
+         },
+         {
+          "title": "Life Principles",
+          "desc": "Choose a short Bible passage to read and discuss together.",
+          "href": "/viri/en/scripture-sets#life-principles"
          }
         ],
-        "action": "Ask, “Would you like to read a short Bible story together this week?” Use the guide below to choose a passage and prepare.",
+        "action": "Ask, “Would you like to read a short Bible story together this week?” If your friend is interested, choose a passage from Life Principles.",
         "search_terms": "interested curious discovery dbs"
        },
        {
@@ -867,8 +920,7 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study",
-          "label": "Open the Discovery Bible Study guide"
+          "href": "/viri/en/discovery-bible-study"
          }
         ],
         "action": "Ask, “Where do you see that in the passage?” Read it again together and give people time to respond.",
@@ -881,14 +933,12 @@
          {
           "title": "Discovery Bible Study",
           "desc": "Follow the three stages of Discovery Bible Study with group prompts, facilitator notes, and two sets of Bible passages.",
-          "href": "/viri/en/discovery-bible-study",
-          "label": "Open the Discovery Bible Study guide"
+          "href": "/viri/en/discovery-bible-study"
          },
          {
           "title": "MAWL",
           "desc": "Model a skill, assist as someone tries it, watch them practice, and prepare them to pass it on.",
-          "href": "/viri/en/mawl",
-          "label": "Open the MAWL guide"
+          "href": "/viri/en/mawl"
          }
         ],
         "action": "Invite someone who hasn’t spoken to share what they noticed, and make it clear that they can pass.",
@@ -905,15 +955,16 @@
           "label": "Help your group choose an “I will” step"
          }
         ],
-        "action": "Before you finish, ask everyone to name one thing they will do this week in response to the passage. Make time to check in next time.",
+        "action": "Before you finish, ask everyone what they will do in response to the passage and who they will share it with. Make time to check in next time.",
         "search_terms": "application accountability follow through"
        }
       ],
-      "topic": "Explore the Bible with others"
+      "topic": "Explore the Bible with others",
+      "topic_label": "Bible groups"
      },
      {
       "id": "grow",
-      "title": "Grow into A Spiritual Family",
+      "title": "Grow into a Spiritual Family",
       "items": [
        {
         "prompt": "Our group meets regularly, but we don't share much life together.",
@@ -924,6 +975,11 @@
           "desc": "A short practice from the Disciple-Making Pathway.",
           "href": "/viri/en/disciple-making-pathway#care-as-a-group",
           "label": "Practice care beyond your gathering"
+         },
+         {
+          "title": "Becoming a Microchurch",
+          "desc": "Explore Acts 2 together and consider how to share worship, community, and mission.",
+          "href": "/viri/en/becoming-a-microchurch"
          }
         ],
         "action": "Invite someone from the group to share a meal this week and ask how you can support each other.",
@@ -938,13 +994,24 @@
           "desc": "Five minutes to recognize the people God has placed in your life and discern the next faithful step.",
           "href": "/viri/en/oikos-map",
           "label": "Make a five-minute map of people to pray for"
+         },
+         {
+          "title": "Disciple-Making Lifestyle",
+          "desc": "Read and discuss passages about following Jesus and helping others follow him.",
+          "href": "/viri/en/scripture-sets#disciple-making-lifestyle"
+         },
+         {
+          "title": "2–2–2 Rhythm",
+          "desc": "Revisit your microchurch’s rhythm of worship, community, and mission.",
+          "href": "/viri/en/222-rhythm"
          }
         ],
         "action": "Ask the group to choose one person you could care for together this week and agree on something specific you can do.",
         "search_terms": "outreach inward mission"
        }
       ],
-      "topic": "Grow together as a spiritual family"
+      "topic": "Grow together as a spiritual family",
+      "topic_label": "Life together"
      },
      {
       "id": "harvest",
@@ -957,14 +1024,12 @@
          {
           "title": "MAWL",
           "desc": "Model a skill, assist as someone tries it, watch them practice, and prepare them to pass it on.",
-          "href": "/viri/en/mawl",
-          "label": "Open the MAWL guide"
+          "href": "/viri/en/mawl"
          },
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching",
-          "label": "Open the Mentor Coaching guide"
+          "href": "/viri/en/mentor-coaching"
          }
         ],
         "action": "Invite someone to lead one part of the next gathering. Practice it together beforehand and ask how it went afterward.",
@@ -977,8 +1042,12 @@
          {
           "title": "MAWL",
           "desc": "Model a skill, assist as someone tries it, watch them practice, and prepare them to pass it on.",
-          "href": "/viri/en/mawl",
-          "label": "Open the MAWL guide"
+          "href": "/viri/en/mawl"
+         },
+         {
+          "title": "Multiplying Microchurches",
+          "desc": "Prepare and send new leaders while staying connected.",
+          "href": "/viri/en/multiplying-microchurches"
          }
         ],
         "action": "Ask one person who is reaching new friends whether they would like help starting a gathering with those friends.",
@@ -991,14 +1060,12 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching",
-          "label": "Open the Mentor Coaching guide"
+          "href": "/viri/en/mentor-coaching"
          },
          {
           "title": "Peer Coaching",
           "desc": "Peer Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/peer-coaching",
-          "label": "Open the Peer Coaching guide"
+          "href": "/viri/en/peer-coaching"
          }
         ],
         "action": "Invite a trusted peer to talk through one decision with you. Bring a specific question you want help with.",
@@ -1011,36 +1078,45 @@
          {
           "title": "Mentor Coaching",
           "desc": "Mentor Coaching prompts and facilitator notes for the Connect, Coach, and Commission rhythm.",
-          "href": "/viri/en/mentor-coaching",
-          "label": "Open the Mentor Coaching guide"
+          "href": "/viri/en/mentor-coaching"
          },
          {
           "title": "MAWL",
           "desc": "Model a skill, assist as someone tries it, watch them practice, and prepare them to pass it on.",
-          "href": "/viri/en/mawl",
-          "label": "Open the MAWL guide"
+          "href": "/viri/en/mawl"
          }
         ],
         "action": "Tell someone you trust what you want to do and what feels difficult. Ask them to practice the first step with you.",
         "search_terms": "confidence stuck practice"
        }
       ],
-      "topic": "Help others lead and make disciples"
+      "topic": "Help others lead and make disciples",
+      "topic_label": "Helping others lead"
      }
     ],
     "finder": {
      "starter": "Just getting started? Try one small step",
      "search": "Search challenges",
-     "placeholder": "e.g. busy, prayer, or Bible group",
-     "clear": "Clear search",
-     "browse": "Browse all challenges",
-     "back": "Back to challenges",
+     "placeholder": "Try “prayer” or “Bible group”",
+     "clear": "Clear",
+     "browse": "All topics",
+     "back": "Back to topics",
      "download": "Download the challenge guide (PDF)",
      "empty": "No challenges match your search.",
      "counts": {
       "one": "{count} matching challenge",
       "other": "{count} matching challenges"
-     }
+     },
+     "reset": "Clear filters and show all challenges",
+     "guidance": "Explore this further",
+     "copy": "Copy link to this challenge",
+     "link": "Link to this challenge",
+     "copied": "Link copied.",
+     "about": "How to use this guide",
+     "reflection": [
+      "Pause to pray. Where do you see God at work in the people around you? Where do you feel stuck? Ask the Holy Spirit to show you a next step.",
+      "Find a situation that fits and try one tool or practice with someone. Talk together about what you learned and what you could try next."
+     ]
     }
    }
   ]
