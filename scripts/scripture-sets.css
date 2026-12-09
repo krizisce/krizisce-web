@@ -1,0 +1,6 @@
+.scripture-sets .group :is(li,.scripture-row){gap:6px 14px}
+.scripture-sets .group li span{white-space:normal;text-align:end;overflow-wrap:anywhere}
+.scripture-sets .scripture-numbered{margin:0;padding-inline-start:2.4em}
+.scripture-sets .scripture-numbered>li{display:list-item}
+.scripture-sets .scripture-numbered>li::marker{color:var(--blue);font-weight:600}
+.scripture-sets .scripture-row{display:flex;justify-content:space-between}

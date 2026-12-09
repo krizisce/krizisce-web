@@ -230,20 +230,32 @@ def source_scripture_set(tool_id, set_id, lang):
                 if block["type"] == "groups" and block.get("id") == set_id)
 
 
+def handbook_scripture_groups(entries):
+    groups = []
+    title = None
+    for entry in entries:
+        if isinstance(entry, str):
+            continue
+        if "heading" in entry:
+            title = entry["heading"]
+            continue
+        numbered = "steps" in entry
+        rows = entry["steps"] if numbered else entry["items"]
+        items = []
+        for row in rows:
+            topic, reference = row.split(": ", 1)
+            items.append(dict(t=topic, ref=reference))
+        groups.append(dict(h=title, items=items, numbered=numbered))
+        title = None
+    return groups
+
+
 def meeting_passages(source, lang):
     if section_id := source.get("section"):
         tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
         section = next(group for block in tool[lang]["blocks"] if block["type"] == "handbook"
                        for group in block["sections"] if group["id"] == section_id)
-        themes = []
-        for entry in section["content"]:
-            if isinstance(entry, dict) and "heading" in entry:
-                themes.append(dict(h=entry["heading"], items=[]))
-            elif isinstance(entry, dict) and "items" in entry:
-                for entry_text in entry["items"]:
-                    topic, reference = entry_text.split(": ", 1)
-                    themes[-1]["items"].append(dict(t=topic, ref=reference))
-        return [dict(h=section["title"], themes=themes)]
+        return [dict(h=section["title"], themes=handbook_scripture_groups(section["content"]))]
     scripture_set = source_scripture_set(source["tool"], source["id"], lang)
     items = [dict(t=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]), ref=item["ref"])
              for group in scripture_set["groups"] for item in group["items"]]
@@ -271,10 +283,17 @@ def meeting_stages_with_shared_notes(stages, source_tool, lang):
     return result
 
 
-def scripture_group_rows(items, key):
-    rows = "".join('<li><em style="font-style:normal" data-key="%s.%d">%s</em><span>%s</span></li>'
-                   % (key, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(items, 1))
-    return f'<ul style="list-style:none;margin:0;padding:0">{rows}</ul>'
+def scripture_group_rows(items, key, *, numbered=False):
+    rows = []
+    for j, item in enumerate(items, 1):
+        body = (f'<em style="font-style:normal" data-key="{key}.{j}">{esc(item["t"])}</em>'
+                f'<span>{esc(item["ref"])}</span>')
+        if numbered:
+            body = f'<div class="scripture-row">{body}</div>'
+        rows.append(f'<li>{body}</li>')
+    if numbered:
+        return f'<ol class="scripture-numbered">{"".join(rows)}</ol>'
+    return f'<ul style="list-style:none;margin:0;padding:0">{"".join(rows)}</ul>'
 
 def group_cards(b, k):
     gs = []
@@ -291,8 +310,9 @@ def group_cards(b, k):
                            + scripture_group_rows(theme["items"], f"{key}.{i}")
                            for i, theme in enumerate(themes, 1))
         else:
-            rows = scripture_group_rows(g["items"], key)
-        gs.append(f'<div class="group"><h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>{rows}</div>')
+            rows = scripture_group_rows(g["items"], key, numbered=g.get("numbered", False))
+        heading = f'<h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>' if g.get("h") else ""
+        gs.append(f'<div class="group">{heading}{rows}</div>')
     classes = "groups single-set" if b.get("single_set") else "groups"
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
@@ -625,6 +645,7 @@ def meeting_note_extras(note, key, lang, page_url):
 
 def b_handbook(b, k, lang):
     groups = b["sections"]
+    scripture_cards = b.get("scripture_cards")
     content = []
     if nav_label := b.get("nav_label"):
         if intro := b.get("nav_intro"):
@@ -636,6 +657,9 @@ def b_handbook(b, k, lang):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
         parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
+        entries = group.get("content", [])
+        if scripture_cards:
+            parts.extend(handbook_content((entry for entry in entries if isinstance(entry, str)), key))
         if source_tool := group.get("source_tool"):
             scripture_set = source_scripture_set(source_tool, group["id"], lang)
             if scripture_set.get("lead"):
@@ -647,8 +671,14 @@ def b_handbook(b, k, lang):
                             for passage in block["passages"] if passage.get("id") == group["id"])
             rows = scripture_group_rows(passages["items"], f"{key}-set")
             parts.append(f'<div class="groups single-set"><div class="group">{rows}</div></div>')
-        parts.extend(handbook_content(group.get("content", []), key))
+        if scripture_cards:
+            if passage_groups := handbook_scripture_groups(entries):
+                parts.append(group_cards(dict(single_set=True, groups=passage_groups), f"{key}-set"))
+        else:
+            parts.extend(handbook_content(entries, key))
         classes = "handbook-section"
+        if scripture_cards:
+            classes += " scripture-sets"
         if b.get("banded"):
             classes += " handbook-band"
             if group_index % 2 == 0:
@@ -775,6 +805,8 @@ def build(tool, lang):
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
+    if any(b.get("scripture_cards") for b in c["blocks"]):
+        css += (ROOT / "scripts/scripture-sets.css").read_text(encoding="utf-8")
     if any(item.get("bullet_image") for b in c["blocks"] if b["type"] == "steps" for item in b["items"]):
         css += (ROOT / "scripts/step-illustration.css").read_text(encoding="utf-8")
     if "hymnal" in block_types:
