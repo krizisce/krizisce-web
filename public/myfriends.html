@@ -108,93 +108,56 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 
 /* Weekly rhythm and practices */
 .how .head h2,.learn .head h2{margin-top:0}
-.rlist,.outs,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist,.outs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
 .rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
-.rlist .step-number,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--navy);font:700 14px/1 var(--display)}
-.rlist h3,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
-.rlist p,.out p,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.rlist .step-number{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--navy);font:700 14px/1 var(--display)}
+.rlist h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist p,.out p{color:var(--ink-soft);font-size:16px;line-height:1.5}
 .lifestyle,.learn-note{margin-top:clamp(20px,3vw,34px);max-width:70ch;color:var(--ink-soft)}
 .outs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.out,.hs{padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
-.out{padding:clamp(18px,2.1vw,28px)}
+.out{padding:clamp(18px,2.1vw,28px);border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
 .out h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em}
 .out p{margin-top:8px;max-width:62ch}
 @media (max-width:1040px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.rlist,.outs{grid-template-columns:1fr}}
 
-/* Hosting cards */
-.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
-.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;counter-increment:h}
-.hs::before{content:counter(h)}
-@media (max-width:740px){.hsteps{grid-template-columns:1fr}}
 .quote{position:relative;margin:0}
 .quote::before{content:"\201C";display:block;font:400 clamp(90px,10vw,150px)/.7 var(--serif);color:var(--orange);height:.5em;margin-bottom:12px}
 .quote p{font:italic 400 clamp(26px,3.1vw,44px)/1.22 var(--serif);color:var(--navy);text-wrap:balance;max-width:22em}
 .quote cite{display:flex;align-items:center;gap:12px;margin-top:18px;font:600 13.5px/1.4 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
 .quote cite::before{content:"";width:30px;height:2px;background:var(--orange);flex:none}
 .bigquote{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
-.cq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
-@media (max-width:860px){.cq{grid-template-columns:1fr}}
 
-/* church */
+/* Churches and groups */
 .church .cgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px clamp(24px,4vw,64px);align-items:center}
-.church h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;margin-top:14px}
-.church .lead{margin-top:14px;font-size:18px;color:var(--ink-soft)}
-.cl5{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--navy)}
-.cl5 li{display:grid;grid-template-columns:11px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
-.cl5 .kz-s{width:11px;margin-top:8px;color:var(--blue);transform:rotate(90deg)}
-.cnote{margin-top:20px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink-soft);font-size:16.5px}
-.cnote b{color:var(--navy)}
-.cpic{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
-.cpic svg{display:block;width:100%;height:auto}
-.cpic .gr{stroke:var(--rule);stroke-width:3;stroke-linecap:round;fill:none}
-.cpic .ch path{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.cpic .ch path.ac{stroke:var(--orange);stroke-width:2.6}
-.cpic .hm .ol{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.cpic .hm .ol.t{stroke-width:1.4}
-.cpic .hm .lit{fill:#F3B93A;stroke:none}
-.cpic .hm .aura{fill:url(#aura)}
-.cpic .hm .wg rect{fill:#FFF3CF;stroke:var(--navy);stroke-width:1.2}
-.cpic .hm .fl{fill:var(--orange);stroke:none}
-.cpic .hm .cap{fill:var(--navy);stroke:none}
-.cpic .hm .spin{animation:poleSpin 1.4s linear infinite}
-@keyframes poleSpin{from{transform:translateY(0)}to{transform:translateY(16px)}}
-.cq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
-@media (max-width:860px){.cq{grid-template-columns:1fr}}
+.church h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
+.church .lead{margin-top:16px;font-size:18px;color:var(--ink-soft)}
+.leader-quote{padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.leader-quote::before{font-size:76px;margin-bottom:8px}
+.leader-quote blockquote{margin:0}
+.leader-quote p{font-size:clamp(24px,2.4vw,34px);text-wrap:pretty}
+@media (max-width:860px){.church .cgrid{grid-template-columns:1fr}}
 
-@media (max-width:900px){.church .cgrid{grid-template-columns:1fr}.cpic{order:-1}}
-.cpic .cap2{margin-top:14px;font:500 15px/1.5 var(--sans);color:var(--ink-soft);text-align:center;text-wrap:balance}
-
-.hnote{margin-top:20px;max-width:40em;color:var(--ink-soft);font-size:16.5px}
-.hnote b{color:var(--navy)}
-/* two pathways */
+/* Contact */
+.cta{background:var(--navy);color:var(--ivory);text-align:center}
+.cta .wrap{max-width:960px}
+.cta h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(24px,3.4vw,40px);text-align:left}
-.pth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:rgba(249,243,231,.1);scroll-margin-top:24px}
-.pth .label{color:var(--sky)}
-.pth h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1}
-.pth p{font-size:16.5px;line-height:1.5;color:var(--ivory);margin-top:auto}
-.pth .btn{margin-top:4px}
+.pth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(20px,3vw,30px);border-radius:var(--r);background:rgba(249,243,231,.1);scroll-margin-top:24px}
+.pth h3{font-size:clamp(20px,2.1vw,26px);line-height:1.2}
+.pth p{font-size:16.5px;line-height:1.5;margin-top:auto}
+.email-action{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;margin-top:4px}
+.email-action .btn{line-height:1.2}
+.email-action .email-note{color:var(--sky);font-size:14px;line-height:1.35}
 .cta .btn.ghost{color:var(--ivory);box-shadow:inset 0 0 0 1px var(--ivory)}
 .cta .btn.ghost:hover{background:var(--ivory);color:var(--navy)}
+.cta .small,.cta .related{font-size:15px}
+.cta .small{margin-top:18px}
+.cta .related{margin-top:10px;color:var(--sky)}
+.cta :is(.small,.related) a{text-underline-offset:3px}
+.cta .related a:hover{color:var(--ivory)}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
-/* ITGM cross-link */
-.itgm{padding-block:clamp(28px,4vw,44px)}
-.itgm .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 24px}
-.itgm .wrap::before{content:"";flex-basis:100%;height:1px;background:var(--rule)}
-.itgm p{font-size:15.5px;line-height:1.55;color:var(--ink-soft);max-width:44em;flex:1 1 320px}
-.itgm p b{display:block;margin-bottom:4px;font:600 18px/1.3 var(--display);letter-spacing:-.02em;color:var(--navy)}
-.itgm a{font:500 15.5px var(--sans);color:var(--navy);text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px;white-space:nowrap}
-.itgm a:hover{color:var(--orange)}
-/* final CTA */
-.cta{background:var(--navy);color:var(--ivory);text-align:center}
-.cta .wrap{max-width:820px}
-.cta .label{color:var(--sky)}.cta .label .kz-s{color:var(--ochre)}
-.cta h2{font-size:clamp(36px,5.4vw,72px);line-height:1.02;margin-top:14px}
-.cta p.big{margin:18px auto 0;max-width:30em;font:italic 400 clamp(21px,2.4vw,29px)/1.35 var(--serif);text-wrap:balance}
-.cta .ctas{justify-content:center}
-.cta .small{margin-top:16px;font-size:15px;color:var(--ivory)}
-.cta .small a{text-underline-offset:3px}
 
 footer{padding-block:36px 48px;color:var(--ink-soft);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
@@ -350,79 +313,49 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
-  <!-- FOR CHURCHES -->
-  <section class="church" id="cerkev">
+  <!-- FOR CHURCHES AND GROUPS -->
+  <section class="church" id="cerkev" aria-labelledby="church-heading">
     <div class="wrap">
       <div class="cgrid">
         <div>
-          <span class="label rv"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Za cerkve</span>
-          <h2 class="rv">Predstavljajte si cerkev, katere poslanstvo <em>ne ostane pri nedelji.</em></h2>
-          <p class="lead rv">Poslanstvo, ki sega v domove, službe, šole in soseske, kjer vaši člani že preživljajo svoje dni. Vsak od njih pozna ljudi, ki jih cerkev sicer morda nikoli ne bi srečala: sosede, sodelavce, sošolce, starše z igrišča.</p>
-          <ul class="cl5 rv">
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Verniki postajajo vse bolj samozavestni pri tem, da o veri govorijo naravno in brez strahu.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Delanje učencev postane del kulture vaše cerkve, ne le dodaten program.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Ljudje, ki morda nikoli ne bi prišli k bogoslužju, dobijo priložnost odkrivati Jezusa.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Nastajajo nove skupine, ki skupaj odkrivajo Sveto pismo.</span></li>
-            <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Učenci se naučijo opremljati druge učence.</span></li>
-          </ul>
-          <p class="cnote rv"><b>MyFriends podpira poslanstvo, ki ga vaša cerkev že ima.</b> Ne tekmuje z vašimi programi in ne nadomešča lokalne cerkve.</p>
+          <h2 id="church-heading">MyFriends v vaši cerkvi ali skupini</h2>
+          <p class="lead">Člani vaše cerkve že poznajo ljudi, ki morda nikoli ne bi prišli na bogoslužje. MyFriends jim pomaga moliti za te ljudi, skrbeti zanje, povedati, kako Jezus deluje, in prijateljem pomagati, da ga odkrivajo v Svetem pismu.</p>
+          <p class="lead" id="gostiteljstvo">Za začetek povabite nekaj ljudi na enourno uvodno srečanje. Skupaj boste odkrivali kratek odlomek iz Svetega pisma, razmislili o ljudeh v svojem življenju in imeli čas za vprašanja. Nato se lahko skupaj odločite, ali bi gostili celotno 12-tedensko usposabljanje.</p>
         </div>
-        <div class="cpic rv"><svg viewBox="0 0 480 370" role="img" aria-label="Cerkev, iz katere se ljudje v različnih barvah odpravijo na različne kraje: v blok, šolo, trgovino, brivnico z vrtečim se stebrom in na igrišče. Ko jih sprejmejo, se kraj prižge."><defs><radialGradient id="aura"><stop offset="0" stop-color="#F3B93A" stop-opacity=".6"/><stop offset="1" stop-color="#F3B93A" stop-opacity="0"/></radialGradient></defs><path class="gr" d="M10 342H470"/><g class="ch"><path d="M196 342V272L240 240L284 272V342z"/><path d="M226 240V202L240 174L254 202V240"/><path class="ac" d="M240 150v24M231 159h18"/><path d="M230 342v-22a10 10 0 0 1 20 0v22"/></g><g class="hm" transform="translate(52 244) scale(1.3) translate(-52 -244)"><circle class="aura" cx="52" cy="244" r="54" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.52;.86;1" dur="7s" begin="0.00s" repeatCount="indefinite"/></circle><path class="lit" d="M26 266V236H78V266z M22 236L26 224H78L82 236q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0z" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.86;1" dur="7s" begin="0.00s" repeatCount="indefinite"/></path><path class="ol" d="M26 242V266H78V242M22 236L26 224H78L82 236q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0q-5 5 -10 0zM63 266V250H72V266"/><g class="wg" opacity=".55"><animate attributeName="opacity" values=".55;.55;1;1;.55" keyTimes="0;.4;.5;.86;1" dur="7s" begin="0.00s" repeatCount="indefinite"/><rect x="31" y="243" width="25" height="17" rx="1.5"/></g></g><g class="hm" transform="translate(110 126) scale(1.3) translate(-110 -126)"><circle class="aura" cx="110" cy="126" r="54" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.52;.86;1" dur="7s" begin="1.40s" repeatCount="indefinite"/></circle><path class="lit" d="M78 148V128H100V148z M120 148V128H142V148z M100 148V114H120V148z M96 114L110 100L124 114z" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.86;1" dur="7s" begin="1.40s" repeatCount="indefinite"/></path><path class="ol" d="M100 128H78V148H100M120 128H142V148H120M100 148V114M120 148V114M96 114L110 100L124 114zM105.5 148V136H114.5V148M100 151H120M98 154H122"/><g class="wg" opacity=".55"><animate attributeName="opacity" values=".55;.55;1;1;.55" keyTimes="0;.4;.5;.86;1" dur="7s" begin="1.40s" repeatCount="indefinite"/><rect x="82" y="133" width="6" height="8" rx="1.5"/><rect x="90" y="133" width="6" height="8" rx="1.5"/><rect x="124" y="133" width="6" height="8" rx="1.5"/><rect x="132" y="133" width="6" height="8" rx="1.5"/></g><circle class="ol t" cx="110" cy="125" r="4.4"/><path class="ol t" d="M110 122V125L112.2 126.2"/></g><g class="hm" transform="translate(240 60) scale(1.3) translate(-240 -60)"><circle class="aura" cx="240" cy="60" r="54" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.52;.86;1" dur="7s" begin="2.80s" repeatCount="indefinite"/></circle><path class="lit" d="M222 82V36H258V82z" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.86;1" dur="7s" begin="2.80s" repeatCount="indefinite"/></path><path class="ol" d="M222 82V36H258V82zM219 36H261M235.5 82V70H244.5V82"/><g class="wg" opacity=".55"><animate attributeName="opacity" values=".55;.55;1;1;.55" keyTimes="0;.4;.5;.86;1" dur="7s" begin="2.80s" repeatCount="indefinite"/><rect x="228" y="41" width="6" height="6" rx="1.5"/><rect x="246" y="41" width="6" height="6" rx="1.5"/><rect x="228" y="50" width="6" height="6" rx="1.5"/><rect x="246" y="50" width="6" height="6" rx="1.5"/><rect x="228" y="59" width="6" height="6" rx="1.5"/><rect x="246" y="59" width="6" height="6" rx="1.5"/></g></g><g class="hm" transform="translate(366 126) scale(1.3) translate(-366 -126)"><circle class="aura" cx="366" cy="126" r="54" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.52;.86;1" dur="7s" begin="4.20s" repeatCount="indefinite"/></circle><path class="lit" d="M336 148V118H380V148z M332 118L336 108H380L384 118q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0zM346 108V102Q346 95 353 95H363Q370 95 370 102V108z" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.86;1" dur="7s" begin="4.20s" repeatCount="indefinite"/></path><path class="ol" d="M336 124V148H380V124M332 118L336 108H380L384 118q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0q-4.33 5 -8.67 0zM346 108V102Q346 95 353 95H363Q370 95 370 102V108M367.5 148V132H376.5V148"/><g class="wg" opacity=".55"><animate attributeName="opacity" values=".55;.55;1;1;.55" keyTimes="0;.4;.5;.86;1" dur="7s" begin="4.20s" repeatCount="indefinite"/><rect x="339" y="123" width="26" height="20" rx="1.5"/></g><circle class="ol t" cx="354.8" cy="105.1" r="1.8"/><circle class="ol t" cx="361.2" cy="105.1" r="1.8"/><path class="ol t" d="M355.4 103.4L361.6 97M360.6 103.4L354.4 97"/><path class="ol t" d="M380 127H384M380 139H384"/><clipPath id="pole366"><rect x="384" y="122" width="8" height="20" rx="1.2"/></clipPath><g clip-path="url(#pole366)"><rect x="383" y="121" width="10" height="22" fill="#FFFFFF"/><g class="spin"><path d="M382 102l12 7" stroke="var(--orange)" stroke-width="3.2" fill="none"/><path d="M382 110l12 7" stroke="#235D80" stroke-width="3.2" fill="none"/><path d="M382 118l12 7" stroke="var(--orange)" stroke-width="3.2" fill="none"/><path d="M382 126l12 7" stroke="#235D80" stroke-width="3.2" fill="none"/><path d="M382 134l12 7" stroke="var(--orange)" stroke-width="3.2" fill="none"/><path d="M382 142l12 7" stroke="#235D80" stroke-width="3.2" fill="none"/><path d="M382 150l12 7" stroke="var(--orange)" stroke-width="3.2" fill="none"/><path d="M382 158l12 7" stroke="#235D80" stroke-width="3.2" fill="none"/><path d="M382 166l12 7" stroke="var(--orange)" stroke-width="3.2" fill="none"/><path d="M382 174l12 7" stroke="#235D80" stroke-width="3.2" fill="none"/></g><path d="M386 123V141" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" fill="none"/></g><rect class="ol" x="384" y="122" width="8" height="20" rx="1.2"/><path class="cap" d="M383 122V120.4Q388 116.5 393 120.4V122z"/><rect class="cap" x="383" y="142" width="10" height="2.6" rx="1"/></g><g class="hm" transform="translate(414 244) scale(1.3) translate(-414 -244)"><circle class="aura" cx="414" cy="244" r="54" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.52;.86;1" dur="7s" begin="5.60s" repeatCount="indefinite"/></circle><path class="lit" d="M376 266Q414 252 456 266z M419 240H429V266H419z M429 240C439 242 443 256 450 266H429z" opacity="0"><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.4;.5;.86;1" dur="7s" begin="5.60s" repeatCount="indefinite"/></path><path class="ol" d="M384 228H408M386 228L381 266M386 228L391 266M406 228L401 266M406 228L411 266M393 228V253M399 228V253M389.5 253h7M395.5 253h7M419 266V240M429 266V240M417 240H431M419 230V240M429 230V240M419 230H429M419 248H429M419 255H429M419 262H429M429 240C439 242 443 256 450 266"/></g><circle class="ball" r="6.5" fill="var(--orange)" opacity="0"><animateMotion dur="7s" begin="0.00s" repeatCount="indefinite" path="M240 324C221 234 52 363 52 273" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.42;1" keySplines=".45 0 .25 1;0 0 1 1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.36;.44;1" dur="7s" begin="0.00s" repeatCount="indefinite"/><animate attributeName="r" values="6.5;6.5;3;3" keyTimes="0;.34;.44;1" dur="7s" begin="0.00s" repeatCount="indefinite"/></circle><circle class="ball" r="6.5" fill="#E9A009" opacity="0"><animateMotion dur="7s" begin="1.40s" repeatCount="indefinite" path="M240 324C227 234 110 245 110 155" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.42;1" keySplines=".45 0 .25 1;0 0 1 1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.36;.44;1" dur="7s" begin="1.40s" repeatCount="indefinite"/><animate attributeName="r" values="6.5;6.5;3;3" keyTimes="0;.34;.44;1" dur="7s" begin="1.40s" repeatCount="indefinite"/></circle><circle class="ball" r="6.5" fill="#235D80" opacity="0"><animateMotion dur="7s" begin="2.80s" repeatCount="indefinite" path="M240 324C318 272 318 150 240 89" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.42;1" keySplines=".45 0 .25 1;0 0 1 1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.36;.44;1" dur="7s" begin="2.80s" repeatCount="indefinite"/><animate attributeName="r" values="6.5;6.5;3;3" keyTimes="0;.34;.44;1" dur="7s" begin="2.80s" repeatCount="indefinite"/></circle><circle class="ball" r="6.5" fill="#6D8C8E" opacity="0"><animateMotion dur="7s" begin="4.20s" repeatCount="indefinite" path="M240 324C253 234 366 245 366 155" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.42;1" keySplines=".45 0 .25 1;0 0 1 1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.36;.44;1" dur="7s" begin="4.20s" repeatCount="indefinite"/><animate attributeName="r" values="6.5;6.5;3;3" keyTimes="0;.34;.44;1" dur="7s" begin="4.20s" repeatCount="indefinite"/></circle><circle class="ball" r="6.5" fill="#D06911" opacity="0"><animateMotion dur="7s" begin="5.60s" repeatCount="indefinite" path="M240 324C257 234 414 363 414 273" calcMode="spline" keyPoints="0;1;1" keyTimes="0;.42;1" keySplines=".45 0 .25 1;0 0 1 1"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.05;.36;.44;1" dur="7s" begin="5.60s" repeatCount="indefinite"/><animate attributeName="r" values="6.5;6.5;3;3" keyTimes="0;.34;.44;1" dur="7s" begin="5.60s" repeatCount="indefinite"/></circle></svg><p class="cap2">Cerkev se razprši v vsakdan: v bloke, šole, trgovine, brivnice in na igrišča. Kjer se zgodi odnos, se prižge luč.</p></div>
-      </div>
-      <div class="cq">
-        <figure class="quote rv"><p>Želim si, da bi to usposabljanje gostila vsaka cerkev v Sloveniji.</p><cite>Udeleženka usposabljanja MyFriends, Celje, 2024</cite></figure>
-        <figure class="quote rv" style="--i:1"><p>Kar zadeva praktično delanje učencev v postmodernem svetu, je to eden najboljših pristopov, ki sem jih osebno doživel.</p><cite>Pastor, usposabljanje MyFriends, 2026</cite></figure>
+        <figure class="quote leader-quote">
+          <blockquote><p>Kar zadeva praktično delanje učencev v postmodernem svetu, je to eden najboljših pristopov, ki sem jih osebno doživel.</p></blockquote>
+          <figcaption><cite>Pastor, usposabljanje MyFriends, 2026</cite></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- HOSTING -->
-  <section class="hosting paper" id="gostiteljstvo">
+  <!-- CONTACT -->
+  <section class="cta" id="usposabljanje" aria-labelledby="contact-heading">
     <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Za gostitelje</span>
-        <h2>MyFriends v vaši cerkvi ali skupini? <em>Začnimo majhno.</em></h2>
-        <p>Cele cerkve ni treba mobilizirati. Dovolj je majhna skupina ljudi, ki jih tema res nagovarja.</p>
-      </div>
-      <ol class="hsteps">
-        <li class="hs rv" style="--i:0"><h3>Pogovor</h3><p>Spoznamo se in se pogovorimo o tem, kaj iščete in kaj vas zanima.</p></li>
-        <li class="hs rv" style="--i:1"><h3>Zbiranje zainteresiranih</h3><p>Povabite tiste, ki bi se radi pridružili. Skupaj pogledamo, kdo vse bi lahko prišel.</p></li>
-        <li class="hs rv" style="--i:2"><h3>Usposabljanje</h3><p>Skupaj uredimo, kdaj in kje se bomo srečevali, in začnemo.</p></li>
-      </ol>
-      <p class="hnote rv"><b>Pogovor vas k ničemur ne zavezuje.</b> O podrobnostih se dogovorimo skupaj.</p>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="cta" id="usposabljanje">
-    <div class="wrap">
-      <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Naslednji korak</span>
-      <h2>Kako želiš <em>začeti?</em></h2>
+      <h2 id="contact-heading">Kako želite začeti?</h2>
       <div class="paths">
         <div class="pth" id="gostimo">
-          <span class="label">Za cerkve in skupine</span>
-          <h3>Gostimo MyFriends</h3>
-          <p>Zanima vas, kako bi MyFriends lahko zaživel v vaši cerkvi ali skupini? Pogovorimo se.</p>
-          <a class="btn warm" data-mail="host" href="mailto:info@krizisce.com?subject=MyFriends%3A%20gostimo%20usposabljanje&amp;body=Pozdravljeni%2C%0A%0Azanima%20nas%2C%20kako%20bi%20MyFriends%20lahko%20za%C5%BEivel%20pri%20nas.%0A%0AKdo%20smo%20%28cerkev%2C%20skupina%29%3A%0AOb%C4%8Dina%20/%20kraj%3A%0APribli%C5%BEno%20koliko%20ljudi%20bi%20se%20lahko%20zanimalo%3A%0AKaj%20nas%20najbolj%20zanima%3A%0A">Gostimo MyFriends</a>
+          <h3>Za cerkve in skupine</h3>
+          <p>Povejte nam nekaj o svoji cerkvi ali skupini. Oglasili se vam bomo, da se dogovorimo za termin.</p>
+          <div class="email-action">
+            <a class="btn warm" data-mail="intro" href="mailto:info@krizisce.com?subject=MyFriends%3A%20dogovor%20za%20enourno%20uvodno%20sre%C4%8Danje&amp;body=Pozdravljeni%2C%0A%0Aradi%20bi%20se%20dogovorili%20za%20enourno%20uvodno%20sre%C4%8Danje%20MyFriends%20za%20na%C5%A1o%20cerkev%20ali%20skupino.%0A" aria-describedby="host-email-note">Dogovorimo se za uvodno srečanje</a>
+            <span class="email-note" id="host-email-note">Odpre e-poštno sporočilo.</span>
+          </div>
         </div>
         <div class="pth" id="udelezba">
-          <span class="label">Za posameznike</span>
-          <h3>Želim se udeležiti</h3>
-          <p>Rad bi se pridružil prihodnji skupini? Sporoči nam, da te zanima.</p>
-          <a class="btn ghost" data-mail="join" href="mailto:info@krizisce.com?subject=MyFriends%3A%20%C5%BEelim%20se%20udele%C5%BEiti&amp;body=Pozdravljeni%2C%0A%0Arad%20bi%20se%20udele%C5%BEil%20prihodnjega%20usposabljanja%20MyFriends.%0A%0AIme%3A%0AOb%C4%8Dina%20/%20kraj%3A%0AKaj%20me%20najbolj%20zanima%3A%0A">Želim se udeležiti</a>
+          <h3>Za posameznike</h3>
+          <p>Povejte nam, od kod ste, in sporočili vam bomo, kakšne možnosti so na voljo.</p>
+          <div class="email-action">
+            <a class="btn ghost" data-mail="next-group" href="mailto:info@krizisce.com?subject=MyFriends%3A%20vpra%C5%A1anje%20o%20naslednji%20skupini&amp;body=Pozdravljeni%2C%0A%0Azanima%20me%2C%20katere%20skupine%20MyFriends%20so%20na%20voljo%20in%20kdaj%20se%20za%C4%8Dne%20naslednja.%0A%0AMoj%20kraj%20ali%20ob%C4%8Dina%3A%0A" aria-describedby="group-email-note">Vprašajte o naslednji skupini</a>
+            <span class="email-note" id="group-email-note">Odpre e-poštno sporočilo.</span>
+          </div>
         </div>
       </div>
-      <p class="small"><a data-mail="host" href="mailto:info@krizisce.com?subject=MyFriends%3A%20gostimo%20usposabljanje&amp;body=Pozdravljeni%2C%0A%0Azanima%20nas%2C%20kako%20bi%20MyFriends%20lahko%20za%C5%BEivel%20pri%20nas.%0A%0AKdo%20smo%20%28cerkev%2C%20skupina%29%3A%0AOb%C4%8Dina%20/%20kraj%3A%0APribli%C5%BEno%20koliko%20ljudi%20bi%20se%20lahko%20zanimalo%3A%0AKaj%20nas%20najbolj%20zanima%3A%0A">info@krizisce.com</a> · odpre se e-pošta z že pripravljenim sporočilom</p>
+      <p class="small"><a href="mailto:info@krizisce.com">info@krizisce.com</a></p>
+      <p class="related"><a href="/ITGM">Odkrijte ITGM</a></p>
     </div>
   </section>
-
-  <!-- ITGM -->
-  <aside class="itgm" aria-label="Sorodno usposabljanje">
-    <div class="wrap">
-      <p><b>Imaš vizijo za svoje mesto?</b>MyFriends ti pomaga doseči ljudi okoli sebe. ITGM ti pomaga skupaj z drugimi odkrivati, kako doseči svoje mesto, množiti učence in oblikovati nove skupnosti vere. Začne se februarja 2027. Pridružiš se mu lahko tudi brez izkušnje z MyFriends.</p>
-      <a href="/ITGM">Odkrij ITGM →</a>
-    </div>
-  </aside>
 </main>
 
 <footer>
@@ -442,9 +375,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   if(!('IntersectionObserver' in window)||RM){rv.forEach(function(e){e.classList.add('in')})}
   else{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
 
-
-  // church picture: static glow instead of looping motion for reduced-motion
-  if(RM){$$('.cpic animate, .cpic animateMotion').forEach(function(n){n.parentNode.removeChild(n)});$$('.cpic .ball').forEach(function(n){n.setAttribute('opacity','0')});$$('.cpic .lit').forEach(function(n){n.setAttribute('opacity','.7')});$$('.cpic .wg').forEach(function(n){n.setAttribute('opacity','1')})}
 })();
 </script>
 </body>

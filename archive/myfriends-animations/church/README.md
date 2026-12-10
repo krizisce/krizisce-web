@@ -3,8 +3,8 @@
 Archived from the `.cpic` illustration in `#cerkev` in
 `public/myfriends.html` and `public/en/myfriends.html` at commit `0a43d86`.
 Both versions retain the inline SVG paths, gradients, clipping and animation
-timings, as well as the localized caption and accessible name. The source
-illustration is still used by both MyFriends pages.
+timings, as well as the localized caption and accessible name.
+These previews preserve the illustration previously shown in that section.
 
 Open `index.html` for Slovene or `en.html` for English. To serve the previews
 locally with the shared assets, run `python3 -m http.server 8766 --bind 127.0.0.1`
