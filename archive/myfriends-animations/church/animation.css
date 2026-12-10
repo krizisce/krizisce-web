@@ -1,0 +1,33 @@
+:root{
+  --sky:#8FB3D1;
+  --display:"Poppins","Avenir Next",system-ui,sans-serif;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;
+  --r:20px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}p{margin:0}
+main{padding-block:24px}
+.wrap{max-width:560px}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*.09s)}
+.js .rv.in{opacity:1;transform:none}
+.cpic{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
+.cpic svg{display:block;width:100%;height:auto}
+.cpic .gr{stroke:var(--rule);stroke-width:3;stroke-linecap:round;fill:none}
+.cpic .ch path{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cpic .ch path.ac{stroke:var(--orange);stroke-width:2.6}
+.cpic .hm .ol{fill:none;stroke:var(--navy);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cpic .hm .ol.t{stroke-width:1.4}
+.cpic .hm .lit{fill:#F3B93A;stroke:none}
+.cpic .hm .aura{fill:url(#aura)}
+.cpic .hm .wg rect{fill:#FFF3CF;stroke:var(--navy);stroke-width:1.2}
+.cpic .hm .fl{fill:var(--orange);stroke:none}
+.cpic .hm .cap{fill:var(--navy);stroke:none}
+.cpic .hm .spin{animation:poleSpin 1.4s linear infinite}
+@keyframes poleSpin{from{transform:translateY(0)}to{transform:translateY(16px)}}
+.cpic .cap2{margin-top:14px;font:500 15px/1.5 var(--sans);color:var(--ink-soft);text-align:center;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}

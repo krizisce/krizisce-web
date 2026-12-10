@@ -17,6 +17,7 @@ TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label
 LINKS = {
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
+    "/viri/#start": "/viri/en/#start",
     "https://tally.so/r/9NQolY": "https://tally.so/r/7XW0gP",
     "https://tally.so/embed/9NQolY": "https://tally.so/embed/7XW0gP",
     "https://biblija.net/biblija.cgi?id0=14&l=sl&m=Lk+15":
