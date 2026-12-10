@@ -87,9 +87,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .first-practice h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .first-practice .practice{margin-top:16px;max-width:64ch;font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.5}
 .first-practice .example{margin-top:12px;max-width:72ch;color:var(--ink-soft)}
-.nots{list-style:none;margin:clamp(20px,3vw,30px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.nots li{padding:9px 16px;border-radius:999px;background:var(--paper);font:500 15px/1.2 var(--sans);color:var(--ink)}
-.nots li::before{content:"✓";color:var(--orange);margin-right:8px;font-weight:700}
 
 /* morse band */
 .morse{padding-block:clamp(36px,4.4vw,60px)}
@@ -105,48 +102,28 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .dark .mf-cap small{color:var(--sky)}
 @media (max-width:820px){.morse-top{grid-template-columns:1fr}.morse .mf-tabs{justify-content:flex-start}}
 
-/* learn */
-.outs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.out{border-top:3px solid var(--orange);padding-top:16px}
-.out h3{font-size:19px;line-height:1.25;letter-spacing:-.02em}
-.out .ex{margin-top:12px;padding-inline:12px;border-radius:12px;background:var(--paper);font:400 15px/1.5 var(--sans)}
-.ex summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:44px;padding-block:6px;color:var(--blue);font-weight:600}
-.ex summary::-webkit-details-marker{display:none}
-.ex summary .kz-s,.cl5 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
-.ex .pm{display:grid;place-items:center;flex:none;width:28px;height:28px;margin-inline-start:auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);font-size:20px;line-height:1}
-.ex .pm::before{content:"+"}
-.ex[open] .pm{background:var(--navy);color:var(--ivory);box-shadow:none}
-.ex[open] .pm::before{content:"×"}
-.ex p{padding:0 0 12px;color:var(--ink-soft)}
-@media (max-width:980px){.outs{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.outs{grid-template-columns:1fr}}
-
-/* Numbered training and hosting cards */
-.rlist,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.rlist{grid-template-columns:repeat(4,minmax(0,1fr))}
-.rlist li{display:flex}
-.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
-.rlist button,.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
-.rlist button{width:100%;text-align:left;border:0;color:var(--navy);cursor:pointer;font:inherit;transition:box-shadow .25s}
-.rlist button i,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--badge,var(--paper));color:var(--navy);font:700 14px/1 var(--display)}
-.rlist button b,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
-.rlist button span,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
-.rlist li:nth-child(odd){--badge:var(--sky)}
-.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--orange)}
-.rlist button[aria-pressed="true"] i{background:var(--ochre)}
-.hs{counter-increment:h}
-.hs::before{content:counter(h)}
+/* Weekly rhythm and practices */
+.how .head h2,.learn .head h2{margin-top:0}
+.rlist,.outs,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
+.rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
+.rlist .step-number,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--navy);font:700 14px/1 var(--display)}
+.rlist h3,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist p,.out p,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.lifestyle,.learn-note{margin-top:clamp(20px,3vw,34px);max-width:70ch;color:var(--ink-soft)}
+.outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.out,.hs{padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
+.out{padding:clamp(18px,2.1vw,28px)}
+.out h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em}
+.out p{margin-top:8px;max-width:62ch}
 @media (max-width:1040px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:740px){.rlist,.hsteps{grid-template-columns:1fr}}
-.howp{margin:18px 0 0;max-width:36em;color:var(--ink-soft);font-size:18px}
-.between{margin:clamp(28px,4vw,44px) 0 clamp(24px,3vw,36px);padding:18px 22px;border-left:4px solid var(--orange);background:var(--ivory);border-radius:0 var(--r) var(--r) 0;font:italic 400 clamp(21px,2.4vw,30px)/1.3 var(--serif);color:var(--navy);max-width:28em;text-wrap:balance}
-.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);padding:clamp(24px,3.4vw,44px);border-radius:var(--r);background:var(--navy);color:var(--ivory)}
-.hn{display:flex;align-items:baseline;gap:10px}
-.hn b{font:800 clamp(80px,11vw,150px)/.85 var(--display);letter-spacing:-.06em;color:var(--ochre)}
-.hn span{font:600 clamp(20px,2vw,26px) var(--display);color:var(--sky)}
-.hours p{font:italic 400 clamp(24px,3vw,38px)/1.25 var(--serif);text-wrap:balance;max-width:24em}
-.hours small{display:block;margin-top:12px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
-@media (max-width:700px){.hours{grid-template-columns:1fr}}
+@media (max-width:700px){.rlist,.outs{grid-template-columns:1fr}}
+
+/* Hosting cards */
+.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
+.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;counter-increment:h}
+.hs::before{content:counter(h)}
+@media (max-width:740px){.hsteps{grid-template-columns:1fr}}
 .quote{position:relative;margin:0}
 .quote::before{content:"\201C";display:block;font:400 clamp(90px,10vw,150px)/.7 var(--serif);color:var(--orange);height:.5em;margin-bottom:12px}
 .quote p{font:italic 400 clamp(26px,3.1vw,44px)/1.22 var(--serif);color:var(--navy);text-wrap:balance;max-width:22em}
@@ -162,7 +139,7 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .church .lead{margin-top:14px;font-size:18px;color:var(--ink-soft)}
 .cl5{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--navy)}
 .cl5 li{display:grid;grid-template-columns:11px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
-.cl5 .kz-s{margin-top:8px}
+.cl5 .kz-s{width:11px;margin-top:8px;color:var(--blue);transform:rotate(90deg)}
 .cnote{margin-top:20px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink-soft);font-size:16.5px}
 .cnote b{color:var(--navy)}
 .cpic{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
@@ -324,21 +301,68 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
-  <!-- WHAT YOU WILL LEARN -->
-  <section class="learn" id="ucenje">
+  <!-- HOW THE TRAINING WORKS -->
+  <section class="how" id="poteka">
     <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kaj se naučiš</span>
-        <h2>Štiri stvari, ki jih lahko <em>začneš že ta teden</em></h2>
-        <p>Predstavljaj si, da ti pogovor o Jezusu s prijatelji postane nekaj povsem naravnega. Da skupaj odkrivate Sveto pismo in da tudi oni začnejo drugim pripovedovati o njem.</p>
+      <div class="head">
+        <h2>Učimo se tako, da to živimo</h2>
+        <p>V 12 tednih boste skupaj odkrivali Sveto pismo, vadili preproste načine, kako živeti to, kar odkrivate, in korak za korakom to preizkušali v odnosih z ljudmi okoli sebe.</p>
       </div>
-      <ul class="outs">
-        <li class="out rv" style="--i:0"><h3>Skrbeti za ljudi, moliti zanje in z njimi deliti svojo zgodbo</h3><details class="ex" id="primer-1"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Na primer<span class="pm" aria-hidden="true"></span></summary><p>Sodelavki po težkem tednu pošlješ sporočilo, da misliš nanjo, in jo vprašaš, ali lahko moliš zanjo.</p></details></li>
-        <li class="out rv" style="--i:1"><h3>Naravno govoriti o veri, brez pritiska in cerkvenega jezika</h3><details class="ex" id="primer-2"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Na primer<span class="pm" aria-hidden="true"></span></summary><p>Poveš preprosto, po svoje: »Ko mi je bilo najtežje, sem začel moliti in spoznal, da je Bog ob meni.«</p></details></li>
-        <li class="out rv" style="--i:2"><h3>S prijatelji odkrivati Sveto pismo</h3><details class="ex" id="primer-3"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Na primer<span class="pm" aria-hidden="true"></span></summary><p>Skupaj preberita isti odlomek in se vprašata: Kaj se tu dogaja? Kaj to pove o Bogu in o nas? Kaj bova s tem storila?</p></details></li>
-        <li class="out rv" style="--i:3"><h3>Pomagati prijateljem, da tudi sami vodijo druge k Jezusu</h3><details class="ex" id="primer-4"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Na primer<span class="pm" aria-hidden="true"></span></summary><p>Prijatelj, ki je začel odkrivati Jezusa, povabi svojega brata k isti zgodbi, ti pa mu stojiš ob strani.</p></details></li>
+      <ol class="rlist" id="rlist" role="list">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Odkrivajte v Svetem pismu.</h3>
+          <p>Skupaj preberite odlomek in se vprašajte, kako vas Jezus vabi, da se odzovete.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>Vadite skupaj.</h3>
+          <p>Z nekom na usposabljanju vadite preprost korak, na primer kako prijatelju ponuditi, da skupaj molita.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>Med tednom naredite en korak.</h3>
+          <p>Odločite se, kaj boste naredili, s kom in kdaj. Potem to preizkusite v enem od svojih odnosov.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">4</span>
+          <h3>Spet se srečajte in se pogovorite.</h3>
+          <p>Povejte, kako je šlo, molite drug za drugega in se odločite, kaj boste poskusili naslednjič.</p>
+        </li>
+      </ol>
+      <p class="lifestyle">Med usposabljanjem se boste srečevali tudi v majhni lajfstajl skupini s tremi do petimi ljudmi. Skupaj boste brali Sveto pismo, molili in se spodbujali pri tem, kar preizkušate. Tako boste imeli ljudi, s katerimi se lahko učite in vadite tudi po koncu usposabljanja.</p>
+      <figure class="quote bigquote rv">
+        <p>Kar sem se naučil pri MyFriends, mi še vedno pomaga biti pogumen, ko ljudem okoli sebe pomagam spoznati Jezusa.</p>
+        <cite>Udeleženec usposabljanja MyFriends, 2026</cite>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WHAT YOU WILL LEARN -->
+  <section class="learn paper" id="ucenje">
+    <div class="wrap">
+      <div class="head">
+        <h2>Kaj se boste naučili</h2>
+      </div>
+      <ul class="outs" role="list">
+        <li class="out">
+          <h3>Prebivajte v Očetu in molite za ljudi po imenu.</h3>
+          <p>Učite se sprejemati Očetovo ljubezen, ga poslušati ob Svetem pismu in v molitvi ter slediti Svetemu Duhu, ko molite za ljudi okoli sebe.</p>
+        </li>
+        <li class="out">
+          <h3>Poskrbite za prijatelje in povejte, kako Jezus deluje.</h3>
+          <p>Prisluhnite prijatelju, povejte, kako je Jezus deloval v vašem življenju, in mu ponudite, da skupaj molita za to, kar potrebuje. Lahko ga vprašate: »Ali lahko zdaj molim s tabo?«</p>
+        </li>
+        <li class="out">
+          <h3>Pomagajte prijateljem odkrivati Sveto pismo z njihovimi prijatelji.</h3>
+          <p>Ko je prijatelj odprt za to, mu pomagajte povabiti ljudi, ki jih že pozna. Skupaj preberite odlomek, pogovorite se o tem, kaj vam pokaže o Jezusu, in naj vsak izbere en način, kako se bo odzval.</p>
+        </li>
+        <li class="out">
+          <h3>Prepoznajte naslednji zvesti korak.</h3>
+          <p>Bodite pozorni na to, kako se prijatelj odziva na Jezusa. Morda si znova vzamete čas, da mu prisluhnete, skupaj preberete še en odlomek ali ga spodbudite, da svoje odkritje deli še s kom.</p>
+        </li>
       </ul>
-      <ul class="nots rv"><li>Brez teološke izobrazbe</li><li>Ni treba biti posebej družaben</li><li>Ni nov cerkveni program</li></ul>
+      <p class="learn-note">Ne potrebujete teološke izobrazbe ali izkušenj s služenjem. Pomembno je, da ste se pripravljeni učiti in skupaj preizkusiti, kar se naučite.</p>
     </div>
   </section>
 
@@ -366,37 +390,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <div class="c-b"><p>Isto sporočilo nese človek, v jeziku, ki ga prijatelji razumejo.</p></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- HOW THE TRAINING WORKS -->
-  <section class="how paper" id="poteka">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kako poteka</span>
-        <h2>12 tednov. <em>Nov lajfstajl.</em></h2>
-        <p>Vsak teden se dve uri zbiramo, da odkrivamo biblijska načela, preizkušamo preprosta orodja, jih uporabimo v vsakdanjih odnosih in delimo izkušnje.</p>
-      </div>
-      <div class="rhythm">
-        <ul class="rlist" id="rlist">
-          <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><b>Odkrivamo</b><span>Skupaj odkrivamo biblijska načela in se sprašujemo, kaj pomenijo za naše življenje.</span></button></li>
-          <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><b>Vadimo</b><span>Preizkusimo preprosta orodja, na primer kako začeti pogovor ali brati Sveto pismo s prijateljem.</span></button></li>
-          <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><b>Živimo</b><span>Med srečanji jih uporabimo v odnosih, ki jih že imamo: doma, v službi, med sosedi.</span></button></li>
-          <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><b>Delimo izkušnje</b><span>Naslednji teden povemo, kaj smo doživeli, in se učimo drug od drugega.</span></button></li>
-        </ul>
-      </div>
-      <p class="between rv">Največ se naučimo med srečanji, v življenju, ki ga že živiš.</p>
-      <div class="hours rv">
-        <div class="hn"><b>24</b><span>ur</span></div>
-        <div>
-          <p>24 ur ni čarobna formula. Je pa dovolj časa, da skupaj začnemo oblikovati navade, ki lahko ostanejo za vse življenje.</p>
-          <small>12 tednov × 2 uri tedensko</small>
-        </div>
-      </div>
-      <figure class="quote bigquote rv">
-        <p>Kar sem se naučil pri MyFriends, mi še vedno pomaga biti pogumen, ko ljudem okoli sebe pomagam spoznati Jezusa.</p>
-        <cite>Udeleženec usposabljanja MyFriends, 2026</cite>
-      </figure>
     </div>
   </section>
 
@@ -489,7 +482,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   // reveal on scroll
   var rv=$$('.rv'), io=null;
-  function once(el,fn){ if(!('IntersectionObserver' in window)||RM){fn();return} var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.2}); o.observe(el) }
   if(!('IntersectionObserver' in window)||RM){rv.forEach(function(e){e.classList.add('in')})}
   else{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
 
@@ -504,16 +496,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   function autoNext(){ if(picked||RM) return; var d=mf.dataset.s==='a'?17500:12800;
     setTimeout(function(){ if(picked) return; if(!document.hidden) setS(mf.dataset.s==='a'?'b':'a'); autoNext() },d) }
   autoNext();
-
-
-  // weekly rhythm
-  var segs=[], rb=$$('#rlist button'), cur=0, rpick=false, rtimer=null, rin=false;
-  function setR(i){cur=i;segs.forEach(function(s){s.classList.toggle('on',+s.dataset.i===i)});rb.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false')})}
-  rb.forEach(function(b){b.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+b.dataset.i)})});
-  segs.forEach(function(s){s.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+s.dataset.i)})});
-  setR(0);
-  once($('#rlist'),function(){ if(RM)return; rtimer=setInterval(function(){if(!rpick&&!document.hidden)setR((cur+1)%4)},3200) });
-
 })();
 </script>
 </body>

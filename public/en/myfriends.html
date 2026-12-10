@@ -88,9 +88,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .first-practice h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .first-practice .practice{margin-top:16px;max-width:64ch;font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.5}
 .first-practice .example{margin-top:12px;max-width:72ch;color:var(--ink-soft)}
-.nots{list-style:none;margin:clamp(20px,3vw,30px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.nots li{padding:9px 16px;border-radius:999px;background:var(--paper);font:500 15px/1.2 var(--sans);color:var(--ink)}
-.nots li::before{content:"✓";color:var(--orange);margin-right:8px;font-weight:700}
 
 /* morse band */
 .morse{padding-block:clamp(36px,4.4vw,60px)}
@@ -106,48 +103,28 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .dark .mf-cap small{color:var(--sky)}
 @media (max-width:820px){.morse-top{grid-template-columns:1fr}.morse .mf-tabs{justify-content:flex-start}}
 
-/* learn */
-.outs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.out{border-top:3px solid var(--orange);padding-top:16px}
-.out h3{font-size:19px;line-height:1.25;letter-spacing:-.02em}
-.out .ex{margin-top:12px;padding-inline:12px;border-radius:12px;background:var(--paper);font:400 15px/1.5 var(--sans)}
-.ex summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:44px;padding-block:6px;color:var(--blue);font-weight:600}
-.ex summary::-webkit-details-marker{display:none}
-.ex summary .kz-s,.cl5 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
-.ex .pm{display:grid;place-items:center;flex:none;width:28px;height:28px;margin-inline-start:auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);font-size:20px;line-height:1}
-.ex .pm::before{content:"+"}
-.ex[open] .pm{background:var(--navy);color:var(--ivory);box-shadow:none}
-.ex[open] .pm::before{content:"×"}
-.ex p{padding:0 0 12px;color:var(--ink-soft)}
-@media (max-width:980px){.outs{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.outs{grid-template-columns:1fr}}
-
-/* Numbered training and hosting cards */
-.rlist,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.rlist{grid-template-columns:repeat(4,minmax(0,1fr))}
-.rlist li{display:flex}
-.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
-.rlist button,.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
-.rlist button{width:100%;text-align:left;border:0;color:var(--navy);cursor:pointer;font:inherit;transition:box-shadow .25s}
-.rlist button i,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--badge,var(--paper));color:var(--navy);font:700 14px/1 var(--display)}
-.rlist button b,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
-.rlist button span,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
-.rlist li:nth-child(odd){--badge:var(--sky)}
-.rlist button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--orange)}
-.rlist button[aria-pressed="true"] i{background:var(--ochre)}
-.hs{counter-increment:h}
-.hs::before{content:counter(h)}
+/* Weekly rhythm and practices */
+.how .head h2,.learn .head h2{margin-top:0}
+.rlist,.outs,.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
+.rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
+.rlist .step-number,.hs::before{grid-row:span 2;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--navy);font:700 14px/1 var(--display)}
+.rlist h3,.hs h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist p,.out p,.hs p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.lifestyle,.learn-note{margin-top:clamp(20px,3vw,34px);max-width:70ch;color:var(--ink-soft)}
+.outs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.out,.hs{padding:18px 16px 20px;border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
+.out{padding:clamp(18px,2.1vw,28px)}
+.out h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em}
+.out p{margin-top:8px;max-width:62ch}
 @media (max-width:1040px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:740px){.rlist,.hsteps{grid-template-columns:1fr}}
-.howp{margin:18px 0 0;max-width:36em;color:var(--ink-soft);font-size:18px}
-.between{margin:clamp(28px,4vw,44px) 0 clamp(24px,3vw,36px);padding:18px 22px;border-left:4px solid var(--orange);background:var(--ivory);border-radius:0 var(--r) var(--r) 0;font:italic 400 clamp(21px,2.4vw,30px)/1.3 var(--serif);color:var(--navy);max-width:28em;text-wrap:balance}
-.hours{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:center;margin-top:clamp(36px,5vw,64px);padding:clamp(24px,3.4vw,44px);border-radius:var(--r);background:var(--navy);color:var(--ivory)}
-.hn{display:flex;align-items:baseline;gap:10px}
-.hn b{font:800 clamp(80px,11vw,150px)/.85 var(--display);letter-spacing:-.06em;color:var(--ochre)}
-.hn span{font:600 clamp(20px,2vw,26px) var(--display);color:var(--sky)}
-.hours p{font:italic 400 clamp(24px,3vw,38px)/1.25 var(--serif);text-wrap:balance;max-width:24em}
-.hours small{display:block;margin-top:12px;font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
-@media (max-width:700px){.hours{grid-template-columns:1fr}}
+@media (max-width:700px){.rlist,.outs{grid-template-columns:1fr}}
+
+/* Hosting cards */
+.hsteps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:h}
+.hs{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;counter-increment:h}
+.hs::before{content:counter(h)}
+@media (max-width:740px){.hsteps{grid-template-columns:1fr}}
 .quote{position:relative;margin:0}
 .quote::before{content:"\201C";display:block;font:400 clamp(90px,10vw,150px)/.7 var(--serif);color:var(--orange);height:.5em;margin-bottom:12px}
 .quote p{font:italic 400 clamp(26px,3.1vw,44px)/1.22 var(--serif);color:var(--navy);text-wrap:balance;max-width:22em}
@@ -163,7 +140,7 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .church .lead{margin-top:14px;font-size:18px;color:var(--ink-soft)}
 .cl5{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--navy)}
 .cl5 li{display:grid;grid-template-columns:11px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.45}
-.cl5 .kz-s{margin-top:8px}
+.cl5 .kz-s{width:11px;margin-top:8px;color:var(--blue);transform:rotate(90deg)}
 .cnote{margin-top:20px;padding:18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink-soft);font-size:16.5px}
 .cnote b{color:var(--navy)}
 .cpic{background:var(--ivory);border-radius:var(--r);padding:clamp(14px,2vw,26px)}
@@ -325,21 +302,68 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
-  <!-- WHAT YOU WILL LEARN -->
-  <section class="learn" id="ucenje">
+  <!-- HOW THE TRAINING WORKS -->
+  <section class="how" id="poteka">
     <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>What you’ll learn</span>
-        <h2>Four things you can <em>start this week</em></h2>
-        <p>Imagine talking about Jesus naturally with friends. You discover Scripture together, and they start telling others about Him too.</p>
+      <div class="head">
+        <h2>Learn it by living it</h2>
+        <p>Over 12 weeks, you’ll explore Scripture with others, practice simple ways to live what you discover, and take one step at a time with the people already in your life.</p>
       </div>
-      <ul class="outs">
-        <li class="out rv" style="--i:0"><h3>Care for people, pray for them, and share your story</h3><details class="ex" id="primer-1"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>After a coworker has had a hard week, you text to say you’re thinking of her and ask if you can pray for her.</p></details></li>
-        <li class="out rv" style="--i:1"><h3>Talk about faith naturally, without pressure or church jargon</h3><details class="ex" id="primer-2"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>In your own words, you might say, “When things were hardest for me, I started praying and realized God was with me.”</p></details></li>
-        <li class="out rv" style="--i:2"><h3>Discover Scripture with friends</h3><details class="ex" id="primer-3"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>Read the same passage together and ask: What’s happening here? What does it tell us about God and about us? What will we do in response?</p></details></li>
-        <li class="out rv" style="--i:3"><h3>Help friends lead others to Jesus</h3><details class="ex" id="primer-4"><summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i>For example<span class="pm" aria-hidden="true"></span></summary><p>A friend who has started discovering Jesus invites his brother to read the same story, and you come alongside to help.</p></details></li>
+      <ol class="rlist" id="rlist" role="list">
+        <li>
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Discover in Scripture.</h3>
+          <p>Read a passage together and ask how Jesus is inviting you to respond.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>Practice together.</h3>
+          <p>Try a simple skill with someone in the training, like offering to pray with a friend.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>Take one step during the week.</h3>
+          <p>Decide what you’ll do, with whom, and when. Then try it in a real relationship.</p>
+        </li>
+        <li>
+          <span class="step-number" aria-hidden="true">4</span>
+          <h3>Come back and reflect.</h3>
+          <p>Share what happened, pray for one another, and decide what to try next.</p>
+        </li>
+      </ol>
+      <p class="lifestyle">During the training, you’ll also meet in a small Lifestyle Group of three to five people. You’ll read Scripture, pray, and encourage one another as you practice. The group gives you people to keep learning and practicing with after the training ends.</p>
+      <figure class="quote bigquote rv">
+        <p>What I learned in MyFriends still helps me find the courage to help people around me get to know Jesus.</p>
+        <cite>MyFriends participant, 2026</cite>
+      </figure>
+    </div>
+  </section>
+
+  <!-- WHAT YOU WILL LEARN -->
+  <section class="learn paper" id="ucenje">
+    <div class="wrap">
+      <div class="head">
+        <h2>What you’ll learn to do</h2>
+      </div>
+      <ul class="outs" role="list">
+        <li class="out">
+          <h3>Abide in the Father and pray for people by name.</h3>
+          <p>Learn to receive the Father’s love, listen to Him in Scripture and prayer, and follow the Holy Spirit as you pray for the people around you.</p>
+        </li>
+        <li class="out">
+          <h3>Care for friends and share how Jesus is at work.</h3>
+          <p>Listen to what a friend is going through, share something Jesus has done in your life, and offer to pray with them about a real need. You might ask, “Would it be okay if I prayed with you right now?”</p>
+        </li>
+        <li class="out">
+          <h3>Help friends discover Scripture with their own friends.</h3>
+          <p>When a friend is open, help them invite people they already know. Read a passage together, talk about what it shows you about Jesus, and each choose one way to respond.</p>
+        </li>
+        <li class="out">
+          <h3>Discern the next faithful step.</h3>
+          <p>Pay attention to how each friend is responding to Jesus. That might mean making time to listen again, reading another passage together, or encouraging them to share what they’re discovering with someone else.</p>
+        </li>
       </ul>
-      <ul class="nots rv"><li>No theological training needed</li><li>You don’t have to be outgoing</li><li>Fits into the life of your church</li></ul>
+      <p class="learn-note">You don’t need theological training or ministry experience. Come ready to learn and practice with others.</p>
     </div>
   </section>
 
@@ -367,37 +391,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <div class="c-b"><p>A person brings the same message in language our friends understand.</p></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- HOW THE TRAINING WORKS -->
-  <section class="how paper" id="poteka">
-    <div class="wrap">
-      <div class="head rv">
-        <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>How it works</span>
-        <h2>12 weeks. <em>A new lifestyle.</em></h2>
-        <p>We meet for two hours each week to discover biblical principles, try simple tools, put them into practice in everyday relationships, and share what we’re learning.</p>
-      </div>
-      <div class="rhythm">
-        <ul class="rlist" id="rlist">
-          <li><button type="button" data-i="0" aria-pressed="true"><i>1</i><b>Discover</b><span>We explore biblical principles together and ask what they mean for our lives.</span></button></li>
-          <li><button type="button" data-i="1" aria-pressed="false"><i>2</i><b>Practice</b><span>We try simple tools, such as starting a conversation or reading Scripture with a friend.</span></button></li>
-          <li><button type="button" data-i="2" aria-pressed="false"><i>3</i><b>Put it into practice</b><span>Between meetings, we use what we’ve learned in the relationships we already have at home, at work, and in our neighborhoods.</span></button></li>
-          <li><button type="button" data-i="3" aria-pressed="false"><i>4</i><b>Share what happened</b><span>The following week, we tell each other what we experienced and learn from one another.</span></button></li>
-        </ul>
-      </div>
-      <p class="between rv">Most of the learning happens between meetings, in the life you already live.</p>
-      <div class="hours rv">
-        <div class="hn"><b>24</b><span>hours</span></div>
-        <div>
-          <p>Twenty-four hours isn’t a magic formula. It’s enough time to start building habits together that can last a lifetime.</p>
-          <small>12 weeks × 2 hours a week</small>
-        </div>
-      </div>
-      <figure class="quote bigquote rv">
-        <p>What I learned in MyFriends still helps me find the courage to help people around me get to know Jesus.</p>
-        <cite>MyFriends participant, 2026</cite>
-      </figure>
     </div>
   </section>
 
@@ -490,7 +483,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
   // reveal on scroll
   var rv=$$('.rv'), io=null;
-  function once(el,fn){ if(!('IntersectionObserver' in window)||RM){fn();return} var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.2}); o.observe(el) }
   if(!('IntersectionObserver' in window)||RM){rv.forEach(function(e){e.classList.add('in')})}
   else{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
 
@@ -505,16 +497,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   function autoNext(){ if(picked||RM) return; var d=mf.dataset.s==='a'?17500:12800;
     setTimeout(function(){ if(picked) return; if(!document.hidden) setS(mf.dataset.s==='a'?'b':'a'); autoNext() },d) }
   autoNext();
-
-
-  // weekly rhythm
-  var segs=[], rb=$$('#rlist button'), cur=0, rpick=false, rtimer=null, rin=false;
-  function setR(i){cur=i;segs.forEach(function(s){s.classList.toggle('on',+s.dataset.i===i)});rb.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.i===i?'true':'false')})}
-  rb.forEach(function(b){b.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+b.dataset.i)})});
-  segs.forEach(function(s){s.addEventListener('click',function(){rpick=true;clearInterval(rtimer);setR(+s.dataset.i)})});
-  setR(0);
-  once($('#rlist'),function(){ if(RM)return; rtimer=setInterval(function(){if(!rpick&&!document.hidden)setR((cur+1)%4)},3200) });
-
 })();
 </script>
 </body>
