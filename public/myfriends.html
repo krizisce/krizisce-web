@@ -125,27 +125,33 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .pathway-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px)}
 .pathway-artwork{display:block;width:100%;height:auto}
 .pathway-movements{display:grid;gap:14px}
-.pathway-card{--movement-ink:var(--ivory);overflow:hidden;border-radius:var(--r);background:var(--ivory);color:var(--navy)}
+.pathway-movement{color:var(--ivory)}
 .pathway-controls[hidden]{display:none}
 .pathway-slider.is-cycling{display:flex;flex-direction:column;align-self:stretch}
-.pathway-slider.is-cycling .pathway-movements{flex:1;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
-.pathway-slider.is-cycling .pathway-card{grid-area:1/1;border-radius:0}
-.pathway-slider.is-cycling .pathway-card[hidden]{display:block;visibility:hidden}
-.pathway-card.abide{--movement-color:var(--navy)}
-.pathway-card.sow{--movement-color:var(--blue)}
-.pathway-card.root{--movement-color:var(--mid)}
-.pathway-card.grow{--movement-color:var(--orange);--movement-ink:var(--navy)}
-.pathway-card.harvest{--movement-color:var(--ochre);--movement-ink:var(--navy)}
-.pathway-card h3{padding:14px clamp(16px,2.4vw,28px);background:var(--movement-color);color:var(--movement-ink);font-size:clamp(20px,2vw,26px);line-height:1.2;text-wrap:pretty}
-.pathway-card.abide h3{box-shadow:inset 0 0 0 1px var(--blue);border-radius:var(--r) var(--r) 0 0}
-.pathway-card-copy{padding:clamp(16px,2.4vw,28px);font-size:16px;line-height:1.5}
-.pathway-card-copy p{color:var(--ink-soft)}
+.pathway-slider.is-cycling .pathway-movements{flex:1;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden}
+.pathway-slider.is-cycling .pathway-movement{grid-area:1/1}
+.pathway-slider.is-cycling .pathway-movement[hidden]{display:block;visibility:hidden}
+/* The current arrow sits between the upcoming and previous movement colors. */
+.pathway-movement.abide{--movement-color:var(--navy);--next-color:var(--blue);--previous-color:var(--ochre)}
+.pathway-movement.sow{--movement-color:var(--blue);--next-color:var(--mid);--previous-color:var(--navy)}
+.pathway-movement.root{--movement-color:var(--mid);--next-color:var(--orange);--previous-color:var(--blue)}
+.pathway-movement.grow{--movement-color:color-mix(in srgb,var(--orange) 65%,var(--navy));--next-color:var(--ochre);--previous-color:var(--mid)}
+.pathway-movement.harvest{--movement-color:color-mix(in srgb,var(--ochre) 55%,var(--navy));--next-color:var(--navy);--previous-color:var(--orange)}
+.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 15%;font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
+.pathway-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pathway-arrow path{stroke:var(--ivory);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pathway-arrow-tail{fill:var(--next-color)}
+.pathway-arrow-lead{fill:var(--previous-color)}
+.pathway-arrow-current{fill:var(--movement-color)}
+.pathway-movement h3 span{position:relative}
+.pathway-movement-copy{padding:16px 0 20px;font-size:16px;line-height:1.5}
 .pathway-steps{display:grid;gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .pathway-steps li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px}
-.pathway-steps .kz-s{width:11px;margin-top:.4em;transform:rotate(90deg);color:var(--movement-color)}
-.pathway-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px clamp(16px,2.4vw,28px);border-top:1px solid var(--rule);border-radius:0 0 var(--r) var(--r);background:var(--ivory);color:var(--navy)}
-.pathway-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:500 14px/1.2 var(--sans);cursor:pointer}
-.pathway-toggle:hover{background:var(--navy);color:var(--ivory)}
+.pathway-steps strong,.pathway-steps .kz-s{color:var(--ochre)}
+.pathway-steps .kz-s{width:11px;margin-top:.4em;transform:rotate(90deg)}
+.pathway-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(249,243,231,.2);color:var(--ivory)}
+.pathway-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--sky);border-radius:999px;background:transparent;color:var(--ivory);font:500 14px/1.2 var(--sans);cursor:pointer}
+.pathway-toggle:hover{background:var(--ivory);color:var(--navy)}
 .pathway-position{font-size:15px}
 .pathway-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-block:6px;color:var(--ivory);font-weight:600;line-height:1.3;text-decoration-color:var(--ochre);text-underline-offset:4px}
 .pathway-link:hover{color:var(--ochre)}
@@ -400,65 +406,100 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap" id="jezik">
       <div class="head">
         <h2 id="pathway-heading">Vsakdanji koraki na Poti delanja učencev</h2>
-        <p>MyFriends vam pomaga razumeti Pot delanja učencev in prepoznati, kje lahko naredite svoj naslednji korak. Ko se učite in vadite z drugimi, boste te korake v vsakdanjih odnosih delali vse bolj samozavestno.</p>
+        <p>MyFriends vam pomaga to pot živeti v praksi, ko skupaj raziskujete izzive, ki jih je Jezus postavljal ljudem okoli sebe. Ko se učite in vadite z drugimi, boste vse bolj samozavestno delali naslednje korake z Jezusom in pri tem pomagali tudi prijateljem.</p>
       </div>
       <div class="pathway-layout">
         <div class="pathway-slider">
           <div class="pathway-movements" id="pathway-movements">
-          <article class="pathway-card abide">
-            <h3>Prebivajmo v Očetu</h3>
-            <div class="pathway-card-copy">
-              <p>Da bi lahko drugi prišli in videli Jezusovo življenje v nas, moramo najprej prebivati v Očetu.</p>
+          <article class="pathway-movement abide">
+            <h3>
+              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
+                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
+                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              </svg>
+              <span>Prebivajmo v Očetu</span>
+            </h3>
+            <div class="pathway-movement-copy">
+              <p>Da bi lahko drugi <strong>prišli in videli</strong> Jezusovo življenje v nas, moramo najprej prebivati v Očetu.</p>
               <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Ljubimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Molimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Skrbimo</strong></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Ljubimo:</strong> Sprejemajmo Očetovo ljubezen, da bo delanje učencev izviralo iz življenja z Jezusom.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Molimo:</strong> Prisluhnimo, da bi prepoznali, kje Bog deluje, in zavestno molimo za ljudi v svojem oikosu.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Skrbimo:</strong> Opazimo resnične potrebe in s preprostimi, vsakdanjimi dejanji skrbi pokažimo Božjo ljubezen.</span></li>
               </ul>
             </div>
           </article>
-          <article class="pathway-card sow">
-            <h3>Sejmo semena Božjega kraljestva</h3>
-            <div class="pathway-card-copy">
-              <p>Preden so ljudje pripravljeni na globljo zavezanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodi za menoj.«</p>
+          <article class="pathway-movement sow">
+            <h3>
+              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
+                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
+                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              </svg>
+              <span>Sejmo semena Božjega kraljestva</span>
+            </h3>
+            <div class="pathway-movement-copy">
+              <p>Preden so ljudje pripravljeni na globljo zavezanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: <strong>»Hodi za menoj.«</strong></p>
               <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Delimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Izkusimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Povežimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Prepustimo pobudo</strong></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Delimo:</strong> V vsakdanjem jeziku pripovedujmo kratke zgodbe o tem, kako je Jezus v zadnjem času deloval v našem življenju.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Izkusimo:</strong> S prijatelji na kratko molimo za njihove resnične potrebe in zaupajmo Jezusu, da se jim bo dal spoznati.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Povežimo:</strong> Pomagajmo prijateljem prepoznati, kako Jezus deluje, in se mu odzvati s svojimi besedami.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Prepustimo pobudo:</strong> Spodbudimo prijatelje, naj povedo, kako Jezus deluje, in molijo z ljudmi iz svojega oikosa.</span></li>
               </ul>
             </div>
           </article>
-          <article class="pathway-card root">
-            <h3>Ukoreninimo se v Božji besedi</h3>
-            <div class="pathway-card-copy">
-              <p>Ko v skupini za odkrivanje skupaj berejo Božjo besedo, jo udejanjajo in delijo z drugimi, se približujejo Jezusovemu klicu: »Spreobrnite se in verujte.«</p>
+          <article class="pathway-movement root">
+            <h3>
+              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
+                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
+                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              </svg>
+              <span>Ukoreninimo se v Božji besedi</span>
+            </h3>
+            <div class="pathway-movement-copy">
+              <p>Ko v skupini za odkrivanje skupaj berejo Božjo besedo, jo udejanjajo in delijo z drugimi, se približujejo Jezusovemu klicu: <strong>»Spreobrnite se in verujte.«</strong></p>
               <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Zberimo se</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Odkrivajmo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Praznujmo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Zavežimo se</strong></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Zberimo se:</strong> Opremljajmo duhovno odprte prijatelje, da povabijo ljudi iz svojega oikosa k odkrivanju Svetega pisma (DBS).</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Odkrivajmo:</strong> Raziskujmo svetopisemsko zgodbo, da spoznamo Jezusa. Berimo Božjo besedo, jo udejanjajmo in delimo z drugimi.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Praznujmo:</strong> Povabimo tiste, ki so pripravljeni na spreobrnjenje in vero, ter z ljudmi iz njihovega oikosa praznujmo novo življenje.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Zavežimo se:</strong> Gradimo skupno zavezanost Jezusu, drug drugemu in poslanstvu kot duhovna družina.</span></li>
               </ul>
             </div>
           </article>
-          <article class="pathway-card grow">
-            <h3>Rastimo v duhovno družino</h3>
-            <div class="pathway-card-copy">
-              <p>Ko ljudje postajajo Jezusovi učenci, se odzovejo na njegov klic, naj postanejo »ribiči ljudi«. Skupaj častijo Boga, živijo v skupnosti in v vsakdanjem življenju vztrajajo pri skupnem poslanstvu.</p>
+          <article class="pathway-movement grow">
+            <h3>
+              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
+                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
+                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              </svg>
+              <span>Rastimo v duhovno družino</span>
+            </h3>
+            <div class="pathway-movement-copy">
+              <p>Ko ljudje postajajo Jezusovi učenci, se odzovejo na njegov klic, naj postanejo <strong>»ribiči ljudi«.</strong> Skupaj častijo Boga, živijo v skupnosti in v vsakdanjem življenju vztrajajo pri skupnem poslanstvu.</p>
               <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Spremljajmo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Bodimo zgled</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Opremljajmo</strong></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Spremljajmo:</strong> Bodimo ljudem blizu v vsakdanjem življenju ter jim z molitvijo, spodbudo in opominom pomagajmo rasti v zrelost.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Bodimo zgled:</strong> Navade delanja učencev predajajmo po pristopu MAWL: pokažimo, pomagajmo, opazujmo in prepustimo odgovornost.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Opremljajmo:</strong> Vsakega člana pripravimo, da bo še naprej delal učence v svojem oikosu.</span></li>
               </ul>
             </div>
           </article>
-          <article class="pathway-card harvest">
-            <h3>Pomnožimo žetev</h3>
-            <div class="pathway-card-copy">
-              <p>Cilj je, da rast vodi v množenje, da »gremo in obrodimo sad«.</p>
+          <article class="pathway-movement harvest">
+            <h3>
+              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
+                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
+                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              </svg>
+              <span>Pomnožimo žetev</span>
+            </h3>
+            <div class="pathway-movement-copy">
+              <p>Cilj je, da rast vodi v množenje, da <strong>»gremo in obrodimo sad«.</strong></p>
               <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Razvijajmo voditelje</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Pošljimo</strong></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><strong>Krepimo</strong></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Razvijajmo voditelje:</strong> Vzgajajmo nove voditelje in jim zaupajmo odgovornost.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Pošljimo:</strong> Pošljimo učence in voditelje, da dosežejo ljudi v svojih mrežah odnosov in začnejo nove skupine.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Krepimo:</strong> Povezujmo voditelje v lokalne ekipe za molitev, coaching, skrb in skupno poslanstvo. Pri tem naj pridejo do izraza darovi vseh petih služb (APEST).</span></li>
               </ul>
             </div>
           </article>
@@ -534,7 +575,7 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)')
   const slider = document.querySelector('.pathway-slider');
   const controls = slider.querySelector('.pathway-controls');
   const movements = document.getElementById('pathway-movements');
-  const cards = Array.from(movements.querySelectorAll('.pathway-card'));
+  const cards = Array.from(movements.querySelectorAll('.pathway-movement'));
   const position = controls.querySelector('.pathway-position');
   const toggle = controls.querySelector('button');
   const pauseLabel = toggle.querySelector('[data-pathway-pause]');
@@ -560,10 +601,10 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)')
 
     const slideOut = outgoing.animate([
       {transform: 'translateX(0)'},
-      {transform: 'translateX(-100%)'},
+      {transform: 'translateX(100%)'},
     ], {...motion, fill: 'forwards'});
     incoming.animate([
-      {transform: 'translateX(100%)'},
+      {transform: 'translateX(-100%)'},
       {transform: 'translateX(0)'},
     ], motion);
     slideOut.onfinish = () => {
