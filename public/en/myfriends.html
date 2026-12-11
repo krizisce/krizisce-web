@@ -135,11 +135,13 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .pathway-movement.root{--movement-color:var(--mid)}
 .pathway-movement.grow{--movement-color:var(--orange);--movement-ink:color-mix(in srgb,var(--orange) 65%,var(--navy))}
 .pathway-movement.harvest{--movement-color:var(--ochre);--movement-ink:color-mix(in srgb,var(--ochre) 55%,var(--navy))}
-.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 20px;color:var(--movement-ink);font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
+.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 20px;color:var(--ivory);font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
 /* Bleed the arrow past both sides so the notch and tip only show in motion. */
 .pathway-arrow{position:absolute;inset-block:0;inset-inline-start:-10%;width:120%;height:100%;pointer-events:none}
-.pathway-arrow path{fill:var(--ivory);stroke:var(--movement-color);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pathway-arrow path{fill:var(--movement-color);stroke:var(--ivory);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .pathway-movement h3 span{position:relative}
+/* Keep the warm fills true to the palette and give the ivory letters a readable edge. */
+.pathway-movement:is(.grow,.harvest) h3 span{-webkit-text-stroke:2px var(--movement-ink);paint-order:stroke fill}
 .pathway-movement-copy{padding:16px 0 20px;font-size:16px;line-height:1.5}
 .pathway-steps{display:grid;gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .pathway-steps li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px}
