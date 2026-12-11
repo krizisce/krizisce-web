@@ -23,6 +23,9 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/training-layout.css">
 <script src="/assets/resources-header.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --sky:#8FB3D1;
@@ -81,7 +84,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .vision-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,4vw,60px)}
 .vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
 .vision-intro p{margin-top:16px;max-width:42ch;color:var(--ink-soft)}
-.vision-intro .vision-invitation{max-width:29ch;color:var(--navy);font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif)}
 .vision-story{list-style:none;margin:0;padding:0}
 .vision-story li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
 .vision-story li:first-child{padding-top:0}
@@ -157,9 +159,12 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 /* Participant testimonials */
 .testimonials{padding-block:clamp(36px,5vw,68px) 0}
 .testimonials .head h2{margin-top:0}
-.testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
-.testimonial-grid .quote{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,32px);border-radius:var(--r);background:var(--paper)}
-.testimonial-grid .quote::before{font-size:76px;margin-bottom:8px}
+.testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.testimonials .kz-break{min-block-size:37px;margin-top:clamp(28px,4vw,48px)}
+.testimonial-grid .quote{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,32px);border-radius:var(--r);background:var(--navy);color:var(--ivory)}
+.testimonial-grid .quote::before{font-size:76px;margin-bottom:8px;color:var(--ochre)}
+.testimonial-grid .quote cite::before{background:var(--ochre)}
+.testimonial-grid .quote :is(p,cite){color:inherit}
 .testimonial-grid blockquote{margin:0}
 .testimonial-grid .quote p{font-size:clamp(23px,2.4vw,34px);max-width:28ch;text-wrap:pretty}
 .testimonial-grid figcaption{margin-top:auto}
@@ -246,8 +251,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div class="vision-grid">
         <div class="vision-intro">
           <h2 id="relationship-heading">What can God do through one relationship?</h2>
-          <p>Coffee with a friend, a conversation with a coworker, neighbors out in the yard.</p>
-          <p class="vision-invitation">Imagine what could grow over time through a friendship you already have.</p>
+          <p>Coffee with a friend, a conversation with a coworker, neighbors out in the yard. Imagine what could grow over time through a friendship you already have.</p>
         </div>
         <div>
           <ol class="vision-story" role="list">
@@ -316,6 +320,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <div class="head">
         <h2 id="testimonial-heading">What participants say</h2>
+        <p>MyFriends is for ordinary followers of Jesus who are ready to learn and practice together. You do not need theological training or ministry experience—just a willingness to follow Jesus, practice what you learn, and help others do the same.</p>
       </div>
       <div class="testimonial-grid">
         <figure class="quote">
@@ -327,6 +332,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <figcaption><cite>MyFriends participant, Celje, 2024</cite></figcaption>
         </figure>
       </div>
+      <div class="kz-break" aria-hidden="true"></div>
     </div>
   </section>
 
