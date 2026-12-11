@@ -104,11 +104,18 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .practice-box{padding:clamp(18px,3vw,36px);border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
 .first-practice h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;text-wrap:pretty}
 .practice-subtitle{margin-top:10px;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
+.practice-description{margin-top:12px;color:var(--ink-soft)}
 .practice-options{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(18px,2.5vw,32px) 0 0;padding:0}
 .practice-options li{padding:clamp(16px,1.8vw,24px);border:1px solid var(--rule);border-radius:16px}
-.practice-options h3{font-size:clamp(19px,1.7vw,22px);line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.practice-options h3{position:relative;padding-inline-start:20px;font-size:clamp(19px,1.7vw,22px);line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
+.practice-options h3 .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.34em;width:11px;color:var(--blue);transform:rotate(90deg)}
 .practice-options p{margin-top:10px;font-size:16px;line-height:1.55}
-.practice-options .example{color:var(--ink-soft)}
+.practice-options .example{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-soft)}
+@media (min-width:901px){
+  @supports (grid-template-rows:subgrid){
+    .practice-options li{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
+  }
+}
 @media (max-width:900px){.practice-options{grid-template-columns:1fr}}
 
 /* Disciple-making Pathway */
@@ -278,20 +285,21 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <div class="practice-box">
         <h2 id="practice-heading">Who comes to mind?</h2>
-        <p class="practice-subtitle">Start with one person</p>
+        <p class="practice-subtitle">Try it today</p>
+        <p class="practice-description">The practices you learn in MyFriends are simple enough to try with a friend.</p>
         <ul class="practice-options" role="list">
           <li>
-            <h3>Pray for someone and show you care</h3>
-            <p><strong>Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</strong></p>
+            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pray for someone and show you care</h3>
+            <p>Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
             <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
           </li>
           <li>
-            <h3>Share how Jesus has helped you</h3>
-            <p>Think of a time when Jesus helped you in something ordinary. It could be a strained relationship, a hard decision, or a worry you kept coming back to. When a friend brings up something similar, listen first. If it fits the conversation, share a little of what happened in your own words.</p>
+            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Share how Jesus has helped you</h3>
+            <p>Think of a time Jesus helped you with something ordinary, like a hard decision or a worry that kept coming back. When a friend brings up something similar, listen first. If it fits the conversation, briefly share what happened in your own words.</p>
             <p class="example">For example, if a friend says they’re anxious about a conversation they need to have, you could say, “I felt that way before a hard conversation recently. I asked Jesus to help me listen, and I found I could hear the other person out without jumping in to defend myself.”</p>
           </li>
           <li>
-            <h3>Offer to pray with someone</h3>
+            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Offer to pray with a friend</h3>
             <p>When a friend tells you about something they’re worried about, ask if they’d be open to praying together right then. If they say yes, keep it short and pray in your own words about what they just shared.</p>
             <p class="example">For example, if a neighbor tells you her dad is going into surgery, you could ask, “Would it be okay if I prayed with you for your dad right now?” Then you might pray, “Jesus, please be with her dad during the operation, help the doctors care for him, and give their family peace while they wait.”</p>
           </li>
