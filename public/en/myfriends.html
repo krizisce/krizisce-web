@@ -87,13 +87,17 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
 .vision-intro p{margin-top:16px;max-width:29ch;font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif)}
 .vision-story{list-style:none;margin:0;padding:0}
-.vision-story li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.vision-story li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
 .vision-story li:first-child{padding-top:0}
-.vision-story .kz-s{width:11px;margin-top:8px;color:var(--orange)}
+.vision-story-number{font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
 .vision-story h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
 .vision-story p{margin-top:6px;color:var(--ink-soft)}
 .vision-prompt{margin-top:20px;padding:14px 18px;border-left:3px solid var(--orange);border-radius:0 12px 12px 0;background:var(--paper)}
 @media (max-width:860px){.vision-grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .vision-story li{grid-template-columns:30px minmax(0,1fr)}
+  .vision-story-number{font-size:32px}
+}
 
 /* First practice */
 .first-practice{padding-block:clamp(36px,4.6vw,64px)}
@@ -230,28 +234,28 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <div>
           <ol class="vision-story" role="list">
           <li>
-            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <span class="vision-story-number" aria-hidden="true">1</span>
             <div>
               <h3>You start praying for a friend.</h3>
               <p>You think of a neighbor you often talk with. You start praying for her by name and look for ways to care for her. One day she tells you she’s worried about her dad, and you ask if you can pray with her.</p>
             </div>
           </li>
           <li>
-            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <span class="vision-story-number" aria-hidden="true">2</span>
             <div>
               <h3>A question opens a door.</h3>
               <p>You keep checking in. Weeks later, over coffee, she asks why you pray. You tell her about a time you experienced God’s care. As the conversation continues, you offer to read a story about Jesus together.</p>
             </div>
           </li>
           <li>
-            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <span class="vision-story-number" aria-hidden="true">3</span>
             <div>
               <h3>Your friend invites someone you don’t know.</h3>
               <p>After you’ve read together a few times, she says her sister has been asking some of the same questions. She invites her to join, and the three of you begin discovering what Jesus says and talking about how to respond.</p>
             </div>
           </li>
           <li>
-            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <span class="vision-story-number" aria-hidden="true">4</span>
             <div>
               <h3>What she discovers begins to reach others.</h3>
               <p>As your friend takes her own steps toward Jesus, she starts praying for people in her life. One day, she offers to read a story from the Bible with a friend of her own.</p>
