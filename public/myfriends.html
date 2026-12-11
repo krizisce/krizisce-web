@@ -71,10 +71,9 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .hero .btn{line-height:1.2}
 .hero .email-note{margin-top:8px;font-size:14px;color:var(--ink-soft)}
-.verse{align-self:center;margin:0;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(18px,2.2vw,28px)}
-.verse blockquote{margin:0}
-.verse blockquote p{font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif);text-wrap:balance}
-.verse figcaption{margin-top:12px;font:600 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+.hero-callout{align-self:center;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(18px,2.2vw,28px)}
+.hero-callout h2{font-size:clamp(21px,2vw,26px);line-height:1.25;text-wrap:pretty}
+.hero-callout p{margin-top:12px;font-size:16px;line-height:1.5}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 @media (max-width:640px){
   main{--gut:max(24px,env(safe-area-inset-left,0px));--gutr:max(24px,env(safe-area-inset-right,0px))}
@@ -199,10 +198,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         </div>
         <p class="email-note" id="intro-email-note">Gumb za uvodno srečanje odpre pripravljeno e-poštno sporočilo.</p>
       </div>
-      <figure class="verse">
-        <blockquote><p>»Pridite in poglejte človeka, ki mi je povedal vse, kar sem storila. Kaj, če je on Mesija?«</p></blockquote>
-        <figcaption>Samarijanka, Janez 4,29</figcaption>
-      </figure>
+      <div class="hero-callout">
+        <h2>Kaj, če bi vaši prijatelji lahko srečali Jezusa tam, kjer se že družite, in nato še druge povabili, da ga odkrijejo?</h2>
+        <p>Nekateri prijatelji so se pripravljeni pogovarjati o Bogu že dolgo prej, preden bi sploh pomislili, da bi prišli v cerkev. Prijateljstvo, v katerem vam že zaupajo, jim daje prostor za iskrena vprašanja in priložnost, da od blizu vidijo, kako je živeti z Jezusom.</p>
+      </div>
     </div>
   </section>
 
