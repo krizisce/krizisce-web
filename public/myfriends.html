@@ -22,7 +22,6 @@
 <link rel="stylesheet" href="/assets/resources-layout.css">
 <link rel="stylesheet" href="/assets/training-layout.css">
 <script src="/assets/resources-header.js" defer></script>
-<script>document.documentElement.className+=' js'</script>
 <style>
 :root{
   --sky:#8FB3D1;
@@ -52,10 +51,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:18px;max-width:68ch}
 .paper{background:var(--paper)}
 .dark{background:var(--navy);color:var(--ivory)}
-
-/* reveal */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--i,0)*.09s)}
-.js .rv.in{opacity:1;transform:none}
 
 @media (max-width:540px){
   .myfriends-training .training-actions .btn{white-space:normal;line-height:1.15;justify-content:center;text-align:center}
@@ -157,7 +152,17 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .quote p{font:italic 400 clamp(26px,3.1vw,44px)/1.22 var(--serif);color:var(--navy);text-wrap:balance;max-width:22em}
 .quote cite{display:flex;align-items:center;gap:12px;margin-top:18px;font:600 13.5px/1.4 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
 .quote cite::before{content:"";width:30px;height:2px;background:var(--orange);flex:none}
-.bigquote{margin-top:clamp(40px,5vw,72px);padding-top:clamp(28px,4vw,48px);border-top:1px solid var(--rule)}
+
+/* Participant testimonials */
+.testimonials{padding-block:clamp(36px,5vw,68px) 0}
+.testimonials .head h2{margin-top:0}
+.testimonial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--rule)}
+.testimonial-grid .quote{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,32px);border-radius:var(--r);background:var(--paper)}
+.testimonial-grid .quote::before{font-size:76px;margin-bottom:8px}
+.testimonial-grid blockquote{margin:0}
+.testimonial-grid .quote p{font-size:clamp(23px,2.4vw,34px);max-width:28ch;text-wrap:pretty}
+.testimonial-grid figcaption{margin-top:auto}
+@media (max-width:700px){.testimonial-grid{grid-template-columns:1fr}}
 
 /* Churches and groups */
 .church .cgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px clamp(24px,4vw,64px);align-items:center}
@@ -197,7 +202,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .js .rv{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -307,6 +311,24 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
+  <section class="testimonials" id="izkusnje" aria-labelledby="testimonial-heading">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="testimonial-heading">Kaj pravijo udeleženci</h2>
+      </div>
+      <div class="testimonial-grid">
+        <figure class="quote">
+          <blockquote><p>Kar sem se naučil pri MyFriends, mi še vedno pomaga biti pogumen, ko ljudem okoli sebe pomagam spoznati Jezusa.</p></blockquote>
+          <figcaption><cite>Udeleženec usposabljanja MyFriends, 2026</cite></figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote><p>Želim si, da bi to usposabljanje gostila vsaka cerkev v Sloveniji.</p></blockquote>
+          <figcaption><cite>Udeleženka usposabljanja MyFriends, Celje, 2024</cite></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW THE TRAINING WORKS -->
   <section class="how" id="poteka">
     <div class="wrap">
@@ -337,10 +359,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         </li>
       </ol>
       <p class="lifestyle">Med usposabljanjem se boste srečevali tudi v majhni lajfstajl skupini s tremi do petimi ljudmi. Skupaj boste brali Sveto pismo, molili in se spodbujali pri tem, kar preizkušate. Tako boste imeli ljudi, s katerimi se lahko učite in vadite tudi po koncu usposabljanja.</p>
-      <figure class="quote bigquote rv">
-        <p>Kar sem se naučil pri MyFriends, mi še vedno pomaga biti pogumen, ko ljudem okoli sebe pomagam spoznati Jezusa.</p>
-        <cite>Udeleženec usposabljanja MyFriends, 2026</cite>
-      </figure>
     </div>
   </section>
 
@@ -458,17 +476,5 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
-<script>
-(function(){
-  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $$=function(s){return [].slice.call(document.querySelectorAll(s))};
-
-  // reveal on scroll
-  var rv=$$('.rv'), io=null;
-  if(!('IntersectionObserver' in window)||RM){rv.forEach(function(e){e.classList.add('in')})}
-  else{io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
-
-})();
-</script>
 </body>
 </html>
