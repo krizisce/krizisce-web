@@ -25,6 +25,13 @@
     ]
    },
    {
+    "type": "illustration",
+    "src": "/viri/images/pathway-sl.svg",
+    "width": 400,
+    "height": 400,
+    "alt": "Pot delanja učencev: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev."
+   },
+   {
     "type": "pathway_overview",
     "lang": "sl",
     "groups": [
@@ -169,6 +176,13 @@
   "category": "Start here",
   "kicker": "Start here",
   "blocks": [
+   {
+    "type": "illustration",
+    "src": "/viri/images/pathway-en.svg",
+    "width": 400,
+    "height": 400,
+    "alt": "The Disciple-Making Pathway: Abide, Sow, Root, Grow, and Harvest."
+   },
    {
     "type": "pathway_overview",
     "lang": "en",
