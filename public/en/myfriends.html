@@ -125,32 +125,30 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .pathway-overview .head p{color:var(--ivory)}
 .pathway-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px)}
 .pathway-artwork{display:block;width:100%;height:auto}
-.pathway-movements{display:grid;gap:14px}
+.pathway-movements{display:grid;gap:14px;overflow:hidden}
 .pathway-movement{color:var(--ivory)}
 .pathway-controls[hidden]{display:none}
 .pathway-slider.is-cycling{display:flex;flex-direction:column;align-self:stretch}
-.pathway-slider.is-cycling .pathway-movements{flex:1;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden}
+.pathway-slider.is-cycling .pathway-movements{flex:1;grid-template-columns:minmax(0,1fr);gap:0}
 .pathway-slider.is-cycling .pathway-movement{grid-area:1/1}
 .pathway-slider.is-cycling .pathway-movement[hidden]{display:block;visibility:hidden}
-/* The current arrow sits between the upcoming and previous movement colors. */
-.pathway-movement.abide{--movement-color:var(--navy);--next-color:var(--blue);--previous-color:var(--ochre)}
-.pathway-movement.sow{--movement-color:var(--blue);--next-color:var(--mid);--previous-color:var(--navy)}
-.pathway-movement.root{--movement-color:var(--mid);--next-color:var(--orange);--previous-color:var(--blue)}
-.pathway-movement.grow{--movement-color:color-mix(in srgb,var(--orange) 65%,var(--navy));--next-color:var(--ochre);--previous-color:var(--mid)}
-.pathway-movement.harvest{--movement-color:color-mix(in srgb,var(--ochre) 55%,var(--navy));--next-color:var(--navy);--previous-color:var(--orange)}
-.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 15%;font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
-.pathway-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pathway-arrow path{stroke:var(--ivory);stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pathway-arrow-tail{fill:var(--next-color)}
-.pathway-arrow-lead{fill:var(--previous-color)}
-.pathway-arrow-current{fill:var(--movement-color)}
+.pathway-movement.abide{--movement-color:var(--navy)}
+.pathway-movement.sow{--movement-color:var(--blue)}
+.pathway-movement.root{--movement-color:var(--mid)}
+.pathway-movement.grow{--movement-color:var(--orange)}
+.pathway-movement.harvest{--movement-color:var(--ochre)}
+.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 20px;font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
+/* Bleed the arrow past both sides so the notch and tip only show in motion. */
+.pathway-arrow{position:absolute;inset-block:0;inset-inline-start:-10%;width:120%;height:100%;pointer-events:none}
+.pathway-arrow path{fill:var(--movement-color);stroke:var(--ivory);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .pathway-movement h3 span{position:relative}
+.pathway-movement:is(.grow,.harvest) h3{color:var(--navy)}
 .pathway-movement-copy{padding:16px 0 20px;font-size:16px;line-height:1.5}
 .pathway-steps{display:grid;gap:12px;list-style:none;padding:0;margin:16px 0 0}
 .pathway-steps li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px}
 .pathway-steps strong,.pathway-steps .kz-s{color:var(--ochre)}
 .pathway-steps .kz-s{width:11px;margin-top:.4em;transform:rotate(90deg)}
-.pathway-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(249,243,231,.2);color:var(--ivory)}
+.pathway-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:2px solid rgba(249,243,231,.2);color:var(--ivory)}
 .pathway-toggle{min-height:44px;padding:8px 13px;border:1px solid var(--sky);border-radius:999px;background:transparent;color:var(--ivory);font:500 14px/1.2 var(--sans);cursor:pointer}
 .pathway-toggle:hover{background:var(--ivory);color:var(--navy)}
 .pathway-position{font-size:15px}
@@ -414,10 +412,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <div class="pathway-movements" id="pathway-movements">
           <article class="pathway-movement abide">
             <h3>
-              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
-                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
-                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
-                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
               </svg>
               <span>Abide in the Father</span>
             </h3>
@@ -432,10 +428,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           </article>
           <article class="pathway-movement sow">
             <h3>
-              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
-                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
-                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
-                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
               </svg>
               <span>Sow Seeds of the Kingdom</span>
             </h3>
@@ -451,10 +445,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           </article>
           <article class="pathway-movement root">
             <h3>
-              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
-                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
-                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
-                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
               </svg>
               <span>Take Root in the Word</span>
             </h3>
@@ -470,10 +462,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           </article>
           <article class="pathway-movement grow">
             <h3>
-              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
-                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
-                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
-                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
               </svg>
               <span>Grow into a Spiritual Family</span>
             </h3>
@@ -488,10 +478,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           </article>
           <article class="pathway-movement harvest">
             <h3>
-              <svg class="pathway-arrow" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
-                <path class="pathway-arrow-tail" d="M0 4H46L72 40 46 76H0"/>
-                <path class="pathway-arrow-lead" d="M434 4H500V76H434L460 40Z"/>
-                <path class="pathway-arrow-current" d="M46 4H434L460 40 434 76H46L72 40Z"/>
+              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
               </svg>
               <span>Multiply the Harvest</span>
             </h3>
@@ -587,6 +575,8 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)')
   let playing = true;
   let inView = !canObserve;
   const motion = {duration: 420, easing: 'ease-in-out'};
+  // The SVG is 120% wide and its arrow repeats every 448 of 480 units.
+  const arrowTravel = 112;
 
   function updatePosition() {
     position.textContent = `${active + 1} / ${cards.length}`;
@@ -602,10 +592,10 @@ if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)')
 
     const slideOut = outgoing.animate([
       {transform: 'translateX(0)'},
-      {transform: 'translateX(100%)'},
+      {transform: `translateX(${arrowTravel}%)`},
     ], {...motion, fill: 'forwards'});
     incoming.animate([
-      {transform: 'translateX(-100%)'},
+      {transform: `translateX(-${arrowTravel}%)`},
       {transform: 'translateX(0)'},
     ], motion);
     slideOut.onfinish = () => {
