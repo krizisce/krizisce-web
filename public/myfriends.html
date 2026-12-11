@@ -228,12 +228,18 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .email-action .email-note{color:var(--sky);font-size:14px;line-height:1.35}
 .cta .btn.ghost{color:var(--ivory);box-shadow:inset 0 0 0 1px var(--ivory)}
 .cta .btn.ghost:hover{background:var(--ivory);color:var(--navy)}
-.cta .small,.cta .related{font-size:15px}
-.cta .small{margin-top:18px}
-.cta .related{margin-top:10px;color:var(--sky)}
-.cta :is(.small,.related) a{text-underline-offset:3px}
-.cta .related a:hover{color:var(--ivory)}
+.cta .small{margin-top:18px;font-size:15px}
+.cta .small a{text-underline-offset:3px}
 @media (max-width:760px){.paths{grid-template-columns:1fr}}
+
+/* ITGM cross-link */
+.itgm{padding-block:clamp(28px,4vw,44px)}
+.itgm .wrap{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 24px}
+.itgm .wrap::before{content:"";flex-basis:100%;height:1px;background:var(--rule)}
+.itgm .summary{flex:1 1 320px;max-width:44em;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+.itgm h2{margin-bottom:4px;font:600 18px/1.3 var(--display);letter-spacing:-.02em;color:var(--navy)}
+.itgm a{display:inline-flex;align-items:center;gap:.4em;min-height:44px;font:500 15.5px var(--sans);color:var(--navy);text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.itgm a:hover{color:var(--blue)}
 
 footer{padding-block:36px 48px;color:var(--ink-soft);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
@@ -536,10 +542,6 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
           <p class="lead">MyFriends podpira poslanstvo, ki ga vaša cerkev že ima. Zasnovan je tako, da se vključuje v življenje lokalne cerkve.</p>
         </div>
         <div class="church-media">
-          <figure class="quote church-quote">
-            <blockquote><p>Želim si, da bi to usposabljanje gostila vsaka cerkev v Sloveniji.</p></blockquote>
-            <figcaption><cite>Udeleženka usposabljanja MyFriends, Celje, 2024</cite></figcaption>
-          </figure>
           <div class="cpic">
             <svg viewBox="0 0 480 370" role="img" aria-label="Cerkev, iz katere se ljudje v različnih barvah odpravijo na različne kraje: v blok, šolo, trgovino, brivnico z vrtečim se stebrom in na igrišče. Ko jih sprejmejo, se kraj prižge.">
               <defs>
@@ -679,6 +681,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               </circle>
             </svg>
           </div>
+          <figure class="quote church-quote">
+            <blockquote><p>Želim si, da bi to usposabljanje gostila vsaka cerkev v Sloveniji.</p></blockquote>
+            <figcaption><cite>Udeleženka usposabljanja MyFriends, Celje, 2024</cite></figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -707,9 +713,18 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         </div>
       </div>
       <p class="small"><a href="mailto:info@krizisce.com">info@krizisce.com</a></p>
-      <p class="related"><a href="/ITGM">Odkrijte ITGM</a></p>
     </div>
   </section>
+
+  <aside class="itgm" aria-labelledby="itgm-heading">
+    <div class="wrap">
+      <div class="summary">
+        <h2 id="itgm-heading">Imate vizijo za svoje mesto?</h2>
+        <p>MyFriends vam pomaga doseči ljudi okoli vas. ITGM vam pomaga, da skupaj z drugimi dosežete svoje mesto, množite učence in oblikujete nove skupnosti vere.</p>
+      </div>
+      <a href="/ITGM">Odkrijte ITGM <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
 </main>
 
 <footer>
