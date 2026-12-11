@@ -80,8 +80,22 @@ section{padding-block:clamp(44px,5.6vw,80px)}
   .hero .lead{font-size:17px}
 }
 
+/* Vision for one relationship */
+.relationship-vision{padding-block:clamp(36px,5vw,72px)}
+.vision-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);padding-top:clamp(28px,4vw,56px);border-top:1px solid var(--rule)}
+.vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
+.vision-intro p{margin-top:16px;max-width:29ch;font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif)}
+.vision-story{list-style:none;margin:0;padding:0}
+.vision-story li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.vision-story li:first-child{padding-top:0}
+.vision-story .kz-s{width:11px;margin-top:8px;color:var(--orange)}
+.vision-story h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
+.vision-story p{margin-top:6px;color:var(--ink-soft)}
+.vision-prompt{margin-top:20px;padding:14px 18px;border-left:3px solid var(--orange);border-radius:0 12px 12px 0;background:var(--paper)}
+@media (max-width:860px){.vision-grid{grid-template-columns:1fr}}
+
 /* First practice */
-.first-practice{margin-top:clamp(32px,4vw,56px);padding-block:clamp(36px,4.6vw,64px)}
+.first-practice{padding-block:clamp(36px,4.6vw,64px)}
 .first-practice h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .first-practice .practice{margin-top:16px;max-width:64ch;font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.5}
 .first-practice .example{margin-top:12px;max-width:72ch;color:var(--ink-soft)}
@@ -201,6 +215,50 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div class="hero-callout">
         <h2>Kaj, če bi vaši prijatelji lahko srečali Jezusa tam, kjer se že družite, in nato še druge povabili, da ga odkrijejo?</h2>
         <p>Nekateri prijatelji so se pripravljeni pogovarjati o Bogu že dolgo prej, preden bi sploh pomislili, da bi prišli v cerkev. Prijateljstvo, v katerem vam že zaupajo, jim daje prostor za iskrena vprašanja in priložnost, da od blizu vidijo, kako je živeti z Jezusom.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relationship-vision" id="odnos" aria-labelledby="relationship-heading">
+    <div class="wrap">
+      <div class="vision-grid">
+        <div class="vision-intro">
+          <h2 id="relationship-heading">Kaj lahko Bog naredi skozi en sam odnos?</h2>
+          <p>Predstavljajte si, kaj bi sčasoma lahko zraslo iz prijateljstva, ki ga že imate.</p>
+        </div>
+        <div>
+          <ol class="vision-story" role="list">
+          <li>
+            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <div>
+              <h3>Začnete moliti za prijateljico.</h3>
+              <p>Pomislite na sosedo, s katero se pogosto pogovarjate. Začnete moliti zanjo po imenu in iščete načine, kako bi ji lahko izkazali skrb. Nekega dne vam pove, da jo skrbi za očeta, vi pa jo vprašate, ali lahko molite z njo.</p>
+            </div>
+          </li>
+          <li>
+            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <div>
+              <h3>Vprašanje odpre vrata.</h3>
+              <p>Še naprej jo sprašujete, kako je. Čez nekaj tednov vas ob kavi vpraša, zakaj molite. Poveste ji, kako ste nekoč izkusili Božjo skrb. Med pogovorom ji predlagate, da bi skupaj prebrali zgodbo o Jezusu.</p>
+            </div>
+          </li>
+          <li>
+            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <div>
+              <h3>Prijateljica povabi nekoga, ki ga ne poznate.</h3>
+              <p>Ko nekajkrat bereta skupaj, vam pove, da si tudi njena sestra zastavlja podobna vprašanja. Povabi jo, naj se vama pridruži, in v troje začnete odkrivati, kaj pravi Jezus, ter se pogovarjati o tem, kako bi se odzvali.</p>
+            </div>
+          </li>
+          <li>
+            <i class="kz-s kz-s-ochre" aria-hidden="true"></i>
+            <div>
+              <h3>Kar odkriva, začne dosegati tudi druge.</h3>
+              <p>Ko prijateljica sama dela korake proti Jezusu, začne moliti za ljudi v svojem življenju. Nekega dne svoji prijateljici predlaga, da bi skupaj prebrali svetopisemsko zgodbo.</p>
+            </div>
+          </li>
+          </ol>
+          <p class="vision-prompt"><strong>Na koga pomislite?</strong> Molite za to osebo po imenu in prosite Boga, naj vam pokaže, kako ji lahko ta teden na preprost način izkažete skrb.</p>
+        </div>
       </div>
     </div>
   </section>
