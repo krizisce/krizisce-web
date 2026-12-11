@@ -82,8 +82,8 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 }
 
 /* Vision for one relationship */
-.relationship-vision{padding-block:clamp(36px,5vw,72px)}
-.vision-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,4vw,60px);padding-top:clamp(28px,4vw,56px);border-top:1px solid var(--rule)}
+.relationship-vision{margin-top:clamp(32px,4vw,56px);padding-block:clamp(36px,5vw,64px) clamp(20px,3vw,36px)}
+.vision-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,4vw,60px)}
 .vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
 .vision-intro p{margin-top:16px;max-width:29ch;font:italic 400 clamp(22px,2.2vw,30px)/1.25 var(--serif)}
 .vision-story{list-style:none;margin:0;padding:0}
@@ -92,7 +92,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .vision-story-number{font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
 .vision-story h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
 .vision-story p{margin-top:6px;color:var(--ink-soft)}
-.vision-prompt{margin-top:20px;padding:14px 18px;border-left:3px solid var(--orange);border-radius:0 12px 12px 0;background:var(--paper)}
 @media (max-width:860px){.vision-grid{grid-template-columns:1fr}}
 @media (max-width:560px){
   .vision-story li{grid-template-columns:30px minmax(0,1fr)}
@@ -100,9 +99,12 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 }
 
 /* First practice */
-.first-practice{padding-block:clamp(36px,4.6vw,64px)}
-.first-practice h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
-.first-practice .practice{margin-top:16px;max-width:64ch;font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.5}
+.first-practice{padding-block:0 clamp(36px,5vw,64px)}
+.practice-box{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(16px,3vw,40px);padding:clamp(18px,3vw,36px);border:1px solid var(--rule);border-inline-start:3px solid var(--orange);border-radius:var(--r)}
+.practice-subtitle{margin-top:10px;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
+@media (max-width:860px){.practice-box{grid-template-columns:1fr}}
+.first-practice h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;text-wrap:pretty}
+.first-practice .practice{max-width:64ch;font-size:clamp(19px,1.8vw,23px);font-weight:500;line-height:1.5}
 .first-practice .example{margin-top:12px;max-width:72ch;color:var(--ink-soft)}
 
 /* Disciple-making Pathway */
@@ -224,7 +226,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
-  <section class="relationship-vision" id="odnos" aria-labelledby="relationship-heading">
+  <section class="relationship-vision paper" id="odnos" aria-labelledby="relationship-heading">
     <div class="wrap">
       <div class="vision-grid">
         <div class="vision-intro">
@@ -262,17 +264,23 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
             </div>
           </li>
           </ol>
-          <p class="vision-prompt"><strong>Who comes to mind?</strong> Pray for them by name and ask God to show you one simple way to care for them this week.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="first-practice paper" id="vizija">
+  <section class="first-practice paper" id="vizija" aria-labelledby="practice-heading">
     <div class="wrap">
-      <h2>Start with one person</h2>
-      <p class="practice">Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
-      <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
+      <div class="practice-box">
+        <div>
+          <h2 id="practice-heading">Who comes to mind?</h2>
+          <p class="practice-subtitle">Start with one person</p>
+        </div>
+        <div>
+          <p class="practice">Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
+          <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
+        </div>
+      </div>
     </div>
   </section>
 
