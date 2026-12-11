@@ -2,7 +2,7 @@
 """Generates the /viri/ (Slovene) and /viri/en/ (English) index pages from content/tools.json.
 Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
-import json, math, html, pathlib
+import json, math, html, pathlib, re
 import xml.etree.ElementTree as ET
 from resource_cards import DISCLOSURE_ICON, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
 
@@ -71,24 +71,41 @@ def diagram(L):
     return ('<svg class="pathway" viewBox="0 0 640 640" role="group" aria-label="%s" xmlns="http://www.w3.org/2000/svg"><defs>%s</defs>%s%s</svg>'
             % (esc(L["diagram_label"]), "".join(defs), "".join(parts), "".join(c)))
 
-def index_diagram(L):
+def artwork_diagram(asset, label, links, *, strip_lettering=False):
     namespace = "http://www.w3.org/2000/svg"
     tags = {"svg": namespace}
     ET.register_namespace("", namespace)
-    svg = ET.parse(ROOT / f"content/pathway-{L['lang']}.svg").getroot()
-    svg.set("class", "pathway pathway-art")
-    svg.set("role", "group")
-    svg.set("aria-label", L["index_diagram_label"])
-    artwork = svg.find("svg:g", tags)
-    artwork.set("aria-hidden", "true")
-    artwork.set("pointer-events", "none")
-    for movement in MOVES:
+    artwork = ET.parse(ROOT / "public" / asset.lstrip("/")).getroot()
+    viewbox = artwork.attrib["viewBox"]
+    x, y, width, height = viewbox.split()
+    svg = ET.Element(f"{{{namespace}}}svg", {
+        "viewBox": viewbox, "class": "pathway pathway-art",
+        "role": "group", "aria-label": label,
+    })
+    ET.SubElement(svg, f"{{{namespace}}}image", {
+        "href": asset, "x": x, "y": y, "width": width, "height": height,
+        "aria-hidden": "true", "pointer-events": "none",
+    })
+    for movement, href, name in links:
         shape = artwork.find(f".//svg:path[@id='pathway-{movement}']", tags)
+        outline = shape.attrib["d"]
+        # The first closed contour is the movement outline. Later contours
+        # form its lettering, which should stay clickable as part of the shape.
+        if strip_lettering:
+            outline = re.match(r".*?[Zz]", outline).group()
         link = ET.SubElement(svg, f"{{{namespace}}}a", {
-            "href": f"#{movement}", "aria-label": L["mv"][movement],
+            "href": href, "aria-label": name,
         })
-        ET.SubElement(link, f"{{{namespace}}}path", {"d": shape.attrib["d"], "fill": "transparent"})
+        hit_area = {"d": outline, "fill": "transparent"}
+        if "fill-rule" in shape.attrib:
+            hit_area["fill-rule"] = shape.attrib["fill-rule"]
+        ET.SubElement(link, f"{{{namespace}}}path", hit_area)
     return ET.tostring(svg, encoding="unicode")
+
+def index_diagram(L):
+    links = [(movement, f"#{movement}", L["mv"][movement]) for movement in MOVES]
+    return artwork_diagram(f"/viri/images/pathway-{L['lang']}.svg",
+                           L["index_diagram_label"], links, strip_lettering=True)
 
 # ---------- copy ----------
 SL = dict(

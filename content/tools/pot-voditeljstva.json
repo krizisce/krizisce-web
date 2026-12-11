@@ -27,6 +27,7 @@
    {
     "type": "pathway_overview",
     "lang": "sl",
+    "diagram_artwork": "/viri/images/leadership-pathway-sl.svg",
     "groups": [
      {
       "id": "abide",
@@ -216,6 +217,7 @@
    {
     "type": "pathway_overview",
     "lang": "en",
+    "diagram_artwork": "/viri/images/leadership-pathway-en.svg",
     "groups": [
      {
       "id": "abide",

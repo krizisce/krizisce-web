@@ -550,13 +550,19 @@ def pathway_skill(skill):
 
 
 def b_pathway_overview(b, k):
-    from build_viri import SL, EN, diagram
+    from build_viri import SL, EN, MOVES, artwork_diagram, diagram
 
     groups = b["groups"]
-    art = diagram(SL if b["lang"] == "sl" else EN)
-    ids = {group["id"] for group in groups}
-    art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
-                 lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
+    labels = SL if b["lang"] == "sl" else EN
+    if asset := b.get("diagram_artwork"):
+        names = {**labels["mv"], **labels["rg"]}
+        links = [(key, f"#{key}", names[key]) for key in (*MOVES, "serve", "collaborate", "steward")]
+        art = artwork_diagram(asset, labels["diagram_label"], links)
+    else:
+        art = diagram(labels)
+        ids = {group["id"] for group in groups}
+        art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
+                     lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
     if "map_context" in b:
         context = "".join(f'<p>{rich(p)}</p>' for p in b["map_context"])
         content = (f'<div id="pathway-overview" tabindex="-1">{overview_nav(groups, b["nav_label"])}</div>'
@@ -898,6 +904,8 @@ def build(tool, lang):
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
+    if any(b.get("diagram_artwork") for b in c["blocks"]):
+        css += "\n.overview-diagram .pathway-art a:hover path{fill:rgba(35,93,128,.14)}\n"
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
     if any(b["type"] == "handbook" and b.get("banded") for b in c["blocks"]):
