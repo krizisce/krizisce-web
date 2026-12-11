@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import quote
-from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +17,7 @@ LINKS = {
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
     "/viri/#start": "/viri/en/#start",
+    "/assets/itgm-roadmap-sl.svg": "/assets/itgm-roadmap-en.svg",
     "/assets/myfriends-pathway-sl.svg": "/assets/myfriends-pathway-en.svg",
     "https://tally.so/r/9NQolY": "https://tally.so/r/7XW0gP",
     "https://tally.so/embed/9NQolY": "https://tally.so/embed/7XW0gP",
@@ -113,74 +113,6 @@ class Translation(HTMLParser):
         return "".join(sections) + self.source[end:]
 
 
-def english_diagram(page):
-    """Fit the supplied English lettering and original circles into the animated roadmap."""
-    source = ROOT / "content" / "itgm-roadmap-en-lettering.svg"
-    artwork = {group.attrib["id"]: group for group in ElementTree.parse(source).getroot()}
-
-    def outline(name, x, y, scale=2):
-        group = artwork[name]
-        cx, cy = map(float, group.attrib["data-center"].split())
-        ink = {"#000": "--navy", "#fff": "--ivory"}[group.attrib["fill"]]
-        paths = "".join(f'<path d="{escape(path.attrib["d"])}"/>' for path in group)
-        transform = f"translate({x} {y}) scale({scale}) translate({-cx:g} {-cy:g})"
-        return f'<g aria-hidden="true" fill="var({ink})" transform="{transform}">{paths}</g>'
-
-    # Crop the circle artwork, including its hand-drawn ink, from the SVG's linked bitmap.
-    nodes = (
-        ("gather", 642, 893, (286, 208, 420, 173)),
-        ("pray", 2178, 749, (877, 226, 237, 200)),
-        ("engage", 1991, 1320, (1039, 468, 268, 185)),
-        ("find", 1410, 1631, (658, 661, 220, 205)),
-        ("make-disciples", 768, 1422, (213, 502, 290, 215)),
-        ("repeat", 1438, 1200, (568, 410, 403, 175)),
-    )
-    for i, (name, x, y, crop) in enumerate(nodes):
-        caption = outline(f"{name}-caption", x, y)
-        page = re.sub(rf'(<g class="capg g{i}"[^>]*>).*?(</g>)', r"\g<1>" + caption + r"\g<2>", page, count=1)
-
-        def replace_node(match):
-            cx, cy, rx, ry = (int(value) for value in match.groups()[1:5])
-            scale = min(1.9 * rx / crop[2], 1.9 * ry / crop[3])
-            width, height = (round(edge * scale, 1) for edge in crop[2:])
-            viewbox = " ".join(map(str, crop))
-            # The scan of the central circle nearly touches the bottom of Pray.
-            clip = ' clip-path="url(#roadmap-repeat-edge)"' if name == "repeat" else ""
-            circle = (f'<svg x="{cx-width/2:g}" y="{cy-height/2:g}" width="{width:g}" height="{height:g}" '
-                      f'viewBox="{viewbox}" overflow="hidden" aria-hidden="true">'
-                      f'<use href="#roadmap-original-scan"{clip}/></svg>')
-            return match[1] + circle + "</g></g>"
-
-        page = re.sub(
-            rf'(<g class="node n{i}"[^>]*><ellipse class="halo" cx="(\d+)" cy="(\d+)" rx="(\d+)" ry="(\d+)"/>'
-            r'<g class="body">).*?</g></g>', replace_node, page, count=1,
-        )
-    title = outline("reimagine", 1430, 412, 1.75)
-    vision = outline("reimagine-caption", 1544, 529, 1.75)
-    page = re.sub(r'(<g class="ttlg">).*?(</g>)', r"\g<1>" + title + r"\g<2>", page, count=1)
-    page = re.sub(r'(<g class="vcap">).*?(</g>)', r"\g<1>" + vision + r"\g<2>", page, count=1)
-
-    # Map the bitmap's near-black and near-white values to navy and ivory.
-    # The midpoint samples stay on the identity line to preserve the circle fills.
-    channels = []
-    for channel, navy, ivory in zip("RGB", (6, 37, 65), (249, 243, 231)):
-        samples = [navy / 255] * 4 + [i / 16 for i in range(4, 15)] + [ivory / 255] * 2
-        values = " ".join(f"{sample:.6f}" for sample in samples)
-        channels.append(f'<feFunc{channel} type="table" tableValues="{values}"/>')
-    # Let the ivory page show through the scan's white paper, so crops can overlap without covering adjacent ink.
-    definitions = (
-        '<defs><filter id="roadmap-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">'
-        '<feComponentTransfer result="brand-ink">' + "".join(channels) + '</feComponentTransfer>'
-        '<feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.2126 -.7152 -.0722 0 1"/>'
-        '<feComponentTransfer result="ink-mask"><feFuncA type="linear" slope="16"/></feComponentTransfer>'
-        '<feComposite in="brand-ink" in2="ink-mask" operator="in"/></filter>'
-        '<image id="roadmap-original-scan" href="/assets/itgm-roadmap-original.png" '
-        'width="1527" height="1031" filter="url(#roadmap-ink)"/>'
-        '<clipPath id="roadmap-repeat-edge"><path d="M568 410H895V427H971V585H568Z"/></clipPath></defs>'
-    )
-    return re.sub(r'(<svg class="cloudsvg"[^>]*>)', r"\g<1>" + definitions, page, count=1)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list-copy", choices=PAGES, help="List source strings for translation")
@@ -198,8 +130,6 @@ def main():
         copy = translations[name]
         source = (ROOT / "public" / f"{name}.html").read_text()
         page = Translation(source, copy).render()
-        if name == "ITGM":
-            page = english_diagram(page)
         page = page.replace("<!doctype html>", "<!doctype html>\n<!-- Generated by scripts/build_training.py -->", 1)
         (destination / f"{name}.html").write_text(page)
         print(f"wrote public/en/{name}.html")
