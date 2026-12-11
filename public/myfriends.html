@@ -145,7 +145,8 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .pathway-controls{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid var(--rule)}
 .pathway-controls button{min-height:44px;padding:8px 13px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:500 14px/1.2 var(--sans);cursor:pointer}
 .pathway-controls button:hover{background:var(--navy);color:var(--ivory)}
-.pathway-controls .pathway-next{width:44px;flex:none;padding:0;font-size:22px}
+.pathway-controls .pathway-next{display:grid;place-items:center;width:44px;flex:none;padding:0}
+.pathway-next::before{content:"";width:8px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%,0 79%,60% 50%,0 21%)}
 .pathway-position{margin-inline-end:auto;font-size:15px}
 .pathway-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pathway-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-block:6px;color:var(--navy);font-weight:600;line-height:1.3;text-decoration-color:var(--ochre);text-underline-offset:4px}
@@ -462,9 +463,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <span data-pathway-pause>Začasno ustavite</span>
               <span data-pathway-resume hidden>Nadaljujte prikaz</span>
             </button>
-            <button type="button" class="pathway-next" aria-controls="pathway-movements" aria-label="Naslednji korak na poti">
-              <span aria-hidden="true">→</span>
-            </button>
+            <button type="button" class="pathway-next" aria-controls="pathway-movements" aria-label="Naslednji korak na poti"></button>
             <span class="pathway-announcement" role="status"></span>
           </div>
         </div>
