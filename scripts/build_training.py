@@ -18,6 +18,7 @@ LINKS = {
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
     "/viri/#start": "/viri/en/#start",
+    "/assets/myfriends-pathway-sl.svg": "/assets/myfriends-pathway-en.svg",
     "https://tally.so/r/9NQolY": "https://tally.so/r/7XW0gP",
     "https://tally.so/embed/9NQolY": "https://tally.so/embed/7XW0gP",
     "https://biblija.net/biblija.cgi?id0=14&l=sl&m=Lk+15":
@@ -75,9 +76,9 @@ class Translation(HTMLParser):
             if name in translatable:
                 updated = self.translated(decoded)
             if self.copy is not None:
-                if name == "href" and "hreflang" not in attrs:
+                if name in {"href", "src"} and "hreflang" not in attrs:
                     updated = LINKS.get(decoded, decoded)
-                    if attrs.get("data-mail"):
+                    if name == "href" and attrs.get("data-mail"):
                         subject, body = self.copy["mail"][attrs["data-mail"]]
                         updated = f"mailto:info@krizisce.com?subject={quote(subject)}&body={quote(body)}"
                 if name == "data-tally-src":

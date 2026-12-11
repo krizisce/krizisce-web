@@ -121,41 +121,46 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 }
 
 /* Disciple-making Pathway */
-.pathway-overview{padding-block:clamp(36px,4.4vw,60px)}
 .pathway-overview .head h2{margin-top:0}
-.pathway-overview .head p,.pathway-note{color:var(--ivory)}
-.pathway-movements{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.pathway-movements li{padding:14px 16px 16px;border-radius:16px;background:var(--ivory);color:var(--navy)}
-.pathway-movements li::before{content:"";display:block;width:28px;height:4px;margin-bottom:9px;border-radius:99px;background:var(--movement-color)}
-.pathway-movements .abide{--movement-color:var(--navy)}
-.pathway-movements .sow{--movement-color:var(--blue)}
-.pathway-movements .root{--movement-color:var(--mid)}
-.pathway-movements .grow{--movement-color:var(--orange)}
-.pathway-movements .harvest{--movement-color:var(--ochre)}
-.pathway-movements h3{font-size:clamp(18px,1.5vw,20px);line-height:1.25;text-wrap:pretty;letter-spacing:-.02em}
-.pathway-movements p{margin-top:8px;max-width:65ch;color:var(--ink-soft);font-size:16px;line-height:1.45}
-.pathway-note{margin-top:clamp(18px,2.4vw,28px);max-width:72ch}
-.pathway-link{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding-block:6px;color:var(--ivory);font-weight:600;line-height:1.3;text-decoration-color:var(--ochre);text-underline-offset:4px}
+.pathway-overview .head p{color:var(--ivory)}
+.pathway-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px)}
+.pathway-artwork{display:block;width:100%;height:auto;padding:clamp(12px,2vw,24px);border-radius:var(--r);background:var(--ivory)}
+.pathway-movements{display:grid;gap:14px}
+.pathway-card{--movement-ink:var(--ivory);overflow:hidden;border-radius:var(--r);background:var(--ivory);color:var(--navy)}
+.pathway-card[hidden],.pathway-controls[hidden]{display:none}
+.pathway-card.abide{--movement-color:var(--navy)}
+.pathway-card.sow{--movement-color:var(--blue)}
+.pathway-card.root{--movement-color:var(--mid)}
+.pathway-card.grow{--movement-color:var(--orange);--movement-ink:var(--navy)}
+.pathway-card.harvest{--movement-color:var(--ochre);--movement-ink:var(--navy)}
+.pathway-card h3{padding:14px clamp(16px,2.4vw,28px);background:var(--movement-color);color:var(--movement-ink);font-size:clamp(20px,2vw,26px);line-height:1.2;text-wrap:pretty}
+.pathway-card.abide h3{box-shadow:inset 0 0 0 1px var(--blue);border-radius:var(--r) var(--r) 0 0}
+.pathway-card-copy{padding:clamp(16px,2.4vw,28px);font-size:16px;line-height:1.5}
+.pathway-card-copy p{color:var(--ink-soft)}
+.pathway-steps{list-style:none;padding:0;margin:16px 0 0}
+.pathway-steps li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px}
+.pathway-steps li+li{margin-top:10px}
+.pathway-steps .kz-s{width:11px;margin-top:.4em;transform:rotate(90deg);color:var(--movement-color)}
+.pathway-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pathway-nav{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 13px;border:1px solid var(--sky);border-radius:999px;background:transparent;color:var(--ivory);font:500 14px/1.2 var(--sans);cursor:pointer}
+.pathway-nav:hover{background:var(--ivory);color:var(--navy)}
+.pathway-position{font-size:15px;color:var(--ivory)}
+.pathway-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-block:6px;color:var(--ivory);font-weight:600;line-height:1.3;text-decoration-color:var(--ochre);text-underline-offset:4px}
 .pathway-link:hover{color:var(--ochre)}
-@media (max-width:1099px){.pathway-movements{grid-template-columns:1fr}}
+@media (max-width:860px){.pathway-layout{grid-template-columns:1fr}.pathway-artwork{max-width:560px;margin-inline:auto}}
 
 /* Weekly rhythm and practices */
-.how .head h2,.learn .head h2{margin-top:0}
+.how .head h2{margin-top:0}
 .how .head p{max-width:none}
-.rlist,.outs{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
 .rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
 .rlist .step-number{grid-row:span 2}
 .rlist h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
-.rlist p,.out p{color:var(--ink-soft);font-size:16px;line-height:1.5}
-.lifestyle,.learn-note{margin-top:clamp(20px,3vw,34px);color:var(--ink-soft)}
-.learn-note{max-width:70ch}
-.outs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.out{padding:clamp(18px,2.1vw,28px);border-radius:var(--r);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--rule)}
-.out h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em}
-.out p{margin-top:8px;max-width:62ch}
+.rlist p{color:var(--ink-soft);font-size:16px;line-height:1.5}
+.lifestyle{margin-top:clamp(20px,3vw,34px);color:var(--ink-soft)}
 @media (max-width:1040px){.rlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.rlist,.outs{grid-template-columns:1fr}}
+@media (max-width:700px){.rlist{grid-template-columns:1fr}}
 
 .quote{position:relative;margin:0}
 .quote::before{content:"\201C";display:block;font:400 clamp(90px,10vw,150px)/.7 var(--serif);color:var(--orange);height:.5em;margin-bottom:12px}
@@ -388,64 +393,82 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     </div>
   </section>
 
-  <!-- WHAT YOU WILL LEARN -->
-  <section class="learn paper" id="ucenje">
-    <div class="wrap">
-      <div class="head">
-        <h2>What you’ll learn to do</h2>
-      </div>
-      <ul class="outs" role="list">
-        <li class="out">
-          <h3>Abide in the Father and pray for people by name.</h3>
-          <p>Learn to receive the Father’s love, listen to Him in Scripture and prayer, and follow the Holy Spirit as you pray for the people around you.</p>
-        </li>
-        <li class="out">
-          <h3>Care for friends and share how Jesus is at work.</h3>
-          <p>Listen to what a friend is going through, share something Jesus has done in your life, and offer to pray with them about a real need. You might ask, “Would it be okay if I prayed with you right now?”</p>
-        </li>
-        <li class="out">
-          <h3>Help friends discover Scripture with their own friends.</h3>
-          <p>When a friend is open, help them invite people they already know. Read a passage together, talk about what it shows you about Jesus, and each choose one way to respond.</p>
-        </li>
-        <li class="out">
-          <h3>Discern the next faithful step.</h3>
-          <p>Pay attention to how each friend is responding to Jesus. That might mean making time to listen again, reading another passage together, or encouraging them to share what they’re discovering with someone else.</p>
-        </li>
-      </ul>
-      <p class="learn-note">You don’t need theological training or ministry experience. Come ready to learn and practice with others.</p>
-    </div>
-  </section>
-
   <!-- DISCIPLE-MAKING PATHWAY -->
-  <section class="pathway-overview dark" id="jezik" aria-labelledby="pathway-heading">
-    <div class="wrap">
+  <section class="pathway-overview dark" id="ucenje" aria-labelledby="pathway-heading">
+    <div class="wrap" id="jezik">
       <div class="head">
-        <h2 id="pathway-heading">Following the way of Jesus</h2>
-        <p>MyFriends helps you take your next faithful step with Jesus and come alongside others as they take theirs. These five movements show how that can grow from one everyday relationship into disciples who help others follow Jesus.</p>
+        <h2 id="pathway-heading">Everyday steps on the Disciple-making Pathway</h2>
+        <p>MyFriends helps you understand the pathway and see where you can take your next step. As you learn and practice with others, you’ll grow more confident taking those steps in your everyday relationships.</p>
       </div>
-      <ol class="pathway-movements" role="list">
-        <li class="abide">
-          <h3>Abide</h3>
-          <p>Receive the Father’s love, listen to Him, and follow the Holy Spirit.</p>
-        </li>
-        <li class="sow">
-          <h3>Sow</h3>
-          <p>Pray for people, care for them, and share how Jesus is at work in everyday life.</p>
-        </li>
-        <li class="root">
-          <h3>Root</h3>
-          <p>Help spiritually open friends and the people they invite discover Jesus in Scripture and respond to Him.</p>
-        </li>
-        <li class="grow">
-          <h3>Grow</h3>
-          <p>Walk alongside new believers as they learn to follow Jesus and share life as a Spiritual Family.</p>
-        </li>
-        <li class="harvest">
-          <h3>Harvest</h3>
-          <p>Help disciples equip others to follow Jesus and start new groups in the places God sends them.</p>
-        </li>
-      </ol>
-      <p class="pathway-note">Throughout the pathway, we keep abiding in the Father and looking for where God is already at work.</p>
+      <div class="pathway-layout">
+        <div>
+          <div class="pathway-controls" role="group" aria-label="Disciple-making Pathway movements" hidden>
+            <button type="button" class="pathway-nav" data-pathway-previous aria-controls="pathway-movements"><span aria-hidden="true">←</span> Previous</button>
+            <span class="pathway-position" role="status"></span>
+            <button type="button" class="pathway-nav" data-pathway-next aria-controls="pathway-movements">Next <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="pathway-movements" id="pathway-movements">
+          <article class="pathway-card abide">
+            <h3>Abide in the Father</h3>
+            <div class="pathway-card-copy">
+              <p>For others to "come and see" the life of Jesus in us, we must first abide in the Father.</p>
+              <ul class="pathway-steps" role="list">
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Love:</strong> Receive the Father's love and let disciple-making overflow from life with Jesus.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Pray:</strong> Listen for where God is at work and pray intentionally for your oikos.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Care:</strong> Notice real needs and make God's love tangible through simple, everyday acts of care.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="pathway-card sow">
+            <h3>Sow Seeds of the Kingdom</h3>
+            <div class="pathway-card-copy">
+              <p>Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to "follow me."</p>
+              <ul class="pathway-steps" role="list">
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Share:</strong> Tell short, recent stories of how Jesus is at work in your life, using everyday language.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Experience:</strong> Pray briefly with friends about real needs, trusting Jesus to make Himself known.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Connect:</strong> Guide friends to recognize Jesus at work and respond to Him in their own words.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Release:</strong> Encourage friends to share how Jesus is at work and pray with their own oikos.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="pathway-card root">
+            <h3>Take Root in the Word</h3>
+            <div class="pathway-card-copy">
+              <p>As they read, apply, and share God's Word together as a Discovery Group, they move toward Jesus' call to "repent and believe."</p>
+              <ul class="pathway-steps" role="list">
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Gather:</strong> Equip spiritually open friends to gather their oikos for Discovery Bible Study (DBS).</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Discover:</strong> Explore Scripture's story to know Jesus; read, apply, and share God's Word.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Celebrate:</strong> Invite those ready to repent and believe; celebrate new life with their oikos.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Commit:</strong> Build shared commitment to Jesus, one another, and mission as a Spiritual Family.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="pathway-card grow">
+            <h3>Grow into a Spiritual Family</h3>
+            <div class="pathway-card-copy">
+              <p>As people become new disciples, they respond to Jesus' call to become "fishers of men" by worshiping, living in community, and staying on mission together in everyday life.</p>
+              <ul class="pathway-steps" role="list">
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Nurture:</strong> Walk closely with people through prayer, encouragement, correction, and everyday life, guiding growth toward maturity.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Model:</strong> Pass on disciple-making habits through MAWL: Model, Assist, Watch, Leave.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Equip:</strong> Prepare every member to continue making disciples in their own oikos.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="pathway-card harvest">
+            <h3>Multiply the Harvest</h3>
+            <div class="pathway-card-copy">
+              <p>The goal is not only growth, but multiplication—to "go and bear fruit."</p>
+              <ul class="pathway-steps" role="list">
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Develop:</strong> Raise up and release new leaders.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Send:</strong> Commission disciples and leaders to reach their networks and start new groups.</span></li>
+                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Strengthen:</strong> Connect leaders in Local Teams for prayer, coaching, care, and shared mission, drawing on all five APEST gifts.</span></li>
+              </ul>
+            </div>
+          </article>
+          </div>
+        </div>
+        <img class="pathway-artwork" src="/assets/myfriends-pathway-en.svg" alt="Three connected rings show how love, prayer, and care lead into sharing Jesus and discovering Scripture together." width="600" height="600" loading="lazy" decoding="async">
+      </div>
       <a class="pathway-link" href="/viri/en/#start">Explore the Disciple-making Pathway</a>
     </div>
   </section>
@@ -502,5 +525,25 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
+<script>
+{
+  const controls = document.querySelector('.pathway-controls');
+  const cards = Array.from(document.querySelectorAll('.pathway-card'));
+  const position = controls.querySelector('.pathway-position');
+  let active = 0;
+
+  function showMovement(index) {
+    active = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => { card.hidden = i !== active; });
+    position.textContent = `${active + 1} / ${cards.length}`;
+    position.setAttribute('aria-label', `${position.textContent} · ${cards[active].querySelector('h3').textContent}`);
+  }
+
+  controls.querySelector('[data-pathway-previous]').addEventListener('click', () => showMovement(active - 1));
+  controls.querySelector('[data-pathway-next]').addEventListener('click', () => showMovement(active + 1));
+  showMovement(0);
+  controls.hidden = false;
+}
+</script>
 </body>
 </html>
