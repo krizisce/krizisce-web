@@ -103,17 +103,22 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .practice-subtitle{margin-top:10px;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
 .practice-description{margin-top:12px;color:var(--ink-soft)}
 .practice-options{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(18px,2.5vw,32px) 0 0;padding:0}
-.practice-options li{padding:clamp(16px,1.8vw,24px);border:1px solid var(--rule);border-radius:16px}
-.practice-options h3{position:relative;padding-inline-start:20px;font-size:clamp(19px,1.7vw,22px);line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
-.practice-options h3 .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.34em;width:11px;color:var(--blue);transform:rotate(90deg)}
-.practice-options p{margin-top:10px;font-size:16px;line-height:1.55}
-.practice-options .example{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-soft)}
-@media (min-width:901px){
-  @supports (grid-template-rows:subgrid){
-    .practice-options li{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
-  }
+.practice-options details{border:1px solid var(--rule);border-radius:16px}
+.practice-options summary{display:flex;align-items:center;gap:10px;min-height:80px;padding:14px 16px;border-radius:15px;list-style:none;cursor:pointer;font:700 clamp(19px,1.7vw,22px)/1.2 var(--display);letter-spacing:-.02em;text-wrap:pretty}
+.practice-options summary::-webkit-details-marker{display:none}
+.practice-options summary:hover{background:var(--paper)}
+.practice-options summary .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.practice-toggle{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-inline-start:auto;border:1px solid var(--rule);border-radius:50%;font:500 18px/1 var(--sans)}
+.practice-toggle::before{content:"+"}
+.practice-options details[open] .practice-toggle{background:var(--navy);color:var(--ivory)}
+.practice-options details[open] .practice-toggle::before{content:"×"}
+.practice-details{padding:0 16px 16px}
+.practice-details p{font-size:16px;line-height:1.55}
+.practice-details .example{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-soft)}
+@media (max-width:900px){
+  .practice-options{grid-template-columns:1fr}
+  .practice-options summary{min-height:56px}
 }
-@media (max-width:900px){.practice-options{grid-template-columns:1fr}}
 
 /* Disciple-making Pathway */
 .pathway-overview{padding-block:clamp(36px,4.4vw,60px)}
@@ -296,22 +301,34 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div class="practice-box">
         <h2 id="practice-heading">Who comes to mind?</h2>
         <p class="practice-subtitle">Try it today</p>
-        <p class="practice-description">The practices you learn in MyFriends are simple enough to try with a friend.</p>
+        <p class="practice-description">The practices you learn in MyFriends are simple enough to try with a friend. Choose one step that feels doable, then open it to see what it could look like.</p>
         <ul class="practice-options" role="list">
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pray for someone and show you care</h3>
-            <p>Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
-            <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
+            <details id="vaja-skrb">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Pray for someone and show you care</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
+                <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
+              </div>
+            </details>
           </li>
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Share how Jesus has helped you</h3>
-            <p>Think of a time Jesus helped you with something ordinary, like a hard decision or a worry that kept coming back. When a friend brings up something similar, listen first. If it fits the conversation, briefly share what happened in your own words.</p>
-            <p class="example">For example, if a friend says they’re anxious about a conversation they need to have, you could say, “I felt that way before a hard conversation recently. I asked Jesus to help me listen, and I found I could hear the other person out without jumping in to defend myself.”</p>
+            <details id="vaja-zgodba">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Share how Jesus has helped you</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>Think of a time Jesus helped you with something ordinary, like a hard decision or a worry that kept coming back. When a friend brings up something similar, listen first. If it fits the conversation, briefly share what happened in your own words.</p>
+                <p class="example">For example, if a friend says they’re anxious about a conversation they need to have, you could say, “I felt that way before a hard conversation recently. I asked Jesus to help me listen, and I found I could hear the other person out without jumping in to defend myself.”</p>
+              </div>
+            </details>
           </li>
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Offer to pray with a friend</h3>
-            <p>When a friend tells you about something they’re worried about, ask if they’d be open to praying together right then. If they say yes, keep it short and pray in your own words about what they just shared.</p>
-            <p class="example">For example, if a neighbor tells you her dad is going into surgery, you could ask, “Would it be okay if I prayed with you for your dad right now?” Then you might pray, “Jesus, please be with her dad during the operation, help the doctors care for him, and give their family peace while they wait.”</p>
+            <details id="vaja-molitev">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Offer to pray with a friend</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>When a friend tells you about something they’re worried about, ask if they’d be open to praying together right then. If they say yes, keep it short and pray in your own words about what they just shared.</p>
+                <p class="example">For example, if a neighbor tells you her dad is going into surgery, you could ask, “Would it be okay if I prayed with you for your dad right now?” Then you might pray, “Jesus, please be with her dad during the operation, help the doctors care for him, and give their family peace while they wait.”</p>
+              </div>
+            </details>
           </li>
         </ul>
       </div>

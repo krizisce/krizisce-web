@@ -102,17 +102,22 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .practice-subtitle{margin-top:10px;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif)}
 .practice-description{margin-top:12px;color:var(--ink-soft)}
 .practice-options{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:clamp(18px,2.5vw,32px) 0 0;padding:0}
-.practice-options li{padding:clamp(16px,1.8vw,24px);border:1px solid var(--rule);border-radius:16px}
-.practice-options h3{position:relative;padding-inline-start:20px;font-size:clamp(19px,1.7vw,22px);line-height:1.2;letter-spacing:-.02em;text-wrap:pretty}
-.practice-options h3 .kz-s{position:absolute;inset-inline-start:0;inset-block-start:.34em;width:11px;color:var(--blue);transform:rotate(90deg)}
-.practice-options p{margin-top:10px;font-size:16px;line-height:1.55}
-.practice-options .example{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-soft)}
-@media (min-width:901px){
-  @supports (grid-template-rows:subgrid){
-    .practice-options li{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}
-  }
+.practice-options details{border:1px solid var(--rule);border-radius:16px}
+.practice-options summary{display:flex;align-items:center;gap:10px;min-height:80px;padding:14px 16px;border-radius:15px;list-style:none;cursor:pointer;font:700 clamp(19px,1.7vw,22px)/1.2 var(--display);letter-spacing:-.02em;text-wrap:pretty}
+.practice-options summary::-webkit-details-marker{display:none}
+.practice-options summary:hover{background:var(--paper)}
+.practice-options summary .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.practice-toggle{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-inline-start:auto;border:1px solid var(--rule);border-radius:50%;font:500 18px/1 var(--sans)}
+.practice-toggle::before{content:"+"}
+.practice-options details[open] .practice-toggle{background:var(--navy);color:var(--ivory)}
+.practice-options details[open] .practice-toggle::before{content:"×"}
+.practice-details{padding:0 16px 16px}
+.practice-details p{font-size:16px;line-height:1.55}
+.practice-details .example{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule);color:var(--ink-soft)}
+@media (max-width:900px){
+  .practice-options{grid-template-columns:1fr}
+  .practice-options summary{min-height:56px}
 }
-@media (max-width:900px){.practice-options{grid-template-columns:1fr}}
 
 /* Disciple-making Pathway */
 .pathway-overview{padding-block:clamp(36px,4.4vw,60px)}
@@ -295,22 +300,34 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
       <div class="practice-box">
         <h2 id="practice-heading">Na koga pomislite?</h2>
         <p class="practice-subtitle">Poskusite že danes</p>
-        <p class="practice-description">To, kar se učite pri MyFriends, je dovolj preprosto, da lahko preizkusite z enim od svojih prijateljev.</p>
+        <p class="practice-description">To, kar se učite pri MyFriends, je dovolj preprosto, da lahko preizkusite z enim od svojih prijateljev. Izberite korak, ki se vam zdi izvedljiv, in odprite opis, da si boste lažje predstavljali, kako ga narediti.</p>
         <ul class="practice-options" role="list">
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molite za nekoga in mu izkažite skrb</h3>
-            <p>Pomislite na nekoga, ki ga je Bog že postavil v vaše življenje. Morda je to prijatelj, sosed ali sodelavec. Molite zanj po imenu in prosite Boga, naj vam pokaže, kako mu lahko ta teden na preprost način izkažete skrb.</p>
-            <p class="example">Če je imel sodelavec težek teden, mu lahko napišete kratko sporočilo in ga vprašate, kako je, ali mu ponudite, da bi skupaj molila.</p>
+            <details id="vaja-skrb">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Molite za nekoga in mu izkažite skrb</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>Pomislite na nekoga, ki ga je Bog že postavil v vaše življenje. Morda je to prijatelj, sosed ali sodelavec. Molite zanj po imenu in prosite Boga, naj vam pokaže, kako mu lahko ta teden na preprost način izkažete skrb.</p>
+                <p class="example">Če je imel sodelavec težek teden, mu lahko napišete kratko sporočilo in ga vprašate, kako je, ali mu ponudite, da bi skupaj molila.</p>
+              </div>
+            </details>
           </li>
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Povejte, kako vam je Jezus pomagal</h3>
-            <p>Spomnite se, kako vam je Jezus pomagal v čem vsakdanjem, denimo pri težki odločitvi ali skrbi, ki se vam je vračala. Ko vam prijatelj omeni kaj podobnega, mu najprej prisluhnite. Če je v pogovoru primeren trenutek, mu s svojimi besedami na kratko povejte, kaj se je zgodilo.</p>
-            <p class="example">Če vam na primer prijatelj pove, da ga skrbi pogovor, ki ga mora opraviti, lahko rečete: »Tudi jaz sem se pred kratkim tako počutil pred težkim pogovorom. Jezusa sem prosil, naj mi pomaga poslušati. Uspelo mi je prisluhniti sogovorniku do konca, ne da bi se takoj začel braniti.«</p>
+            <details id="vaja-zgodba">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Povejte, kako vam je Jezus pomagal</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>Spomnite se, kako vam je Jezus pomagal v čem vsakdanjem, denimo pri težki odločitvi ali skrbi, ki se vam je vračala. Ko vam prijatelj omeni kaj podobnega, mu najprej prisluhnite. Če je v pogovoru primeren trenutek, mu s svojimi besedami na kratko povejte, kaj se je zgodilo.</p>
+                <p class="example">Če vam na primer prijatelj pove, da ga skrbi pogovor, ki ga mora opraviti, lahko rečete: »Tudi jaz sem se pred kratkim tako počutil pred težkim pogovorom. Jezusa sem prosil, naj mi pomaga poslušati. Uspelo mi je prisluhniti sogovorniku do konca, ne da bi se takoj začel braniti.«</p>
+              </div>
+            </details>
           </li>
           <li>
-            <h3><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ponudite, da bi molili s prijateljem</h3>
-            <p>Ko vam prijatelj pove, kaj ga skrbi, ga vprašajte, ali bi želel, da že takrat skupaj molita. Če se strinja, na kratko in s svojimi besedami molite za to, kar vam je pravkar povedal.</p>
-            <p class="example">Če vam na primer soseda pove, da gre njen oče na operacijo, jo lahko vprašate: »Ali lahko zdaj s tabo molim za tvojega očeta?« Potem lahko molite: »Jezus, prosim, bodi z njenim očetom med operacijo, pomagaj zdravnikom, da bodo dobro poskrbeli zanj, in daj njeni družini mir, medtem ko čakajo.«</p>
+            <details id="vaja-molitev">
+              <summary><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Ponudite, da bi molili s prijateljem</span><span class="practice-toggle" aria-hidden="true"></span></summary>
+              <div class="practice-details">
+                <p>Ko vam prijatelj pove, kaj ga skrbi, ga vprašajte, ali bi želel, da že takrat skupaj molita. Če se strinja, na kratko in s svojimi besedami molite za to, kar vam je pravkar povedal.</p>
+                <p class="example">Če vam na primer soseda pove, da gre njen oče na operacijo, jo lahko vprašate: »Ali lahko zdaj s tabo molim za tvojega očeta?« Potem lahko molite: »Jezus, prosim, bodi z njenim očetom med operacijo, pomagaj zdravnikom, da bodo dobro poskrbeli zanj, in daj njeni družini mir, medtem ko čakajo.«</p>
+              </div>
+            </details>
           </li>
         </ul>
       </div>
