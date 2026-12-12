@@ -847,19 +847,19 @@ def myfriends_training_section(lang):
   """
 
 def related_section(tool_id, lang, divider=False):
-    slugs = RELATED_TOOLS.get(tool_id)
-    if slugs is None or (slugs and (len(slugs) != 3 or len(set(slugs)) != 3 or tool_id in slugs)):
+    slugs = RELATED_TOOLS.get(tool_id, [])
+    if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
         raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
     tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
     u = UI[lang]
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
-    cards = f"      {tool_cards(tools, lang)}\n" if tools else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
 {section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
-{cards}      <div class="related-actions">
+      {tool_cards(tools, lang)}
+      <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
         <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
@@ -979,9 +979,17 @@ def build(tool, lang):
         intro, overview, *closing_blocks = c["blocks"]
         hero_class = " pathway-hero"
         hero_start = '<div class="pathway-hero-heading">\n      '
-        *lead, closing = intro["paragraphs"]
-        lead_content = text_content({**intro, "paragraphs": lead}, "b1")
-        closing_content = lead_paragraphs(closing, f"b1.{len(lead) + 1}")
+        paragraphs = intro["paragraphs"]
+        if overview.get("movement_diagram"):
+            hero_class += " pathway-hero-movements"
+            lead_count = 1
+        else:
+            lead_count = len(paragraphs) - 1
+        lead_content = text_content({**intro, "paragraphs": paragraphs[:lead_count]}, "b1")
+        closing_content = "".join(
+            lead_paragraphs(paragraph, f"b1.{i}")
+            for i, paragraph in enumerate(paragraphs[lead_count:], lead_count + 1)
+        )
         hero_end = ('      </div>\n'
                     f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n'
                     f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
