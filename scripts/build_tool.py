@@ -573,8 +573,8 @@ def pathway_role_details(group, key, preview):
         block_key = f"{key}-detail-{i}"
         content.append(f'<h4 data-key="{block_key}-h">{esc(block["heading"])}</h4>')
         if items := block.get("items"):
-            bullets = "".join(li_html(item, f"{block_key}-sign-{j}", KZ) for j, item in enumerate(items, 1))
-            content.append(f'<ul class="arrow-list" role="list">{bullets}</ul>')
+            bullets = "".join(li_html(item, f"{block_key}-sign-{j}") for j, item in enumerate(items, 1))
+            content.append(f'<ul class="pathway-role-signs">{bullets}</ul>')
         content.append(lead_paragraphs(block["paragraphs"], block_key))
         if quote := block.get("quote"):
             content.append(f'<blockquote>{lead_paragraphs(quote, f"{block_key}-quote")}</blockquote>')
