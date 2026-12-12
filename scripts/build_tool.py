@@ -109,7 +109,7 @@ def verse_figure(verse):
     return (f'<figure class="verse"><blockquote><p data-key="verse">{esc(verse["text"])}</p></blockquote>'
             f'<figcaption>{esc(verse["ref"])}</figcaption></figure>')
 
-def b_text(b, k):
+def text_content(b, k):
     paragraphs = []
     for i, entry in enumerate(b["paragraphs"], 1):
         key = f"{k}.{i}"
@@ -127,7 +127,10 @@ def b_text(b, k):
         paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
     if verse := b.get("verse"):
         paragraphs.append(verse_figure(verse))
-    return section(b, (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs), "intro")
+    return (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs)
+
+def b_text(b, k):
+    return section(b, text_content(b, k), "intro")
 def b_illustration(b, k):
     return section(b, f'<figure><img src="{esc(b["src"])}" alt="{esc(b["alt"])}" data-key="{k}-image" '
                    f'width="{b["width"]}" height="{b["height"]}" loading="lazy"></figure>', "tool-illustration")
@@ -549,20 +552,23 @@ def pathway_skill(skill):
             '<p class="pathway-copy-status" role="status"></p></article>')
 
 
-def b_pathway_overview(b, k):
+def pathway_overview_art(b):
     from build_viri import SL, EN, MOVES, artwork_diagram, diagram
 
-    groups = b["groups"]
     labels = SL if b["lang"] == "sl" else EN
     if asset := b.get("diagram_artwork"):
         names = {**labels["mv"], **labels["rg"]}
         links = [(key, f"#{key}", names[key]) for key in (*MOVES, "serve", "collaborate", "steward")]
-        art = artwork_diagram(asset, labels["diagram_label"], links)
-    else:
-        art = diagram(labels)
-        ids = {group["id"] for group in groups}
-        art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
-                     lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
+        return artwork_diagram(asset, labels["diagram_label"], links)
+
+    ids = {group["id"] for group in b["groups"]}
+    return re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
+                  lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', diagram(labels))
+
+
+def b_pathway_overview(b, k, *, diagram_in_hero=False):
+    groups = b["groups"]
+    art = "" if diagram_in_hero else pathway_overview_art(b)
     if "map_context" in b:
         context = "".join(f'<p>{rich(p)}</p>' for p in b["map_context"])
         content = (f'<div id="pathway-overview" tabindex="-1">{overview_nav(groups, b["nav_label"])}</div>'
@@ -579,7 +585,9 @@ def b_pathway_overview(b, k):
                         f'{skills}<details class="pathway-resources"><summary>More resources for this movement</summary>'
                         f'{background}<div class="overview-tools">{links}</div></details></div></section>')
         return content + '<script src="/viri/pathway-skills.js" defer></script>'
-    content = section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
+    content = "" if diagram_in_hero else (
+        section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
+    )
     for i, group in enumerate(groups, 1):
         key = f"{k}-group-{i}"
         paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
@@ -904,7 +912,11 @@ def build(tool, lang):
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
-    if any(b.get("diagram_artwork") for b in c["blocks"]):
+    pathway_hero = tool.get("pathway_hero")
+    if pathway_hero:
+        from build_viri import ART_CSS
+        css += ART_CSS + (ROOT / "scripts/pathway-hero.css").read_text(encoding="utf-8")
+    elif any(b.get("diagram_artwork") for b in c["blocks"]):
         css += "\n.overview-diagram .pathway-art a:hover path{fill:rgba(35,93,128,.14)}\n"
     if "handbook" in block_types:
         css += (ROOT / "scripts/handbook.css").read_text(encoding="utf-8")
@@ -933,6 +945,7 @@ def build(tool, lang):
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
+    hero_class, hero_start, hero_end = "", "", ""
     meeting_guide_divider = False
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
@@ -957,6 +970,13 @@ def build(tool, lang):
                                stage_icons=tool.get("stage_icons"),
                                extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
+    elif pathway_hero:
+        intro, overview = c["blocks"]
+        hero_class = " pathway-hero"
+        hero_start = '<div class="pathway-hero-copy">\n      '
+        hero_end = (f'      <div class="intro">{text_content(intro, "b1")}</div>\n'
+                    f'      </div>\n      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n')
+        body = b_pathway_overview(overview, "b2", diagram_in_hero=True)
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if has_meeting_modes else ""
@@ -1043,15 +1063,15 @@ def build(tool, lang):
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero{hero_class}">
     <div class="wrap">
-      <p class="hero-label tool-breadcrumb">
+      {hero_start}<p class="hero-label tool-breadcrumb">
         <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
         <span aria-hidden="true">/</span>
         <span>{esc(c['category'])}</span>
       </p>
       <h1 data-key="title">{c['title_html']}</h1>
-{hero_content}{verse}    </div>
+{hero_content}{verse}{hero_end}    </div>
   </section>
 
   {body}
