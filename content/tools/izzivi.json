@@ -523,12 +523,7 @@
         "prompt": "My friends aren't interested in church events. How else can I help them know Jesus?",
         "guidance": "Practice **Pray / Care / Share / Experience** where you already share life. A meal, a walk, or a shared activity can provide space for meaningful conversation and opportunities to encounter Jesus.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
-          "label": "Practice sharing a short story about Jesus"
-         }
+         "sejmo-myfriends"
         ],
         "action": "Invite a friend to do something you both enjoy. Ask how they are doing and make time to listen.",
         "search_terms": "church events invitation"
@@ -537,12 +532,7 @@
         "prompt": "I'm afraid talking about Jesus will damage my friendship.",
         "guidance": "Practice **Care / Share** with genuine interest in your friend's life. Speak honestly about your own experience, leave room for a response, and respect any hesitation.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
-          "label": "Practice sharing a short story about Jesus"
-         }
+         "sejmo-myfriends"
         ],
         "action": "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share briefly and give them room to respond.",
         "search_terms": "scared nervous risk afraid friendship"
@@ -551,12 +541,7 @@
         "prompt": "I want to talk about Jesus with my friends, but I don't know how.",
         "guidance": "Practice **Share** using everyday language: \"I read this in the Bible, and it made me think about…\" or \"Recently, Jesus helped me…\" Keep it short and follow with an open question.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#share-a-short-story",
-          "label": "Practice sharing a short story about Jesus"
-         }
+         "sejmo-myfriends"
         ],
         "action": "Finish the sentence “Recently, Jesus helped me…” in your own words. Think of one person you could share it with if it fits the conversation.",
         "search_terms": "faith conversation what to say"
@@ -565,12 +550,7 @@
         "prompt": "People share their struggles with me, but I don't know how to bring Jesus into the conversation.",
         "guidance": "When relevant, **Share** how Jesus has helped you in a similar situation. Help your friend **Experience** His care: ask, \"Can I pray with you right now?\" Pray briefly and specifically, trusting Jesus with the outcome. Follow up about the need.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#offer-to-pray",
-          "label": "Learn how to offer prayer in the moment"
-         }
+         "sejmo-myfriends"
         ],
         "action": "When a friend shares a need, ask, “Would you like me to pray with you right now?” If they say yes, keep your prayer brief and specific.",
         "search_terms": "problems struggles offer prayer"
@@ -579,12 +559,7 @@
         "prompt": "I'm concerned that praying for my friends' needs will make Jesus seem like a vending machine.",
         "guidance": "Use **Experience / Connect** to help your friends encounter Jesus' care and begin relating to Him personally. Trust His love and wisdom with the outcome. Invite your friends to talk directly with Jesus, bring Him their questions, and thank Him.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#offer-to-pray",
-          "label": "Learn how to offer prayer in the moment"
-         }
+         "sejmo-myfriends"
         ],
         "action": "When you pray with a friend, invite them to tell Jesus in their own words what they are hoping for or wondering about.",
         "search_terms": "prayer answers demands"
@@ -659,12 +634,7 @@
         "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
         "guidance": "Use **Gather** to help your friend invite others from that person's oikos to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#invite-to-read-scripture",
-          "label": "Practice inviting someone to read Scripture together"
-         }
+         "ukoreninimo-se-myfriends"
         ],
         "action": "Ask, “Would you like to explore a Bible story about that together? Who else might be interested?” If they say yes, agree on a time.",
         "search_terms": "stuck conversations gather"
@@ -687,12 +657,7 @@
         "prompt": "My friends are curious but hesitant to join a Bible group.",
         "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use **Gather** within their own oikos, building on existing relationships as a foundation for discovery and shared life.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#invite-to-read-scripture",
-          "label": "Practice inviting someone to read Scripture together"
-         }
+         "ukoreninimo-se-myfriends"
         ],
         "action": "Ask your friend if they’d like to explore a story with you and someone they already know.",
         "search_terms": "hesitant group invite join"
@@ -720,12 +685,7 @@
         "prompt": "We have good Bible discussions, but little seems to change between meetings.",
         "guidance": "Help each person choose a simple, specific \"I will\" step and identify someone to share with. Follow up next time, celebrate obedience, and discuss what helped or made the step difficult.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#choose-an-i-will-step",
-          "label": "Help your group choose an “I will” step"
-         }
+         "odkrivanje-svetega-pisma"
         ],
         "action": "Before you finish, ask everyone what they will do in response to the passage and who they will share it with. Make time to check in next time.",
         "search_terms": "application accountability follow through"
@@ -742,12 +702,7 @@
         "prompt": "Our group meets regularly, but we don't share much life together.",
         "guidance": "Use **Commit** to explore Acts 2 and commit to shared worship, community, and mission. Practice encouragement, hospitality, generosity, forgiveness, and practical care between gatherings. Use **Becoming a Microchurch** if you are considering that step together.",
         "resources": [
-         {
-          "title": "Disciple-Making Pathway",
-          "desc": "A short practice from the Disciple-Making Pathway.",
-          "href": "/viri/en/disciple-making-pathway#care-as-a-group",
-          "label": "Practice care beyond your gathering"
-         },
+         "druzinska-miza",
          "kako-postati-mikrocerkev"
         ],
         "action": "Invite someone from the group to share a meal this week and ask how you can support each other.",

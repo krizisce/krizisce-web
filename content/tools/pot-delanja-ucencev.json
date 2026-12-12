@@ -11,8 +11,8 @@
  "sl": {
   "title_plain": "Pot delanja učencev",
   "title_html": "Pot delanja <em>učencev</em>",
-  "desc": "Pet gibanj Poti delanja učencev in orodja za naslednje zveste korake.",
-  "og_desc": "Pet gibanj Poti delanja učencev in orodja za naslednje zveste korake.",
+  "desc": "Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev.",
+  "og_desc": "Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev.",
   "category": "Začni tukaj",
   "kicker": "Začni tukaj",
   "blocks": [
@@ -21,47 +21,19 @@
     "paragraphs": [
      "Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev. Jezus je ljudi vabil: »Pridite in poglejte«, jih izzival: »Hodite za menoj«, jih klical: »Spreobrnite se in verujte«, jih oblikoval v »ribiče ljudi« in jih pošiljal: »Pojdite in obrodite sad«. Podobno tudi mi prebivamo v Očetu, sejemo semena Božjega kraljestva v vsakdanjih odnosih, vodimo duhovno odprte ljudi, da se ukoreninijo v Božji besedi, skrbimo za nove učence, ko rastejo v duhovne družine, ter množimo žetev, ko so učenci in voditelji poslani v nova okolja odnosov, kjer nastajajo nove skupine odkrivanja in duhovne družine.",
      "Teh pet gibanj je preprost zemljevid za lajfstajl delanja učencev, ne togo zaporedje. Ljudje rastejo različno hitro in gibanja se prekrivajo. Kakor opora v vinogradu tudi pot podpira rast; ni sad in nikoli ne sme postati središče. Ko zorimo, še naprej udejanjamo vseh pet gibanj.",
-     "Pot nam pomaga prepoznati, kako se ljudje odzivajo na Jezusa, in razločiti naslednji zvesti korak k globljemu zaupanju, predanosti, poslušnosti, poslanstvu in rodovitnosti. Zaživi v vsakdanjih odločitvah: ko si vzamemo čas za molitev, ponudimo skrb, odpremo Sveto pismo, poslušamo in izpolnimo, kar nam Jezus pokaže, ter pri tem pomagamo še komu. Učimo se skupaj in življenje, ki ga prejemamo, postaja življenje, ki ga lahko predajamo naprej."
+     "Pot nam pomaga prepoznati, kako se ljudje odzivajo na Jezusa, in razločiti naslednji zvesti korak k globljemu zaupanju, predanosti, poslušnosti, poslanstvu in rodovitnosti. Zaživi v vsakdanjih odločitvah: ko si vzamemo čas za molitev, ponudimo skrb, odpremo Sveto pismo, poslušamo in izpolnimo, kar nam Jezus pokaže, ter pri tem pomagamo še drugim, da delajo enako. Učimo se skupaj in življenje, ki ga prejemamo, postaja življenje, ki ga lahko predajamo naprej."
     ]
-   },
-   {
-    "type": "illustration",
-    "src": "/viri/images/pathway-sl.svg",
-    "width": 400,
-    "height": 400,
-    "alt": "Pot delanja učencev: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev."
    },
    {
     "type": "pathway_overview",
     "lang": "sl",
+    "movement_diagram": true,
     "groups": [
      {
       "id": "abide",
       "title": "Prebivajmo v Očetu",
       "paragraphs": [
        "Da bi lahko drugi »prišli in pogledali« Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha. Prebivanje ni le začetek tega lajfstajla, ampak temelj vsega, kar sledi. Nikoli ga ne prerastemo; molitev in odvisnost od Jezusa ostajata v središču vsakega gibanja."
-      ],
-      "tools": [
-       {
-        "title": "Zemljevid oikos",
-        "href": "/viri/zemljevid-oikos"
-       },
-       {
-        "title": "Čas z Bogom",
-        "href": "/viri/cas-z-bogom"
-       },
-       {
-        "title": "Biti napolnjen s Svetim Duhom",
-        "href": "/viri/biti-napolnjen-s-svetim-duhom"
-       },
-       {
-        "title": "Molitev poslušanja",
-        "href": "/viri/molitev-poslusanja"
-       },
-       {
-        "title": "Molitveni koledar",
-        "href": "/viri/molitveni-koledar"
-       }
       ]
      },
      {
@@ -69,32 +41,6 @@
       "title": "Sejmo semena Božjega kraljestva",
       "paragraphs": [
        "Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu. Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo."
-      ],
-      "tools": [
-       {
-        "title": "Vizija",
-        "href": "/viri/vizija"
-       },
-       {
-        "title": "Molitev za svobodo",
-        "href": "/viri/molitev-za-svobodo"
-       },
-       {
-        "title": "POUK",
-        "href": "/viri/pouk"
-       },
-       {
-        "title": "Molitveni sprehod",
-        "href": "/viri/molitveni-sprehod"
-       },
-       {
-        "title": "Post",
-        "href": "/viri/post"
-       },
-       {
-        "title": "Duhovniška molitev",
-        "href": "/viri/duhovniska-molitev"
-       }
       ]
      },
      {
@@ -102,20 +48,6 @@
       "title": "Ukoreninimo se v Božji besedi",
       "paragraphs": [
        "Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji odpiramo Sveto pismo tam, kjer so. Vodiči odkrivanja pomagajo skupini odkrivati Jezusa in se zanašati nanj namesto na voditelja, drugi pa jim stojijo ob strani, pokažejo zgled in pomagajo, ne da bi prevzeli vodenje. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: »Spreobrnite se in verujte«."
-      ],
-      "tools": [
-       {
-        "title": "Odkrivanje Svetega pisma",
-        "href": "/viri/odkrivanje-svetega-pisma"
-       },
-       {
-        "title": "Diagram treh krogov",
-        "href": "/viri/diagram-treh-krogov"
-       },
-       {
-        "title": "Molitev preobrazbe",
-        "href": "/viri/molitev-preobrazbe"
-       }
       ]
      },
      {
@@ -123,12 +55,6 @@
       "title": "Rastimo v duhovno družino",
       "paragraphs": [
        "Ko ljudje postanejo novi učenci, začnejo rasti v duhovne družine in se odzivati na Jezusov klic, naj postanejo »ribiči ljudi«: skupaj slavijo Boga, živijo v skupnosti in ostajajo dejavni v poslanstvu v vsakdanjem življenju. Duhovni starši negujejo to rast z molitvijo, skrbjo, spodbudo, opominjanjem in zgledom ter pomagajo vsakemu članu, da tudi sam dela učence."
-      ],
-      "tools": [
-       {
-        "title": "Družinska miza",
-        "href": "/viri/druzinska-miza"
-       }
       ]
      },
      {
@@ -136,29 +62,9 @@
       "title": "Pomnožimo žetev",
       "paragraphs": [
        "Cilj ni le rast, ampak množenje: »Pojdite in obrodite sad«. Ko učenci delajo učence, v novih okoljih odnosov nastajajo nove skupine odkrivanja in duhovne družine, novi voditelji pa so poslani, da pomnožijo žetev. Lokalne ekipe jim z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom pomagajo, da ostanejo povezani in se lahko žetev še naprej množi."
-      ],
-      "tools": [
-       {
-        "title": "Pet služb",
-        "href": "/viri/pet-sluzb"
-       },
-       {
-        "title": "Mentorski coaching",
-        "href": "/viri/mentorski-coaching"
-       },
-       {
-        "title": "Počitek in obnova",
-        "href": "/viri/pocitek-in-obnova"
-       },
-       {
-        "title": "Mestna cerkev",
-        "href": "/viri/mestna-cerkev"
-       }
       ]
      }
-    ],
-    "related_href": "/viri/pot-voditeljstva",
-    "nav_label": "Pot delanja učencev"
+    ]
    },
    {
     "type": "text",
@@ -171,67 +77,29 @@
  "en": {
   "title_plain": "The Disciple-Making Pathway",
   "title_html": "The Disciple-Making <em>Pathway</em>",
-  "desc": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today.",
-  "og_desc": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today.",
+  "desc": "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest.",
+  "og_desc": "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest.",
   "category": "Start here",
   "kicker": "Start here",
   "blocks": [
    {
-    "type": "illustration",
-    "src": "/viri/images/pathway-en.svg",
-    "width": 400,
-    "height": 400,
-    "alt": "The Disciple-Making Pathway: Abide, Sow, Root, Grow, and Harvest."
+    "type": "text",
+    "paragraphs": [
+     "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to \"come and see,\" challenged them to \"follow me,\" called them to \"repent and believe,\" formed them to become \"fishers of men,\" and sent them to \"go and bear fruit.\" In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God's Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.",
+     "These five movements give us a simple map—not a rigid sequence—for the disciple-making lifestyle. People grow at different speeds, and the movements overlap. Like a trellis in a vineyard, the pathway supports growth; it is not the fruit and should never become the focus. We continue practicing all five movements as we mature.",
+     "The pathway helps us recognize how people are responding to Jesus and discern a faithful next step toward deeper trust, surrender, obedience, mission, and fruitfulness. It becomes real through ordinary choices: making time to pray, offering care, opening Scripture, obeying what Jesus shows us, and helping someone else do the same. We learn together, and the life we receive becomes a life we can pass on."
+    ]
    },
    {
     "type": "pathway_overview",
     "lang": "en",
+    "movement_diagram": true,
     "groups": [
      {
       "id": "abide",
       "title": "Abide in the Father",
       "paragraphs": [
        "For others to \"come and see\" the life of Jesus in us, we must first abide in the Father—receiving His love, listening to His voice, and walking in step with the Holy Spirit. Abiding is not only the beginning of the lifestyle; it is the foundation of everything that follows. We never move beyond it; prayer and dependence on Jesus remain at the heart of every movement."
-      ],
-      "tools": [
-       {
-        "title": "Oikos Map",
-        "href": "/viri/en/oikos-map"
-       },
-       {
-        "title": "Time With God",
-        "href": "/viri/en/time-with-god"
-       },
-       {
-        "title": "Being Filled with the Holy Spirit",
-        "href": "/viri/en/being-filled-with-the-holy-spirit"
-       },
-       {
-        "title": "Listening Prayer",
-        "href": "/viri/en/listening-prayer"
-       },
-       {
-        "title": "Prayer Calendar",
-        "href": "/viri/en/prayer-calendar"
-       }
-      ],
-      "topic": "Make time with God",
-      "summary": "Receiving the Father’s love and depending on the Holy Spirit shapes every part of making disciples.",
-      "skills": [
-       {
-        "id": "time-with-god",
-        "title": "Make time to listen and respond to God",
-        "when": "Try this when you want to make space for God in an ordinary day.",
-        "steps": [
-         "Set aside a few minutes today and read a short Bible passage slowly.",
-         "Ask, “What do I notice about God here?”",
-         "Pray in response and choose one thing to put into practice."
-        ],
-        "guide": {
-         "title": "Open the Time With God guide",
-         "href": "/viri/en/time-with-god"
-        }
-       }
       ]
      },
      {
@@ -239,56 +107,6 @@
       "title": "Sow Seeds of the Kingdom",
       "paragraphs": [
        "Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to \"follow me.\" As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves."
-      ],
-      "tools": [
-       {
-        "title": "Vision",
-        "href": "/viri/en/vision"
-       },
-       {
-        "title": "Freedom Prayer",
-        "href": "/viri/en/freedom-prayer"
-       },
-       {
-        "title": "MAWL",
-        "href": "/viri/en/mawl"
-       },
-       {
-        "title": "Prayer Walking",
-        "href": "/viri/en/prayer-walking"
-       },
-       {
-        "title": "Fasting",
-        "href": "/viri/en/fasting"
-       },
-       {
-        "title": "Priestly Prayer",
-        "href": "/viri/en/priestly-prayer"
-       }
-      ],
-      "topic": "Care for and talk with friends",
-      "summary": "Everyday relationships give us room to show care and share how we’ve experienced Jesus.",
-      "skills": [
-       {
-        "id": "share-a-short-story",
-        "title": "Share a short story about Jesus",
-        "when": "Try this when you want to talk about Jesus naturally in a conversation with a friend.",
-        "steps": [
-         "Think of one specific way Jesus has helped you recently.",
-         "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share it in a sentence or two.",
-         "Pause and give them room to respond. Let their response guide what you do next."
-        ]
-       },
-       {
-        "id": "offer-to-pray",
-        "title": "Offer to pray with a friend",
-        "when": "Try this when a friend tells you about something difficult or asks for support.",
-        "steps": [
-         "Listen to what they’re going through. Ask, “Would you like me to pray with you right now?”",
-         "If they say yes, pray briefly for the need they shared. Give them room to pray in their own words if they’d like.",
-         "Check in later to see how they’re doing."
-        ]
-       }
       ]
      },
      {
@@ -296,52 +114,6 @@
       "title": "Take Root in the Word",
       "paragraphs": [
        "When God reveals spiritually open people, we help them take root in His Word by opening Scripture with them and their friends where they are. Discovery Guides help the group discover Jesus and depend on Him rather than on a leader, while others come alongside to model and assist without taking over. As they read, apply, and share God's Word together as a Discovery Group, they move toward Jesus' call to \"repent and believe.\""
-      ],
-      "tools": [
-       {
-        "title": "Discovery Bible Study",
-        "href": "/viri/en/discovery-bible-study"
-       },
-       {
-        "title": "3 Circles",
-        "href": "/viri/en/3-circles"
-       },
-       {
-        "title": "Transformational Prayer",
-        "href": "/viri/en/transformational-prayer"
-       }
-      ],
-      "topic": "Explore Scripture together",
-      "summary": "Opening Scripture together gives people space to discover Jesus and respond to what they read.",
-      "skills": [
-       {
-        "id": "invite-to-read-scripture",
-        "title": "Invite someone to read Scripture together",
-        "when": "Try this when a friend is open to talking about faith or brings up a question a Bible story speaks to.",
-        "steps": [
-         "Ask, “Would you like to read a short Bible story together this week?”",
-         "If they’re interested, ask who else they’d like to invite and agree on a time and place.",
-         "Choose a short passage and use the guide below to prepare."
-        ],
-        "guide": {
-         "title": "Open the Discovery Bible Study guide",
-         "href": "/viri/en/discovery-bible-study"
-        }
-       },
-       {
-        "id": "choose-an-i-will-step",
-        "title": "Turn a Bible discussion into one action",
-        "when": "Try this when your group has good conversations and wants to put Scripture into practice during the week.",
-        "steps": [
-         "Before you finish, ask, “What’s one thing you’ll do this week in response to what we read?”",
-         "Invite each person to name a specific “I will” step.",
-         "Make time to check in next time. Ask how it went and what helped."
-        ],
-        "guide": {
-         "title": "See the facilitator’s note on the “I will” statement",
-         "href": "/viri/en/discovery-bible-study#dbs-i-will-note"
-        }
-       }
       ]
      },
      {
@@ -349,29 +121,6 @@
       "title": "Grow into a Spiritual Family",
       "paragraphs": [
        "As people become new disciples, they begin growing into Spiritual Families and responding to Jesus' call to become \"fishers of men\" by worshiping, living in community, and staying on mission together in everyday life. Spiritual Parents nurture that growth through prayer, care, encouragement, correction, and modeling, helping each member make disciples too."
-      ],
-      "tools": [
-       {
-        "title": "Family Table",
-        "href": "/viri/en/family-table"
-       }
-      ],
-      "topic": "Share life as a spiritual family",
-      "summary": "Spiritual families worship, care for one another, and live on mission together beyond their gatherings.",
-      "skills": [
-       {
-        "id": "care-as-a-group",
-        "title": "Practice care beyond your gathering",
-        "when": "Try this when your group meets regularly and wants to share more of everyday life.",
-        "steps": [
-         "Ask at your next gathering, “What’s one practical way we could support someone this week?”",
-         "Agree on one concrete action, such as sharing a meal or helping with an errand. Check with the person about what would help."
-        ],
-        "guide": {
-         "title": "Open the Family Table guide",
-         "href": "/viri/en/family-table"
-        }
-       }
       ]
      },
      {
@@ -379,55 +128,17 @@
       "title": "Multiply the Harvest",
       "paragraphs": [
        "The goal is not only growth, but multiplication—to \"go and bear fruit.\" As disciples make disciples, new Discovery Groups and Spiritual Families emerge in new relational spaces, and new leaders are sent out to multiply the harvest. Local Teams help those leaders stay connected through prayer, coaching, care, encouragement, and shared mission so the harvest can continue multiplying."
-      ],
-      "tools": [
-       {
-        "title": "The Fivefold Ministry",
-        "href": "/viri/en/fivefold-ministry"
-       },
-       {
-        "title": "Mentor Coaching",
-        "href": "/viri/en/mentor-coaching"
-       },
-       {
-        "title": "Rest and Renewal",
-        "href": "/viri/en/rest-and-renewal"
-       },
-       {
-        "title": "City Church",
-        "href": "/viri/en/city-church"
-       }
-      ],
-      "topic": "Help someone else lead",
-      "summary": "As others learn to lead, they can help new groups grow in their own circles of relationships.",
-      "skills": [
-       {
-        "id": "help-someone-lead",
-        "title": "Help someone else lead",
-        "when": "Try this when you’re carrying most of the responsibility for your group or someone is ready to try leading.",
-        "steps": [
-         "Invite someone to lead one part of your next gathering.",
-         "Practice it together beforehand, then give them room to lead.",
-         "Ask how it went and what support would help them take another step."
-        ],
-        "guide": {
-         "title": "Explore how to model, assist, watch, and leave",
-         "href": "/viri/en/mawl"
-        }
-       }
       ]
      }
-    ],
-    "related_href": "/viri/en/leadership-pathway",
-    "nav_label": "Where would you like to start?",
-    "map_context": [
-     "Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to \"come and see,\" challenged them to \"follow me,\" called them to \"repent and believe,\" formed them to become \"fishers of men,\" and sent them to \"go and bear fruit.\" In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God's Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.",
-     "These five movements give us a simple map—not a rigid sequence—for the disciple-making lifestyle. People grow at different speeds, and the movements overlap. Like a trellis in a vineyard, the pathway supports growth; it is not the fruit and should never become the focus. We continue practicing all five movements as we mature.",
-     "The pathway helps us recognize how people are responding to Jesus and discern a faithful next step toward deeper trust, surrender, obedience, mission, and fruitfulness. It becomes real through ordinary choices: making time to pray, offering care, opening Scripture, obeying what Jesus shows us, and helping someone else do the same. We learn together, and the life we receive becomes a life we can pass on.",
+    ]
+   },
+   {
+    "type": "text",
+    "paragraphs": [
      "This is the heart of the Disciple-Making Lifestyle: ordinary followers of Jesus living His way in everyday life so the people around them can encounter Him where they are. As people are reconciled to God and learn to live His way together, we join Him in seeing His Kingdom come near—person by person, household by household, and community by community."
     ]
    }
-  ],
-  "pathway_lead": "Explore five ways to follow Jesus and help others follow him. Start with the one that fits what you’re facing today."
- }
+  ]
+ },
+ "pathway_hero": true
 }

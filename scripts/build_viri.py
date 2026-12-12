@@ -244,7 +244,7 @@ def movement_section(gid, name, tools, L):
 def sections(L):
     blocks = PATHWAY[L["lang"]]["blocks"]
     overview = next(block for block in blocks if block["type"] == "pathway_overview")
-    handbook_intro = overview.get("map_context") or next(block["paragraphs"] for block in blocks if block["type"] == "text")
+    handbook_intro = next(block["paragraphs"] for block in blocks if block["type"] == "text")
     titles = {group["id"]: group["title"] for group in overview["groups"]}
     start = ""
     movements = []

@@ -537,25 +537,13 @@ def overview_nav(groups, label):
     return f'<div class="wrap"><nav class="overview-nav" aria-label="{esc(label)}">{links}</nav></div>'
 
 
-def pathway_skill(skill):
-    anchor = esc(skill["id"])
-    steps = "".join(f'<li>{esc(step)}</li>' for step in skill["steps"])
-    guide = overview_links([skill["guide"]]) if skill.get("guide") else ""
-    return (f'<article class="pathway-skill" aria-labelledby="{anchor}">'
-            f'<h3 id="{anchor}" tabindex="-1">{esc(skill["title"])}</h3>'
-            f'<p>{esc(skill["when"])}</p><ol>{steps}</ol>'
-            f'<div class="pathway-skill-links">{guide}'
-            '<a href="#pathway-overview">See the full pathway</a>'
-            f'<button type="button" class="tlink pathway-copy" data-anchor="{anchor}" '
-            f'aria-label="Copy link to {esc(skill["title"])}" hidden>Copy link</button></div>'
-            '<input class="pathway-copy-url" aria-label="Link to this skill" readonly hidden>'
-            '<p class="pathway-copy-status" role="status"></p></article>')
-
-
 def pathway_overview_art(b):
-    from build_viri import SL, EN, MOVES, artwork_diagram, diagram
+    from build_viri import SL, EN, MOVES, artwork_diagram, diagram, index_diagram
 
     labels = SL if b["lang"] == "sl" else EN
+    if b.get("movement_diagram"):
+        return index_diagram(labels)
+
     if asset := b.get("diagram_artwork"):
         names = {**labels["mv"], **labels["rg"]}
         links = [(key, f"#{key}", names[key]) for key in (*MOVES, "serve", "collaborate", "steward")]
@@ -586,23 +574,8 @@ def pathway_role_details(group, key, preview):
 def b_pathway_overview(b, k, *, diagram_in_hero=False):
     groups = b["groups"]
     art = "" if diagram_in_hero else pathway_overview_art(b)
-    if "map_context" in b:
-        context = "".join(f'<p>{rich(p)}</p>' for p in b["map_context"])
-        content = (f'<div id="pathway-overview" tabindex="-1">{overview_nav(groups, b["nav_label"])}</div>'
-                   '<div class="wrap pathway-map"><details><summary>See how the movements fit together</summary>'
-                   f'<div class="overview-diagram">{art}</div><div class="pathway-context">{context}</div>'
-                   '</details></div>')
-        for i, group in enumerate(groups, 1):
-            heading = head(dict(heading_html=esc(group["title"])), f"{k}-group-{i}")
-            skills = "".join(pathway_skill(skill) for skill in group["skills"])
-            links = overview_links(group["tools"])
-            background = "".join(f'<p>{rich(p)}</p>' for p in group["paragraphs"])
-            content += (f'<section class="overview-section pathway-movement" id="{esc(group["id"])}">'
-                        f'<div class="wrap">{heading}<p class="pathway-movement-lead">{esc(group["summary"])}</p>'
-                        f'{skills}<details class="pathway-resources"><summary>More resources for this movement</summary>'
-                        f'{background}<div class="overview-tools">{links}</div></details></div></section>')
-        return content + '<script src="/viri/pathway-skills.js" defer></script>'
     roles_heading = b.get("roles_heading")
+    movements = b.get("movement_diagram")
     content = "" if diagram_in_hero else (
         section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
     )
@@ -610,6 +583,8 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
         content += ('<section class="pathway-roles" aria-labelledby="pathway-roles-title">'
                     f'<div class="paper pathway-roles-heading"><div class="wrap"><h2 id="pathway-roles-title" '
                     f'data-key="{k}-h">{esc(roles_heading)}</h2></div></div>')
+    elif movements:
+        content += '<div class="pathway-movements">'
     for i, group in enumerate(groups, 1):
         key = f"{k}-group-{i}"
         paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
@@ -621,7 +596,11 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
             group_content = head(dict(heading_html=esc(group["title"])), key) + paragraphs + links
         content += (f'<section class="intro overview-section" id="{esc(group["id"])}"><div class="wrap">'
                     f'{group_content}</div></section>')
-    return content + ("</section>" if roles_heading else "")
+    if roles_heading:
+        return content + "</section>"
+    if movements:
+        return content + "</div>"
+    return content
 
 
 def b_challenges(b, k, lang):
@@ -868,19 +847,19 @@ def myfriends_training_section(lang):
   """
 
 def related_section(tool_id, lang, divider=False):
-    slugs = RELATED_TOOLS.get(tool_id, [])
-    if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
+    slugs = RELATED_TOOLS.get(tool_id)
+    if slugs is None or (slugs and (len(slugs) != 3 or len(set(slugs)) != 3 or tool_id in slugs)):
         raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
     tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
     u = UI[lang]
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
+    cards = f"      {tool_cards(tools, lang)}\n" if tools else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
 {section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
-      {tool_cards(tools, lang)}
-      <div class="related-actions">
+{cards}      <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
         <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
@@ -997,7 +976,7 @@ def build(tool, lang):
                                extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     elif pathway_hero:
-        intro, overview = c["blocks"]
+        intro, overview, *closing_blocks = c["blocks"]
         hero_class = " pathway-hero"
         hero_start = '<div class="pathway-hero-heading">\n      '
         *lead, closing = intro["paragraphs"]
@@ -1007,7 +986,9 @@ def build(tool, lang):
                     f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n'
                     f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
                     f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n')
-        body = b_pathway_overview(overview, "b2", diagram_in_hero=True)
+        body = "\n  ".join([b_pathway_overview(overview, "b2", diagram_in_hero=True), *(
+            renderers[b["type"]](b, f"b{i}") for i, b in enumerate(closing_blocks, 3)
+        )])
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if has_meeting_modes else ""
@@ -1024,19 +1005,12 @@ def build(tool, lang):
         hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
                         f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
                         f'{esc(c["app_label"])} {ICON_ARROW}</a></div>\n')
-    print_section = ""
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
-    if c.get("pathway_lead"):
-        css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
-        page_class = ' class="pathway-skills"'
-        hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
-        print_section = ('  <section class="pathway-print"><div class="wrap">\n'
-                         + print_controls + '  </div></section>\n')
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
-        last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not (print_section or training))
+        last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not training)
     has_divider = ("hymnal" in block_types or meeting_guide_divider or related_divider
                    or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))
     has_group_map = "group_map" in block_types
@@ -1107,7 +1081,7 @@ def build(tool, lang):
 
   {body}
 
-{print_section}  {training}{related_section(tool["id"], lang, related_divider)}
+  {training}{related_section(tool["id"], lang, related_divider)}
 </main>
 
 <footer>
