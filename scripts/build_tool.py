@@ -10,6 +10,7 @@ from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
 from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, tool_cards
+from tool_qr import svg as qr_svg
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
@@ -21,14 +22,21 @@ UI = {
             process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
             download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
+            share="Deli to stran", copy="Kopiraj povezavo", copied="Povezava je kopirana.",
+            copy_fallback="Povezava je označena. Kopiraj jo ročno.",
+            page_link="Povezava do strani", scan="Skeniraj kodo QR z drugo napravo.", close="Zapri",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
             process="The Process",
             related="Next steps", connect="Connect with us", contact_form="Contact form",
             download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
+            share="Share this page", copy="Copy link", copied="Link copied.",
+            copy_fallback="The link is selected. You can copy it manually.",
+            page_link="Page link", scan="Scan the QR code with another device.", close="Close",
             credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
+ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>'
 ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
 KZ = '<i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
 MYFRIENDS_TRAINING = {
@@ -65,6 +73,27 @@ def pdf_info(tool, lang):
 def pages_word(n, lang):
     if lang == "sl": return "%d %s" % (n, "stran" if n == 1 else "strani")
     return "%d %s" % (n, "page" if n == 1 else "pages")
+
+
+def share_dialog(page_url, u):
+    return f"""<dialog class="tool-share" aria-labelledby="share-title">
+  <div class="tool-share-heading">
+    <h2 id="share-title">{esc(u['share'])}</h2>
+    <form method="dialog">
+      <button class="tool-share-close" type="submit" aria-label="{esc(u['close'])}">×</button>
+    </form>
+  </div>
+  <div class="tool-share-link">
+    <input type="url" aria-label="{esc(u['page_link'])}" value="{esc(page_url)}" readonly>
+    <button class="btn" type="button" data-copy-link data-copied="{esc(u['copied'])}" data-copy-fallback="{esc(u['copy_fallback'])}" autofocus>{esc(u['copy'])}</button>
+  </div>
+  <p class="tool-share-status" role="status"></p>
+  <figure>
+    {qr_svg(page_url)}
+    <figcaption>{esc(u['scan'])}</figcaption>
+  </figure>
+</dialog>
+"""
 
 # ---------- blocks ----------
 def lead_paragraphs(lead, key):
@@ -873,6 +902,7 @@ def related_section(tool_id, lang, divider=False):
 
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
+    page_url = f"https://krizisce.com{url(tool, lang)}"
     training = myfriends_training_section(lang) if tool.get("myfriends_training") else ""
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
     en_url = url(tool, "en") if "en" in tool else "/viri/en/"
@@ -887,7 +917,7 @@ def build(tool, lang):
         n, kb = pdf_info(tool, lang)
         meta += " · %s · PDF %s" % (pages_word(n, lang), kb)
         download = finder["download"] if finder else u["download"]
-        download_button = f'        <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>\n'
+        download_button = f'        <a class="btn tool-pdf-download" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>\n'
     if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
     verse = ""
     if c.get("verse"):
@@ -1000,19 +1030,22 @@ def build(tool, lang):
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
     page_class = ' class="dbs-resource"' if has_meeting_modes else ""
-    print_controls = f"""      <div class="ctas">
-{download_button}        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
+    page_action = download_button or f'        <button class="btn" type="button" onclick="window.print()">{esc(u["print"])}</button>\n'
+    app_action = ""
+    app_lead = ""
+    if tool.get("app_url"):
+        app_lead = f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
+        app_action = (f'        <a class="btn" href="{esc(tool["app_url"])}">'
+                      f'{esc(c["app_label"])} {ICON_ARROW}</a>\n')
+    hero_content = f"""{app_lead}      <div class="ctas">
+{app_action}{page_action}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog">{ICON_SHARE}{esc(u['share'])}</button>
       </div>
-      <p class="meta">{meta}</p>
 """
-    hero_content = print_controls
+    if not app_action:
+        hero_content += f'      <p class="meta">{meta}</p>\n'
     if has_meeting_modes:
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
         hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'
-    if tool.get("app_url"):
-        hero_content = (f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
-                        f'      <div class="ctas"><a class="btn" href="{esc(tool["app_url"])}">'
-                        f'{esc(c["app_label"])} {ICON_ARROW}</a></div>\n')
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
@@ -1061,6 +1094,7 @@ def build(tool, lang):
 <link rel="stylesheet" href="{card_stylesheet}">
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 {brand_script}{divider_scripts}{map_assets}<style>
 {css}
@@ -1099,6 +1133,7 @@ def build(tool, lang):
     <small><a href="/zasebnost">{esc(u['priv'])}</a></small>
   </div>
 </footer>
+{share_dialog(page_url, u)}\
 </body>
 </html>
 """

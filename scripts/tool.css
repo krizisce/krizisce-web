@@ -36,8 +36,27 @@ section{padding-block:clamp(40px,5vw,72px)}
 .tool-breadcrumb a span{text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
 .tool-breadcrumb a:hover span{text-decoration-color:currentColor}
 .hero h1{font-family:var(--serif);font-size:clamp(42px,6vw,84px);line-height:1.02;letter-spacing:-.03em;font-weight:500}
-.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:28px}
+.ctas > .btn:not(.tool-pdf-download),.tool-share-link .btn{background:var(--ivory);border:1px solid var(--mid);color:var(--blue)}
+.ctas > .btn:not(.tool-pdf-download):hover,.tool-share-link .btn:hover{background:var(--paper)}
+.ctas > .btn{padding:12px 16px}
 .meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+
+/* share dialog */
+.tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
+.tool-share::backdrop{background:rgba(6,37,65,.58)}
+.tool-share-heading,.tool-share-link{display:flex;align-items:center;gap:12px}
+.tool-share-heading{justify-content:space-between;margin-bottom:16px}
+.tool-share h2{font:500 clamp(28px,6vw,36px)/1.1 var(--serif);text-wrap:initial}
+.tool-share-close{width:44px;height:44px;display:grid;place-items:center;background:var(--navy);color:var(--ivory);border:0;border-radius:50%;font:400 25px/1 var(--sans);cursor:pointer}
+.tool-share-close:hover{background:var(--blue)}
+.tool-share-link input{flex:1;min-width:0;width:100%;padding:12px;min-height:48px;border:1px solid var(--rule);border-radius:8px;color:inherit;background:var(--ivory);font:500 16px/1.3 var(--sans)}
+.tool-share-link .btn{flex:none;padding-inline:16px}
+.tool-share-status{min-height:1.5em;margin-top:6px;color:var(--ink-soft);font-size:14px}
+.tool-share figure{margin:0;text-align:center}
+.tool-share figure svg{display:block;width:205px;max-width:100%;height:auto;margin-inline:auto}
+.tool-share figcaption{color:var(--ink-soft);font-size:15px}
+@media(max-width:540px){.tool-share-link{flex-wrap:wrap}.tool-share-link input{flex-basis:100%}}
 
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
@@ -113,7 +132,7 @@ footer a{text-underline-offset:3px}
 /* print: print the page or use the PDF */
 @media print{
   body{background:#fff;font-size:11pt}
-  .top,.ctas,.tool-related,footer img{display:none!important}
+  .top,.ctas,.tool-share,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
   .verse,.next{background:#fff;color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
