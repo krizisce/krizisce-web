@@ -1004,9 +1004,9 @@ def build(tool, lang):
         lead_content = text_content({**intro, "paragraphs": lead}, "b1")
         closing_content = lead_paragraphs(closing, f"b1.{len(lead) + 1}")
         hero_end = ('      </div>\n'
+                    f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n'
                     f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
-                    f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n'
-                    f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n')
+                    f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n')
         body = b_pathway_overview(overview, "b2", diagram_in_hero=True)
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))

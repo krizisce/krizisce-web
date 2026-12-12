@@ -18,9 +18,8 @@
 }
 @media(max-width:860px){
   .pathway-hero > .wrap{
-    grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "copy" "closing" "diagram"
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "diagram" "copy" "closing"
   }
-  .pathway-hero .overview-diagram{margin-block-start:8px}
 }
 
 .pathway-roles{padding:0}
