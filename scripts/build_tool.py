@@ -585,17 +585,26 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
                         f'{skills}<details class="pathway-resources"><summary>More resources for this movement</summary>'
                         f'{background}<div class="overview-tools">{links}</div></details></div></section>')
         return content + '<script src="/viri/pathway-skills.js" defer></script>'
+    roles_heading = b.get("roles_heading")
     content = "" if diagram_in_hero else (
         section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
     )
+    if roles_heading:
+        content += ('<section class="pathway-roles" aria-labelledby="pathway-roles-title">'
+                    f'<div class="wrap pathway-roles-heading"><h2 id="pathway-roles-title" '
+                    f'data-key="{k}-h">{esc(roles_heading)}</h2></div>')
     for i, group in enumerate(groups, 1):
         key = f"{k}-group-{i}"
         paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
         paragraphs = "".join(f'<p{paragraph_lang} data-key="{key}-{j}">{rich(p)}</p>' for j, p in enumerate(group["paragraphs"], 1))
         links = f'<div class="overview-tools">{overview_links(group["tools"])}</div>' if group.get("tools") else ""
+        if roles_heading:
+            heading = f'<h3 data-key="{key}-h">{esc(group["title"])}</h3>'
+        else:
+            heading = head(dict(heading_html=esc(group["title"])), key)
         content += (f'<section class="intro overview-section" id="{esc(group["id"])}"><div class="wrap">'
-                    f'{head(dict(heading_html=esc(group["title"])), key)}{paragraphs}{links}</div></section>')
-    return content
+                    f'{heading}{paragraphs}{links}</div></section>')
+    return content + ("</section>" if roles_heading else "")
 
 
 def b_challenges(b, k, lang):
@@ -842,19 +851,19 @@ def myfriends_training_section(lang):
   """
 
 def related_section(tool_id, lang, divider=False):
-    slugs = RELATED_TOOLS.get(tool_id, [])
-    if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
+    slugs = RELATED_TOOLS.get(tool_id)
+    if slugs is None or (slugs and (len(slugs) != 3 or len(set(slugs)) != 3 or tool_id in slugs)):
         raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
     tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
     u = UI[lang]
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
+    cards = f"      {tool_cards(tools, lang)}\n" if tools else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
 {section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
-      {tool_cards(tools, lang)}
-      <div class="related-actions">
+{cards}      <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
         <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
@@ -973,12 +982,12 @@ def build(tool, lang):
     elif pathway_hero:
         intro, overview = c["blocks"]
         hero_class = " pathway-hero"
-        hero_start = '<div class="pathway-hero-copy">\n      '
+        hero_start = '<div class="pathway-hero-heading">\n      '
         *lead, closing = intro["paragraphs"]
         lead_content = text_content({**intro, "paragraphs": lead}, "b1")
         closing_content = lead_paragraphs(closing, f"b1.{len(lead) + 1}")
-        hero_end = (f'      <div class="intro">{lead_content}</div>\n'
-                    f'      </div>\n'
+        hero_end = ('      </div>\n'
+                    f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
                     f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n'
                     f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n')
         body = b_pathway_overview(overview, "b2", diagram_in_hero=True)
