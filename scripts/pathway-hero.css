@@ -1,11 +1,24 @@
 
 .pathway-hero > .wrap{
   display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
-  align-items:center;gap:clamp(24px,4vw,56px)
+  grid-template-areas:"copy diagram" "closing closing";
+  align-items:center;gap:16px clamp(24px,4vw,56px)
 }
+.pathway-hero-copy{grid-area:copy}
 .pathway-hero h1{font-size:clamp(42px,5.4vw,76px)}
-.pathway-hero .intro{margin-top:clamp(24px,4vw,48px)}
+.pathway-hero-copy .intro{margin-top:clamp(24px,4vw,48px)}
+.pathway-hero-closing{grid-area:closing}
+.pathway-hero .overview-diagram{grid-area:diagram}
 .pathway-hero .pathway-art a:active path{fill:rgba(255,255,255,.12)}
+.pathway-hero .pathway-art :is([href="#serve"],[href="#steward"],[href="#collaborate"]):is(:hover,:focus-visible,:active) path{
+  fill:color-mix(in srgb,var(--mid) 22%,transparent)
+}
+@media(min-width:861px){
+  .pathway-hero-closing p{max-width:none}
+}
 @media(max-width:860px){
-  .pathway-hero > .wrap{grid-template-columns:minmax(0,1fr)}
+  .pathway-hero > .wrap{
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "closing" "diagram"
+  }
+  .pathway-hero .overview-diagram{margin-block-start:8px}
 }
