@@ -18,127 +18,30 @@
     "nav_intro": "Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri Odkrivanju Svetega pisma lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timoteju 3,16–17). Spodaj izberite sklop glede na to, kaj želite odkrivati sami ali s svojo skupino.",
     "sections": [
      {
-      "id": "disciple-making-lifestyle",
-      "title": "Lajfstajl delanja učencev",
+      "id": "being-a-disciple-of-jesus",
+      "title": "Biti Jezusov učenec",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kaj Jezus pričakuje od svojih učencev, kakšno ceno in predanost zahteva hoja za njim ter kako lahko k temu povabimo tudi druge.",
       "content": [
-       "Ta svetopisemski sklop pomaga ljudem spoznati in živeti lajfstajl delanja učencev. Pot lahko predstavi tistim, ki še niso opravili MyFriends, tudi novim Jezusovim sledilcem iz žetve, ali pomaga tistim, ki so ga opravili, da se k poti vrnejo in jo predajajo naprej. Vsak odlomek uporabite pri Odkrivanju Svetega pisma in po potrebi predstavite ali vadite povezana orodja MyFriends. Cilj ni ponoviti usposabljanja, temveč ljudem pomagati živeti in predajati pet gibanj od »Prebivajmo« do »Žetev« kot del skupnega vsakdanjega življenja.",
        {
-        "heading": "Prebivajmo v Očetu"
-       },
-       {
-        "items": [
-         "Ljubezen: Janez 15,1–11",
-         "Molitev: Luka 11,1–13",
-         "Skrb: Matej 25,31–40"
-        ]
-       },
-       {
-        "heading": "Sejmo semena Božjega kraljestva"
-       },
-       {
-        "items": [
-         "Sejanje semen: Matej 13,1–9.18–23",
-         "Delimo: Marko 5,1–20",
-         "Doživimo: Luka 17,11–19",
-         "Povežimo: Apostolska dela 14,8–18",
-         "Pošljimo: Janez 4,1–30.39–42"
-        ]
-       },
-       {
-        "heading": "Ukoreninimo se v Božji besedi"
-       },
-       {
-        "items": [
-         "Zbirajmo se: Janez 1,38–42",
-         "Odkrivajmo: Luka 14,25–33",
-         "Praznujmo: Luka 19,1–10",
-         "Posvetimo se: Apostolska dela 2,42–47"
-        ]
-       },
-       {
-        "heading": "Rastimo v duhovno družino"
-       },
-       {
-        "items": [
-         "Negovanje novega življenja: Marko 4,26–29",
-         "Duhovno starševstvo za rast v zrelost: 1 Tesaloničanom 2,7–12",
-         "Duhovni boj: Efežanom 6,10–20"
-        ]
-       },
-       {
-        "heading": "Pomnožimo žetev"
-       },
-       {
-        "items": [
-         "Množenje: 2 Timotej 2,1–7",
-         "Modri graditelji: 1 Korinčanom 3,5–15",
-         "Pet služb: Efežanom 4,11–16"
+        "steps": [
+         "Graditi na Jezusovih besedah: Matej 7,24–29",
+         "Ljubezen in poslušnost: Janez 14,15–21",
+         "Opravičeni po veri: Rimljanom 3,21–28",
+         "Ljubiti Boga in bližnjega: Matej 22,34–40",
+         "Vzeti svoj križ: Luka 9,21–27",
+         "Jezus nas pošilja: Matej 10,1–16",
+         "Priče v moči Svetega Duha: Apostolska dela 1,6–11",
+         "Življenje prve cerkve: Apostolska dela 2,42–47",
+         "Premisliti, koliko stane: Luka 14,25–35",
+         "Delati učence: Matej 28,16–20",
+         "Predajati naprej, kar se naučimo: 2 Timoteju 2,1–10",
+         "Živeti po Duhu: Galačanom 5,16–26",
+         "Prebivati v Jezusu: Janez 15,1–8",
+         "Zaupati Očetu: Matej 6,25–34"
         ]
        }
-      ],
-      "category": "sets-discipleship-and-community",
-      "description": "V skupini preizkusite pet gibanj delanja učencev, od »Prebivajmo« do »Žetev«."
-     },
-     {
-      "id": "the-one-another-life",
-      "title": "Življenje »drug z drugim«",
-      "content": [
-       "Ti odlomki pomagajo duhovni družini rasti v Jezusovem življenju »drug z drugim« – v ljubezni, edinosti, ponižnosti, odpuščanju, služenju, spodbudi, molitvi in gostoljubju. Uporabite jih pri Odkrivanju Svetega pisma, da ljudem pomagate ne le razumeti te zapovedi, temveč jih skupaj živeti v vsakdanjem življenju. Sčasoma lahko oblikujejo skupnost, ki jo zaznamujejo veselje pripadnosti, iskreni odnosi, medsebojna skrb, sprava, skupna odgovornost in požrtvovalna ljubezen.",
-       {
-        "heading": "Temelji ljubezni in pripadnosti"
-       },
-       {
-        "items": [
-         "Ljubezen, ki služi: Janez 13,1–17.34–35",
-         "Ljubljeni od Boga: 1 Janez 4,7–21",
-         "Ljubezen in gostoljubje: 1 Peter 4,7–11"
-        ]
-       },
-       {
-        "heading": "Edinost, ponižnost in skupno življenje"
-       },
-       {
-        "items": [
-         "Hoja v enotnosti: Efežanom 4,1–6",
-         "Jezusova ponižnost: Filipljanom 2,1–11",
-         "Sprejemanje drug drugega: Rimljanom 15,1–7",
-         "Eno telo: 1 Korinčanom 12,12–27"
-        ]
-       },
-       {
-        "heading": "Resnica, odpuščanje in mir"
-       },
-       {
-        "items": [
-         "Govoriti resnico v ljubezni: Efežanom 4,25–32",
-         "Podrejanje drug drugemu: Efežanom 5,15–21",
-         "Iskrena ljubezen: Rimljanom 12,9–18",
-         "Blagoslov v težkih odnosih: 1 Peter 3,8–12"
-        ]
-       },
-       {
-        "heading": "Služenje, obnavljanje in podpiranje drug drugega"
-       },
-       {
-        "items": [
-         "Služenje drug drugemu: Galačanom 5,13–26",
-         "Nositi bremena drug drugega: Galačanom 6,1–10",
-         "Prenašanje drug drugega: Kološanom 3,12–17"
-        ]
-       },
-       {
-        "heading": "Spodbuda, vztrajnost in molitev"
-       },
-       {
-        "items": [
-         "Spodbujanje k ljubezni: Hebrejcem 10,19–25",
-         "Spodbujanje drug drugega: 1 Tesaloničanom 5,11–24",
-         "Priznavanje grehov in molitev: Jakob 5,7–20"
-        ]
-       }
-      ],
-      "category": "sets-discipleship-and-community",
-      "description": "Odkrijte, kako se med seboj ljubiti, si služiti, odpuščati in se spodbujati."
+      ]
      },
      {
       "id": "foundations-of-faith",
@@ -262,7 +165,279 @@
        }
       ],
       "category": "sets-discipleship-and-community",
-      "description": "Odkrijte temelje hoje za Jezusom, od novega življenja in molitve do skupnega življenja in deljenja vere."
+      "description": "Odkrijte temelje življenja z Jezusom, od novega življenja in tega, kdo smo v Kristusu, do poslušnosti v vsakdanjem življenju, duhovne rasti in poslanstva."
+     },
+     {
+      "id": "prayer",
+      "title": "Molitev",
+      "category": "sets-discipleship-and-community",
+      "description": "Učite se pogovarjati z Bogom, mu zaupati svoje potrebe, moliti za druge in vztrajati v molitvi, sami in skupaj z drugimi.",
+      "content": [
+       {
+        "steps": [
+         "Jezus nas uči moliti: Matej 6,5–13",
+         "Moliti drug za drugega: Jakob 5,13–18",
+         "Obrniti se k Bogu: 2 Kroniška 7,14",
+         "Vera in odpuščanje v molitvi: Marko 11,12–25",
+         "Skupaj čakati in moliti: Apostolska dela 1,12–14",
+         "Moliti za pogum: Apostolska dela 4,23–31",
+         "Vzeti si čas za molitev: Luka 6,12–19",
+         "Prosíte, iščite, trkajte: Matej 7,7–11",
+         "Vztrajna vdova: Luka 18,1–8",
+         "Duh nam pomaga moliti: Rimljanom 8,26–28",
+         "Moliti za odprta vrata: Kološanom 4,2–4",
+         "Molitev in Božja bojna oprema: Efežanom 6,10–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "hearing-god",
+      "title": "Kako slišati Boga?",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kako Bog govori, kako prepoznati in presoditi njegovo vodstvo ter kako se odzvati z vero in poslušnostjo.",
+      "content": [
+       "Skupaj preizkusite [Molitev poslušanja](/viri/molitev-poslusanja).",
+       {
+        "steps": [
+         "Učimo se poslušati: 1 Samuel 3,1–18",
+         "Bog pokliče Mojzesa: Eksodus 3,1–15",
+         "Bog se sreča z Elijem: 1 Kralji 19,1–18",
+         "Poslušati Jezusa: Luka 10,38–42",
+         "Prepoznati pastirjev glas: Janez 10,1–18",
+         "Duh resnice: Janez 14,15–26",
+         "Pod vodstvom Duha: Apostolska dela 8,26–40",
+         "Ananija in Savel: Apostolska dela 9,10–19",
+         "Skupaj prisluhniti: Apostolska dela 13,1–4",
+         "Ko se načrti spremenijo: Apostolska dela 16,6–15",
+         "Preiskovati Sveto pismo: Apostolska dela 17,10–12",
+         "Presoditi, kar slišimo: 1 Tesaloničanom 5,16–24",
+         "Slišati in se odzvati: Jakob 1,19–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "the-one-another-life",
+      "title": "Življenje »drug z drugim«",
+      "content": [
+       "Ti odlomki pomagajo duhovni družini rasti v Jezusovem življenju »drug z drugim« – v ljubezni, edinosti, ponižnosti, odpuščanju, služenju, spodbudi, molitvi in gostoljubju. Uporabite jih pri Odkrivanju Svetega pisma, da ljudem pomagate ne le razumeti te zapovedi, temveč jih skupaj živeti v vsakdanjem življenju. Sčasoma lahko oblikujejo skupnost, ki jo zaznamujejo veselje pripadnosti, iskreni odnosi, medsebojna skrb, sprava, skupna odgovornost in požrtvovalna ljubezen.",
+       {
+        "heading": "Temelji ljubezni in pripadnosti"
+       },
+       {
+        "items": [
+         "Ljubezen, ki služi: Janez 13,1–17.34–35",
+         "Ljubljeni od Boga: 1 Janez 4,7–21",
+         "Ljubezen in gostoljubje: 1 Peter 4,7–11"
+        ]
+       },
+       {
+        "heading": "Edinost, ponižnost in skupno življenje"
+       },
+       {
+        "items": [
+         "Hoja v enotnosti: Efežanom 4,1–6",
+         "Jezusova ponižnost: Filipljanom 2,1–11",
+         "Sprejemanje drug drugega: Rimljanom 15,1–7",
+         "Eno telo: 1 Korinčanom 12,12–27"
+        ]
+       },
+       {
+        "heading": "Resnica, odpuščanje in mir"
+       },
+       {
+        "items": [
+         "Govoriti resnico v ljubezni: Efežanom 4,25–32",
+         "Podrejanje drug drugemu: Efežanom 5,15–21",
+         "Iskrena ljubezen: Rimljanom 12,9–18",
+         "Blagoslov v težkih odnosih: 1 Peter 3,8–12"
+        ]
+       },
+       {
+        "heading": "Služenje, obnavljanje in podpiranje drug drugega"
+       },
+       {
+        "items": [
+         "Služenje drug drugemu: Galačanom 5,13–26",
+         "Nositi bremena drug drugega: Galačanom 6,1–10",
+         "Prenašanje drug drugega: Kološanom 3,12–17"
+        ]
+       },
+       {
+        "heading": "Spodbuda, vztrajnost in molitev"
+       },
+       {
+        "items": [
+         "Spodbujanje k ljubezni: Hebrejcem 10,19–25",
+         "Spodbujanje drug drugega: 1 Tesaloničanom 5,11–24",
+         "Priznavanje grehov in molitev: Jakob 5,7–20"
+        ]
+       }
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kako se lahko Jezusovi sledilci v vsakdanjih odnosih med seboj ljubijo, spodbujajo, si odpuščajo, služijo in skrbijo drug za drugega."
+     },
+     {
+      "id": "acts-2-scripture-set",
+      "title": "Življenje cerkvene družine v Apostolskih delih 2",
+      "source_tool": "kako-postati-mikrocerkev",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte in preizkusite skupne ritme duhovne družine, kot so slavljenje, molitev, branje Svetega pisma, radodarnost, Gospodova večerja in poslanstvo."
+     },
+     {
+      "id": "disciple-making-lifestyle",
+      "title": "Lajfstajl delanja učencev",
+      "content": [
+       "Ta svetopisemski sklop pomaga ljudem spoznati in živeti lajfstajl delanja učencev. Pot lahko predstavi tistim, ki še niso opravili MyFriends, tudi novim Jezusovim sledilcem iz žetve, ali pomaga tistim, ki so ga opravili, da se k poti vrnejo in jo predajajo naprej. Vsak odlomek uporabite pri Odkrivanju Svetega pisma in po potrebi predstavite ali vadite povezana orodja MyFriends. Cilj ni ponoviti usposabljanja, temveč ljudem pomagati živeti in predajati pet gibanj od »Prebivajmo« do »Žetev« kot del skupnega vsakdanjega življenja.",
+       {
+        "heading": "Prebivajmo v Očetu"
+       },
+       {
+        "items": [
+         "Ljubezen: Janez 15,1–11",
+         "Molitev: Luka 11,1–13",
+         "Skrb: Matej 25,31–40"
+        ]
+       },
+       {
+        "heading": "Sejmo semena Božjega kraljestva"
+       },
+       {
+        "items": [
+         "Sejanje semen: Matej 13,1–9.18–23",
+         "Delimo: Marko 5,1–20",
+         "Doživimo: Luka 17,11–19",
+         "Povežimo: Apostolska dela 14,8–18",
+         "Pošljimo: Janez 4,1–30.39–42"
+        ]
+       },
+       {
+        "heading": "Ukoreninimo se v Božji besedi"
+       },
+       {
+        "items": [
+         "Zbirajmo se: Janez 1,38–42",
+         "Odkrivajmo: Luka 14,25–33",
+         "Praznujmo: Luka 19,1–10",
+         "Posvetimo se: Apostolska dela 2,42–47"
+        ]
+       },
+       {
+        "heading": "Rastimo v duhovno družino"
+       },
+       {
+        "items": [
+         "Negovanje novega življenja: Marko 4,26–29",
+         "Duhovno starševstvo za rast v zrelost: 1 Tesaloničanom 2,7–12",
+         "Duhovni boj: Efežanom 6,10–20"
+        ]
+       },
+       {
+        "heading": "Pomnožimo žetev"
+       },
+       {
+        "items": [
+         "Množenje: 2 Timotej 2,1–7",
+         "Modri graditelji: 1 Korinčanom 3,5–15",
+         "Pet služb: Efežanom 4,11–16"
+        ]
+       }
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Spoznajte in vadite pet gibanj delanja učencev, od prebivanja v Jezusu do tega, da drugim pomagate delati učence v njihovih mrežah odnosov."
+     },
+     {
+      "id": "people-of-peace",
+      "title": "Ljudje miru",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kako Bog ljudi pripravlja, da sprejmejo dobro novico in jo delijo s svojimi družinami, prijatelji in skupnostmi.",
+      "content": [
+       "Svoje odnose raziščite z orodjem [Zemljevid oikos](/viri/zemljevid-oikos).",
+       {
+        "steps": [
+         "Andrej pripelje svojega brata: Janez 1,35–42",
+         "Filip povabi Natanaela: Janez 1,43–51",
+         "Jezus pošlje dvainsedemdeseterico: Luka 10,1–12",
+         "Jezus obišče Zaheja: Luka 19,1–10",
+         "Žena pove ljudem v svojem mestu: Janez 4,4–30.39–42",
+         "Mož se vrne k svojim: Marko 5,1–20",
+         "Levi zbere prijatelje: Luka 5,27–32",
+         "Filip sreča etiopskega uradnika: Apostolska dela 8,26–40",
+         "Kornelij zbere svoje domače: Apostolska dela 10,1–33",
+         "Peter pove dobro novico: Apostolska dela 10,34–48",
+         "Lidija odpre svoj dom: Apostolska dela 16,11–15.40",
+         "Ječar in njegovi domači: Apostolska dela 16,22–34",
+         "Dobra novica se širi v Antiohiji: Apostolska dela 11,19–26",
+         "Dobra novica se širi po Aziji: Apostolska dela 19,1–10"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "book-of-acts",
+      "title": "Apostolska dela",
+      "category": "sets-discipleship-and-community",
+      "description": "Spremljajte prve učence in odkrijte, kako jih je Sveti Duh vodil, da so ljudem govorili o Jezusu, oblikovali skupnosti in prinašali dobro novico v nove kraje.",
+      "content": [
+       "Ta sklop v 52 srečanjih popelje skozi Apostolska dela in sledi širjenju dobre novice od Jeruzalema do Rima. Odkrijte, kako je Sveti Duh vodil običajne ljudi, da so oznanjali Jezusa, delali učence, oblikovali nove skupnosti, usposabljali voditelje ter prestopali kulturne in zemljepisne meje. Odlomke berite po vrsti pri Odkrivanju Svetega pisma. Med branjem razmislite, kako Duh danes vabi vas in vašo duhovno družino k sodelovanju v Jezusovem poslanstvu.",
+       {
+        "steps": [
+         "Čakanje na obljubljenega Duha: Apostolska dela 1,1–11",
+         "Izvolitev Matija: Apostolska dela 1,12–26",
+         "Prihod Svetega Duha: Apostolska dela 2,1–13",
+         "Peter nagovori množico: Apostolska dela 2,14–41",
+         "Skupno življenje: Apostolska dela 2,42–47",
+         "Ozdravljenje pri templju: Apostolska dela 3,1–26",
+         "Peter in Janez pred velikim zborom: Apostolska dela 4,1–22",
+         "Molitev za pogum: Apostolska dela 4,23–31",
+         "Deliti drug z drugim: Apostolska dela 4,32–5,11",
+         "Apostoli naletijo na nasprotovanje: Apostolska dela 5,12–42",
+         "Izberejo sedem mož za služenje: Apostolska dela 6,1–15",
+         "Štefan pripoveduje zgodbo Izraela: Apostolska dela 7,1–29",
+         "Štefanovo zadnje pričevanje: Apostolska dela 7,30–8,3",
+         "Dobra novica doseže Samarijo: Apostolska dela 8,4–25",
+         "Filip in etiopski uradnik: Apostolska dela 8,26–40",
+         "Savel sreča Jezusa: Apostolska dela 9,1–19",
+         "Savel začne oznanjati: Apostolska dela 9,20–31",
+         "Peter obišče Lido in Jopo: Apostolska dela 9,32–43",
+         "Kornelij in Peter: Apostolska dela 10,1–33",
+         "Sveti Duh pride nad pogane: Apostolska dela 10,34–48",
+         "Peter pojasni, kaj se je zgodilo: Apostolska dela 11,1–18",
+         "Nova skupnost v Antiohiji: Apostolska dela 11,19–30",
+         "Peter je rešen iz ječe: Apostolska dela 12,1–25",
+         "Barnaba in Savel sta poslana: Apostolska dela 13,1–12",
+         "Pavel spregovori v pizidijski Antiohiji: Apostolska dela 13,13–43",
+         "Sporočilo se širi: Apostolska dela 13,44–14,7",
+         "Množica v Listri: Apostolska dela 14,8–20",
+         "Utrjevanje novih učencev: Apostolska dela 14,21–28",
+         "Težko vprašanje: Apostolska dela 15,1–21",
+         "Pismo cerkvam: Apostolska dela 15,22–35",
+         "Nove ekipe in nove poti: Apostolska dela 15,36–16,10",
+         "Lidija odpre svoj dom: Apostolska dela 16,11–15",
+         "Pavel in Sila v ječi: Apostolska dela 16,16–40",
+         "Tesalonika in Beroja: Apostolska dela 17,1–15",
+         "Pavel v Atenah: Apostolska dela 17,16–34",
+         "Nova skupnost v Korintu: Apostolska dela 18,1–17",
+         "Priskila, Akvila in Apolo: Apostolska dela 18,18–28",
+         "Dobra novica se širi v Efezu: Apostolska dela 19,1–20",
+         "Nemiri v Efezu: Apostolska dela 19,21–40",
+         "Zbiranje v Troadi: Apostolska dela 20,1–12",
+         "Pavel se poslovi od starešin: Apostolska dela 20,13–38",
+         "Pot v Jeruzalem: Apostolska dela 21,1–26",
+         "Pavla primejo: Apostolska dela 21,27–40",
+         "Pavel pripoveduje svojo zgodbo: Apostolska dela 22,1–29",
+         "Pavel pred velikim zborom: Apostolska dela 22,30–23,11",
+         "Zarota proti Pavlu: Apostolska dela 23,12–35",
+         "Pavel pred Feliksom: Apostolska dela 24,1–27",
+         "Pavel se sklicuje na cesarja: Apostolska dela 25,1–27",
+         "Pavel pred Agripo: Apostolska dela 26,1–32",
+         "Vihar na morju: Apostolska dela 27,1–26",
+         "Brodolom in rešitev: Apostolska dela 27,27–28,10",
+         "Dobra novica doseže Rim: Apostolska dela 28,11–31"
+        ]
+       }
+      ]
      },
      {
       "id": "marriage-and-parenting",
@@ -288,6 +463,131 @@
       ],
       "category": "sets-marriage",
       "description": "Odkrijte, kaj pomeni hoditi za Jezusom doma, v zakonu in pri vzgoji otrok."
+     },
+     {
+      "id": "life-principles",
+      "title": "Življenjska načela",
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Začnite s temo, ki vam je blizu, denimo s skrbmi, odpuščanjem, odnosi ali življenjskimi prednostnimi nalogami. Odkrijte, kaj o njej uči Jezus."
+     },
+     {
+      "id": "stories-of-hope",
+      "title": "10 zgodb upanja",
+      "category": "sets-exploring-jesus",
+      "description": "Spoznajte ljudi, ki so srečali Jezusa v stiski, sramu, trpljenju ali negotovosti, in odkrijte, kako se je odzval nanje.",
+      "content": [
+       {
+        "steps": [
+         "Pri Levijevi mizi: Marko 2,1–17",
+         "Nikodem pride ponoči: Janez 3,1–17",
+         "Osvobojeno življenje: Marko 5,1–20",
+         "Žena mazili Jezusa: Luka 7,36–50",
+         "Izgubljeni sin se vrne domov: Luka 15,11–32",
+         "Deset ozdravljenih mož: Luka 17,11–19",
+         "Farizej in cestninar: Luka 18,9–14",
+         "Jezus obišče Zaheja: Luka 19,1–10",
+         "Jezus pri vodnjaku: Janez 4,1–42",
+         "Štiri vrste zemlje: Marko 4,1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "what-is-god-like",
+      "title": "Kakšen je Bog?",
+      "category": "sets-exploring-jesus",
+      "description": "Ob zgodbah o tem, kako Bog vidi ljudi, jim govori, skrbi zanje in se nanje odziva, odkrivajte, kakšen je.",
+      "content": [
+       {
+        "steps": [
+         "Bog, ki vidi: Geneza 16,1–16",
+         "Bog sliši svoje ljudstvo: Eksodus 3,1–15",
+         "Bog pove, kakšen je: Eksodus 34,1–9",
+         "Gospod je moj pastir: Psalm 23,1–6",
+         "Bog me pozna: Psalm 139,1–18",
+         "Bog in prebivalci Niniv: Jona 3,1–4,11",
+         "Oče in dva sinova: Luka 15,11–32",
+         "Jezus in gobavi mož: Marko 1,40–45",
+         "Jezus joka s prijatelji: Janez 11,17–44",
+         "Po Jezusu spoznavamo Očeta: Janez 14,1–11",
+         "Božja ljubezen do nas: Rimljanom 5,1–11",
+         "Bog prebiva med ljudmi: Razodetje 21,1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "seven-signs-of-john",
+      "title": "Sedem znamenj v Janezovem evangeliju",
+      "category": "sets-exploring-jesus",
+      "description": "Odkrijte sedem izjemnih stvari, ki jih je storil Jezus, in raziščite, kaj povedo o njem in zakaj ljudje verujejo vanj.",
+      "content": [
+       {
+        "heading": "Sedem znamenj"
+       },
+       {
+        "steps": [
+         "Voda postane vino: Janez 2,1–11",
+         "Sin kraljevega uradnika: Janez 4,46–54",
+         "Ozdravljenje pri kopeli: Janez 5,1–15",
+         "Jezus nasiti pet tisoč ljudi: Janez 6,1–15",
+         "Hoja po vodi: Janez 6,16–21",
+         "Mož, slep od rojstva: Janez 9,1–41",
+         "Obuditev Lazarja: Janez 11,1–45"
+        ]
+       },
+       {
+        "heading": "Osebni odziv"
+       },
+       {
+        "items": [
+         "Tomaž in vstali Jezus: Janez 20,19–31"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "faith-and-tradition",
+      "title": "Vera in tradicija",
+      "category": "sets-exploring-jesus",
+      "description": "Razmislite, kako se verska izročila in navade povezujejo z osebno vero, ki oblikuje vsakdanje življenje.",
+      "content": [
+       {
+        "steps": [
+         "Kaj vidi Bog?: 1 Samuel 16,1–13",
+         "Kaj Gospod pričakuje?: Mihej 6,6–8",
+         "Izročilo in srce: Marko 7,1–23",
+         "Kako živimo vero na skrivnem: Matej 6,1–18",
+         "Dva človeka molita: Luka 18,9–14",
+         "Verski voditelj obišče Jezusa: Janez 3,1–21",
+         "Največja zapoved: Marko 12,28–34",
+         "Kaj je najpomembnejše?: Matej 23,23–28",
+         "Poslušati in storiti: Matej 7,21–29",
+         "Vera v dejanjih: Jakob 2,14–26"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "beginning-with-jesus",
+      "title": "Začnimo z Jezusom",
+      "source_tool": "cas-z-bogom",
+      "category": "sets-exploring-jesus",
+      "description": "Začnite vsak dan preživljati čas z Bogom ob kratkih odlomkih o Jezusu, njegovi ljubezni in povabilu, da mu sledimo."
+     },
+     {
+      "id": "genesis-to-jesus",
+      "title": "Od Geneze do Jezusa",
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Odkrijte širšo zgodbo Svetega pisma, od stvarjenja in človeške zlomljenosti do Jezusove smrti, vstajenja in povabila k veri."
      },
      {
       "id": "sermon-on-the-mount",
@@ -320,7 +620,7 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "Ob Mateju 5–7 odkrijte, kaj Jezus uči o odnosih, molitvi, zaupanju in vsakdanjih odločitvah."
+      "description": "Ob Mateju 5–7 odkrijte, kaj Jezus uči o tem, kakšni ljudje postajamo in kako živimo v Božjem kraljestvu."
      },
      {
       "id": "gospel-of-mark",
@@ -385,113 +685,7 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "Preberite Evangelij po Marku in spoznajte Jezusa po njegovih dejanjih, učenju, smrti in vstajenju."
-     },
-     {
-      "id": "beginning-with-jesus",
-      "title": "Začnimo z Jezusom",
-      "source_tool": "cas-z-bogom",
-      "category": "sets-exploring-jesus",
-      "description": "Vzpostavite reden ritem preživljanja časa z Bogom, spoznavajte Jezusa in se učite hoditi za njim."
-     },
-     {
-      "id": "acts-2-scripture-set",
-      "title": "Življenje cerkvene družine v Apostolskih delih 2",
-      "source_tool": "kako-postati-mikrocerkev",
-      "category": "sets-discipleship-and-community",
-      "description": "Odkrijte ritme prve cerkve in prakse, ki jih lahko kot duhovna družina preizkusite skupaj."
-     },
-     {
-      "id": "life-principles",
-      "title": "Življenjska načela",
-      "passages_from": "odkrivanje-svetega-pisma",
-      "content": [
-       "S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu."
-      ],
-      "category": "sets-exploring-jesus",
-      "description": "Spoznajte vrednote Božjega kraljestva ob odlomkih, ki jih lahko berete v poljubnem vrstnem redu."
-     },
-     {
-      "id": "genesis-to-jesus",
-      "title": "Od Geneze do Jezusa",
-      "passages_from": "odkrivanje-svetega-pisma",
-      "content": [
-       "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
-      ],
-      "category": "sets-exploring-jesus",
-      "description": "Sledite svetopisemski zgodbi od stvarjenja do Jezusa in odkrijte, kako se mu odzvati s spreobrnjenjem in vero."
-     },
-     {
-      "id": "being-a-disciple-of-jesus",
-      "title": "Biti Jezusov učenec",
-      "category": "sets-discipleship-and-community",
-      "description": "Odkrijte, kaj pomeni poslušati Jezusa, hoditi za njim in pri tem pomagati drugim.",
-      "content": [
-       {
-        "steps": [
-         "Graditi na Jezusovih besedah: Matej 7,24–29",
-         "Ljubezen in poslušnost: Janez 14,15–21",
-         "Opravičeni po veri: Rimljanom 3,21–28",
-         "Ljubiti Boga in bližnjega: Matej 22,34–40",
-         "Vzeti svoj križ: Luka 9,21–27",
-         "Jezus nas pošilja: Matej 10,1–16",
-         "Priče v moči Svetega Duha: Apostolska dela 1,6–11",
-         "Življenje prve cerkve: Apostolska dela 2,42–47",
-         "Premisliti, koliko stane: Luka 14,25–35",
-         "Delati učence: Matej 28,16–20",
-         "Predajati naprej, kar se naučimo: 2 Timoteju 2,1–10",
-         "Živeti po Duhu: Galačanom 5,16–26",
-         "Prebivati v Jezusu: Janez 15,1–8",
-         "Zaupati Očetu: Matej 6,25–34"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "prayer",
-      "title": "Molitev",
-      "category": "sets-discipleship-and-community",
-      "description": "Učite se moliti z Jezusom in prvo cerkvijo ob odlomkih o vztrajnosti, zaupanju in skupni molitvi.",
-      "content": [
-       {
-        "steps": [
-         "Jezus nas uči moliti: Matej 6,5–13",
-         "Moliti drug za drugega: Jakob 5,13–18",
-         "Obrniti se k Bogu: 2 Kroniška 7,14",
-         "Vera in odpuščanje v molitvi: Marko 11,12–25",
-         "Skupaj čakati in moliti: Apostolska dela 1,12–14",
-         "Moliti za pogum: Apostolska dela 4,23–31",
-         "Vzeti si čas za molitev: Luka 6,12–19",
-         "Prosíte, iščite, trkajte: Matej 7,7–11",
-         "Vztrajna vdova: Luka 18,1–8",
-         "Duh nam pomaga moliti: Rimljanom 8,26–28",
-         "Moliti za odprta vrata: Kološanom 4,2–4",
-         "Molitev in Božja bojna oprema: Efežanom 6,10–20"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "stories-of-hope",
-      "title": "10 zgodb upanja",
-      "category": "sets-exploring-jesus",
-      "description": "Spoznajte Jezusa skozi deset zgodb o sprejetosti, ozdravljenju, odpuščanju in novih začetkih.",
-      "content": [
-       {
-        "steps": [
-         "Pri Levijevi mizi: Marko 2,1–17",
-         "Nikodem pride ponoči: Janez 3,1–17",
-         "Osvobojeno življenje: Marko 5,1–20",
-         "Žena mazili Jezusa: Luka 7,36–50",
-         "Izgubljeni sin se vrne domov: Luka 15,11–32",
-         "Deset ozdravljenih mož: Luka 17,11–19",
-         "Farizej in cestninar: Luka 18,9–14",
-         "Jezus obišče Zaheja: Luka 19,1–10",
-         "Jezus pri vodnjaku: Janez 4,1–42",
-         "Štiri vrste zemlje: Marko 4,1–20"
-        ]
-       }
-      ]
+      "description": "V 52 srečanjih preberite ves Evangelij po Marku in odkrijte, kdo je Jezus, kaj je storil in kaj pomeni hoditi za njim."
      },
      {
       "id": "masculinity",
@@ -551,7 +745,7 @@
       "id": "under-pressure",
       "title": "Življenje pod pritiskom",
       "category": "sets-men",
-      "description": "Razmislite o veri, ko se zahteve v službi, družini in drugod nakopičijo.",
+      "description": "Razmislite, kako se lahko moški odzovejo, ko jih preplavijo obveznosti v službi, doma in v odnosih.",
       "content": [
        {
         "steps": [
@@ -1163,7 +1357,7 @@
       "id": "stress-at-work",
       "title": "Stres pri delu",
       "category": "sets-marketplace",
-      "description": "Odkrijte, kako se ljudje v Svetem pismu odzivajo na pritisk, krivico in potrebo po počitku.",
+      "description": "Odkrijte, kako se ljudje v Svetem pismu odzivajo na pritisk pri delu, zahtevne naloge, krivično ravnanje in potrebo po počitku.",
       "content": [
        {
         "steps": [
@@ -1268,6 +1462,30 @@
       ]
      },
      {
+      "id": "fear-and-anxiety",
+      "title": "Strah in tesnoba",
+      "category": "sets-special-needs",
+      "description": "Odkrijte, kako se ljudje v Svetem pismu soočajo s strahom, skrbmi in negotovostjo ter kaj lahko pomeni zaupati Bogu sredi vsega tega.",
+      "content": [
+       {
+        "steps": [
+         "Ujeti ob morju: Eksodus 14,10–31",
+         "Pred Goljatom: 1 Samuel 17,32–50",
+         "Ko me je strah: Psalm 56,2–14",
+         "Skozi najtemnejšo dolino: Psalm 23,1–6",
+         "Zatočišče v stiski: Psalm 46,2–12",
+         "Skrbi za jutri: Matej 6,25–34",
+         "Jezus pomiri vihar: Marko 4,35–41",
+         "Peter stopi iz čolna: Matej 14,22–33",
+         "Za zaklenjenimi vrati: Janez 20,19–29",
+         "Prinesti skrbi pred Boga: Filipljanom 4,4–9",
+         "Gospodu izročiti svoje skrbi: 1 Peter 5,6–11",
+         "Nič nas ne more ločiti: Rimljanom 8,31–39"
+        ]
+       }
+      ]
+     },
+     {
       "id": "financial-stress",
       "title": "Denarne skrbi",
       "category": "sets-special-needs",
@@ -1289,7 +1507,7 @@
       "id": "living-with-pain",
       "title": "Življenje z bolečino",
       "category": "sets-special-needs",
-      "description": "Ob zgodbah o sočutju, prijateljstvu in vztrajni molitvi spregovorite o bolečini in osamljenosti.",
+      "description": "Razmislite, kje je Bog, ko trpimo, ko vprašanja ostajajo brez odgovora ter ko doživljamo telesno bolečino in osamljenost.",
       "content": [
        {
         "steps": [
@@ -1415,7 +1633,7 @@
       "id": "grief-and-loss",
       "title": "Žalovanje in izguba",
       "category": "sets-recovery",
-      "description": "Preberite zgodbe o izgubi in razmislite o različnih čustvih, ki jih prinaša žalovanje, ter o upanju, ki se ga lahko oprimemo.",
+      "description": "Spregovorite o žalosti, jezi, vprašanjih in upanju, ki jih lahko doživljamo po izgubi ljubljene osebe.",
       "content": [
        {
         "steps": [
@@ -1613,127 +1831,30 @@
     "nav_intro": "These Scripture sets are a starting point for helping people at different stages of disciple-making discover Scripture and put it into practice. You can use any passage for Discovery Bible Study. All Scripture is inspired by God and teaches, rebukes, corrects, and trains us in righteousness, equipping us for every good work (2 Timothy 3:16–17). Choose a set below based on what you or your group would like to explore next.",
     "sections": [
      {
-      "id": "disciple-making-lifestyle",
-      "title": "Disciple-Making Lifestyle",
+      "id": "being-a-disciple-of-jesus",
+      "title": "Being a Disciple of Jesus",
+      "category": "sets-discipleship-and-community",
+      "description": "Explore what Jesus asks of those who follow him, including the cost, the commitment, and the invitation to help others follow him.",
       "content": [
-       "This Scripture set helps people learn and practice the disciple-making lifestyle. It can introduce the pathway to those who have not completed MyFriends, including new followers of Jesus emerging from the harvest, or help those who have completed it revisit and pass it on. Use each passage with Discovery Bible Study and, when helpful, introduce or practice the related MyFriends tools. The goal is not to repeat the training, but to help people live and pass on the five movements from Abide to Harvest as part of everyday life together.",
        {
-        "heading": "Abide in the Father"
-       },
-       {
-        "items": [
-         "Love: John 15:1–11",
-         "Pray: Luke 11:1–13",
-         "Care: Matthew 25:31–40"
-        ]
-       },
-       {
-        "heading": "Sow Seeds of the Kingdom"
-       },
-       {
-        "items": [
-         "Sowing Seeds: Matthew 13:1–9, 18–23",
-         "Share: Mark 5:1–20",
-         "Experience: Luke 17:11–19",
-         "Connect: Acts 14:8–18",
-         "Release: John 4:1–30, 39–42"
-        ]
-       },
-       {
-        "heading": "Take Root in the Word"
-       },
-       {
-        "items": [
-         "Gather: John 1:38–42",
-         "Discover: Luke 14:25–33",
-         "Celebrate: Luke 19:1–10",
-         "Commit: Acts 2:42–47"
-        ]
-       },
-       {
-        "heading": "Grow into a Spiritual Family"
-       },
-       {
-        "items": [
-         "Nurturing New Life: Mark 4:26–29",
-         "Parenting Toward Maturity: 1 Thessalonians 2:7–12",
-         "Spiritual Warfare: Ephesians 6:10–20"
-        ]
-       },
-       {
-        "heading": "Multiply the Harvest"
-       },
-       {
-        "items": [
-         "Multiplication: 2 Timothy 2:1–7",
-         "Wise Builders: 1 Corinthians 3:5–15",
-         "Fivefold Ministry: Ephesians 4:11–16"
+        "steps": [
+         "Building on Jesus’ Words: Matthew 7:24–29",
+         "Love and Obedience: John 14:15–21",
+         "Made Right Through Faith: Romans 3:21–28",
+         "Loving God and Neighbor: Matthew 22:34–40",
+         "Taking Up Your Cross: Luke 9:21–27",
+         "Sent by Jesus: Matthew 10:1–16",
+         "Witnesses in the Spirit’s Power: Acts 1:6–11",
+         "Life in the Early Church: Acts 2:42–47",
+         "Counting the Cost: Luke 14:25–35",
+         "Making Disciples: Matthew 28:16–20",
+         "Passing On What We Learn: 2 Timothy 2:1–10",
+         "Walking by the Spirit: Galatians 5:16–26",
+         "Abiding in Jesus: John 15:1–8",
+         "Trusting the Father: Matthew 6:25–34"
         ]
        }
-      ],
-      "category": "sets-discipleship-and-community",
-      "description": "Practice the five movements of disciple-making from Abide to Harvest with your group."
-     },
-     {
-      "id": "the-one-another-life",
-      "title": "The One Another Life",
-      "content": [
-       "These passages help a Spiritual Family grow strong in the \"one another\" life of Jesus—love, unity, humility, forgiveness, service, encouragement, prayer, and hospitality. Use them with Discovery Bible Study to help people not only understand these commands, but practice them together in everyday life. Over time, these passages can help shape a community marked by joyful belonging, honest relationships, mutual care, reconciliation, shared responsibility, and sacrificial love.",
-       {
-        "heading": "Foundations of Love and Belonging"
-       },
-       {
-        "items": [
-         "Serving Love: John 13:1–17, 34–35",
-         "Loved by God: 1 John 4:7–21",
-         "Love and Hospitality: 1 Peter 4:7–11"
-        ]
-       },
-       {
-        "heading": "Unity, Humility, and Shared Life"
-       },
-       {
-        "items": [
-         "Walking in Unity: Ephesians 4:1–6",
-         "The Humility of Jesus: Philippians 2:1–11",
-         "Welcoming One Another: Romans 15:1–7",
-         "One Body: 1 Corinthians 12:12–27"
-        ]
-       },
-       {
-        "heading": "Truth, Forgiveness, and Peace"
-       },
-       {
-        "items": [
-         "Speaking Truth in Love: Ephesians 4:25–32",
-         "Submitting to One Another: Ephesians 5:15–21",
-         "Genuine Love: Romans 12:9–18",
-         "Blessing in Hard Relationships: 1 Peter 3:8–12"
-        ]
-       },
-       {
-        "heading": "Serving, Restoring, and Carrying One Another"
-       },
-       {
-        "items": [
-         "Serving One Another: Galatians 5:13–26",
-         "Bearing One Another's Burdens: Galatians 6:1–10",
-         "Bearing With One Another: Colossians 3:12–17"
-        ]
-       },
-       {
-        "heading": "Encouragement, Perseverance, and Prayer"
-       },
-       {
-        "items": [
-         "Stirring Up Love: Hebrews 10:19–25",
-         "Encouraging One Another: 1 Thessalonians 5:11–24",
-         "Confession and Prayer: James 5:7–20"
-        ]
-       }
-      ],
-      "category": "sets-discipleship-and-community",
-      "description": "Explore what it looks like to love, serve, forgive, and encourage one another."
+      ]
      },
      {
       "id": "foundations-of-faith",
@@ -1857,7 +1978,279 @@
        }
       ],
       "category": "sets-discipleship-and-community",
-      "description": "Explore the foundations of following Jesus, from new life and prayer to life together and sharing your faith."
+      "description": "Explore the foundations of life with Jesus, from new life and identity in Christ to everyday obedience, spiritual growth, and mission."
+     },
+     {
+      "id": "prayer",
+      "title": "Prayer",
+      "category": "sets-discipleship-and-community",
+      "description": "Learn how to talk with God, bring him your needs, pray for others, and persevere in prayer, both personally and together.",
+      "content": [
+       {
+        "steps": [
+         "Jesus Teaches Us to Pray: Matthew 6:5–13",
+         "Praying for One Another: James 5:13–18",
+         "Turning to God: 2 Chronicles 7:14",
+         "Faith and Forgiveness in Prayer: Mark 11:12–25",
+         "Waiting and Praying Together: Acts 1:12–14",
+         "Praying for Courage: Acts 4:23–31",
+         "Making Time to Pray: Luke 6:12–19",
+         "Ask, Seek, Knock: Matthew 7:7–11",
+         "The Persistent Widow: Luke 18:1–8",
+         "The Spirit Helps Us Pray: Romans 8:26–28",
+         "Praying for Open Doors: Colossians 4:2–4",
+         "Prayer and the Armor of God: Ephesians 6:10–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "hearing-god",
+      "title": "Hearing God",
+      "category": "sets-discipleship-and-community",
+      "description": "Explore how God speaks, how to recognize and discern his leading, and how to respond with faith and obedience.",
+      "content": [
+       "Try this practice together: [Listening Prayer](/viri/en/listening-prayer).",
+       {
+        "steps": [
+         "Learning to Listen: 1 Samuel 3:1–18",
+         "God Calls Moses: Exodus 3:1–15",
+         "God Meets Elijah: 1 Kings 19:1–18",
+         "Listening to Jesus: Luke 10:38–42",
+         "Recognizing the Shepherd’s Voice: John 10:1–18",
+         "The Spirit of Truth: John 14:15–26",
+         "Guided by the Spirit: Acts 8:26–40",
+         "Ananias and Saul: Acts 9:10–19",
+         "Listening Together: Acts 13:1–4",
+         "When Plans Change: Acts 16:6–15",
+         "Examining the Scriptures: Acts 17:10–12",
+         "Testing What We Hear: 1 Thessalonians 5:16–24",
+         "Hearing and Responding: James 1:19–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "the-one-another-life",
+      "title": "The One Another Life",
+      "content": [
+       "These passages help a Spiritual Family grow strong in the \"one another\" life of Jesus—love, unity, humility, forgiveness, service, encouragement, prayer, and hospitality. Use them with Discovery Bible Study to help people not only understand these commands, but practice them together in everyday life. Over time, these passages can help shape a community marked by joyful belonging, honest relationships, mutual care, reconciliation, shared responsibility, and sacrificial love.",
+       {
+        "heading": "Foundations of Love and Belonging"
+       },
+       {
+        "items": [
+         "Serving Love: John 13:1–17, 34–35",
+         "Loved by God: 1 John 4:7–21",
+         "Love and Hospitality: 1 Peter 4:7–11"
+        ]
+       },
+       {
+        "heading": "Unity, Humility, and Shared Life"
+       },
+       {
+        "items": [
+         "Walking in Unity: Ephesians 4:1–6",
+         "The Humility of Jesus: Philippians 2:1–11",
+         "Welcoming One Another: Romans 15:1–7",
+         "One Body: 1 Corinthians 12:12–27"
+        ]
+       },
+       {
+        "heading": "Truth, Forgiveness, and Peace"
+       },
+       {
+        "items": [
+         "Speaking Truth in Love: Ephesians 4:25–32",
+         "Submitting to One Another: Ephesians 5:15–21",
+         "Genuine Love: Romans 12:9–18",
+         "Blessing in Hard Relationships: 1 Peter 3:8–12"
+        ]
+       },
+       {
+        "heading": "Serving, Restoring, and Carrying One Another"
+       },
+       {
+        "items": [
+         "Serving One Another: Galatians 5:13–26",
+         "Bearing One Another's Burdens: Galatians 6:1–10",
+         "Bearing With One Another: Colossians 3:12–17"
+        ]
+       },
+       {
+        "heading": "Encouragement, Perseverance, and Prayer"
+       },
+       {
+        "items": [
+         "Stirring Up Love: Hebrews 10:19–25",
+         "Encouraging One Another: 1 Thessalonians 5:11–24",
+         "Confession and Prayer: James 5:7–20"
+        ]
+       }
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Explore how followers of Jesus can love, encourage, forgive, serve, and care for one another in everyday relationships."
+     },
+     {
+      "id": "acts-2-scripture-set",
+      "title": "Acts 2 Church-Family Life",
+      "source_tool": "kako-postati-mikrocerkev",
+      "category": "sets-discipleship-and-community",
+      "description": "Discover and practice the shared rhythms of a Spiritual Family, including worship, prayer, Scripture, generosity, communion, and mission."
+     },
+     {
+      "id": "disciple-making-lifestyle",
+      "title": "Disciple-Making Lifestyle",
+      "content": [
+       "This Scripture set helps people learn and practice the disciple-making lifestyle. It can introduce the pathway to those who have not completed MyFriends, including new followers of Jesus emerging from the harvest, or help those who have completed it revisit and pass it on. Use each passage with Discovery Bible Study and, when helpful, introduce or practice the related MyFriends tools. The goal is not to repeat the training, but to help people live and pass on the five movements from Abide to Harvest as part of everyday life together.",
+       {
+        "heading": "Abide in the Father"
+       },
+       {
+        "items": [
+         "Love: John 15:1–11",
+         "Pray: Luke 11:1–13",
+         "Care: Matthew 25:31–40"
+        ]
+       },
+       {
+        "heading": "Sow Seeds of the Kingdom"
+       },
+       {
+        "items": [
+         "Sowing Seeds: Matthew 13:1–9, 18–23",
+         "Share: Mark 5:1–20",
+         "Experience: Luke 17:11–19",
+         "Connect: Acts 14:8–18",
+         "Release: John 4:1–30, 39–42"
+        ]
+       },
+       {
+        "heading": "Take Root in the Word"
+       },
+       {
+        "items": [
+         "Gather: John 1:38–42",
+         "Discover: Luke 14:25–33",
+         "Celebrate: Luke 19:1–10",
+         "Commit: Acts 2:42–47"
+        ]
+       },
+       {
+        "heading": "Grow into a Spiritual Family"
+       },
+       {
+        "items": [
+         "Nurturing New Life: Mark 4:26–29",
+         "Parenting Toward Maturity: 1 Thessalonians 2:7–12",
+         "Spiritual Warfare: Ephesians 6:10–20"
+        ]
+       },
+       {
+        "heading": "Multiply the Harvest"
+       },
+       {
+        "items": [
+         "Multiplication: 2 Timothy 2:1–7",
+         "Wise Builders: 1 Corinthians 3:5–15",
+         "Fivefold Ministry: Ephesians 4:11–16"
+        ]
+       }
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Learn and practice the five movements of disciple-making, from abiding in Jesus to helping others make disciples in their own relationships."
+     },
+     {
+      "id": "people-of-peace",
+      "title": "People of Peace",
+      "category": "sets-discipleship-and-community",
+      "description": "Discover how God prepares people to welcome the good news and share it with their families, friends, and communities.",
+      "content": [
+       "Explore your own relationships with the [Oikos Map](/viri/en/oikos-map).",
+       {
+        "steps": [
+         "Andrew Brings His Brother: John 1:35–42",
+         "Philip Invites Nathanael: John 1:43–51",
+         "Jesus Sends the Seventy-Two: Luke 10:1–12",
+         "Jesus Visits Zacchaeus: Luke 19:1–10",
+         "A Woman Shares With Her Town: John 4:4–30, 39–42",
+         "A Man Returns to His People: Mark 5:1–20",
+         "Levi Gathers His Friends: Luke 5:27–32",
+         "Philip Meets an Ethiopian Official: Acts 8:26–40",
+         "Cornelius Gathers His Household: Acts 10:1–33",
+         "Peter Shares the Good News: Acts 10:34–48",
+         "Lydia Opens Her Home: Acts 16:11–15, 40",
+         "A Jailer and His Household: Acts 16:22–34",
+         "The Good News Spreads in Antioch: Acts 11:19–26",
+         "The Good News Spreads Throughout Asia: Acts 19:1–10"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "book-of-acts",
+      "title": "The Book of Acts",
+      "category": "sets-discipleship-and-community",
+      "description": "Follow the first disciples and discover how the Holy Spirit led them to share Jesus, form communities, and bring the good news to new places.",
+      "content": [
+       "This set walks through the Book of Acts in 52 sessions, following the spread of the good news from Jerusalem to Rome. Discover how the Holy Spirit guided ordinary people to share Jesus, make disciples, form new communities, develop leaders, and cross cultural and geographical boundaries. Use the passages in order with Discovery Bible Study. As you read, consider how the Spirit may be inviting you and your Spiritual Family to participate in Jesus’ mission today.",
+       {
+        "steps": [
+         "Waiting for the Promised Spirit: Acts 1:1–11",
+         "Choosing Matthias: Acts 1:12–26",
+         "The Holy Spirit Comes: Acts 2:1–13",
+         "Peter Addresses the Crowd: Acts 2:14–41",
+         "Life Together: Acts 2:42–47",
+         "Healing at the Temple: Acts 3:1–26",
+         "Peter and John Before the Council: Acts 4:1–22",
+         "Praying for Courage: Acts 4:23–31",
+         "Sharing With One Another: Acts 4:32–5:11",
+         "The Apostles Face Opposition: Acts 5:12–42",
+         "Seven Are Chosen to Serve: Acts 6:1–15",
+         "Stephen Tells Israel’s Story: Acts 7:1–29",
+         "Stephen’s Final Witness: Acts 7:30–8:3",
+         "The Good News Reaches Samaria: Acts 8:4–25",
+         "Philip and the Ethiopian Official: Acts 8:26–40",
+         "Saul Encounters Jesus: Acts 9:1–19",
+         "Saul Begins to Preach: Acts 9:20–31",
+         "Peter Visits Lydda and Joppa: Acts 9:32–43",
+         "Cornelius and Peter: Acts 10:1–33",
+         "The Holy Spirit Comes to the Gentiles: Acts 10:34–48",
+         "Peter Explains What Happened: Acts 11:1–18",
+         "A New Community in Antioch: Acts 11:19–30",
+         "Peter Is Rescued From Prison: Acts 12:1–25",
+         "Barnabas and Saul Are Sent: Acts 13:1–12",
+         "Paul Speaks in Pisidian Antioch: Acts 13:13–43",
+         "The Message Spreads: Acts 13:44–14:7",
+         "The Crowd in Lystra: Acts 14:8–20",
+         "Strengthening the New Disciples: Acts 14:21–28",
+         "A Difficult Question: Acts 15:1–21",
+         "A Letter to the Churches: Acts 15:22–35",
+         "New Teams and New Directions: Acts 15:36–16:10",
+         "Lydia Opens Her Home: Acts 16:11–15",
+         "Paul and Silas in Prison: Acts 16:16–40",
+         "Thessalonica and Berea: Acts 17:1–15",
+         "Paul in Athens: Acts 17:16–34",
+         "A New Community in Corinth: Acts 18:1–17",
+         "Priscilla, Aquila, and Apollos: Acts 18:18–28",
+         "The Good News Spreads in Ephesus: Acts 19:1–20",
+         "A Riot in Ephesus: Acts 19:21–41",
+         "Gathering in Troas: Acts 20:1–12",
+         "Paul’s Farewell to the Elders: Acts 20:13–38",
+         "The Journey to Jerusalem: Acts 21:1–26",
+         "Paul Is Arrested: Acts 21:27–40",
+         "Paul Tells His Story: Acts 22:1–29",
+         "Paul Before the Council: Acts 22:30–23:11",
+         "A Plot Against Paul: Acts 23:12–35",
+         "Paul Before Felix: Acts 24:1–27",
+         "Paul Appeals to Caesar: Acts 25:1–27",
+         "Paul Before Agrippa: Acts 26:1–32",
+         "A Storm at Sea: Acts 27:1–26",
+         "Shipwreck and Rescue: Acts 27:27–28:10",
+         "The Good News Reaches Rome: Acts 28:11–31"
+        ]
+       }
+      ]
      },
      {
       "id": "marriage-and-parenting",
@@ -1883,6 +2276,131 @@
       ],
       "category": "sets-marriage",
       "description": "Explore what following Jesus looks like at home, in marriage, and in raising children."
+     },
+     {
+      "id": "life-principles",
+      "title": "Life Principles",
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Start with a topic that matters to you, such as worry, forgiveness, relationships, or priorities, and explore what Jesus teaches about it."
+     },
+     {
+      "id": "stories-of-hope",
+      "title": "10 Stories of Hope",
+      "category": "sets-exploring-jesus",
+      "description": "Meet people who encountered Jesus in moments of need, shame, suffering, or uncertainty and discover how he responded to them.",
+      "content": [
+       {
+        "steps": [
+         "At Levi’s Table: Mark 2:1–17",
+         "Nicodemus Comes at Night: John 3:1–17",
+         "A Life Set Free: Mark 5:1–20",
+         "A Woman Anoints Jesus: Luke 7:36–50",
+         "The Lost Son Comes Home: Luke 15:11–32",
+         "Ten Men Are Healed: Luke 17:11–19",
+         "The Pharisee and the Tax Collector: Luke 18:9–14",
+         "Jesus Visits Zacchaeus: Luke 19:1–10",
+         "Jesus at the Well: John 4:1–42",
+         "The Four Soils: Mark 4:1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "what-is-god-like",
+      "title": "What Is God Like?",
+      "category": "sets-exploring-jesus",
+      "description": "Explore what God is like through stories of how he sees, speaks to, cares for, and responds to people.",
+      "content": [
+       {
+        "steps": [
+         "The God Who Sees: Genesis 16:1–16",
+         "God Hears His People: Exodus 3:1–15",
+         "God Reveals His Character: Exodus 34:1–9",
+         "The Lord Is My Shepherd: Psalm 23:1–6",
+         "Known by God: Psalm 139:1–18",
+         "God and the People of Nineveh: Jonah 3:1–4:11",
+         "A Father and His Two Sons: Luke 15:11–32",
+         "Jesus and a Man With Leprosy: Mark 1:40–45",
+         "Jesus Weeps With His Friends: John 11:17–44",
+         "Knowing the Father Through Jesus: John 14:1–11",
+         "God’s Love for Us: Romans 5:1–11",
+         "God Makes His Home With People: Revelation 21:1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "seven-signs-of-john",
+      "title": "Seven Signs of John",
+      "category": "sets-exploring-jesus",
+      "description": "Explore seven remarkable things Jesus did and discover what they reveal about who he is and why people believe in him.",
+      "content": [
+       {
+        "heading": "The Seven Signs"
+       },
+       {
+        "steps": [
+         "Water Into Wine: John 2:1–11",
+         "An Official’s Son: John 4:46–54",
+         "Healing at the Pool: John 5:1–15",
+         "Feeding Five Thousand: John 6:1–15",
+         "Walking on Water: John 6:16–21",
+         "A Man Born Blind: John 9:1–41",
+         "Raising Lazarus: John 11:1–45"
+        ]
+       },
+       {
+        "heading": "A Personal Response"
+       },
+       {
+        "items": [
+         "Thomas and the Risen Jesus: John 20:19–31"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "faith-and-tradition",
+      "title": "Faith and Tradition",
+      "category": "sets-exploring-jesus",
+      "description": "Explore the relationship between religious traditions, outward practices, and a personal faith that shapes everyday life.",
+      "content": [
+       {
+        "steps": [
+         "What God Sees: 1 Samuel 16:1–13",
+         "What Does the Lord Require?: Micah 6:6–8",
+         "Tradition and the Heart: Mark 7:1–23",
+         "Practicing Faith in Secret: Matthew 6:1–18",
+         "Two People Praying: Luke 18:9–14",
+         "A Religious Leader Visits Jesus: John 3:1–21",
+         "The Greatest Commandment: Mark 12:28–34",
+         "What Matters Most?: Matthew 23:23–28",
+         "Hearing and Doing: Matthew 7:21–29",
+         "Faith Expressed Through Actions: James 2:14–26"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "beginning-with-jesus",
+      "title": "Beginning with Jesus",
+      "source_tool": "cas-z-bogom",
+      "category": "sets-exploring-jesus",
+      "description": "Begin a daily rhythm of spending time with God through short passages about Jesus, his love, and his invitation to follow him."
+     },
+     {
+      "id": "genesis-to-jesus",
+      "title": "Genesis to Jesus",
+      "passages_from": "odkrivanje-svetega-pisma",
+      "content": [
+       "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Discover the bigger story of the Bible, from creation and humanity’s brokenness to Jesus’ death, resurrection, and invitation to faith."
      },
      {
       "id": "sermon-on-the-mount",
@@ -1915,7 +2433,7 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "Walk through Matthew 5–7 and explore Jesus’ teaching about relationships, prayer, trust, and everyday choices."
+      "description": "Walk through Matthew 5–7 and explore Jesus’ teaching about the kind of people we become and how we live in God’s Kingdom."
      },
      {
       "id": "gospel-of-mark",
@@ -1980,113 +2498,7 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "Read through Mark’s Gospel and discover who Jesus is through his actions, teaching, death, and resurrection."
-     },
-     {
-      "id": "beginning-with-jesus",
-      "title": "Beginning with Jesus",
-      "source_tool": "cas-z-bogom",
-      "category": "sets-exploring-jesus",
-      "description": "Begin a rhythm of spending time with God while getting to know Jesus and learning to follow him."
-     },
-     {
-      "id": "acts-2-scripture-set",
-      "title": "Acts 2 Church-Family Life",
-      "source_tool": "kako-postati-mikrocerkev",
-      "category": "sets-discipleship-and-community",
-      "description": "Explore the rhythms of the early church and find practices to try together as a spiritual family."
-     },
-     {
-      "id": "life-principles",
-      "title": "Life Principles",
-      "passages_from": "odkrivanje-svetega-pisma",
-      "content": [
-       "Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order."
-      ],
-      "category": "sets-exploring-jesus",
-      "description": "Get a taste of the values of God’s Kingdom through passages you can read in any order."
-     },
-     {
-      "id": "genesis-to-jesus",
-      "title": "Genesis to Jesus",
-      "passages_from": "odkrivanje-svetega-pisma",
-      "content": [
-       "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
-      ],
-      "category": "sets-exploring-jesus",
-      "description": "Trace the Bible’s story from creation to Jesus and explore how to respond to him in repentance and faith."
-     },
-     {
-      "id": "being-a-disciple-of-jesus",
-      "title": "Being a Disciple of Jesus",
-      "category": "sets-discipleship-and-community",
-      "description": "Explore what it means to hear Jesus, follow him, and help others do the same.",
-      "content": [
-       {
-        "steps": [
-         "Building on Jesus’ Words: Matthew 7:24–29",
-         "Love and Obedience: John 14:15–21",
-         "Made Right Through Faith: Romans 3:21–28",
-         "Loving God and Neighbor: Matthew 22:34–40",
-         "Taking Up Your Cross: Luke 9:21–27",
-         "Sent by Jesus: Matthew 10:1–16",
-         "Witnesses in the Spirit’s Power: Acts 1:6–11",
-         "Life in the Early Church: Acts 2:42–47",
-         "Counting the Cost: Luke 14:25–35",
-         "Making Disciples: Matthew 28:16–20",
-         "Passing On What We Learn: 2 Timothy 2:1–10",
-         "Walking by the Spirit: Galatians 5:16–26",
-         "Abiding in Jesus: John 15:1–8",
-         "Trusting the Father: Matthew 6:25–34"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "prayer",
-      "title": "Prayer",
-      "category": "sets-discipleship-and-community",
-      "description": "Learn to pray with Jesus and the early church through stories and teachings about persistence, trust, and praying together.",
-      "content": [
-       {
-        "steps": [
-         "Jesus Teaches Us to Pray: Matthew 6:5–13",
-         "Praying for One Another: James 5:13–18",
-         "Turning to God: 2 Chronicles 7:14",
-         "Faith and Forgiveness in Prayer: Mark 11:12–25",
-         "Waiting and Praying Together: Acts 1:12–14",
-         "Praying for Courage: Acts 4:23–31",
-         "Making Time to Pray: Luke 6:12–19",
-         "Ask, Seek, Knock: Matthew 7:7–11",
-         "The Persistent Widow: Luke 18:1–8",
-         "The Spirit Helps Us Pray: Romans 8:26–28",
-         "Praying for Open Doors: Colossians 4:2–4",
-         "Prayer and the Armor of God: Ephesians 6:10–20"
-        ]
-       }
-      ]
-     },
-     {
-      "id": "stories-of-hope",
-      "title": "10 Stories of Hope",
-      "category": "sets-exploring-jesus",
-      "description": "Meet Jesus through ten stories of welcome, healing, forgiveness, and new beginnings.",
-      "content": [
-       {
-        "steps": [
-         "At Levi’s Table: Mark 2:1–17",
-         "Nicodemus Comes at Night: John 3:1–17",
-         "A Life Set Free: Mark 5:1–20",
-         "A Woman Anoints Jesus: Luke 7:36–50",
-         "The Lost Son Comes Home: Luke 15:11–32",
-         "Ten Men Are Healed: Luke 17:11–19",
-         "The Pharisee and the Tax Collector: Luke 18:9–14",
-         "Jesus Visits Zacchaeus: Luke 19:1–10",
-         "Jesus at the Well: John 4:1–42",
-         "The Four Soils: Mark 4:1–20"
-        ]
-       }
-      ]
+      "description": "Read the whole Gospel of Mark in 52 sessions and discover who Jesus is, what he did, and what it means to follow him."
      },
      {
       "id": "masculinity",
@@ -2146,7 +2558,7 @@
       "id": "under-pressure",
       "title": "Life Under Pressure",
       "category": "sets-men",
-      "description": "Reflect on faith when work, family, and other demands begin to feel overwhelming.",
+      "description": "Explore how men can respond when responsibilities at work, at home, and in their relationships become overwhelming.",
       "content": [
        {
         "steps": [
@@ -2758,7 +3170,7 @@
       "id": "stress-at-work",
       "title": "Stress at Work",
       "category": "sets-marketplace",
-      "description": "Look at how people in Scripture face pressure, unfair treatment, and the need for rest.",
+      "description": "Explore how people in Scripture respond to workplace pressure, difficult demands, unfair treatment, and the need for rest.",
       "content": [
        {
         "steps": [
@@ -2863,6 +3275,30 @@
       ]
      },
      {
+      "id": "fear-and-anxiety",
+      "title": "Fear and Anxiety",
+      "category": "sets-special-needs",
+      "description": "Explore how people in the Bible face fear, worry, and uncertainty, and discover what it can mean to trust God in the middle of them.",
+      "content": [
+       {
+        "steps": [
+         "Trapped at the Sea: Exodus 14:10–31",
+         "Facing Goliath: 1 Samuel 17:32–50",
+         "When I Am Afraid: Psalm 56:1–13",
+         "Walking Through the Darkest Valley: Psalm 23:1–6",
+         "A Refuge in Times of Trouble: Psalm 46:1–11",
+         "Worrying About Tomorrow: Matthew 6:25–34",
+         "Jesus Calms the Storm: Mark 4:35–41",
+         "Peter Steps Out of the Boat: Matthew 14:22–33",
+         "Behind Locked Doors: John 20:19–29",
+         "Bringing Our Worries to God: Philippians 4:4–9",
+         "Casting Our Cares on God: 1 Peter 5:6–11",
+         "Nothing Can Separate Us: Romans 8:31–39"
+        ]
+       }
+      ]
+     },
+     {
       "id": "financial-stress",
       "title": "Financial Stress",
       "category": "sets-special-needs",
@@ -2884,7 +3320,7 @@
       "id": "living-with-pain",
       "title": "Living With Pain",
       "category": "sets-special-needs",
-      "description": "Bring experiences of pain and isolation into conversation with stories of compassion, friendship, and persistent prayer.",
+      "description": "Explore where God is in experiences of suffering, unanswered questions, physical pain, and isolation.",
       "content": [
        {
         "steps": [
@@ -3010,7 +3446,7 @@
       "id": "grief-and-loss",
       "title": "Grief and Loss",
       "category": "sets-recovery",
-      "description": "Read stories of loss and reflect on the different emotions grief can bring and the hope we can hold onto.",
+      "description": "Explore the sorrow, anger, questions, and hope that can accompany the loss of someone you love.",
       "content": [
        {
         "steps": [
