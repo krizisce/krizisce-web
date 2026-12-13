@@ -7,7 +7,17 @@
 .hymnal-browse:hover .pm{color:var(--orange)}
 .hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}
 .hymnal-search{padding:0 20px 14px}
-.hymnal-search input{width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:inherit}
+.hymnal-search-field{display:flex;gap:8px}
+.hymnal-search input{flex:1;min-width:0;width:100%;min-height:44px;padding:8px 14px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:inherit}
+.hymnal-search input::-webkit-search-cancel-button{appearance:none}
+.hymnal-search-clear{padding:0 12px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:600 16px/1.3 var(--sans);cursor:pointer}
+.hymnal-search-clear:hover{background:var(--navy);color:var(--ivory)}
+.hymnal-library.is-searching .hymnal-navigation{
+  position:sticky;inset-block-start:calc(var(--hdr) + env(safe-area-inset-top,0px));z-index:10;
+  padding-block:4px 8px;background:var(--ivory)
+}
+.hymnal-library.is-searching .hymnal-search{padding-block:10px}
+.hymnal-library.is-searching .hymnal-divider{display:none}
 .hymnal-search p:not(:empty){margin-top:8px;color:var(--ink-soft)}
 .hymnal-index ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
 .hymnal-index ul:not([hidden]){display:grid}
@@ -35,7 +45,8 @@
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
-  .hymnal-index,.hymnal-divider,.hymnal-recording{display:none}
+  .hymnal-navigation,.hymnal-divider,.hymnal-recording{display:none}
+  .hymnal-song[hidden]{display:block}
   .hymnal-song h2{break-after:avoid}
   .hymnal-stanza{break-inside:avoid}
 }
