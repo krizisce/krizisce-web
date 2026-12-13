@@ -1,9 +1,9 @@
 .scripture-directory{
-  max-width:58rem;padding:clamp(12px,2.4vw,24px);border:1px solid var(--rule);
+  max-width:58rem;margin-block-end:clamp(16px,2.4vw,24px);padding:clamp(12px,2.4vw,24px);border:1px solid var(--rule);
   border-radius:var(--r);background:var(--paper)
 }
 .scripture-directory :is(.scripture-search label,h2){display:block;font:700 clamp(17px,2vw,21px)/1.25 var(--display);color:var(--navy)}
-.scripture-search{margin-bottom:20px}
+.scripture-category-nav:not([hidden]) + .scripture-search{margin-top:20px}
 .scripture-search label{margin-bottom:8px}
 .scripture-search-field{display:flex;gap:8px;align-items:stretch}
 .scripture-search-field input{
@@ -17,7 +17,6 @@
 }
 .scripture-search-clear:hover{background:var(--navy);color:var(--ivory)}
 .scripture-search-status:not(:empty){margin-top:8px;color:var(--ink-soft)}
-.scripture-directory:has(.scripture-category-nav[hidden]) .scripture-search{margin-bottom:0}
 .scripture-category-nav h2{margin:0 0 12px}
 .scripture-category-nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .scripture-category-nav a{

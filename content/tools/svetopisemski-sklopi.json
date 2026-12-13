@@ -1546,7 +1546,6 @@
     ],
     "scripture_cards": true,
     "banded": true,
-    "nav_divider": true,
     "categories": [
      {
       "id": "sets-exploring-jesus",
@@ -3142,7 +3141,6 @@
     ],
     "scripture_cards": true,
     "banded": true,
-    "nav_divider": true,
     "categories": [
      {
       "id": "sets-exploring-jesus",

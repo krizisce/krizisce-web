@@ -4,7 +4,6 @@
   const clear = search.querySelector('.scripture-search-clear');
   const status = search.querySelector('[role="status"]');
   const navigation = document.querySelector('.scripture-category-nav');
-  const divider = document.querySelector('.handbook-nav-divider');
 
   function normalize(value) {
     return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
@@ -38,7 +37,6 @@
       count += visible;
     }
     navigation.hidden = Boolean(query);
-    if (divider) divider.hidden = Boolean(query);
     clear.hidden = input.value.length === 0;
     status.textContent = query ? (count ? status.dataset.count.replace('{count}', count) : status.dataset.empty) : '';
   }

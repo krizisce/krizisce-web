@@ -799,15 +799,15 @@ def scripture_directory(categories, label, lang):
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
                     f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
     return ('<div class="wrap"><div class="scripture-directory">'
+            '<nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
+            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav>'
             '<div class="scripture-search" role="search" hidden>'
             f'<label for="scripture-search">{esc(search_label)}</label>'
             '<div class="scripture-search-field">'
             f'<input id="scripture-search" type="search" placeholder="{esc(placeholder)}" autocomplete="off">'
             f'<button type="button" class="scripture-search-clear" hidden>{esc(clear)}</button></div>'
             f'<p class="scripture-search-status" role="status" data-count="{esc(result_count)}" '
-            f'data-empty="{esc(no_results)}"></p></div>'
-            '<nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
-            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav></div></div>')
+            f'data-empty="{esc(no_results)}"></p></div></div></div>')
 
 
 def b_handbook(b, k, lang):
