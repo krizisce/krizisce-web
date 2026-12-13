@@ -317,11 +317,27 @@ footer a{text-underline-offset:3px}
   .scripture-cards .group :is(ul>li,.scripture-row){display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
   .scripture-cards .group li span{text-align:start}
 }
-.scripture-category-nav{
+.scripture-directory{
   max-width:58rem;padding:clamp(12px,2.4vw,24px);border:1px solid var(--rule);
   border-radius:var(--r);background:var(--paper)
 }
-.scripture-category-nav h2{margin:0 0 12px;font:700 clamp(17px,2vw,21px)/1.25 var(--display);color:var(--navy)}
+.scripture-directory :is(.scripture-search label,h2){display:block;font:700 clamp(17px,2vw,21px)/1.25 var(--display);color:var(--navy)}
+.scripture-search{margin-bottom:20px}
+.scripture-search label{margin-bottom:8px}
+.scripture-search-field{display:flex;gap:8px;align-items:stretch}
+.scripture-search-field input{
+  flex:1;min-width:0;min-height:48px;padding:10px 12px;border:1px solid var(--mid);border-radius:8px;
+  background:var(--ivory);color:var(--navy);font:500 16px/1.3 var(--sans)
+}
+.scripture-search-field input::-webkit-search-cancel-button{appearance:none}
+.scripture-search-clear{
+  padding:0 12px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);
+  color:var(--blue);font:650 16px/1.3 var(--sans);cursor:pointer
+}
+.scripture-search-clear:hover{background:var(--navy);color:var(--ivory)}
+.scripture-search-status:not(:empty){margin-top:8px;color:var(--ink-soft)}
+.scripture-directory:has(.scripture-category-nav[hidden]) .scripture-search{margin-bottom:0}
+.scripture-category-nav h2{margin:0 0 12px}
 .scripture-category-nav ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
 .scripture-category-nav a{
   display:flex;align-items:center;justify-content:space-between;gap:8px;height:100%;min-height:54px;
@@ -336,9 +352,8 @@ footer a{text-underline-offset:3px}
 @media(max-width:360px){.scripture-category-nav ul{grid-template-columns:1fr}}
 .scripture-category.handbook-band{padding-block:clamp(24px,4vw,48px)}
 .scripture-category .handbook-copy{max-width:48rem}
-.scripture-category h2{scroll-margin-block-start:12px}
+.scripture-category h2{scroll-margin-block-start:12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
 .scripture-category .scripture-set{margin:0;border-bottom:1px solid var(--rule);scroll-margin-block-start:12px}
-.scripture-category h2+.scripture-set{margin-top:14px;border-top:1px solid var(--rule)}
 .scripture-set summary{display:block;cursor:pointer;list-style:none;padding-block:14px;border-radius:4px;scroll-margin-block-start:12px}
 .scripture-set summary::-webkit-details-marker{display:none}
 .scripture-set summary h3{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:4px 12px;color:var(--navy);font:600 clamp(17px,2.1vw,21px)/1.3 var(--sans)}
@@ -352,7 +367,8 @@ footer a{text-underline-offset:3px}
 .scripture-set-passages .group h4{display:flex;align-items:center;gap:8px;font-size:19px;letter-spacing:-.02em;margin:0 0 6px}
 .scripture-set-passages .group h4 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 @media print{
-  .scripture-category-nav{display:none}
+  .scripture-directory{display:none}
+  .scripture-category[hidden],.scripture-set[hidden]{display:block}
   .scripture-category.handbook-band{padding-block:0}
   .scripture-category h2,.scripture-set summary,.scripture-set-passages .group h4{break-after:avoid}
   .scripture-set summary h3{display:block}
@@ -411,7 +427,7 @@ footer a{text-underline-offset:3px}
   </section>
 
   <div class="wrap handbook-nav-intro"><p data-key="b1-nav-intro">Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri Odkrivanju Svetega pisma lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timoteju 3,16–17). Spodaj izberite sklop glede na to, kaj želite odkrivati sami ali s svojo skupino.</p></div>
-<div class="wrap"><nav class="scripture-category-nav" aria-labelledby="scripture-category-heading"><h2 id="scripture-category-heading">Izberite kategorijo</h2><ul role="list"><li><a href="#sets-exploring-jesus">Spoznavanje Jezusa<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-discipleship-and-community">Učeništvo in skupnost<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-men">Moški<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-women">Ženske<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-singles">Samski<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-marriage">Zakon<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-parenting">Starševstvo<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-youth">Mladi<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-marketplace">Delovno okolje<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-special-needs">Življenjske okoliščine<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-recovery">Okrevanje<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li></ul></nav></div>
+<div class="wrap"><div class="scripture-directory"><div class="scripture-search" role="search" hidden><label for="scripture-search">Iščite po sklopih</label><div class="scripture-search-field"><input id="scripture-search" type="search" placeholder="Naslov, tema ali odlomek" autocomplete="off"><button type="button" class="scripture-search-clear" hidden>Počisti</button></div><p class="scripture-search-status" role="status" data-count="Zadetki ({count})" data-empty="Noben sklop ne ustreza iskanju."></p></div><nav class="scripture-category-nav" aria-labelledby="scripture-category-heading"><h2 id="scripture-category-heading">Izberite kategorijo</h2><ul role="list"><li><a href="#sets-exploring-jesus">Spoznavanje Jezusa<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-discipleship-and-community">Učeništvo in skupnost<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-men">Moški<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-women">Ženske<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-singles">Samski<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-marriage">Zakon<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-parenting">Starševstvo<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-youth">Mladi<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-marketplace">Delovno okolje<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-special-needs">Življenjske okoliščine<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li><li><a href="#sets-recovery">Okrevanje<span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></span></a></li></ul></nav></div></div>
 <div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>
 <section class="handbook-section handbook-band scripture-category" aria-labelledby="sets-exploring-jesus"><div class="wrap"><div class="handbook-copy"><h2 id="sets-exploring-jesus" tabindex="-1">Spoznavanje Jezusa</h2>
 <details class="scripture-set" id="sermon-on-the-mount-section">

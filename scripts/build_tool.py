@@ -788,11 +788,26 @@ def scripture_set_disclosure(group, key, lang):
             f'<div class="scripture-set-passages">{body}</div></details>')
 
 
-def scripture_category_nav(categories, label):
+def scripture_directory(categories, label, lang):
+    search_label, placeholder, clear, result_count, no_results = (
+        ("Iščite po sklopih", "Naslov, tema ali odlomek", "Počisti",
+         "Zadetki ({count})", "Noben sklop ne ustreza iskanju.")
+        if lang == "sl" else
+        ("Search Scripture sets", "Title, topic, or Bible reference", "Clear",
+         "Matching sets ({count})", "No Scripture sets match your search.")
+    )
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
                     f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
-    return ('<div class="wrap"><nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
-            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav></div>')
+    return ('<div class="wrap"><div class="scripture-directory">'
+            '<div class="scripture-search" role="search" hidden>'
+            f'<label for="scripture-search">{esc(search_label)}</label>'
+            '<div class="scripture-search-field">'
+            f'<input id="scripture-search" type="search" placeholder="{esc(placeholder)}" autocomplete="off">'
+            f'<button type="button" class="scripture-search-clear" hidden>{esc(clear)}</button></div>'
+            f'<p class="scripture-search-status" role="status" data-count="{esc(result_count)}" '
+            f'data-empty="{esc(no_results)}"></p></div>'
+            '<nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
+            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav></div></div>')
 
 
 def b_handbook(b, k, lang):
@@ -802,7 +817,7 @@ def b_handbook(b, k, lang):
     if nav_label := b.get("nav_label"):
         if intro := b.get("nav_intro"):
             content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
-        nav = scripture_category_nav(categories, nav_label) if categories else overview_nav(groups, nav_label)
+        nav = scripture_directory(categories, nav_label, lang) if categories else overview_nav(groups, nav_label)
         content.append(nav)
         if b.get("nav_divider"):
             content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
