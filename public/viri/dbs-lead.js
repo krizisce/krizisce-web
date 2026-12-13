@@ -87,9 +87,10 @@
     const matches = active.flatMap(collection => collection.passages.flatMap((item, index) => {
       const text = normalize([collection.title, item.theme, item.topic, item.reference].join(' '));
       if (!searchLabel.hidden && !terms.every(term => text.includes(term))) return [];
-      return [{ item, position: index + 1, setTitle: collection.title }];
+      const allSetsCaption = collection.grouped ? `${collection.title} · ${item.theme}` : collection.title;
+      return [{ item, position: index + 1, subtitle: searchingAll ? allSetsCaption : item.theme }];
     }));
-    list.replaceChildren(...matches.map(({ item, position, setTitle }) => {
+    list.replaceChildren(...matches.map(({ item, position, subtitle }) => {
       const row = document.createElement('li');
       const button = document.createElement('button');
       const topic = document.createElement('span');
@@ -98,7 +99,6 @@
       topic.textContent = item.topic;
       ref.textContent = item.reference;
       button.append(topic);
-      const subtitle = searchingAll ? setTitle : item.theme;
       if (subtitle) {
         const caption = document.createElement('small');
         caption.textContent = subtitle;
