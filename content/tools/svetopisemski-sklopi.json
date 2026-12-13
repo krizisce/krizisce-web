@@ -1,6 +1,5 @@
 {
  "id": "svetopisemski-sklopi",
- "related_divider": true,
  "slug": {
   "sl": "svetopisemski-sklopi",
   "en": "scripture-sets"
@@ -8,14 +7,14 @@
  "sl": {
   "title_plain": "Svetopisemski sklopi",
   "title_html": "Svetopisemski sklopi",
-  "desc": "Izberite enega od sedmih svetopisemskih sklopov za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
-  "og_desc": "Izberite enega od sedmih svetopisemskih sklopov za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
+  "desc": "Izberite svetopisemski sklop za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
+  "og_desc": "Izberite svetopisemski sklop za osebni čas z Bogom, skupino odkrivanja ali duhovno družino.",
   "category": "Ukoreninimo se",
   "kicker": "Orodje · Ukoreninimo se",
   "blocks": [
    {
     "type": "handbook",
-    "nav_label": "Na tej strani",
+    "nav_label": "Izberite kategorijo",
     "nav_intro": "Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri Odkrivanju Svetega pisma lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timoteju 3,16–17). Spodaj izberite sklop glede na to, kaj želite odkrivati sami ali s svojo skupino.",
     "sections": [
      {
@@ -76,7 +75,9 @@
          "Pet služb: Efežanom 4,11–16"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "V skupini preizkusite pet gibanj delanja učencev, od »Prebivajmo« do »Žetev«."
      },
      {
       "id": "the-one-another-life",
@@ -135,7 +136,9 @@
          "Priznavanje grehov in molitev: Jakob 5,7–20"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kako se med seboj ljubiti, si služiti, odpuščati in se spodbujati."
      },
      {
       "id": "foundations-of-faith",
@@ -257,7 +260,9 @@
          "Vsak prispeva: 1 Korinčanom 14,26–33"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte temelje hoje za Jezusom, od novega življenja in molitve do skupnega življenja in deljenja vere."
      },
      {
       "id": "marriage-and-parenting",
@@ -280,7 +285,9 @@
          "Predajanje vere naslednji generaciji: Psalm 78,1–8"
         ]
        }
-      ]
+      ],
+      "category": "sets-marriage",
+      "description": "Odkrijte, kaj pomeni hoditi za Jezusom doma, v zakonu in pri vzgoji otrok."
      },
      {
       "id": "sermon-on-the-mount",
@@ -311,7 +318,9 @@
          "Gradnja na Jezusovih besedah: Matej 7,24–29"
         ]
        }
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Ob Mateju 5–7 odkrijte, kaj Jezus uči o odnosih, molitvi, zaupanju in vsakdanjih odločitvah."
      },
      {
       "id": "gospel-of-mark",
@@ -374,17 +383,23 @@
          "Jezus je vstal: Marko 16,1–8"
         ]
        }
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Preberite Evangelij po Marku in spoznajte Jezusa po njegovih dejanjih, učenju, smrti in vstajenju."
      },
      {
       "id": "beginning-with-jesus",
       "title": "Začnimo z Jezusom",
-      "source_tool": "cas-z-bogom"
+      "source_tool": "cas-z-bogom",
+      "category": "sets-exploring-jesus",
+      "description": "Vzpostavite reden ritem preživljanja časa z Bogom, spoznavajte Jezusa in se učite hoditi za njim."
      },
      {
       "id": "acts-2-scripture-set",
       "title": "Življenje cerkvene družine v Apostolskih delih 2",
-      "source_tool": "kako-postati-mikrocerkev"
+      "source_tool": "kako-postati-mikrocerkev",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte ritme prve cerkve in prakse, ki jih lahko kot duhovna družina preizkusite skupaj."
      },
      {
       "id": "life-principles",
@@ -392,7 +407,9 @@
       "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu."
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Spoznajte vrednote Božjega kraljestva ob odlomkih, ki jih lahko berete v poljubnem vrstnem redu."
      },
      {
       "id": "genesis-to-jesus",
@@ -400,26 +417,1199 @@
       "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Sledite svetopisemski zgodbi od stvarjenja do Jezusa in odkrijte, kako se mu odzvati s spreobrnjenjem in vero."
+     },
+     {
+      "id": "being-a-disciple-of-jesus",
+      "title": "Biti Jezusov učenec",
+      "category": "sets-discipleship-and-community",
+      "description": "Odkrijte, kaj pomeni poslušati Jezusa, hoditi za njim in pri tem pomagati drugim.",
+      "content": [
+       {
+        "steps": [
+         "Graditi na Jezusovih besedah: Matej 7,24–29",
+         "Ljubezen in poslušnost: Janez 14,15–21",
+         "Opravičeni po veri: Rimljanom 3,21–28",
+         "Ljubiti Boga in bližnjega: Matej 22,34–40",
+         "Vzeti svoj križ: Luka 9,21–27",
+         "Jezus nas pošilja: Matej 10,1–16",
+         "Priče v moči Svetega Duha: Apostolska dela 1,6–11",
+         "Življenje prve cerkve: Apostolska dela 2,42–47",
+         "Premisliti, koliko stane: Luka 14,25–35",
+         "Delati učence: Matej 28,16–20",
+         "Predajati naprej, kar se naučimo: 2 Timoteju 2,1–10",
+         "Živeti po Duhu: Galačanom 5,16–26",
+         "Prebivati v Jezusu: Janez 15,1–8",
+         "Zaupati Očetu: Matej 6,25–34"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "prayer",
+      "title": "Molitev",
+      "category": "sets-discipleship-and-community",
+      "description": "Učite se moliti z Jezusom in prvo cerkvijo ob odlomkih o vztrajnosti, zaupanju in skupni molitvi.",
+      "content": [
+       {
+        "steps": [
+         "Jezus nas uči moliti: Matej 6,5–13",
+         "Moliti drug za drugega: Jakob 5,13–18",
+         "Obrniti se k Bogu: 2 Kroniška 7,14",
+         "Vera in odpuščanje v molitvi: Marko 11,12–25",
+         "Skupaj čakati in moliti: Apostolska dela 1,12–14",
+         "Moliti za pogum: Apostolska dela 4,23–31",
+         "Vzeti si čas za molitev: Luka 6,12–19",
+         "Prosíte, iščite, trkajte: Matej 7,7–11",
+         "Vztrajna vdova: Luka 18,1–8",
+         "Duh nam pomaga moliti: Rimljanom 8,26–28",
+         "Moliti za odprta vrata: Kološanom 4,2–4",
+         "Molitev in Božja bojna oprema: Efežanom 6,10–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stories-of-hope",
+      "title": "10 zgodb upanja",
+      "category": "sets-exploring-jesus",
+      "description": "Spoznajte Jezusa skozi deset zgodb o sprejetosti, ozdravljenju, odpuščanju in novih začetkih.",
+      "content": [
+       {
+        "steps": [
+         "Pri Levijevi mizi: Marko 2,1–17",
+         "Nikodem pride ponoči: Janez 3,1–17",
+         "Osvobojeno življenje: Marko 5,1–20",
+         "Žena mazili Jezusa: Luka 7,36–50",
+         "Izgubljeni sin se vrne domov: Luka 15,11–32",
+         "Deset ozdravljenih mož: Luka 17,11–19",
+         "Farizej in cestninar: Luka 18,9–14",
+         "Jezus obišče Zaheja: Luka 19,1–10",
+         "Jezus pri vodnjaku: Janez 4,1–42",
+         "Štiri vrste zemlje: Marko 4,1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "masculinity",
+      "title": "Moškost",
+      "category": "sets-men",
+      "description": "Ob Jezusovem življenju odkrivajte, kako se v moškem lahko prepletajo moč, nežnost in pogum.",
+      "content": [
+       {
+        "steps": [
+         "Bog z nami: Matej 1,18–25",
+         "Jezus v domačem kraju: Luka 4,14–30",
+         "Krst in preizkušnja: Matej 3,13–4,11",
+         "Jezus očisti tempelj: Marko 11,12–19",
+         "Jezus joka s prijatelji: Janez 11,1–44",
+         "Jezus dá svoje življenje: Luka 23,44–49"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "accountability",
+      "title": "Odgovornost drug do drugega",
+      "category": "sets-men",
+      "description": "Odkrijte, kako nam prijatelji, ki jim zaupamo, pomagajo iskreno spregovoriti, sprejeti opomin in storiti, kar smo se odločili.",
+      "content": [
+       {
+        "steps": [
+         "Prijatelji, ki nas nosijo: Marko 2,1–12",
+         "Ko se razkrije nepoštenost: 2 Kralji 5,1–27",
+         "Stati drug ob drugem: 2 Samuel 23,8–23",
+         "Prisluhniti modremu nasvetu: 1 Kralji 12,1–24",
+         "Sprejeti opomin: 2 Samuel 12,1–14",
+         "Predati odgovornost: Numeri 27,12–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discipleship",
+      "title": "Učeništvo",
+      "category": "sets-men",
+      "description": "Ob zgodbah o pogumu, poslušnosti in veri doma odkrivajte, kako z vsem srcem hoditi za Jezusom.",
+      "content": [
+       {
+        "steps": [
+         "David pred Goljatom: 1 Samuel 17,12–50",
+         "Predanost z vsem srcem: Marko 10,17–31",
+         "Abrahamova preizkušnja: Geneza 22,1–19",
+         "Peter se uči gledati drugače: Apostolska dela 10,1–23",
+         "Poslani kot priče: Apostolska dela 1,1–11",
+         "Vera doma: Jozue 24,1–27"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "under-pressure",
+      "title": "Življenje pod pritiskom",
+      "category": "sets-men",
+      "description": "Razmislite o veri, ko se zahteve v službi, družini in drugod nakopičijo.",
+      "content": [
+       {
+        "steps": [
+         "Pogum pod pritiskom: Daniel 3,1–30",
+         "Preveč zahtev: Numeri 11,4–34",
+         "Pavel in Sila v ječi: Apostolska dela 16,16–40",
+         "Ko nam spodleti: Luka 22,54–62",
+         "Napetost doma: Luka 15,11–32",
+         "Stopiti naprej v veri: Matej 14,22–33"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "measuring-up",
+      "title": "Ko se ti zdi, da nisi dovolj dober",
+      "category": "sets-men",
+      "description": "Razmislite o odgovornosti, skrbeh in zadovoljstvu, ko se vam zdi, da se morate v službi nenehno dokazovati.",
+      "content": [
+       {
+        "steps": [
+         "Delavci v vinogradu: Matej 20,1–16",
+         "Uporabiti, kar nam je zaupano: Matej 25,14–30",
+         "Kaj lahko zaupamo Bogu?: Sodniki 7,1–25",
+         "Delati pod hudim pritiskom: Eksodus 5,1–21",
+         "Ko nas prevzame skrb: Eksodus 5,22–6,12",
+         "Biti zadovoljen: Geneza 13,1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-men-face",
+      "title": "S čim se srečujejo moški",
+      "category": "sets-men",
+      "description": "Odprite prostor za iskren pogovor o poželenju, dvomih, avtoriteti in odgovornosti.",
+      "content": [
+       {
+        "steps": [
+         "Iskreno se odpreti: Luka 18,9–14",
+         "David in Batšeba: 2 Samuel 11,1–27",
+         "Herod pod pritiskom: Marko 6,14–29",
+         "Vera in dvom: Marko 9,14–29",
+         "Savel vzame stvari v svoje roke: 1 Samuel 13,1–15",
+         "Elijeva odgovornost doma: 1 Samuel 2,12–26"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "real-beauty",
+      "title": "Resnična lepota",
+      "category": "sets-women",
+      "description": "Razmislite, kako nas vidi Bog, ko čutimo pritisk, da bi ustrezale merilom videza in pričakovanjem drugih.",
+      "content": [
+       {
+        "steps": [
+         "Jezus sprejme ženo, ki jo drugi obsojajo: Janez 7,53–8,11",
+         "Lea in Rahela: Geneza 29,31–30,24",
+         "Kraljica iz Sabe išče modrost: 1 Kralji 10,1–13",
+         "Ljubezen ob Jezusovih nogah: Luka 7,36–50",
+         "Žena pripravi prostor za Elizeja: 2 Kralji 4,8–37",
+         "Marijina hvalnica: Luka 1,39–56"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-life-disappoints",
+      "title": "Ko nas življenje razočara",
+      "category": "sets-women",
+      "description": "Spregovorite o razočaranjih v odnosih, družini in načrtih ter razmislite, kje najti upanje ob spremembah.",
+      "content": [
+       {
+        "steps": [
+         "Ko se ljubezen zaplete: Geneza 29,1–30",
+         "Ko se življenje nepričakovano obrne: Jona 1,1–17",
+         "Graditi na trdnih tleh: Matej 7,24–29",
+         "Pričakovanja v družini: Geneza 27,1–40",
+         "Ko se zaupanje poruši: Geneza 16,1–16",
+         "Srečati Jezusa v žalosti: Janez 20,1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "women-of-faith",
+      "title": "Ženske vere",
+      "category": "sets-women",
+      "description": "Spoznajte svetopisemske ženske, katerih modrost, pogum in zaupanje v Boga nam govorijo v vsakdanjem življenju.",
+      "content": [
+       {
+        "steps": [
+         "Iskati modrost: 1 Kralji 10,1–13",
+         "Uporabljati svoje darove: Apostolska dela 18,1–4.18–28",
+         "Narediti prostor za druge: 2 Kralji 4,8–37",
+         "Pogum in modrost: Estera 4,6–17; 7,1–10",
+         "Zaupati Bogu v neznanem: Ruta 1,1–22",
+         "Dati slavo Bogu: Luka 1,39–56"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "coping-with-change",
+      "title": "Kako se soočati s spremembami",
+      "category": "sets-women",
+      "description": "Ob zgodbah ljudi, ki se jim je življenje spremenilo, razmislite o spremembah v odnosih, doma, pri delu, v družini in veri.",
+      "content": [
+       {
+        "steps": [
+         "Spremembe v odnosih: Ruta 1,1–22",
+         "Selitev: Geneza 11,27–12,9",
+         "Sprememba pri delu: Luka 5,1–11",
+         "Ko otroci odraščajo: Luka 2,41–52",
+         "Pred novim življenjskim obdobjem: Geneza 18,1–15",
+         "Nov začetek z Bogom: Janez 4,7–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "giving-and-setting-limits",
+      "title": "Dajanje in postavljanje meja",
+      "category": "sets-women",
+      "description": "Razmislite, kako skrbeti za druge in si hkrati dovoliti počitek, sprejeti pomoč ter iskreno povedati, kaj potrebujete.",
+      "content": [
+       {
+        "steps": [
+         "Deliti žalost drugega: Janez 11,1–44",
+         "Izbrati, kar je pomembno: Luka 10,38–42",
+         "Sprejeti pomoč: Eksodus 18,1–27",
+         "Spregovoriti: Estera 4,6–17; 7,1–10",
+         "Voditi s pogumom: Sodniki 4,1–24",
+         "Biti v miru s seboj: Luka 2,41–52"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-women-face",
+      "title": "S čim se srečujejo ženske",
+      "category": "sets-women",
+      "description": "Odprite prostor za pogovor o delu, domu, skupnosti in izkušnjah, o katerih je mogoče spregovoriti, ko si zaupamo.",
+      "content": [
+       {
+        "steps": [
+         "Lidija pri delu: Apostolska dela 16,11–15",
+         "Postati eno: Geneza 2,4–25",
+         "Priskilin dar: Apostolska dela 18,1–4.18–28",
+         "Razdeliti si breme: Eksodus 18,1–27",
+         "Tamarina zgodba: 2 Samuel 13,1–22",
+         "Jezus opazi ženo v stiski: Marko 5,24–34"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "love-and-loneliness",
+      "title": "Ljubezen in osamljenost",
+      "category": "sets-singles",
+      "description": "Razmislite o osamljenosti in o tem, kako nam prijateljstvo, skupnost in služenje pomagajo graditi odnose.",
+      "content": [
+       {
+        "steps": [
+         "Elija se počuti samega: 1 Kralji 19,1–18",
+         "Dejanje ljubezni: Luka 7,36–50",
+         "Deliti življenje: Apostolska dela 2,42–47",
+         "Ustvarjeni za bližino: Geneza 2,4–25",
+         "Čas zase in čas z drugimi: Marko 1,29–39",
+         "Lidija odpre svoj dom: Apostolska dela 16,11–15"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "pressures-of-living-alone",
+      "title": "Izzivi samostojnega življenja",
+      "category": "sets-singles",
+      "description": "Razmislite, kako nam vera pomaga ob praktičnih in čustvenih izzivih samostojnega vsakdana.",
+      "content": [
+       {
+        "steps": [
+         "Zaslužiti za življenje: 2 Kralji 4,1–7",
+         "Odzvati se v krizi: Geneza 39,1–23",
+         "Živeti z zdravstvenimi težavami: Janez 5,1–15",
+         "Gospodariti s tem, kar imamo: Matej 25,14–30",
+         "Spoprijeti se z napetostmi v družini: Geneza 21,1–21",
+         "Najti spodbudo: Apostolska dela 18,5–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "wholeness-in-singleness",
+      "title": "Polno življenje v samskosti",
+      "category": "sets-singles",
+      "description": "Odkrijte, kaj pomeni kot samski živeti z Bogom, mu služiti in rasti v veri.",
+      "content": [
+       {
+        "steps": [
+         "Jezus sam v puščavi: Matej 3,13–4,11",
+         "Dar samskosti: 1 Korinčanom 7,25–35",
+         "Različni darovi in poklicanosti: 1 Korinčanom 7,36–40",
+         "Služiti kakor Jezus: Marko 10,35–45",
+         "Moliti za Božjo voljo: Marko 14,32–42",
+         "Učiti se zadovoljstva: Filipljanom 4,10–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-a-partner",
+      "title": "Iskanje partnerja",
+      "category": "sets-singles",
+      "description": "Razmislite o razločevanju, potrpežljivosti in značaju pri iskanju partnerja.",
+      "content": [
+       {
+        "steps": [
+         "Iskati partnerja: Geneza 24,1–29.50–67",
+         "Vaditi samoobvladovanje: Sodniki 14,1–20",
+         "Par, ki služi skupaj: Apostolska dela 18,1–4.18–28",
+         "Prositi za modrost: 1 Kralji 3,1–28",
+         "Soočiti se s strahovi: Sodniki 6,1–40",
+         "Učiti se čakati: Geneza 29,1–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sexuality",
+      "title": "Spolnost",
+      "category": "sets-singles",
+      "description": "Odprite prostor za iskren pogovor o poželenju, potrpežljivosti, odločitvah in odpuščanju.",
+      "content": [
+       {
+        "steps": [
+         "Poželenje in skušnjava: 2 Samuel 11,1–27",
+         "Prevzeti odgovornost: 2 Samuel 12,1–14",
+         "Samson in Dalila: Sodniki 16,1–22",
+         "Potrpežljivo čakati: Geneza 29,1–30",
+         "Sprejeti odpuščanje: Luka 7,36–50",
+         "Najti moč, ko se čutimo ujete: 2 Kralji 6,8–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-singles-face",
+      "title": "S čim se srečujejo samski",
+      "category": "sets-singles",
+      "description": "Razmislite o prijateljstvu, zaupanju in odločitvah o tem, kje živeti ter kako uporabiti svoj čas in darove.",
+      "content": [
+       {
+        "steps": [
+         "Izbirati prijatelje: 1 Samuel 20,1–42",
+         "Upati si zaupati: Matej 18,21–35",
+         "Kje si ustvariti dom: Numeri 9,15–10,36",
+         "Čemu posvetiti življenje: Luka 10,25–37",
+         "Uporabiti svoje darove: 1 Samuel 16,14–23",
+         "Zaupati prihodnost Bogu: Geneza 8,1–22"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "getting-along-at-home",
+      "title": "Kako se razumeti doma",
+      "category": "sets-marriage",
+      "description": "Poiščite preproste načine, kako v zakonu gojiti prijateljstvo, naklonjenost in medsebojno skrb.",
+      "content": [
+       {
+        "steps": [
+         "Izak in Rebeka: Geneza 24,1–29.50–67",
+         "Medsebojno spoštovanje: Ruta 2,1–23",
+         "Ljubezen, ki počaka: Geneza 29,1–30",
+         "Služiti drug drugemu: Janez 13,1–17",
+         "Skupna življenjska pot: Geneza 2,4–25",
+         "Veseliti se drug drugega: Visoka pesem 6,13–8,4"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "balancing-work-and-home",
+      "title": "Usklajevanje dela in doma",
+      "category": "sets-marriage",
+      "description": "Razmislite, kako ob zahtevah dela najti čas za zakon in družino.",
+      "content": [
+       {
+        "steps": [
+         "Delovati kot ekipa: Geneza 2,4–25",
+         "Vzeti si čas drug za drugega: Luka 10,38–42",
+         "Delo in njegove zahteve: Matej 20,1–16",
+         "Jezus si vzame čas zase: Marko 1,29–39",
+         "Služiti drug drugemu: Janez 13,1–17",
+         "Skupaj delati in služiti: Apostolska dela 18,1–4.18–28"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "communication-and-conflict",
+      "title": "Pogovor in nesoglasja",
+      "category": "sets-marriage",
+      "description": "Odkrijte, kako besede in odločitve med nesoglasjem oblikujejo naše skupno življenje.",
+      "content": [
+       {
+        "steps": [
+         "Moč predanosti: Matej 1,18–25",
+         "Moč besed: 2 Samuel 6,1–23",
+         "Ravnati brez premisleka: Geneza 16,1–16",
+         "Soočiti se z nesoglasjem: Geneza 21,1–21",
+         "Ko krivimo drug drugega: Geneza 3,1–24",
+         "Učiti se medsebojnega spoštovanja: Efežanom 5,22–6,9"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "intimacy-in-marriage",
+      "title": "Intimnost v zakonu",
+      "category": "sets-marriage",
+      "description": "Skupaj preberite Visoko pesem in se pogovorite o naklonjenosti, želji in trajni predanosti.",
+      "content": [
+       {
+        "steps": [
+         "Ljubezen kot dar: Visoka pesem 1,1–14",
+         "Izražati naklonjenost: Visoka pesem 1,15–2,15",
+         "Hrepenenje in ponovno srečanje: Visoka pesem 2,16–3,11",
+         "Veseliti se drug drugega: Visoka pesem 5,9–6,9",
+         "Nežnost in želja: Visoka pesem 6,13–8,4",
+         "Moč zveste ljubezni: Visoka pesem 8,5–14"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-spouses-believe-differently",
+      "title": "Ko zakonca verujeta različno",
+      "category": "sets-marriage",
+      "description": "Razmislite o molitvi, zvesti ljubezni in skupnosti, ko z zakoncem ne delita iste vere.",
+      "content": [
+       {
+        "steps": [
+         "Upanje za vso hišo: Apostolska dela 16,16–40",
+         "Moliti za druge: Geneza 18,16–33",
+         "Bogu zaupati, kar imamo radi: Geneza 22,1–19",
+         "Postaviti Boga na prvo mesto: 1 Kralji 10,23–11,13",
+         "Skupnost, ki moli: Apostolska dela 12,1–19",
+         "Družina ob križu: Janez 19,16–27"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "miscarriage",
+      "title": "Žalovanje po spontanem splavu",
+      "category": "sets-marriage",
+      "description": "Vzemite si prostor za žalovanje po izgubi nosečnosti ter pred Boga prinesite žalost, vprašanja in upanje.",
+      "content": [
+       {
+        "steps": [
+         "Ko se življenje sesuje: Job 1,1–22",
+         "Razblinjeno upanje: 2 Kralji 4,8–37",
+         "Žalovanje v zakonu: Geneza 29,31–30,24",
+         "Ana izlije svoje srce: 1 Samuel 1,1–28",
+         "Jezus joka z žalujočimi: Janez 11,1–44",
+         "David žaluje za otrokom: 2 Samuel 12,15–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "learning-to-parent",
+      "title": "Učimo se biti starši",
+      "category": "sets-parenting",
+      "description": "Odkrijte prve radosti in izzive starševstva, od sprejema otroka do opuščanja lastnih pričakovanj.",
+      "content": [
+       {
+        "steps": [
+         "Sprejeti otroka: Luka 2,1–20",
+         "Jezusa prinesejo v tempelj: Luka 2,21–40",
+         "Pričakovanja staršev: Matej 20,20–28",
+         "Soočiti se s težavnim vedenjem: 1 Samuel 3,1–21",
+         "Zaupati otroka Bogu: Geneza 22,1–19",
+         "Praznovati vrnitev domov: Luka 15,11–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-time",
+      "title": "Čas za družino",
+      "category": "sets-parenting",
+      "description": "Odkrijte, kako lahko ob obrokih, počitku, bogoslužju in spominjanju v družini delite življenje in vero.",
+      "content": [
+       {
+        "steps": [
+         "Čas za počitek: Eksodus 16,1–35",
+         "Za skupno mizo: Janez 13,1–17",
+         "Izročilo, ki pripoveduje zgodbo: Eksodus 12,1–30",
+         "Skupaj ustvarjati spomine: Marko 6,30–44",
+         "Skupaj slaviti Boga: Apostolska dela 2,42–47",
+         "Spominjati se, kaj je Bog storil: Jozue 3,14–4,24"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "strong-willed-children",
+      "title": "Vzgoja otrok z močno voljo",
+      "category": "sets-parenting",
+      "description": "Razmislite, kako s potrpežljivostjo in doslednostjo voditi otroke, ko se doma srečajo močne volje.",
+      "content": [
+       {
+        "steps": [
+         "Otrok, ki preseneti starše: Luka 2,41–52",
+         "Odločitve in njihove posledice: Geneza 3,1–24",
+         "Postavljati meje: 1 Samuel 3,1–21",
+         "Odzvati se na jezo: Numeri 11,4–34",
+         "Tekmovalnost med sorojenci: Geneza 25,19–34",
+         "Jakob se bojuje z Bogom: Geneza 32,22–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parenting-teens",
+      "title": "Starševstvo z najstniki",
+      "category": "sets-parenting",
+      "description": "Razmislite, kako ostati blizu najstnikom ob nesporazumih, odločitvah in vse večji samostojnosti.",
+      "content": [
+       {
+        "steps": [
+         "Napetosti v družini: Luka 15,11–32",
+         "Ko starši ne razumejo: Luka 2,41–52",
+         "Jeza in nepotrpežljivost: Eksodus 32,1–35",
+         "Težke odločitve: Sodniki 14,1–20",
+         "Odgovornost staršev: 1 Samuel 3,1–21",
+         "Razumevanje med sorojenci: Geneza 37,1–11"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parenting-through-complex-needs",
+      "title": "Starševstvo ob dodatnih izzivih",
+      "category": "sets-parenting",
+      "description": "Odkrijte zgodbe otrok in skrbnikov v različnih družinskih okoliščinah, tudi ob posvojitvi, oviranosti in samostojnem starševstvu.",
+      "content": [
+       {
+        "steps": [
+         "Mojzesa posvojijo: Eksodus 1,22–2,25",
+         "Hagara in Izmael: Geneza 21,1–21",
+         "Mati, ki sama vzgaja otroka: 1 Kralji 17,1–24",
+         "Mož, slep od rojstva: Janez 9,1–34",
+         "Otrok z nepričakovanimi darovi: Luka 2,41–52",
+         "Estero vzgaja sorodnik: Estera 2,1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parents-in-pain",
+      "title": "Ko starše boli",
+      "category": "sets-parenting",
+      "description": "Naredite prostor za žalost in upanje, ko odločitve odraščajočega ali odraslega otroka bolijo.",
+      "content": [
+       {
+        "steps": [
+         "Oče, ki čaka: Luka 15,11–32",
+         "Žalost ob odločitvah otrok: 1 Samuel 2,12–26",
+         "Soočiti se z razočaranjem: 2 Samuel 13,23–39",
+         "Hrepenenje po ponovni bližini: 2 Samuel 14,1–33",
+         "Videti bolečino drugega: Luka 22,54–62",
+         "Jezus obnovi odnos s Petrom: Janez 21,1–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discovering-my-identity",
+      "title": "Odkrivam, kdo sem",
+      "category": "sets-youth",
+      "description": "Razmisli o tem, kdo si, o svojih darovih in negotovosti ter o tem, kaj pomeni, da te Jezus kliče.",
+      "content": [
+       {
+        "steps": [
+         "Iskreno o sebi: Luka 18,9–14",
+         "Jezus opazi Zaheja: Luka 19,1–10",
+         "Različne osebnosti: Luka 10,38–42",
+         "Uporabljati svoje darove: Matej 25,14–30",
+         "Močne in šibke strani: Sodniki 6,1–40",
+         "Jezus me kliče, naj grem za njim: Luka 5,1–11"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-friends",
+      "title": "Prijateljstvo in pripadnost",
+      "category": "sets-youth",
+      "description": "Pogovorite se o tem, kako ostati zvest sebi, najti svoje mesto in biti prijatelj, na katerega se drugi lahko zanesejo.",
+      "content": [
+       {
+        "steps": [
+         "Najti sprejetost: Apostolska dela 9,20–31",
+         "Kaj Bog vidi v nas: 1 Samuel 16,1–13",
+         "Biti to, kar sem: 1 Samuel 17,12–50",
+         "Začetek prijateljstva: 1 Samuel 18,1–30",
+         "Prijateljstvo pod pritiskom: 1 Samuel 20,1–42",
+         "Prijatelji, ki pridejo na pomoč: Marko 2,1–12"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "what-do-i-believe",
+      "title": "Kaj verujem?",
+      "category": "sets-youth",
+      "description": "Spoznaj osnove krščanske vere skozi zgodbe o Bogu, Jezusu, Svetem Duhu in prvi cerkvi.",
+      "content": [
+       {
+        "steps": [
+         "Bog ustvari svet: Geneza 1,1–2,3",
+         "Obljuba o Jezusu: Luka 1,26–38",
+         "Pogum po Svetem Duhu: Apostolska dela 4,1–31",
+         "Življenje v cerkvi: Apostolska dela 4,32–37",
+         "Jezus stopi na naše mesto: Marko 15,1–15",
+         "Vstajenje in novo življenje: Matej 28,1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "surviving-day-to-day",
+      "title": "Ko je že vsakdan izziv",
+      "category": "sets-youth",
+      "description": "Razmisli o pritisku, osamljenosti, razočaranju in neuspehu v vsakdanjem življenju.",
+      "content": [
+       {
+        "steps": [
+         "Soočiti se z viharjem: Marko 4,35–41",
+         "Naporni vsakdan: Eksodus 5,1–21",
+         "Dobro uporabiti svoje sposobnosti: Matej 25,14–30",
+         "Ko se počutim sam: Marko 14,32–42",
+         "Soočiti se z razočaranjem: Matej 26,47–56",
+         "Ko mi spodleti: Luka 22,54–62"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "getting-along-with-parents",
+      "title": "Kako se razumeti s starši",
+      "category": "sets-youth",
+      "description": "Pogovorite se o pričakovanjih, nesoglasjih in tem, kako doma znova vzpostaviti dober odnos.",
+      "content": [
+       {
+        "steps": [
+         "Prošnja staršev: Janez 2,1–11",
+         "Pričakovanja staršev: Matej 20,20–28",
+         "Napetosti v družini: Luka 2,41–52",
+         "Ko te doma ne razumejo: Marko 3,20–35",
+         "Nesoglasja o odnosih: Sodniki 14,1–20",
+         "Popraviti, kar je šlo narobe: Luka 15,11–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tough-choices-for-youth",
+      "title": "Težke odločitve mladih",
+      "category": "sets-youth",
+      "description": "Odkrij, kako lahko vera oblikuje tvoje odločitve ob pritisku vrstnikov, skušnjavah in težkih okoliščinah.",
+      "content": [
+       {
+        "steps": [
+         "Soočiti se s skušnjavo: Matej 3,13–4,11",
+         "Odločitve, ki prizadenejo druge: 2 Samuel 11,1–27",
+         "Spregovoriti o skrivnostih: 2 Samuel 12,1–14",
+         "Ko drugi pritiskajo nate: Marko 6,14–29",
+         "Vedeti, kdaj reči ne: Daniel 1,1–21",
+         "Postaviti se za to, v kar verjameš: Daniel 6,1–24"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "relationships-at-work",
+      "title": "Odnosi pri delu",
+      "category": "sets-marketplace",
+      "description": "Odkrijte, kako se do sodelavcev, vodij in tekmecev vesti s ponižnostjo in poštenostjo.",
+      "content": [
+       {
+        "steps": [
+         "Služiti ob drugih: Marko 10,35–45",
+         "Odnosi s težavnim vodjem: 1 Samuel 24,1–22",
+         "Velikodušno ravnati z oblastjo: Ruta 2,1–23",
+         "Izkazati milost tekmecem: 2 Kralji 6,8–23",
+         "Sprejeti Božje vodstvo: Sodniki 7,1–25",
+         "Slediti vodstvu Duha: Apostolska dela 18,5–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stress-at-work",
+      "title": "Stres pri delu",
+      "category": "sets-marketplace",
+      "description": "Odkrijte, kako se ljudje v Svetem pismu odzivajo na pritisk, krivico in potrebo po počitku.",
+      "content": [
+       {
+        "steps": [
+         "Najti mir v viharju: Marko 4,35–41",
+         "Soočiti se s slabim ravnanjem pri delu: Geneza 39,1–23",
+         "Prinesti potrebe drugih pred Boga: Geneza 18,16–33",
+         "Ko se načrti sesujejo: Geneza 11,1–9",
+         "Narediti prostor za počitek: Marko 6,30–44",
+         "Dovoliti drugim, da pomagajo: Eksodus 17,1–16"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "business-ethics",
+      "title": "Poslovna etika",
+      "category": "sets-marketplace",
+      "description": "Razmislite, kaj pomenijo poštenost, vest in odgovornost pri odločitvah o denarju in delu.",
+      "content": [
+       {
+        "steps": [
+         "Poštenost pod pritiskom: Job 1,1–22",
+         "Cena nepoštenosti: Apostolska dela 5,1–11",
+         "Kaj najbolj cenimo: Luka 12,13–21",
+         "Presoja in vest: Luka 16,1–15",
+         "Poštenost in oblast: Marko 12,13–17",
+         "Pogled na življenje v poštenosti: Job 42,7–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-the-right-job",
+      "title": "Iskanje prave zaposlitve",
+      "category": "sets-marketplace",
+      "description": "Razmislite o poklicanosti in zadovoljstvu v obdobjih negotovosti, brezposelnosti ali dela, ki vam ne ustreza.",
+      "content": [
+       {
+        "steps": [
+         "Ko se mi delo zdi pod častjo: Janez 13,1–17",
+         "Ko nalogi nisem kos: Eksodus 18,1–27",
+         "Ko izgubim delo: Geneza 37,12–36",
+         "Klic v puščavi: Eksodus 3,1–22",
+         "Ko delo izgubi smisel: Eksodus 5,1–21",
+         "Najti delo, ki mi nekaj pomeni: Apostolska dela 16,1–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bored-and-burned-out",
+      "title": "Ko delo duši in izčrpava",
+      "category": "sets-marketplace",
+      "description": "Razmislite o spremembi pogleda, smeri in namena, ko delo postane izčrpavajoče ali enolično.",
+      "content": [
+       {
+        "steps": [
+         "Najti razlog za nov začetek: Janez 5,1–15",
+         "Biti navzoč za človeka pred menoj: Apostolska dela 8,26–40",
+         "Razmisliti o novi smeri: Geneza 11,27–12,9",
+         "Videti, kaj lahko Bog naredi po meni: Luka 5,1–11",
+         "Premisliti o svoji drži: Jona 1,1–17",
+         "Odločiti se, ali ostati ali oditi: Sodniki 6,1–40"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "entrepreneurs",
+      "title": "Podjetništvo",
+      "category": "sets-marketplace",
+      "description": "Ob Jakobovi zgodbi razmislite o tveganju, ovirah, vztrajnosti in merilih uspeha.",
+      "content": [
+       {
+        "steps": [
+         "Sprejeti prvo tveganje: Geneza 31,1–21",
+         "Ko je na kocki moj ugled: Geneza 31,22–55",
+         "Premisliti o osebni ceni: Geneza 32,1–21",
+         "Opustiti občutek gotovosti: Geneza 32,22–32",
+         "Počasi napredovati: Geneza 33,1–20",
+         "Spomniti se, čemu služi uspeh: Geneza 35,1–15"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "self-worth",
+      "title": "Lastna vrednost",
+      "category": "sets-special-needs",
+      "description": "Odkrijte, kaj pomeni, da vas je Bog ustvaril, da vas vidi in sprejema, ko težko sprejmete svojo vrednost.",
+      "content": [
+       {
+        "steps": [
+         "Ustvarjeni po Božji podobi: Geneza 1,1–2,3",
+         "Jezus nas sprejema: Luka 19,1–10",
+         "Bog gleda na srce: 1 Samuel 16,1–13",
+         "Zdrava ponižnost: Luka 18,9–14",
+         "Bog nas usposablja: Eksodus 4,1–17",
+         "Kaj lahko damo: Marko 12,41–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "financial-stress",
+      "title": "Denarne skrbi",
+      "category": "sets-special-needs",
+      "description": "Razmislite o odgovornosti, težkih odločitvah in medsebojni pomoči, ko primanjkuje denarja ali nas bremenijo dolgovi.",
+      "content": [
+       {
+        "steps": [
+         "Ko dosežemo dno: Luka 15,11–32",
+         "Soočiti se s pritiskom: Luka 4,14–30",
+         "Prevzeti odgovornost: Matej 25,14–30",
+         "Sprejeti težke odločitve: Luka 16,1–15",
+         "Deliti, kar imamo: Apostolska dela 4,32–37",
+         "Zaupati Bogu v stiski: 2 Kralji 4,1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "living-with-pain",
+      "title": "Življenje z bolečino",
+      "category": "sets-special-needs",
+      "description": "Ob zgodbah o sočutju, prijateljstvu in vztrajni molitvi spregovorite o bolečini in osamljenosti.",
+      "content": [
+       {
+        "steps": [
+         "Kje je Bog, ko me boli?: Janez 5,1–15",
+         "Ko ljudje iščejo krivca: Janez 9,1–34",
+         "Bolečina in sram: Marko 5,24–34",
+         "Prijatelji, ki nas nosijo: Marko 2,1–12",
+         "Jobovo trpljenje: Job 2,1–10",
+         "Pogum, da še naprej prosimo: Luka 18,1–8"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "caregivers",
+      "title": "Skrb za druge",
+      "category": "sets-special-needs",
+      "description": "Odkrijte, kaj pomenijo počitek, meje in deljena odgovornost, ko je nekdo odvisen od vaše skrbi.",
+      "content": [
+       {
+        "steps": [
+         "Vzeti si odmor: Eksodus 16,1–35",
+         "Soočati se z zahtevami: Eksodus 17,1–16",
+         "Razdeliti si breme: Eksodus 18,1–27",
+         "Postavljati meje: Luka 10,38–42",
+         "Vzeti si čas za molitev: Marko 1,29–39",
+         "Skrbeti za ljudi v stiski: Matej 25,31–46"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-the-kids-leave-home",
+      "title": "Ko otroci odidejo od doma",
+      "category": "sets-special-needs",
+      "description": "Razmislite o izgubi, svobodi in novem smislu, ki jih lahko prinese odhod otrok od doma.",
+      "content": [
+       {
+        "steps": [
+         "Soočiti se s težkim prehodom: Ruta 1,1–22",
+         "Najti nov pogled: Ruta 4,1–22",
+         "Vprašati se, kaj je zdaj pomembno: Luka 12,13–21",
+         "Slišati Božji klic: Geneza 11,27–12,9",
+         "Najti nov način služenja: Eksodus 3,1–22",
+         "Stopiti naprej v veri: Matej 14,22–33"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "growing-older",
+      "title": "Staranje",
+      "category": "sets-special-needs",
+      "description": "S hvaležnostjo se ozrite nazaj in razmislite o poklicanosti, blagoslovu ter o tem, kaj lahko z leti predate naprej.",
+      "content": [
+       {
+        "steps": [
+         "Pot vere: Geneza 11,27–12,9",
+         "Nikoli prestari za začetek: Geneza 6,5–7,12",
+         "Moč blagoslova: Luka 2,21–40",
+         "Predati odgovornost: Numeri 27,12–23",
+         "Spominjati se Božje zvestobe: Jozue 23,1–16",
+         "Z upanjem gledati naprej: Janez 11,1–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healthy-habits",
+      "title": "Zdrave navade",
+      "category": "sets-recovery",
+      "description": "Razmislite o vsakdanjih odločitvah, neuspehih in vztrajnosti pri oblikovanju navad, ki jih lahko ohranite.",
+      "content": [
+       {
+        "steps": [
+         "Ko nam zmanjka odločnosti: Marko 14,32–42",
+         "Zavestno se odločiti: Daniel 1,1–21",
+         "Dovolj za vsak dan: Eksodus 16,1–35",
+         "Ko nas premagajo želje: Numeri 11,4–34",
+         "Ko se želimo obrniti nazaj: Numeri 13,26–14,45",
+         "Vztrajati: Jozue 5,13–6,21"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healing-broken-relationships",
+      "title": "Obnova skrhanih odnosov",
+      "category": "sets-recovery",
+      "description": "Razmislite o upanju, strahu in odločitvah na poti k spravi po bolečem prelomu v odnosu.",
+      "content": [
+       {
+        "steps": [
+         "Upanje na vrnitev domov: Luka 15,11–32",
+         "Hrepenenje po spravi: 2 Samuel 14,1–33",
+         "Razmisliti o odpuščanju: Matej 18,21–35",
+         "Narediti prvi korak: Geneza 45,1–28",
+         "Pripraviti se na težko srečanje: Geneza 32,1–21",
+         "Jakob in Ezav se znova srečata: Geneza 33,1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "after-divorce",
+      "title": "Kako naprej po ločitvi",
+      "category": "sets-recovery",
+      "description": "Vzemite si prostor za pogovor o jezi, izgubi, identiteti in upanju, ko po ločitvi iščete pot naprej.",
+      "content": [
+       {
+        "steps": [
+         "Izguba sanj: Ruta 1,1–22",
+         "Soočiti se z jezo: Geneza 4,1–26",
+         "Razmisliti o odpuščanju: Matej 18,21–35",
+         "Ko se počutim spregledanega: Marko 5,24–34",
+         "Bog poskrbi za mater in otroka: 1 Kralji 17,1–24",
+         "Upanje na poti: Luka 24,13–35"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "grief-and-loss",
+      "title": "Žalovanje in izguba",
+      "category": "sets-recovery",
+      "description": "Preberite zgodbe o izgubi in razmislite o različnih čustvih, ki jih prinaša žalovanje, ter o upanju, ki se ga lahko oprimemo.",
+      "content": [
+       {
+        "steps": [
+         "Ko izgubo težko dojamemo: 2 Kralji 4,8–37",
+         "Izraziti jezo: Ruta 1,1–22",
+         "Ko rotimo Boga: 2 Samuel 12,15–25",
+         "Globoka žalost: Geneza 37,12–36",
+         "Živeti z izgubo: Job 2,1–10",
+         "Upanje pred smrtjo: Janez 11,1–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healing-after-abuse",
+      "title": "Okrevanje po zlorabi",
+      "category": "sets-recovery",
+      "description": "Preberite zgodbe o bolečini, dostojanstvu in o tem, kako je biti slišan. Vsak lahko podeli le to, ob čemer se počuti varno.",
+      "content": [
+       {
+        "steps": [
+         "Tamarina zgodba: 2 Samuel 13,1–22",
+         "Jezus povrne dostojanstvo: Marko 5,24–34",
+         "Zgodba o odpuščanju: Matej 18,21–35",
+         "Nisi sam: 1 Kralji 19,1–18",
+         "David ohrani varno razdaljo: 1 Samuel 24,1–22",
+         "Upanje na poti v Emavs: Luka 24,13–35"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "twelve-steps",
+      "title": "12 korakov in okrevanje",
+      "category": "sets-recovery",
+      "description": "Ob šestih odlomkih razmislite, kako se iskreno soočiti z zasvojenostjo, prositi za pomoč, popraviti storjeno škodo in začeti živeti drugače.",
+      "content": [
+       {
+        "steps": [
+         "Preseči zanikanje: Luka 18,9–14",
+         "Obrniti se k Bogu: 1 Kralji 18,16–40",
+         "Priti k Jezusu po pomoč: Luka 8,26–39",
+         "Priznati in spremeniti smer: 2 Kralji 23,1–25",
+         "Popraviti storjeno škodo: Luka 19,1–10",
+         "Stopiti na pot svobode: Eksodus 14,5–31"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stories-of-jesus-for-families",
+      "title": "Zgodbe o Jezusu",
+      "category": "sets-families-and-kids",
+      "description": "Skupaj berite po eno zgodbo, od Jezusovega prihoda na svet do trenutka, ko pošlje učence.",
+      "content": [
+       "Te odlomke lahko berete skupaj z zgodbami iz knjige The Jesus Storybook Bible. V angleški izdaji se ustrezne zgodbe začnejo na straneh 176, 208, 214, 236, 244, 264, 272, 280, 286, 302, 310 in 318, v spodnjem vrstnem redu.",
+       {
+        "steps": [
+         "Jezus pride na svet: Janez 1,1–14",
+         "Jezus pokliče prve učence: Luka 5,1–11",
+         "Jezus pomaga deklici in ženi: Luka 8,40–56",
+         "Jezus pomiri vihar: Matej 8,23–27",
+         "Jezus nasiti množico: Janez 6,1–15",
+         "Jezus obišče Zaheja: Luka 19,1–10",
+         "Izgubljeni sin se vrne domov: Luka 15,11–32",
+         "Žena mazili Jezusa: Luka 7,36–50",
+         "Jezus učencem umije noge: Janez 13,1–17",
+         "Jezus umre na križu: Luka 23,26–49",
+         "Marija sreča vstalega Jezusa: Janez 20,1–18",
+         "Jezus pošlje učence: Matej 28,16–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "connecting-with-god-as-a-family",
+      "title": "Povezovanje z Bogom",
+      "category": "sets-families-and-kids",
+      "description": "Odkrijte, kako se pogovarjati z Bogom, koga Jezus sprejema in kaj pomeni priti k njemu.",
+      "content": [
+       {
+        "steps": [
+         "Kako se lahko pogovarjamo z Bogom?: Matej 6,5–15",
+         "Koga Bog sliši in sprejema?: Luka 18,9–17",
+         "Bog je blizu: Apostolska dela 17,24–31",
+         "Jezus nas vabi k sebi: Janez 14,1–6; Matej 11,28–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "together-as-a-family",
+      "title": "Skupaj kot družina",
+      "category": "sets-families-and-kids",
+      "description": "Z otroki se pogovorite o vsakdanjih skrbeh, skupni molitvi in o tem, kako lahko pomagate drugim.",
+      "content": [
+       {
+        "steps": [
+         "Ko nas skrbi: Matej 6,25–34",
+         "Usmiljeni Samarijan: Luka 10,25–37",
+         "Učimo se moliti: Matej 6,5–21",
+         "Svetiti kakor luči: Filipljanom 2,12–18",
+         "Prijatelji prinesejo moža k Jezusu: Luka 5,17–39",
+         "Graditi na skali: Matej 7,24–27",
+         "Izgubljena ovca: Luka 15,1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-relationships",
+      "title": "Odnosi v družini",
+      "category": "sets-families-and-kids",
+      "description": "Ob teh zgodbah se pogovorite o tem, kako se razumeti, reševati nesoglasja in ostati povezani ob družinskih spremembah.",
+      "content": [
+       {
+        "steps": [
+         "Marija in Marta sprejmeta Jezusa: Luka 10,38–42",
+         "Ruta ostane z Naomi: Ruta 1,1–22",
+         "Oče in dva sinova: Luka 15,11–32",
+         "Abram in Lot naredita prostor drug za drugega: Geneza 13,1–18",
+         "Kajn in Abel: Geneza 4,1–16",
+         "Abraham in Sara v Gerarju: Geneza 20,1–18"
+        ]
+       }
       ]
      }
     ],
     "scripture_cards": true,
     "banded": true,
-    "nav_divider": true
+    "categories": [
+     {
+      "id": "sets-exploring-jesus",
+      "title": "Spoznavanje Jezusa"
+     },
+     {
+      "id": "sets-discipleship-and-community",
+      "title": "Učeništvo in skupnost"
+     },
+     {
+      "id": "sets-men",
+      "title": "Moški"
+     },
+     {
+      "id": "sets-women",
+      "title": "Ženske"
+     },
+     {
+      "id": "sets-singles",
+      "title": "Samski"
+     },
+     {
+      "id": "sets-marriage",
+      "title": "Zakon"
+     },
+     {
+      "id": "sets-parenting",
+      "title": "Starševstvo"
+     },
+     {
+      "id": "sets-families-and-kids",
+      "title": "Družine in otroci"
+     },
+     {
+      "id": "sets-youth",
+      "title": "Mladi"
+     },
+     {
+      "id": "sets-marketplace",
+      "title": "Delovno okolje"
+     },
+     {
+      "id": "sets-special-needs",
+      "title": "Življenjske okoliščine"
+     },
+     {
+      "id": "sets-recovery",
+      "title": "Okrevanje"
+     }
+    ]
    }
   ]
  },
  "en": {
   "title_plain": "Scripture Sets",
   "title_html": "Scripture Sets",
-  "desc": "Choose from seven Scripture sets for personal time with God, Discovery Groups, and Spiritual Families.",
-  "og_desc": "Choose from seven Scripture sets for personal time with God, Discovery Groups, and Spiritual Families.",
+  "desc": "Choose a Scripture set for personal time with God, a Discovery Bible Study group, or a spiritual family.",
+  "og_desc": "Choose a Scripture set for personal time with God, a Discovery Bible Study group, or a spiritual family.",
   "category": "Take Root",
   "kicker": "Tool · Take Root",
   "blocks": [
    {
     "type": "handbook",
-    "nav_label": "On this page",
+    "nav_label": "Browse by category",
     "nav_intro": "These Scripture sets are a starting point for helping people at different stages of disciple-making discover Scripture and put it into practice. You can use any passage for Discovery Bible Study. All Scripture is inspired by God and teaches, rebukes, corrects, and trains us in righteousness, equipping us for every good work (2 Timothy 3:16–17). Choose a set below based on what you or your group would like to explore next.",
     "sections": [
      {
@@ -480,7 +1670,9 @@
          "Fivefold Ministry: Ephesians 4:11–16"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Practice the five movements of disciple-making from Abide to Harvest with your group."
      },
      {
       "id": "the-one-another-life",
@@ -539,7 +1731,9 @@
          "Confession and Prayer: James 5:7–20"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Explore what it looks like to love, serve, forgive, and encourage one another."
      },
      {
       "id": "foundations-of-faith",
@@ -661,7 +1855,9 @@
          "Everyone Contributes: 1 Corinthians 14:26–33"
         ]
        }
-      ]
+      ],
+      "category": "sets-discipleship-and-community",
+      "description": "Explore the foundations of following Jesus, from new life and prayer to life together and sharing your faith."
      },
      {
       "id": "marriage-and-parenting",
@@ -684,7 +1880,9 @@
          "Passing Faith to the Next Generation: Psalm 78:1–8"
         ]
        }
-      ]
+      ],
+      "category": "sets-marriage",
+      "description": "Explore what following Jesus looks like at home, in marriage, and in raising children."
      },
      {
       "id": "sermon-on-the-mount",
@@ -715,7 +1913,9 @@
          "Building on Jesus' Words: Matthew 7:24–29"
         ]
        }
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Walk through Matthew 5–7 and explore Jesus’ teaching about relationships, prayer, trust, and everyday choices."
      },
      {
       "id": "gospel-of-mark",
@@ -778,17 +1978,23 @@
          "Jesus Is Risen: Mark 16:1–8"
         ]
        }
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Read through Mark’s Gospel and discover who Jesus is through his actions, teaching, death, and resurrection."
      },
      {
       "id": "beginning-with-jesus",
       "title": "Beginning with Jesus",
-      "source_tool": "cas-z-bogom"
+      "source_tool": "cas-z-bogom",
+      "category": "sets-exploring-jesus",
+      "description": "Begin a rhythm of spending time with God while getting to know Jesus and learning to follow him."
      },
      {
       "id": "acts-2-scripture-set",
       "title": "Acts 2 Church-Family Life",
-      "source_tool": "kako-postati-mikrocerkev"
+      "source_tool": "kako-postati-mikrocerkev",
+      "category": "sets-discipleship-and-community",
+      "description": "Explore the rhythms of the early church and find practices to try together as a spiritual family."
      },
      {
       "id": "life-principles",
@@ -796,7 +2002,9 @@
       "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order."
-      ]
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Get a taste of the values of God’s Kingdom through passages you can read in any order."
      },
      {
       "id": "genesis-to-jesus",
@@ -804,12 +2012,1185 @@
       "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
+      ],
+      "category": "sets-exploring-jesus",
+      "description": "Trace the Bible’s story from creation to Jesus and explore how to respond to him in repentance and faith."
+     },
+     {
+      "id": "being-a-disciple-of-jesus",
+      "title": "Being a Disciple of Jesus",
+      "category": "sets-discipleship-and-community",
+      "description": "Explore what it means to hear Jesus, follow him, and help others do the same.",
+      "content": [
+       {
+        "steps": [
+         "Building on Jesus’ Words: Matthew 7:24–29",
+         "Love and Obedience: John 14:15–21",
+         "Made Right Through Faith: Romans 3:21–28",
+         "Loving God and Neighbor: Matthew 22:34–40",
+         "Taking Up Your Cross: Luke 9:21–27",
+         "Sent by Jesus: Matthew 10:1–16",
+         "Witnesses in the Spirit’s Power: Acts 1:6–11",
+         "Life in the Early Church: Acts 2:42–47",
+         "Counting the Cost: Luke 14:25–35",
+         "Making Disciples: Matthew 28:16–20",
+         "Passing On What We Learn: 2 Timothy 2:1–10",
+         "Walking by the Spirit: Galatians 5:16–26",
+         "Abiding in Jesus: John 15:1–8",
+         "Trusting the Father: Matthew 6:25–34"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "prayer",
+      "title": "Prayer",
+      "category": "sets-discipleship-and-community",
+      "description": "Learn to pray with Jesus and the early church through stories and teachings about persistence, trust, and praying together.",
+      "content": [
+       {
+        "steps": [
+         "Jesus Teaches Us to Pray: Matthew 6:5–13",
+         "Praying for One Another: James 5:13–18",
+         "Turning to God: 2 Chronicles 7:14",
+         "Faith and Forgiveness in Prayer: Mark 11:12–25",
+         "Waiting and Praying Together: Acts 1:12–14",
+         "Praying for Courage: Acts 4:23–31",
+         "Making Time to Pray: Luke 6:12–19",
+         "Ask, Seek, Knock: Matthew 7:7–11",
+         "The Persistent Widow: Luke 18:1–8",
+         "The Spirit Helps Us Pray: Romans 8:26–28",
+         "Praying for Open Doors: Colossians 4:2–4",
+         "Prayer and the Armor of God: Ephesians 6:10–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stories-of-hope",
+      "title": "10 Stories of Hope",
+      "category": "sets-exploring-jesus",
+      "description": "Meet Jesus through ten stories of welcome, healing, forgiveness, and new beginnings.",
+      "content": [
+       {
+        "steps": [
+         "At Levi’s Table: Mark 2:1–17",
+         "Nicodemus Comes at Night: John 3:1–17",
+         "A Life Set Free: Mark 5:1–20",
+         "A Woman Anoints Jesus: Luke 7:36–50",
+         "The Lost Son Comes Home: Luke 15:11–32",
+         "Ten Men Are Healed: Luke 17:11–19",
+         "The Pharisee and the Tax Collector: Luke 18:9–14",
+         "Jesus Visits Zacchaeus: Luke 19:1–10",
+         "Jesus at the Well: John 4:1–42",
+         "The Four Soils: Mark 4:1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "masculinity",
+      "title": "Masculinity",
+      "category": "sets-men",
+      "description": "Look at Jesus’ life to explore what strength, tenderness, and courage can look like in a man.",
+      "content": [
+       {
+        "steps": [
+         "God With Us: Matthew 1:18–25",
+         "Jesus in His Hometown: Luke 4:14–30",
+         "Baptized and Tested: Matthew 3:13–4:11",
+         "Jesus Clears the Temple: Mark 11:12–19",
+         "Jesus Weeps With His Friends: John 11:1–44",
+         "Jesus Gives His Life: Luke 23:44–49"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "accountability",
+      "title": "Accountability",
+      "category": "sets-men",
+      "description": "Explore how trusted friends can help us speak honestly, receive correction, and follow through.",
+      "content": [
+       {
+        "steps": [
+         "Friends Who Carry Us: Mark 2:1–12",
+         "When Dishonesty Is Exposed: 2 Kings 5:1–27",
+         "Standing With One Another: 2 Samuel 23:8–23",
+         "Listening to Wise Counsel: 1 Kings 12:1–24",
+         "Receiving Correction: 2 Samuel 12:1–14",
+         "Passing On Responsibility: Numbers 27:12–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discipleship",
+      "title": "Discipleship",
+      "category": "sets-men",
+      "description": "Explore wholehearted discipleship through stories of courage, obedience, and faith at home.",
+      "content": [
+       {
+        "steps": [
+         "David Faces Goliath: 1 Samuel 17:12–50",
+         "Wholehearted Commitment: Mark 10:17–31",
+         "Abraham’s Test: Genesis 22:1–19",
+         "Peter Learns to See Differently: Acts 10:1–23",
+         "Sent as Witnesses: Acts 1:1–11",
+         "Faith at Home: Joshua 24:1–27"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "under-pressure",
+      "title": "Life Under Pressure",
+      "category": "sets-men",
+      "description": "Reflect on faith when work, family, and other demands begin to feel overwhelming.",
+      "content": [
+       {
+        "steps": [
+         "Courage Under Pressure: Daniel 3:1–30",
+         "Too Many Demands: Numbers 11:4–34",
+         "Paul and Silas in Prison: Acts 16:16–40",
+         "When We Fail: Luke 22:54–62",
+         "Strain at Home: Luke 15:11–32",
+         "Stepping Out in Faith: Matthew 14:22–33"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "measuring-up",
+      "title": "When You Feel You Don’t Measure Up",
+      "category": "sets-men",
+      "description": "Explore responsibility, worry, and contentment when you feel pressure to prove yourself at work.",
+      "content": [
+       {
+        "steps": [
+         "The Workers in the Vineyard: Matthew 20:1–16",
+         "Making the Most of What We’re Given: Matthew 25:14–30",
+         "What Can We Entrust to God?: Judges 7:1–25",
+         "Working Under Harsh Demands: Exodus 5:1–21",
+         "When Worry Takes Over: Exodus 5:22–6:12",
+         "Being Content: Genesis 13:1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-men-face",
+      "title": "Issues Men Face",
+      "category": "sets-men",
+      "description": "Make room for honest conversations about desire, doubt, authority, and responsibility.",
+      "content": [
+       {
+        "steps": [
+         "Opening Up Honestly: Luke 18:9–14",
+         "David and Bathsheba: 2 Samuel 11:1–27",
+         "Herod Under Pressure: Mark 6:14–29",
+         "Faith and Doubt: Mark 9:14–29",
+         "Saul Takes Matters Into His Own Hands: 1 Samuel 13:1–15",
+         "Eli’s Responsibility at Home: 1 Samuel 2:12–26"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "real-beauty",
+      "title": "Real Beauty",
+      "category": "sets-women",
+      "description": "Consider how God sees us amid the pressure to look a certain way or keep up an image.",
+      "content": [
+       {
+        "steps": [
+         "Jesus Welcomes a Woman Others Condemn: John 7:53–8:11",
+         "Leah and Rachel: Genesis 29:31–30:24",
+         "The Queen of Sheba Seeks Wisdom: 1 Kings 10:1–13",
+         "Love at Jesus’ Feet: Luke 7:36–50",
+         "A Woman Makes Room for Elisha: 2 Kings 4:8–37",
+         "Mary’s Song: Luke 1:39–56"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-life-disappoints",
+      "title": "When Life Disappoints",
+      "category": "sets-women",
+      "description": "Explore disappointment in relationships, family, and plans, and consider where to find hope as things change.",
+      "content": [
+       {
+        "steps": [
+         "When Love Complicates Things: Genesis 29:1–30",
+         "When Life Takes an Unexpected Turn: Jonah 1:1–17",
+         "Building on Solid Ground: Matthew 7:24–29",
+         "Family Expectations: Genesis 27:1–40",
+         "When Trust Breaks Down: Genesis 16:1–16",
+         "Meeting Jesus in Grief: John 20:1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "women-of-faith",
+      "title": "Women of Faith",
+      "category": "sets-women",
+      "description": "Meet women in Scripture whose wisdom, courage, and trust in God can speak into everyday life.",
+      "content": [
+       {
+        "steps": [
+         "Seeking Wisdom: 1 Kings 10:1–13",
+         "Using Our Gifts: Acts 18:1–4, 18–28",
+         "Making Room for Others: 2 Kings 4:8–37",
+         "Courage With Wisdom: Esther 4:6–17; 7:1–10",
+         "Trusting God in the Unknown: Ruth 1:1–22",
+         "Giving Glory to God: Luke 1:39–56"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "coping-with-change",
+      "title": "Coping With Change",
+      "category": "sets-women",
+      "description": "Explore transitions in relationships, home, work, family, and faith through stories of people whose lives changed.",
+      "content": [
+       {
+        "steps": [
+         "Changing Relationships: Ruth 1:1–22",
+         "Moving Home: Genesis 11:27–12:9",
+         "A Change in Work: Luke 5:1–11",
+         "When Children Grow: Luke 2:41–52",
+         "Facing a New Stage of Life: Genesis 18:1–15",
+         "A New Beginning With God: John 4:7–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "giving-and-setting-limits",
+      "title": "Giving and Setting Limits",
+      "category": "sets-women",
+      "description": "Consider how to care for others while making room for rest, help, and an honest voice of your own.",
+      "content": [
+       {
+        "steps": [
+         "Sharing Another’s Grief: John 11:1–44",
+         "Choosing What Matters: Luke 10:38–42",
+         "Receiving Help: Exodus 18:1–27",
+         "Speaking Up: Esther 4:6–17; 7:1–10",
+         "Leading With Courage: Judges 4:1–24",
+         "Being at Peace With Who We Are: Luke 2:41–52"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-women-face",
+      "title": "Issues Women Face",
+      "category": "sets-women",
+      "description": "Make space for conversations about work, home, community, and experiences that take trust to share.",
+      "content": [
+       {
+        "steps": [
+         "Lydia at Work: Acts 16:11–15",
+         "Becoming One: Genesis 2:4–25",
+         "Priscilla’s Gift: Acts 18:1–4, 18–28",
+         "Sharing the Load: Exodus 18:1–27",
+         "Tamar’s Story: 2 Samuel 13:1–22",
+         "Jesus Sees a Woman in Pain: Mark 5:24–34"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "love-and-loneliness",
+      "title": "Love and Loneliness",
+      "category": "sets-singles",
+      "description": "Explore loneliness and the ways friendship, community, and service can make space for connection.",
+      "content": [
+       {
+        "steps": [
+         "Elijah Feels Alone: 1 Kings 19:1–18",
+         "An Act of Love: Luke 7:36–50",
+         "Sharing Life Together: Acts 2:42–47",
+         "Made for Companionship: Genesis 2:4–25",
+         "Time Alone and Time With Others: Mark 1:29–39",
+         "Lydia Opens Her Home: Acts 16:11–15"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "pressures-of-living-alone",
+      "title": "The Pressures of Living on Your Own",
+      "category": "sets-singles",
+      "description": "Consider how faith speaks to the practical and emotional pressures of managing day-to-day life on your own.",
+      "content": [
+       {
+        "steps": [
+         "Making a Living: 2 Kings 4:1–7",
+         "Responding to Crisis: Genesis 39:1–23",
+         "Living With Health Struggles: John 5:1–15",
+         "Managing What We Have: Matthew 25:14–30",
+         "Navigating Family Strain: Genesis 21:1–21",
+         "Finding Encouragement: Acts 18:5–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "wholeness-in-singleness",
+      "title": "Wholeness in Singleness",
+      "category": "sets-singles",
+      "description": "Explore what it can mean to live, serve, and grow with God while single.",
+      "content": [
+       {
+        "steps": [
+         "Jesus Alone in the Wilderness: Matthew 3:13–4:11",
+         "The Gift of Singleness: 1 Corinthians 7:25–35",
+         "Different Gifts and Callings: 1 Corinthians 7:36–40",
+         "Serving Like Jesus: Mark 10:35–45",
+         "Praying for God’s Will: Mark 14:32–42",
+         "Learning Contentment: Philippians 4:10–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-a-partner",
+      "title": "Finding a Partner",
+      "category": "sets-singles",
+      "description": "Reflect on discernment, patience, and character when looking for a partner.",
+      "content": [
+       {
+        "steps": [
+         "Looking for a Partner: Genesis 24:1–29, 50–67",
+         "Practicing Self-Control: Judges 14:1–20",
+         "A Couple Who Serve Together: Acts 18:1–4, 18–28",
+         "Asking for Wisdom: 1 Kings 3:1–28",
+         "Facing Our Fears: Judges 6:1–40",
+         "Learning to Wait: Genesis 29:1–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "sexuality",
+      "title": "Sexuality",
+      "category": "sets-singles",
+      "description": "Make space for an honest conversation about desire, patience, choices, and forgiveness.",
+      "content": [
+       {
+        "steps": [
+         "Desire and Temptation: 2 Samuel 11:1–27",
+         "Taking Responsibility: 2 Samuel 12:1–14",
+         "Samson and Delilah: Judges 16:1–22",
+         "Waiting Patiently: Genesis 29:1–30",
+         "Receiving Forgiveness: Luke 7:36–50",
+         "Finding Strength When We Feel Trapped: 2 Kings 6:8–23"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "issues-singles-face",
+      "title": "Issues Singles Face",
+      "category": "sets-singles",
+      "description": "Explore friendship, trust, and decisions about where to live and how to use your time and gifts.",
+      "content": [
+       {
+        "steps": [
+         "Choosing Friends: 1 Samuel 20:1–42",
+         "Taking the Risk of Trust: Matthew 18:21–35",
+         "Where to Make a Home: Numbers 9:15–10:36",
+         "What to Give My Life To: Luke 10:25–37",
+         "Putting My Gifts to Work: 1 Samuel 16:14–23",
+         "Trusting God With the Future: Genesis 8:1–22"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "getting-along-at-home",
+      "title": "Getting Along at Home",
+      "category": "sets-marriage",
+      "description": "Explore simple ways to nurture friendship, affection, and mutual care in marriage.",
+      "content": [
+       {
+        "steps": [
+         "Isaac and Rebekah: Genesis 24:1–29, 50–67",
+         "Mutual Respect: Ruth 2:1–23",
+         "Love That Waits: Genesis 29:1–30",
+         "Serving One Another: John 13:1–17",
+         "Life as Companions: Genesis 2:4–25",
+         "Delighting in Each Other: Song of Songs 6:13–8:4"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "balancing-work-and-home",
+      "title": "Balancing Work and Home",
+      "category": "sets-marriage",
+      "description": "Reflect on making room for your marriage and family amid the demands of work.",
+      "content": [
+       {
+        "steps": [
+         "Working as a Team: Genesis 2:4–25",
+         "Making Room for Each Other: Luke 10:38–42",
+         "Work and Its Demands: Matthew 20:1–16",
+         "Jesus Finds Time Away: Mark 1:29–39",
+         "Sharing the Work of Serving: John 13:1–17",
+         "Working and Serving Together: Acts 18:1–4, 18–28"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "communication-and-conflict",
+      "title": "Communication and Conflict",
+      "category": "sets-marriage",
+      "description": "Explore how the words we use and the choices we make during conflict can shape our life together.",
+      "content": [
+       {
+        "steps": [
+         "The Strength of Commitment: Matthew 1:18–25",
+         "The Power of Words: 2 Samuel 6:1–23",
+         "Acting on Impulse: Genesis 16:1–16",
+         "Facing Disagreement: Genesis 21:1–21",
+         "When We Blame Each Other: Genesis 3:1–24",
+         "Learning Mutual Respect: Ephesians 5:22–6:9"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "intimacy-in-marriage",
+      "title": "Intimacy in Marriage",
+      "category": "sets-marriage",
+      "description": "Read the Song of Songs together and talk about affection, desire, and lasting commitment.",
+      "content": [
+       {
+        "steps": [
+         "Love as a Gift: Song of Songs 1:1–14",
+         "Sharing Our Affection: Song of Songs 1:15–2:15",
+         "Longing and Reunion: Song of Songs 2:16–3:11",
+         "Delighting in One Another: Song of Songs 5:9–6:9",
+         "Tenderness and Desire: Song of Songs 6:13–8:4",
+         "The Strength of Committed Love: Song of Songs 8:5–14"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-spouses-believe-differently",
+      "title": "When Spouses Believe Differently",
+      "category": "sets-marriage",
+      "description": "Reflect on prayer, faithful love, and community when you and your spouse do not share the same faith.",
+      "content": [
+       {
+        "steps": [
+         "Hope for a Household: Acts 16:16–40",
+         "Praying for Others: Genesis 18:16–33",
+         "Entrusting What We Love to God: Genesis 22:1–19",
+         "Keeping God First: 1 Kings 10:23–11:13",
+         "A Community That Prays: Acts 12:1–19",
+         "A Family at the Cross: John 19:16–27"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "miscarriage",
+      "title": "Grief After Miscarriage",
+      "category": "sets-marriage",
+      "description": "Find space to grieve a pregnancy loss and bring sorrow, questions, and hopes before God.",
+      "content": [
+       {
+        "steps": [
+         "When Life Falls Apart: Job 1:1–22",
+         "Shattered Hopes: 2 Kings 4:8–37",
+         "Grieving in a Marriage: Genesis 29:31–30:24",
+         "Hannah Pours Out Her Heart: 1 Samuel 1:1–28",
+         "Jesus Weeps With the Grieving: John 11:1–44",
+         "David Grieves His Child: 2 Samuel 12:15–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "learning-to-parent",
+      "title": "Learning to Parent",
+      "category": "sets-parenting",
+      "description": "Explore the early joys and challenges of parenting, from welcoming a child to letting go of expectations.",
+      "content": [
+       {
+        "steps": [
+         "Welcoming a Child: Luke 2:1–20",
+         "Presenting Jesus at the Temple: Luke 2:21–40",
+         "A Parent’s Expectations: Matthew 20:20–28",
+         "Facing Difficult Behavior: 1 Samuel 3:1–21",
+         "Entrusting a Child to God: Genesis 22:1–19",
+         "Celebrating a Homecoming: Luke 15:11–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-time",
+      "title": "Family Time",
+      "category": "sets-parenting",
+      "description": "Explore rhythms of meals, rest, worship, and remembering that can help a family share life and faith.",
+      "content": [
+       {
+        "steps": [
+         "Time to Rest: Exodus 16:1–35",
+         "Around the Table: John 13:1–17",
+         "Traditions That Tell a Story: Exodus 12:1–30",
+         "Making Memories Together: Mark 6:30–44",
+         "Worshiping Together: Acts 2:42–47",
+         "Remembering What God Has Done: Joshua 3:14–4:24"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "strong-willed-children",
+      "title": "Raising Strong-Willed Children",
+      "category": "sets-parenting",
+      "description": "Reflect on how to respond with patience and steady guidance when strong wills meet at home.",
+      "content": [
+       {
+        "steps": [
+         "A Child Who Surprises His Parents: Luke 2:41–52",
+         "Choices and Their Consequences: Genesis 3:1–24",
+         "Setting Boundaries: 1 Samuel 3:1–21",
+         "Responding to Anger: Numbers 11:4–34",
+         "Competition Between Siblings: Genesis 25:19–34",
+         "Jacob Wrestles With God: Genesis 32:22–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parenting-teens",
+      "title": "Parenting Teenagers",
+      "category": "sets-parenting",
+      "description": "Consider how to stay connected with teenagers through misunderstandings, choices, and growing independence.",
+      "content": [
+       {
+        "steps": [
+         "Family Strain: Luke 15:11–32",
+         "When Parents Don’t Understand: Luke 2:41–52",
+         "Anger and Impatience: Exodus 32:1–35",
+         "Difficult Decisions: Judges 14:1–20",
+         "A Parent’s Responsibility: 1 Samuel 3:1–21",
+         "Getting Along With Siblings: Genesis 37:1–11"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parenting-through-complex-needs",
+      "title": "Parenting Through Complex Needs",
+      "category": "sets-parenting",
+      "description": "Explore stories about children and caregivers in varied family circumstances, including adoption, disability, and single parenthood.",
+      "content": [
+       {
+        "steps": [
+         "Moses Is Adopted: Exodus 1:22–2:25",
+         "Hagar and Ishmael: Genesis 21:1–21",
+         "A Mother Raising a Child Alone: 1 Kings 17:1–24",
+         "A Man Born Blind: John 9:1–34",
+         "A Child With Unexpected Gifts: Luke 2:41–52",
+         "Esther Is Raised by a Relative: Esther 2:1–18"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "parents-in-pain",
+      "title": "Parents in Pain",
+      "category": "sets-parenting",
+      "description": "Make room for grief and hope when an adult or growing child makes choices you find painful.",
+      "content": [
+       {
+        "steps": [
+         "A Father Who Waits: Luke 15:11–32",
+         "Grief Over Our Children’s Choices: 1 Samuel 2:12–26",
+         "Facing Disappointment: 2 Samuel 13:23–39",
+         "Longing to Reconnect: 2 Samuel 14:1–33",
+         "Seeing Another’s Pain: Luke 22:54–62",
+         "Jesus Restores Peter: John 21:1–25"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "discovering-my-identity",
+      "title": "Discovering My Identity",
+      "category": "sets-youth",
+      "description": "Explore identity, gifts, insecurity, and what it means to be called by Jesus.",
+      "content": [
+       {
+        "steps": [
+         "Being Honest About Myself: Luke 18:9–14",
+         "Jesus Sees Zacchaeus: Luke 19:1–10",
+         "Different Personalities: Luke 10:38–42",
+         "Using My Gifts: Matthew 25:14–30",
+         "Strengths and Weaknesses: Judges 6:1–40",
+         "Jesus Calls Me to Follow: Luke 5:1–11"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-friends",
+      "title": "Finding Friends and Fitting In",
+      "category": "sets-youth",
+      "description": "Talk about being yourself, belonging, and what it takes to become a friend others can count on.",
+      "content": [
+       {
+        "steps": [
+         "Finding Acceptance: Acts 9:20–31",
+         "What God Sees in Us: 1 Samuel 16:1–13",
+         "Being Myself: 1 Samuel 17:12–50",
+         "A Friendship Begins: 1 Samuel 18:1–30",
+         "A Friendship Under Pressure: 1 Samuel 20:1–42",
+         "Friends Who Show Up: Mark 2:1–12"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "what-do-i-believe",
+      "title": "What Do I Believe?",
+      "category": "sets-youth",
+      "description": "Explore basic Christian beliefs through stories about God, Jesus, the Holy Spirit, and the early church.",
+      "content": [
+       {
+        "steps": [
+         "God Creates the World: Genesis 1:1–2:3",
+         "The Promise of Jesus: Luke 1:26–38",
+         "Courage Through the Holy Spirit: Acts 4:1–31",
+         "Life in the Church: Acts 4:32–37",
+         "Jesus Takes Our Place: Mark 15:1–15",
+         "Resurrection and New Life: Matthew 28:1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "surviving-day-to-day",
+      "title": "Getting Through the Day",
+      "category": "sets-youth",
+      "description": "Reflect on pressure, loneliness, disappointment, and failure in everyday life.",
+      "content": [
+       {
+        "steps": [
+         "Facing the Storm: Mark 4:35–41",
+         "The Daily Grind: Exodus 5:1–21",
+         "Making the Most of My Abilities: Matthew 25:14–30",
+         "Feeling Alone: Mark 14:32–42",
+         "Facing Disappointment: Matthew 26:47–56",
+         "When I Fail: Luke 22:54–62"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "getting-along-with-parents",
+      "title": "Getting Along With Parents",
+      "category": "sets-youth",
+      "description": "Talk about expectations, disagreements, and making things right at home.",
+      "content": [
+       {
+        "steps": [
+         "A Parent’s Request: John 2:1–11",
+         "A Parent’s Expectations: Matthew 20:20–28",
+         "Tension in the Family: Luke 2:41–52",
+         "When Family Doesn’t Understand: Mark 3:20–35",
+         "Disagreeing About Relationships: Judges 14:1–20",
+         "Making Things Right: Luke 15:11–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "tough-choices-for-youth",
+      "title": "Tough Choices for Youth",
+      "category": "sets-youth",
+      "description": "Explore how faith can shape your choices amid peer pressure, temptation, and difficult situations.",
+      "content": [
+       {
+        "steps": [
+         "Facing Temptation: Matthew 3:13–4:11",
+         "Decisions That Hurt Others: 2 Samuel 11:1–27",
+         "Bringing Secrets Into the Open: 2 Samuel 12:1–14",
+         "When Others Apply Pressure: Mark 6:14–29",
+         "Knowing When to Say No: Daniel 1:1–21",
+         "Taking a Stand: Daniel 6:1–24"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "relationships-at-work",
+      "title": "Relationships at Work",
+      "category": "sets-marketplace",
+      "description": "Explore how to relate to coworkers, supervisors, and competitors with humility and integrity.",
+      "content": [
+       {
+        "steps": [
+         "Serving Alongside Others: Mark 10:35–45",
+         "Dealing With a Difficult Leader: 1 Samuel 24:1–22",
+         "Using Authority Generously: Ruth 2:1–23",
+         "Showing Grace to Competitors: 2 Kings 6:8–23",
+         "Taking Direction From God: Judges 7:1–25",
+         "Following the Spirit’s Lead: Acts 18:5–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stress-at-work",
+      "title": "Stress at Work",
+      "category": "sets-marketplace",
+      "description": "Look at how people in Scripture face pressure, unfair treatment, and the need for rest.",
+      "content": [
+       {
+        "steps": [
+         "Finding Calm in a Storm: Mark 4:35–41",
+         "Facing Mistreatment at Work: Genesis 39:1–23",
+         "Taking Others’ Needs to God: Genesis 18:16–33",
+         "When Plans Fall Apart: Genesis 11:1–9",
+         "Making Room for Rest: Mark 6:30–44",
+         "Letting Others Help: Exodus 17:1–16"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "business-ethics",
+      "title": "Business Ethics",
+      "category": "sets-marketplace",
+      "description": "Consider what honesty, conscience, and responsibility look like in decisions about money and work.",
+      "content": [
+       {
+        "steps": [
+         "Integrity Under Pressure: Job 1:1–22",
+         "The Cost of Dishonesty: Acts 5:1–11",
+         "What We Value Most: Luke 12:13–21",
+         "Judgment and Conscience: Luke 16:1–15",
+         "Integrity and Authority: Mark 12:13–17",
+         "Looking Back on a Life of Integrity: Job 42:7–17"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "finding-the-right-job",
+      "title": "Finding the Right Job",
+      "category": "sets-marketplace",
+      "description": "Reflect on vocation and contentment through seasons of uncertainty, unemployment, or work that feels like a poor fit.",
+      "content": [
+       {
+        "steps": [
+         "When a Task Feels Beneath Me: John 13:1–17",
+         "When I’m Out of My Depth: Exodus 18:1–27",
+         "When Work Is Taken Away: Genesis 37:12–36",
+         "A Calling in the Wilderness: Exodus 3:1–22",
+         "When Work Feels Empty: Exodus 5:1–21",
+         "Finding Work That Matters: Acts 16:1–32"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "bored-and-burned-out",
+      "title": "Bored and Burned Out",
+      "category": "sets-marketplace",
+      "description": "Explore changes in attitude, direction, and purpose when work has become draining or repetitive.",
+      "content": [
+       {
+        "steps": [
+         "Finding a Reason to Begin Again: John 5:1–15",
+         "Being Present to the Person in Front of Me: Acts 8:26–40",
+         "Considering a New Direction: Genesis 11:27–12:9",
+         "Seeing What God Can Do Through Me: Luke 5:1–11",
+         "Examining My Attitude: Jonah 1:1–17",
+         "Deciding Whether to Stay or Go: Judges 6:1–40"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "entrepreneurs",
+      "title": "Entrepreneurs",
+      "category": "sets-marketplace",
+      "description": "Follow Jacob’s story to reflect on risk, setbacks, perseverance, and how you measure success.",
+      "content": [
+       {
+        "steps": [
+         "Taking the First Risk: Genesis 31:1–21",
+         "When My Reputation Is at Stake: Genesis 31:22–55",
+         "Counting the Personal Cost: Genesis 32:1–21",
+         "Letting Go of Certainty: Genesis 32:22–32",
+         "Making Slow Progress: Genesis 33:1–20",
+         "Remembering What Success Is For: Genesis 35:1–15"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "self-worth",
+      "title": "Self-Worth",
+      "category": "sets-special-needs",
+      "description": "Explore what it means to be made, seen, and welcomed by God when it is hard to accept your own worth.",
+      "content": [
+       {
+        "steps": [
+         "Made in God’s Image: Genesis 1:1–2:3",
+         "Welcomed by Jesus: Luke 19:1–10",
+         "God Looks at the Heart: 1 Samuel 16:1–13",
+         "Healthy Humility: Luke 18:9–14",
+         "Equipped by God: Exodus 4:1–17",
+         "What We Can Give: Mark 12:41–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "financial-stress",
+      "title": "Financial Stress",
+      "category": "sets-special-needs",
+      "description": "Consider responsibility, hard decisions, and mutual help when money is tight or debt feels overwhelming.",
+      "content": [
+       {
+        "steps": [
+         "When We Hit Bottom: Luke 15:11–32",
+         "Facing Pressure: Luke 4:14–30",
+         "Taking Responsibility: Matthew 25:14–30",
+         "Making Hard Decisions: Luke 16:1–15",
+         "Sharing What We Have: Acts 4:32–37",
+         "Trusting God in Need: 2 Kings 4:1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "living-with-pain",
+      "title": "Living With Pain",
+      "category": "sets-special-needs",
+      "description": "Bring experiences of pain and isolation into conversation with stories of compassion, friendship, and persistent prayer.",
+      "content": [
+       {
+        "steps": [
+         "Where Is God When I Hurt?: John 5:1–15",
+         "When People Look for Someone to Blame: John 9:1–34",
+         "Pain and Shame: Mark 5:24–34",
+         "Friends Who Carry Us: Mark 2:1–12",
+         "Job’s Suffering: Job 2:1–10",
+         "The Courage to Keep Asking: Luke 18:1–8"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "caregivers",
+      "title": "Caregivers",
+      "category": "sets-special-needs",
+      "description": "Explore rest, boundaries, and shared responsibility when someone depends on your care.",
+      "content": [
+       {
+        "steps": [
+         "Taking a Break: Exodus 16:1–35",
+         "Coping With Demands: Exodus 17:1–16",
+         "Sharing the Load: Exodus 18:1–27",
+         "Setting Limits: Luke 10:38–42",
+         "Making Time to Pray: Mark 1:29–39",
+         "Caring for Those in Need: Matthew 25:31–46"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "when-the-kids-leave-home",
+      "title": "When the Kids Leave Home",
+      "category": "sets-special-needs",
+      "description": "Explore the loss, freedom, and new purpose that can come when children leave home.",
+      "content": [
+       {
+        "steps": [
+         "Facing a Hard Transition: Ruth 1:1–22",
+         "Finding a New Perspective: Ruth 4:1–22",
+         "Asking What Matters Next: Luke 12:13–21",
+         "Hearing God’s Call: Genesis 11:27–12:9",
+         "Finding a New Way to Serve: Exodus 3:1–22",
+         "Stepping Out in Faith: Matthew 14:22–33"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "growing-older",
+      "title": "Growing Older",
+      "category": "sets-special-needs",
+      "description": "Look back with gratitude and reflect on calling, blessing, and what you can pass on as you grow older.",
+      "content": [
+       {
+        "steps": [
+         "A Journey of Faith: Genesis 11:27–12:9",
+         "Never Too Old to Begin: Genesis 6:5–7:12",
+         "The Power of Blessing: Luke 2:21–40",
+         "Passing On Responsibility: Numbers 27:12–23",
+         "Remembering God’s Faithfulness: Joshua 23:1–16",
+         "Looking Ahead With Hope: John 11:1–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healthy-habits",
+      "title": "Healthy Habits",
+      "category": "sets-recovery",
+      "description": "Reflect on daily choices, setbacks, and perseverance while building habits you can sustain.",
+      "content": [
+       {
+        "steps": [
+         "When Resolve Runs Out: Mark 14:32–42",
+         "Making a Deliberate Choice: Daniel 1:1–21",
+         "Enough for Each Day: Exodus 16:1–35",
+         "When Cravings Take Over: Numbers 11:4–34",
+         "When We Want to Turn Back: Numbers 13:26–14:45",
+         "Keeping at It: Joshua 5:13–6:21"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healing-broken-relationships",
+      "title": "Healing Broken Relationships",
+      "category": "sets-recovery",
+      "description": "Explore the hopes, fears, and choices involved in reaching toward reconciliation after a painful rupture.",
+      "content": [
+       {
+        "steps": [
+         "Hoping for Homecoming: Luke 15:11–32",
+         "Longing for Reconciliation: 2 Samuel 14:1–33",
+         "Considering Forgiveness: Matthew 18:21–35",
+         "Taking the First Step: Genesis 45:1–28",
+         "Preparing for a Difficult Meeting: Genesis 32:1–21",
+         "Jacob and Esau Meet Again: Genesis 33:1–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "after-divorce",
+      "title": "Finding Your Feet After Divorce",
+      "category": "sets-recovery",
+      "description": "Make room to talk about anger, loss, identity, and hope as you find your feet after divorce.",
+      "content": [
+       {
+        "steps": [
+         "The Loss of a Dream: Ruth 1:1–22",
+         "Dealing With Anger: Genesis 4:1–26",
+         "Considering Forgiveness: Matthew 18:21–35",
+         "When I Feel Unseen: Mark 5:24–34",
+         "God Cares for a Mother and Child: 1 Kings 17:1–24",
+         "Hope on the Road: Luke 24:13–35"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "grief-and-loss",
+      "title": "Grief and Loss",
+      "category": "sets-recovery",
+      "description": "Read stories of loss and reflect on the different emotions grief can bring and the hope we can hold onto.",
+      "content": [
+       {
+        "steps": [
+         "When Loss Is Hard to Believe: 2 Kings 4:8–37",
+         "Giving Voice to Anger: Ruth 1:1–22",
+         "When We Plead With God: 2 Samuel 12:15–25",
+         "Deep Sorrow: Genesis 37:12–36",
+         "Living With Loss: Job 2:1–10",
+         "Hope in the Face of Death: John 11:1–44"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "healing-after-abuse",
+      "title": "Healing After Abuse",
+      "category": "sets-recovery",
+      "description": "Read stories of pain, dignity, and being heard, with room for each person to share only what feels safe.",
+      "content": [
+       {
+        "steps": [
+         "Tamar’s Story: 2 Samuel 13:1–22",
+         "Jesus Restores Dignity: Mark 5:24–34",
+         "A Story About Forgiveness: Matthew 18:21–35",
+         "You Are Not Alone: 1 Kings 19:1–18",
+         "David Keeps His Distance: 1 Samuel 24:1–22",
+         "Hope on the Road to Emmaus: Luke 24:13–35"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "twelve-steps",
+      "title": "12 Steps and Recovery",
+      "category": "sets-recovery",
+      "description": "Explore six passages about facing addiction honestly, asking for help, making amends, and beginning to live differently.",
+      "content": [
+       {
+        "steps": [
+         "Moving Beyond Denial: Luke 18:9–14",
+         "Turning to God: 1 Kings 18:16–40",
+         "Coming to Jesus for Help: Luke 8:26–39",
+         "Confession and Turning Around: 2 Kings 23:1–25",
+         "Making Amends: Luke 19:1–10",
+         "Walking Into Freedom: Exodus 14:5–31"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "stories-of-jesus-for-families",
+      "title": "Stories of Jesus",
+      "category": "sets-families-and-kids",
+      "description": "Read one story together at a time, from Jesus coming into the world to his sending out the disciples.",
+      "content": [
+       "You can pair these passages with The Jesus Storybook Bible. In the English edition, the matching stories start on pages 176, 208, 214, 236, 244, 264, 272, 280, 286, 302, 310, and 318, in the order listed below.",
+       {
+        "steps": [
+         "Jesus Comes Into the World: John 1:1–14",
+         "Jesus Calls His First Disciples: Luke 5:1–11",
+         "Jesus Helps a Girl and a Woman: Luke 8:40–56",
+         "Jesus Calms the Storm: Matthew 8:23–27",
+         "Jesus Feeds the Crowd: John 6:1–15",
+         "Jesus Visits Zacchaeus: Luke 19:1–10",
+         "The Lost Son Comes Home: Luke 15:11–32",
+         "A Woman Anoints Jesus: Luke 7:36–50",
+         "Jesus Washes His Disciples’ Feet: John 13:1–17",
+         "Jesus Dies on the Cross: Luke 23:26–49",
+         "Mary Meets the Risen Jesus: John 20:1–18",
+         "Jesus Sends His Disciples: Matthew 28:16–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "connecting-with-god-as-a-family",
+      "title": "Connecting With God",
+      "category": "sets-families-and-kids",
+      "description": "Explore how to talk with God, who Jesus welcomes, and what it means to come to him.",
+      "content": [
+       {
+        "steps": [
+         "How Can We Talk With God?: Matthew 6:5–15",
+         "Whom Does God Hear and Welcome?: Luke 18:9–17",
+         "God Is Near: Acts 17:24–31",
+         "Jesus Invites Us to Come: John 14:1–6; Matthew 11:28–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "together-as-a-family",
+      "title": "Together as a Family",
+      "category": "sets-families-and-kids",
+      "description": "Talk with children about everyday worries, praying together, and practical ways to care for others.",
+      "content": [
+       {
+        "steps": [
+         "When We Worry: Matthew 6:25–34",
+         "The Good Samaritan: Luke 10:25–37",
+         "Learning to Pray: Matthew 6:5–21",
+         "Shining Like Lights: Philippians 2:12–18",
+         "Friends Bring a Man to Jesus: Luke 5:17–39",
+         "Building on Rock: Matthew 7:24–27",
+         "The Lost Sheep: Luke 15:1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-relationships",
+      "title": "Family Relationships",
+      "category": "sets-families-and-kids",
+      "description": "Use these stories to talk about getting along, handling disagreements, and staying close when family life changes.",
+      "content": [
+       {
+        "steps": [
+         "Mary and Martha Welcome Jesus: Luke 10:38–42",
+         "Ruth Stays With Naomi: Ruth 1:1–22",
+         "A Father and Two Sons: Luke 15:11–32",
+         "Abram and Lot Make Room for Each Other: Genesis 13:1–18",
+         "Cain and Abel: Genesis 4:1–16",
+         "Abraham and Sarah in Gerar: Genesis 20:1–18"
+        ]
+       }
       ]
      }
     ],
     "scripture_cards": true,
     "banded": true,
-    "nav_divider": true
+    "categories": [
+     {
+      "id": "sets-exploring-jesus",
+      "title": "Exploring Jesus"
+     },
+     {
+      "id": "sets-discipleship-and-community",
+      "title": "Discipleship and Community"
+     },
+     {
+      "id": "sets-men",
+      "title": "Men"
+     },
+     {
+      "id": "sets-women",
+      "title": "Women"
+     },
+     {
+      "id": "sets-singles",
+      "title": "Singles"
+     },
+     {
+      "id": "sets-marriage",
+      "title": "Marriage"
+     },
+     {
+      "id": "sets-parenting",
+      "title": "Parenting"
+     },
+     {
+      "id": "sets-families-and-kids",
+      "title": "Families and Kids"
+     },
+     {
+      "id": "sets-youth",
+      "title": "Youth"
+     },
+     {
+      "id": "sets-marketplace",
+      "title": "Workplace"
+     },
+     {
+      "id": "sets-special-needs",
+      "title": "Life Circumstances"
+     },
+     {
+      "id": "sets-recovery",
+      "title": "Recovery"
+     }
+    ]
    }
   ]
  }

@@ -358,18 +358,20 @@ def scripture_group_rows(items, key, *, numbered=False):
         return f'<ol class="scripture-numbered">{"".join(rows)}</ol>'
     return f'<ul style="list-style:none;margin:0;padding:0">{"".join(rows)}</ul>'
 
-def group_cards(b, k):
+def group_cards(b, k, *, heading_tag="h3"):
     gs = []
     marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
         if columns := b.get("practice_columns"):
             key = f"{k}.{gi}"
-            gs.append(f'<div class="group"><h3 id="{key}-heading" data-key="{key}-h">{marker}{esc(g["h"])}</h3>'
+            gs.append(f'<div class="group"><{heading_tag} id="{key}-heading" data-key="{key}-h">'
+                      f'{marker}{esc(g["h"])}</{heading_tag}>'
                       + scripture_practice_rows(g, key, columns) + '</div>')
             continue
         key = f"{k}.{gi}"
         rows = scripture_group_rows(g["items"], key, numbered=g.get("numbered", False))
-        heading = f'<h3 data-key="{key}-h">{marker}{esc(g["h"])}</h3>' if g.get("h") else ""
+        heading = (f'<{heading_tag} data-key="{key}-h">{marker}{esc(g["h"])}</{heading_tag}>'
+                   if g.get("h") else "")
         gs.append(f'<div class="group">{heading}{rows}</div>')
     classes = "groups scripture-cards single-set" if b.get("single_set") else "groups scripture-cards"
     return f'<div class="{classes}">{"".join(gs)}</div>'
@@ -756,39 +758,93 @@ def meeting_note_extras(note, key, lang, page_url):
     return "".join(parts)
 
 
+def handbook_scripture_content(group, key, lang, *, heading_tag="h3"):
+    entries = group.get("content", [])
+    parts = handbook_content((entry for entry in entries if isinstance(entry, str)), key)
+    if source_tool := group.get("source_tool"):
+        scripture_set = source_scripture_set(source_tool, group["id"], lang)
+        if scripture_set.get("lead"):
+            parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
+    elif source_tool := group.get("passages_from"):
+        passages = source_dbs_set(source_tool, group["id"], lang)
+        scripture_set = dict(single_set=True, groups=[{**passages, "h": None}])
+    else:
+        scripture_set = dict(single_set=True, groups=handbook_scripture_groups(entries))
+    if scripture_set["groups"]:
+        parts.append(group_cards(scripture_set, f"{key}-set", heading_tag=heading_tag))
+    return parts
+
+
+def scripture_set_disclosure(group, key, lang):
+    anchor = esc(group["id"])
+    title = esc(group["title"])
+    description = rich(group["description"])
+    body = "\n".join(handbook_scripture_content(group, key, lang, heading_tag="h4"))
+    return (f'<details class="scripture-set" id="{anchor}-section">\n'
+            f'<summary id="{anchor}" aria-labelledby="{anchor}-title" aria-describedby="{anchor}-description">'
+            f'<h3 aria-labelledby="{anchor}-title"><span id="{anchor}-title" data-key="{key}-h">{title}</span>'
+            f'<span class="scripture-set-description" id="{anchor}-description" data-key="{key}-description">'
+            f'{description}</span>{DISCLOSURE_ICON}</h3></summary>\n'
+            f'<div class="scripture-set-passages">{body}</div></details>')
+
+
+def scripture_directory(categories, label, lang):
+    search_label, placeholder, clear, result_count, no_results = (
+        ("Iščite po sklopih", "Naslov, tema ali odlomek", "Počisti",
+         "Zadetki ({count})", "Noben sklop ne ustreza iskanju.")
+        if lang == "sl" else
+        ("Search Scripture sets", "Title, topic, or Bible reference", "Clear",
+         "Matching sets ({count})", "No Scripture sets match your search.")
+    )
+    links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
+                    f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
+    return ('<div class="wrap"><div class="scripture-directory">'
+            '<nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
+            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav>'
+            '<div class="scripture-search" role="search" hidden>'
+            f'<label for="scripture-search">{esc(search_label)}</label>'
+            '<div class="scripture-search-field">'
+            f'<input id="scripture-search" type="search" placeholder="{esc(placeholder)}" autocomplete="off">'
+            f'<button type="button" class="scripture-search-clear" hidden>{esc(clear)}</button></div>'
+            f'<p class="scripture-search-status" role="status" data-count="{esc(result_count)}" '
+            f'data-empty="{esc(no_results)}"></p></div></div></div>')
+
+
 def b_handbook(b, k, lang):
+    categories = b.get("categories")
     groups = b["sections"]
-    scripture_cards = b.get("scripture_cards")
     content = []
     if nav_label := b.get("nav_label"):
         if intro := b.get("nav_intro"):
             content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
-        content.append(overview_nav(groups, nav_label))
+        nav = scripture_directory(categories, nav_label, lang) if categories else overview_nav(groups, nav_label)
+        content.append(nav)
         if b.get("nav_divider"):
             content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
+    if categories:
+        for i, category in enumerate(categories, 1):
+            anchor = esc(category["id"])
+            title = esc(category["title"])
+            # End on ivory so the paper-colored related section has a clear boundary.
+            band = " paper" if (len(categories) - i) % 2 else ""
+            sets = "\n".join(scripture_set_disclosure(group, f"{k}.{j}", lang)
+                             for j, group in enumerate(groups, 1) if group["category"] == category["id"])
+            content.append(f'<section class="handbook-section handbook-band scripture-category{band}" '
+                           f'aria-labelledby="{anchor}"><div class="wrap"><div class="handbook-copy">'
+                           f'<h2 id="{anchor}" tabindex="-1">{title}</h2>\n{sets}</div></div></section>')
+        content.append('<script src="/viri/scripture-sets.js" defer></script>')
+        return "\n".join(content)
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
         parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
         entries = group.get("content", [])
-        if scripture_cards:
-            parts.extend(handbook_content((entry for entry in entries if isinstance(entry, str)), key))
-        if source_tool := group.get("source_tool"):
-            scripture_set = source_scripture_set(source_tool, group["id"], lang)
-            if scripture_set.get("lead"):
-                parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
-            parts.append(group_cards(scripture_set, f"{key}-set"))
-        if source_tool := group.get("passages_from"):
-            passages = source_dbs_set(source_tool, group["id"], lang)
-            parts.append(group_cards(dict(single_set=True, groups=[{**passages, "h": None}]), f"{key}-set"))
-        if scripture_cards:
-            if passage_groups := handbook_scripture_groups(entries):
-                parts.append(group_cards(dict(single_set=True, groups=passage_groups), f"{key}-set"))
+        classes = "handbook-section"
+        if b.get("scripture_cards"):
+            classes += " scripture-sets"
+            parts.extend(handbook_scripture_content(group, key, lang))
         else:
             parts.extend(handbook_content(entries, key))
-        classes = "handbook-section"
-        if scripture_cards:
-            classes += " scripture-sets"
         if b.get("banded"):
             classes += " handbook-band"
             if group_index % 2 == 0:
@@ -963,6 +1019,8 @@ def build(tool, lang):
     if "groups" in block_types or any(b.get("scripture_cards") or b.get("passages") or b.get("passages_from")
                                       for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-sets.css").read_text(encoding="utf-8")
+    if any(b["type"] == "handbook" and b.get("categories") for b in c["blocks"]):
+        css += (ROOT / "scripts/scripture-categories.css").read_text(encoding="utf-8")
     if any(item.get("bullet_image") for b in c["blocks"] if b["type"] == "steps" for item in b["items"]):
         css += (ROOT / "scripts/step-illustration.css").read_text(encoding="utf-8")
     if "hymnal" in block_types:
