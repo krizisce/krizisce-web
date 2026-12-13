@@ -1464,6 +1464,84 @@
         ]
        }
       ]
+     },
+     {
+      "id": "stories-of-jesus-for-families",
+      "title": "Zgodbe o Jezusu",
+      "category": "sets-families-and-kids",
+      "description": "Skupaj berite po eno zgodbo, od Jezusovega prihoda na svet do trenutka, ko pošlje učence.",
+      "content": [
+       "Te odlomke lahko berete skupaj z zgodbami iz knjige The Jesus Storybook Bible. V angleški izdaji se ustrezne zgodbe začnejo na straneh 176, 208, 214, 236, 244, 264, 272, 280, 286, 302, 310 in 318, v spodnjem vrstnem redu.",
+       {
+        "steps": [
+         "Jezus pride na svet: Janez 1,1–14",
+         "Jezus pokliče prve učence: Luka 5,1–11",
+         "Jezus pomaga deklici in ženi: Luka 8,40–56",
+         "Jezus pomiri vihar: Matej 8,23–27",
+         "Jezus nasiti množico: Janez 6,1–15",
+         "Jezus obišče Zaheja: Luka 19,1–10",
+         "Izgubljeni sin se vrne domov: Luka 15,11–32",
+         "Žena mazili Jezusa: Luka 7,36–50",
+         "Jezus učencem umije noge: Janez 13,1–17",
+         "Jezus umre na križu: Luka 23,26–49",
+         "Marija sreča vstalega Jezusa: Janez 20,1–18",
+         "Jezus pošlje učence: Matej 28,16–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "connecting-with-god-as-a-family",
+      "title": "Povezovanje z Bogom",
+      "category": "sets-families-and-kids",
+      "description": "Odkrijte, kako se pogovarjati z Bogom, koga Jezus sprejema in kaj pomeni priti k njemu.",
+      "content": [
+       {
+        "steps": [
+         "Kako se lahko pogovarjamo z Bogom?: Matej 6,5–15",
+         "Koga Bog sliši in sprejema?: Luka 18,9–17",
+         "Bog je blizu: Apostolska dela 17,24–31",
+         "Jezus nas vabi k sebi: Janez 14,1–6; Matej 11,28–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "together-as-a-family",
+      "title": "Skupaj kot družina",
+      "category": "sets-families-and-kids",
+      "description": "Z otroki se pogovorite o vsakdanjih skrbeh, skupni molitvi in o tem, kako lahko pomagate drugim.",
+      "content": [
+       {
+        "steps": [
+         "Ko nas skrbi: Matej 6,25–34",
+         "Usmiljeni Samarijan: Luka 10,25–37",
+         "Učimo se moliti: Matej 6,5–21",
+         "Svetiti kakor luči: Filipljanom 2,12–18",
+         "Prijatelji prinesejo moža k Jezusu: Luka 5,17–39",
+         "Graditi na skali: Matej 7,24–27",
+         "Izgubljena ovca: Luka 15,1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-relationships",
+      "title": "Odnosi v družini",
+      "category": "sets-families-and-kids",
+      "description": "Ob teh zgodbah se pogovorite o tem, kako se razumeti, reševati nesoglasja in ostati povezani ob družinskih spremembah.",
+      "content": [
+       {
+        "steps": [
+         "Marija in Marta sprejmeta Jezusa: Luka 10,38–42",
+         "Ruta ostane z Naomi: Ruta 1,1–22",
+         "Oče in dva sinova: Luka 15,11–32",
+         "Abram in Lot naredita prostor drug za drugega: Geneza 13,1–18",
+         "Kajn in Abel: Geneza 4,1–16",
+         "Abraham in Sara v Gerarju: Geneza 20,1–18"
+        ]
+       }
+      ]
      }
     ],
     "scripture_cards": true,
@@ -1497,6 +1575,10 @@
      {
       "id": "sets-parenting",
       "title": "Starševstvo"
+     },
+     {
+      "id": "sets-families-and-kids",
+      "title": "Družine in otroci"
      },
      {
       "id": "sets-youth",
@@ -2978,6 +3060,84 @@
         ]
        }
       ]
+     },
+     {
+      "id": "stories-of-jesus-for-families",
+      "title": "Stories of Jesus",
+      "category": "sets-families-and-kids",
+      "description": "Read one story together at a time, from Jesus coming into the world to his sending out the disciples.",
+      "content": [
+       "You can pair these passages with The Jesus Storybook Bible. In the English edition, the matching stories start on pages 176, 208, 214, 236, 244, 264, 272, 280, 286, 302, 310, and 318, in the order listed below.",
+       {
+        "steps": [
+         "Jesus Comes Into the World: John 1:1–14",
+         "Jesus Calls His First Disciples: Luke 5:1–11",
+         "Jesus Helps a Girl and a Woman: Luke 8:40–56",
+         "Jesus Calms the Storm: Matthew 8:23–27",
+         "Jesus Feeds the Crowd: John 6:1–15",
+         "Jesus Visits Zacchaeus: Luke 19:1–10",
+         "The Lost Son Comes Home: Luke 15:11–32",
+         "A Woman Anoints Jesus: Luke 7:36–50",
+         "Jesus Washes His Disciples’ Feet: John 13:1–17",
+         "Jesus Dies on the Cross: Luke 23:26–49",
+         "Mary Meets the Risen Jesus: John 20:1–18",
+         "Jesus Sends His Disciples: Matthew 28:16–20"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "connecting-with-god-as-a-family",
+      "title": "Connecting With God",
+      "category": "sets-families-and-kids",
+      "description": "Explore how to talk with God, who Jesus welcomes, and what it means to come to him.",
+      "content": [
+       {
+        "steps": [
+         "How Can We Talk With God?: Matthew 6:5–15",
+         "Whom Does God Hear and Welcome?: Luke 18:9–17",
+         "God Is Near: Acts 17:24–31",
+         "Jesus Invites Us to Come: John 14:1–6; Matthew 11:28–30"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "together-as-a-family",
+      "title": "Together as a Family",
+      "category": "sets-families-and-kids",
+      "description": "Talk with children about everyday worries, praying together, and practical ways to care for others.",
+      "content": [
+       {
+        "steps": [
+         "When We Worry: Matthew 6:25–34",
+         "The Good Samaritan: Luke 10:25–37",
+         "Learning to Pray: Matthew 6:5–21",
+         "Shining Like Lights: Philippians 2:12–18",
+         "Friends Bring a Man to Jesus: Luke 5:17–39",
+         "Building on Rock: Matthew 7:24–27",
+         "The Lost Sheep: Luke 15:1–7"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "family-relationships",
+      "title": "Family Relationships",
+      "category": "sets-families-and-kids",
+      "description": "Use these stories to talk about getting along, handling disagreements, and staying close when family life changes.",
+      "content": [
+       {
+        "steps": [
+         "Mary and Martha Welcome Jesus: Luke 10:38–42",
+         "Ruth Stays With Naomi: Ruth 1:1–22",
+         "A Father and Two Sons: Luke 15:11–32",
+         "Abram and Lot Make Room for Each Other: Genesis 13:1–18",
+         "Cain and Abel: Genesis 4:1–16",
+         "Abraham and Sarah in Gerar: Genesis 20:1–18"
+        ]
+       }
+      ]
      }
     ],
     "scripture_cards": true,
@@ -3011,6 +3171,10 @@
      {
       "id": "sets-parenting",
       "title": "Parenting"
+     },
+     {
+      "id": "sets-families-and-kids",
+      "title": "Families and Kids"
      },
      {
       "id": "sets-youth",

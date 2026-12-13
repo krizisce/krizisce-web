@@ -825,7 +825,8 @@ def b_handbook(b, k, lang):
         for i, category in enumerate(categories, 1):
             anchor = esc(category["id"])
             title = esc(category["title"])
-            band = " paper" if i % 2 == 0 else ""
+            # End on ivory so the paper-colored related section has a clear boundary.
+            band = " paper" if (len(categories) - i) % 2 else ""
             sets = "\n".join(scripture_set_disclosure(group, f"{k}.{j}", lang)
                              for j, group in enumerate(groups, 1) if group["category"] == category["id"])
             content.append(f'<section class="handbook-section handbook-band scripture-category{band}" '
