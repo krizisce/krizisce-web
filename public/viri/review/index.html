@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Viri and DBS · Križišče design review</title>
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #0F243F;
+      --blue: #1F4064;
+      --slate: #335C7D;
+      --orange: #C36F2D;
+      --gold: #DEA33A;
+      --ivory: #F8F3E8;
+      --page: var(--ivory);
+      --ink: var(--navy);
+      --detail: var(--slate);
+      --accent: var(--blue);
+      --heading: Poppins, system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --page: var(--navy);
+        --ink: var(--ivory);
+        --detail: var(--ivory);
+        --accent: var(--gold);
+      }
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      padding: 18px clamp(12px, 3vw, 40px) max(22px, env(safe-area-inset-bottom));
+      background: var(--page);
+      color: var(--ink);
+      font: 400 1rem/1.45 "Schibsted Grotesk", system-ui, sans-serif;
+    }
+    main { max-width: 860px; margin: auto }
+    main[data-device=desktop] { max-width: 1540px }
+    header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px }
+    header svg { width: clamp(32px, 4vw, 48px); flex-shrink: 0 }
+    h1 { margin: 0; font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--heading); letter-spacing: -.045em }
+    em { font: italic 400 1.06em/1 Newsreader, Georgia, serif; letter-spacing: -.025em }
+    .eyebrow {
+      color: var(--detail);
+      margin: 0 0 3px;
+      font-size: .73rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+    }
+    .settings { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 8px 12px }
+    label { min-width: 0; font-size: .86rem; font-weight: 600; color: var(--detail) }
+    label:first-child { grid-column: 1 / -1 }
+    select, button {
+      font: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--page);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 3px;
+      border: 1px solid var(--detail);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+    .versions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      gap: 6px;
+      background: var(--page);
+      padding: 10px 0;
+    }
+    button { border: 1px solid var(--detail); border-radius: 14px; padding: 6px 2px; font-weight: 600 }
+    button small { display: block; font-size: .8rem; font-weight: 400 }
+    button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--page) }
+    figure { margin: 0 auto; width: min(100%, 390px); min-width: 0 }
+    main[data-device=desktop] figure { width: 100% }
+    figcaption { display: none; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 0 8px }
+    figcaption strong { font: 600 1.18rem/1.25 var(--heading); letter-spacing: -.03em }
+    figcaption strong::before {
+      display: inline-block;
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    #proposed strong::before { background: var(--gold) }
+    figcaption span { font-size: .86rem; color: var(--detail) }
+    figure a {
+      display: block;
+      border-radius: 12px;
+      outline: 1px solid var(--slate);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    img { display: block; width: 100%; height: auto }
+    footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; margin-top: 16px }
+    footer p { margin: 0; color: var(--detail); font-size: .86rem }
+    footer button {
+      border: 0;
+      color: var(--accent);
+      padding-inline: 0;
+      text-align: start;
+    }
+    footer button::after { content: " →"; display: inline-block; margin-left: 6px }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+    @media (max-width: 22rem) {
+      .settings { grid-template-columns: minmax(0, 1fr) }
+      .eyebrow { letter-spacing: .06em }
+    }
+    @media (max-width: 739px) {
+      .screens[data-show=current] #proposed, .screens[data-show=proposed] #current { display: none }
+    }
+    @media (min-width: 740px) {
+      body { padding-block-start: 28px }
+      .settings { grid-template-columns: minmax(0, 1.55fr) 1fr 1fr; gap: 20px; max-width: 860px }
+      label:first-child { grid-column: auto }
+      .versions { display: none }
+      .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; margin-top: 26px }
+      figcaption { display: flex; flex-wrap: wrap }
+      main[data-device=mobile] .screens, main[data-device=mobile] footer { margin-inline: auto; max-width: 810px }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      button { transition: background-color 140ms ease, color 140ms ease }
+      footer button::after { transition: transform 170ms ease-out }
+      footer button:hover::after { transform: translateX(4px) }
+    }
+    @media print {
+      .settings, .versions, footer button { display: none }
+      .screens { display: flex; gap: 16px }
+      .screens figure { display: block !important; flex: 1 }
+      figcaption { display: flex }
+    }
+  </style>
+</head>
+<body>
+<main data-device="mobile">
+  <header>
+    <svg viewBox="50 72 386 366" aria-hidden="true">
+      <path d="M302.55,284.67l71.83,79.78c6.12,6.79,17.3,4.42,20.12-4.28l33.18-102.1c2.82-8.69-4.83-17.19-13.77-15.29l-105,22.32C299.96,267,296.43,277.88,302.55,284.67Z" fill="var(--orange)"/>
+      <path d="M289.94,206.72l98.07-43.66c8.35-3.72,9.54-15.09,2.15-20.47l-86.85-63.1c-7.4-5.37-17.84-.72-18.8,8.37l-11.22,106.77C272.33,203.72,281.58,210.44,289.94,206.72Z" fill="var(--slate)"/>
+      <path d="M211.9,194.63l-11.22-106.77c-.95-9.09-11.4-13.74-18.8-8.37l-86.84,63.1c-7.4,5.38-6.21,16.75,2.15,20.47l98.07,43.66C203.61,210.44,212.86,203.72,211.9,194.63Z" fill="var(--accent)"/>
+      <path d="M176.29,265.1l-105.01-22.32c-8.94-1.9-16.59,6.59-13.77,15.29l33.18,102.1c2.82,8.7,14.01,11.07,20.13,4.28l71.83-79.78C188.77,277.87,185.23,267,176.29,265.1Z" fill="var(--ink)"/>
+      <path d="M232.31,320.75l-53.68,92.97c-4.57,7.92,1.15,17.82,10.29,17.82h107.35c9.15,0,14.86-9.9,10.29-17.82l-53.67-92.97C248.31,312.83,236.88,312.83,232.31,320.75Z" fill="var(--gold)"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Križišče · Design review</p>
+      <h1>Viri <em>and</em> DBS</h1>
+    </div>
+  </header>
+<nav style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:16px;font-weight:600">
+<a style="color:inherit" id="try-viri" href="/viri/en/">Try Viri ↗</a>
+<a style="color:inherit" id="try-dbs" href="/viri/en/discovery-bible-study">Try DBS ↗</a></nav>
+  <div class="settings">
+    <label>Screen
+      <select id="screen">
+        <option value="viri-start">Viri · Resource library</option>
+        <option value="viri-search">Viri · Search for DBS</option>
+        <option value="viri-browse">Viri · Bible resources</option>
+        <option value="dbs-start">DBS · Looking Back</option>
+        <option value="dbs-passage">DBS · Looking Up</option>
+        <option value="dbs-picker">DBS · Choose a passage</option>
+      </select>
+    </label>
+    <label>View
+      <select id="view">
+        <option value="mobile-light">Mobile light</option>
+        <option value="mobile-dark">Mobile dark</option>
+        <option value="desktop-light">Desktop light</option>
+      </select>
+    </label>
+    <label>Language
+      <select id="language">
+        <option value="en">English</option>
+        <option value="sl" lang="sl">Slovenščina</option>
+      </select>
+    </label>
+  </div>
+  <div class="versions" role="group" aria-label="Compare versions">
+    <button aria-pressed="false" aria-controls="current">Current<small>krizisce.com</small></button>
+    <button aria-pressed="true" aria-controls="proposed">Proposed<small>Preview</small></button>
+  </div>
+  <div class="screens" data-show="proposed">
+    <figure id="current">
+      <figcaption><strong>Current</strong><span>krizisce.com</span></figcaption>
+      <a target="_blank" rel="noopener" href="mobile/viri/en-start-light-current.png">
+        <img width="390" height="844" src="mobile/viri/en-start-light-current.png" alt="Current Viri library in English">
+      </a>
+    </figure>
+    <figure id="proposed">
+      <figcaption><strong>Proposed</strong><span>Preview</span></figcaption>
+      <a target="_blank" rel="noopener" href="mobile/viri/en-start-light-proposed.png">
+        <img width="390" height="844" src="mobile/viri/en-start-light-proposed.png" alt="Proposed Viri library in English">
+      </a>
+    </figure>
+  </div>
+  <footer>
+    <p>Open either image at full size. The public pages keep their light colors in dark mode.</p>
+    <button id="next">Next screen</button>
+  </footer>
+  <p class="sr" role="status" id="status"></p>
+</main>
+<script>
+  const screenMenu = document.querySelector('#screen');
+  const viewMenu = document.querySelector('#view');
+  const languageMenu = document.querySelector('#language');
+  const versions = document.querySelectorAll('.versions button');
+  const screenshots = document.querySelector('.screens');
+  const next = document.querySelector('#next');
+  const available = () => [...screenMenu.options].filter(option => !option.disabled);
+
+  function render() {
+    const [device, theme] = viewMenu.value.split('-');
+    const [page, state] = screenMenu.value.split('-');
+    const desktop = device === 'desktop';
+    const language = languageMenu.value;
+    document.getElementById('try-viri').href = language === 'en' ? '/viri/en/' : '/viri/';
+    document.getElementById('try-dbs').href = language === 'en' ? '/viri/en/discovery-bible-study' : '/viri/odkrivanje-svetega-pisma';
+    document.querySelector('main').dataset.device = device;
+    if (desktop && state !== 'start') screenMenu.value = page + '-start';
+    for (const option of screenMenu.options) {
+      option.disabled = desktop && !option.value.endsWith('-start');
+    }
+    const label = [screenMenu.selectedOptions[0].text, languageMenu.selectedOptions[0].text,
+      viewMenu.selectedOptions[0].text].join(', ');
+    for (const figure of screenshots.children) {
+      const link = figure.querySelector('a');
+      const img = link.querySelector('img');
+      const file = [language, desktop ? 'start' : state, theme, figure.id].join('-') + '.png';
+      link.href = device + '/' + page + '/' + file;
+      img.alt = figure.querySelector('strong').textContent + ' · ' + label;
+      img.width = desktop ? 1440 : 390;
+      img.height = desktop ? 1000 : 844;
+      img.src = link.href;
+    }
+    const choices = available();
+    const target = (choices.indexOf(screenMenu.selectedOptions[0]) + 1) % choices.length;
+    next.dataset.screen = choices[target].value;
+    next.textContent = (target ? 'Next · ' : 'Return to ') + choices[target].text;
+    document.querySelector('#status').textContent = label;
+  }
+  for (const menu of [screenMenu, viewMenu, languageMenu]) menu.addEventListener('change', render);
+  for (const button of versions) button.addEventListener('click', () => {
+    for (const version of versions) version.setAttribute('aria-pressed', String(version === button));
+    screenshots.dataset.show = button.getAttribute('aria-controls');
+  });
+  next.addEventListener('click', () => {
+    screenMenu.value = next.dataset.screen;
+    render();
+    screenMenu.focus({preventScroll: true});
+    window.scrollTo(0, 0);
+  });
+  render();
+</script>
+</body>
+</html>

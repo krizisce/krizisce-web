@@ -1,0 +1,50 @@
+/* Križišče core palette. The visual reference and DBS use the same roles. */
+:root {
+  --kz-navy: #0F243F;
+  --kz-deep: #1F4064;
+  --kz-slate: #335C7D;
+  --kz-orange: #C36F2D;
+  --kz-gold: #DEA33A;
+  --kz-ivory: #F8F3E8;
+  color-scheme: light;
+  --canvas: var(--kz-ivory);
+  --surface: var(--kz-ivory);
+  --ink: var(--kz-navy);
+  --muted: var(--kz-slate);
+  --line: var(--kz-slate);
+  --field-border: var(--kz-slate);
+  --accent: var(--kz-deep);
+  --action: var(--kz-deep);
+  --on-action: var(--kz-ivory);
+  --invite: var(--kz-navy);
+  --on-invite: var(--kz-ivory);
+  --focus: var(--kz-deep);
+  --wayfinding: var(--kz-slate);
+  --marker-back: var(--kz-ivory);
+  --logo-blue: var(--kz-deep);
+  --logo-mid: var(--kz-slate);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+/* light-dark follows the system or the explicit preview setting. */
+@supports (color: light-dark(black, white)) {
+  :root {
+    --canvas: light-dark(var(--kz-ivory), var(--kz-navy));
+    --surface: light-dark(var(--kz-ivory), var(--kz-deep));
+    --ink: light-dark(var(--kz-navy), var(--kz-ivory));
+    --muted: light-dark(var(--kz-slate), var(--kz-ivory));
+    --field-border: var(--muted);
+    --accent: light-dark(var(--kz-deep), var(--kz-gold));
+    --action: var(--accent);
+    --on-action: var(--canvas);
+    --invite: light-dark(var(--kz-navy), var(--kz-deep));
+    --focus: var(--accent);
+    --wayfinding: light-dark(var(--kz-slate), var(--kz-gold));
+    --marker-back: var(--canvas);
+    --logo-blue: light-dark(var(--kz-deep), var(--kz-ivory));
+  }
+}

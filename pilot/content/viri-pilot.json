@@ -1,0 +1,696 @@
+{
+  "groups": {
+    "abide": {
+      "en": [
+        "Spend time with God",
+        "Abide"
+      ],
+      "sl": [
+        "Vzemite si čas za Boga",
+        "Prebivajmo"
+      ]
+    },
+    "sow": {
+      "en": [
+        "Share faith with friends",
+        "Sow"
+      ],
+      "sl": [
+        "Govorite o veri s prijatelji",
+        "Sejmo"
+      ]
+    },
+    "root": {
+      "en": [
+        "Read the Bible together",
+        "Root"
+      ],
+      "sl": [
+        "Skupaj berite Sveto pismo",
+        "Ukoreninimo se"
+      ]
+    },
+    "grow": {
+      "en": [
+        "Grow as a group",
+        "Grow"
+      ],
+      "sl": [
+        "Rastite kot skupina",
+        "Rastimo"
+      ]
+    },
+    "harvest": {
+      "en": [
+        "Support new leaders",
+        "Harvest"
+      ],
+      "sl": [
+        "Podprite nove voditelje",
+        "Žetev"
+      ]
+    },
+    "leaders": {
+      "en": [
+        "Lead a team",
+        "Network"
+      ],
+      "sl": [
+        "Vodite ekipo",
+        "Mreža"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "id": "cas-z-bogom",
+      "group": "abide",
+      "keywords": "quiet time devotional scripture alone read bible osebni čas branje molitev samota",
+      "en": {
+        "url": "/viri/en/time-with-god",
+        "name": "Time With God",
+        "desc": "Learn to hear from God through Scripture and prayer."
+      },
+      "sl": {
+        "url": "/viri/cas-z-bogom",
+        "name": "Čas z Bogom",
+        "desc": "Učite se slišati Boga skozi Sveto pismo in molitev."
+      }
+    },
+    {
+      "id": "prebivajmo-myfriends",
+      "group": "abide",
+      "keywords": "friends care listen prayer poslušanje bližnji",
+      "en": {
+        "url": "/viri/en/abide-myfriends",
+        "name": "Abide · MyFriends",
+        "desc": "Receive the Father’s love, pray for the people around you, and care for them in simple ways."
+      },
+      "sl": {
+        "url": "/viri/prebivajmo-myfriends",
+        "name": "Prebivajmo · MyFriends",
+        "desc": "Prejmite Očetovo ljubezen, molite za ljudi okoli sebe in zanje poskrbite s preprostimi dejanji."
+      }
+    },
+    {
+      "id": "zemljevid-oikos",
+      "group": "abide",
+      "keywords": "oikos friends friendship relationships people prijatelji odnosi ljudje",
+      "en": {
+        "url": "/viri/en/oikos-map",
+        "name": "Oikos Map",
+        "desc": "Recognize the people and relational spaces where God has already placed or sent you."
+      },
+      "sl": {
+        "url": "/viri/zemljevid-oikos",
+        "name": "Zemljevid oikos",
+        "desc": "Prepoznajte ljudi in okolja odnosov, kamor vas je Bog že postavil ali poslal."
+      }
+    },
+    {
+      "id": "biti-napolnjen-s-svetim-duhom",
+      "group": "abide",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/being-filled-with-the-holy-spirit",
+        "name": "Being Filled with the Holy Spirit",
+        "desc": "Surrender control to Jesus and depend on the Holy Spirit, including through the practice of Spiritual Breathing."
+      },
+      "sl": {
+        "url": "/viri/biti-napolnjen-s-svetim-duhom",
+        "name": "Biti napolnjen s Svetim Duhom",
+        "desc": "Predajte nadzor Jezusu in se zanašajte na Svetega Duha, tudi s prakso Duhovnega dihanja."
+      }
+    },
+    {
+      "id": "molitev-poslusanja",
+      "group": "abide",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/listening-prayer",
+        "name": "Listening Prayer",
+        "desc": "Listen for where God may already be at work and how He is leading you to respond."
+      },
+      "sl": {
+        "url": "/viri/molitev-poslusanja",
+        "name": "Molitev poslušanja",
+        "desc": "Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu."
+      }
+    },
+    {
+      "id": "molitveni-koledar",
+      "group": "abide",
+      "keywords": "pray for a friend pray for friends daily monthly people prayer prayers molim moliti za prijatelje prijatelja prijateljico vsak dan molitev molite molitev koledar",
+      "en": {
+        "url": "/viri/en/prayer-calendar",
+        "name": "Prayer Calendar",
+        "desc": "Use a monthly calendar to pray consistently and intentionally for people in your oikos."
+      },
+      "sl": {
+        "url": "/viri/molitveni-koledar",
+        "name": "Molitveni koledar",
+        "desc": "Uporabite mesečni koledar, da boste vztrajno in zavestno molili za ljudi v svojem oikosu."
+      }
+    },
+    {
+      "id": "sejmo-myfriends",
+      "group": "sow",
+      "keywords": "share story sharing testimony talk about faith pray with friend kako govoriti o veri pričevanje pogovor moliti s prijateljem",
+      "en": {
+        "url": "/viri/en/sow-myfriends",
+        "name": "Sow · MyFriends",
+        "desc": "Tell a friend how Jesus is at work in your life and pray with them about a real need."
+      },
+      "sl": {
+        "url": "/viri/sejmo-myfriends",
+        "name": "Sejmo · MyFriends",
+        "desc": "Povejte prijatelju, kako Jezus deluje v vašem življenju, in molite z njim za konkretno potrebo."
+      }
+    },
+    {
+      "id": "vizija",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/vision",
+        "name": "Vision",
+        "desc": "Prayerfully describe what you long to see God do around you and identify a faithful next step."
+      },
+      "sl": {
+        "url": "/viri/vizija",
+        "name": "Vizija",
+        "desc": "V molitvi ubesedite, kaj si želite, da bi Bog storil med ljudmi in v krajih, ki vam jih je zaupal, ter prepoznajte naslednji zvesti korak."
+      }
+    },
+    {
+      "id": "molitev-za-svobodo",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/freedom-prayer",
+        "name": "Freedom Prayer",
+        "desc": "Recognize lies, repent, receive forgiveness, rebuke the enemy, and replace lies with God’s truth."
+      },
+      "sl": {
+        "url": "/viri/molitev-za-svobodo",
+        "name": "Molitev za svobodo",
+        "desc": "Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico."
+      }
+    },
+    {
+      "id": "pouk",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/mawl",
+        "name": "MAWL",
+        "desc": "Model, assist, watch, and leave others equipped to practice and pass on disciple-making habits."
+      },
+      "sl": {
+        "url": "/viri/pouk",
+        "name": "POUK",
+        "desc": "Pokažite, opazujte in pomagajte, ugotovite, kaj manjka, ter krenite naprej, da lahko drugi živijo navade delanja učencev in jih predajajo naprej."
+      }
+    },
+    {
+      "id": "molitveni-sprehod",
+      "group": "sow",
+      "keywords": "prayer walk praying walking moliti sprehod",
+      "en": {
+        "url": "/viri/en/prayer-walking",
+        "name": "Prayer Walking",
+        "desc": "As you walk, listen for where God is already at work and intercede for people and places."
+      },
+      "sl": {
+        "url": "/viri/molitveni-sprehod",
+        "name": "Molitveni sprehod",
+        "desc": "Med sprehodom prisluhnite, kje Bog že deluje, in v molitvi posredujte za ljudi in kraje."
+      }
+    },
+    {
+      "id": "post",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/fasting",
+        "name": "Fasting",
+        "desc": "Use fasting to depend on God, listen for where He is already at work, and intercede for people and places."
+      },
+      "sl": {
+        "url": "/viri/post",
+        "name": "Post",
+        "desc": "S postom se učite zanašati na Boga, prisluhniti, kje že deluje, in v molitvi posredovati za ljudi in kraje."
+      }
+    },
+    {
+      "id": "duhovniska-molitev",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/priestly-prayer",
+        "name": "Priestly Prayer",
+        "desc": "Intercede for people and places, resist darkness, and bless what reflects God’s Kingdom."
+      },
+      "sl": {
+        "url": "/viri/duhovniska-molitev",
+        "name": "Duhovniška molitev",
+        "desc": "V molitvi posredujte za ljudi in kraje, upirajte se temi in blagoslavljajte to, kar odseva Božje kraljestvo."
+      }
+    },
+    {
+      "id": "multiply-app",
+      "group": "sow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/multiply-app",
+        "name": "Multiply App",
+        "desc": "Pray for people around you and record where you notice God at work in everyday relationships."
+      },
+      "sl": {
+        "url": "/viri/multiply-app",
+        "name": "Aplikacija Multiply",
+        "desc": "Molite za ljudi okoli sebe in zabeležite, kako Bog deluje v vsakdanjih odnosih."
+      }
+    },
+    {
+      "id": "odkrivanje-svetega-pisma",
+      "group": "root",
+      "keywords": "DBS OSP DŠP DDS D B S discovery bible study listen scripture passage read lead facilitate group small group meeting friends read bible together voditi srečanje skupina vodenje branje svetega pisma s prijatelji odkrivanje vodite pogovor vodim svetem pismu",
+      "en": {
+        "url": "/viri/en/discovery-bible-study",
+        "name": "Discovery Bible Study",
+        "desc": "Use three sets of questions to read a passage, talk it over and put it into practice."
+      },
+      "sl": {
+        "url": "/viri/odkrivanje-svetega-pisma",
+        "name": "Odkrivanje Svetega pisma",
+        "desc": "V treh korakih s skupino preberite odlomek, se o njem pogovorite in ga prenesite v vsakdanje življenje."
+      }
+    },
+    {
+      "id": "svetopisemski-sklopi",
+      "group": "root",
+      "keywords": "scripture bible passages readings sets references odlomki odlomke odlomkov zbirke besedila",
+      "en": {
+        "url": "/viri/en/scripture-sets",
+        "name": "Scripture Sets",
+        "desc": "Find a passage to read on your own or with a group."
+      },
+      "sl": {
+        "url": "/viri/svetopisemski-sklopi",
+        "name": "Svetopisemski sklopi",
+        "desc": "Poiščite odlomek za osebno branje ali srečanje skupine."
+      }
+    },
+    {
+      "id": "ukoreninimo-se-myfriends",
+      "group": "root",
+      "keywords": "start group friends bible together skupina skupaj prijatelji začeti",
+      "en": {
+        "url": "/viri/en/root-myfriends",
+        "name": "Root · MyFriends",
+        "desc": "Help friends gather people they know to discover Jesus and take their next step of faith together."
+      },
+      "sl": {
+        "url": "/viri/ukoreninimo-se-myfriends",
+        "name": "Ukoreninimo se · MyFriends",
+        "desc": "Pomagajte prijateljem zbrati ljudi, s katerimi lahko odkrivajo Jezusa, in skupaj narediti naslednji korak vere."
+      }
+    },
+    {
+      "id": "diagram-treh-krogov",
+      "group": "root",
+      "keywords": "three circles 3 krogi trije krogi sow sejmo share faith",
+      "en": {
+        "url": "/viri/en/3-circles",
+        "name": "3 Circles Diagram",
+        "desc": "Summarize the gospel clearly when people are ready to repent and believe."
+      },
+      "sl": {
+        "url": "/viri/diagram-treh-krogov",
+        "name": "Diagram treh krogov",
+        "desc": "Jasno povzemite evangelij, ko so ljudje pripravljeni na spreobrnjenje in vero."
+      }
+    },
+    {
+      "id": "molitev-preobrazbe",
+      "group": "root",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/transformational-prayer",
+        "name": "Transformational Prayer",
+        "desc": "Bring deeper struggles to Jesus and walk toward truth, healing, freedom, and obedience."
+      },
+      "sl": {
+        "url": "/viri/molitev-preobrazbe",
+        "name": "Molitev preobrazbe",
+        "desc": "Prinesite globlje stiske pred Jezusa ter rastite v resnici, ozdravljenju, svobodi in poslušnosti."
+      }
+    },
+    {
+      "id": "druzinska-miza",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/family-table",
+        "name": "Family Table",
+        "desc": "Gather as a family around worship, God’s Word, prayer, care, obedience, and mission."
+      },
+      "sl": {
+        "url": "/viri/druzinska-miza",
+        "name": "Družinska miza",
+        "desc": "Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu."
+      }
+    },
+    {
+      "id": "kaj-je-mikrocerkev",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/what-is-a-microchurch",
+        "name": "What is a Microchurch?",
+        "desc": "Explore what a microchurch is and how a Spiritual Family lives out worship, community, and mission."
+      },
+      "sl": {
+        "url": "/viri/kaj-je-mikrocerkev",
+        "name": "Kaj je mikrocerkev?",
+        "desc": "Spoznajte, kaj je mikrocerkev in kako duhovna družina živi slavljenje, skupnost in poslanstvo."
+      }
+    },
+    {
+      "id": "ritem-222",
+      "group": "grow",
+      "keywords": "222 2 2 2",
+      "en": {
+        "url": "/viri/en/222-rhythm",
+        "name": "2–2–2 Rhythm",
+        "desc": "A monthly rhythm of two times for worship, two connections with the wider body, and two acts of mission."
+      },
+      "sl": {
+        "url": "/viri/ritem-222",
+        "name": "Ritem 2–2–2",
+        "desc": "Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec."
+      }
+    },
+    {
+      "id": "kako-postati-mikrocerkev",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/becoming-a-microchurch",
+        "name": "Becoming a Microchurch",
+        "desc": "Use Acts 2 to discern how your Spiritual Family can begin living as a microchurch."
+      },
+      "sl": {
+        "url": "/viri/kako-postati-mikrocerkev",
+        "name": "Kako postati mikrocerkev",
+        "desc": "Ob Apostolskih delih 2 presodite, kako lahko vaša duhovna družina zaživi kot mikrocerkev."
+      }
+    },
+    {
+      "id": "mnozenje-mikrocerkva",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/multiplying-microchurches",
+        "name": "Multiplying Microchurches",
+        "desc": "Recognize when a microchurch is ready to multiply and send leaders into new Spiritual Families."
+      },
+      "sl": {
+        "url": "/viri/mnozenje-mikrocerkva",
+        "name": "Množenje mikrocerkva",
+        "desc": "Prepoznajte, kdaj je mikrocerkev pripravljena na množenje, in pošljite voditelje v nove duhovne družine."
+      }
+    },
+    {
+      "id": "prakse-mikrocerkve",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/microchurch-practices",
+        "name": "Microchurch Practices",
+        "desc": "Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity."
+      },
+      "sl": {
+        "url": "/viri/prakse-mikrocerkve",
+        "name": "Prakse mikrocerkve",
+        "desc": "Veroizpovedi, otroci v mikrocerkvi, Gospodova večerja, krst ter smernice za zaščito, skrb in radodarnost."
+      }
+    },
+    {
+      "id": "pesmarica",
+      "group": "grow",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/hymnal",
+        "name": "Hymnal",
+        "desc": "Songs for worship together at Family Table and other gatherings."
+      },
+      "sl": {
+        "url": "/viri/pesmarica",
+        "name": "Pesmarica",
+        "desc": "Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih."
+      }
+    },
+    {
+      "id": "pet-sluzb",
+      "group": "harvest",
+      "keywords": "five fold gifts 5 darovi",
+      "en": {
+        "url": "/viri/en/fivefold-ministry",
+        "name": "The Fivefold Ministry",
+        "desc": "Recognize different gifts in your team and build a balanced approach to leadership and mission."
+      },
+      "sl": {
+        "url": "/viri/pet-sluzb",
+        "name": "Pet služb",
+        "desc": "Prepoznajte različne darove v ekipi in gradite uravnotežen pristop k voditeljstvu in poslanstvu."
+      }
+    },
+    {
+      "id": "mentorski-coaching",
+      "group": "harvest",
+      "keywords": "mentor coaching coach voditelji mentorstvo",
+      "en": {
+        "url": "/viri/en/mentor-coaching",
+        "name": "Mentor Coaching",
+        "desc": "Help leaders grow through encouragement, accountability, practical training, and clear next steps."
+      },
+      "sl": {
+        "url": "/viri/mentorski-coaching",
+        "name": "Mentorski coaching",
+        "desc": "Voditeljem pomagajte rasti s spodbudo, odgovornostjo, praktičnim usposabljanjem in jasnimi naslednjimi koraki."
+      }
+    },
+    {
+      "id": "pocitek-in-obnova",
+      "group": "harvest",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/rest-and-renewal",
+        "name": "Rest and Renewal",
+        "desc": "Practice healthy rhythms of work and rest so you can remain rooted in Jesus and serve faithfully over time."
+      },
+      "sl": {
+        "url": "/viri/pocitek-in-obnova",
+        "name": "Počitek in obnova",
+        "desc": "Živite v zdravem ritmu dela in počitka, da ostajate ukoreninjeni v Jezusu in dolgoročno zvesto služite."
+      }
+    },
+    {
+      "id": "mestna-cerkev",
+      "group": "harvest",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/city-church",
+        "name": "City Church",
+        "desc": "Bring Spiritual Families and microchurches together for worship, stories, prayer, encouragement, and shared mission."
+      },
+      "sl": {
+        "url": "/viri/mestna-cerkev",
+        "name": "Mestna cerkev",
+        "desc": "Zberite duhovne družine in mikrocerkve za slavljenje, zgodbe, molitev, spodbudo in skupno poslanstvo."
+      }
+    },
+    {
+      "id": "itgm",
+      "group": "harvest",
+      "keywords": "ITGM",
+      "en": {
+        "url": "/en/ITGM",
+        "name": "Invitation to God’s Movement",
+        "desc": "Training for teams that want to multiply disciples and help new faith communities take root where they live."
+      },
+      "sl": {
+        "url": "/ITGM",
+        "name": "Povabilo v Božje gibanje",
+        "desc": "Usposabljanje za ekipe, ki želijo v svojem kraju množiti učence in pomagati pri nastajanju novih skupnosti vere."
+      }
+    },
+    {
+      "id": "myfriends",
+      "group": "harvest",
+      "keywords": "my friends",
+      "en": {
+        "url": "/en/myfriends",
+        "name": "MyFriends Training",
+        "desc": "A 12-week group training with weekly sessions and hands-on practice between meetings. Learn how to join a group or host the training."
+      },
+      "sl": {
+        "url": "/myfriends",
+        "name": "Usposabljanje MyFriends",
+        "desc": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje."
+      }
+    },
+    {
+      "id": "zdrave-ekipe",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/healthy-teams",
+        "name": "Healthy Teams",
+        "desc": "Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well."
+      },
+      "sl": {
+        "url": "/viri/zdrave-ekipe",
+        "name": "Zdrave ekipe",
+        "desc": "Razjasnite namen ekipe, odgovornosti, ritme, odnose in odločitve, da si lahko delite voditeljstvo in dobro sodelujete."
+      }
+    },
+    {
+      "id": "kolegialni-coaching",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/peer-coaching",
+        "name": "Peer Coaching",
+        "desc": "Help leaders gain clarity, discern next steps, and encourage one another."
+      },
+      "sl": {
+        "url": "/viri/kolegialni-coaching",
+        "name": "Kolegialni coaching",
+        "desc": "Voditeljem pomagajte pridobiti jasnost in razločevati naslednje korake ter jih spodbudite, da podpirajo drug drugega."
+      }
+    },
+    {
+      "id": "skupni-cas-molitve",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/prayer-times",
+        "name": "Prayer Times",
+        "desc": "Seek God with leaders and Spiritual Families, listen to the Spirit, intercede, and remain dependent on Him."
+      },
+      "sl": {
+        "url": "/viri/skupni-cas-molitve",
+        "name": "Skupni čas molitve",
+        "desc": "Z voditelji in duhovnimi družinami iščite Boga, poslušajte Duha, posredujte v molitvi in se še naprej zanašajte nanj."
+      }
+    },
+    {
+      "id": "srecanja",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/gatherings",
+        "name": "Gatherings",
+        "desc": "Create a regional space for community, prayer, Scripture, service, and experiencing God’s Kingdom."
+      },
+      "sl": {
+        "url": "/viri/srecanja",
+        "name": "Srečanja",
+        "desc": "Pripravite regionalno srečanje za skupnost, molitev, odkrivanje Svetega pisma, služenje in doživljanje Božjega kraljestva."
+      }
+    },
+    {
+      "id": "spremljanje-gibanja",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/movement-tracking",
+        "name": "Movement Tracking",
+        "desc": "Track growth and multiplication, and recognize where prayer, coaching, or support is needed."
+      },
+      "sl": {
+        "url": "/viri/spremljanje-gibanja",
+        "name": "Spremljanje gibanja",
+        "desc": "Spremljajte rast in množenje delanja učencev ter prepoznajte, kje so potrebni molitev, coaching in podpora."
+      }
+    },
+    {
+      "id": "zaveza-partnerstva",
+      "group": "leaders",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/covenant-of-partnership",
+        "name": "Covenant of Partnership",
+        "desc": "The shared vision, foundations, and commitments for partners working together to make disciples in Slovenia."
+      },
+      "sl": {
+        "url": "/viri/zaveza-partnerstva",
+        "name": "Zaveza partnerstva",
+        "desc": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev."
+      }
+    },
+    {
+      "id": "kdo-smo",
+      "group": "start",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/who-we-are",
+        "name": "Who We Are",
+        "desc": "Get to know Križišče’s vision for Slovenia and what brings us together as a network of Jesus’ followers."
+      },
+      "sl": {
+        "url": "/viri/kdo-smo",
+        "name": "Kdo smo",
+        "desc": "Spoznajte vizijo Križišča za Slovenijo in kaj nas povezuje kot mrežo Jezusovih učencev."
+      }
+    },
+    {
+      "id": "pot-delanja-ucencev",
+      "group": "start",
+      "keywords": "pathway diagram movements pot koraki gibanja",
+      "en": {
+        "url": "/viri/en/disciple-making-pathway",
+        "name": "Explore the Pathway",
+        "desc": "Explore the five movements of the Disciple-Making Pathway and discern a faithful next step."
+      },
+      "sl": {
+        "url": "/viri/pot-delanja-ucencev",
+        "name": "Raziščite pot",
+        "desc": "Raziščite pet gibanj Poti delanja učencev in prepoznajte naslednji zvesti korak."
+      }
+    },
+    {
+      "id": "izzivi",
+      "group": "start",
+      "keywords": "challenges first step beginner start here izzivi začetek prvi korak",
+      "en": {
+        "url": "/viri/en/challenges",
+        "name": "Take your next step",
+        "desc": "Find a disciple-making challenge you recognize and choose one practical step to try this week."
+      },
+      "sl": {
+        "url": "/viri/izzivi",
+        "name": "Naredimo naslednji korak",
+        "desc": "Poiščite izziv pri delanju učencev, ki ga prepoznate, in izberite en praktičen korak za ta teden."
+      }
+    },
+    {
+      "id": "pot-voditeljstva",
+      "group": "start",
+      "keywords": "",
+      "en": {
+        "url": "/viri/en/leadership-pathway",
+        "name": "Leadership Pathway",
+        "desc": "Explore the roles in disciple-making and how we serve, steward, and collaborate across the network."
+      },
+      "sl": {
+        "url": "/viri/pot-voditeljstva",
+        "name": "Pot voditeljstva",
+        "desc": "Spoznajte vloge pri delanju učencev ter načine, kako v mreži služimo, oskrbujemo in sodelujemo."
+      }
+    }
+  ]
+}

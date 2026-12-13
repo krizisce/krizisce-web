@@ -1,0 +1,362 @@
+/* Adapt the shared resource components to the six core colors. */
+.dbs-resource {
+  --plain: var(--kz-ivory);
+  --print-ink: var(--kz-navy);
+  --ivory: var(--canvas);
+  --paper: var(--surface);
+  --navy: var(--ink);
+  --ink-soft: var(--muted);
+  --mid: var(--muted);
+  --blue: var(--accent);
+  --orange: var(--kz-orange);
+  --ochre: var(--kz-gold);
+  --rule: color-mix(in srgb, var(--ink) 20%, transparent);
+  background: var(--canvas);
+  color: var(--ink);
+}
+html:has(.dbs-resource) {color: var(--ink); scroll-padding-bottom: var(--dock-height, 0px)}
+.dbs-resource [hidden] {display: none !important}
+.dbs-resource .wrap {
+  max-width: 800px;
+  --gut: max(16px, env(safe-area-inset-left));
+  --gutr: max(16px, env(safe-area-inset-right));
+}
+.dbs-resource .top .wrap {height: 56px}
+.dbs-resource .top img {height: 23px}
+.dbs-resource .top .lang a {display: grid; place-items: center; min-width: 44px; min-height: 44px}
+.dbs-resource .hero {padding-block: 12px 14px}
+.dbs-resource .hero h1 {font-size: clamp(1.85rem, 7.6vw, 3.6rem); margin-block: 0; line-height: 1.08}
+.dbs-resource:not(.dbs-leading) .hero h1 {margin-top: 10px}
+.dbs-resource .btn {background: var(--action); color: var(--on-action); justify-content: center}
+:where(.dbs-resource) button:not(.btn), .dbs-dock a {
+  min-height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+  font: 600 .94rem/1.25 var(--sans);
+}
+.dbs-resource :focus-visible {outline: 3px solid var(--focus); outline-offset: 2px}
+.dbs-resource .dbs-controls {display: grid; gap: 5px}
+.dbs-modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--rule);
+}
+.dbs-modes button {position: relative; border: 0; padding: 5px 2px; background: transparent}
+.dbs-modes button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--kz-orange);
+}
+.dbs-setup {display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap}
+.dbs-first {display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; cursor: pointer}
+.dbs-first small::after {content: attr(data-off)}
+.dbs-first:has(:checked) small::after {content: attr(data-on)}
+.dbs-first input {
+  appearance: none;
+  cursor: pointer;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  color: var(--ink);
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  background: var(--canvas);
+}
+.dbs-first input::before {
+  content: "";
+  display: block;
+  margin: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dbs-first input:checked {background: var(--kz-navy); border-color: var(--kz-gold)}
+.dbs-first input:checked::before {transform: translateX(16px); background: var(--kz-gold)}
+.dbs-first-hint {flex: 1 1 125px; color: var(--muted); font-size: .81rem; line-height: 1.25}
+.dbs-jumps, .dbs-resources {display: flex; flex-wrap: wrap; gap: 2px 18px}
+.dbs-jumps a, .dbs-resources a {display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px}
+.dbs-intro {padding-block: 12px; color: var(--muted)}
+
+/* The cropped mark and the current stop use the same stage accent. */
+.dbs-stage, .dbs-dock {--stage-color: var(--kz-gold)}
+.dbs-stage[id$="-2"], .dbs-dock[data-stage="2"] {--stage-color: var(--kz-slate)}
+.dbs-stage[id$="-3"], .dbs-dock[data-stage="3"] {--stage-color: var(--kz-orange)}
+.dbs-resource .dbs-stage {padding-block: 10px 16px}
+.dbs-resource .dbs-card {background: var(--surface); border-radius: 18px}
+.dbs-resource .dbs-card h2 {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 54px 14px 16px;
+  gap: 10px;
+  font-size: clamp(1.25rem, 4.7vw, 1.8rem);
+  background: var(--kz-navy);
+  color: var(--kz-ivory);
+  outline-offset: -3px;
+}
+.dbs-resource .dbs-card h2 span {
+  width: 29px;
+  height: 29px;
+  font-size: 1rem;
+  background: var(--kz-ivory);
+  color: var(--kz-navy);
+}
+.dbs-card h2 i {
+  position: absolute;
+  right: -9px;
+  top: -19px;
+  width: 62px;
+  color: var(--stage-color);
+  transform: rotate(12deg);
+  z-index: -1;
+}
+.dbs-resource .dbs-prompts {padding: 0 16px; list-style: none}
+.dbs-resource .dbs-prompts li {padding: 13px 0; font: 500 clamp(1.05rem,3.9vw,1.22rem)/1.44 var(--sans)}
+.dbs-resource .dbs-prompts li:has(>.dbs-note) {padding: 0}
+.dbs-note summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 48px;
+  padding-block: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+.dbs-note summary::-webkit-details-marker {display: none}
+.dbs-note summary i {width: 12px; color: var(--wayfinding); transform: rotate(90deg)}
+.dbs-note[open] summary i {transform: rotate(180deg)}
+.dbs-note p {margin: 0 0 16px; padding-left: 13px; border-left: 2px solid var(--kz-orange); color: var(--muted); font: 400 1rem/1.5 var(--sans)}
+.dbs-leading main {padding-bottom: calc(var(--dock-height, 140px) + 10px)}
+.dbs-dock {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  background: var(--canvas);
+  border-top: 1px solid var(--rule);
+  padding-block: 5px calc(7px + env(safe-area-inset-bottom));
+}
+.dbs-dock .wrap {position: relative; display: grid; grid-template-columns: repeat(3,minmax(0,1fr))}
+.dbs-dock .wrap::before {content: ""; position: absolute; inset: 16px 17% auto; border-top: 2px solid var(--rule); pointer-events: none}
+.dbs-dock a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 1px;
+  text-decoration: none;
+  text-align: center;
+  font-size: .81rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.dbs-dock a b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--canvas);
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.dbs-dock a[aria-current] {font-weight: 700; color: var(--ink)}
+.dbs-dock a[aria-current] b {
+  color: var(--canvas);
+  background: var(--ink);
+  border-color: var(--canvas);
+  box-shadow: 0 0 0 3px var(--stage-color);
+}
+.dbs-dock .dbs-advance {display: flex; margin: 4px auto 0; min-height: 44px; padding: 10px 24px; min-width: min(230px,90%); max-width: 96%}
+.dbs-passage {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding: 12px 16px; border-bottom: 1px solid var(--rule)}
+.dbs-passage-label {display: block; color: var(--muted); font-size: .88rem}
+.dbs-reference {display: block; overflow-wrap: anywhere; font-size: 1.15rem; line-height: 1.3}
+.dbs-reference:empty {display: none}
+.dbs-choose, .dbs-dialog-head button, .dbs-clear {
+  border: 1px solid var(--field-border);
+  border-radius: 22px;
+  padding: 6px 14px;
+  background: var(--canvas);
+}
+.dbs-collections {display: grid; gap: 16px}
+.dbs-collection {border: 1px solid var(--rule); border-radius: 16px; padding: 16px; background: var(--surface)}
+.dbs-collection ul {list-style: none; padding-inline-start: 0}
+.dbs-collection ol {padding-inline-start: 25px}
+.dbs-collection li {padding-block: 7px; border-bottom: 1px solid var(--rule)}
+.dbs-collection strong {display: block; color: var(--muted); font-size: .94rem}
+.dbs-resources {padding-bottom: 20px}
+
+/* Dialogs return focus to the control that opened them. */
+html:has(.dbs-dialog[open]) {overflow: hidden; scroll-padding-bottom: 0}
+.dbs-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  inset: 0;
+  margin: 0;
+  padding: env(safe-area-inset-top) 18px max(18px,env(safe-area-inset-bottom));
+  border: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  overscroll-behavior: contain;
+  scroll-padding-top: 86px;
+}
+.dbs-dialog::backdrop {background: rgb(15 36 63 / 60%)}
+.dbs-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 16px;
+}
+.dbs-dialog-head h2 {min-width: 0; font-size: clamp(1.2rem,4.8vw,1.6rem); text-align: start; outline: none}
+.dbs-dialog-head form {flex: none; max-width: 45%}
+.dbs-dialog-head .dbs-all-sets {padding-inline: 0; border: none; white-space: nowrap}
+.dbs-dialog label {display: grid; gap: 5px; font-size: .94rem; font-weight: 600}
+.dbs-dialog input, .dbs-dialog textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--sans);
+}
+.dbs-dialog input::placeholder {color: var(--muted); opacity: 1}
+.dbs-sets {display: grid; container-type: inline-size}
+.dbs-sets button, .dbs-results li button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 4px;
+  width: 100%;
+  text-align: start;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+}
+.dbs-sets button {display: grid; grid-template-columns: minmax(0, 1fr) auto 10px}
+.dbs-sets small {font-weight: 500; color: var(--muted)}
+@container (max-width: 17rem) {
+  .dbs-sets button {grid-template-columns: minmax(0, 1fr) 10px; row-gap: 3px}
+  .dbs-sets button small {grid-area: 2 / 1}
+  .dbs-sets button i {grid-area: 1 / 2 / 3}
+}
+.dbs-sets i {width: 10px; transform: rotate(90deg); color: var(--wayfinding)}
+.dbs-set-context, .dbs-match-label {
+  margin: 22px 0 6px;
+  color: var(--muted);
+  font: 600 .76rem/1.4 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.dbs-results ol {list-style: none; padding: 0; margin: 0}
+.dbs-results .dbs-journey {list-style: decimal; padding-inline-start: 26px}
+.dbs-results li button {flex-wrap: wrap; justify-content: space-between}
+.dbs-results strong {color: var(--muted); font-size: .92rem; font-weight: 500}
+.dbs-results [role=status] {margin-block: 18px 4px}
+.dbs-dialog [data-set=custom], .dbs-add, .dbs-remove {background: none; border: 0; padding: 6px 0; justify-self: start}
+.dbs-picker-actions {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 8px}
+.dbs-picker-actions:has(button:not([hidden])) {margin-top: 6px}
+.dbs-picker-actions + .dbs-set-context {margin-top: 12px}
+.dbs-dialog [data-set=custom] {display: block; text-align: left}
+.dbs-custom .btn {margin-top: 14px}
+.dbs-recap-body, .dbs-entries {display: grid; gap: 12px}
+.dbs-recap-body>p {font-size: .97rem; color: var(--muted)}
+.dbs-entry {min-width: 0; margin: 0; display: grid; gap: 10px; padding: 15px; border: 1px solid var(--rule); border-top: 3px solid var(--kz-gold); border-radius: 14px}
+.dbs-entry:only-child .dbs-remove {display: none}
+.dbs-recap textarea {resize: vertical}
+.dbs-recap-actions {display: flex; flex-wrap: wrap; gap: 8px}
+.dbs-recap-actions .btn:disabled {background: transparent; color: var(--muted); border: 1px solid var(--rule); cursor: default; transform: none}
+@media (hover:hover) {
+  .dbs-note summary:hover, .dbs-dialog [data-set=custom]:hover {color: var(--wayfinding)}
+  .dbs-sets button:hover, .dbs-results li button:hover {background: var(--kz-deep); color: var(--kz-ivory)}
+  .dbs-sets button:hover :is(small,i), .dbs-results li button:hover strong {color: var(--kz-ivory)}
+  .dbs-sets button:hover i {color: var(--kz-gold)}
+}
+@media (min-width:640px) {
+  .dbs-resource .dbs-prompts, .dbs-resource .dbs-card h2, .dbs-passage {padding-inline-start: 24px}
+  .dbs-resource .dbs-prompts, .dbs-passage {padding-inline-end: 24px}
+  .dbs-resource .dbs-controls {grid-template-columns: auto 1fr; gap: 24px}
+  .dbs-modes button {padding-inline: 14px}
+  .dbs-dialog {width: 580px; height: auto; max-height: calc(100dvh - 48px); margin: auto; border-radius: 18px; padding-inline: 24px}
+  .dbs-collections {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media screen and (prefers-color-scheme:dark) {
+  .dbs-resource .top img, .dbs-resource footer img {content: url('/assets/logo-dark.svg')}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .dbs-note summary i, .dbs-first input::before, .dbs-dock a b {transition: transform 160ms ease, box-shadow 160ms ease}
+  .dbs-dialog[open], .dbs-note[open] p, .dbs-leading .dbs-stage:not([hidden]) {animation: dbs-reveal 160ms ease-out}
+  @keyframes dbs-reveal {from {opacity: .6; transform: translateY(4px)}}
+}
+@media (prefers-reduced-motion:reduce) {
+  html:has(.dbs-resource) {scroll-behavior: auto}
+  .dbs-resource .btn {transition: none}
+}
+@media print {
+  .dbs-resource :is(.dbs-controls,.dbs-jumps,.dbs-dock,.dbs-passage,.dbs-note summary i,.dbs-dialog,.dbs-card h2 i) {display: none !important}
+  .dbs-resource :is(.dbs-stage,.dbs-prompts li,.dbs-guide)[hidden] {display: revert !important}
+  .dbs-leading main {padding-bottom: 0}
+  .dbs-resource .dbs-card h2 {background: var(--canvas); color: var(--ink)}
+}
+.dbs-extra summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  font-size: .94rem;
+  color: var(--wayfinding);
+  cursor: pointer;
+  list-style: none;
+}
+.dbs-extra summary::-webkit-details-marker {display: none}
+.dbs-extra[open] summary i {transform: rotate(180deg)}
+@media (prefers-reduced-motion:no-preference) {
+  .dbs-extra summary i {transition: transform 160ms ease}
+}
+/* A collection title can fill several lines, especially in Slovene. */
+.dbs-dialog-head h2 {overflow-wrap: anywhere}
+.dbs-picker .dbs-dialog-head:has(.dbs-all-sets:not([hidden])) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+}
+.dbs-picker .dbs-all-sets {justify-self: start}
+.dbs-picker .dbs-dialog-head form {max-width: none}
+.dbs-picker .dbs-dialog-head:has(.dbs-all-sets:not([hidden])) h2 {
+  grid-area: 2 / 1 / 3 / -1;
+  text-wrap: pretty;
+}
+.dbs-picker .dbs-dialog-head:has(.dbs-all-sets:not([hidden])) form {
+  grid-area: 1 / 2;
+}
+.dbs-dialog :is(button, input, textarea) {overflow-wrap: anywhere}
+
+.dbs-resource .dbs-add {
+  border: 1px solid var(--field-border);
+  border-radius: 24px;
+  padding-inline: 16px;
+}
+.dbs-recap .dbs-copy:enabled {background: var(--kz-gold); color: var(--kz-navy)}
+.dbs-recap .dbs-share:enabled {background: transparent; color: var(--ink); border: 1px solid var(--field-border)}
+.dbs-recap-reference {color: var(--wayfinding); overflow-wrap: anywhere}
+.dbs-passage>div {min-width: 0}
+.dbs-passage:has(.dbs-reference:not(:empty)) .dbs-reference {font-family: var(--display)}
+/* Let the selected passage stand apart from the persistent Next action. */
+.dbs-resource .dbs-choose {background: var(--ink); color: var(--canvas); border-color: var(--ink)}
