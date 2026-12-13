@@ -14,13 +14,13 @@
 .hymnal-search-clear:hover{background:var(--navy);color:var(--ivory)}
 .hymnal-library.is-searching .hymnal-navigation{
   position:sticky;inset-block-start:calc(var(--hdr) + env(safe-area-inset-top,0px));z-index:10;
-  padding-block:4px 8px;background:var(--ivory)
+  padding-block-end:8px;background:var(--ivory)
 }
-.hymnal-library.is-searching .hymnal-search{padding-block:10px}
 .hymnal-library.is-searching .hymnal-divider{display:none}
 .hymnal-search p:not(:empty){margin-top:8px;color:var(--ink-soft)}
 .hymnal-index ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:10px 24px;list-style:none;margin:0;padding:0 20px 20px}
 .hymnal-index ul:not([hidden]){display:grid}
+.hymnal-library.is-searching .hymnal-index ul{max-block-size:min(40dvh,20rem);overflow-y:auto;overscroll-behavior:contain}
 .hymnal-index li{border-top:1px solid var(--rule);padding-top:6px}
 .hymnal-index a{display:grid;grid-template-columns:2.1ch minmax(0,1fr);gap:.45em;padding-block:5px;text-decoration:none}
 .hymnal-index a:hover span:last-child{text-decoration:underline;text-underline-offset:3px}

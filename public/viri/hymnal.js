@@ -8,7 +8,6 @@
   const clear = search.querySelector('.hymnal-search-clear');
   const status = search.querySelector('[role="status"]');
   const header = document.querySelector('.top');
-  let browseOpen = false;
 
   function normalize(value) {
     return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
@@ -23,6 +22,11 @@
     })),
   }));
 
+  function setTitlesOpen(open) {
+    list.hidden = !open;
+    browse.setAttribute('aria-expanded', String(open));
+  }
+
   function filterSongs() {
     const terms = normalize(input.value).split(' ').filter(Boolean);
     const searching = terms.length > 0;
@@ -32,9 +36,8 @@
         /^\d+$/.test(term) ? number === term || title.split(' ').includes(term) : title.includes(term)));
       if (!song.hidden) count++;
     }
+    if (searching && !library.classList.contains('is-searching')) setTitlesOpen(false);
     library.classList.toggle('is-searching', searching);
-    browse.hidden = searching;
-    list.hidden = searching || !browseOpen;
     clear.hidden = input.value.length === 0;
     status.textContent = searching ? (count ? status.dataset.found.replace('{count}', count) : status.dataset.empty) : '';
   }
@@ -45,10 +48,13 @@
     if (scrolledPastSearch) library.scrollIntoView({ behavior: 'instant' });
   }
 
-  browse.addEventListener('click', () => {
-    browseOpen = !browseOpen;
-    browse.setAttribute('aria-expanded', String(browseOpen));
-    list.hidden = !browseOpen;
+  browse.addEventListener('click', () => setTitlesOpen(list.hidden));
+  list.addEventListener('click', event => {
+    if (!library.classList.contains('is-searching') || !event.target.closest('a')) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    input.value = '';
+    setTitlesOpen(false);
+    filterSongs();
   });
   input.addEventListener('input', updateSearch);
   input.addEventListener('keydown', event => {
@@ -68,7 +74,8 @@
     target.scrollIntoView({ behavior: 'instant' });
   }
 
-  browse.setAttribute('aria-expanded', 'false');
+  setTitlesOpen(false);
+  browse.hidden = false;
   search.hidden = false;
   filterSongs();
   showLinkedSong();
