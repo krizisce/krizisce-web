@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Builds the Slovene and English pages of a tool from content/tools/<id>.json.
+Usage (repo root):  python3 scripts/build_tool.py            # all tools
+                    python3 scripts/build_tool.py pet-sluzb  # one tool
+Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
+Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
+so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
+import sys, json, re, html, pathlib, subprocess, math
+from dbs_lead import render as render_dbs_lead
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CSS = (ROOT / "scripts/tool.css").read_text(encoding="utf-8")
+esc = html.escape
+
+UI = {
+ "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
+            download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
+            credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
+ "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
+            download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
+            credit="Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."),
+}
+ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
+ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
+KZ = '<i class="kz-s kz-s-orange" aria-hidden="true"></i>'
+
+def rich(t):  # **bold** only; everything else escaped
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
+def url(tool, lang):
+    return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
+def pdf_url(tool, lang):
+    return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % tool["pdf"][lang]
+def pdf_info(tool, lang):
+    p = ROOT.parent / "public" / pdf_url(tool, lang).lstrip("/")
+    kb = "%d KB" % round(p.stat().st_size / 1024)
+    try:
+        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout).group(1))
+    except Exception:
+        n = 1
+    return n, kb
+def pages_word(n, lang):
+    if lang == "sl": return "%d %s" % (n, "stran" if n == 1 else "strani")
+    return "%d %s" % (n, "page" if n == 1 else "pages")
+
+# ---------- blocks ----------
+def head(b, key):
+    out = '<div class="head">'
+    if b.get("label"): out += '<span class="label">%s%s</span>' % (KZ, esc(b["label"]))
+    if b.get("heading_html"): out += '<h2 data-key="%s-h">%s</h2>' % (key, b["heading_html"])
+    if b.get("lead"): out += '<p data-key="%s-p">%s</p>' % (key, rich(b["lead"]))
+    return out + "</div>"
+def section(b, inner, cls=""):
+    c = (cls + (" paper" if b.get("paper") else "")).strip()
+    return '<section%s><div class="wrap">%s</div></section>' % (' class="%s"' % c if c else "", inner)
+
+def li_html(item, key):
+    if isinstance(item, str): return "<li data-key=\"%s\">%s</li>" % (key, rich(item))
+    sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
+    return '<li data-key="%s">%s%s</li>' % (key, rich(item["t"]), "<ul>%s</ul>" % sub if sub else "")
+
+def b_text(b, k):
+    paragraphs = "".join('<p data-key="%s.%d">%s</p>' % (k, i, rich(t)) for i, t in enumerate(b["paragraphs"], 1))
+    return section(b, (head(b, k) if b.get("heading_html") else "") + paragraphs, "intro")
+def b_triplet(b, k):
+    items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
+    return section(b, head(b, k) + '<ul class="truths">%s</ul>' % items)
+def b_cards(b, k):
+    items = "".join('<li class="voice"><span class="n" aria-hidden="true">%d</span><h3>%s <small>%s</small></h3><div><p data-key="%s.%d">%s</p><p class="finger" data-key="%s.%df">%s</p></div></li>'
+                    % (i, esc(v["name"]), esc(v["sub"]), k, i, rich(v["text"]), k, i, rich(v["note"])) for i, v in enumerate(b["items"], 1))
+    return section(b, head(b, k) + '<ol class="voices">%s</ol>' % items)
+def b_steps(b, k):
+    out = []
+    for i, s in enumerate(b["items"], 1):
+        body = ""
+        if s.get("t"): body += '<p data-key="%s.%d">%s</p>' % (k, i, rich(s["t"]))
+        if s.get("bullets"): body += "<ul>%s</ul>" % "".join(li_html(x, "%s.%d.%d" % (k, i, j)) for j, x in enumerate(s["bullets"], 1))
+        if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
+        anchor = f' id="{k}-step-{i}"' if b.get('anchors') else ''
+        out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
+    return section(b, head(b, k) + '<ol class="step-list">%s</ol>' % "".join(out))
+def b_list(b, k):
+    return section(b, head(b, k) + '<ul class="blist">%s</ul>' % "".join(li_html(x, "%s.%d" % (k, i)) for i, x in enumerate(b["items"], 1)))
+def b_groups(b, k):
+    gs = []
+    for gi, g in enumerate(b["groups"], 1):
+        rows = "".join('<li><em style="font-style:normal" data-key="%s.%d.%d">%s</em><span>%s</span></li>' % (k, gi, j, esc(x["t"]), esc(x["ref"])) for j, x in enumerate(g["items"], 1))
+        gs.append('<div class="group"><h3 data-key="%s.%d-h">%s</h3><ul style="list-style:none;margin:0;padding:0">%s</ul></div>' % (k, gi, esc(g["h"]), rows))
+    return section(b, head(b, k) + '<div class="groups">%s</div>' % "".join(gs))
+def b_chips(b, k):
+    return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
+def b_questions(b, k):
+    qs = b["items"]
+    qli = "".join('<li%s data-key="%s.%d">%s</li>' % (' class="wide"' if (b.get("wide_last") and i == len(qs)) else "", k, i, rich(q)) for i, q in enumerate(qs, 1))
+    nxt = ""
+    if b.get("next"):
+        nxt = '<div class="next"><small>%s</small><span data-key="%s-next">%s</span></div>' % (esc(b.get("next_label", "")), k, rich(b["next"]))
+    return section(b, head(b, k) + '<ol class="qs">%s</ol>' % qli + nxt)
+def b_callout(b, k):
+    return section(b, '<div class="next"><small>%s</small><span data-key="%s">%s</span></div>' % (esc(b.get("label", "")), k, rich(b["text"])))
+
+def b_municipalities(b, k):
+    source = (ROOT.parent / "public/assets/slovenia.js").read_text(encoding="utf-8")
+    geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().removesuffix(";"))
+    paths = "".join('<path d="%s"><title>%s</title></path>' % (esc(m["d"]), esc(m["n"]))
+                    for m in geometry["o"])
+    viewbox = f'-10 -10 {geometry["w"] + 20} {geometry["h"] + 20}'
+    map_svg = (f'<svg viewBox="{viewbox}" width="100%" role="img" aria-labelledby="{k}-map-title" '
+               'style="display:block;max-width:760px;height:auto">'
+               f'<title id="{k}-map-title" data-key="{k}-title">{esc(b["title"])}</title>'
+               f'<g fill="#1A3656" stroke="#F8F5ED" stroke-width=".8" stroke-linejoin="round">{paths}</g></svg>')
+    return section(b, map_svg + f'<small data-key="{k}-credit">{esc(b["credit"])}</small>')
+
+
+def b_dbs(b, k):
+    stages = b["stages"]
+    links = [(f"{k}-stage-{i}", stage["title"]) for i, stage in enumerate(stages, 1)]
+    if b.get("passages"):
+        links.append((f"{k}-passages", b["passages_title"]))
+    jumps = "".join(f'<a href="#{target}" data-key="{k}-nav-{i}">{esc(label)}</a>'
+                    for i, (target, label) in enumerate(links, 1))
+    if b.get("related"):
+        related = b["related"]
+        jumps += (f'<a href="{esc(related["url"])}" data-key="{k}-related">'
+                  f'{esc(related["label"])}</a>')
+    out = [f'<div class="wrap"><nav class="dbs-nav" aria-label="{esc(b["nav_label"])}">{jumps}</nav></div>']
+    for i, stage in enumerate(stages, 1):
+        key = f"{k}-stage-{i}"
+        prompts = "".join(f'<li data-key="{key}-prompt-{j}">{rich(prompt)}</li>'
+                          for j, prompt in enumerate(stage["prompts"], 1))
+        notes = ""
+        if stage.get("notes"):
+            entries = "".join(
+                f'<dt data-key="{key}-topic-{j}">{rich(note["prompt"])}</dt>'
+                f'<dd data-key="{key}-note-{j}">{rich(note["text"])}</dd>'
+                for j, note in enumerate(stage["notes"], 1)
+            )
+            intro = ""
+            if i == 1 and b.get("notes_intro"):
+                intro = f'<p data-key="{k}-notes-intro">{rich(b["notes_intro"])}</p>'
+            notes = (f'<details class="dbs-notes"><summary data-key="{key}-summary">'
+                     f'{esc(b["notes_title"])}</summary>{intro}<dl>{entries}</dl></details>')
+        lead = f'<p class="dbs-context" data-key="{key}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
+        closing = f'<p class="dbs-context" data-key="{key}-closing">{rich(stage["closing"])}</p>' if stage.get("closing") else ""
+        out.append(f'<section class="dbs-stage" id="{key}"><div class="wrap"><div class="dbs-card">'
+                   f'<h2 data-key="{key}-title"><span aria-hidden="true">{i}</span>{esc(stage["title"])}</h2>'
+                   f'{lead}<ol class="dbs-prompts">{prompts}</ol>{closing}{notes}</div></div></section>')
+    if b.get("tips"):
+        out.append(b_list(dict(heading_html=esc(b["tips_title"]), items=b["tips"]), f"{k}-tips"))
+    if b.get("passages"):
+        passages = b_groups(dict(heading_html=esc(b["passages_title"]), lead=b.get("passages_intro"),
+                                 groups=b["passages"]), f"{k}-sets")
+        out.append(f'<div id="{k}-passages" class="dbs-passages">{passages}</div>')
+    if b.get("group_tips"):
+        out.append(b_list(dict(heading_html=esc(b["group_tips_title"]), items=b["group_tips"]),
+                          f"{k}-group-tips"))
+    return "".join(out)
+
+
+def b_three_circles(b, k):
+    template = (ROOT / "scripts/three-circles.svg").read_text(encoding="utf-8")
+    fields = {name: esc(b[name]) for name in ("title", "description", "design", "brokenness", "jesus")}
+    art = template.format(key=k, **fields)
+    replay = f'<button type="button" class="tlink circles-replay" data-key="{k}-replay" hidden>{esc(b["replay"])}</button>'
+    return section(b, f'<figure class="circles-figure">{art}{replay}</figure>'
+                      '<script src="/viri/three-circles.js" defer></script>')
+
+
+def b_prayer_wheel(b, k):
+    items = b["items"]
+    sectors = []
+    for i, item in enumerate(items):
+        start = i * 2 * math.pi / len(items) - math.pi / 2
+        end = start + 2 * math.pi / len(items)
+        mid = (start + end) / 2
+        x1, y1 = 160 + 138 * math.cos(start), 160 + 138 * math.sin(start)
+        x2, y2 = 160 + 138 * math.cos(end), 160 + 138 * math.sin(end)
+        x, y = 160 + 105 * math.cos(mid), 160 + 105 * math.sin(mid)
+        path = f"M160 160L{x1:.2f} {y1:.2f}A138 138 0 0 1 {x2:.2f} {y2:.2f}Z"
+        label = f'{i + 1}. {item["h"]}'
+        sectors.append(f'<a href="#{k}-step-{i + 1}" aria-label="{esc(label)}" style="--step:{i}">'
+                       f'<title>{esc(label)}</title><path d="{path}"/><text x="{x:.2f}" y="{y:.2f}">{i + 1}</text></a>')
+    wheel = (f'<svg class="prayer-wheel" viewBox="0 0 320 320" aria-label="{esc(b["wheel_title"])}">'
+             f'<text class="prayer-wheel-start" x="160" y="12" data-key="{k}-start">{esc(b["start"])}</text>'
+             f'{"".join(sectors)}<circle cx="160" cy="160" r="48"/>'
+             f'<text class="prayer-wheel-time" x="160" y="160" data-key="{k}-minutes">{esc(b["time"])}</text></svg>')
+    return section(b, wheel, "prayer-wheel-block") + b_steps(dict(b, anchors=True), k)
+
+
+def overview_links(links):
+    return "".join(f'<a href="{esc(link["href"])}">{esc(link["title"])}</a>' for link in links)
+
+
+def overview_nav(groups, label):
+    links = overview_links([dict(href="#" + group["id"], title=group.get("topic", group["title"])) for group in groups])
+    return f'<div class="wrap"><nav class="overview-nav" aria-label="{esc(label)}">{links}</nav></div>'
+
+
+def pathway_skill(skill):
+    anchor = esc(skill["id"])
+    steps = "".join(f'<li>{esc(step)}</li>' for step in skill["steps"])
+    guide = overview_links([skill["guide"]]) if skill.get("guide") else ""
+    return (f'<article class="pathway-skill" aria-labelledby="{anchor}">'
+            f'<h3 id="{anchor}" tabindex="-1">{esc(skill["title"])}</h3>'
+            f'<p>{esc(skill["when"])}</p><ol>{steps}</ol>'
+            f'<div class="pathway-skill-links">{guide}'
+            '<a href="#pathway-overview">See the full pathway</a>'
+            f'<button type="button" class="tlink pathway-copy" data-anchor="{anchor}" '
+            f'aria-label="Copy link to {esc(skill["title"])}" hidden>Copy link</button></div>'
+            '<input class="pathway-copy-url" aria-label="Link to this skill" readonly hidden>'
+            '<p class="pathway-copy-status" role="status"></p></article>')
+
+
+def b_pathway_overview(b, k):
+    from build_viri import SL, EN, diagram
+
+    groups = b["groups"]
+    art = diagram(SL if b["lang"] == "sl" else EN)
+    ids = {group["id"] for group in groups}
+    art = re.sub(r'href="#(abide|sow|root|grow|harvest|serve|steward|collaborate)"',
+                 lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', art)
+    if "map_context" in b:
+        context = "".join(f'<p>{rich(p)}</p>' for p in b["map_context"])
+        content = (f'<div id="pathway-overview" tabindex="-1">{overview_nav(groups, b["nav_label"])}</div>'
+                   '<div class="wrap pathway-map"><details><summary>See how the movements fit together</summary>'
+                   f'<div class="overview-diagram">{art}</div><div class="pathway-context">{context}</div>'
+                   '</details></div>')
+        for i, group in enumerate(groups, 1):
+            heading = head(dict(heading_html=esc(group["title"])), f"{k}-group-{i}")
+            skills = "".join(pathway_skill(skill) for skill in group["skills"])
+            links = overview_links(group["tools"])
+            background = "".join(f'<p>{rich(p)}</p>' for p in group["paragraphs"])
+            content += (f'<section class="overview-section pathway-movement" id="{esc(group["id"])}">'
+                        f'<div class="wrap">{heading}<p class="pathway-movement-lead">{esc(group["summary"])}</p>'
+                        f'{skills}<details class="pathway-resources"><summary>More resources for this movement</summary>'
+                        f'{background}<div class="overview-tools">{links}</div></details></div></section>')
+        return content + '<script src="/viri/pathway-skills.js" defer></script>'
+    content = section(b, f'<div class="overview-diagram">{art}</div>') + overview_nav(groups, b["nav_label"])
+    for i, group in enumerate(groups, 1):
+        key = f"{k}-group-{i}"
+        paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
+        paragraphs = "".join(f'<p{paragraph_lang} data-key="{key}-{j}">{rich(p)}</p>' for j, p in enumerate(group["paragraphs"], 1))
+        links = f'<div class="overview-tools">{overview_links(group["tools"])}</div>' if group.get("tools") else ""
+        content += (f'<section class="intro overview-section" id="{esc(group["id"])}"><div class="wrap">'
+                    f'{head(dict(heading_html=esc(group["title"])), key)}{paragraphs}{links}</div></section>')
+    return content
+
+
+def b_challenges(b, k):
+    finder = b.get("finder")
+    content = overview_nav(b["groups"], b["nav_label"])
+    if finder:
+        content = (f'<div class="wrap"><h2 id="challenge-finder" tabindex="-1">{esc(b["nav_label"])}</h2></div>'
+                   f'{content}<div class="wrap finder-controls">'
+                   '<p><a id="starter-link" href="#getting-started">Just getting started? Try one small step</a></p>'
+                   '<div id="finder-search" hidden><label for="challenge-search">Search challenges</label>'
+                   '<input id="challenge-search" type="search" placeholder="e.g. busy, prayer, or Bible group">'
+                   '<button class="tlink" id="clear-search" type="button" hidden>Clear search</button>'
+                   '<p id="finder-status" role="status"></p></div>'
+                   '<p id="finder-empty" hidden><a href="#challenge-finder">Browse all challenges</a></p></div>')
+    for i, group in enumerate(b["groups"], 1):
+        key = f"{k}-group-{i}"
+        cards = []
+        for j, item in enumerate(group["items"], 1):
+            item_key = f"{key}-{j}"
+            resources = "".join(
+                f'<a class="challenge-resource" href="{esc(resource["href"])}" data-key="{item_key}-resource-{n}">'
+                f'<b>{esc(resource.get("label", resource["title"]))}</b><span>{esc(resource["desc"])}</span></a>'
+                for n, resource in enumerate(item["resources"], 1))
+            attrs = (f' id="{esc(item.get("id", item_key))}" data-search="{esc(item["search_terms"])}"'
+                     if finder else f' name="{k}-challenges"')
+            action = f'<p class="challenge-action">{esc(item["action"])}</p>' if finder else ""
+            back = '<a class="tlink challenge-back" href="#challenge-finder">Back to challenges</a>' if finder else ""
+            cards.append(f'<details{attrs} class="challenge"><summary data-key="{item_key}-prompt">'
+                         f'{esc(item["prompt"])}</summary><div class="challenge-preview">'
+                         f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
+                         f'{action}<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>{resources}{back}</div></details>')
+        heading = head(dict(heading_html=esc(group["title"])), key)
+        if finder:
+            heading = (f'<div class="head"><h2>{esc(group["topic"])}</h2>'
+                       f'<p>{esc(group["title"])}</p></div>')
+        content += (f'<section class="challenge-group" id="{esc(group["id"])}"><div class="wrap">'
+                    f'{heading}{"".join(cards)}</div></section>')
+    script = "challenge-finder.js" if finder else "challenges.js"
+    return content + f'<script src="/viri/{script}" defer></script>'
+
+
+def b_reflection_form(b, k):
+    items = "".join(
+        f'<article class="reflection-prompt"><h3 data-key="{k}-{i}-title">{esc(item["title"])}</h3>'
+        f'<p data-key="{k}-{i}-prompt">{rich(item["prompt"])}</p><div class="reflection-lines" aria-hidden="true"></div></article>'
+        for i, item in enumerate(b["items"], 1))
+    return section(b, f'<div class="reflection-prompts">{items}</div>')
+
+
+BLOCKS = dict(text=b_text, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, challenges=b_challenges, reflection_form=b_reflection_form)
+
+def build(tool, lang):
+    c, u = tool[lang], UI[lang]
+    sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
+    en_url = url(tool, "en") if "en" in tool else "/viri/en/"
+    switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
+              % (sl_url, ' aria-current="page"' if lang == "sl" else "", en_url, ' aria-current="page"' if lang == "en" else ""))
+    alt = "".join('<link rel="alternate" hreflang="%s" href="https://krizisce.com%s">\n' % (l, url(tool, l)) for l in ("sl", "en") if l in tool)
+    n, kb = pdf_info(tool, lang)
+    meta = "%s · %s · PDF %s" % (u["lang_name"], pages_word(n, lang), kb)
+    if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
+    verse = ""
+    if c.get("verse"):
+        verse = '      <figure class="verse"><blockquote><p data-key="verse">%s</p></blockquote><figcaption>%s</figcaption></figure>\n' % (esc(c["verse"]["text"]), esc(c["verse"]["ref"]))
+    lead_dbs = tool["id"] == "odkrivanje-svetega-pisma"
+    theme = "public/assets/krizisce-theme.css" if lead_dbs else "scripts/tool-legacy.css"
+    css = (ROOT.parent / theme).read_text(encoding="utf-8") + CSS
+    block_types = {b["type"] for b in c["blocks"]}
+    for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
+                                   ("prayer_wheel", "prayer-wheel.css")):
+        if block_type in block_types:
+            css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
+    if block_types & {"pathway_overview", "challenges", "reflection_form"}:
+        css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
+    if any(stage.get("lead") or stage.get("closing")
+           for block in c["blocks"] for stage in block.get("stages", [])):
+        css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
+    if lead_dbs:
+        bookmark = json.loads((ROOT / "content/tools/dbs-zaznamek.json").read_text(encoding="utf-8"))
+        library = json.loads((ROOT / "content/dbs-library.json").read_text(encoding="utf-8"))
+        body = render_dbs_lead(c["blocks"][0], "b1", lang, pdf_url(bookmark, lang), rich, b_list, library[lang])
+        css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
+    else:
+        body = "\n  ".join(BLOCKS[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+    page_class = ' class="dbs-resource"' if lead_dbs else ""
+    finder = any(b.get("finder") for b in c["blocks"])
+    download = "Download the challenge guide (PDF)" if finder else u["download"]
+    print_controls = f"""      <div class="ctas">
+        <a class="btn" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>
+        <button class="tlink" type="button" onclick="window.print()">{esc(u['print'])}</button>
+      </div>
+      <p class="meta">{meta}</p>
+"""
+    hero_kicker = "" if finder else f'      <span class="label">{KZ}{esc(c["kicker"])}</span>\n'
+    hero_content = f'      <p class="finder-lead">{esc(c["desc"])}</p>\n' if finder else print_controls
+    print_section = ""
+    if finder:
+        css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
+        page_class = ' class="challenge-finder"'
+        print_section = ('  <section class="finder-print"><div class="wrap">\n'
+                         + print_controls + '  </div></section>\n')
+    if c.get("pathway_lead"):
+        css += (ROOT / "scripts/pathway-skills.css").read_text(encoding="utf-8")
+        page_class = ' class="pathway-skills"'
+        hero_content = f'      <p class="pathway-lead">{esc(c["pathway_lead"])}</p>\n'
+        hero_kicker = ""
+        print_section = ('  <section class="pathway-print"><div class="wrap">\n'
+                         + print_controls + '  </div></section>\n')
+    theme_meta = '<meta name="theme-color" content="#F8F5ED">'
+    if lead_dbs:
+        theme_meta = ('<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F243F">\n'
+                      '<meta name="theme-color" content="#F8F3E8">')
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{esc(c['title_plain'])} | Križišče</title>
+<meta name="description" content="{esc(c['desc'])}">
+<!-- Generated by scripts/build_tool.py from content/tools/{tool['id']}.json. Hidden for now: noindex, not linked, not in the sitemap (see /viri/* in _headers). -->
+<meta name="robots" content="noindex,nofollow">
+{theme_meta}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Križišče">
+<meta property="og:title" content="{esc(c['title_plain'])}">
+<meta property="og:description" content="{esc(c['og_desc'])}">
+<meta property="og:image" content="https://krizisce.com/og.png">
+<meta property="og:locale" content="{u['locale']}">
+{alt}<link rel="icon" href="{"/assets/favicon-core.svg" if lead_dbs else "/favicon.svg"}" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/shapes.css">
+<style>
+{css}
+</style>
+</head>
+<body{page_class}>
+
+<header class="top">
+  <div class="wrap">
+    <a href="/" aria-label="{esc(u['home'])}"><img src="/assets/{"logo-core" if lead_dbs else "logo"}.svg" alt="Križišče" width="1681" height="356"></a>
+    {switch}
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="crumb"><a href="{u['index']}">{esc(u['index_name'])}</a> &nbsp;/&nbsp; {esc(c['category'])}</p>
+{hero_kicker}      <h1 data-key="title">{c['title_html']}</h1>
+{hero_content}{verse}    </div>
+  </section>
+
+  {body}
+
+{print_section}  <section class="more">
+    <div class="wrap">
+      <a class="btn" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/" aria-label="{esc(u['home'])}"><img src="/assets/{"logo-core" if lead_dbs else "logo"}.svg" alt="Križišče" width="1681" height="356"></a>
+    <small>{esc(u['credit'])}</small>
+    <small><a href="/zasebnost">{esc(u['priv'])}</a></small>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+def main():
+    ids = ["odkrivanje-svetega-pisma"]
+    for i in ids:
+        tool = json.load(open(ROOT / "content/tools" / (i + ".json"), encoding="utf-8"))
+        for lang in ("sl", "en"):
+            if lang not in tool: continue
+            out = (ROOT.parent / "public" / url(tool, lang).lstrip("/")).with_suffix(".html")
+            out.write_text(build(tool, lang), encoding="utf-8")
+            print("wrote", out.relative_to(ROOT.parent))
+main()

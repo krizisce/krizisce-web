@@ -1,0 +1,1 @@
+Preview only. Do not merge this snapshot into production. Run `python3 pilot/scripts/build_tool.py` and `python3 pilot/scripts/viri_pilot.py` from the repository root. Review at /viri/review/. Integrate the design with the maintained catalog, full guide, downloads and sharing before release.
