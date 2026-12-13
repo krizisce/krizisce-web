@@ -857,7 +857,10 @@ def b_hymnal(b, k, tool, lang):
              f'<button type="button" class="hymnal-search-clear" hidden>{esc(b["search_clear"])}</button></div>'
              f'<p role="status" data-empty="{esc(b["search_empty"])}" data-found="{esc(b["search_found"])}"></p></div>'
              f'<ul id="hymnal-song-list" role="list">{"".join(links)}</ul></div></div>')
-    return "\n".join(['<div class="hymnal-library">', index, '<div id="hymnal-songs">', *sections,
+    intro = []
+    if text := b.get("nav_intro"):
+        intro.append(f'<div class="wrap"><p class="hymnal-intro" data-key="{k}-nav-intro">{rich(text)}</p></div>')
+    return "\n".join([*intro, '<div class="hymnal-library">', index, '<div id="hymnal-songs">', *sections,
                       '</div></div>', '<script src="/viri/hymnal.js" defer></script>'])
 
 
