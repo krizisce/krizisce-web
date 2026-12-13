@@ -294,24 +294,35 @@ def handbook_scripture_groups(entries):
 
 def other_dbs_sets(curated_ids, lang):
     library = json.loads((ROOT / "content/tools/svetopisemski-sklopi.json").read_text(encoding="utf-8"))
-    sections = next(block["sections"] for block in library[lang]["blocks"] if block.get("scripture_cards"))
+    block = next(block for block in library[lang]["blocks"] if block.get("scripture_cards"))
+    standalone_categories = {"sets-exploring-jesus", "sets-discipleship-and-community"}
     collections = []
-    for section in sections:
-        if section["id"] in curated_ids:
-            continue
-        if source := section.get("source_tool"):
-            groups = source_scripture_set(source, section["id"], lang)["groups"]
-        elif source := section.get("passages_from"):
-            groups = [{**source_dbs_set(source, section["id"], lang), "h": None}]
-        else:
-            groups = handbook_scripture_groups(section["content"])
-        passages = [
-            dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
-                 reference=item["ref"], theme=group.get("h") or "")
-            for group in groups for item in group["items"]
-        ]
-        collections.append(dict(title=section["title"], passages=passages,
-                                numbered=any(group.get("numbered") for group in groups)))
+    for category in block["categories"]:
+        category_id = category["id"]
+        grouped = category_id not in standalone_categories
+        category_passages = []
+        for section in block["sections"]:
+            if section["id"] in curated_ids or section["category"] != category_id:
+                continue
+            if source := section.get("source_tool"):
+                groups = source_scripture_set(source, section["id"], lang)["groups"]
+            elif source := section.get("passages_from"):
+                groups = [{**source_dbs_set(source, section["id"], lang), "h": None}]
+            else:
+                groups = handbook_scripture_groups(section["content"])
+            subset = section["title"] if grouped else ""
+            passages = [
+                dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
+                     reference=item["ref"], theme=" · ".join(filter(None, (subset, group.get("h")))))
+                for group in groups for item in group["items"]
+            ]
+            if grouped:
+                category_passages.extend(passages)
+            else:
+                collections.append(dict(title=section["title"], passages=passages,
+                                        numbered=any(group.get("numbered") for group in groups)))
+        if category_passages:
+            collections.append(dict(title=category["title"], passages=category_passages, numbered=False, grouped=True))
     return collections
 
 
