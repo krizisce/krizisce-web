@@ -788,6 +788,13 @@ def scripture_set_disclosure(group, key, lang):
             f'<div class="scripture-set-passages">{body}</div></details>')
 
 
+def scripture_category_nav(categories, label):
+    links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
+                    f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
+    return ('<div class="wrap"><nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
+            f'<h2 id="scripture-category-heading">{esc(label)}</h2><ul role="list">{links}</ul></nav></div>')
+
+
 def b_handbook(b, k, lang):
     categories = b.get("categories")
     groups = b["sections"]
@@ -795,7 +802,8 @@ def b_handbook(b, k, lang):
     if nav_label := b.get("nav_label"):
         if intro := b.get("nav_intro"):
             content.append(f'<div class="wrap handbook-nav-intro"><p data-key="{k}-nav-intro">{rich(intro)}</p></div>')
-        content.append(overview_nav(categories or groups, nav_label))
+        nav = scripture_category_nav(categories, nav_label) if categories else overview_nav(groups, nav_label)
+        content.append(nav)
         if b.get("nav_divider"):
             content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
     if categories:
