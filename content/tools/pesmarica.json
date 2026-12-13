@@ -18,7 +18,7 @@
   "blocks": [
    {
     "type": "hymnal",
-    "nav_label": "Prikaži vse naslove",
+    "nav_label": "Prebrskaj pesmi",
     "search_label": "Iščite po naslovu ali številki",
     "search_empty": "Ni zadetkov.",
     "search_found": "Zadetki ({count})",
@@ -1511,7 +1511,7 @@
   "blocks": [
    {
     "type": "hymnal",
-    "nav_label": "View all titles",
+    "nav_label": "Browse songs",
     "search_label": "Search by title or number",
     "search_empty": "No matching songs.",
     "search_found": "Matching songs ({count})",

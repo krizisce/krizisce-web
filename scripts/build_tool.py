@@ -856,8 +856,7 @@ def b_hymnal(b, k, tool, lang):
              f'aria-controls="hymnal-songs" autocomplete="off" enterkeyhint="search">'
              f'<button type="button" class="hymnal-search-clear" hidden>{esc(b["search_clear"])}</button></div>'
              f'<p role="status" data-empty="{esc(b["search_empty"])}" data-found="{esc(b["search_found"])}"></p></div>'
-             f'<ul id="hymnal-song-list" role="list">{"".join(links)}</ul></div></div>'
-             '<div class="wrap"><div class="kz-break hymnal-divider" aria-hidden="true"></div></div>')
+             f'<ul id="hymnal-song-list" role="list">{"".join(links)}</ul></div></div>')
     return "\n".join(['<div class="hymnal-library">', index, '<div id="hymnal-songs">', *sections,
                       '</div></div>', '<script src="/viri/hymnal.js" defer></script>'])
 
@@ -1055,7 +1054,7 @@ def build(tool, lang):
     last_block = c["blocks"][-1] if c["blocks"] else {}
     related_divider = tool.get("related_divider") or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not training)
-    has_divider = ("hymnal" in block_types or meeting_guide_divider or related_divider
+    has_divider = (meeting_guide_divider or related_divider
                    or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
