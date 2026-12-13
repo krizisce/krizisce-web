@@ -19,8 +19,11 @@
    {
     "type": "hymnal",
     "nav_label": "Prebrskaj pesmi",
+    "nav_intro": "Skupaj zapojte preprosto pesem slavljenja. Besedilo lahko natisnete, pojete brez spremljave, ob posnetku ali slavite na drug preprost način, pri katerem skupina lahko sodeluje.",
     "search_label": "Iščite po naslovu ali številki",
     "search_empty": "Ni zadetkov.",
+    "search_found": "Zadetki ({count})",
+    "search_clear": "Počisti",
     "recording_label": "Poslušaj na YouTubu",
     "songs": [
      {
@@ -1510,8 +1513,11 @@
    {
     "type": "hymnal",
     "nav_label": "Browse songs",
+    "nav_intro": "Sing a simple worship song together. You can print the words, sing a cappella, sing along with a recording, or worship in another simple way the group can participate in.",
     "search_label": "Search by title or number",
     "search_empty": "No matching songs.",
+    "search_found": "Matching songs ({count})",
+    "search_clear": "Clear",
     "recording_label": "Listen on YouTube",
     "songs": [
      {
