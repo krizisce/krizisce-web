@@ -28,6 +28,7 @@ No framework, no build step on the server, no database, no CMS. Read `README.md`
 | `content/tools.json` | List of resource tools and their place in the Disciple-Making Pathway. Source for the `/viri/` index pages. |
 | `content/tools/<id>.json` | Slovene and English text of one tool. Source for that tool's pages. |
 | `scripts/` | Python generators and their CSS. |
+| `PROPOSALS.md` | Agreed directions and to-dos that are not built yet. Read it before design work; add to it instead of starting side projects. Not published. |
 | `email-svetopisemska-druzba.txt` | Draft courtesy email to the Slovene Bible Society. Not part of the site. |
 
 Note: the README table lists `index.html` and `zasebnost.html` at the root; they actually live in `public/`.
@@ -137,12 +138,13 @@ Summarise in plain words: what changed, which files, whether it is live (pushed 
 
 ## Design guidelines
 
-Status: confirmed by the team, except any item still marked **(to confirm)**; if one of those affects your task, ask before deciding.
+Status: confirmed by the team, except any item still marked **(to confirm)**; if one of those affects your task, ask before deciding. Updated 14 Dec 2026 (Jordan): new palette, dark mode for Viri/DBS, the dark-mode logo, formal *vi* in Slovene, and the pathway's place in Viri. Background and open to-dos are in `PROPOSALS.md`.
 
 ### Feel and voice
 - **Warm, grounded, inviting.** The page talks like a person at a kitchen table: "Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi." Plain, short sentences and everyday questions ("Velika vprašanja so čisto vsakdanja.", "Začne se preprosto.", "Spoznajmo se.").
 - **Avoid:** anything that feels like a sales funnel or church marketing (urgency, countdowns, pop-ups, "join now" pressure, guilt, stock-photo religiosity, insider jargon). Also avoid corporate or startup polish. Contact buttons are an invitation, not a conversion goal.
 - **Tone of copy:** "we are discovering together" (*skupaj odkrivamo*), not "we have the answers". Slovene is the source voice; English follows it.
+- **Slovene address: formal *vi* everywhere** (Viri, DBS, homepage, forms, buttons): "Poiščite vir", "Pišite nam", "Kaj bi vam danes pomagalo?". Warm, not stiff: *vi* does not mean bureaucratic. Some older pages (the homepage, the DBS questions) still use *ti*; a full pass is planned in `PROPOSALS.md`. Write all new Slovene in *vi*, but do not convert only part of an existing page (that mixes *ti* and *vi* on one page); flag it in your summary instead. If you are not confident in the Slovene, say so for a human to check.
 
 ### Visual references (sections that carry the vibe)
 - **Hero + rotating line** (`.hero`): big bold Poppins headline with an italic Newsreader line beneath. Bold meets soft, and the quote under it keeps it human.
@@ -154,8 +156,14 @@ Status: confirmed by the team, except any item still marked **(to confirm)**; if
 **What feels a bit off:** the "where two or three are gathered" quote (Mt 18,20), both as the block in `#skupine` ("Začne se preprosto.") and as a line in the hero rotation. It is the right idea but reads too churchy and quotation-heavy for a visitor who is not already inside the faith. Do not add more quote blocks in that style. If asked to improve it, prefer plain language from the group's own experience over a scripture block, and check with a human before removing the scripture itself, since scripture use is deliberate (see the rules above).
 
 ### Fixed (do not change without being asked)
-- **Logo** (`public/assets/logo.svg`) and the five-colour symbol geometry in `public/assets/brand.js` (`#062541`, `#104167`, `#235D80`, `#D06911`, `#E9A009`). Never recolour, stretch or redraw it.
-- **Palette** (CSS variables in `public/index.html`): ivory `#F9F3E7` background, paper `#F1E7D3`, navy `#062541` text and primary buttons, blue/mid `#104167`/`#235D80`, orange `#D06911` accent and warm buttons, ochre `#E9A009`, sky `#8FB3D1`, soft ink `#3D4B5E`. Use the variables; no new colours, no pure white or black, no dark mode.
+- **Logo** (`public/assets/logo.svg`) and the five-colour symbol geometry in `public/assets/brand.js`. Never stretch or redraw it, and never recolour it except for the two approved versions below.
+  - **Standard (light backgrounds):** lower left navy `#0F243F`, upper left deep blue `#1F4064`, upper right slate `#335C7D`, lower right orange `#C36F2D`, bottom gold `#DEA33A`; wordmark navy.
+  - **Reversed (navy backgrounds and dark mode):** lower left ivory `#F8F3E8`, upper left sky `#8FB3D1`, upper right `#719ABB`, lower right orange `#C36F2D`, bottom gold `#DEA33A`; wordmark ivory. This is the official reversed logo everywhere it sits on navy: the site, slides, print and merchandise. (Chosen over turning both blues ivory, where the slate piece almost disappears.)
+  - **One colour:** all ivory (or all navy), only where colour is impossible: one-colour print, stamps, embroidery.
+  - The light-mode logo files on the live site still use the old codes; see "Palette" below.
+- **Palette** (updated 14 Dec 2026). Core colours: navy `#0F243F` (text, primary buttons, dark-mode background), deep blue `#1F4064`, slate `#335C7D`, orange `#C36F2D` (accent, warm buttons), gold `#DEA33A` (replaces "ochre"), ivory `#F8F3E8` (light background). Supporting colours: paper `#F1E7D3`, sky `#8FB3D1`, soft ink `#3D4B5E` (re-check these against the core when the site is migrated). Use CSS variables; no other new colours, no pure white or black.
+  - **The old codes are out of date:** navy `#062541`, blue `#104167`, mid `#235D80`, orange `#D06911`, ochre `#E9A009`, ivory `#F9F3E7`. The live site still uses them (`public/index.html`, `logo.svg`, `favicon.svg`, `brand.js`, `kit.js`, the generators in `scripts/`, the generated `/viri/` pages and other pages). The switch is planned as one reviewed change (see `PROPOSALS.md`). Until then, do not swap codes in a single file on your own (that makes two navies sit side by side); new pages and the Viri/DBS redesign use the new codes.
+- **Dark mode:** Viri and DBS follow the visitor's system setting (light or dark) using the core colours: navy background, ivory text, gold accents and the reversed logo. The homepage and the other pages stay light for now. No manual light/dark switch on the public site.
 - **Fonts**: Poppins (headings, bold/extra-bold, tight tracking), Newsreader (italic emphasis, quotes), Schibsted Grotesk (body, labels). Self-hosted in `public/assets/fonts/`. Do not add fonts or load any from the network.
 - **Shapes and buttons**: pill buttons (`.btn`, `.btn.warm`, `.btn.ghost`), 20px card radius, small uppercase tracked labels with the orange symbol, 1240px max width, 12-column section heads, hairline rules instead of boxes or shadows.
 - **Motion**: gentle, purposeful (the hero rotation, the zoom to the map, hover underlines). No autoplay carousels, parallax gimmicks, bouncing or attention-grabbing effects. Respect `prefers-reduced-motion`. The team is happy with the current motion; you may refine it, but keep its character.
@@ -172,6 +180,7 @@ Status: confirmed by the team, except any item still marked **(to confirm)**; if
 1. **Who the site serves first:** a person who is not hostile toward Christianity: open, considering, and willing to think outside the institution. Probably on a phone, exploring, not ready to commit. **Also:** an experienced disciple-maker looking for more (resources, a pathway, others doing the same). Do not write for someone who is already sure, and do not talk down to either reader. Then: people who want to start a group in their municipality, then partner organisations.
 2. **The easiest action:** reaching out through the contact button or the municipality map. It opens the Tally form (or an email). It must always be one tap away, never buried or hidden behind a modal.
 3. **Clarity before cleverness.** If a change makes the page prettier but harder to read, understand or tap, do not make it.
+4. **Lead with what helps people, not with our process.** In Viri, open with what a visitor needs (search, "what would help today", a few shortcuts, browse by need). The Disciple-Making Pathway diagram is supporting material: lower on the page, in the full guide or on its own page, not the first thing people see. Stage names (Abide, Sow, Root…) may appear as small labels.
 
 ### Review before it goes live
 - **Preview first** (push a branch, check the Cloudflare preview), then get a human's OK, for: the hero, the navigation, the logo or colours, the map sequence, the contact/form flow, the privacy notice, and any new section or page.
