@@ -27,7 +27,7 @@
 
   function reveal(target) {
     if (!target) return;
-    if (target.closest('.dbs-guide,.tool-related,footer')) showMode('guide');
+    if (target.closest('.dbs-guide,.dbs-note,.tool-related,footer')) showMode('guide');
     if (target.closest('[data-returning]') && firstMeeting?.checked) {
       firstMeeting.checked = false;
       updateMeeting();
@@ -45,7 +45,8 @@
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
     reveal(target);
-    target.scrollIntoView({behavior: 'instant'});
+    const destination = target.matches('.dbs-note') ? target.closest('li') : target;
+    requestAnimationFrame(() => destination.scrollIntoView({behavior: 'instant'}));
   }
 
   modes.forEach(button => button.addEventListener('click', () => {
@@ -72,7 +73,7 @@
   showMode(params.get('mode') === 'guide' ? 'guide' : 'facilitate');
   controls.hidden = false;
   window.addEventListener('hashchange', followHash);
-  window.addEventListener('DOMContentLoaded', followHash, {once:true});
+  window.addEventListener('load', followHash, {once:true});
 
   // Generate the QR entirely on this device. Start from the canonical public URL,
   // never from the location, a form, or the stored recap.

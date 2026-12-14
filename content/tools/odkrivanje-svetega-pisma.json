@@ -75,7 +75,8 @@
        },
        {
         "prompt": "Kaj nas ta odlomek uči o Bogu?",
-        "text": "Pri naslednjih dveh vprašanjih pomagajte vsakomur deliti čim več. Odgovori naj bodo preprosta opažanja o tem, kar besedilo neposredno pove ali jasno podpira. Pogovor naj ostane osredotočen na odlomek, da lahko vsi enakovredno sodelujejo. Izogibajte se sklicevanju na druge odlomke. Le kadar je nujno, se lahko na kratko vrnete k odlomku, ki ga je skupina že obravnavala, ne sklicujte pa se na odlomke, ki jih še niste brali skupaj. Če se kaj zdi neskladno, se vrnite k besedilu in vprašajte: »Kje to vidiš v odlomku?« Zaupajte Jezusu in Svetemu Duhu, da vodita skupino. Pred nadaljevanjem vprašajte: »Je še kaj?«, da lahko vsak prispeva."
+        "text": "Pri naslednjih dveh vprašanjih pomagajte vsakomur deliti čim več. Odgovori naj bodo preprosta opažanja o tem, kar besedilo neposredno pove ali jasno podpira. Pogovor naj ostane osredotočen na odlomek, da lahko vsi enakovredno sodelujejo. Izogibajte se sklicevanju na druge odlomke. Le kadar je nujno, se lahko na kratko vrnete k odlomku, ki ga je skupina že obravnavala, ne sklicujte pa se na odlomke, ki jih še niste brali skupaj. Če se kaj zdi neskladno, se vrnite k besedilu in vprašajte: »Kje to vidiš v odlomku?« Zaupajte Jezusu in Svetemu Duhu, da vodita skupino. Pred nadaljevanjem vprašajte: »Je še kaj?«, da lahko vsak prispeva.",
+        "id": "dbs-stay-in-the-passage"
        },
        {
         "prompt": "Kaj ti je v odlomku še posebej izstopalo?",
@@ -313,7 +314,10 @@
      "Za vsako srečanje izberite moderatorja, ki bo skrbel za čas in po potrebi pomagal, da pogovor teče naprej. Vsakemu članu skupine poskusite omogočiti priložnost za moderiranje. Naloga moderatorja ni poučevati, ampak pomagati skupini pri pogovoru in zaupati Svetemu Duhu, da bo skupini pomagal odkriti resnico ter se nanjo odzvati.",
      "Pogovor o osebnem življenju naj ne zavzame več kot tretjine časa srečanja.",
      "Ostanite pri svetopisemskem odlomku. Izogibajte se sklicevanju na druge odlomke, da bodo lahko ljudje z manj poznavanja Svetega pisma prispevali enako kot tisti z več izkušnjami. Naj odlomek govori sam zase.",
-     "Ustvarite prostor, da vsak deli svoje misli.",
+     {
+      "id": "dbs-everyone-shares",
+      "t": "Ustvarite prostor, da vsak deli svoje misli."
+     },
      "Pred koncem poskrbite, da vsak deli konkreten korak »Jaz bom …«. Želimo biti uresničevalci Besede, ne le poslušalci, da Beseda oblikuje naše življenje. Poslušnost je ključna za rast. Za več smernic [preberite opombo za moderatorja o koraku »Jaz bom …«](#dbs-i-will-note).",
      "Če naletite na težave, molite in prosite Jezusa za pomoč."
     ],
@@ -390,7 +394,8 @@
        },
        {
         "prompt": "What does this passage teach us about God?",
-        "text": "For these next two questions, help everyone share as much as they can. Answers should be simple observations from the text—either stated directly or clearly supported by it. Keep the discussion centered on the passage so everyone can participate equally. Avoid referring to other passages. Only when necessary, you can briefly refer back to a passage the group has already discussed, but do not reference passages the group has not read together. If something seems inconsistent, return to the text and ask, \"Where do you see that in the passage?\" Trust Jesus and the Holy Spirit to guide the group. Before moving on, ask, \"Is there anything else?\" so everyone can contribute."
+        "text": "For these next two questions, help everyone share as much as they can. Answers should be simple observations from the text—either stated directly or clearly supported by it. Keep the discussion centered on the passage so everyone can participate equally. Avoid referring to other passages. Only when necessary, you can briefly refer back to a passage the group has already discussed, but do not reference passages the group has not read together. If something seems inconsistent, return to the text and ask, \"Where do you see that in the passage?\" Trust Jesus and the Holy Spirit to guide the group. Before moving on, ask, \"Is there anything else?\" so everyone can contribute.",
+        "id": "dbs-stay-in-the-passage"
        },
        {
         "prompt": "What else stands out to you in the passage?",
@@ -628,7 +633,10 @@
      "Choose a facilitator for each meeting who can manage the time and help move the conversation forward when needed. Try to give each member of the group opportunities to facilitate. The facilitator's role is not to teach, but to guide the discussion and trust the Holy Spirit to help the group discover truth and respond to it.",
      "Discussions about personal life should not take more than one-third of the meeting time.",
      "Stay within the Bible passage. Avoid referring to other passages so that people with less Bible knowledge can contribute just as fully as those with more experience. Let the passage speak for itself.",
-     "Make space for everyone to share their thoughts.",
+     {
+      "id": "dbs-everyone-shares",
+      "t": "Make space for everyone to share their thoughts."
+     },
      "Before ending, make sure everyone shares a practical \"I will\" step. We want to be doers of the Word, not hearers only, so the Word can shape our lives. Obedience is key to growth. For more guidance, [see the facilitator’s note on the “I will” statement](#dbs-i-will-note).",
      "If you face difficulties, pray and ask Jesus for help."
     ],

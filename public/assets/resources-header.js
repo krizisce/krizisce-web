@@ -43,9 +43,8 @@
       if (!link || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      // MyFriends language links carry the selected practice instead of a pixel offset.
-      if (document.querySelector(".myfriends-overview")) return;
-
+      // An explicit section link takes precedence over a saved reading position.
+      if (link.hash || document.querySelector('.myfriends-overview')) return;
       const readingLine = header.getBoundingClientRect().bottom;
       const section = Array.from(document.querySelectorAll('main :is(section, details)[id]')).findLast(section => {
         const { top, bottom } = section.getBoundingClientRect();

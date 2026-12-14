@@ -1,11 +1,17 @@
 .challenge-finder .hero{padding-bottom:clamp(10px,1.5vw,18px)}
 .finder-intro{margin-bottom:clamp(24px,4vw,48px)}
-.finder-intro p{max-width:70ch;text-wrap:pretty}
-.finder-intro p+p{margin-top:14px}
-.finder-reflection strong{
-  display:inline-block;margin-top:3px;color:var(--navy);
-  font:700 clamp(1.25rem,2.25vw,1.8rem)/1.3 var(--display);letter-spacing:-.02em
+.finder-instructions{margin-top:clamp(20px,3vw,34px)}
+.challenge-guidance a,.challenge-next a{text-underline-offset:4px}
+.challenge-guidance a:hover,.challenge-next a:hover{color:var(--blue);text-decoration-color:var(--orange)}
+.challenge-coaching{margin-top:8px;min-height:44px}
+.challenge-finder .related-contact{scroll-margin-top:16px}
+/* The 1px border and 4px inset follow the toolcard radius without shifting its content. */
+.challenge-next{
+  border-color:var(--card-accent);box-shadow:inset 0 4px 0 var(--card-accent);
+  color:var(--navy);transition:none
 }
+.challenge-next .tool-desc{color:var(--navy);font-weight:400}
+.challenge-next .tool-desc b{font-weight:inherit}
 /* Match the five movements on the resources index. */
 .challenge-finder :is(#abide,[data-topic="abide"]){--movement-color:var(--navy)}
 .challenge-finder :is(#sow,[data-topic="sow"]){--movement-color:var(--blue)}
@@ -14,9 +20,9 @@
 .challenge-finder :is(#harvest,[data-topic="harvest"]){--movement-color:var(--ochre)}
 .finder-controls{padding:0;scroll-margin-top:16px}
 .finder-panel{background:var(--paper);border-radius:var(--r);padding:clamp(16px,3vw,36px)}
-.finder-panel h2{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.15;text-wrap:pretty}
+.finder-panel h2{margin-top:3px;font-size:clamp(1.25rem,2.25vw,1.8rem);line-height:1.3;letter-spacing:-.02em}
 .finder-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.finder-search-row{position:relative;margin-block:14px 12px;max-width:48rem}
+.finder-search-row{position:relative;margin-block:14px 12px}
 #challenge-search{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--mid);border-radius:10px;font:inherit;color:var(--ink);background:var(--ivory)}
 #challenge-search::-webkit-search-cancel-button{appearance:none}
 .finder-search-row:has(#clear-search:not([hidden])) #challenge-search{padding-inline-end:92px}
@@ -66,15 +72,35 @@
 }
 .challenge>summary .pm svg{width:13px;height:13px}
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
-.challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
-.challenge-finder .challenge-guidance p{max-width:70ch;text-wrap:pretty;margin-bottom:12px}
+.challenge-finder .challenge-preview{padding:4px 0 48px;border:0}
+.challenge-finder .challenge-guidance p{max-width:none;margin-bottom:12px}
+/* Keep the share button outside summary so it has its own keyboard and touch action. */
+.challenge-finder .challenge{position:relative}
+.challenge-anchor{position:absolute;inset:0 auto auto 0;scroll-margin-top:18px}
+.challenge[open]>summary:has(+ .challenge-share:not([hidden])) .pm{margin-inline-start:48px;align-self:flex-start}
+.challenge-share{
+  position:absolute;inset-block-start:5px;inset-inline-end:40px;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  color:var(--navy);background:none;border:0;cursor:pointer
+}
+/* Match the 36px disclosure circle inside the 44px touch target. */
+.challenge-share::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor}
+.challenge-share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.challenge-share:hover{color:var(--mid)}
+.challenge-share:focus-visible{outline-offset:-1px;border-radius:50%}
+.challenge-feedback{
+  position:fixed;inset-block-end:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  z-index:40;pointer-events:none;background:var(--navy);color:var(--ivory);border-radius:999px;
+  font:500 15px/1.3 var(--sans);width:max-content;max-width:90%
+}
+.challenge-feedback:not(:empty){padding:9px 16px}
 @media (prefers-reduced-motion:reduce){.challenge>summary .pm{transition:none}}
 .challenge-finder [hidden]{display:none!important}
 @media (max-width:950px){.finder-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:550px){.finder-topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{
-  .challenge-finder .finder-controls{display:none!important}
+  .challenge-finder .finder-panel :is(nav,#finder-search,.finder-starter),.challenge-coaching{display:none!important}
   .challenge-finder .challenge{break-inside:avoid}
   .challenge-finder .challenge-group .head{break-after:avoid;background:none;color:var(--ink)}
-  .challenge>summary .pm{display:none}
+  .challenge>summary .pm,.challenge-share,.challenge-feedback{display:none}
 }

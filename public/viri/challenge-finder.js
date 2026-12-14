@@ -18,6 +18,55 @@ const groups = [...document.querySelectorAll('.challenge-group')].map(section =>
 }));
 const cards = groups.flatMap(group => group.cards);
 let activeTopic = '';
+const otherLanguage = document.querySelector('.lang a[hreflang]:not([aria-current])');
+
+const feedback = document.querySelector('.challenge-feedback');
+let feedbackTimer;
+
+function confirmCopy(message) {
+  clearTimeout(feedbackTimer);
+  feedback.textContent = message;
+  feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 2000);
+}
+
+async function shareChallenge(event) {
+  const { url } = event.currentTarget.dataset;
+  if (navigator.share && (!navigator.canShare || navigator.canShare({ url }))) {
+    try {
+      await navigator.share({ url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(url);
+    confirmCopy(feedback.dataset.copied);
+  } catch {
+    // Older browsers may support copy only during a user gesture.
+    const input = document.createElement('input');
+    input.value = url;
+    input.readOnly = true;
+    input.style.cssText = 'position:fixed;top:0;opacity:0';
+    const previous = document.activeElement;
+    document.body.append(input);
+    input.select();
+    try {
+      confirmCopy(document.execCommand('copy') ? feedback.dataset.copied : feedback.dataset.failed);
+    } catch {
+      confirmCopy(feedback.dataset.failed);
+    } finally {
+      input.remove();
+      previous?.focus({ preventScroll: true });
+    }
+  }
+}
+
+for (const button of document.querySelectorAll('.challenge-share')) {
+  button.hidden = false;
+  button.addEventListener('click', shareChallenge);
+}
 
 function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -50,17 +99,20 @@ function filterChallenges() {
 function openChallenge(card, focus = false) {
   if (card.details.hidden) {
     search.value = '';
-    activeTopic = card.details.closest('.challenge-group').id;
+    activeTopic = '';
     filterChallenges();
   }
   card.details.open = true;
+  otherLanguage.hash = card.details.id;
   if (focus) card.summary.focus({ preventScroll: true });
   card.details.scrollIntoView();
 }
 
 function showHashTarget() {
   const id = location.hash.slice(1);
-  const card = cards.find(({ details }) => details.id === id);
+  const target = document.getElementById(id)?.closest('.challenge');
+  const card = cards.find(({ details }) => details === target);
+  otherLanguage.hash = '';
   if (card) openChallenge(card);
   else if (groups.some(({ section }) => section.id === id)) {
     const section = document.getElementById(id);
@@ -72,6 +124,15 @@ function showHashTarget() {
     }
   }
 }
+
+// After the visitor moves on, let the shared header preserve their new reading position.
+otherLanguage.addEventListener('click', () => {
+  const linked = document.getElementById(location.hash.slice(1))?.closest('.challenge');
+  const bounds = linked?.getBoundingClientRect();
+  const viewing = linked?.open && bounds.top < window.innerHeight &&
+    bounds.bottom > document.querySelector('.top').getBoundingClientRect().bottom;
+  otherLanguage.hash = viewing ? linked.id : '';
+});
 
 searchPanel.hidden = false;
 search.addEventListener('input', filterChallenges);
@@ -100,12 +161,50 @@ for (const topic of topics) {
 starter.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (location.hash !== starter.hash) history.pushState(null, '', starter.hash);
+  if (location.hash !== starter.hash) {
+    saveVisit();
+    history.pushState(null, '', starter.hash);
+  }
   openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)), true);
 });
-window.addEventListener('hashchange', showHashTarget);
-filterChallenges();
-showHashTarget();
+// Keep each visit on its own history entry. Shared links never inherit filters.
+function saveVisit() {
+  const visit = {
+    hash: location.hash, query: search.value, topic: activeTopic, y: window.scrollY,
+    open: cards.filter(card => card.details.open).map(card => card.details.id),
+  };
+  history.replaceState({ ...history.state, visit }, '');
+}
+
+function restoreVisit(visit) {
+  search.value = visit.query;
+  activeTopic = visit.topic;
+  for (const { details } of cards) details.open = visit.open.includes(details.id);
+  filterChallenges();
+  const linked = document.getElementById(visit.hash.slice(1))?.closest('.challenge');
+  otherLanguage.hash = linked?.open && !linked.hidden ? linked.id : '';
+  const scroll = () => window.scrollTo({ top: visit.y, behavior: 'instant' });
+  scroll();
+  document.fonts.ready.then(() => requestAnimationFrame(scroll));
+}
+
+document.querySelector('#challenge-results').addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (link && !link.hasAttribute('data-coaching')) saveVisit();
+});
+window.addEventListener('pagehide', saveVisit);
+window.addEventListener('popstate', event => {
+  if (event.state?.visit?.hash === location.hash) restoreVisit(event.state.visit);
+  else showHashTarget();
+});
+
+const visit = history.state?.visit;
+if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && visit?.hash === location.hash) {
+  restoreVisit(visit);
+} else {
+  filterChallenges();
+  showHashTarget();
+}
 
 let printState;
 window.addEventListener('beforeprint', () => {
