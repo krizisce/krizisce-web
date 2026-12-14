@@ -8,7 +8,6 @@
 .practice > .handbook-copy{margin-block-start:18px}
 .practice-application{margin-block-start:var(--block);break-inside:avoid}
 .practice-application h3{margin-bottom:8px;color:inherit}
-.myfriends-art a:focus-visible path{stroke:var(--ochre);stroke-width:4px}
 @media print{
   .practice .practice-preview,.practice.pathway-role > summary .pm{display:none}
   .practice > summary{break-after:avoid}

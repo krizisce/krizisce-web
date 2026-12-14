@@ -46,7 +46,7 @@ section{padding-block:clamp(40px,5vw,72px)}
   .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
   .ctas .btn > span:not(.compact-label){display:none}
   .ctas .btn > .compact-label{display:inline}
-  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+  .ctas > .tool-app{flex-basis:100%}
 }
 @media(max-width:360px){
   .ctas > .btn{font-size:14px;padding-inline:9px}

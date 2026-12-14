@@ -81,6 +81,8 @@ class Rollout(unittest.TestCase):
             self.assertGreater(len(sections), 1)
             self.assertEqual(targets, sections)
             self.assertIn('/assets/practice-toggle.js', page)
+            self.assertLess(page.rindex('class="pathway-role practice"'), page.index('class="practice-bulk"'))
+            self.assertLess(page.index('class="practice-bulk"'), page.index('class="tool-related paper"'))
 
     def test_myfriends_diagrams_and_controls(self):
         for lang in ("sl", "en"):
@@ -94,7 +96,9 @@ class Rollout(unittest.TestCase):
                 self.assertEqual(len(remote), 2)
                 self.assertEqual(len(set(remote)), 2)
                 self.assertTrue(all("#" not in x for x in remote))
-                self.assertEqual(art.count("<path "), 11)
+                regions = re.findall(r'<a href="[^"]+"[^>]*>(.*?)</a>', art)
+                self.assertEqual(len(regions), local_count + 2)
+                self.assertTrue(all(region.count("<path ") == 1 for region in regions))
                 self.assertLess(page.rindex('class="pathway-role practice"'), page.index('class="practice-bulk"'))
                 self.assertLess(page.index('class="practice-bulk"'), page.index('class="next-section"'))
 
@@ -111,3 +115,16 @@ class Rollout(unittest.TestCase):
                 controls = page(path).control_targets
                 self.assertTrue({"dbs-record-help", "dbs-record-body"} <= controls)
                 self.assertLess(source.index('id="dbs-record-help"'), source.index('id="dbs-record-body"'))
+
+    def test_share_action_is_last(self):
+        from check_resources import local_file
+        for lang in ("sl", "en"):
+            for tool in CATALOG["tools"]:
+                if tool["family"] == "training":
+                    continue
+                page = local_file(tool["url_" + lang]).read_text()
+                actions = page.split('class="ctas">', 1)[1].split('</div>', 1)[0]
+                controls = re.findall(r'<(?:button|a) class="btn([^"]*)"', actions)
+                self.assertEqual(controls[-1].strip(), "tool-share-open", tool["slug_sl"])
+                if tool["slug_sl"] == "odkrivanje-svetega-pisma":
+                    self.assertEqual(controls[-2].strip(), "dbs-bookmark")

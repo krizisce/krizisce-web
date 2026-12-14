@@ -96,7 +96,7 @@ Use role names for colors so one change updates every consumer. Reserve the ligh
 | Component | Rule |
 |---|---|
 | Resource header | Preserve the linked breadcrumb, title, compact actions and current page-specific extras. The movement or category label links directly to the relevant part of the tool library. |
-| Page actions | Show Download PDF when a prepared file exists in that language, otherwise Print. Keep Share beside it. Use a compact 36 px visual height with a comfortable hit area. Shorten labels or use accessible icons before wrapping. Omit the language, page-count and file-size line. |
+| Page actions | Show Download PDF when a prepared file exists in that language, otherwise Print. Keep Share last in both reading and visual order, at the right of the action row. On DBS use Download PDF, Download bookmark PDF, then Share this page. On narrow screens shorten these to PDF, Bookmark and Share with localized equivalents and full accessible names. Use a compact 36 px visual height with a comfortable hit area. Shorten labels or use accessible icons before wrapping. Omit the language, page-count and file-size line. |
 | Buttons and links | Navy primary, outlined secondary, inline text for ordinary navigation. Use a subtle tint on the hovered control. Keep training actions bold in both themes. Let longer translated labels wrap centrally without clipping. No arrows or decorative direction triangles on action links. Preserve purposeful pathway artwork, brand marks and the existing share icon. |
 | Expandable content | Retain the small rotating plus/cross, outlined when closed and filled when open. Provide a generous hit area, visible focus and reduced-motion behavior. Tint only the control on hover. Allow several open at once. Make the accessible name and expanded state accurate. |
 | Deep links | Use persistent content IDs. Open the required parent sections before scrolling. Allow for the fixed header. Preserve old targets, sharing, language switching and browser history. Keep the destination available to assistive technology. Opening a link, including from another page, must leave the target heading or disclosure free of a highlight box. |
@@ -107,6 +107,8 @@ Use role names for colors so one change updates every consumer. Reserve the ligh
 | Toolcards | One title, description and symbol per resource per language. Use the same card wherever it appears. Context may change the link destination or add a Start here label. A named subtool can have its own canonical description and anchor. |
 | Application | Use the shared rounded, borderless panel with ordinary body text and 16–24 px padding. Use the alternating surface on the page and the page surface inside an alternating practice band. A practice can use a smaller inset version. Preserve meaningful local headings and existing copy. Never invent an application to fill a slot. |
 | Next Steps | Keep the standard three distinct related resources, excluding the current one. Keep the normal navy contact button and existing contact behavior. Where no first-step box belongs, omit it. |
+
+**Expand all and Collapse all.** When a list offers a control for the whole list, put it at the bottom, after the last item. Use a compact right-aligned outlined button. On banded practice pages put it on the contrasting surface so it belongs to the whole list. Opening all starts at the first practice. Closing all keeps the button in view. Show **Expand all** when any are closed and **Collapse all** when all are open. Update the label after individual changes and deep links. Use **Razširi vse** and **Strni vse** in Slovene. Keep the button clear of animated dividers.
 
 ## Six page families
 
@@ -126,7 +128,9 @@ Keep ground rules at the bottom with a quiet link where applicable. Link existin
 
 ### 3. Interactive overview
 
-Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. On MyFriends pages put one compact, right-aligned outlined control after the last practice, above This week. Leave room between the control and the application panel. Show **Expand all** when any are closed and **Collapse all** when all are open. Update it after individual changes and deep links. Use **Razširi vse** and **Strni vse** in Slovene. Each local practice on the MyFriends diagram has its own link that opens the matching section. Group all segments of each other movement into one link with one hover state and one keyboard stop. Use its page title as the accessible name and land at the top of that page. Keep training invitations separate from Next Steps.
+Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. On MyFriends pages place the shared bulk control between the last practice and This week.
+
+Each local practice on the MyFriends diagram has its own link that opens the matching section. Show the arrows between local practices. Each other movement is one continuous ring link, with no gaps or dividing arrows between its practices. Use one keyboard stop and one continuous hover and focus outline following the visible band. Use its page title as the accessible name and land at the top of that page. Keep training invitations separate from Next Steps.
 
 **MyFriends sequence.** Match each practice card to its section by stable ID. Use the same practice number in both places and in both languages. Keep numbers out of the anchor IDs. Preserve the sequence across pages.
 
@@ -140,7 +144,7 @@ Use the localized action names. Render each number once, including when source t
 
 ### 4. Reference guide
 
-Use the same heading and spacing rules for 2–2–2 Rhythm, Microchurch Practices, Covenant of Partnership and Who We Are. Keep the Covenant fully visible. Preserve the map and short open sections. On Microchurch Practices keep the bulk control above the practices, with space after the animated divider. For long practice sections use independent disclosures with stable links, including the four subdivisions at the end. A baptism overview link opens the practice. A how-to link opens the relevant instructions directly. Use inline links or a concise route to related tools where useful.
+Use the same heading and spacing rules for 2–2–2 Rhythm, Microchurch Practices, Covenant of Partnership and Who We Are. Keep the Covenant fully visible. Preserve the map and short open sections. On Microchurch Practices put the shared bulk control after the last practice, above the divider for Next Steps. Leave space for the animated divider below the navigation links as well. For long practice sections use independent disclosures with stable links, including the four subdivisions at the end. A baptism overview link opens the practice. A how-to link opens the relevant instructions directly. Use inline links or a concise route to related tools where useful.
 
 ### 5. Searchable library
 
@@ -150,7 +154,7 @@ Challenges, Scripture Sets and Hymnal share search, clear, result feedback and a
 - **Scripture Sets.** Keep the collapsible category control in place while searching. Show title and description for a set match, or the matching passage line for a verse match. Keep the passage itself clickable, the small share control, the existing reading width and concise introduction. Leave a block gap after the instruction to select a Scripture reference.
   - Use medium category headings such as Exploring Jesus and small set titles such as Discipleship. Match the visible plus and share circles to the set title size, 22–28 px, with a 44 px or larger interaction area. Keep the closed plus outlined and the open cross filled. Preserve contrasting ink while hovering in either theme.
   - When opening a set with a longer introduction, hide the short description. Restore it on collapse unless a passage match is displayed. Keep the description when it is the only introduction.
-  - In every passage list, including Time With God, use the card title size for internal subheadings with an 11 px first-line triangle. Use the same quiet separator between rows in lists and tables. Outline the full rounded container on all four sides.
+  - In every passage list, including Time With God, use the card title size for internal subheadings with an 11 px first-line triangle. Vertically center the topic and reference together in each side-by-side row, including numbered rows in the DBS guide. When stacked on phones, left-align the reference directly under its topic. Use the same quiet separator between rows in lists and tables. Outline the full rounded container on all four sides.
 - **Hymnal.** Preserve paired songs, search and mobile usability. Leave new features for another project.
 
 ### 6. Training

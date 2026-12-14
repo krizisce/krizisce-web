@@ -75,7 +75,7 @@ section{padding-block:clamp(40px,5vw,72px)}
   .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
   .ctas .btn > span:not(.compact-label){display:none}
   .ctas .btn > .compact-label{display:inline}
-  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+  .ctas > .tool-app{flex-basis:100%}
 }
 @media(max-width:360px){
   .ctas > .btn{font-size:14px;padding-inline:9px}
@@ -403,7 +403,12 @@ details[open]>.dbs-toggle:hover .pm,.dbs-toggle[aria-expanded=true]:hover .pm{ba
 .dbs-reminder{text-align:end;padding-inline-end:var(--dbs-card-inset)}
 .dbs-resource :is(.dbs-coaching,.dbs-reminder,.dbs-note) a,.dbs-reset,.dbs-set-reference{text-decoration:underline;text-underline-offset:4px}
 .dbs-resource .dbs-set-reference,.dbs-resource .dbs-reset,.dbs-resource .dbs-suggestion button{background:none;border:0;padding:0;color:var(--blue)}
-.dbs-resource .dbs-set-reference{min-height:0;font:inherit;white-space:normal;text-align:right}
+.dbs-resource .dbs-library .dbs-set-reference{font:inherit;white-space:normal;text-align:end}
+.dbs-library .group li span{display:flex;justify-content:end}
+@media(max-width:600px){
+  .dbs-library .group li span{justify-content:start}
+  .dbs-resource .dbs-library .dbs-set-reference{text-align:start;margin-block:-8px}
+}
 .dbs-suggestion{font-size:.92rem;margin-bottom:12px;border-bottom:1px solid var(--rule)}
 .dbs-suggestion button{display:block;text-align:start}
 .dbs-resource .dbs-reset{margin-inline-start:auto;font-size:.9rem}

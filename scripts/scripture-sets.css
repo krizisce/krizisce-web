@@ -1,4 +1,4 @@
-.scripture-cards .group :is(li,.scripture-row){gap:6px 14px}
+.scripture-cards .group :is(li,.scripture-row){gap:6px 14px;align-items:center}
 .scripture-cards .group>:is(ul,ol):first-child>li:first-child,
 .dbs-library .scripture-cards:not(.single-set) .group>:is(ul,ol)>li:first-child{border-top:0}
 .scripture-cards .group li span{white-space:normal;text-align:end;overflow-wrap:anywhere}

@@ -203,12 +203,19 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
   color:var(--text);background:var(--page);cursor:pointer;font:600 var(--compact)/1.2 var(--sans)
 }
 .practice-bulk button:hover {background:var(--tint)}
-.practice-bulk {padding-block-start:var(--block)}
-.handbook-band:has(+.practice-bulk) {padding-block-end:12px}
-.handbook-band+.practice-bulk {padding-block:0 var(--block)}
-.handbook-band.paper+.practice-bulk {background:var(--alternate)}
-.handbook-band.paper+.practice-bulk+.next-section {padding-block-start:var(--block)}
-.practice-bulk+.handbook-band {padding-block-start:12px}
+.practice-bulk {padding-block:var(--block);background:var(--alternate)}
+.handbook-band.paper+.practice-bulk {background:var(--page)}
+.practice-bulk+.next-section,[data-family=reference] .practice-bulk~.tool-related:has(.kz-break) {padding-block-start:var(--block)}
+.handbook-band.paper+.practice-bulk+.next-section {padding-block-start:0}
+/* Keyboard focus follows the same contour as the pointer in the diagram. */
+.myfriends-art a:focus-visible {outline:none}
+.myfriends-art a:focus-visible path {stroke:var(--night);stroke-width:3px}
+.myfriends-art a:hover path {stroke:var(--night)}
+:is(#sow,#root) .myfriends-art a[href^="#"]:is(:hover,:focus-visible) path {stroke:var(--cream)}
+@media(max-width:440px){
+  .ctas:has(.dbs-bookmark) {column-gap:6px}
+  .dbs-resource .ctas:has(.dbs-bookmark) .btn {padding-inline:9px;gap:4px}
+}
 
 .dbs-notes-intro summary,.dbs-note summary {cursor:pointer}
 .dbs-notes-intro details>p,.dbs-note>p,.dbs-note-body {
