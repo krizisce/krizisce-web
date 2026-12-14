@@ -289,7 +289,7 @@ def training_section(L):
         <p>{esc(description)}</p>
         <span class="training-footer">
           <strong>{esc(duration)}</strong>
-          <span>{esc(action)}</span>
+          <span class="training-action">{esc(action)}</span>
         </span>
       </a>""")
     return f"""<section class="training wrap" aria-labelledby="training-title">
@@ -423,13 +423,12 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 @media(min-width:721px){.training-card{grid-row:span 3;grid-template-rows:subgrid}}
 .training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 .training-card p{line-height:1.5}
-.training-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(14px,4vw,17px);font-weight:600;margin-top:8px}
-@media(min-width:721px){.training-footer{font-size:clamp(14px,2.1vw,17px)}}
+.training-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:var(--compact);font-weight:600;margin-top:8px}
 .training-footer strong{white-space:nowrap}
-.training-footer>span{text-align:right}
+.training-action{margin-inline-start:auto;border-radius:999px;padding:10px 14px;background:var(--training);color:var(--night);font:700 var(--compact)/1.2 var(--display);text-align:center}
 @media(max-width:360px){.training-card{padding-inline:16px}}
 .training-card:is(:hover,:focus-visible){background:color-mix(in srgb,var(--panel) 90%,var(--cream))}
-.training-card:is(:hover,:focus-visible) .training-footer>span{text-decoration:underline;text-underline-offset:4px}
+.training-card:is(:hover,:focus-visible) .training-action{background:color-mix(in srgb,var(--training) 85%,var(--cream))}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:17px}
@@ -499,7 +498,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .tool-search,.toggle-movements{min-height:44px;padding:10px 16px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent}
 .tool-search{display:block;width:100%;min-width:0;background:var(--ivory);font:400 16px/1.3 var(--sans)}
 .tool-search::placeholder{color:var(--ink-soft)}
-.toggle-movements{flex:none;font:600 15px/1.3 var(--sans);cursor:pointer}
+.toggle-movements{flex:none;font:600 var(--compact)/1.3 var(--sans);cursor:pointer}
 .toggle-movements:hover{background:var(--paper)}
 .toggle-movements.is-collapse{background:var(--navy);color:var(--ivory)}
 .toggle-movements.is-collapse:hover{background:var(--blue)}

@@ -1,8 +1,10 @@
 import copy
+import json
+import re
 import unittest
 from unittest.mock import patch
 
-from build_tool import build, RELATED_TOOLS, ROOT
+from build_tool import build, challenge_resource, RELATED_TOOLS, ROOT
 from build_training import Translation
 from check_resources import check_source, check_pages
 from preview_resources import example
@@ -59,3 +61,23 @@ class Rollout(unittest.TestCase):
             for path in paths:
                 self.assertIn(canonical, local_file(path).read_text())
             self.assertIn(canonical, local_file("/viri/en/" if lang == "en" else "/viri/").read_text())
+
+    def test_challenge_practice_labels(self):
+        for slug in ("sejmo-myfriends", "ukoreninimo-se-myfriends"):
+            source = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text())
+            for lang in ("sl", "en"):
+                overview = next(b for b in source[lang]["blocks"] if b["type"] == "myfriends_overview")
+                for item in overview["items"]:
+                    number = source["practice_numbers"][item["id"]]
+                    card = challenge_resource(f"{slug}#{item['id']}", lang, {})
+                    self.assertEqual(card[f"title_{lang}"], f"{number}. {item['h']}")
+
+    def test_practice_bulk_targets(self):
+        from check_resources import local_file
+        for lang in ("sl", "en"):
+            page = local_file("/viri/en/microchurch-practices" if lang == "en" else "/viri/prakse-mikrocerkve").read_text()
+            targets = re.search(r'<button type="button" aria-controls="([^"]+)" data-expand=', page)[1].split()
+            sections = re.findall(r'<section class="handbook-section handbook-band[^"]*" id="([^"]+)"[^>]*><div class="wrap"><details', page)
+            self.assertGreater(len(sections), 1)
+            self.assertEqual(targets, sections)
+            self.assertIn('/assets/practice-toggle.js', page)

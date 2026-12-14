@@ -40,7 +40,7 @@
 .scripture-set summary:hover .pm,.scripture-set[open] summary .pm{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
 .scripture-set-passages{padding-block:0 20px}
 .scripture-set-passages>p{max-width:70ch;margin:0 0 12px;color:var(--ink-soft)}
-.scripture-set-passages .group h4{display:flex;align-items:center;gap:8px;font-size:19px;letter-spacing:-.02em;margin:0 0 6px}
+.scripture-set-passages .group h4{display:flex;align-items:center;gap:8px;font:700 var(--small)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .scripture-set-passages .group h4 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
 @media print{
   .scripture-directory{display:none}

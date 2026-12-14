@@ -5,6 +5,7 @@ html:root {
   --large:clamp(30px,22.11px + 2.025vw,48px);
   --medium:clamp(26px,19.86px + 1.5743vw,40px);
   --small:clamp(22px,19.36px + .675vw,28px);
+  --step-numeral:800 calc(var(--small) * 1.2)/1 var(--display);
   --card-title:clamp(17px,1.7vw,20px);
   --scripture:400 18px/1.5 var(--serif);
   --question:500 18px/1.46 var(--sans);
@@ -60,6 +61,7 @@ body,.intro p,.head p,.step :is(p,ul),.list-closing,.arrow-list li,.myfriends-le
 .dbs-recap-body>p,.dbs-recap-info p,#dbs-first-help,.dbs-conversation li {font:var(--reading)}
 body {overflow-wrap:anywhere}
 .finder-intro {margin-bottom:var(--block)}
+.resource-home .start-help h2 {font-family:var(--display);font-weight:700}
 .finder-panel h2,.dbs-intro h2,.tool-share h2 {font-size:var(--small)}
 .practice-options summary:hover {background:transparent}
 .practice-options summary:hover .practice-toggle {background:var(--tint)}
@@ -74,6 +76,8 @@ body {overflow-wrap:anywhere}
 .vision-intro p,.challenge-guidance p,.finder-intro p,.itgm .summary,.quote p {max-width:none}
 footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topics a,
 .dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,.dbs-set-reference,
+.dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
+.finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
 .overview-nav a:hover,.related-more:hover,.btn.ghost:hover {
   background:var(--tint);color:var(--text)
@@ -82,13 +86,13 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
   background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:6px
 }
 /* Center on the first line box, even when the item wraps or text is resized. */
-.arrow-list>li>.kz-s {inset-block-start:.5lh;translate:0 -50%}
+.arrow-list>li>.kz-s,.sample-questions .kz-s {inset-block-start:.5lh;translate:0 -50%}
 .arrow-list>li+li,.dbs-conversation li+li {margin-top:var(--line-gap)}
 .pathway-steps {gap:var(--line-gap)}
 .finder-topics a:has(>.kz-s),.practice-options summary {
   display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:start
 }
-:is(.pathway-steps,.tool-title,.finder-topics,.practice-options,.finder-choices) .kz-s {
+:is(.pathway-steps,.tool-title,.finder-topics,.practice-options,.finder-choices,.cycle-disclosure summary) .kz-s {
   align-self:start;margin-top:.5lh;translate:0 -50%
 }
 
@@ -104,19 +108,36 @@ h3,.practice h2,.dbs-card h2,.challenge-group h2,.itgm h2 {font-size:var(--small
 .paper .practice-application {background:var(--page)}
 .next-action .head {margin:0}
 .step {grid-template-columns:auto minmax(0,1fr);gap:0 12px}
-:is(.step,.practice) .n,.vision-story-number,.rlist .step-number {
-  color:var(--grow);grid-row:1;align-self:first baseline
+:is(.step,.practice,.process-cards) .n,.vision-story-number,.rlist .step-number {
+  color:var(--grow);grid-row:1;align-self:first baseline;font:var(--step-numeral);letter-spacing:-.05em
 }
-:is(.step,.practice) .n {font:800 calc(var(--small) * 1.2)/1 var(--display);letter-spacing:-.05em}
 .practice h2 {display:flex;align-items:baseline;gap:12px}
 .step > :not(.n) {grid-column:2}
-.step h3,.vision-story li>div,.rlist h3 {align-self:first baseline}
+.step h3,.vision-story li>div,.vision-story h3,.rlist h3,.process-cards h3 {align-self:first baseline}
+.vision-story li,.rlist li,.process-cards li {
+  grid-template-columns:auto minmax(0,1fr);gap:var(--line-gap) 12px;border:0
+}
+.process-cards li,.sample,.inquiry-grid article,.itgm-training #interest {
+  background:var(--raised);padding:var(--pad)
+}
+.process-cards p {grid-column:2}
+.process-cards p,.sample-exercise,.history .tl li,.steps li span,.signup .more,.close p.small {font:var(--reading)}
+.sample-questions li+li {margin-top:var(--line-gap)}
+.cycle-disclosure summary {align-items:start}
+.cycle-disclosure .pm {align-self:center}
+.history .tl,.history .tl li {border:0}
+.history .tl b {color:var(--grow)}
+.steps li::before {color:var(--night)}
+.steps li b {font:700 var(--card-title)/1.3 var(--display)}
+.steps li {background:var(--raised);padding:var(--pad)}
+.training-page .btn.warm,.training-invitation .btn {justify-content:center;text-align:center;line-height:1.2}
 .rlist p {grid-column:2}
 @media(max-width:700px){
-  .rlist p,.vision-story li p {grid-column:1/-1}
+  .rlist p,.vision-story li p,.process-cards p,.steps li span {grid-column:1/-1}
   .vision-story li>div {display:contents}
   .vision-story li p {margin:0}
-  .vision-story li {row-gap:var(--line-gap)}
+  .steps li::before {grid-row:1}
+  .steps li {row-gap:var(--line-gap)}
 }
 @media(max-width:560px){.step > :not(.n,h3){grid-column:1/-1}}
 .step-action,.challenge-coaching {font-size:var(--compact);min-height:44px}
@@ -238,10 +259,12 @@ details[open]>summary:hover .pm {background:var(--blue)}
 .scripture-directory :is(h2,label),.scripture-set summary h3,.hymnal-browse {font-size:var(--card-title)}
 .scripture-category-nav summary {min-height:44px}
 .scripture-category .handbook-copy {max-width:48rem}
+.scripture-set summary h3 {font-family:var(--display);font-weight:700}
 .scripture-set-description {font:var(--reading)}
 .scripture-search input::placeholder,.hymnal-search input::placeholder {color:var(--ink-soft);opacity:1}
 .scripture-set-passages .group h4 .kz-s,.single-set h3 .kz-s {align-self:start;margin-top:.5lh;translate:0 -50%}
 .hymnal-number {color:var(--grow)}
+.circles-static img,.municipalities-map img {box-sizing:border-box;padding:12px}
 .next {background:var(--panel);padding:var(--pad)}
 .next,.next p {font:var(--scripture);color:var(--cream)}
 .single-set,.chips li,.hymnal-translation {background:var(--raised)}
@@ -253,7 +276,7 @@ details[open]>summary:hover .pm {background:var(--blue)}
 .myfriends-overview.unnumbered .tool-title .kz-s {margin-inline-end:1.4em}
 body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2em}
 @media screen {
-  [data-theme=dark] :is(.prayer-wheel,.cycle,.step-bullet-illustration img,.overview-diagram,.three-circles svg) {
+  [data-theme=dark] :is(.prayer-wheel,.cycle,.step-bullet-illustration img,.overview-diagram,.circles-static img,.municipalities-map img) {
     background:var(--cream);border-radius:var(--r)
   }
   [data-theme=dark] .cycle {--navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D}

@@ -210,6 +210,12 @@ def myfriends_overviews(lang):
         yield source, overview
 
 
+def practice_card_title(item, numbers):
+    number = numbers.get(item["id"])
+    title = item["h"]
+    return f"{number}. {title.removeprefix(str(number) + '. ')}" if number else title
+
+
 def b_myfriends_overview(b, k, lang, numbers):
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
     # Each ring is clipped differently where the movements intersect. Use this
@@ -219,9 +225,7 @@ def b_myfriends_overview(b, k, lang, numbers):
         paths["release"] += paths["release-tip"]
     cards, links = [], []
     for i, item in enumerate(b["items"], 1):
-        anchor, label = esc(item["id"]), esc(item["h"])
-        if number := numbers.get(item["id"]):
-            label = f"{number}. {label}"
+        anchor, label = esc(item["id"]), esc(practice_card_title(item, numbers))
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
                      f'<span class="tool-title" data-key="{k}.{i}-h">{KZ}{label}</span>'
                      f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
@@ -734,11 +738,13 @@ def challenge_resource(resource, lang, descriptions):
         return tool
 
     # Section cards default to the localized copy from their destination.
-    blocks = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))[lang]["blocks"]
+    destination = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))
+    blocks = destination[lang]["blocks"]
     if any(b["type"] == "myfriends_overview" for b in blocks):
         overview = next(b for b in blocks if b["type"] == "myfriends_overview")
         practice = next(item for item in overview["items"] if item["id"] == anchor)
-        title, description = practice["h"], practice["t"]
+        title = practice_card_title(practice, destination.get("practice_numbers", {}))
+        description = practice["t"]
     elif slug == "odkrivanje-svetega-pisma":
         dbs = next(b for b in blocks if b["type"] == "dbs")
         if anchor == "dbs-everyone-shares":
@@ -1016,7 +1022,7 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
         content.append('<script src="/viri/scripture-sets.js" defer></script>')
         return "\n".join(content)
     expandable = practices or b.get("expandable")
-    if practices:
+    if expandable and len(groups) > 1:
         from build_viri import SL, EN
         labels = SL if lang == "sl" else EN
         targets = " ".join(esc(group["id"]) + "-section" for group in groups)

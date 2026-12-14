@@ -77,16 +77,11 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
 .vision-intro p{margin-top:16px;max-width:42ch;color:var(--ink-soft)}
 .vision-story{list-style:none;margin:0;padding:0}
-.vision-story li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.vision-story li{display:grid;padding-block:8px}
 .vision-story li:first-child{padding-top:0}
-.vision-story-number,.rlist .step-number{font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
 .vision-story h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
 .vision-story p{margin-top:6px;color:var(--ink-soft)}
 @media (max-width:860px){.vision-grid{grid-template-columns:1fr}}
-@media (max-width:560px){
-  .vision-story li{grid-template-columns:30px minmax(0,1fr)}
-  .vision-story-number,.rlist .step-number{font-size:32px}
-}
 
 /* First practice */
 .first-practice{padding-block:0 clamp(36px,5vw,64px)}
@@ -152,9 +147,8 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .how .head p{max-width:none}
 .rlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
-.rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
-.rlist .step-number{grid-row:span 2}
-.rlist h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist li{display:grid;align-content:start}
+.rlist h3{font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
 .rlist p{color:var(--ink-soft);font-size:16px;line-height:1.5}
 .lifestyle p+p{margin-top:12px}
 .lifestyle strong{color:var(--navy)}
