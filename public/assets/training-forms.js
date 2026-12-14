@@ -2,8 +2,8 @@
 const trainingForms = (() => {
   const interest = {
     myfriends: {
-      en: { id: 'WJABOP', published: false },
-      sl: { id: '7XdzR9', published: false }
+      en: { id: 'WJABOP', published: true },
+      sl: { id: '7XdzR9', published: true }
     },
     itgm: {
       en: { id: 'gb5rRd', published: true },

@@ -4,9 +4,9 @@
 
 - [x] Prepare two new MyFriends drafts and update the two ITGM notification forms as unpublished changes. Keep ITGM registration and general contact forms separate.
 - [x] Check the three required fields, optional questions, unchecked coaching box, thank-you pages and conditional rule in each editor.
-- [ ] After approval, publish each draft in Tally and verify the Share link for each language. The ITGM links currently serve the earlier versions.
-- [ ] In [public/assets/training-forms.js](public/assets/training-forms.js), use the part following /r/ in each public link as its `id`. Set `published` to `true` only for confirmed live forms. A false flag or empty ID displays email instructions.
-- [ ] Check the two buttons on closed ITGM, the MyFriends individual button, automatic sizing, Close, direct links and email fallback in both languages. Release the website only with approval.
+- [x] Publish all four forms and verify each localized public embed.
+- [x] In [public/assets/training-forms.js](public/assets/training-forms.js), use the part following /r/ in each public link as its `id`. Set `published` to `true` only for confirmed live forms. A false flag or empty ID displays email instructions.
+- [x] Check the two buttons on closed ITGM, the MyFriends individual button, automatic sizing, Close, direct links and email fallback in both languages. Release the website only with approval.
 - [ ] Verify both confirmation paths in an isolated test copy before relying on them. Check that the coaching response is recorded separately, the resource opens outside the frame and no personal data appears in a URL. No live test responses were sent.
 
 | Training | Language | Tally editor | Configuration under interest |
