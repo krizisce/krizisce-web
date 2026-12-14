@@ -14,10 +14,15 @@
   }
 
   for (const practice of practices) {
+    // The native toggle event is queued. Update the language link before a
+    // quick second activation can follow the previous section's URL.
+    practice.querySelector('summary').addEventListener('click', () => {
+      if (!practice.open) select(practice);
+    });
     practice.addEventListener('toggle', () => {
       if (closedForPrint) return;
-      if (practice.open) select(practice);
-      else if (practice === selected) select(practices.find(item => item.open));
+      if (practice.open && !selected?.open) select(practice);
+      else if (!practice.open && practice === selected) select(practices.find(item => item.open));
     });
   }
 

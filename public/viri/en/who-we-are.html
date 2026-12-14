@@ -43,14 +43,14 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
 ul{list-style-type:disc}
 :where(ul:not(.blist)) ul{list-style-type:circle}
 :where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
-:target[tabindex="-1"]:focus{outline:none}
+
+
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
@@ -108,7 +108,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
+.verse blockquote p{text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
@@ -156,7 +156,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
 .paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
-.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action{border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
@@ -182,10 +182,10 @@ footer a{text-underline-offset:3px}
 
 /* print: print the page or use the PDF */
 @media print{
-  body{background:#fff;font-size:11pt}
+  body{background:var(--raised);font-size:11pt}
   .top,.ctas,.tool-share,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
-  .verse,.next{background:#fff;color:#000;border:1px solid #000}
+  .verse,.next{background:var(--raised);color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
   .voice,.hand,.paper{background:#fff}
   .voice,.truths li,.qs li{break-inside:avoid}
@@ -196,10 +196,10 @@ footer a{text-underline-offset:3px}
 .paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
-.step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
-.step .n{grid-row:span 4;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.step{display:grid;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+
 .step h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
-.step p{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:6px}
+.step p{color:var(--ink-soft);margin-top:6px}
 .step ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:17px;line-height:1.55}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
@@ -217,8 +217,8 @@ footer a{text-underline-offset:3px}
 .step-action:hover{color:var(--mid)}
 @media(max-width:560px){.step-action{grid-column:1}}
 @media print{.step-action{display:none}}
-.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 17px/1.55 var(--sans);color:var(--navy)}
-@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);color:var(--navy)}
+
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
@@ -228,8 +228,8 @@ footer a{text-underline-offset:3px}
 .arrow-list>li+li{margin-top:10px}
 .arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
 .list-closing{margin-top:20px}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.groups:not(.single-set) .group,.single-set{background:var(--raised);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
 .group{padding:20px 22px 12px}
 .groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
 .single-set .group{padding-inline:0}
@@ -240,7 +240,7 @@ footer a{text-underline-offset:3px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
+.chips li{padding:11px 18px;border-radius:999px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 .context-action{display:flex;justify-content:flex-end}
 @media screen and (min-width:881px){
@@ -320,7 +320,7 @@ footer a{text-underline-offset:3px}
   </section>
   <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b3-h">Our Network DNA</h2><p data-key="b3-p">Our network is made up of ordinary followers of Jesus learning to live His way in everyday life and helping people around them encounter Him where they are. As we follow Jesus, abide in the Father, and walk in step with the Holy Spirit, God enables us to make disciples wherever we go. This <b>DNA</b> begins in each follower of Jesus and is carried into our relationships, Spiritual Families, teams, and network. It is shaped by three essential elements: Divine Truth, Nurturing Relationships, and Apostolic Mission.</p></div><ul class="truths"><li><b data-key="b3.1-h">Divine Truth</b><span data-key="b3.1">We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience.</span></li><li><b data-key="b3.2-h">Nurturing Relationships</b><span data-key="b3.2">We live in relationships marked by joyful belonging and sacrificial community. Through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture and equip one another to love and serve well.</span></li><li><b data-key="b3.3-h">Apostolic Mission</b><span data-key="b3.3">We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. In our <a href="/viri/en/oikos-map">oikos</a>, affinity, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we help people experience His Kingdom.</span></li></ul></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b4-h">Multiplying the Lifestyle</h2></div><p data-key="b4.1">This <b>DNA</b> shapes the life we want to multiply. For every person in Slovenia to have repeated opportunities to encounter Jesus, the good news must spread beyond our existing relationships and communities. We want to see disciples who make disciples, Spiritual Families that nurture new families, and leaders who equip others to lead. Those who receive this life learn to pass it on, carrying the good news into new relationships and places.</p><p data-key="b4.2">People can carry the good news into relationships we may never enter. We help new disciples take responsibility for the mission among their own friends, relatives, neighbors, and coworkers.</p><p data-key="b4.3">Jesus gives life, the Holy Spirit empowers, and God gives the growth. We equip ordinary people through modeling, practice, and encouragement, helping them take faithful steps and equip others too. We look for growing love, character, obedience, and responsibility alongside multiplication.</p></div></section>
-  <section class="intro paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Partnering for the Gospel</h2></div><p data-key="b5.1">We believe local churches and Christian organizations serve complementary roles in God&#x27;s mission. We serve alongside churches and ministries, equipping and connecting ordinary followers of Jesus to make disciples across relational, cultural, and geographic boundaries. We hope to strengthen faithful witness and see new disciples multiply where Jesus is not yet known. Read our <a href="/viri/en/covenant-of-partnership">Covenant of Partnership</a>.</p><div class="context-action"><a class="step-action" href="#tool-contact" data-partnership><span>Explore partnership with us</span><span aria-hidden="true">→</span></a></div></div></section>
+  <section class="intro paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Partnering for the Gospel</h2></div><p data-key="b5.1">We believe local churches and Christian organizations serve complementary roles in God&#x27;s mission. We serve alongside churches and ministries, equipping and connecting ordinary followers of Jesus to make disciples across relational, cultural, and geographic boundaries. We hope to strengthen faithful witness and see new disciples multiply where Jesus is not yet known. Read our <a href="/viri/en/covenant-of-partnership">Covenant of Partnership</a>.</p><div class="context-action"><a class="step-action" href="#tool-contact" data-partnership><span>Explore partnership with us</span></a></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -330,7 +330,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
-        <a class="btn related-more" href="/viri/en/#tool-library">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/en/#tool-library">View more resources</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Contact form"></div>

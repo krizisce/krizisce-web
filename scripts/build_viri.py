@@ -289,7 +289,7 @@ def training_section(L):
         <p>{esc(description)}</p>
         <span class="training-footer">
           <strong>{esc(duration)}</strong>
-          <span>{esc(action)}&nbsp;<span aria-hidden="true">→</span></span>
+          <span>{esc(action)}</span>
         </span>
       </a>""")
     return f"""<section class="training wrap" aria-labelledby="training-title">
@@ -325,7 +325,7 @@ def starting_help(L):
     </div>
     <template id="search-extras" data-aliases="{esc(json.dumps(aliases, ensure_ascii=False))}">{tool_cards(extras, L["lang"])}</template>
     <div id="tool-search-results">
-      <p class="search-status none" role="status" hidden>{esc(L['search_empty'])} <a href="{esc(challenges[L['url_key']])}">{esc(L['help_explore'])} →</a></p>
+      <p class="search-status none" role="status" hidden>{esc(L['search_empty'])} <a href="{esc(challenges[L['url_key']])}">{esc(L['help_explore'])}</a></p>
       <ul class="search-results tool-cards" role="list"></ul>
     </div>
   </div>
@@ -350,7 +350,7 @@ def finder(L):
         <p>{esc(L['finder_hint'])}</p>
         <ul class="finder-choices" role="list">{"".join(options)}</ul>
         <a class="finder-starter" href="{esc(challenge_url)}#getting-started">{esc(L['finder_starter'])}</a>
-        <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])} <span aria-hidden="true">↓</span></a>
+        <a class="finder-browse" href="#tool-library">{esc(L['finder_browse'])}</a>
       </div>
       <div class="dg">{index_diagram(L)}</div>
     </div>
@@ -372,7 +372,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .hero-panel{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
   gap:24px clamp(24px,4vw,64px);align-items:center;
-  border-radius:20px;background:var(--navy);color:var(--ivory);
+  border-radius:20px;background:var(--night);color:var(--cream);
 }
 .hero .dg{display:grid;place-items:center;aspect-ratio:1;align-self:start}
 /* Keep the hub near the panel center independently of translated finder text. */
@@ -390,15 +390,15 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .hero-panel{margin-inline:-12px;padding-inline:12px;padding-block-start:max(12px,calc((100% - 336px) / 2))}
 }
 .finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
-.finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
-.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
-.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder p{margin-top:12px;max-width:42ch;color:var(--cream);line-height:1.45}
+.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
+.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
 .finder-choices a{
   display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
   font-weight:600;line-height:1.35;text-decoration:none;
 }
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--paper);font-size:15px;line-height:1.35;text-underline-offset:3px}
+.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--cream);font-size:15px;line-height:1.35;text-underline-offset:3px}
 .finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -419,7 +419,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .jump-search:hover{background:var(--paper)}
 .tool-search{scroll-margin-top:52px}
 .training{margin-block:var(--section-gap)}
-.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
+.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:var(--pad);background:var(--panel);color:var(--cream);border-radius:20px;text-decoration:none}
 @media(min-width:721px){.training-card{grid-row:span 3;grid-template-rows:subgrid}}
 .training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 .training-card p{line-height:1.5}
@@ -428,7 +428,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .training-footer strong{white-space:nowrap}
 .training-footer>span{text-align:right}
 @media(max-width:360px){.training-card{padding-inline:16px}}
-.training-card:is(:hover,:focus-visible){background:var(--blue)}
+.training-card:is(:hover,:focus-visible){background:color-mix(in srgb,var(--panel) 90%,var(--cream))}
 .training-card:is(:hover,:focus-visible) .training-footer>span{text-decoration:underline;text-underline-offset:4px}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
@@ -490,7 +490,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
-#grow{--movement-color:var(--orange)}
+#grow{--movement-color:var(--grow)}
 #harvest{--movement-color:var(--ochre)}
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
 .movement-desc{max-width:65ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
@@ -556,10 +556,12 @@ def page(L):
 <script src="/assets/brand.js" defer></script>
 <script src="/assets/kit.js" defer></script>
 <script src="/viri/contact.js" defer></script>
-<style>{CSS + ART_CSS}</style>
+<style>@layer base {{{CSS + ART_CSS}}}</style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 <script src="/assets/resources-header.js"></script>
 </head>
-<body>
+<body class="resource-home">
 <header class="top"><div class="wrap">
   <a href="/" aria-label="{esc(L['home'])}"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
   {sw}

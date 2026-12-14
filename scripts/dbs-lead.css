@@ -44,7 +44,6 @@
 .dbs-toggle:hover .pm{color:var(--orange)}
 details[open]>.dbs-toggle .pm,.dbs-first-info[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
 details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .pm{background:var(--blue)}
-.dbs-note>p,.dbs-note-body{margin-top:9px;padding:12px 14px;background:var(--paper);border-inline-start:3px solid var(--ochre);border-radius:4px 10px 10px 4px;color:var(--ink-soft);font:400 1rem/1.55 var(--sans)}
 .dbs-note-body ul,.dbs-note-body ol{margin:8px 0;padding-inline-start:20px}
 .dbs-note-body li{font:inherit}
 .dbs-note-body>ul>li{padding-block:0}
@@ -71,10 +70,10 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
 .dbs-library .head b{color:var(--navy)}
 .dbs-resources{margin-top:12px}
 .dbs-resources a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-.dbs-picker{grid-column:1/-1;min-width:0;max-inline-size:40rem;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:#fffcf6;color:var(--navy);font-size:1rem}
+.dbs-picker{grid-column:1/-1;min-width:0;max-inline-size:40rem;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:var(--raised);color:var(--navy);font-size:1rem}
 .dbs-picker-source{margin-bottom:10px}
 .dbs-picker label:not([hidden]){display:grid;gap:5px;font-size:.94rem}
-.dbs-picker :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-picker :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:var(--raised);color:var(--navy);font:inherit;font-size:1rem}
 .dbs-other-scope{margin-bottom:10px}
 .dbs-results ol{max-block-size:clamp(12rem,46dvh,29rem);overflow-y:auto;list-style:none;padding:4px;margin:6px -4px 0}
 .dbs-results ol:empty{display:none}
@@ -105,19 +104,18 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   .dbs-prompts>li:has(.dbs-note)>p{min-height:0;padding:0}
 }
 .dbs-response-tools{position:relative;margin-top:14px}
-.dbs-recap>summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-inline-end:54px;padding:10px 16px;border-radius:12px;background:var(--ochre);color:var(--navy);font-weight:700;cursor:pointer;list-style:none}
-.dbs-recap>summary:hover{background:#e8b44e}
+.dbs-recap>summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-inline-end:54px;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer;list-style:none}
 .dbs-recap>summary::-webkit-details-marker{display:none}
 .dbs-recap-info{position:absolute;inset:0 0 auto auto;z-index:1}
-.dbs-recap-info summary{display:grid;place-items:center;width:48px;height:48px;margin-inline-start:auto;border:1px solid var(--rule);border-radius:12px;background:#fffcf6;cursor:pointer;list-style:none}
+.dbs-recap-info summary{display:grid;place-items:center;width:48px;height:48px;margin-inline-start:auto;border:1px solid var(--rule);border-radius:12px;background:var(--raised);cursor:pointer;list-style:none}
 .dbs-recap-info p{max-width:min(310px,calc(100vw - 48px));margin-top:6px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--navy);box-shadow:0 5px 16px rgba(15,36,63,.12);font-size:.94rem}
-.dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:#fffcf6}
+.dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--raised)}
 .dbs-recap-body>p{color:var(--ink-soft);font-size:.94rem}
 .dbs-entries{display:grid;gap:10px}
 .dbs-entries:empty{display:none}
 .dbs-entry{min-width:0;margin:0;display:grid;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px}
 .dbs-recap label{display:grid;gap:4px;font-size:.94rem}
-.dbs-recap input,.dbs-recap textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-recap input,.dbs-recap textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:var(--raised);color:var(--navy);font:inherit;font-size:1rem}
 .dbs-recap textarea{resize:vertical}
 .dbs-add,.dbs-remove{justify-self:start;padding:4px 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 .dbs-recap-actions{display:flex;flex-wrap:wrap;gap:8px}

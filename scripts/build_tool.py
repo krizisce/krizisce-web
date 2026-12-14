@@ -138,7 +138,7 @@ def verse_figure(verse, key="verse"):
 def contextual_action(label, href, *, partnership=False):
     attr = ' data-partnership' if partnership else ''
     return (f'<div class="context-action"><a class="step-action" href="{esc(href)}"{attr}>'
-            f'<span>{esc(label)}</span><span aria-hidden="true">→</span></a></div>')
+            f'<span>{esc(label)}</span></a></div>')
 
 
 def library_action(movement, lang):
@@ -239,7 +239,8 @@ def b_myfriends_overview(b, k, lang, numbers):
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
            f'<image href="{esc(b["artwork"])}" width="100%" height="100%" aria-hidden="true"/>'
            f'{"".join(links)}</svg></nav>')
-    return section(b, f'{head(b, k)}{cards_html}{art}', "myfriends-overview")
+    classes = "myfriends-overview" if numbers else "myfriends-overview unnumbered"
+    return section(b, f'{head(b, k)}{cards_html}{art}', classes)
 
 
 def b_cards(b, k):
@@ -279,7 +280,7 @@ def b_steps(b, k, topics=None, *, before_steps=""):
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         if action := s.get("action"):
             body += (f'<a class="step-action" href="#{esc(action["target"])}" data-key="{k}.{i}-action">'
-                     f'<span>{esc(action["label"])}</span> <span aria-hidden="true">↓</span></a>')
+                     f'<span>{esc(action["label"])}</span></a>')
         anchor = f' id="{esc(s["id"])}" data-tool-anchor' if s.get("id") else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     closing = list_closing(b, k)
@@ -499,7 +500,7 @@ def b_callout(b, k, lang):
                               for i, p in enumerate(paragraphs[after:], after + 1)))
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(guide_link(link["href"]))}" data-key="{k}-link">'
-                  f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
+                  f'{esc(link["label"])}</a>') if link else ""
         label = b.get("label")
         if b.get("first_step"):
             label = "Vaš prvi korak" if lang == "sl" else "Your First Step"
@@ -805,7 +806,7 @@ def b_challenges(b, k, lang, tool, page_url):
                    f'<nav class="finder-topics" aria-labelledby="{k}-heading">{topics}'
                    f'<a href="#challenge-results" data-topic="" hidden>{esc(finder["browse"])}</a></nav>'
                    f'<a class="finder-starter" id="starter-link" href="#getting-started">'
-                   f'{esc(finder["starter"])} {ICON_ARROW}</a></div>'
+                   f'{esc(finder["starter"])}</a></div>'
                    f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p>'
                    f'<p id="finder-empty" hidden><a class="tlink" href="#challenge-finder">{esc(finder["reset"])}</a></p>'
                    f'<p class="finder-instructions">{esc(finder["instructions"])}</p>'
@@ -836,7 +837,7 @@ def b_challenges(b, k, lang, tool, page_url):
                 resources = [challenge_resource(resource, lang, finder.get("card_descriptions", {}))
                              for resource in item["resources"]]
                 coaching = (f'<a class="tlink challenge-coaching" data-coaching href="#tool-contact">'
-                            f'{esc(finder["coaching"])} <span aria-hidden="true">→</span></a>'
+                            f'{esc(finder["coaching"])}</a>'
                             if item.get("coaching") else "")
                 next_step = (
                     f'<li><div class="tool-card challenge-next">'
@@ -1152,7 +1153,7 @@ def myfriends_training_section(lang, divider=False):
         <h2 id="myfriends-training-heading" data-key="myfriends-training-h">{esc(copy['heading'])}</h2>
         <p data-key="myfriends-training-p">{esc(copy['text'])}</p>
       </div>
-      <a class="btn" href="{esc(link)}" data-key="myfriends-training-link">{esc(copy['link'])} {ICON_ARROW}</a>
+      <a class="btn" href="{esc(link)}" data-key="myfriends-training-link">{esc(copy['link'])}</a>
     </div>
   </section>
   """
@@ -1173,7 +1174,7 @@ def related_section(tool_id, lang, divider=False):
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
-        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])} {ICON_ARROW}</a>
+        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
@@ -1348,7 +1349,7 @@ def build(tool, lang):
     if tool.get("app_url"):
         app_lead = f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
         app_action = (f'        <a class="btn tool-app" href="{esc(tool["app_url"])}">'
-                      f'{esc(c["app_label"])} {ICON_ARROW}</a>\n')
+                      f'{esc(c["app_label"])}</a>\n')
     hero_content = f"""{app_lead}      <div class="ctas">
 {app_action}{page_action}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="{esc(u['share'])}">{ICON_SHARE}<span>{esc(u['share'])}</span><span class="compact-label">{short_share}</span></button>
 {bookmark_button}      </div>

@@ -21,7 +21,7 @@
 <script src="/assets/brand.js" defer></script>
 <script src="/assets/kit.js" defer></script>
 <script src="/viri/contact.js" defer></script>
-<style>
+<style>@layer base {
 :root{--display:"Poppins","Avenir Next",system-ui,sans-serif;--serif:"Newsreader","Iowan Old Style",Georgia,serif;--sans:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -36,7 +36,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .hero-panel{
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);
   gap:24px clamp(24px,4vw,64px);align-items:center;
-  border-radius:20px;background:var(--navy);color:var(--ivory);
+  border-radius:20px;background:var(--night);color:var(--cream);
 }
 .hero .dg{display:grid;place-items:center;aspect-ratio:1;align-self:start}
 /* Keep the hub near the panel center independently of translated finder text. */
@@ -54,15 +54,15 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   .hero-panel{margin-inline:-12px;padding-inline:12px;padding-block-start:max(12px,calc((100% - 336px) / 2))}
 }
 .finder h1{font:400 clamp(36px,4.4vw,60px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
-.finder p{margin-top:12px;max-width:42ch;color:var(--paper);line-height:1.45}
-.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
-.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--ivory) 26%,transparent)}
+.finder p{margin-top:12px;max-width:42ch;color:var(--cream);line-height:1.45}
+.finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
+.finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
 .finder-choices a{
   display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
   font-weight:600;line-height:1.35;text-decoration:none;
 }
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--paper);font-size:15px;line-height:1.35;text-underline-offset:3px}
+.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--cream);font-size:15px;line-height:1.35;text-underline-offset:3px}
 .finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -83,7 +83,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .jump-search:hover{background:var(--paper)}
 .tool-search{scroll-margin-top:52px}
 .training{margin-block:var(--section-gap)}
-.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
+.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:var(--pad);background:var(--panel);color:var(--cream);border-radius:20px;text-decoration:none}
 @media(min-width:721px){.training-card{grid-row:span 3;grid-template-rows:subgrid}}
 .training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 .training-card p{line-height:1.5}
@@ -92,7 +92,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .training-footer strong{white-space:nowrap}
 .training-footer>span{text-align:right}
 @media(max-width:360px){.training-card{padding-inline:16px}}
-.training-card:is(:hover,:focus-visible){background:var(--blue)}
+.training-card:is(:hover,:focus-visible){background:color-mix(in srgb,var(--panel) 90%,var(--cream))}
 .training-card:is(:hover,:focus-visible) .training-footer>span{text-decoration:underline;text-underline-offset:4px}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
@@ -154,7 +154,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
-#grow{--movement-color:var(--orange)}
+#grow{--movement-color:var(--grow)}
 #harvest{--movement-color:var(--ochre)}
 :is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
 .movement-desc{max-width:65ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
@@ -190,10 +190,12 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
 
 .pathway-art a:hover path{fill:rgba(255,255,255,.12)}
 .pathway-art a:focus-visible path{stroke:var(--ivory);stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px var(--navy))}
-</style>
+}</style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 <script src="/assets/resources-header.js"></script>
 </head>
-<body>
+<body class="resource-home">
 <header class="top"><div class="wrap">
   <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
   <nav class="lang" aria-label="Jezik / Language"><a href="/viri/" lang="sl" hreflang="sl">SL</a><a href="/viri/en/" lang="en" hreflang="en" aria-current="page">EN</a></nav>
@@ -211,7 +213,7 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
         <p>Choose what fits your situation to find resources for your next step on the Disciple-Making Pathway.</p>
         <ul class="finder-choices" role="list"><li><a href="#abide"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>I want to spend time with God and listen to His voice.</span></a></li><li><a href="#sow"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>I want to share with friends how Jesus is at work in my life.</span></a></li><li><a href="#root"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>My friends and I want to open Scripture together.</span></a></li><li><a href="#grow"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Our group wants to grow into a Spiritual Family.</span></a></li><li><a href="#harvest"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>I want to support new leaders and help new Discovery Groups and Spiritual Families get started.</span></a></li></ul>
         <a class="finder-starter" href="/viri/en/challenges#getting-started">Just getting started? Try one small step</a>
-        <a class="finder-browse" href="#tool-library">Browse all resources <span aria-hidden="true">↓</span></a>
+        <a class="finder-browse" href="#tool-library">Browse all resources</a>
       </div>
       <div class="dg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 420 420" class="pathway pathway-art" role="group" aria-label="The Disciple-Making Pathway: five movements"><image href="/viri/images/pathway-en.svg" x="90" y="90" width="420" height="420" aria-hidden="true" pointer-events="none" /><a href="#abide" aria-label="Abide"><path d="M247.5,177c2.2.7,3.5,3.1,2.8,5.4q-4.8,15.6-9.7,31.3c-35.9,24.7-52.8,69-42.4,111.3q-11.8-8.3-23.6-16.7c-3.4-2.3-8-1.5-10.4,1.8q-8.7,12.4-17.5,24.8c-14.7-64.9,13-132.1,69.2-167.7L247.5,177Z" fill="transparent" /></a><a href="#sow" aria-label="Sow"><path d="M400.7,212.1c0,2.3-1.8,4.3-4.2,4.3q-16.4.2-32.8.4c-34.5-26.5-81.9-28.8-119-5.8q4.3-13.8,8.6-27.7c1.2-3.9-1-8.1-4.9-9.3q-14.5-4.5-28.9-9c57.1-34.1,129.6-28.5,180.8,14Q400.5,195.5,400.7,212.1Z" fill="transparent" /></a><a href="#root" aria-label="Root"><path d="M403.5,181.7c50.1,43.8,67.1,114.4,42.6,176.3q-15.7,5.3-31.3,10.6c-2.3.8-4.7-.4-5.5-2.7q-5.2-15.5-10.5-31c14.5-41.1,2.1-86.9-31.2-115q14.5-.2,28.9-.4c4.1,0,7.4-3.4,7.4-7.5Q403.7,196.9,403.5,181.7Z" fill="transparent" /></a><a href="#grow" aria-label="Grow"><path d="M415.8,371.6q14.3-4.9,28.7-9.7c-26.2,61.2-88.1,99.2-154.5,95q-9.9-13.3-19.8-26.5c-1.4-1.9-1-4.6.9-6q13.1-9.8,26.2-19.6c43.6,1.1,83.3-24.9,99.7-65.3q4.7,13.8,9.3,27.5C407.7,370.8,411.9,372.9,415.8,371.6Z" fill="transparent" /></a><a href="#harvest" aria-label="Harvest"><path d="M292.4,404.5q-11.6,8.7-23.2,17.3c-3.3,2.5-4,7.2-1.5,10.4q9,12.2,18.1,24.3c-30.9-2.8-60.3-14.7-84.5-34.2-17.5-14.1-38.9-22.2-61.3-23.1q-12.4-10.7-24.9-21.4c-1.8-1.5-2-4.2-.4-6q10.8-12.6,21.5-25.1c4.7,0,9.3.2,13.9.7-.9-2.8-1.7-5.6-2.4-8.5q9.6-13.5,19.1-27c1.4-1.9,4-2.4,6-1q13.4,9.5,26.7,18.9C211.9,371.6,248.9,401.3,292.4,404.5Z" fill="transparent" /></a></svg></div>
     </div>
@@ -240,7 +242,7 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
     </div>
     <template id="search-extras" data-aliases="{&quot;/viri/en/oikos-map&quot;: [&quot;Oikos Map&quot;, &quot;Relational Map&quot;, &quot;Zemljevid odnosov&quot;], &quot;/viri/en/discovery-bible-study&quot;: [&quot;DBS&quot;, &quot;Discovery Bible Study&quot;, &quot;Odkrivanje Svetega pisma&quot;, &quot;OSP&quot;], &quot;/viri/en/3-circles&quot;: [&quot;3 Circles&quot;, &quot;Three Circles&quot;, &quot;3 krogi&quot;, &quot;Trije krogi&quot;], &quot;/viri/en/222-rhythm&quot;: [&quot;222&quot;, &quot;2-2-2&quot;, &quot;2 2 2&quot;], &quot;/viri/en/mentor-coaching&quot;: [&quot;Mentoring&quot;, &quot;Mentorstvo&quot;, &quot;Mentor Coaching&quot;, &quot;Mentorski coaching&quot;], &quot;/viri/en/fivefold-ministry&quot;: [&quot;APEST&quot;, &quot;Fivefold Ministry&quot;, &quot;Five Fold Ministry&quot;], &quot;/en/ITGM&quot;: [&quot;ITGM&quot;, &quot;Invitation to God’s Movement&quot;, &quot;Povabilo v Božje gibanje&quot;], &quot;/en/myfriends&quot;: [&quot;MyFriends&quot;, &quot;My Friends&quot;, &quot;MF&quot;, &quot;MyFriends Training&quot;, &quot;Usposabljanje MyFriends&quot;], &quot;/viri/en/disciple-making-pathway&quot;: [&quot;DMP&quot;, &quot;Disciple-Making Pathway&quot;, &quot;Pot delanja učencev&quot;]}"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/challenges"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Take your next step</span><span class="tool-desc">Find a disciple-making challenge you recognize and choose one practical step to try this week.</span></a></li><li><a class="tool-card" href="/en/myfriends"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MyFriends Training</span><span class="tool-desc">A 12-week group training with weekly sessions and hands-on practice between meetings. Learn how to join a group or host the training.</span></a></li><li><a class="tool-card" href="/en/ITGM"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Invitation to God’s Movement</span><span class="tool-desc">Join on your own or with others to explore how disciples and new faith communities can multiply in your town.</span></a></li></ul></template>
     <div id="tool-search-results">
-      <p class="search-status none" role="status" hidden>No resources found. <a href="/viri/en/challenges">Explore the challenges →</a></p>
+      <p class="search-status none" role="status" hidden>No resources found. <a href="/viri/en/challenges">Explore the challenges</a></p>
       <ul class="search-results tool-cards" role="list"></ul>
     </div>
   </div>
@@ -306,14 +308,14 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
         <p>Learn to help friends, family, neighbors, and coworkers discover Jesus through everyday relationships.</p>
         <span class="training-footer">
           <strong>12 weeks</strong>
-          <span>Explore MyFriends&nbsp;<span aria-hidden="true">→</span></span>
+          <span>Explore MyFriends</span>
         </span>
       </a><a class="training-card" href="/en/ITGM">
         <h3>Invitation to God’s Movement (ITGM)</h3>
         <p>Learn to make disciples, start new faith communities, and work with others to reach your town or city.</p>
         <span class="training-footer">
           <strong>9 weeks</strong>
-          <span>Explore ITGM&nbsp;<span aria-hidden="true">→</span></span>
+          <span>Explore ITGM</span>
         </span>
       </a></div>
 </section>

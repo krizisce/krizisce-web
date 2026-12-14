@@ -10,4 +10,3 @@
 .voice-arrows .voice>h3,.voice-arrows .voice>.kz-s{color:var(--voice-accent,var(--navy))}
 .voice-arrows .voice>.kz-s{grid-row:span 2;width:11px;margin-top:.7em;transform:rotate(90deg)}
 .process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
-.next-section .next-action{padding:0;background:none}

@@ -26,6 +26,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --sky:#8FB3D1;
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -47,7 +48,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;l
 .btn.warm{background:var(--orange)}.btn.warm:hover{background:#B35A0E}
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .btn.ghost:hover{background:var(--navy);color:var(--ivory)}
-.btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
+.btn.light{background:var(--cream);color:var(--night)}.btn.light:hover{background:var(--ochre)}
 section{padding-block:clamp(48px,6vw,88px)}
 
 /* hero */
@@ -148,8 +149,7 @@ main h2:not(.vis h2,.facts h2){font-size:clamp(30px,3.8vw,48px);line-height:1.06
 .formbox{background:var(--ivory);border-radius:var(--r);padding:clamp(12px,2vw,24px);min-height:320px}
 .formbox iframe{display:block;width:100%;border:0}
 
-.close{background:var(--navy);color:var(--ivory);text-align:center}
-.close .wrap{max-width:820px}
+.close{background:var(--panel);color:var(--cream);text-align:center}
 .close p.big{font:italic 300 clamp(26px,3.2vw,40px)/1.3 var(--serif);text-wrap:balance}
 .close p.small{margin-top:18px;color:rgba(248,243,232,.78);font-size:17.5px}
 .close .ctas{justify-content:center;margin-top:30px}
@@ -191,7 +191,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .cycle-disclosure .pm{display:grid;place-items:center;flex:none;width:30px;height:30px;margin-inline-start:auto;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule);font-size:22px;line-height:1}
 .pm::before{content:"+"}
 .cycle-disclosure[open] .pm{background:var(--navy);color:var(--ivory);box-shadow:none}
-.cycle-disclosure[open] .pm::before,#toggle-weeks[aria-expanded="true"] .pm::before{content:"×"}
+.cycle-disclosure[open] .pm,#toggle-weeks[aria-expanded="true"] .pm{transform:rotate(45deg)}
 .cycle-disclosure .tl{margin-block:12px 18px}
 .form-link{margin-top:12px;color:var(--ink-soft);font-size:.875rem}
 .itgm-training [hidden]{display:none}
@@ -216,9 +216,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 @media (max-width:560px){.grow{grid-template-columns:1fr}}
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="training-page itgm-training">
+<body data-family="training" class="training-page itgm-training">
 
 <header class="top">
   <div class="wrap">
