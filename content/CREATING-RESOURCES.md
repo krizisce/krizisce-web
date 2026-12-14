@@ -1,0 +1,47 @@
+# Creating a bilingual resource
+
+Read the [design rulebook](Krizisce-Design-Rulebook.md) and [editorial handoff](CODEX-HANDOFF-VIRI.md). Work on a preview branch. Keep the public homepage, Jordan’s proposal and service settings separate.
+
+## Choose a starter
+
+Run Python from the repository root with `PYTHONPATH=scripts`. The [tool starter](../scripts/starters/resource.py) returns two dictionaries. Save the tool in `content/tools/<key>.json` and append its catalogue entry to `tools` in `content/tools.json`. Check for an existing key before writing. Supply approved Slovene and English copy. Each language needs title, description, category and intro. Supply an English slug and an optional PDF filename per language.
+
+| Family | Input and options |
+|---|---|
+| general | Supply process, ordered steps as heading and text pairs, and optional application. Add native blocks for maps or diagrams. |
+| meeting | Supply stages with prompts, notes_title and notes_intro. Choose record_responses, passages or passages_from, notes_from and group tips as needed. Keep special guide features with their original sources. |
+| overview | Supply groups with id, title and paragraphs for the five movement targets. For a practice graphic use a myfriends_overview block and a handbook with matching IDs. Use practice_numbers only for numbered practices. |
+| reference | Supply nav_label and sections with id, title and content. Use expandable for long independent disclosures. |
+| library | Supply the library block with paired songs and search labels, or a categorized Scripture handbook. Preserve each library’s search model. Challenges also requires the published anchor registry and retired IDs. |
+| training | Start with [Slovene HTML](../scripts/starters/training.html). Replace all placeholders with approved, escaped text, the route and the approved destination. Use the training workflow below. |
+
+### Four-step example
+
+The example uses disposable content. Run `python3 scripts/preview_resources.py` to see the real components in a local temporary site. Open the two printed URLs, try both languages, then press Ctrl+C. Use `--check` for a build without a server. Examples never enter the shipping catalogue.
+
+```python
+from preview_resources import example
+from starters.resource import resource
+
+copy = {lang: example(lang) for lang in ("sl", "en")}
+copy["en"]["slug"] = "quiet-prayer"
+tool, entry = resource("tiha-molitev", "general", "abide", copy)
+```
+
+Replace the example dictionaries with approved content before saving. Keep the stable key unchanged when editing a title. Use a movement or pass `None` with a network `ring`. Add three distinct existing keys to `content/related-tools.json`, excluding the new key. Use the catalogue card everywhere and use guide links for recommendations. The catalogue’s `start_here` mapping controls featured choices independently of order. The pathway paragraph marked `home_intro` supplies the homepage introduction.
+
+### Training
+
+Save the source as `public/<slug>.html`. Add a bilingual catalogue entry with family `training`, URLs `/<slug>` and `/en/<slug>`, and null movement and ring. Run `python3 scripts/build_training.py --list-copy <slug>`. Add the approved strings and any mail translations under the case-sensitive route name in `content/training-en.json`. Review language-specific destinations in `scripts/build_training.py`. Add the bilingual invitation, duration and action to the training section in `scripts/build_viri.py` when listing a new course. Follow [training forms](../TRAINING-FORMS.md) and [ITGM](../ITGM.md). Never infer dates, enable forms or change registration status as part of design work.
+
+## Build and review
+
+```sh
+python3 scripts/build_tool.py
+python3 scripts/build_viri.py
+python3 scripts/build_training.py
+python3 scripts/check_resources.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
+```
+
+Change shared type, spacing and theme roles in [resource-design.css](../public/assets/resource-design.css). For example, change `--body-size` once for ordinary copy. Questions and Scripture have independent roles. The [theme control](../public/assets/resource-theme.js) follows the device by default. Keep generated HTML, source and checks together. Rebuild twice, review the diff, compare the rulebook checklist in both languages and present a branch preview before release.

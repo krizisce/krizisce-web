@@ -6,7 +6,10 @@ from pathlib import Path
 
 
 CATALOGUE = Path(__file__).resolve().parent.parent / "content/tools.json"
-TOOLS = json.loads(CATALOGUE.read_text(encoding="utf-8"))["tools"]
+FAMILIES = ("general", "meeting", "overview", "reference", "library", "training")
+CATALOG = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+TOOLS = CATALOG["tools"]
+START_HERE = CATALOG["start_here"]
 TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 
@@ -42,7 +45,7 @@ def guide_link(url):
     return parts._replace(query=query + "mode=guide").geturl()
 
 
-def tool_card(tool, lang, *, soon="", featured="", guide=False, pilot=False):
+def tool_card(tool, lang, *, soon="", featured="", guide=False):
     title = tool.get(f"card_title_{lang}") or tool.get(f"title_{lang}") or tool["title_sl"]
     url = tool.get(f"url_{lang}")
     if guide:
@@ -58,15 +61,14 @@ def tool_card(tool, lang, *, soon="", featured="", guide=False, pilot=False):
         label += f'<span class="tool-start">{esc(featured)}</span>'
     keywords = tool.get(f"keywords_{lang}")
     attrs = f' data-keywords="{esc(keywords)}"' if keywords else ""
-    if pilot and url:
+    if url:
         movement = BY_PATH.get(urlsplit(url).path, {}).get("movement")
         if movement:
             attrs += f' data-movement="{esc(movement)}"'
-    if url:
         return f'<li><a class="tool-card" href="{esc(url)}"{attrs}>{label}</a></li>'
     return f'<li><div class="tool-card soon"{attrs}>{label}</div></li>'
 
 
-def tool_cards(tools, lang, *, soon="", leading_card="", guide=False, pilot=False):
-    cards = "".join(tool_card(tool, lang, soon=soon, guide=guide, pilot=pilot) for tool in tools)
+def tool_cards(tools, lang, *, soon="", leading_card="", guide=False):
+    cards = "".join(tool_card(tool, lang, soon=soon, guide=guide) for tool in tools)
     return f'<ul class="tool-cards" role="list">{leading_card}{cards}</ul>'

@@ -10,7 +10,7 @@ UI = {
                first_help="Hides questions about commitments and sharing from your previous meeting.",
                mentor_help="Hides the question about the previous meeting’s “I will” step.",
                suggestion="Suggested for your first meeting",
-               coaching="Looking for someone to coach you?", ask="Ask us about coaching →",
+               coaching="Looking for someone to coach you?", ask="Ask us about coaching",
                choose="Choose a passage", search="Search by topic or Scripture reference",
                other="Other sets", other_search="Search by set, topic, or Scripture reference",
                sources="Passage list", scope="Scripture set", all_other="All other sets",
@@ -20,7 +20,7 @@ UI = {
                first_help="Skrije vprašanja o korakih in deljenju z zadnjega srečanja.",
                mentor_help="Skrije vprašanje o koraku »Jaz bom …« z zadnjega srečanja.",
                suggestion="Predlog za prvo srečanje",
-               coaching="Iščete nekoga, ki bi vas spremljal pri coachingu?", ask="Pozanimajte se o coachingu →",
+               coaching="Iščete nekoga, ki bi vas spremljal pri coachingu?", ask="Pozanimajte se o coachingu",
                choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
                other="Drugi sklopi", other_search="Išči po sklopu, temi ali svetopisemskem sklicu",
                sources="Seznam odlomkov", scope="Svetopisemski sklop", all_other="Vsi drugi sklopi",
@@ -50,8 +50,12 @@ RECAP = {
 def render_recap(lang):
     u = RECAP[lang]
     return ('<div class="dbs-response-tools" hidden>'
-            f'<details class="dbs-recap" data-title="{u["title"]}" data-copied="{u["copied"]}" data-fallback="{u["fallback"]}">'
-            f'<summary>{u["action"]}</summary><div class="dbs-recap-body" spellcheck="false"><p>{u["help"]}</p><p class="dbs-storage-error" hidden>{u["unavailable"]}</p>'
+            f'<div class="dbs-recap" data-title="{u["title"]}" data-copied="{u["copied"]}" data-fallback="{u["fallback"]}">'
+            f'<button type="button" class="dbs-record" aria-expanded="false" aria-controls="dbs-record-body">{u["action"]}</button>'
+            f'<button type="button" class="dbs-recap-info dbs-toggle" aria-label="{u["info"]}" '
+            f'aria-expanded="false" aria-controls="dbs-record-help">{DISCLOSURE_ICON}</button>'
+            f'<p id="dbs-record-help" hidden>{u["explanation"]}</p>'
+            f'<div id="dbs-record-body" class="dbs-recap-body" hidden spellcheck="false"><p>{u["help"]}</p><p class="dbs-storage-error" hidden>{u["unavailable"]}</p>'
             '<div class="dbs-entries"></div>'
             '<template><fieldset class="dbs-entry">'
             f'<label>{u["name"]}<input type="text" name="name" autocomplete="off"></label>'
@@ -64,9 +68,7 @@ def render_recap(lang):
             f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button>'
             f'<button type="button" class="dbs-reset" data-confirm="{u["confirm"]}">{u["clear"]}</button></div>'
             f'<p role="status"></p><textarea class="dbs-copy-text" aria-label="{u["title"]}" rows="5" readonly hidden>'
-            '</textarea></div></details>'
-            f'<details class="dbs-recap-info"><summary class="dbs-toggle" aria-label="{u["info"]}">'
-            f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
+            '</textarea></div></div></div>')
 
 
 def render_modes(lang, facilitate=None, *, first_meeting=True, mentor=False):

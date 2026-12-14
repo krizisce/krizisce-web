@@ -57,6 +57,10 @@ Edit `public/assets/site.js` (`formUrl`, `email`). If `formUrl` is `""`, contact
 Edit `public/index.html`. **Every visible text change must be made in both languages**: the Slovene text in the page and the matching entry in the `EN` dictionary near the bottom of the file. Slovene is the primary language. If you are not confident in the Slovene wording, say so and do not guess; flag it in your summary for a human to check.
 
 ### Edit or add a resource tool (`/viri/`)
+For Resources and training, use the [design rulebook](content/Krizisce-Design-Rulebook.md) and [creation guide](content/CREATING-RESOURCES.md). Run the guide’s full build and checks for shared changes.
+
+> Read the Resources rulebook before creating or restyling a resource. Use an existing component and its approved variations automatically. When a request would break a convention, briefly explain the difference and recommend the standard. Ask once before introducing an unapproved deviation. Honor an explicit exception and keep it scoped. Never silently introduce a conflicting style or make the user justify an already approved choice.
+
 Never hand-edit the generated pages in `public/viri/`; your changes will be overwritten. Instead:
 
 1. Edit `content/tools/<id>.json` (text) and/or `content/tools.json` (tool list and grouping).
@@ -69,7 +73,7 @@ Never hand-edit the generated pages in `public/viri/`; your changes will be over
 4. PDFs go in `public/viri/pdf/` (Slovene) and `public/viri/en/pdf/` (English).
 5. All of `/viri/*` stays `noindex` (see `public/_headers`) and must not be linked from the main site until the team decides to publish it.
 
-Some older tool pages (e.g. `public/viri/en/fivefold-ministry.html`) are hand-built; check whether a `content/tools/<id>.json` exists before assuming a page is generated.
+Fivefold Ministry is generated from `content/tools/pet-sluzb.json`. Regenerate the bilingual pages with `python3 scripts/build_tool.py pet-sluzb`.
 
 ## Rules that must not be broken
 
@@ -162,7 +166,7 @@ Status: confirmed by the team, except any item still marked **(to confirm)**; if
   - **One colour:** all ivory (or all navy), only where colour is impossible: one-colour print, stamps, embroidery.
 - **Palette** (updated 14 Dec 2026). Core colours: navy `#0F243F` (text, primary buttons, dark-mode background), deep blue `#1F4064`, slate `#335C7D`, orange `#C36F2D` (accent, warm buttons), gold `#DEA33A` (replaces "ochre"), ivory `#F8F3E8` (light background). Supporting colours: paper `#F1E7D3`, sky `#8FB3D1`, soft ink `#3D4B5E` (re-check these against the core when the site is migrated). Use CSS variables; no other new colours, no pure white or black.
   - **Old codes, replaced on 14 Dec 2026; do not reintroduce them:** navy `#062541`, blue `#104167`, mid `#235D80`, orange `#D06911`, ochre `#E9A009`, ivory `#F9F3E7` (and their `rgba()` forms). Some CSS variables still carry old names (`--ochre`, `--blue`, `--mid`); the values are the new colours. `public/og.png` (the link-preview image) is a picture and still shows the old colours until it is re-exported.
-- **Dark mode:** Viri and DBS follow the visitor's system setting (light or dark) using the core colours: navy background, ivory text, gold accents and the reversed logo. The homepage and the other pages stay light for now. No manual light/dark switch on the public site.
+- **Resources and training exception.** On the current Resources indexes, generated tools and training pages, the linked rulebook governs warm white cards, Dark A surfaces, orange training actions, upright Scripture and the footer System/Light/Dark control. Follow the device until the visitor chooses a preference. Keep the public homepage and legal pages light. These exceptions do not apply to Jordan’s separate proposal or its theme files.
 - **Fonts**: Poppins (headings, bold/extra-bold, tight tracking), Newsreader (italic emphasis, quotes), Schibsted Grotesk (body, labels). Self-hosted in `public/assets/fonts/`. Do not add fonts or load any from the network.
 - **Shapes and buttons**: pill buttons (`.btn`, `.btn.warm`, `.btn.ghost`), 20px card radius, small uppercase tracked labels with the orange symbol, 1240px max width, 12-column section heads, hairline rules instead of boxes or shadows.
 - **Motion**: gentle, purposeful (the hero rotation, the zoom to the map, hover underlines). No autoplay carousels, parallax gimmicks, bouncing or attention-grabbing effects. Respect `prefers-reduced-motion`. The team is happy with the current motion; you may refine it, but keep its character.

@@ -8,19 +8,30 @@ from starters.resource import resource
 
 
 class ResourceDesign(unittest.TestCase):
-    def test_isolation(self):
-        for key, entry in TOOLS_BY_SLUG.items():
+    def test_practice_sequence(self):
+        for key, numbers in (("prebivajmo", []), ("sejmo", list("1234")), ("ukoreninimo-se", list("5678"))):
+            entry = TOOLS_BY_SLUG[key + "-myfriends"]
             for lang in ("sl", "en"):
-                path = entry.get("url_" + lang)
-                if not path or not path.startswith("/"):
-                    continue
-                page = (ROOT / "public" / path.lstrip("/")).with_suffix(".html")
-                if page.is_file():
-                    source = page.read_text()
-                    self.assertEqual('resource-design.css' in source, bool(entry.get("pilot")), key)
-                    if entry.get("pilot"):
-                        self.assertIn(f'data-family="{entry["family"]}"', source)
-                        self.assertEqual(source.count('resource-theme.js'), 1)
+                path = entry["url_"+lang]
+                page = (ROOT / "public" / (path.lstrip("/") + ".html")).read_text()
+                self.assertEqual(re.findall(r'<h2 id="[^"]+" data-key="[^"]+"><span class="n">(\d+)</span>', page), numbers)
+                self.assertEqual(re.findall(r'class="tool-title" data-key="[^"]+"><i[^>]*></i>(\d+)\. ', page), numbers)
+
+    def test_home_sources(self):
+        import build_viri as home
+        from copy import deepcopy
+        for labels in (home.SL, home.EN):
+            original = home.sections(labels)
+            pathway = deepcopy(home.PATHWAY)
+            pathway[labels["lang"]]["blocks"][0]["paragraphs"].reverse()
+            with patch.object(home, "PATHWAY", pathway):
+                self.assertEqual(home.sections(labels), original)
+            with patch.object(home, "TOOLS", home.TOOLS[::-1]):
+                reordered = home.sections(labels)
+            for key in ("cas-z-bogom", "sejmo-myfriends", "odkrivanje-svetega-pisma",
+                        "druzinska-miza", "mentorski-coaching", "zdrave-ekipe"):
+                href = TOOLS_BY_SLUG[key][labels["url_key"]]
+                self.assertIn(f'class="movement-feature" role="list"><li><a class="tool-card" href="{href}"', reordered)
 
     def test_meeting_links(self):
         for path, entry in BY_PATH.items():

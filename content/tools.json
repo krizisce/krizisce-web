@@ -28,7 +28,8 @@
    "notes": "Built from content/tools/cas-z-bogom.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/cas-z-bogom",
-   "url_en": "/viri/en/time-with-god"
+   "url_en": "/viri/en/time-with-god",
+   "family": "general"
   },
   {
    "slug_sl": "prebivajmo-myfriends",
@@ -42,12 +43,12 @@
    "notes": "Adapted from Movement Translations, MyFriends rows 203–204 and 387–465, with context from the One-Page Preview in Facilitating MyFriends.",
    "status": "built (sl + en)",
    "url_sl": "/viri/prebivajmo-myfriends",
-   "url_en": "/viri/en/abide-myfriends"
+   "url_en": "/viri/en/abide-myfriends",
+   "family": "overview"
   },
   {
    "slug_sl": "zemljevid-oikos",
    "family": "general",
-   "pilot": true,
    "title_sl": "Zemljevid oikos",
    "file_sl": "Zemljevid oikos.pdf",
    "title_en": "Oikos Map",
@@ -81,7 +82,8 @@
    "notes": "Built from content/tools/biti-napolnjen-s-svetim-duhom.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/biti-napolnjen-s-svetim-duhom",
-   "url_en": "/viri/en/being-filled-with-the-holy-spirit"
+   "url_en": "/viri/en/being-filled-with-the-holy-spirit",
+   "family": "general"
   },
   {
    "slug_sl": "molitev-poslusanja",
@@ -97,7 +99,8 @@
    "notes": "Built from content/tools/molitev-poslusanja.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-poslusanja",
-   "url_en": "/viri/en/listening-prayer"
+   "url_en": "/viri/en/listening-prayer",
+   "family": "general"
   },
   {
    "slug_sl": "molitveni-koledar",
@@ -113,12 +116,12 @@
    "notes": "Built from content/tools/molitveni-koledar.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/molitveni-koledar",
-   "url_en": "/viri/en/prayer-calendar"
+   "url_en": "/viri/en/prayer-calendar",
+   "family": "general"
   },
   {
    "slug_sl": "sejmo-myfriends",
    "family": "overview",
-   "pilot": true,
    "title_sl": "Sejmo · MyFriends",
    "title_en": "Sow · MyFriends",
    "card_sl": "Povejte prijatelju, kako Jezus deluje v vašem življenju, in molite z njim za konkretno potrebo.",
@@ -145,7 +148,8 @@
    "notes": "Built from content/tools/vizija.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/vizija",
-   "url_en": "/viri/en/vision"
+   "url_en": "/viri/en/vision",
+   "family": "general"
   },
   {
    "slug_sl": "molitev-za-svobodo",
@@ -161,7 +165,8 @@
    "notes": "Built from content/tools/molitev-za-svobodo.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-za-svobodo",
-   "url_en": "/viri/en/freedom-prayer"
+   "url_en": "/viri/en/freedom-prayer",
+   "family": "general"
   },
   {
    "slug_sl": "pouk",
@@ -177,7 +182,8 @@
    "notes": "Built from content/tools/pouk.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/pouk",
-   "url_en": "/viri/en/mawl"
+   "url_en": "/viri/en/mawl",
+   "family": "general"
   },
   {
    "slug_sl": "molitveni-sprehod",
@@ -193,7 +199,8 @@
    "notes": "Built from content/tools/molitveni-sprehod.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/molitveni-sprehod",
-   "url_en": "/viri/en/prayer-walking"
+   "url_en": "/viri/en/prayer-walking",
+   "family": "general"
   },
   {
    "slug_sl": "post",
@@ -209,7 +216,8 @@
    "notes": "Built from content/tools/post.json. Shares the original PDF.",
    "status": "built (sl + en)",
    "url_sl": "/viri/post",
-   "url_en": "/viri/en/fasting"
+   "url_en": "/viri/en/fasting",
+   "family": "general"
   },
   {
    "slug_sl": "duhovniska-molitev",
@@ -225,7 +233,8 @@
    "notes": "Built from content/tools/duhovniska-molitev.json. Could be Abide",
    "status": "built (sl + en)",
    "url_sl": "/viri/duhovniska-molitev",
-   "url_en": "/viri/en/priestly-prayer"
+   "url_en": "/viri/en/priestly-prayer",
+   "family": "general"
   },
   {
    "slug_sl": "multiply-app",
@@ -237,12 +246,12 @@
    "ring": null,
    "kind": null,
    "url_sl": "/viri/multiply-app",
-   "url_en": "/viri/en/multiply-app"
+   "url_en": "/viri/en/multiply-app",
+   "family": "general"
   },
   {
    "slug_sl": "odkrivanje-svetega-pisma",
    "family": "meeting",
-   "pilot": true,
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
    "title_en": "Discovery Bible Study",
@@ -277,7 +286,8 @@
    "notes": "Adapted from Movement Translations, MyFriends rows 209–210 and 760–848, with context from the One-Page Preview in Facilitating MyFriends.",
    "status": "built (sl + en)",
    "url_sl": "/viri/ukoreninimo-se-myfriends",
-   "url_en": "/viri/en/root-myfriends"
+   "url_en": "/viri/en/root-myfriends",
+   "family": "overview"
   },
   {
    "slug_sl": "diagram-treh-krogov",
@@ -300,7 +310,8 @@
     "Three Circles",
     "3 krogi",
     "Trije krogi"
-   ]
+   ],
+   "family": "general"
   },
   {
    "slug_sl": "molitev-preobrazbe",
@@ -316,7 +327,8 @@
    "notes": "Built from content/tools/molitev-preobrazbe.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-preobrazbe",
-   "url_en": "/viri/en/transformational-prayer"
+   "url_en": "/viri/en/transformational-prayer",
+   "family": "general"
   },
   {
    "slug_sl": "svetopisemski-sklopi",
@@ -330,7 +342,8 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations), rows 2068–2322.",
    "status": "built (sl + en)",
    "url_sl": "/viri/svetopisemski-sklopi",
-   "url_en": "/viri/en/scripture-sets"
+   "url_en": "/viri/en/scripture-sets",
+   "family": "library"
   },
   {
    "slug_sl": "druzinska-miza",
@@ -361,7 +374,8 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/kaj-je-mikrocerkev.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/kaj-je-mikrocerkev",
-   "url_en": "/viri/en/what-is-a-microchurch"
+   "url_en": "/viri/en/what-is-a-microchurch",
+   "family": "general"
   },
   {
    "slug_sl": "ritem-222",
@@ -380,7 +394,8 @@
     "222",
     "2-2-2",
     "2 2 2"
-   ]
+   ],
+   "family": "reference"
   },
   {
    "slug_sl": "kako-postati-mikrocerkev",
@@ -394,7 +409,8 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/kako-postati-mikrocerkev.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/kako-postati-mikrocerkev",
-   "url_en": "/viri/en/becoming-a-microchurch"
+   "url_en": "/viri/en/becoming-a-microchurch",
+   "family": "general"
   },
   {
    "slug_sl": "mnozenje-mikrocerkva",
@@ -408,7 +424,8 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/mnozenje-mikrocerkva.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/mnozenje-mikrocerkva",
-   "url_en": "/viri/en/multiplying-microchurches"
+   "url_en": "/viri/en/multiplying-microchurches",
+   "family": "general"
   },
   {
    "slug_sl": "prakse-mikrocerkve",
@@ -422,7 +439,8 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/prakse-mikrocerkve.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/prakse-mikrocerkve",
-   "url_en": "/viri/en/microchurch-practices"
+   "url_en": "/viri/en/microchurch-practices",
+   "family": "reference"
   },
   {
    "slug_sl": "pesmarica",
@@ -436,7 +454,8 @@
    "notes": "Adapted from the Movement Translations Hymnal tab, English and Slovene in columns A and B, with recordings from column C.",
    "status": "built (sl + en)",
    "url_sl": "/viri/pesmarica",
-   "url_en": "/viri/en/hymnal"
+   "url_en": "/viri/en/hymnal",
+   "family": "library"
   },
   {
    "slug_sl": "mentorski-coaching",
@@ -480,7 +499,8 @@
     "APEST",
     "Fivefold Ministry",
     "Five Fold Ministry"
-   ]
+   ],
+   "family": "general"
   },
   {
    "slug_sl": "pocitek-in-obnova",
@@ -497,7 +517,8 @@
    "notes": "Built from content/tools/pocitek-in-obnova.json. Leader wellbeing; could be an outer ring",
    "status": "built (sl + en)",
    "url_sl": "/viri/pocitek-in-obnova",
-   "url_en": "/viri/en/rest-and-renewal"
+   "url_en": "/viri/en/rest-and-renewal",
+   "family": "general"
   },
   {
    "slug_sl": "mestna-cerkev",
@@ -531,12 +552,12 @@
     "ITGM",
     "Invitation to God’s Movement",
     "Povabilo v Božje gibanje"
-   ]
+   ],
+   "family": "training"
   },
   {
    "slug_sl": "myfriends",
    "family": "training",
-   "pilot": true,
    "title_sl": "Usposabljanje MyFriends",
    "title_en": "MyFriends Training",
    "card_sl": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.",
@@ -568,7 +589,8 @@
    "notes": "Built from content/tools/zdrave-ekipe.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/zdrave-ekipe",
-   "url_en": "/viri/en/healthy-teams"
+   "url_en": "/viri/en/healthy-teams",
+   "family": "general"
   },
   {
    "slug_sl": "kolegialni-coaching",
@@ -601,7 +623,8 @@
    "notes": "Built from content/tools/skupni-cas-molitve.json. Convened by Regional Teams",
    "status": "built (sl + en)",
    "url_sl": "/viri/skupni-cas-molitve",
-   "url_en": "/viri/en/prayer-times"
+   "url_en": "/viri/en/prayer-times",
+   "family": "general"
   },
   {
    "slug_sl": "srecanja",
@@ -617,7 +640,8 @@
    "notes": "Built from content/tools/srecanja.json. Convened by Regional Teams",
    "status": "built (sl + en)",
    "url_sl": "/viri/srecanja",
-   "url_en": "/viri/en/gatherings"
+   "url_en": "/viri/en/gatherings",
+   "family": "general"
   },
   {
    "slug_sl": "spremljanje-gibanja",
@@ -631,12 +655,12 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations), rows 1873–1930.",
    "status": "built (sl + en)",
    "url_sl": "/viri/spremljanje-gibanja",
-   "url_en": "/viri/en/movement-tracking"
+   "url_en": "/viri/en/movement-tracking",
+   "family": "general"
   },
   {
    "slug_sl": "zaveza-partnerstva",
    "family": "reference",
-   "pilot": true,
    "title_sl": "Zaveza partnerstva",
    "title_en": "Covenant of Partnership",
    "card_sl": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.",
@@ -659,7 +683,8 @@
    "ring": null,
    "kind": null,
    "url_sl": "/viri/kdo-smo",
-   "url_en": "/viri/en/who-we-are"
+   "url_en": "/viri/en/who-we-are",
+   "family": "reference"
   },
   {
    "slug_sl": "pot-delanja-ucencev",
@@ -682,12 +707,12 @@
     "DMP",
     "Disciple-Making Pathway",
     "Pot delanja učencev"
-   ]
+   ],
+   "family": "overview"
   },
   {
    "slug_sl": "izzivi",
    "family": "library",
-   "pilot": true,
    "card_title_sl": "Naredimo naslednji korak",
    "card_title_en": "Take your next step",
    "title_sl": "Naredimo naslednji korak (Izzivi)",
@@ -718,7 +743,16 @@
    "notes": "Built from content/tools/pot-voditeljstva.json. Explains the outer rings: Serve, Steward, Collaborate",
    "status": "built (sl + en)",
    "url_sl": "/viri/pot-voditeljstva",
-   "url_en": "/viri/en/leadership-pathway"
+   "url_en": "/viri/en/leadership-pathway",
+   "family": "overview"
   }
- ]
+ ],
+ "start_here": {
+  "abide": "cas-z-bogom",
+  "sow": "sejmo-myfriends",
+  "root": "odkrivanje-svetega-pisma",
+  "grow": "druzinska-miza",
+  "harvest": "mentorski-coaching",
+  "leaders": "zdrave-ekipe"
+ }
 }
