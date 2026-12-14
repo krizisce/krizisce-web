@@ -126,7 +126,7 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
-    search_example="Npr. molitev", start_tools="Razišči več", jump_search="Skoči na iskanje",
+    search_example="Npr. molitev", start_tools="Razišči več", jump_search="Iskanje",
     training_title="Pridruži se usposabljanju",
     training={
         "myfriends": ("Nauči se, kako lahko prijateljem, družini, sosedom in sodelavcem pomagaš odkrivati Jezusa v vsakdanjih odnosih.", "12 tednov", "Spoznaj MyFriends"),
@@ -172,7 +172,7 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
-    search_example="E.g. prayer", start_tools="Explore more", jump_search="Jump to search",
+    search_example="E.g. prayer", start_tools="Explore more", jump_search="Search",
     training_title="Join a training",
     training={
         "myfriends": ("Learn to help friends, family, neighbors, and coworkers discover Jesus through everyday relationships.", "12 weeks", "Explore MyFriends"),
@@ -285,10 +285,13 @@ def training_section(L):
         cards.append(f"""<a class="training-card" href="{esc(tool[L['url_key']])}">
         <h3>{esc(title)}</h3>
         <p>{esc(description)}</p>
-        <strong>{esc(duration)}</strong>
-        <span>{esc(action)} <span aria-hidden="true">→</span></span>
+        <span class="training-footer">
+          <strong>{esc(duration)}</strong>
+          <span>{esc(action)}&nbsp;<span aria-hidden="true">→</span></span>
+        </span>
       </a>""")
     return f"""<section class="training wrap" aria-labelledby="training-title">
+    <div class="kz-break" aria-hidden="true"></div>
     <h2 id="training-title">{esc(L['training_title'])}</h2>
     <div class="start-help-options">{"".join(cards)}</div>
 </section>"""
@@ -337,7 +340,7 @@ def finder(L):
   <div class="wrap">
     <div class="hero-links">
       <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
-      <button class="jump-search" type="button" hidden>{esc(L['jump_search'])} <span aria-hidden="true">↓</span></button>
+      <button class="jump-search" type="button" hidden>{esc(L['jump_search'])}</button>
     </div>
     <div class="hero-panel">
       <div class="finder">
@@ -414,13 +417,17 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .jump-search:hover{background:var(--paper)}
 .tool-search{scroll-margin-top:52px}
 .training{margin-block:var(--section-gap)}
-.training-card{display:grid;grid-template-rows:auto 1fr auto auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
-@media(min-width:721px){.training-card{grid-row:span 4;grid-template-rows:subgrid}}
+.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
+@media(min-width:721px){.training-card{grid-row:span 3;grid-template-rows:subgrid}}
 .training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
 .training-card p{line-height:1.5}
-.training-card>span{font-weight:600;margin-top:8px}
+.training-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(14px,4vw,17px);font-weight:600;margin-top:8px}
+@media(min-width:721px){.training-footer{font-size:clamp(14px,2.1vw,17px)}}
+.training-footer strong{white-space:nowrap}
+.training-footer>span{text-align:right}
+@media(max-width:360px){.training-card{padding-inline:16px}}
 .training-card:is(:hover,:focus-visible){background:var(--blue)}
-.training-card:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
+.training-card:is(:hover,:focus-visible) .training-footer>span{text-decoration:underline;text-underline-offset:4px}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
@@ -436,7 +443,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
 .pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
 .start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
-.start-help h2,.training h2{font:400 clamp(28px,3.8vw,44px)/1.15 var(--serif);margin-bottom:clamp(20px,3vw,32px)}
+.start-help h2{font:400 clamp(28px,3.8vw,44px)/1.15 var(--serif);margin-bottom:clamp(20px,3vw,32px)}
 .start-help-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory)}
 .start-choice .kz-s{position:absolute;inset-block-start:-16px;inset-inline-end:-12px;width:clamp(74px,9vw,120px)}
@@ -505,9 +512,9 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 .contact{padding-block-end:clamp(64px,9vw,112px)}
-.contact .kz-break{min-block-size:37px}
-.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
-.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
+.training .kz-break{min-block-size:37px;margin-bottom:clamp(40px,5vw,64px)}
+.contact-panel{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
+.training h2,.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
 .contact p{color:var(--ink-soft);margin-bottom:20px}
 .contact a{text-underline-offset:3px}
 .contact iframe{display:block;width:100%;min-height:360px;border:0}
@@ -561,7 +568,6 @@ def page(L):
 {training_section(L)}
 <section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
   <div class="wrap">
-    <div class="kz-break" aria-hidden="true"></div>
     <div class="contact-panel">
       <div>
         <h2 id="contact-title">{esc(L['contact_title'])}</h2>
