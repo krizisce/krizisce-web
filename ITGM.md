@@ -12,11 +12,11 @@ For copy edits, update public/ITGM.html and content/training-en.json, then run `
 
 ## Registration form
 
-In [ITGM Registration](https://tally.so/r/7XW0gP), add a required single-choice question **Which language would you like your printed workbook in?** with **English** and **Slovene**. Republish and include the answer in workbook fulfillment. Both current registration forms collect only first name, last name and email. If offering the same choice on the [Slovene form](https://tally.so/r/9NQolY), use **V katerem jeziku želiš tiskan delovni zvezek?** with **Slovenščina** and **Angleščina**.
+[ITGM Registration](https://tally.so/r/7XW0gP) includes a required single-choice question **Which language would you like your printed workbook in?** with **English** and **Slovene**. Use that answer when mailing workbooks. The [Slovene registration form](https://tally.so/r/9NQolY) collects first name, last name and email.
 
 ## Future training notifications
 
-Create two separate Tally forms with the corresponding interface language. Use these responses only for ITGM notifications. Leave payment, registration and newsletter integrations off.
+The [English](https://tally.so/r/gb5rRd) and [Slovene](https://tally.so/r/7Xd5BL) forms are separate from registration. Use these responses only for ITGM notifications. Review both lists when announcing the next training. The forms collect requests and do not send announcements automatically.
 
 | Setting | English | Slovene |
 | --- | --- | --- |
@@ -28,4 +28,4 @@ Create two separate Tally forms with the corresponding interface language. Use t
 | Submit | Notify me | Obvestite me |
 | Confirmation | Thank you! We'll let you know when the next ITGM training becomes available. | Hvala! Obvestili te bomo, ko bo znan termin naslednjega usposabljanja ITGM. |
 
-Publish each form. Copy its public Tally link (the plain /r/ URL without query parameters) into `interest.en` or `interest.sl` in the training block. Leave a language blank for email only. Preview with registration closed, check both notification buttons, direct links and closing the panel, then publish with the desired status.
+If replacing a form, publish the replacement and copy its public Tally link (the plain /r/ URL without query parameters) into `interest.en` or `interest.sl` in the training block. Leave a language blank for email only. Preview with registration closed, check both notification buttons, direct links and closing the panel, then publish with the desired status.

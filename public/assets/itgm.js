@@ -8,7 +8,7 @@
     weeks: 9,
     euros: 20,
     registration: { sl: 'https://tally.so/r/9NQolY', en: 'https://tally.so/r/7XW0gP' },
-    interest: { sl: '', en: '' } // Leave blank for email inquiries.
+    interest: { sl: 'https://tally.so/r/7Xd5BL', en: 'https://tally.so/r/gb5rRd' } // Leave blank for email inquiries.
   };
 
   const lang = document.documentElement.lang;
