@@ -97,3 +97,17 @@ class Rollout(unittest.TestCase):
                 self.assertEqual(art.count("<path "), 11)
                 self.assertLess(page.rindex('class="pathway-role practice"'), page.index('class="practice-bulk"'))
                 self.assertLess(page.index('class="practice-bulk"'), page.index('class="next-section"'))
+
+    def test_recording_help_is_independent(self):
+        from check_resources import local_file, page
+        for lang in ("sl", "en"):
+            for guide in (t for t in CATALOG["tools"] if t["family"] == "meeting"):
+                path = local_file(guide["url_" + lang])
+                source = path.read_text()
+                if guide["slug_sl"] == "odkrivanje-svetega-pisma":
+                    self.assertIn('class="dbs-recap"', source)
+                if 'class="dbs-recap"' not in source:
+                    continue
+                controls = page(path).control_targets
+                self.assertTrue({"dbs-record-help", "dbs-record-body"} <= controls)
+                self.assertLess(source.index('id="dbs-record-help"'), source.index('id="dbs-record-body"'))

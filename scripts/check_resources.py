@@ -81,6 +81,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids, self.links, self.languages = set(), [], {}
+        self.control_targets = set()
         self.family = self.lang = None
         self.feed(path.read_text())
         self.close()
@@ -94,6 +95,8 @@ class Page(HTMLParser):
         if "id" in a:
             require(a["id"] not in self.ids, f"Duplicate ID {a['id']}")
             self.ids.add(a["id"])
+        if "aria-controls" in a:
+            self.control_targets.update(a["aria-controls"].split())
         if tag == "a" and "hreflang" in a:
             self.languages[a["hreflang"]] = a["href"]
         self.links.extend(a[k] for k in ("href", "src", "poster", "data-src") if a.get(k))
@@ -123,6 +126,8 @@ def check_pages():
             route = entry["url_"+lang]
             source = page(local_file(route))
             require(source.family == entry["family"] and source.lang == lang, f"{route}: family or language")
+            for missing in source.control_targets - source.ids:
+                errors.add(f"{route} → missing aria-controls target #{missing}")
             for code in LANGS:
                 require(urlsplit(source.languages[code]).path == entry["url_"+code], f"{route}: language link")
             for href in source.links:
