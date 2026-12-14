@@ -24,9 +24,11 @@ def tool_card(tool, lang, *, soon="", featured=""):
         label += f'<span class="tool-status">{esc(soon)}</span>'
     if featured:
         label += f'<span class="tool-start">{esc(featured)}</span>'
+    keywords = tool.get(f"keywords_{lang}")
+    attrs = f' data-keywords="{esc(keywords)}"' if keywords else ""
     if url:
-        return f'<li><a class="tool-card" href="{esc(url)}">{label}</a></li>'
-    return f'<li><div class="tool-card soon">{label}</div></li>'
+        return f'<li><a class="tool-card" href="{esc(url)}"{attrs}>{label}</a></li>'
+    return f'<li><div class="tool-card soon"{attrs}>{label}</div></li>'
 
 
 def tool_cards(tools, lang, *, soon="", leading_card=""):
