@@ -346,8 +346,8 @@ footer a{text-underline-offset:3px}
 .dbs-toggle .pm{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;color:var(--mid);transition:transform .35s,background .25s}
 .dbs-toggle .pm svg{width:11px;height:11px}
 .dbs-toggle:hover .pm{color:var(--orange)}
-details[open]>.dbs-toggle .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
-details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
+details[open]>.dbs-toggle .pm,.dbs-first-info[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
+details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .pm{background:var(--blue)}
 .dbs-note>p,.dbs-note-body{margin-top:9px;padding:12px 14px;background:var(--paper);border-inline-start:3px solid var(--ochre);border-radius:4px 10px 10px 4px;color:var(--ink-soft);font:400 1rem/1.55 var(--sans)}
 .dbs-note-body ul,.dbs-note-body ol{margin:8px 0;padding-inline-start:20px}
 .dbs-note-body li{font:inherit}
@@ -433,10 +433,9 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-heading h1{min-width:0;overflow-wrap:anywhere}
 .dbs-heading .dbs-share-guide{flex:none;justify-content:center;padding:0;width:44px;height:44px;min-height:44px;background:var(--ivory);color:var(--blue);border:1px solid var(--mid)}
 .dbs-heading .dbs-share-guide:hover{background:var(--paper)}
-.dbs-first-control{display:grid;grid-template-columns:max-content 44px;align-items:center}
-.dbs-first-info summary{display:grid;place-items:center;width:44px;height:44px}
-.dbs-first-info{display:contents}
-.dbs-first-info p{grid-column:1/-1;width:0;min-width:100%;color:var(--ink-soft);font-size:.94rem}
+.dbs-first-control{display:flex;align-items:center}
+.dbs-first-info{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
+#dbs-first-help{flex-basis:100%;color:var(--ink-soft);font-size:.94rem}
 .dbs-intro .dbs-coaching,.dbs-reminder{font:400 .95rem/1.5 var(--sans);margin-top:10px}
 .dbs-reminder{text-align:end;padding-inline-end:var(--dbs-card-inset)}
 .dbs-resource :is(.dbs-coaching,.dbs-reminder,.dbs-note) a,.dbs-reset,.dbs-set-reference{text-decoration:underline;text-underline-offset:4px}
@@ -489,7 +488,7 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
         <a href="/viri/en/#grow"><span>Grow</span></a>
       </p>
       <div class="dbs-heading"><h1 data-key="title">Family <em>Table</em></h1><button class="btn dbs-share-guide" type="button" aria-haspopup="dialog" aria-label="Share this page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button></div>
-      <div class="dbs-controls" hidden><div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">Facilitate a Family Table</button><button type="button" data-mode="guide" aria-pressed="true">Full guide</button></div><div class="dbs-first-control"><label class="dbs-first"><input type="checkbox" autocomplete="off">First meeting</label><details class="dbs-first-info"><summary class="dbs-toggle" aria-label="First meeting"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p>Hides questions about commitments and sharing from your previous meeting.</p></details></div></div>
+      <div class="dbs-controls" hidden><div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">Facilitate a Family Table</button><button type="button" data-mode="guide" aria-pressed="true">Full guide</button></div><div class="dbs-first-control"><label class="dbs-first"><input type="checkbox" autocomplete="off">First meeting</label><button type="button" class="dbs-first-info dbs-toggle" aria-label="First meeting" aria-expanded="false" aria-controls="dbs-first-help"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button></div><p id="dbs-first-help" hidden>Hides questions about commitments and sharing from your previous meeting.</p></div>
       <div class="ctas">
         <a class="btn tool-pdf-download" href="/viri/en/pdf/family-table.pdf" download aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Download PDF</span><span class="compact-label">Download PDF</span></a>
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Share this page</span><span class="compact-label">Share</span></button>

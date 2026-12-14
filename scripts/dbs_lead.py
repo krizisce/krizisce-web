@@ -76,8 +76,9 @@ def render_modes(lang, facilitate=None, *, first_meeting=True, mentor=False):
     if first_meeting:
         help_text = u["mentor_help" if mentor else "first_help"]
         first = (f'<div class="dbs-first-control"><label class="dbs-first"><input type="checkbox" autocomplete="off">{u["first"]}</label>'
-                 f'<details class="dbs-first-info"><summary class="dbs-toggle" aria-label="{u["first"]}">'
-                 f'{DISCLOSURE_ICON}</summary><p>{help_text}</p></details></div>')
+                 f'<button type="button" class="dbs-first-info dbs-toggle" aria-label="{u["first"]}" '
+                 f'aria-expanded="false" aria-controls="dbs-first-help">{DISCLOSURE_ICON}</button></div>'
+                 f'<p id="dbs-first-help" hidden>{help_text}</p>')
     return (f'<div class="dbs-controls" hidden>'
             f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{label}</button>'
             f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'

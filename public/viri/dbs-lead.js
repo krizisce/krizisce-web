@@ -61,6 +61,12 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     reveal(document.getElementById(link.hash.slice(1)));
   });
+  const firstInfo = controls.querySelector('.dbs-first-info');
+  firstInfo?.addEventListener('click', () => {
+    const help = document.getElementById(firstInfo.getAttribute('aria-controls'));
+    help.hidden = !help.hidden;
+    firstInfo.setAttribute('aria-expanded', String(!help.hidden));
+  });
   firstMeeting?.addEventListener('change', updateMeeting);
   if (firstMeeting) updateMeeting();
   showMode(params.get('mode') === 'guide' ? 'guide' : 'facilitate');
