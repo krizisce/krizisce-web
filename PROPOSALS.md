@@ -12,7 +12,7 @@ Jordan's direction: keep the redesign. The decisions below are now the rules in 
 
 ### Decided (Jordan, 14 Dec 2026; recorded in AGENTS.md)
 
-- **Palette:** the preview's palette is the right one. The old codes on the live site are out of date; switching them is "Site-wide" item 1 below.
+- **Palette:** the preview's palette is the right one. The live site was switched to it on 14 Dec 2026 ("Site-wide" item 1).
   Preview → current: navy `#0F243F`/`#062541`, deep blue `#1F4064`/`#104167`, slate `#335C7D`/`#235D80`, orange `#C36F2D`/`#D06911`, gold `#DEA33A`/`#E9A009`, ivory `#F8F3E8`/`#F9F3E7`. Contrast is about the same in both.
 - **Dark mode:** Viri and DBS follow the phone's system setting (light or dark). The homepage stays light for now.
 - **Dark-mode logo:** recoloring stays off-limits in general, with one approved reversed version for navy backgrounds (B″, item 3). Use it everywhere the logo sits on navy: site, slides, print, merchandise.
@@ -55,9 +55,10 @@ Jordan's direction: keep the redesign. The decisions below are now the rules in 
 
 ## Site-wide
 
-1. **Switch the live site to the new palette (the old hex codes are wrong).** In progress: done on branch `claude/dreamy-mayer-5c57u1` (preview: https://claude-dreamy-mayer-5c57u1-krizisce-web.round-limit-2389.workers.dev/), waiting for a human's OK before merging. Still open after that: re-export `public/og.png` (link-preview image) in the new colours, and the PDFs if wanted.
-   Old → new: navy `#062541` → `#0F243F`, blue `#104167` → `#1F4064`, mid `#235D80` → `#335C7D`, orange `#D06911` → `#C36F2D`, ochre `#E9A009` → gold `#DEA33A`, ivory `#F9F3E7` → `#F8F3E8`. Also the `rgba(6,37,65,…)` and `rgba(208,105,17,…)` values derived from the old navy and orange.
-   Where the old codes are (14 Dec 2026): `public/index.html` (CSS variables), `public/assets/logo.svg`, `favicon.svg`, `brand.js`, `kit.js`, `municipality-map.js`, `resources-layout.css`, the SVG diagrams in `public/assets/` and `public/viri/images/`, `public/404.html`, `public/zasebnost.html` (colours only; leave the legal text alone), `public/ITGM.html`, `public/myfriends.html` and their `/en/` copies, and the generators `scripts/build_tool.py`, `scripts/build_viri.py`, `scripts/tool_qr.py` (about 80 generated `/viri/` pages follow from a rebuild).
-   Do it as one branch with a Cloudflare preview (logo and colours need review), and change the generators and rebuild rather than editing generated pages. Re-check paper `#F1E7D3`, sky `#8FB3D1` and soft ink `#3D4B5E` against the new core while doing it. Coordinate with PR #96 so the two do not collide.
+1. **Done (14 Dec 2026): the live site uses the new palette.** All old codes were replaced (homepage, logo, favicon, scripts, diagrams, generators and generated `/viri/` pages). Still open:
+   - Re-export `public/og.png` (the image shown when someone shares a link) in the new colours; it is a picture and still shows the old ones.
+   - The downloadable PDFs, if the team wants them to match.
+   - Optional tidy-up: some CSS variables keep old names (`--ochre` now holds gold `#DEA33A`, `--blue` / `--mid` hold deep blue / slate). Rename only together with the generators.
+   - PR #96 (Viri/DBS redesign) already uses the new codes; when it merges, rebuild the Viri pages rather than merging generated HTML by hand.
 2. **Slovene: switch from *ti* to *vi* across the site.**
    The homepage (`public/index.html`: e.g. "Izberi", "piši"), the DBS questions, the tool pages in `content/tools/*.json`, the 404 page and anything else user-facing. One page at a time is fine, but each page should be fully converted, never half. Needs a Slovene speaker to review the wording; English is unaffected.
