@@ -14,7 +14,7 @@
   function mountForm(coaching = false) {
     if (!formUrl) return;
     const existing = container.querySelector('iframe');
-    if (existing && (!coaching || existing.dataset.coaching)) return;
+    if (existing && existing.hasAttribute('data-coaching') === coaching) return;
     const url = new URL(formUrl);
     url.pathname = url.pathname.replace('/r/', '/embed/');
     for (const option of ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight']) {
@@ -49,14 +49,26 @@
     document.body.appendChild(widget);
   }
 
-  document.querySelector('[data-coaching]')?.addEventListener('click', event => {
-    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    mountForm(true);
-  });
-
   const toggle = document.getElementById('contact-toggle');
+  const panel = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+  for (const link of document.querySelectorAll('[data-coaching]')) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (panel) {
+        event.preventDefault();
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+      mountForm(true);
+      if (panel) {
+        panel.tabIndex = -1;
+        panel.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: 'start' });
+      }
+    });
+  }
+
   if (toggle) {
-    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
     toggle.addEventListener('click', function () {
       const opening = panel.hidden;
       panel.hidden = !opening;
@@ -72,7 +84,7 @@
     const observer = new IntersectionObserver(function (entries) {
       if (entries.some(function (entry) { return entry.isIntersecting; })) {
         observer.disconnect();
-        mountForm();
+        if (!container.firstElementChild) mountForm();
       }
     }, { rootMargin: '400px' });
     observer.observe(container);

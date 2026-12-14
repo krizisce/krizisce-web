@@ -5,9 +5,6 @@
   const firstMeeting = controls.querySelector('input');
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
-  const stepNote = page.querySelector('#dbs-i-will-note');
-  const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
-
   function showMode(mode) {
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
@@ -17,13 +14,22 @@
     returning.forEach(item => { item.hidden = firstMeeting.checked; });
   }
 
-  function openStepNote() {
-    stepNote.open = true;
-    stepNote.querySelector('summary').focus({ preventScroll: true });
+  function openLinkedNote() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target?.matches('.dbs-note, .dbs-guide li')) return;
+    showMode('guide');
+    if (target.matches('.dbs-note')) {
+      target.open = true;
+      target.querySelector('summary').focus({ preventScroll: true });
+    }
+    // Include the question above the note, even after the browser jumps to the fragment.
+    requestAnimationFrame(() => target.closest('li').scrollIntoView({ behavior: 'instant' }));
   }
-
-  stepNoteLink?.addEventListener('click', openStepNote);
-  if (stepNote && location.hash === '#dbs-i-will-note') openStepNote();
+  window.addEventListener('hashchange', openLinkedNote);
+  window.addEventListener('load', openLinkedNote, { once: true });
+  page.querySelector('a[href="#dbs-i-will-note"]')?.addEventListener('click', () => {
+    if (location.hash === '#dbs-i-will-note') openLinkedNote();
+  });
 
   modes.forEach(button => button.addEventListener('click', () => {
     const mode = button.dataset.mode;
