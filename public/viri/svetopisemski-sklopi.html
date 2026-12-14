@@ -425,8 +425,16 @@ footer a{text-underline-offset:3px}
   .scripture-set[open]+.set-preview{display:none}
   .passage-match{background:rgba(222,168,60,.16)}
 }
-.set-preview{padding-bottom:14px}
-.set-preview>div{display:flex;justify-content:space-between;gap:6px 14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4;max-width:40rem}
+/* Keep passage links outside the disclosure, aligned with its description. */
+.scripture-set:not([open]):has(+.set-preview:not([hidden])) summary{padding-bottom:4px}
+@media screen and (min-width:601px){
+  .set-item:has(.set-preview:not([hidden])) .scripture-set:not([open]) summary h3{min-height:0}
+  .scripture-set:not([open]):has(+.set-preview:not([hidden])) .pm{position:absolute;right:0;top:14px}
+  .set-preview{padding-inline-end:96px}
+}
+.set-preview{padding-bottom:14px;color:var(--ink-soft)}
+.set-preview>div+div{margin-top:8px}
+.set-preview>div{display:flex;justify-content:space-between;gap:6px 14px;font:400 16px/1.5 var(--sans)}
 .set-preview a{font-weight:600;text-align:end;overflow-wrap:anywhere}
 .handbook-nav-intro a,.scripture-ref{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .scripture-ref:hover{color:var(--navy)}
