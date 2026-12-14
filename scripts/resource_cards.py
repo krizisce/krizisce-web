@@ -26,9 +26,20 @@ DISCLOSURE_ICON = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"
 esc = html.escape
 
 
-def tool_card(tool, lang, *, soon="", featured=""):
+MEETING_URLS = {TOOLS_BY_SLUG[slug][f"url_{lang}"]
+                for slug in ("odkrivanje-svetega-pisma", "druzinska-miza", "mentorski-coaching",
+                             "kolegialni-coaching", "mestna-cerkev") for lang in ("en", "sl")}
+
+
+def guide_link(url):
+    return url + "?mode=guide" if url in MEETING_URLS else url
+
+
+def tool_card(tool, lang, *, soon="", featured="", guide=False):
     title = tool.get(f"card_title_{lang}") or tool.get(f"title_{lang}") or tool["title_sl"]
     url = tool.get(f"url_{lang}")
+    if guide:
+        url = guide_link(url)
     description = tool.get(f"card_{lang}") or tool.get("card_sl")
     label = (f'<span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
              f'{esc(title)}</span>')
@@ -45,6 +56,6 @@ def tool_card(tool, lang, *, soon="", featured=""):
     return f'<li><div class="tool-card soon"{attrs}>{label}</div></li>'
 
 
-def tool_cards(tools, lang, *, soon="", leading_card=""):
-    cards = "".join(tool_card(tool, lang, soon=soon) for tool in tools)
+def tool_cards(tools, lang, *, soon="", leading_card="", guide=False):
+    cards = "".join(tool_card(tool, lang, soon=soon, guide=guide) for tool in tools)
     return f'<ul class="tool-cards" role="list">{leading_card}{cards}</ul>'

@@ -5,45 +5,121 @@
   const firstMeeting = controls.querySelector('input');
   const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
   const returning = page.querySelectorAll('[data-returning]');
-  const stepNote = page.querySelector('#dbs-i-will-note');
-  const stepNoteLink = page.querySelector('a[href="#dbs-i-will-note"]');
+  const suggestion = page.querySelector('.dbs-suggestion');
+  const icon = page.querySelector('.dbs-share-guide');
+  const params = new URLSearchParams(location.search);
+  const reference = page.querySelector('.dbs-reference');
+  let mode;
 
-  function showMode(mode) {
+  function showMode(value) {
+    mode = value;
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
+    icon.hidden = mode !== 'facilitate';
+    const language = page.querySelector('.lang a:not([aria-current])');
+    if (language) language.search = '?mode=' + mode;
   }
 
   function updateMeeting() {
     returning.forEach(item => { item.hidden = firstMeeting.checked; });
+    if (suggestion) suggestion.hidden = !firstMeeting.checked;
   }
 
-  function openStepNote() {
-    stepNote.open = true;
-    stepNote.querySelector('summary').focus({ preventScroll: true });
+  function reveal(target) {
+    if (!target) return;
+    if (target.closest('.dbs-guide,.tool-related,footer')) showMode('guide');
+    if (target.closest('[data-returning]') && firstMeeting?.checked) {
+      firstMeeting.checked = false;
+      updateMeeting();
+    }
+    const note = target.closest('details');
+    if (note) {
+      note.open = true;
+      note.querySelector('summary').focus({preventScroll:true});
+    }
+    if (target.id === 'tool-contact' && target.hidden) page.querySelector('#contact-toggle').click();
+    if (target.matches('.dbs-picker') && target.hidden) page.querySelector('.dbs-choose').click();
   }
 
-  stepNoteLink?.addEventListener('click', openStepNote);
-  if (stepNote && location.hash === '#dbs-i-will-note') openStepNote();
+  function followHash() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    reveal(target);
+    target.scrollIntoView({behavior: 'instant'});
+  }
 
   modes.forEach(button => button.addEventListener('click', () => {
-    const mode = button.dataset.mode;
-    if (mode === 'facilitate' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-    showMode(mode);
+    showMode(button.dataset.mode);
+    const url = new URL(location.href);
+    url.hash = '';
+    url.searchParams.set('mode', mode);
+    history.replaceState(history.state, '', url);
   }));
+  // Unhide destinations before native fragment navigation, including repeated links.
+  page.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    reveal(document.getElementById(link.hash.slice(1)));
+  });
   firstMeeting?.addEventListener('change', updateMeeting);
   if (firstMeeting) updateMeeting();
-  showMode(location.hash ? 'guide' : 'facilitate');
+  showMode(params.get('mode') === 'guide' ? 'guide' : 'facilitate');
   controls.hidden = false;
-})();
+  window.addEventListener('hashchange', followHash);
+  window.addEventListener('DOMContentLoaded', followHash, {once:true});
 
-(() => {
-  const page = document.querySelector('.dbs-resource');
+  // Generate the QR entirely on this device. Start from the canonical public URL,
+  // never from the location, a form, or the stored recap.
+  const dialog = page.querySelector('.tool-share');
+  const link = dialog.querySelector('input');
+  const canonical = link.defaultValue;
+  const trigger = page.querySelector('.tool-share-open');
+  icon.addEventListener('click', () => trigger.click());
+  trigger.addEventListener('click', () => {
+    const url = new URL(canonical);
+    url.searchParams.set('mode', mode);
+    if (mode === 'facilitate' && reference?.textContent && validReference(reference.textContent)) {
+      url.searchParams.set('ref', reference.textContent);
+    }
+    link.value = url.href;
+    const figure = dialog.querySelector('figure');
+    figure.hidden = typeof qrcode !== 'function';
+    if (figure.hidden) return;
+    const qr = qrcode(0, 'M');
+    qr.addData(link.value);
+    qr.make();
+    const size = qr.getModuleCount();
+    const extent = size + 8;
+    const svg = dialog.querySelector('svg');
+    svg.setAttribute('viewBox', '0 0 ' + extent + ' ' + extent);
+    svg.children[0].setAttribute('d', 'M0 0h' + extent + 'v' + extent + 'H0z');
+    let cells = '';
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        if (qr.isDark(y, x)) cells += 'M' + (x+4) + ' ' + (y+4) + 'h1v1h-1z';
+      }
+    }
+    svg.children[1].setAttribute('d', cells);
+  }, {capture:true});
+
+  if (!reference) return;
+  const storageKey = 'kz-meeting:' + new URL(canonical).pathname;
+  let draft = {};
+  const storageError = page.querySelector('.dbs-storage-error');
+  try {
+    // A window opened with an opener can inherit a copy of sessionStorage.
+    if (window.opener && history.length === 1 && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+      for (const key of Object.keys(sessionStorage)) {
+        if (key.startsWith('kz-meeting:')) sessionStorage.removeItem(key);
+      }
+    }
+    draft = JSON.parse(sessionStorage.getItem(storageKey)) || {};
+  } catch {
+    storageError.hidden = false;
+  }
   const choose = page.querySelector('.dbs-choose');
-  if (!choose) return;
   const stage = choose.closest('.dbs-stage');
-  const reference = page.querySelector('.dbs-reference');
   const picker = page.querySelector('.dbs-picker');
-  if (!picker) return;
   const source = picker.querySelector('.dbs-source-select');
   const results = picker.querySelector('.dbs-results');
   const list = results.querySelector('ol');
@@ -69,6 +145,40 @@
       theme: singleSet ? row.closest('.group').querySelector('h3')?.textContent : undefined,
     })),
   }));
+  // Known sets include compound references. Free text must match a book and
+  // chapter/verse notation, so an arbitrary note cannot become a public URL.
+  const known = new Set([...collections, ...otherCollections].flatMap(c => c.passages.map(p => p.reference)));
+  const books = new Set((
+    'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalm|Psalms|Proverbs|Ecclesiastes|Song of Songs|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|' +
+    'Mojzes|Mojzesova|Geneza|Eksodus|Levitik|Numeri|Devteronomij|Jozue|Sodniki|Ruta|Kralji|Kroniška|Ezra|Nehemija|Estera|Psalmi|Pregovori|Pridigar|Visoka pesem|Izaija|Jeremija|Žalostinke|Ezekiel|Ozej|Amos|Abdija|Jona|Mihej|Nahum|Habakuk|Sofonija|Agej|Zaharija|Malahija|Matej|Marko|Luka|Janez|Apostolska dela|Rimljanom|Korinčanom|Galačanom|Efežanom|Filipljanom|Kološanom|Tesaloničanom|Timotej|Timoteju|Titu|Filemonu|Hebrejcem|Jakob|Juda|Razodetje|' +
+    'Gen|Ex|Lev|Num|Deut|Josh|Judg|Sam|Kgs|Chr|Neh|Est|Ps|Prov|Eccl|Isa|Jer|Lam|Ezek|Dan|Hos|Obad|Mic|Hab|Zeph|Hag|Zech|Mal|Matt|Mt|Mk|Lk|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Tit|Heb|Jas|Pet|Rev|Mz|Joz|Sod|Kr|Krn|Neh|Prg|Prd|Vp|Iz|Žal|Ezk|Oz|Am|Abd|Jon|Mih|Nah|Sof|Ag|Zah|Mr|Apd|Rim|Kor|Ef|Flp|Kol|Tes|Tim|Flm|Heb|Jak|Pt|Jud|Raz'
+  ).toLowerCase().split('|'));
+
+  function validReference(value) {
+    if (typeof value !== 'string') return false;
+    if (known.has(value)) return true;
+    if (!value || value.length > 120) return false;
+    return value.split(/\s*;\s*/).every(part => {
+      const match = part.match(/^(?:[1-5]\.? *)?([\p{L} ]+)\.? *([1-9]\d{0,2})(?: *[:.,–—-] *[1-9]\d{0,2}[ab]?)*$/u);
+      return match && Number(match[2]) <= 150 && books.has(match[1].trim().toLowerCase());
+    });
+  }
+
+  const incoming = params.get('ref');
+  const initial = validReference(incoming) ? incoming : draft.reference;
+  if (validReference(initial)) reference.textContent = initial;
+  clear.hidden = !reference.textContent;
+  suggestion?.querySelector('button').addEventListener('click', event => selectPassage(event.currentTarget.value));
+  if (!singleSet) {
+    cards.querySelectorAll('.group li span').forEach(cell => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'dbs-set-reference';
+      button.textContent = cell.textContent;
+      button.addEventListener('click', () => selectPassage(button.textContent));
+      cell.replaceChildren(button);
+    });
+  }
   let set = '0';
   const queries = {};
 
@@ -137,10 +247,20 @@
     }
   }
 
-  function selectPassage(value) {
+  function selectPassage(value, focus = true) {
+    // A changed or cleared selection supersedes an incoming shared reference on refresh.
+    const url = new URL(location.href);
+    if (url.searchParams.has('ref') || url.hash === '#b1-picker') {
+      url.searchParams.delete('ref');
+      if (url.hash === '#b1-picker') url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
     reference.textContent = value;
+    customInput.value = '';
+    customInput.setCustomValidity('');
+    updateActions();
     clear.hidden = !value;
-    setPickerOpen(false);
+    if (focus) setPickerOpen(false);
     if (value) stage.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
 
@@ -158,17 +278,16 @@
     renderResults();
   });
   clear.addEventListener('click', () => selectPassage(''));
+  customInput.addEventListener('input', () => customInput.setCustomValidity(''));
   custom.addEventListener('submit', event => {
     event.preventDefault();
     customInput.value = customInput.value.trim();
+    if (!validReference(customInput.value)) customInput.setCustomValidity(customInput.placeholder);
     if (customInput.reportValidity()) selectPassage(customInput.value);
   });
   choose.hidden = false;
-})();
 
-(() => {
   const recap = document.querySelector('.dbs-recap');
-  if (!recap) return;
   const entries = recap.querySelector('.dbs-entries');
   const template = recap.querySelector('template');
   const add = recap.querySelector('.dbs-add');
@@ -182,27 +301,49 @@
     return input.labels[0].textContent.trim();
   }
 
+  function rows() {
+    return [...entries.querySelectorAll('fieldset')].map(entry =>
+      [...entry.querySelectorAll('input, textarea')].map(field => field.value));
+  }
+
   function recapText() {
-    const people = [...entries.querySelectorAll('fieldset')].flatMap(entry => {
-      const fields = [...entry.querySelectorAll('input, textarea')];
-      const [name, step, person] = fields.map(field => field.value.trim());
-      if (!step && !person) return [];
-      return [[name, step && label(fields[1]) + ' ' + step,
-        person && label(fields[2]) + ': ' + person].filter(Boolean).join('\n')];
+    const people = rows().flatMap(row => {
+      const [name, step, person] = row.map(value => value.trim().replace(/\s+/g, ' '));
+      if (!name && !step && !person) return [];
+      const startsWithName = name && step.toLowerCase().startsWith(name.toLowerCase()) &&
+        (!step[name.length] || /[\s,:.!—–-]/.test(step[name.length]));
+      let line = step || name;
+      if (name && step && !startsWithName) {
+        const continuation = /^(will|bo)\s/i.test(step);
+        line = name + (continuation ? ' ' : ' — ') + step;
+      }
+      return ['- ' + [line, person && '(' + person + ')'].filter(Boolean).join(' ')];
     });
     const date = meeting.value.trim();
-    const parts = [...people, date && label(meeting) + ': ' + date].filter(Boolean);
-    return parts.length ? [recap.dataset.title, ...parts].join('\n\n') : '';
+    return [reference.textContent, people.join('\n'), date && label(meeting) + ': ' + date]
+      .filter(Boolean).join('\n\n');
   }
 
   function updateActions() {
-    copy.disabled = share.disabled = !recapText();
+    const emptyRecap = !recapText();
+    copy.disabled = share.disabled = emptyRecap;
     copyText.hidden = true;
+    copyText.value = '';
     status.textContent = '';
+    try {
+      if (emptyRecap) sessionStorage.removeItem(storageKey);
+      else sessionStorage.setItem(storageKey, JSON.stringify({
+        reference: reference.textContent, entries: rows(), meeting: meeting.value
+      }));
+      storageError.hidden = true;
+    } catch {
+      storageError.hidden = false;
+    }
   }
 
-  function addEntry(focus = false) {
+  function addEntry(focus = false, values = []) {
     const entry = template.content.firstElementChild.cloneNode(true);
+    entry.querySelectorAll('input, textarea').forEach((field, i) => { field.value = values[i] || ''; });
     entries.append(entry);
     entry.querySelector('.dbs-remove').addEventListener('click', () => {
       const next = entry.nextElementSibling || entry.previousElementSibling;
@@ -242,7 +383,22 @@
     }
   });
 
-  addEntry();
+  const reset = recap.querySelector('.dbs-reset');
+  reset.addEventListener('click', () => {
+    if (!window.confirm(reset.dataset.confirm)) return;
+    entries.replaceChildren();
+    addEntry();
+    meeting.value = '';
+    selectPassage('', false);
+    entries.querySelector('input').focus();
+  });
+  if (Array.isArray(draft.entries) && draft.entries.length) {
+    draft.entries.forEach(values => addEntry(false, values));
+  } else addEntry();
+  meeting.value = draft.meeting || '';
+  recap.open = Boolean(draft.meeting || rows().some(row => row.some(Boolean)));
+  draft = null;
+  updateActions();
   share.hidden = typeof navigator.share !== 'function';
   recap.closest('.dbs-response-tools').hidden = false;
 })();

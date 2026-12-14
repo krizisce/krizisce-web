@@ -47,6 +47,9 @@
         "prompt": "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
         "text": "Praznujte korake vere, ne da bi odgovornost spreminjali v legalizem. Če je korak narejen, se zahvalite in spodbudite poslušnost. Če ni, pomagajte učencu, ki dela učence, prepoznati, kaj se je zgodilo, kaj se je naučil in kakšna podpora ali prilagoditev bi mu lahko pomagala napredovati."
        }
+      ],
+      "returning_prompts": [
+       4
       ]
      },
      {
@@ -150,6 +153,9 @@
         "prompt": "How did it go with the \"I will\" step you shared last time?",
         "text": "Celebrate steps of faith without turning accountability into legalism. If the step was completed, give thanks and encourage obedience. If not, help the Disciple-Maker identify what happened, what was learned, and what support or adjustment could help with moving forward."
        }
+      ],
+      "returning_prompts": [
+       4
       ]
      },
      {

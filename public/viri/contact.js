@@ -5,6 +5,7 @@
   const lang = document.documentElement.lang;
   const formUrl = lang === 'en' ? site.formUrlEn || site.formUrl : site.formUrl;
   const container = document.getElementById('contact-form');
+  const coaching = document.querySelector('[data-coaching]');
   const email = document.getElementById('contact-email');
 
   if (site.email) {
@@ -18,6 +19,8 @@
     for (const option of ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight']) {
       url.searchParams.set(option, '1');
     }
+    // Set the default at first mount. Reopening the iframe must preserve edits.
+    if (coaching) url.searchParams.set('interes', 'Coaching');
     url.searchParams.set('jezik', lang);
     url.searchParams.set('source_page', window.location.pathname);
 
@@ -45,6 +48,11 @@
       panel.hidden = !opening;
       toggle.setAttribute('aria-expanded', String(opening));
       if (opening) mountForm();
+    });
+    coaching?.addEventListener('click', event => {
+      event.preventDefault();
+      if (panel.hidden) toggle.click();
+      panel.scrollIntoView({block:'start'});
     });
     toggle.hidden = false;
     return;

@@ -9,7 +9,7 @@ import sys, json, re, html, pathlib
 from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
-from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, library_section, tool_cards
+from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, guide_link, library_section, tool_cards
 from tool_qr import svg as qr_svg
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,7 +54,8 @@ MYFRIENDS_TRAINING = {
 
 def rich(t):  # **bold** and links to resource paths or local anchors; everything else escaped
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/(?:en/)?pdf/[a-z0-9-]+\.pdf|/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', bold)
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/(?:en/)?pdf/[a-z0-9-]+\.pdf|/viri/[a-z0-9/-]+(?:\?mode=(?:guide|facilitate))?(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)",
+                  lambda m: f'<a href="{guide_link(m[2])}">{m[1]}</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -460,7 +461,7 @@ def b_callout(b, k, lang):
                     + "".join(f'<p data-key="{k}.{i}">{rich(p)}</p>'
                               for i, p in enumerate(paragraphs[after:], after + 1)))
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
-        button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
+        button = (f'<a class="btn" href="{esc(guide_link(link["href"]))}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
         label = b.get("label")
         if b.get("first_step"):
@@ -608,7 +609,7 @@ def b_prayer_wheel(b, k):
 
 
 def overview_links(links):
-    return "".join(f'<a href="{esc(link["href"])}">{esc(link["title"])}</a>' for link in links)
+    return "".join(f'<a href="{esc(guide_link(link["href"]))}">{esc(link["title"])}</a>' for link in links)
 
 
 def overview_nav(groups, label):
@@ -746,7 +747,7 @@ def b_challenges(b, k, lang):
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
                     f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
-                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step)}</div>'
+                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step, guide=True)}</div>'
                     '</div></details>')
             else:
                 resources = "".join(
@@ -785,7 +786,7 @@ def handbook_resources(resources, lang):
         else:
             tools.append({f"card_title_{lang}": resource["title"], f"url_{lang}": resource["href"],
                           f"card_{lang}": resource["description"]})
-    return f'<div class="handbook-resources">{tool_cards(tools, lang)}</div>'
+    return f'<div class="handbook-resources">{tool_cards(tools, lang, guide=True)}</div>'
 
 
 def handbook_content(entries, key):
@@ -1034,7 +1035,7 @@ def related_section(tool_id, lang, divider=False):
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
 {section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
-      {tool_cards(tools, lang)}
+      {tool_cards(tools, lang, guide=True)}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
@@ -1156,7 +1157,7 @@ def build(tool, lang):
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),
                                guide_divider=meeting_guide_divider,
-                               stage_icons=tool.get("stage_icons"),
+                               stage_icons=tool.get("stage_icons"), coaching=tool["id"] in ("mentorski-coaching", "kolegialni-coaching"),
                                extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     elif pathway_hero:
@@ -1203,9 +1204,12 @@ def build(tool, lang):
 """
     if attribution := c.get("attribution"):
         hero_content += f'      <p class="attr">{esc(attribution)}</p>\n'
+    title = f'<h1 data-key="title">{c["title_html"]}</h1>'
     if has_meeting_modes:
+        title = (f'<div class="dbs-heading">{title}<button class="btn dbs-share-guide" type="button" '
+                 f'aria-haspopup="dialog" aria-label="{esc(u["share"])}" hidden>{ICON_SHARE}</button></div>')
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
-        hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'
+        hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting, mentor=tool["id"] == "mentorski-coaching")}\n{hero_content}'
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
@@ -1277,7 +1281,7 @@ def build(tool, lang):
         <span aria-hidden="true">/</span>
         <a href="{u['index']}#{library_section(tool['id'])}"><span>{esc(c['category'])}</span></a>
       </p>
-      <h1 data-key="title">{c['title_html']}</h1>
+      {title}
 {hero_content}{hero_lead}{verse}{hero_end}    </div>
   </section>
 
