@@ -38,11 +38,22 @@
     };
 
     toggleMovements.addEventListener('click', () => {
-      const open = !allOpen();
+      const firstClosed = disclosures.find(disclosure => !disclosure.open);
+      const open = Boolean(firstClosed);
       disclosures.forEach(disclosure => { disclosure.open = open; });
       updateLabel();
+      if (firstClosed) {
+        const section = firstClosed.closest('.movement, .pathway-intro');
+        firstClosed.querySelector('summary').focus({ preventScroll: true });
+        section.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } else {
+        toggleMovements.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+      }
     });
-    disclosures.forEach(disclosure => disclosure.addEventListener('toggle', updateLabel));
+    // A native toggle event can arrive after the next paint. Keep the label
+    // in sync for summary clicks, heading buttons and fragment navigation.
+    const changes = new MutationObserver(updateLabel);
+    disclosures.forEach(disclosure => changes.observe(disclosure, { attributeFilter: ['open'] }));
     updateLabel();
     toggleMovements.closest('.tool-controls').hidden = false;
   }

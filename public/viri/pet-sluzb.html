@@ -243,8 +243,8 @@ footer a{text-underline-offset:3px}
 .voice-arrows .voice:nth-child(3){--voice-accent:var(--mid)}
 .voice-arrows .voice:nth-child(4){--voice-accent:var(--orange)}
 .voice-arrows .voice:nth-child(5){--voice-accent:var(--ochre)}
-.voice-arrows .voice>h3,.voice-arrows .voice>.kz-s{color:var(--voice-accent,var(--navy))}
-.voice-arrows .voice>.kz-s{grid-row:span 2;width:11px;margin-top:.7em;transform:rotate(90deg)}
+.voice-arrows .voice>h3{color:var(--text)}
+.voice-arrows .voice>.kz-s{grid-row:span 2;color:var(--voice-accent,var(--navy));transform:rotate(90deg)}
 .process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
@@ -312,7 +312,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov</a>
+        <a class="btn related-more" href="/viri/#tool-library" aria-label="Poglej več virov"><span>Poglej več<span class="library-suffix"> virov</span></span></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

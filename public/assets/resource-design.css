@@ -63,9 +63,6 @@ body {overflow-wrap:anywhere}
 .finder-intro {margin-bottom:var(--block)}
 .resource-home .start-help h2 {font-family:var(--display);font-weight:700}
 .finder-panel h2,.dbs-intro h2,.tool-share h2 {font-size:var(--small)}
-.practice-options summary:hover {background:transparent}
-.practice-options summary:hover .practice-toggle {background:var(--tint)}
-.practice-options details[open] summary:hover .practice-toggle {background:var(--blue)}
 @media(max-width:370px) {
   .training-page .top img {width:clamp(74px,26vw,96px);height:auto}
   .training-actions .btn {padding-inline:8px}
@@ -79,6 +76,18 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
 .dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
 .finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
+@media (hover:hover) {
+  summary:hover .pm,.practice-options summary:hover .practice-toggle {background:var(--tint)}
+  details[open]>summary:hover .pm,.practice-options details[open]>summary:hover .practice-toggle {background:var(--blue)}
+  .movement:has(.movement-trigger:hover) summary .pm {background:var(--tint)}
+  .movement:has(.movement-trigger:hover) details[open] summary .pm {background:var(--blue)}
+}
+.related-actions .btn {min-height:44px;max-width:100%;text-align:center;justify-content:center;line-height:1.25}
+@media (max-width:600px) {
+  .related-more .library-suffix {display:none}
+  .related-actions {gap:8px}
+  .related-actions .btn {font-size:.875rem;padding:10px 12px}
+}
 .overview-nav a:hover,.related-more:hover,.btn.ghost:hover {
   background:var(--tint);color:var(--text)
 }
@@ -89,9 +98,14 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
 .arrow-list>li>.kz-s,.sample-questions .kz-s {inset-block-start:.5lh;translate:0 -50%}
 .arrow-list>li+li,.dbs-conversation li+li {margin-top:var(--line-gap)}
 .pathway-steps {gap:var(--line-gap)}
-.finder-topics a:has(>.kz-s),.practice-options summary {
-  display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:start
+.finder-topics a:has(>.kz-s),.pathway-steps li,.practice-options summary {
+  display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;align-content:center;align-items:start
 }
+.practice-options summary {grid-template-columns:12px minmax(0,1fr) auto}
+:is(.arrow-list>li,.voice-arrows .voice,.finder-topics,.practice-options,.pathway-steps,.sample-questions,
+    .cycle-disclosure summary,.scripture-cards .group,.single-set) .kz-s {width:11px;height:11px}
+.tool-title,.single-set h3,.scripture-set-passages .group h4,.finder-choices a {column-gap:12px}
+.tool-title .kz-s {width:12px;height:12px}
 :is(.pathway-steps,.tool-title,.finder-topics,.practice-options,.finder-choices,.cycle-disclosure summary) .kz-s {
   align-self:start;margin-top:.5lh;translate:0 -50%
 }
@@ -192,21 +206,18 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 .finder-panel,.practice-box,.testimonial-grid .quote,.church-quote {padding:var(--pad)}
 .practice-box,.practice-options details {background:var(--raised)}
 .tool-title,.practice-options summary {font-size:var(--card-title)}
-.practice-options summary {grid-template-columns:auto minmax(0,1fr) auto}
 .practice-options .practice-toggle {align-self:center}
 .practice-toggle {border-color:currentColor;transition:transform .25s,background .25s}
 .practice-options details[open] .practice-toggle {transform:rotate(45deg)}
 .practice-options details[open] .practice-toggle::before {content:"+"}
-.practice-bulk .wrap {display:flex;justify-content:flex-end}
+.practice-bulk {padding-block:var(--block);background:var(--page)}
+.practice-bulk .wrap {display:grid;justify-items:end}
+.practice-bulk .kz-break {width:100%;min-height:37px;margin-block-end:var(--section)}
 .practice-bulk button {
   min-height:44px;padding:8px 16px;border:1px solid currentColor;border-radius:999px;
   color:var(--text);background:var(--page);cursor:pointer;font:600 var(--compact)/1.2 var(--sans)
 }
 .practice-bulk button:hover {background:var(--tint)}
-.practice-bulk {padding-block:var(--block);background:var(--alternate)}
-.handbook-band.paper+.practice-bulk {background:var(--page)}
-.practice-bulk+.next-section,[data-family=reference] .practice-bulk~.tool-related:has(.kz-break) {padding-block-start:var(--block)}
-.handbook-band.paper+.practice-bulk+.next-section {padding-block-start:0}
 /* Keyboard focus follows the same contour as the pointer in the diagram. */
 .myfriends-art a:focus-visible {outline:none}
 .myfriends-art a:focus-visible path {stroke:var(--night);stroke-width:3px}
@@ -223,9 +234,6 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 }
 .dbs-note-body li {padding-block:0}
 .dbs-note-guide {border:0}
-.challenge>summary:hover,.practice>summary:hover {background:transparent;color:inherit}
-summary:hover .pm {background:var(--tint)}
-details[open]>summary:hover .pm {background:var(--blue)}
 .dbs-prompts>li {font:var(--reading)}
 .dbs-prompts>li>p,.dbs-passage-prompt {font:var(--question)}
 .dbs-record {font-size:var(--body-size);background:var(--navy);color:var(--ivory)}
@@ -278,7 +286,6 @@ details[open]>summary:hover .pm {background:var(--blue)}
 .scripture-category .handbook-copy>h2 {font-size:var(--medium)}
 .scripture-set summary h3 {font:700 var(--small)/1.25 var(--display)}
 .scripture-cards .group :is(h3,h4) {font:700 var(--card-title)/1.3 var(--display)}
-.scripture-cards .group :is(h3,h4) .kz-s,.sample-questions .kz-s,.cycle-disclosure summary .kz-s {width:11px}
 .scripture-hint {padding-bottom:var(--block)}
 .single-set>.group {background:transparent}
 .scripture-set-description {font:var(--reading)}

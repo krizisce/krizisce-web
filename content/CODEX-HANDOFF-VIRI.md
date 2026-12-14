@@ -18,11 +18,6 @@ Use the creation guide for starters, source formats, rebuilds, validation and re
 6. **English:** only when the English PDF is supplied. Do not machine-translate the Slovene page to make an EN page; take it from the English PDF so wording matches the original.
 7. No stories/photos/people's names (privacy; see README).
 
-## Editorial exceptions awaiting review
-
-- Four Slovene Challenges cards retain their existing POUK wording. Use the catalogue for new cards. Resolve the legacy wording with the editor before consolidating these four.
-- Preserve the existing MyFriends Details text until the revised bilingual wording is confirmed.
-
 ## Questions to flag for Jordan
 
 - A source PDF that is missing, unreadable, or has text that conflicts with the `title_sl`/movement in `tools.json`.

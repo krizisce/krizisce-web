@@ -314,9 +314,9 @@ footer a{text-underline-offset:3px}
 .dbs-toggle::-webkit-details-marker{display:none}
 .dbs-toggle .pm{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;color:var(--mid);transition:transform .35s,background .25s}
 .dbs-toggle .pm svg{width:11px;height:11px}
-.dbs-toggle:hover .pm{color:var(--blue)}
+@media(hover:hover){.dbs-toggle:hover .pm{color:var(--blue)}}
 details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
-details[open]>.dbs-toggle:hover .pm,.dbs-toggle[aria-expanded=true]:hover .pm{background:var(--blue)}
+@media(hover:hover){details[open]>.dbs-toggle:hover .pm,.dbs-toggle[aria-expanded=true]:hover .pm{background:var(--blue)}}
 .dbs-note-body ul,.dbs-note-body ol{margin:8px 0;padding-inline-start:20px}
 .dbs-note-body li{font:inherit}
 .dbs-note-body>ul>li{padding-block:0}
@@ -480,7 +480,7 @@ details[open]>.dbs-toggle:hover .pm,.dbs-toggle[aria-expanded=true]:hover .pm{ba
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov</a>
+        <a class="btn related-more" href="/viri/#tool-library" aria-label="Poglej več virov"><span>Poglej več<span class="library-suffix"> virov</span></span></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

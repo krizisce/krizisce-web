@@ -246,8 +246,8 @@ footer a{text-underline-offset:3px}
 .hymnal-index .pm{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;color:var(--mid)}
 .hymnal-index .pm svg{width:11px;height:11px}
 .hymnal-browse[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory)}
-.hymnal-browse:hover .pm{color:var(--orange)}
-.hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}
+@media(hover:hover){.hymnal-browse:hover .pm{color:var(--orange)}}
+@media(hover:hover){.hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}}
 .hymnal-search-field{display:flex;gap:8px}
 .hymnal-search input{flex:1;min-width:0;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:500 16px/1.3 var(--sans)}
 .hymnal-search input::-webkit-search-cancel-button{appearance:none}
@@ -1698,7 +1698,7 @@ He is for you, He is for you
 <strong>Amen, amen, amen</strong>
 <strong>Amen, amen, amen</strong></p><p class="hymnal-credit" lang="sl" data-key="b1.31-credit">Izvajalec: Elevation Worship</p></div></article></div></div></section>
 </div></div>
-<script src="/viri/hymnal.js?v=c56573ed6563" defer></script>
+<script src="/viri/hymnal.js?v=7e096b008858" defer></script>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -1707,7 +1707,7 @@ He is for you, He is for you
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov</a>
+        <a class="btn related-more" href="/viri/#tool-library" aria-label="Poglej več virov"><span>Poglej več<span class="library-suffix"> virov</span></span></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

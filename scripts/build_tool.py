@@ -20,7 +20,7 @@ RELATED_TOOLS = json.loads((ROOT / "content/related-tools.json").read_text(encod
 esc = html.escape
 
 UI = {
- "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
+ "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov", more_short="Poglej več",
             process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
             download="Prenesi PDF", print="Natisni to stran", priv="Zasebnost",
@@ -28,7 +28,7 @@ UI = {
             copy_fallback="Povezava je označena. Kopiraj jo ročno.",
             page_link="Povezava do strani", scan="Skeniraj kodo QR z drugo napravo.", close="Zapri",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
- "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
+ "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources", more_short="View more",
             process="The Process",
             related="Next steps", connect="Connect with us", contact_form="Contact form",
             download="Download PDF", print="Print this page", priv="Privacy",
@@ -733,9 +733,6 @@ def challenge_resource(resource, lang, descriptions):
     slug, _, anchor = resource.partition("#")
     tool = TOOLS_BY_SLUG[slug]
     if not anchor:
-        # Preserve the reviewed Slovene POUK exception pending a copy decision.
-        if resource == "pouk" and lang == "sl" and resource in descriptions:
-            return {**tool, f"card_{lang}": descriptions[resource]}
         return tool
 
     # Section cards default to the localized copy from their destination.
@@ -994,6 +991,24 @@ def scripture_directory(categories, label, lang):
             f'data-empty="{esc(no_results)}"></p></div></div><p class="scripture-hint">{hint}</p></div>')
 
 
+def handbook_paper(block, index):
+    return block.get("banded", False) and index % 2 == int(block.get("paper_first", False))
+
+
+def ends_on_paper(blocks, practices=False):
+    """The final full-width surface, independent of inset panels and scripts."""
+    if not blocks:
+        return False
+    last = blocks[-1]
+    if last["type"] == "handbook":
+        # Categories finish on the page surface, as does the practice toolbar.
+        count = len(last["sections"])
+        if last.get("categories") or (count > 1 and (practices or last.get("expandable"))):
+            return False
+        return handbook_paper(last, count)
+    return bool(last.get("paper"))
+
+
 def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
     categories = b.get("categories")
     groups = b["sections"]
@@ -1051,7 +1066,7 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
             parts.append(contextual_action(label, "#tool-contact", partnership=True))
         if b.get("banded"):
             classes += " handbook-band"
-            if group_index % 2 == int(b.get("paper_first", False)):
+            if handbook_paper(b, group_index):
                 classes += " paper"
         resources = group.get("resources", [])
         cards = handbook_resources(resources, lang) if resources else ""
@@ -1074,7 +1089,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
         from build_viri import SL, EN
         labels = SL if lang == "sl" else EN
         targets = " ".join(esc(group["id"]) + "-section" for group in groups)
-        bulk = (f'<div class="practice-bulk" hidden><div class="wrap">'
+        divider = '' if handbook_paper(b, len(groups)) else '<div class="kz-break" aria-hidden="true"></div>'
+        bulk = (f'<div class="practice-bulk" hidden><div class="wrap">{divider}'
                 f'<button type="button" aria-controls="{targets}" '
                 f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
                 f'{esc(labels["expand_all"])}</button></div>'
@@ -1128,7 +1144,7 @@ def b_hymnal(b, k, tool, lang):
                          f'{esc(b["recording_label"])}</a></p>')
         translations = (hymnal_translation(pair["sl"], "sl", f"{key}-sl", recording)
                         + hymnal_translation(pair["en"], "en", f"{key}-en", credit))
-        classes = "hymnal-song paper" if i % 2 == 0 else "hymnal-song"
+        classes = "hymnal-song paper" if (len(pairs) - i) % 2 else "hymnal-song"
         sections.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}-sl {anchor}-en">'
                         f'<div class="wrap" id="{anchor}"><div class="hymnal-lyrics">{translations}</div></div></section>')
     search_label = esc(b["search_label"])
@@ -1173,6 +1189,8 @@ def related_section(tool_id, lang, divider=False):
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
     u = UI[lang]
+    suffix = u["more"].removeprefix(u["more_short"])
+    library_label = f'<span>{esc(u["more_short"])}<span class="library-suffix">{esc(suffix)}</span></span>'
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -1181,7 +1199,7 @@ def related_section(tool_id, lang, divider=False):
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
-        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])}</a>
+        <a class="btn related-more" href="{u['index']}#tool-library" aria-label="{esc(u['more'])}">{library_label}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
@@ -1193,8 +1211,6 @@ def related_section(tool_id, lang, divider=False):
 def build(tool, lang):
     c, u = tool[lang], UI[lang]
     page_url = f"https://krizisce.com{url(tool, lang)}"
-    training_divider = tool.get("myfriends_training_divider", False)
-    training = myfriends_training_section(lang, training_divider) if tool.get("myfriends_training") else ""
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
     en_url = url(tool, "en") if "en" in tool else "/viri/en/"
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
@@ -1295,6 +1311,7 @@ def build(tool, lang):
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
     hero_class, hero_start, hero_end = "", "", ""
+    final_paper = ends_on_paper(c["blocks"], practices)
     meeting_guide_divider = False
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
@@ -1307,8 +1324,11 @@ def build(tool, lang):
                 css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}
+        # The process is on paper. An empty guide wrapper leaves it visible.
+        final_paper = ends_on_paper(guide_blocks) if guide_blocks else not meeting.get("group_tips")
         if meeting.get("passages") or scripture_set:
-            meeting_guide_divider = not guide_blocks[-1].get("paper") if guide_blocks else bool(meeting.get("group_tips"))
+            meeting_guide_divider = not final_paper
+            final_paper = False  # The Scripture library is on the page surface.
         other_sets = other_dbs_sets(curated_ids, lang) if curated_ids else ()
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
         body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
@@ -1375,14 +1395,12 @@ def build(tool, lang):
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
-    last_block = c["blocks"][-1] if c["blocks"] else {}
-    ends_on_paper = (last_block.get("type") == "handbook" and last_block.get("banded")
-                     and not last_block.get("categories") and not training
-                     and len(last_block["sections"]) % 2 == int(last_block.get("paper_first", False)))
-    related_divider = tool.get("related_divider") or ends_on_paper or (
-        last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not training)
-    has_divider = (meeting_guide_divider or related_divider or training_divider
-                   or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))
+    training = ""
+    if tool.get("myfriends_training"):
+        training = myfriends_training_section(lang, divider=not final_paper)
+        final_paper = False
+    related = related_section(tool["id"], lang, divider=final_paper)
+    has_divider = any('class="kz-break' in part for part in (body, training, related))
     has_group_map = "group_map" in block_types
     brand_script = '<script src="/assets/brand.js" defer></script>\n' if has_divider or has_group_map else ""
     divider_scripts = """
@@ -1459,7 +1477,7 @@ def build(tool, lang):
 
   {body}
 
-  {training}{related_section(tool["id"], lang, related_divider)}
+  {training}{related}
 </main>
 
 <footer>

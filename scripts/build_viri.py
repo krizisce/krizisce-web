@@ -439,8 +439,6 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .tool-sections .pm{width:40px;height:40px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px currentColor;border-radius:50%;transition:transform .35s,background .25s}
 .tool-sections .pm svg{width:13px;height:13px}
 .tool-sections details[open] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
-.tool-sections summary:hover .pm{color:var(--orange)}
-.tool-sections details[open] summary:hover .pm{background:var(--blue);color:var(--ivory)}
 .pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
 .pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
 .start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
@@ -477,21 +475,18 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .movement-trigger:enabled{cursor:pointer}
 #leaders .movement-title{color:var(--navy)}
 #leaders .movement-heading{padding-right:0}
-#leaders .movement-trigger:enabled:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .movement-arrow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .movement-arrow path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 /* A centered 9px stroke behind the fill leaves a 3px outer band beyond the 3px ivory line. */
 .arrow-fill{fill:var(--arrow-color);stroke:var(--arrow-color);stroke-width:9;paint-order:stroke fill;transition:fill .2s,stroke .2s}
 .arrow-edge{fill:none;stroke:var(--ivory);stroke-width:3}
 .movement-label{position:relative}
-.movement-title{--arrow-color:var(--movement-color);--hover-mix:var(--ivory)}
-.movement-trigger:enabled:is(:hover,:focus-visible){--arrow-color:color-mix(in srgb,var(--movement-color) 86%,var(--hover-mix))}
+.movement-title{--arrow-color:var(--movement-color)}
 #abide{--movement-color:var(--navy)}
 #sow{--movement-color:var(--blue)}
 #root{--movement-color:var(--mid)}
 #grow{--movement-color:var(--grow)}
 #harvest{--movement-color:var(--ochre)}
-:is(#grow,#harvest) .movement-title{--hover-mix:var(--navy)}
 .movement-desc{max-width:65ch;margin-top:12px;color:var(--ink-soft);line-height:1.5}
 .movement-tools{padding-bottom:24px}
 .tool-controls:not([hidden]){display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}

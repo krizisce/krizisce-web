@@ -68,10 +68,11 @@
     ]
    },
    {
-    "type": "callout",
-    "action": true,
-    "label": "Ubesedite svojo vizijo",
-    "text": "V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«"
+    "type": "text",
+    "heading_html": "Ubesedite svojo vizijo",
+    "paragraphs": [
+     "V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«"
+    ]
    },
    {
     "type": "callout",
@@ -143,10 +144,11 @@
     ]
    },
    {
-    "type": "callout",
-    "action": true,
-    "label": "Put Your Vision into Words",
-    "text": "Write one or two sentences describing what you long to see God do. You could begin: \"I am trusting God to see...\""
+    "type": "text",
+    "heading_html": "Put Your Vision into Words",
+    "paragraphs": [
+     "Write one or two sentences describing what you long to see God do. You could begin: \"I am trusting God to see...\""
+    ]
    },
    {
     "type": "callout",
