@@ -130,7 +130,7 @@ Keep ground rules at the bottom with a quiet link where applicable. Link existin
 
 Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. On MyFriends pages place the shared bulk control between the last practice and This week.
 
-Each local practice on the MyFriends diagram has its own link that opens the matching section. Show the arrows between local practices. Each other movement is one continuous ring link, with no gaps or dividing arrows between its practices. Use one keyboard stop and one continuous hover and focus outline following the visible band. Use its page title as the accessible name and land at the top of that page. Keep training invitations separate from Next Steps.
+Each local practice on the MyFriends diagram has its own link that opens the matching section. Preserve the original arrows between practices on all three rings. Each other movement has one continuous clickable area that spans the arrows and the spaces between practices. Use one keyboard stop and one continuous hover and focus outline following the visible band. Use its page title as the accessible name and land at the top of that page. Keep training invitations separate from Next Steps.
 
 **MyFriends sequence.** Match each practice card to its section by stable ID. Use the same practice number in both places and in both languages. Keep numbers out of the anchor IDs. Preserve the sequence across pages.
 

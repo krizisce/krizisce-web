@@ -97,6 +97,9 @@ class Rollout(unittest.TestCase):
                 self.assertEqual(len(set(remote)), 2)
                 self.assertTrue(all("#" not in x for x in remote))
                 regions = re.findall(r'<a href="[^"]+"[^>]*>(.*?)</a>', art)
+                # Only link regions sit above the artwork. Never paint over its arrows.
+                self.assertEqual(art.count("<image "), 1)
+                self.assertEqual(art.count("<path "), len(regions))
                 self.assertEqual(len(regions), local_count + 2)
                 self.assertTrue(all(region.count("<path ") == 1 for region in regions))
                 self.assertLess(page.rindex('class="pathway-role practice"'), page.index('class="practice-bulk"'))

@@ -222,7 +222,7 @@ def b_myfriends_overview(b, k, lang, numbers, current):
     # Each ring is clipped differently where the movements intersect. Use this
     # illustration's visible contours, excluding lettering after the first Z.
     paths = {path.get("id"): path.get("d").split("Z", 1)[0] + "Z" for path in svg if path.get("id")}
-    cards, overlays, links = [], [], []
+    cards, links = [], []
     for i, item in enumerate(b["items"], 1):
         anchor, label = esc(item["id"]), esc(practice_card_title(item, numbers))
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
@@ -235,15 +235,14 @@ def b_myfriends_overview(b, k, lang, numbers, current):
                 links.append(f'<a href="#{anchor}" tabindex="0" aria-label="{esc(item["h"])}">'
                              f'<path d="{esc(paths[item["id"]])}"/></a>')
         else:
-            overlay, region = movement_region(current, source["id"])
-            overlays.append(overlay)
+            region = movement_region(current, source["id"])
             links.append(f'<a href="{esc(url(source, lang))}" tabindex="0" '
                          f'aria-label="{esc(source[lang]["title_plain"])}">{region}</a>')
     cards_html = f'<ul class="tool-cards" role="list">{"".join(cards)}</ul>'
     art = (f'<nav class="myfriends-art" aria-label="{esc(b["nav_label"])}">'
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
            f'<image href="{esc(b["artwork"])}" width="100%" height="100%" aria-hidden="true"/>'
-           f'{"".join(overlays)}{"".join(links)}</svg></nav>')
+           f'{"".join(links)}</svg></nav>')
     classes = "myfriends-overview" if numbers else "myfriends-overview unnumbered"
     return section(b, f'{head(b, k)}{cards_html}{art}', classes)
 
