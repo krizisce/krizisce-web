@@ -149,7 +149,7 @@ KZ.flow = function(o){
 KZ.flow2 = function(o){
   o=o||{};
   var stops=[].slice.call(document.querySelectorAll('[data-flow]')); if(!stops.length) return;
-  var colors=o.colors||['#104167','#D06911','#235D80','#E9A009'];
+  var colors=o.colors||['#1F4064','#C36F2D','#335C7D','#DEA33A'];
   var svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','kz-flow'); svg.setAttribute('aria-hidden','true');
   document.body.style.position='relative'; document.body.appendChild(svg);
   var segs=[], hand=[], ends=[], grad=[], X=0, S=18, disp=-1, raf=0, runner=null, launched=false, hidden=true;
@@ -175,7 +175,7 @@ KZ.flow2 = function(o){
       if(!n||n.brk) ends.push({y:y1,brk:!!n});
       var base=document.createElementNS(NS,'line'), seg=document.createElementNS(NS,'line');
       [base,seg].forEach(function(l){ l.setAttribute('x1',X); l.setAttribute('x2',X); l.setAttribute('y1',s.a); l.setAttribute('y2',y1); });
-      base.setAttribute('class','seg-base'); base.setAttribute('stroke',o.base||'rgba(35,93,128,.22)');
+      base.setAttribute('class','seg-base'); base.setAttribute('stroke',o.base||'rgba(51,92,125,.22)');
       seg.setAttribute('class','seg'); seg.setAttribute('stroke','url(#'+gid+')');
       svg.appendChild(base); svg.appendChild(seg);
       var L=Math.max(1,y1-s.a); seg.style.strokeDasharray=L+' '+L; seg.style.strokeDashoffset=L; segs.push({el:seg,y0:s.a,y1:y1,L:L});

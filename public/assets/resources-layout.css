@@ -1,14 +1,14 @@
 :root {
-  --ivory: #F9F3E7;
+  --ivory: #F8F3E8;
   --paper: #F1E7D3;
-  --navy: #062541;
-  --blue: #104167;
-  --mid: #235D80;
-  --orange: #D06911;
-  --ochre: #E9A009;
+  --navy: #0F243F;
+  --blue: #1F4064;
+  --mid: #335C7D;
+  --orange: #C36F2D;
+  --ochre: #DEA33A;
   --ink: var(--navy);
   --ink-soft: #3D4B5E;
-  --rule: rgba(6,37,65,.15);
+  --rule: rgba(15,36,63,.15);
   --gut: max(24px, env(safe-area-inset-left, 0px));
   --gutr: max(24px, env(safe-area-inset-right, 0px));
   --hdr: 100px;
@@ -54,7 +54,7 @@ body::before {
   transition: box-shadow .3s;
 }
 
-.top.scrolled { box-shadow: 0 1px 0 var(--rule), 0 12px 30px -24px rgba(6,37,65,.4); }
+.top.scrolled { box-shadow: 0 1px 0 var(--rule), 0 12px 30px -24px rgba(15,36,63,.4); }
 
 .top .wrap {
   display: flex;

@@ -16,7 +16,7 @@
       v: ['Something new could start here', "There's no group here yet. Maybe it starts with you – a few friends and our support.", 'Start a group'],
     },
   };
-  const colors = {e: '#062541', f: '#E9A009', v: '#8FB3D1'};
+  const colors = {e: '#0F243F', f: '#DEA33A', v: '#8FB3D1'};
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'sl';
 
   function resourceContact(link) {

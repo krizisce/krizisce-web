@@ -7,7 +7,7 @@
 <meta name="description" content="Srečujemo se za kuhinjsko mizo, na sprehodih in ob kavi. Skupaj odkrivamo, kako Jezusove besede in njegov način življenja spreminjajo naše odnose in kraje, v katerih živimo.">
 <link rel="canonical" href="https://krizisce.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F9F3E7">
+<meta name="theme-color" content="#F8F3E8">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://krizisce.com/">
 <meta property="og:site_name" content="Križišče">
@@ -22,8 +22,8 @@
 <style>
 /* Layout: D's editorial grid on ivory; F's people and questions; one signature scroll sequence that zooms from a table of three to the map of Slovenia (E's navy drama). */
 :root{
-  --ivory:#F9F3E7; --paper:#F1E7D3; --navy:#062541; --blue:#104167; --mid:#235D80; --orange:#D06911; --ochre:#E9A009; --sky:#8FB3D1;
-  --ink:#062541; --ink-soft:#3D4B5E; --rule:rgba(6,37,65,.15); --rule-d:rgba(249,243,231,.16);
+  --ivory:#F8F3E8; --paper:#F1E7D3; --navy:#0F243F; --blue:#1F4064; --mid:#335C7D; --orange:#C36F2D; --ochre:#DEA33A; --sky:#8FB3D1;
+  --ink:#0F243F; --ink-soft:#3D4B5E; --rule:rgba(15,36,63,.15); --rule-d:rgba(248,243,232,.16);
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
   --sans:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -47,26 +47,26 @@ h1 em,h2 em,h3 em,blockquote em{font-family:var(--serif);font-style:italic;font-
 .btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .btn.ghost:hover{background:var(--navy);color:var(--ivory)}
 .btn.light{background:var(--ivory);color:var(--navy)}.btn.light:hover{background:var(--ochre)}
-.ph-tag{position:absolute;top:12px;left:12px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:rgba(249,243,231,.88);color:var(--navy);padding:6px 8px;border-radius:999px}
+.ph-tag{position:absolute;top:12px;left:12px;font:600 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:rgba(248,243,232,.88);color:var(--navy);padding:6px 8px;border-radius:999px}
 
 /* photo placeholders: art direction for real photography */
 .photo{position:relative;border-radius:var(--r);overflow:hidden;isolation:isolate;margin:0;max-width:100%}
-.photo::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at var(--lx,30%) var(--ly,30%),rgba(255,240,210,.75),transparent 70%),radial-gradient(55% 50% at 80% 90%,var(--deep,rgba(6,37,65,.55)),transparent 70%),linear-gradient(160deg,var(--a,#e8c58a),var(--b,#9a6a43))}
+.photo::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at var(--lx,30%) var(--ly,30%),rgba(255,240,210,.75),transparent 70%),radial-gradient(55% 50% at 80% 90%,var(--deep,rgba(15,36,63,.55)),transparent 70%),linear-gradient(160deg,var(--a,#e8c58a),var(--b,#9a6a43))}
 .photo::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;font:500 12.5px/1.35 var(--sans);color:var(--ivory);text-shadow:0 1px 8px rgba(6,37,65,.4)}
+.photo figcaption{position:absolute;left:14px;bottom:14px;right:14px;font:500 12.5px/1.35 var(--sans);color:var(--ivory);text-shadow:0 1px 8px rgba(15,36,63,.4)}
 .photo .who{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:6%;padding:0 12%;z-index:-1;opacity:.5}
-.photo .who i{display:block;width:30%;aspect-ratio:.75;border-radius:50% 50% 12px 12px / 38% 38% 12px 12px;background:rgba(6,37,65,.45)}
+.photo .who i{display:block;width:30%;aspect-ratio:.75;border-radius:50% 50% 12px 12px / 38% 38% 12px 12px;background:rgba(15,36,63,.45)}
 .photo .who i::before{content:"";display:block;width:48%;aspect-ratio:1;border-radius:50%;margin:-40% auto 0;background:inherit}
-.t-warm{--a:#EBC88C;--b:#B9773F;--deep:rgba(6,37,65,.45)}
-.t-dusk{--a:#9DB3C6;--b:#235D80;--deep:rgba(6,37,65,.6);--lx:70%;--ly:20%}
-.t-ember{--a:#E2A26A;--b:#7B4426;--deep:rgba(6,37,65,.5);--lx:60%;--ly:40%}
-.t-day{--a:#E9DEC6;--b:#9AAA9C;--deep:rgba(16,65,103,.45);--lx:20%;--ly:15%}
-.t-night{--a:#3F5F80;--b:#062541;--deep:rgba(208,105,17,.35);--lx:40%;--ly:30%}
+.t-warm{--a:#EBC88C;--b:#B9773F;--deep:rgba(15,36,63,.45)}
+.t-dusk{--a:#9DB3C6;--b:#335C7D;--deep:rgba(15,36,63,.6);--lx:70%;--ly:20%}
+.t-ember{--a:#E2A26A;--b:#7B4426;--deep:rgba(15,36,63,.5);--lx:60%;--ly:40%}
+.t-day{--a:#E9DEC6;--b:#9AAA9C;--deep:rgba(31,64,100,.45);--lx:20%;--ly:15%}
+.t-night{--a:#3F5F80;--b:#0F243F;--deep:rgba(195,111,45,.35);--lx:40%;--ly:30%}
 
 /* header (appears on scroll) */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--ivory)}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--ivory);transition:box-shadow .3s}
-.top.scrolled{box-shadow:0 1px 0 var(--rule),0 12px 30px -24px rgba(6,37,65,.4)}
+.top.scrolled{box-shadow:0 1px 0 var(--rule),0 12px 30px -24px rgba(15,36,63,.4)}
 .top{position:sticky}.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--hdr)}
 .top img{height:46px;width:auto;display:block}
 .top nav{display:flex;gap:26px;align-items:center;font-size:15px}
@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-btn[aria-expanded=true] i::before{transform:translateY(2.75px) rotate(45deg)}.menu-btn[aria-expanded=true] i::after{transform:translateY(-2.75px) rotate(-45deg)}
 .top .mnav{display:none}
 @media (max-width:880px){.top{--hdr:76px}.menu-btn{display:inline-flex}.top .right{display:flex;align-items:center;gap:12px}
-  .top .mnav{position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 18px 30px -24px rgba(6,37,65,.5);border-top:1px solid var(--rule);padding:6px var(--gutr) 18px var(--gut)}
+  .top .mnav{position:absolute;left:0;right:0;top:100%;background:var(--ivory);box-shadow:0 18px 30px -24px rgba(15,36,63,.5);border-top:1px solid var(--rule);padding:6px var(--gutr) 18px var(--gut)}
   .top .mnav.open{display:grid}
   .top .mnav a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font:600 18px var(--display);letter-spacing:-.02em}
   .top .mnav a:not(.btn):last-child{border-bottom:0}}
@@ -161,7 +161,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (max-width:860px){.seqgrid{grid-template-columns:1fr}.netwrap{order:-1}}
 
 /* map */
-.demo{margin:18px auto 0;width:fit-content;max-width:100%;font-size:13px;color:var(--ochre);border:1px dashed rgba(233,160,9,.6);border-radius:999px;padding:7px 14px;text-align:center}
+.demo{margin:18px auto 0;width:fit-content;max-width:100%;font-size:13px;color:var(--ochre);border:1px dashed rgba(222,163,58,.6);border-radius:999px;padding:7px 14px;text-align:center}
 
 /* stories */
 .stories{padding-block:clamp(56px,7vw,100px);overflow:hidden}
@@ -404,8 +404,8 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
         <div class="mcard" id="mcard" hidden role="status"><span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p><a class="btn warm" href="#poti" id="mBtn"></a></div>
       </div>
       <div class="legend">
-        <span><svg viewBox="-80 -70 160 140"><path id="lg1" fill="#F9F3E7"/></svg><b id="nE">0</b> skupina že obstaja</span>
-        <span><svg viewBox="-80 -70 160 140"><path id="lg2" fill="#E9A009"/></svg><b id="nF">0</b> skupina se oblikuje</span>
+        <span><svg viewBox="-80 -70 160 140"><path id="lg1" fill="#F8F3E8"/></svg><b id="nE">0</b> skupina že obstaja</span>
+        <span><svg viewBox="-80 -70 160 140"><path id="lg2" fill="#DEA33A"/></svg><b id="nF">0</b> skupina se oblikuje</span>
         <span><svg viewBox="-80 -70 160 140"><path id="lg3" fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> tukaj se lahko začne nekaj novega</span>
       </div>
     </div>
@@ -583,7 +583,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
   var net=document.getElementById('net'), steps=[].slice.call(document.querySelectorAll('#steps li'));
   function cl(v){return v<0?0:v>1?1:v}
   function ease(v){ v=cl(v); return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2; }
-  var S=.24, D2R=Math.PI/180, PAL=['#104167','#D06911','#E9A009','#235D80','#062541'], rnd=seeded(4);
+  var S=.24, D2R=Math.PI/180, PAL=['#1F4064','#C36F2D','#DEA33A','#335C7D','#0F243F'], rnd=seeded(4);
   function dir(a){ return [Math.cos(a*D2R),Math.sin(a*D2R)]; }
   function angTo(a,b){ return Math.atan2(b[1]-a[1],b[0]-a[0])/D2R; }
   var T=KZ.tris.map(function(t){ return {t:t,nat:Math.atan2(-t.cy,-t.cx)/D2R}; }); // natural pointing direction of each logo piece
@@ -600,7 +600,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
   var five=T.map(function(x,k){ var p=person('tri',k,x.t.color); p.st.push({g:G0,home:true,k:k,mode:'in',t0:.1*k,t1:1.3+.1*k}); return p; });
   // the two who stay keep meeting; three go out to different places
   five[0].st.push({g:G0p,ang:195,mode:'arc',t0:3.2,t1:4.3}); five[2].st.push({g:G0p,ang:345,mode:'arc',t0:3.2,t1:4.3});
-  person('run',0,'#E9A009').st.push({g:G0p,ang:97,mode:'in',t0:3.4,t1:4.5}); // someone new joins the first group too
+  person('run',0,'#DEA33A').st.push({g:G0p,ang:97,mode:'in',t0:3.4,t1:4.5}); // someone new joins the first group too
   var gen2=[{k:1,c:[-265,-150],n:4},{k:3,c:[262,8],n:5},{k:4,c:[-35,205],n:4}];
   var gen3=[{from:0,m:2,c:[-405,48],n:4},{from:1,m:1,c:[398,-188],n:3},{from:1,m:3,c:[395,200],n:5},{from:2,m:2,c:[180,238],n:4}];
   var ci=0; function nextCol(not){ var c; do{ c=PAL[ci++%5]; }while(c===not); return c; }
@@ -681,7 +681,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
     function put(a,q,sc,op){ a.setAttribute('transform','translate('+q[0].toFixed(1)+' '+q[1].toFixed(1)+') rotate('+(Math.atan2(q[3],q[2])*180/Math.PI+90).toFixed(1)+') scale('+sc.toFixed(3)+')'); a.setAttribute('opacity',op.toFixed(2)); }
     function ptPos(i){ var r=pts[i].getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
     var LAND=EXIST.concat(FORM,['Ljubljana','Maribor','Koper','Novo mesto','Murska Sobota']).filter(function(n,i,a){ return a.indexOf(n)===i && names.indexOf(n)>=0; }).slice(0,5).map(function(n){ return names.indexOf(n); });
-    var COLS=['#E9A009','#D06911','#235D80','#F9F3E7','#104167'];
+    var COLS=['#DEA33A','#C36F2D','#335C7D','#F8F3E8','#1F4064'];
     var main=arrow(p.color), kids=LAND.map(function(_,k){ return arrow(COLS[k]); });
     var t0=performance.now(), T1=750, T2=1500, start=[p.x,p.y];
     (function step(now){ var t=now-t0, r=gm.getBoundingClientRect(), split=[r.left+r.width*.46, r.top-24];
@@ -766,7 +766,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
 
 
 
-  KZ.flow2({onLaunch:function(p){ if(KZ.launch) KZ.launch(p); },minLane:26,colors:['#104167','#D06911','#235D80','#E9A009','#D06911','#104167','#E9A009','#235D80','#D06911','#104167'],base:'rgba(35,93,128,.2)',size:17});
+  KZ.flow2({onLaunch:function(p){ if(KZ.launch) KZ.launch(p); },minLane:26,colors:['#1F4064','#C36F2D','#335C7D','#DEA33A','#C36F2D','#1F4064','#DEA33A','#335C7D','#C36F2D','#1F4064'],base:'rgba(51,92,125,.2)',size:17});
 })();
 </script>
 <script>

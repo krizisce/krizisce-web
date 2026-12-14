@@ -102,6 +102,6 @@ def svg(url):
     extent = SIZE + 8
     return (
         f'<svg viewBox="0 0 {extent} {extent}" aria-hidden="true" shape-rendering="crispEdges">'
-        f'<path d="M0 0h{extent}v{extent}H0z" fill="#F9F3E7"/>'
-        f'<path d="{path}" fill="#062541"/></svg>'
+        f'<path d="M0 0h{extent}v{extent}H0z" fill="#F8F3E8"/>'
+        f'<path d="{path}" fill="#0F243F"/></svg>'
     )
