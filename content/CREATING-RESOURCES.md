@@ -44,4 +44,6 @@ python3 scripts/check_resources.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
 ```
 
+The resource checker compares every linked toolcard in the generated pages, including search templates, with its language’s catalogue title and description. It uses `card_title_sl` or `card_title_en` when supplied. Start here labels and contextual links do not change the expected wording. A named subtool can use its own title and description when the source declares that section link and copy. A mismatch reports the page, line, destination, expected text and actual text. Correct the source and rebuild.
+
 Change shared type, spacing and theme roles in [resource-design.css](../public/assets/resource-design.css). For example, change `--body-size` once for ordinary copy. Questions and Scripture have independent roles. The [theme control](../public/assets/resource-theme.js) follows the device by default. Keep generated HTML, source and checks together. Rebuild twice, review the diff, compare the rulebook checklist in both languages and present a branch preview before release.

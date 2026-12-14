@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
-from resource_cards import CATALOG, FAMILIES, library_section
+from build_tool import challenge_resource, practice_card_title
+from resource_cards import BY_PATH, CATALOG, FAMILIES, library_section
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -81,6 +82,10 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids, self.links, self.languages = set(), [], {}
+        self.cards = []
+        self._card = None
+        self._field = None
+        self._spans = []
         self.control_targets = set()
         self.family = self.lang = None
         self.feed(path.read_text())
@@ -101,6 +106,95 @@ class Page(HTMLParser):
             self.languages[a["hreflang"]] = a["href"]
         self.links.extend(a[k] for k in ("href", "src", "poster", "data-src") if a.get(k))
 
+        classes = a.get("class", "").split()
+        # The unlinked "Try this first" panel is an application, not a resource.
+        if "tool-card" in classes and not (tag == "div" and "challenge-next" in classes):
+            require(tag == "a" and a.get("href"), "Toolcard without a destination")
+            self._card = {"href": a["href"], "line": self.getpos()[0]}
+            self.cards.append(self._card)
+        if self._card is not None and tag == "span":
+            self._spans.append(self._field)
+            if "tool-start" in classes:
+                self._field = None
+            for field in ("title", "desc"):
+                if "tool-" + field in classes:
+                    require(field not in self._card, f"Duplicate tool-{field} on {self._card['href']}")
+                    self._field = field
+                    self._card[field] = ""
+
+    def handle_data(self, data):
+        if self._field:
+            self._card[self._field] += data
+
+    def handle_endtag(self, tag):
+        if self._card is None:
+            return
+        if tag == "span" and self._spans:
+            self._field = self._spans.pop()
+        if tag == "a":
+            self._card = self._field = None
+            self._spans.clear()
+
+
+def card_text(value):
+    return " ".join(value.split())
+
+
+def named_cards(entry, lang):
+    """Allow only the named section links and copy declared on this source page."""
+    if entry["family"] in (None, "training"):
+        return set()
+    tool = json.loads((ROOT / "content/tools" / (entry["slug_sl"] + ".json")).read_text())
+    allowed = set()
+
+    def add(href, title, description):
+        target = urlsplit(urljoin(entry["url_" + lang], href))
+        if target.fragment:
+            allowed.add((target.path, unquote(target.fragment), card_text(title), card_text(description)))
+
+    for block in tool[lang]["blocks"]:
+        if block["type"] == "myfriends_overview":
+            for item in block["items"]:
+                add("#" + item["id"], practice_card_title(item, tool.get("practice_numbers", {})), item["t"])
+        elif block["type"] == "handbook":
+            for section in block["sections"]:
+                for ref in section.get("resources", []):
+                    if isinstance(ref, dict):
+                        add(ref["href"], ref["title"], ref["description"])
+        elif block["type"] == "challenges" and block.get("finder"):
+            descriptions = block["finder"].get("card_descriptions", {})
+            for group in block["groups"]:
+                for item in group["items"]:
+                    for ref in item["resources"]:
+                        if isinstance(ref, dict) or "#" in ref:
+                            named = challenge_resource(ref, lang, descriptions)
+                            add(named["url_" + lang], named["title_" + lang], named["card_" + lang])
+    return allowed
+
+
+def check_cards(source, entry, lang, errors):
+    route = entry["url_" + lang]
+    allowed = named_cards(entry, lang)
+    ordinary = 0
+    for card in source.cards:
+        href = card["href"]
+        target = urlsplit(urljoin(route, href))
+        label = f"{route} line {card['line']} → {href}"
+        tool = BY_PATH.get(target.path)
+        if not tool or tool["url_" + lang] != target.path:
+            errors.add(f"{label}: no {lang} catalogue entry for toolcard")
+            continue
+        title, desc = (card_text(card.get(key, "")) for key in ("title", "desc"))
+        if (target.path, unquote(target.fragment), title, desc) in allowed:
+            continue
+        ordinary += 1
+        expected_title = tool.get("card_title_" + lang) or tool["title_" + lang]
+        for field, actual, expected in (("title", title, expected_title),
+                                        ("description", desc, tool["card_" + lang])):
+            if actual != card_text(expected):
+                errors.add(f"{label}: {lang} toolcard {field} expected {expected!r}, found {actual!r}")
+    return ordinary
+
 
 def local_file(route):
     path = PUBLIC / unquote(route).lstrip("/")
@@ -118,7 +212,7 @@ def page(path):
 
 
 def check_pages():
-    count = 0
+    count = ordinary = cards = 0
     home = dict(url_sl="/viri/", url_en="/viri/en/", family=None)
     errors = set()
     for entry in [home, *CATALOG["tools"]]:
@@ -126,6 +220,8 @@ def check_pages():
             route = entry["url_"+lang]
             source = page(local_file(route))
             require(source.family == entry["family"] and source.lang == lang, f"{route}: family or language")
+            ordinary += check_cards(source, entry, lang, errors)
+            cards += len(source.cards)
             for missing in source.control_targets - source.ids:
                 errors.add(f"{route} → missing aria-controls target #{missing}")
             for code in LANGS:
@@ -140,9 +236,11 @@ def check_pages():
                                           and unquote(target.fragment) not in page(path).ids):
                     errors.add(f"{route} → {href}")
     require(not errors, "\n".join(sorted(errors)))
-    return count
+    return count, ordinary, cards - ordinary
 
 
 if __name__ == "__main__":
     routes = check_source(CATALOG, json.loads((ROOT / "content/related-tools.json").read_text()))
-    print(f"{len(routes)+2} pages, {check_pages()} local links and assets checked")
+    links, ordinary, named = check_pages()
+    print(f"{len(routes)+2} pages, {links} local links and assets, "
+          f"{ordinary} catalogue cards and {named} named subtool cards checked")

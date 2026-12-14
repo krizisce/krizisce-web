@@ -10,8 +10,8 @@
 .hymnal-index .pm{display:grid;place-items:center;flex:none;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;color:var(--mid)}
 .hymnal-index .pm svg{width:11px;height:11px}
 .hymnal-browse[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory)}
-.hymnal-browse:hover .pm{color:var(--orange)}
-.hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}
+@media(hover:hover){.hymnal-browse:hover .pm{color:var(--orange)}}
+@media(hover:hover){.hymnal-browse[aria-expanded="true"]:hover .pm{color:var(--ivory);background:var(--blue)}}
 .hymnal-search-field{display:flex;gap:8px}
 .hymnal-search input{flex:1;min-width:0;width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--mid);border-radius:8px;background:var(--ivory);color:var(--navy);font:500 16px/1.3 var(--sans)}
 .hymnal-search input::-webkit-search-cancel-button{appearance:none}

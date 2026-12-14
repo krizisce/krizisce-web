@@ -36,7 +36,8 @@ const trainingForms = (() => {
   const form = interest[course][lang];
   const interestURL = form.published && form.id ? 'https://tally.so/r/' + form.id : '';
   const box = panel.querySelector('.interest-embed');
-  function showInterest(show) {
+  const invitation = document.querySelector('.myfriends-training #udelezba');
+  function showInterest(show, anchor) {
     if (show && interestURL && !panel.querySelector('iframe')) {
       const status = document.createElement('p');
       status.setAttribute('role', 'status');
@@ -58,7 +59,8 @@ const trainingForms = (() => {
     triggers.forEach(button => button.setAttribute('aria-expanded', String(show)));
     const target = show ? panel : triggers[0];
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: show ? 'start' : 'center' });
+    if (anchor) anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else target.scrollIntoView({ block: show ? 'start' : 'center' });
   }
   triggers.forEach(button => {
     button.hidden = false;
@@ -66,6 +68,31 @@ const trainingForms = (() => {
   });
   panel.querySelector('button').addEventListener('click', () => showInterest(false));
   panel.querySelector('.email-instructions').hidden = Boolean(interestURL);
+
+  if (invitation) {
+    const reveal = () => {
+      if (location.hash === '#udelezba') showInterest(true, invitation);
+    };
+    // A repeat visit to the current fragment does not fire hashchange.
+    document.querySelector('.course-actions a[href="#udelezba"]').addEventListener('click', event => {
+      if (location.hash !== '#udelezba' || event.defaultPrevented || event.button ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      reveal();
+    });
+    window.addEventListener('hashchange', reveal);
+    reveal();
+    // A reload can restore an old scroll offset after initial fragment navigation.
+    if (location.hash === '#udelezba') {
+      window.addEventListener('pageshow', async () => {
+        await document.fonts.ready;
+        await new Promise(requestAnimationFrame);
+        if (!panel.hidden && location.hash === '#udelezba') {
+          invitation.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      }, { once: true });
+    }
+  }
 
   return { embed };
 })();

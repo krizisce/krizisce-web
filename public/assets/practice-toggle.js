@@ -19,7 +19,10 @@
       first.focus({preventScroll: true});
       first.scrollIntoView({behavior: 'instant', block: 'start'});
     } else {
-      window.scrollBy({top: button.getBoundingClientRect().top - top, behavior: 'instant'});
+      const rect = button.getBoundingClientRect();
+      const header = document.querySelector('.top').getBoundingClientRect().bottom;
+      const visibleTop = Math.max(header + 8, Math.min(top, innerHeight - rect.height - 8));
+      window.scrollBy({top: rect.top - visibleTop, behavior: 'instant'});
     }
   });
   for (const practice of practices) practice.addEventListener('toggle', sync);

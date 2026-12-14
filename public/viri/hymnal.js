@@ -42,6 +42,11 @@
       song.classList.toggle('english-first', searching && scores[1] > scores[0]);
       if (!song.hidden) count++;
     }
+    // Alternate only visible songs, ending on the page surface before Next Steps.
+    let remaining = count;
+    for (const { song } of songs) {
+      if (!song.hidden) song.classList.toggle('paper', --remaining % 2 === 1);
+    }
     if (searching && !library.classList.contains('is-searching')) setTitlesOpen(false);
     library.classList.toggle('is-searching', searching);
     clear.hidden = input.value.length === 0;
