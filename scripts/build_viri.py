@@ -339,14 +339,15 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   gap:24px clamp(24px,4vw,64px);align-items:center;
   border-radius:20px;background:var(--navy);color:var(--ivory);
 }
-.hero .dg{display:grid;place-items:center;aspect-ratio:1}
-/* Both viewBoxes are centered on the circular hub. */
-.hero .pathway-art{width:79%;transform:translateY(-3.2%)}
+.hero .dg{display:grid;place-items:center;aspect-ratio:1;align-self:start}
+/* Keep the hub near the panel center independently of translated finder text. */
+@media(min-width:861px){.hero .dg{aspect-ratio:auto;height:clamp(610px,calc(860px - 22vw),670px)}}
+.hero .pathway-art{width:79%}
 .finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
   .hero-panel{grid-template-columns:1fr;row-gap:0;padding-block-start:12px}
   .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
-  .hero .pathway-art{width:100%;transform:none}
+  .hero .pathway-art{width:100%}
   .finder{padding-block-start:0}
 }
 @media(max-width:440px){

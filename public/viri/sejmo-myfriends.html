@@ -231,6 +231,8 @@ footer a{text-underline-offset:3px}
 .myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
 .myfriends-art{justify-self:center;width:min(100%,480px)}
 .myfriends-art svg{display:block;width:100%;height:auto}
+/* The region itself shows keyboard focus. */
+.myfriends-art a{outline:none;-webkit-tap-highlight-color:transparent}
 .myfriends-art a path{fill:transparent;cursor:pointer}
 .myfriends-art a:is(:hover,:focus-visible) path{
   fill:var(--myfriends-accent);
