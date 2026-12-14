@@ -2,6 +2,13 @@
 (() => {
   const key = 'kz-resource-theme';
   const root = document.documentElement;
+  // Deep links focus the opened summary for reading. Show focus on keyboard navigation.
+  const linkNavigation = () => root.classList.add('link-navigation');
+  linkNavigation();
+  document.addEventListener('pointerdown', linkNavigation, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') root.classList.remove('link-navigation');
+  }, true);
   const device = matchMedia('(prefers-color-scheme: dark)');
   let choice = 'system';
   let control;

@@ -6,6 +6,7 @@ html:root {
   --large:clamp(30px,22.11px + 2.025vw,48px);
   --medium:clamp(26px,19.86px + 1.5743vw,40px);
   --small:clamp(22px,19.36px + .675vw,28px);
+  --card-title:clamp(17px,1.7vw,20px);
   --scripture:400 18px/1.5 var(--serif);
   --question:500 18px/1.46 var(--sans);
   --statement:400 20px/1.35 var(--serif);
@@ -44,6 +45,10 @@ html:root {
     --abide:var(--cream);--sow:#BDD3E4;--root:#8FB3D1;--grow:#E99F64;
   }
   [data-theme=dark] :is(.top,footer) img[src="/assets/logo.svg"] {content:url('/assets/resource-reversed.svg')}
+  /* Match the three cool tones in the reversed logo. */
+  [data-theme=dark] .kz-break .kz-navy path {fill:var(--cream)}
+  [data-theme=dark] .kz-break .kz-blue path {fill:var(--root)}
+  [data-theme=dark] .kz-break .kz-mid path {fill:#719ABB}
   [data-theme=dark] :is(.myfriends-art,.tool-illustration img,.pathway-artwork) {
     background:var(--cream);border-radius:var(--r)
   }
@@ -81,7 +86,12 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
 .arrow-list>li>.kz-s {inset-block-start:.5lh;translate:0 -50%}
 .arrow-list>li+li,.dbs-conversation li+li {margin-top:var(--line-gap)}
 .pathway-steps {gap:var(--line-gap)}
-.pathway-steps .kz-s {margin-top:.5lh;translate:0 -50%}
+.finder-topics a:has(>.kz-s),.practice-options summary {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:start
+}
+:is(.pathway-steps,.tool-title,.finder-topics,.practice-options) .kz-s {
+  align-self:start;margin-top:.5lh;translate:0 -50%
+}
 
 h2:where(:not(.label)) {font-size:var(--large);line-height:1.12}
 .next-action h2,.tool-related h2 {font-size:var(--medium)}
@@ -129,7 +139,8 @@ body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:
 @media(max-width:540px){.training-actions .btn.warm {font-size:var(--compact);padding-block:5px}}
 
 .btn.warm:hover,.training-invitation .btn:hover {background:color-mix(in srgb,var(--training) 85%,var(--cream))}
-:focus-visible {outline:3px solid var(--grow);outline-offset:3px}
+:focus-visible {outline:3px solid var(--mid);outline-offset:3px}
+:target[tabindex="-1"]:focus,html.link-navigation summary:focus {outline:none}
 footer .wrap {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 8px}
 footer .wrap > :is(small,p) {grid-column:1/-1}
 footer img {max-width:100%;object-fit:contain}
@@ -159,7 +170,9 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 .challenge-group-card {--challenge-gutter:var(--pad)}
 .finder-panel,.practice-box,.testimonial-grid .quote,.church-quote {padding:var(--pad)}
 .practice-box,.practice-options details {background:var(--raised)}
-.practice-options summary {font-size:var(--small)}
+.tool-title,.practice-options summary {font-size:var(--card-title)}
+.practice-options summary {grid-template-columns:auto minmax(0,1fr) auto}
+.practice-options .practice-toggle {align-self:center}
 .practice-toggle {border-color:currentColor;transition:transform .25s,background .25s}
 .practice-options details[open] .practice-toggle {transform:rotate(45deg)}
 .practice-options details[open] .practice-toggle::before {content:"+"}
