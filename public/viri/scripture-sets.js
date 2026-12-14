@@ -1,82 +1,183 @@
 (() => {
   const search = document.querySelector('.scripture-search');
   const input = search.querySelector('input');
-  const clear = search.querySelector('.scripture-search-clear');
+  const clear = search.querySelector('button');
   const status = search.querySelector('[role="status"]');
-  const navigation = document.querySelector('.scripture-category-nav');
+  const browse = document.querySelector('.scripture-category-nav details');
+  const categories = [...document.querySelectorAll('.scripture-category')];
+  const results = document.createElement('div');
+  categories[0].before(results);
 
-  function normalize(value) {
-    return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  }
-
-  const categories = [...document.querySelectorAll('.scripture-category')].map(category => {
-    const title = category.querySelector('h2').textContent;
-    const sets = [...category.querySelectorAll('.scripture-set')].map(set => {
-      const fields = set.querySelectorAll(
-        'summary h3 > span:not(.pm), .scripture-set-passages p, .group :is(h4, li em, li span, tbody th, tbody td)'
-      );
-      const text = ` ${normalize([title, ...Array.from(fields, field => field.textContent)].join(' '))} `;
-      return { set, text };
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const compact = text => normalize(text).replaceAll(' ', '');
+  const items = [...document.querySelectorAll('.set-item')].map(node => {
+    const home = node.parentElement;
+    const set = node.querySelector('details');
+    const summary = set.querySelector('summary');
+    const description = summary.querySelector('.scripture-set-description');
+    const preview = node.querySelector('.set-preview');
+    const rows = [...set.querySelectorAll('.scripture-ref')].map(link => {
+      const row = link.closest('li,tr');
+      const topic = row.querySelector('em,th').textContent;
+      return {row, link, topic, ranges:BibleReference.parse(link.textContent) || []};
     });
-    return { category, sets };
+    const topics = [...set.querySelectorAll('h4, li em, tbody th')];
+    const prose = [description, home.querySelector('h2'), ...set.querySelectorAll('.scripture-set-passages p, td:last-child')];
+    const texts = elements => elements.map(el => normalize(el.textContent)).join(' ');
+    const title = normalize(summary.querySelector('span').textContent);
+    const alternate = normalize(node.dataset.altTitle);
+    const category = normalize(home.querySelector('h2').dataset.altTitle);
+    return {node, home, set, summary, description, preview, rows, titles:[title, alternate], topics:texts(topics),
+      text:[title, alternate, category, texts(topics), texts(prose), ...rows.map(r => normalize(r.link.textContent))].join(' ')};
   });
 
-  function filterSets() {
-    const query = normalize(input.value);
-    const terms = query ? query.split(' ') : [];
-    const phrase = /\d/.test(query) ? ` ${query} ` : '';
-    let count = 0;
-    for (const { category, sets } of categories) {
-      let visible = 0;
-      for (const { set, text } of sets) {
-        set.hidden = !(phrase ? text.includes(phrase) : terms.every(term => text.includes(` ${term}`)));
-        if (!set.hidden) visible++;
-      }
-      category.hidden = visible === 0;
-      count += visible;
-    }
-    navigation.hidden = Boolean(query);
-    clear.hidden = input.value.length === 0;
-    status.textContent = query ? (count ? status.dataset.count.replace('{count}', count) : status.dataset.empty) : '';
+  function rank(item, query, terms) {
+    const titles = item.titles.map(compact);
+    const phrase = compact(query);
+    if (titles.includes(phrase)) return 1;
+    if (titles.some(title => title.startsWith(phrase))) return 2;
+    if (titles.some(title => title.includes(phrase))) return 3;
+    const matches = text => terms.every(term => (' ' + text).includes(' ' + term)) ||
+      (terms.length > 1 && compact(text).includes(phrase));
+    if (item.titles.some(matches)) return 3;
+    if (matches(item.topics)) return 4;
+    return matches(item.text) ? 5 : 0;
   }
 
-  input.addEventListener('input', filterSets);
-  clear.addEventListener('click', () => {
-    input.value = '';
-    filterSets();
-    input.focus();
-  });
-  search.hidden = false;
-  filterSets();
-
-  function openLinkedSet() {
-    const target = document.getElementById(location.hash.slice(1));
-    const set = target?.closest('.scripture-set');
-    const filtered = target?.closest('.scripture-category[hidden], .scripture-set[hidden]');
-    if (filtered) {
-      input.value = '';
-      filterSets();
+  function previewMatches(item, ranges) {
+    item.preview.replaceChildren();
+    for (const {row, link, topic, ranges:listed} of item.rows) {
+      const match = Boolean(ranges && BibleReference.overlaps(ranges, listed));
+      row.classList.toggle('passage-match', match);
+      if (!match) continue;
+      const line = document.createElement('div');
+      const label = document.createElement('span');
+      label.textContent = topic;
+      line.append(label, link.cloneNode(true));
+      item.preview.append(line);
     }
-    if (set && !set.open) {
-      set.open = true;
-    } else if (!filtered) {
+    const count = item.preview.childElementCount;
+    item.preview.hidden = !count;
+    item.description.hidden = Boolean(count);
+    if (count) item.summary.removeAttribute('aria-describedby');
+    else item.summary.setAttribute('aria-describedby', item.description.id);
+    return count;
+  }
+
+  // Move the original disclosures so each set has only one id and open state.
+  // Keep adjacent results from the same category together within the ranking.
+  function display(matches, filtering) {
+    categories.forEach(category => { category.hidden = filtering; });
+    results.replaceChildren();
+    if (!filtering) {
+      items.forEach(item => item.home.append(item.node));
       return;
     }
-    target.scrollIntoView({ behavior: 'instant' });
+    items.forEach(item => item.node.remove());
+    let previous, group;
+    for (const {item} of matches.sort((a,b) => a.score - b.score)) {
+      if (item.home !== previous) {
+        const section = item.home.closest('section').cloneNode(false);
+        section.hidden = false;
+        section.removeAttribute('aria-labelledby');
+        const wrap = item.home.parentElement.cloneNode(false);
+        group = item.home.cloneNode(false);
+        const heading = document.createElement('h2');
+        heading.textContent = item.home.querySelector('h2').textContent;
+        group.append(heading);
+        wrap.append(group);
+        section.append(wrap);
+        results.append(section);
+        previous = item.home;
+      }
+      group.append(item.node);
+    }
+    [...results.children].reverse().forEach((section, i) => section.classList.toggle('paper', i % 2 === 1));
   }
 
-  window.addEventListener('hashchange', openLinkedSet);
-  openLinkedSet();
+  function filterSets(value = input.value) {
+    // Reserve room only when filtering could otherwise clamp the scroll offset.
+    const bottomSpace = document.querySelector('.tool-related').offsetHeight +
+      document.querySelector('footer').offsetHeight;
+    results.style.minHeight = value ? Math.max(0, innerHeight - bottomSpace) + 'px' : '';
+    const query = normalize(value);
+    const terms = query.split(' ');
+    const ranges = BibleReference.parse(value);
+    const matches = [];
+    for (const item of items) {
+      const hits = previewMatches(item, ranges);
+      const score = ranges ? hits : query && rank(item, query, terms);
+      if (score) matches.push({item, score:ranges ? 1 : score});
+    }
+    display(matches, Boolean(query));
+    clear.hidden = !value;
+    status.textContent = query ? (matches.length ? status.dataset.count.replace('{count}', matches.length) : status.dataset.empty) : '';
+  }
 
-  let closedForPrint = [];
+  function reset() {
+    input.value = '';
+    filterSets();
+  }
+  input.addEventListener('input', () => filterSets());
+  clear.addEventListener('click', () => {
+    reset();
+    input.focus({preventScroll:true});
+  });
+  search.hidden = false;
+
+  function reveal(id) {
+    const target = document.getElementById(id);
+    if (!target?.closest('.scripture-category')) return;
+    const set = target.closest('.scripture-set');
+    if (set) set.open = true;
+    target.scrollIntoView({behavior:'instant'});
+  }
+  document.querySelectorAll('.handbook-nav-intro a[href^="#"],.scripture-category-nav a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (input.value) reset();
+      browse.open = false;
+      reveal(link.hash.slice(1));
+    });
+  });
+  window.addEventListener('hashchange', () => {
+    if (input.value) reset();
+    reveal(location.hash.slice(1));
+  });
+
+  // History entries are private to the navigation, never part of a shared URL.
+  window.addEventListener('pagehide', () => {
+    const library = {query:input.value, browse:browse.open, top:window.scrollY,
+      open:items.filter(item => item.set.open).map(item => item.summary.id)};
+    history.replaceState({...history.state, library}, '');
+  });
+  const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  const saved = back && history.state?.library;
+  if (saved) {
+    input.value = saved.query;
+    browse.open = saved.browse;
+    items.forEach(item => { item.set.open = saved.open.includes(item.summary.id); });
+  }
+  filterSets();
+  window.addEventListener('pageshow', async event => {
+    if (event.persisted) return;
+    await document.fonts.ready;
+    if (saved) window.scrollTo({top:saved.top, behavior:'instant'});
+    else reveal(location.hash.slice(1));
+  }, {once:true});
+
+  let closedForPrint;
   window.addEventListener('beforeprint', () => {
-    if (closedForPrint.length) return;
-    closedForPrint = [...document.querySelectorAll('.scripture-set:not([open])')];
-    closedForPrint.forEach(set => { set.open = true; });
+    if (closedForPrint) return;
+    closedForPrint = items.filter(item => !item.set.open);
+    filterSets('');
+    closedForPrint.forEach(item => { item.set.open = true; });
   });
   window.addEventListener('afterprint', () => {
-    closedForPrint.forEach(set => { set.open = false; });
-    closedForPrint = [];
+    if (!closedForPrint) return;
+    closedForPrint.forEach(item => { item.set.open = false; });
+    closedForPrint = null;
+    filterSets();
   });
 })();

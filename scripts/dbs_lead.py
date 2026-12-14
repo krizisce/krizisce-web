@@ -161,6 +161,8 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
     else:
         out.append('</div>')
     out.append('<script src="/assets/vendor/qrcode-2.0.4.js" defer></script>')
+    if passages:
+        out.append('<script src="/viri/bible-reference.js" defer></script>')
     out.append('<script src="/viri/dbs-lead.js" defer></script>')
     return "".join(out)
 

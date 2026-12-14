@@ -88,24 +88,6 @@
       url.searchParams.set('ref', reference.textContent);
     }
     link.value = url.href;
-    const figure = dialog.querySelector('figure');
-    figure.hidden = typeof qrcode !== 'function';
-    if (figure.hidden) return;
-    const qr = qrcode(0, 'M');
-    qr.addData(link.value);
-    qr.make();
-    const size = qr.getModuleCount();
-    const extent = size + 8;
-    const svg = dialog.querySelector('svg');
-    svg.setAttribute('viewBox', '0 0 ' + extent + ' ' + extent);
-    svg.children[0].setAttribute('d', 'M0 0h' + extent + 'v' + extent + 'H0z');
-    let cells = '';
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        if (qr.isDark(y, x)) cells += 'M' + (x+4) + ' ' + (y+4) + 'h1v1h-1z';
-      }
-    }
-    svg.children[1].setAttribute('d', cells);
   }, {capture:true});
 
   if (!reference) return;
@@ -154,20 +136,8 @@
   // Known sets include compound references. Free text must match a book and
   // chapter/verse notation, so an arbitrary note cannot become a public URL.
   const known = new Set([...collections, ...otherCollections].flatMap(c => c.passages.map(p => p.reference)));
-  const books = new Set((
-    'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|Samuel|Kings|Chronicles|Ezra|Nehemiah|Esther|Job|Psalm|Psalms|Proverbs|Ecclesiastes|Song of Songs|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|Corinthians|Galatians|Ephesians|Philippians|Colossians|Thessalonians|Timothy|Titus|Philemon|Hebrews|James|Peter|Jude|Revelation|' +
-    'Mojzes|Mojzesova|Geneza|Eksodus|Levitik|Numeri|Devteronomij|Jozue|Sodniki|Ruta|Kralji|Kroniška|Ezra|Nehemija|Estera|Psalmi|Pregovori|Pridigar|Visoka pesem|Izaija|Jeremija|Žalostinke|Ezekiel|Ozej|Amos|Abdija|Jona|Mihej|Nahum|Habakuk|Sofonija|Agej|Zaharija|Malahija|Matej|Marko|Luka|Janez|Apostolska dela|Rimljanom|Korinčanom|Galačanom|Efežanom|Filipljanom|Kološanom|Tesaloničanom|Timotej|Timoteju|Titu|Filemonu|Hebrejcem|Jakob|Juda|Razodetje|' +
-    'Gen|Ex|Lev|Num|Deut|Josh|Judg|Sam|Kgs|Chr|Neh|Est|Ps|Prov|Eccl|Isa|Jer|Lam|Ezek|Dan|Hos|Obad|Mic|Hab|Zeph|Hag|Zech|Mal|Matt|Mt|Mk|Lk|Jn|Rom|Cor|Gal|Eph|Phil|Col|Thess|Tim|Tit|Heb|Jas|Pet|Rev|Mz|Joz|Sod|Kr|Krn|Neh|Prg|Prd|Vp|Iz|Žal|Ezk|Oz|Am|Abd|Jon|Mih|Nah|Sof|Ag|Zah|Mr|Apd|Rim|Kor|Ef|Flp|Kol|Tes|Tim|Flm|Heb|Jak|Pt|Jud|Raz'
-  ).toLowerCase().split('|'));
-
   function validReference(value) {
-    if (typeof value !== 'string') return false;
-    if (known.has(value)) return true;
-    if (!value || value.length > 120) return false;
-    return value.split(/\s*;\s*/).every(part => {
-      const match = part.match(/^(?:[1-5]\.? *)?([\p{L} ]+)\.? *([1-9]\d{0,2})(?: *[:.,–—-] *[1-9]\d{0,2}[ab]?)*$/u);
-      return match && Number(match[2]) <= 150 && books.has(match[1].trim().toLowerCase());
-    });
+    return known.has(value) || Boolean(value && value.length <= 120 && BibleReference.parse(value, false));
   }
 
   const incoming = params.get('ref');
