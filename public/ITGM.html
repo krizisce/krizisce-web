@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Povabilo v Božje gibanje (ITGM) – Križišče</title>
-<meta name="description" content="Devettedensko usposabljanje za vse, ki želijo razvijati vizijo in navade za množenje učencev ter nastajanje novih skupnosti vere v svojem mestu. Začetek: 8. februar 2027.">
+<meta name="description" content="Devettedensko usposabljanje za vse, ki želijo razvijati vizijo in navade za množenje učencev ter nastajanje novih skupnosti vere v svojem mestu.">
 <!-- Hidden page: not linked from the site, not in the sitemap, and kept out of search engines. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F8F3E8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Križišče">
 <meta property="og:title" content="Povabilo v Božje gibanje (ITGM)">
-<meta property="og:description" content="Devettedensko usposabljanje za delanje učencev, ki delajo učence, in nastajanje novih skupnosti vere. Začetek: 8. februar 2027, vsak ponedeljek ob 20.15 prek Zooma.">
+<meta property="og:description" content="Devettedensko usposabljanje za delanje učencev, ki delajo učence, in nastajanje novih skupnosti vere.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="sl_SI">
 <link rel="alternate" hreflang="sl" href="https://krizisce.com/ITGM">
@@ -63,7 +63,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 .hero .facts h2.label{color:var(--ochre);margin-bottom:6px}
 .facts h2 .kz-s{color:inherit}
 .facts dl{margin:0}
-.facts .row{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid rgba(248,243,232,.16)}
+.facts .row{display:grid;gap:3px;padding:11px 0;border-bottom:1px solid rgba(248,243,232,.16)}
 .facts .row:last-child{border-bottom:0;padding-bottom:0}
 .facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
 .facts dd{margin:0;font:600 18px/1.35 var(--display);letter-spacing:-.015em}
@@ -194,9 +194,26 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .cycle-disclosure[open] .pm::before,#toggle-weeks[aria-expanded="true"] .pm::before{content:"×"}
 .cycle-disclosure .tl{margin-block:12px 18px}
 .form-link{margin-top:12px;color:var(--ink-soft);font-size:.875rem}
-.formbox iframe[hidden]+.form-link{margin-top:0}
+.itgm-training [hidden]{display:none}
+.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.inquiry-grid article,#interest{padding:clamp(20px,3vw,36px);background:var(--ivory);border-radius:var(--r)}
+.inquiry-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.inquiry-grid h3,#interest h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2}
+.inquiry-grid p{margin:14px 0 24px;color:var(--ink-soft);flex:1}
+.inquiry-grid small{margin-top:10px;color:var(--ink-soft)}
+.inquiry-grid .btn,.close .btn[data-closed],.hero .btn[data-closed]{line-height:1.25;text-align:center;justify-content:center;max-width:100%;overflow-wrap:anywhere}
+#interest{max-width:720px;margin:28px auto 0;scroll-margin-top:16px;min-height:0}
+#interest h3{margin-bottom:16px}
+#interest button{margin-top:20px}
+@media(max-width:760px){.inquiry-grid{grid-template-columns:1fr}}
+@media(max-width:440px){
+  .itgm-training .top .wrap{padding-inline:16px}
+  .itgm-training .top .wrap>a{min-width:0}
+  .itgm-training .top img{width:120px;max-width:100%;height:auto}
+  .training-actions .btn{padding-inline:9px}
+}
 .formbox{min-height:0}
-.formbox iframe[hidden],.cycle-controls button[hidden],.steps[hidden]{display:none}
+
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 @media (max-width:560px){.grow{grid-template-columns:1fr}}
 </style>
@@ -207,7 +224,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <div class="wrap">
     <a href="/" aria-label="Križišče – domov"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <div class="training-actions">
-      <a class="btn warm" href="#prijava" aria-label="Prijavite se na ITGM"><span class="training-cta-long">Prijavite se na ITGM</span><span class="training-cta-short">Prijava</span></a>
+      <a class="btn warm" href="#prijava" data-open hidden aria-label="Prijavite se na ITGM"><span class="training-cta-long">Prijavite se na ITGM</span><span class="training-cta-short">Prijava</span></a>
+      <a class="btn warm" href="#prijava" data-closed>Povabi nas</a>
       <nav class="lang" aria-label="Jezik / Language"><a href="/ITGM" lang="sl" hreflang="sl" aria-current="page">SL</a><a href="/en/ITGM" lang="en" hreflang="en">EN</a></nav>
     </div>
   </div>
@@ -224,18 +242,19 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p class="lead">Devet tednov usposabljanja za kristjane, ki želijo delati učence tam, kjer živijo. Molili boste za svoj kraj, naredili konkretne korake z ljudmi, ki jih je Bog postavil okoli vas, in raziskovali, kako lahko ob Jezusu nastajajo nove skupnosti vere.</p>
         <p class="lead">Pridružite se lahko sami ali pa povabite še koga, da se usposabljanja udeleži z vami.</p>
         <div class="ctas">
-          <a class="btn warm" href="#prijava">Prijavite se na ITGM</a>
+          <a class="btn warm" href="#prijava" data-open hidden>Prijavite se na ITGM</a>
+          <a class="btn warm" href="#prijava" data-closed>Povabi nas na usposabljanje</a>
           <a class="btn ghost" href="#en-teden">Poglejte, kako poteka en teden</a>
         </div>
       </div>
       <aside class="facts" aria-labelledby="itgm-details">
         <h2 class="label" id="itgm-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Podrobnosti</h2>
         <dl>
-          <div class="row"><dt>Datum začetka</dt><dd>ponedeljek, 8. februar 2027</dd></div>
-          <div class="row"><dt>Čas</dt><dd>vsak ponedeljek, 20.15–21.30<small>prek Zooma</small></dd></div>
-          <div class="row"><dt>Trajanje</dt><dd>9 tednov</dd></div>
-          <div class="row"><dt>Priprava</dt><dd>5 razmišljanj na teden<small>30–45 minut za vsako razmišljanje</small></dd></div>
-          <div class="row"><dt>Cena</dt><dd>20 €<small>vključuje tiskan delovni zvezek, ki vam ga pošljemo po pošti</small></dd></div>
+          <div class="row" data-open hidden><dt>Datum začetka</dt><dd><span data-itgm="date"></span></dd></div>
+          <div class="row" data-open hidden><dt>Čas</dt><dd><span data-itgm="schedule"></span><small>prek Zooma</small></dd></div>
+          <div class="row"><dt>Trajanje</dt><dd><span data-itgm="weeks"></span> tednov</dd></div>
+          <div class="row"><dt>Priprava</dt><dd>5 razmišljanj na teden<small>30–45 minut za vsako</small><small>Skupaj z Zoomom približno 4 ure na teden</small></dd></div>
+          <div class="row"><dt>Cena</dt><dd><span data-itgm="price"></span><small>Vključuje tiskan delovni zvezek, ki ga pošljemo po pošti.</small></dd></div>
         </dl>
       </aside>
     </div>
@@ -258,12 +277,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <div class="head">
         <h2>Kako poteka teden?</h2>
-        <p>Med tednom si vzamete čas za pet razmišljanj, po 30–45 minut. Ob ponedeljkih se za 75 minut srečamo prek Zooma.</p>
+        <p>Med tednom si vzamete čas za pet razmišljanj, po 30–45 minut. <span data-itgm="meeting">Vsak teden se srečamo prek Zooma.</span></p>
       </div>
       <ol class="process-cards week-rhythm" role="list">
         <li><span class="n" aria-hidden="true">1</span><h3>Oglejte si videoposnetek in razmislite.</h3><p>Kratek, 2–3-minutni videoposnetek in vprašanja iz delovnega zvezka vam pomagajo prisluhniti Bogu.</p></li>
         <li><span class="n" aria-hidden="true">2</span><h3>Naredite praktičen korak.</h3><p>Preizkusite nekaj iz razmišljanja v svojih odnosih ali v kraju, kjer živite.</p></li>
-        <li><span class="n" aria-hidden="true">3</span><h3>Pogovorite se z drugimi.</h3><p>Na ponedeljkovem srečanju si povemo, kaj smo opazili, česa smo se naučili in kje se nam je zataknilo.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Pogovorite se z drugimi.</h3><p><span data-itgm="call">Na tedenskem srečanju</span> si povemo, kaj smo opazili, česa smo se naučili in kje se nam je zataknilo.</p></li>
       </ol>
       <aside class="sample" aria-labelledby="sample-title">
         <div class="sample-intro">
@@ -427,18 +446,43 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </section>
 
   <section class="signup" id="prijava">
-    <div class="wrap cols">
+    <div class="wrap cols" data-open hidden>
       <div>
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prijava</span>
         <h2>Pridružite se nam</h2>
-        <p class="intro">Začetek: ponedeljek, 8. februar 2027, ob 20.15 prek Zooma.</p>
-        <p class="language-note">Tedenska srečanja prek Zooma bodo potekala v slovenščini. Gradivo za delovni zvezek vam lahko zagotovimo v angleščini.</p>
-        <p class="next"><b>Kaj sledi?</b> Po prijavi vam bomo poslali podatke za plačilo (20 €) in vas prosili za naslov, da vam lahko pošljemo tiskan delovni zvezek.</p>
+        <p class="intro">Začetek: <span data-itgm="date"></span>, ob <span data-itgm="time"></span> prek Zooma.</p>
+        <p class="language-note">Izberete lahko tiskan delovni zvezek v slovenščini ali angleščini.</p>
+        <p class="next"><b>Kaj sledi?</b> Po prijavi vam bomo poslali podatke za plačilo (<span data-itgm="price"></span>) in vas prosili za naslov, da vam lahko pošljemo tiskan delovni zvezek.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanje o udeležbi? Pišite nam</a></p>
       </div>
-      <div class="formbox">
-        <iframe data-tally-src="https://tally.so/embed/9NQolY?alignLeft=1&amp;transparentBackground=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="480" title="Prijava na ITGM" hidden></iframe>
-        <p class="form-link">Se obrazec ne prikaže? <a href="https://tally.so/r/9NQolY">Odprite ga neposredno.</a></p>
+      <div class="formbox" id="registration-form" role="group" aria-label="Prijava na ITGM">
+        <p class="form-link">Se obrazec ne prikaže? <a>Odprite ga neposredno.</a></p>
+      </div>
+    </div>
+    <div class="wrap" data-closed>
+      <h2>Kako želiš začeti?</h2>
+      <div class="inquiry-grid">
+        <article>
+          <h3>Za cerkve in skupine</h3>
+          <p>Bi želeli usposabljanje ITGM organizirati za svojo cerkev, ekipo ali skupino prijateljev? Pišite nam, da se pogovorimo o možnostih.</p>
+          <a class="btn warm" data-mail="itgm-group" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Povabilo%20k%20izvedbi%20usposabljanja&amp;body=Pozdravljeni%2C%0D%0A%0D%0Azanima%20nas%20mo%C5%BEnost%20izvedbe%20usposabljanja%20ITGM%20za%20na%C5%A1o%20cerkev%2C%20ekipo%20ali%20skupino%20prijateljev.%20Radi%20bi%20se%20pogovorili%20o%20tem%2C%20kako%20bi%20usposabljanje%20lahko%20potekalo%20in%20kaj%20bi%20bilo%20potrebno%20za%20izvedbo.%0D%0A%0D%0ACerkev%20ali%20skupina%3A%0D%0AKraj%3A%0D%0APribli%C5%BEno%20%C5%A1tevilo%20udele%C5%BEencev%3A">Povabite nas na usposabljanje</a>
+          <small>Odpre se osnutek e-pošte.</small>
+        </article>
+        <article>
+          <h3>Za posameznike</h3>
+          <p>Bi se rad pridružil naslednjemu usposabljanju ITGM? Pusti nam svoje kontaktne podatke in obvestili te bomo, ko bo znan naslednji termin. Če želiš, se lahko medtem z nami povežeš tudi za individualno mentorstvo.</p>
+          <button class="btn warm" type="button" aria-controls="interest" aria-expanded="false" hidden>Obvestite me o naslednjem usposabljanju</button>
+          <small><a data-mail="itgm-interest" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Naslednje%20usposabljanje&amp;body=Pozdravljeni%2C%0D%0A%0D%0Aprosim%2C%20obvestite%20me%2C%20ko%20bo%20znan%20termin%20naslednjega%20usposabljanja%20ITGM.">info@krizisce.com</a></small>
+        </article>
+      </div>
+      <div id="interest" class="formbox" role="region" aria-labelledby="interest-title" tabindex="-1" hidden>
+        <h3 id="interest-title">Naslednje usposabljanje ITGM</h3>
+        <div class="interest-embed" role="group" aria-label="Obvestilo o naslednjem usposabljanju ITGM">
+          <p class="form-link" hidden>Se obrazec ne prikaže? <a>Odprite ga neposredno.</a></p>
+        </div>
+        <p class="email-instructions">Za obvestilo o naslednjem terminu nam piši po e-pošti.</p>
+        <p class="more"><a data-mail="itgm-interest" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Naslednje%20usposabljanje&amp;body=Pozdravljeni%2C%0D%0A%0D%0Aprosim%2C%20obvestite%20me%2C%20ko%20bo%20znan%20termin%20naslednjega%20usposabljanja%20ITGM.">info@krizisce.com</a> · <a href="/zasebnost">Zasebnost</a></p>
+        <button class="btn ghost" type="button">Zapri</button>
       </div>
     </div>
   </section>
@@ -486,8 +530,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="close">
     <div class="wrap">
       <p class="big">Naša želja je, da ITGM ne bi bil le še eno usposabljanje, ampak začetek nečesa novega v vašem kraju. Želimo se učiti prepoznavati Božje delovanje, graditi odnose z ljudmi in pomagati novim Jezusovim učencem, da tudi sami vodijo druge k njemu.</p>
-      <p class="small">Devet tednov mine, a poslušanje Boga, koraki poslušnosti in množenje učencev lahko postanejo način življenja. Veseli bomo, če se nam pridružite.</p>
-      <div class="ctas"><a class="btn warm" href="#prijava">Prijavite se na ITGM</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanja? Pišite nam</a></div>
+      <p class="small" data-open hidden>Devet tednov mine, a poslušanje Boga, koraki poslušnosti in množenje učencev lahko postanejo način življenja. Veseli bomo, če se nam pridružite.</p>
+      <p class="small" data-closed>Te zanima, kako bi lahko usposabljanje ITGM potekalo v tvojem okolju? Organiziraj ga skupaj s svojo cerkvijo ali skupino oziroma nam sporoči, če bi se rad pridružil naslednjemu usposabljanju.</p>
+      <div class="ctas">
+          <a class="btn warm" href="#prijava" data-open hidden>Prijavite se na ITGM</a>
+          <a class="btn warm" href="#prijava" data-closed>Povabi nas na usposabljanje</a>
+          <button class="btn light" type="button" aria-controls="interest" aria-expanded="false" data-closed hidden>Obvestite me o naslednjem usposabljanju</button>
+          <a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20vpra%C5%A1anja">Imate vprašanja? Pišite nam</a>
+      </div>
     </div>
   </section>
 </main>
@@ -499,13 +549,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
-<script src="https://tally.so/widgets/embed.js" async></script>
+<script src="/assets/training-forms.js"></script>
+<script src="/assets/itgm.js"></script>
 <script>
 (() => {
-  const iframe = document.querySelector('[data-tally-src]');
-  iframe.src = iframe.dataset.tallySrc;
-  iframe.hidden = false;
-
   const toggleWeeks = document.querySelector('#toggle-weeks');
   const toggleLabel = toggleWeeks.querySelector('.toggle-label');
   const showLabel = toggleLabel.textContent;
