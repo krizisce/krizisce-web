@@ -2,6 +2,10 @@
 .dbs-resource [hidden]{display:none!important}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .dbs-resource .hero{padding-bottom:20px}
+@media screen{
+  .dbs-resource .hero:has(.ctas:not([hidden])){padding-bottom:10px}
+  .dbs-resource .hero + .dbs-intro{padding-top:6px}
+}
 .dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04}
 .dbs-resource .dbs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
 .dbs-resource .hero .ctas{gap:8px 12px;margin-top:14px}

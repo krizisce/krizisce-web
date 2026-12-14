@@ -1,4 +1,4 @@
-.challenge-finder .hero{padding-bottom:clamp(20px,3vw,36px)}
+.challenge-finder .hero{padding-bottom:clamp(10px,1.5vw,18px)}
 .finder-intro{margin-bottom:clamp(24px,4vw,48px)}
 .finder-intro p{max-width:70ch;text-wrap:pretty}
 .finder-intro p+p{margin-top:14px}
