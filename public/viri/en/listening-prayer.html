@@ -34,6 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -55,7 +56,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -68,7 +69,17 @@ section{padding-block:clamp(40px,5vw,72px)}
 .ctas > .btn:not(.tool-pdf-download),.tool-share-link .btn{background:var(--ivory);border:1px solid var(--mid);color:var(--blue)}
 .ctas > .btn:not(.tool-pdf-download):hover,.tool-share-link .btn:hover{background:var(--paper)}
 .ctas > .btn{padding:12px 16px}
-.meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.ctas .compact-label{display:none}
+@media(max-width:880px){
+  .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
+  .ctas .btn > span:not(.compact-label){display:none}
+  .ctas .btn > .compact-label{display:inline}
+  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+}
+@media(max-width:360px){
+  .ctas > .btn{font-size:14px;padding-inline:9px}
+}
+.attr{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
 /* share dialog */
 .tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
@@ -89,12 +100,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+@media screen{
+  .hero:where(:not(.pathway-hero, :has(.myfriends-lead))){padding-block-end:clamp(16px,2vw,28px)}
+  section:where(.hero + .intro){padding-block-start:clamp(0px,2vw - 10px,10px)}
+  .hero .attr{margin-top:7px}
+}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -181,7 +196,20 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
-.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 17px/1.55 var(--sans);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
@@ -205,7 +233,6 @@ footer a{text-underline-offset:3px}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
-.attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 .tool-notes .head{margin-bottom:16px}
 .notes-list{max-width:65ch;margin:0;padding-inline-start:1.15em;color:var(--ink-soft);font-size:17.5px;line-height:1.55}
@@ -250,14 +277,13 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/en/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Resources</span></a>
         <span aria-hidden="true">/</span>
-        <span>Abide</span>
+        <a href="/viri/en/#abide"><span>Abide</span></a>
       </p>
       <h1 data-key="title">Listening Prayer</h1>
       <div class="ctas">
-        <a class="btn tool-pdf-download" href="/viri/en/pdf/holy-spirit-and-listening.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Download PDF</a>
-        <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Share this page</button>
+        <a class="btn tool-pdf-download" href="/viri/en/pdf/holy-spirit-and-listening.pdf" download aria-label="Download PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Download PDF</span><span class="compact-label">Download PDF</span></a>
+        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Share this page</span><span class="compact-label">Share</span></button>
       </div>
-      <p class="meta">English · 1 page · PDF 60 KB</p>
     </div>
   </section>
 
@@ -272,7 +298,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
-        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/en/#tool-library">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Contact form"></div>

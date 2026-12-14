@@ -7,8 +7,14 @@
 
   function openToolSection(hash) {
     const target = document.getElementById(hash.slice(1));
-    const disclosure = target?.closest('.movement')?.querySelector('.movement-more');
+    const section = target?.closest('.movement, .pathway-intro');
+    const disclosure = section?.querySelector('.movement-more, .pathway-tools');
     if (disclosure) disclosure.open = true;
+    if (section && hash === location.hash) {
+      document.fonts.ready.then(() => {
+        if (hash === location.hash) target.scrollIntoView({ behavior: 'instant' });
+      });
+    }
   }
 
   document.querySelectorAll('.movement-trigger').forEach(button => {

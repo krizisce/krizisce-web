@@ -2,6 +2,10 @@
 .dbs-resource [hidden]{display:none!important}
 .dbs-resource .top .lang a{display:grid;place-items:center;min-width:44px;min-height:44px}
 .dbs-resource .hero{padding-bottom:20px}
+@media screen{
+  .dbs-resource .hero:has(.ctas:not([hidden])){padding-bottom:10px}
+  .dbs-resource .hero + .dbs-intro{padding-top:6px}
+}
 .dbs-resource .hero h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04}
 .dbs-resource .dbs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
 .dbs-resource .hero .ctas{gap:8px 12px;margin-top:14px}
@@ -38,8 +42,8 @@
 .dbs-toggle .pm{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;color:var(--mid);transition:transform .35s,background .25s}
 .dbs-toggle .pm svg{width:11px;height:11px}
 .dbs-toggle:hover .pm{color:var(--orange)}
-details[open]>.dbs-toggle .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
-details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
+details[open]>.dbs-toggle .pm,.dbs-first-info[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
+details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .pm{background:var(--blue)}
 .dbs-note>p,.dbs-note-body{margin-top:9px;padding:12px 14px;background:var(--paper);border-inline-start:3px solid var(--ochre);border-radius:4px 10px 10px 4px;color:var(--ink-soft);font:400 1rem/1.55 var(--sans)}
 .dbs-note-body ul,.dbs-note-body ol{margin:8px 0;padding-inline-start:20px}
 .dbs-note-body li{font:inherit}
@@ -120,3 +124,20 @@ details[open]>.dbs-toggle:hover .pm{background:var(--blue)}
 .dbs-recap-actions .btn:disabled{opacity:.55;cursor:default;transform:none}
 .dbs-recap [role=status]:empty{display:none}
 @media print{.dbs-response-tools{display:none!important}}
+
+.dbs-heading{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.dbs-heading h1{min-width:0;overflow-wrap:anywhere}
+.dbs-heading .dbs-share-guide{flex:none;justify-content:center;padding:0;width:44px;height:44px;min-height:44px;background:var(--ivory);color:var(--blue);border:1px solid var(--mid)}
+.dbs-heading .dbs-share-guide:hover{background:var(--paper)}
+.dbs-first-control{display:flex;align-items:center}
+.dbs-first-info{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
+#dbs-first-help{flex-basis:100%;color:var(--ink-soft);font-size:.94rem}
+.dbs-intro .dbs-coaching,.dbs-reminder{font:400 .95rem/1.5 var(--sans);margin-top:10px}
+.dbs-reminder{text-align:end;padding-inline-end:var(--dbs-card-inset)}
+.dbs-resource :is(.dbs-coaching,.dbs-reminder,.dbs-note) a,.dbs-reset,.dbs-set-reference{text-decoration:underline;text-underline-offset:4px}
+.dbs-resource .dbs-set-reference,.dbs-resource .dbs-reset,.dbs-resource .dbs-suggestion button{background:none;border:0;padding:0;color:var(--blue)}
+.dbs-resource .dbs-set-reference{min-height:0;font:inherit;white-space:normal;text-align:right}
+.dbs-suggestion{font-size:.92rem;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+.dbs-suggestion button{display:block;text-align:start}
+.dbs-resource .dbs-reset{margin-inline-start:auto;font-size:.9rem}
+@media print{.dbs-share-guide,.dbs-coaching,.dbs-reminder{display:none!important}}

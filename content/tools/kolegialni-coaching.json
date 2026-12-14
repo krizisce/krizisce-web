@@ -111,7 +111,8 @@
      "Vsak pogovor coachinga se osredotoča na eno osebo in en izziv. Ta oseba odkrito deli, posluša vprašanja in opažanja skupine ter ohranja odgovornost za naslednji korak. Vsi drugi poslušajo z radovednostjo, postavljajo vprašanja, delijo opažanja in spodbudo ter ne prevzemajo reševanja težave. Sčasoma izmenjujte osebe, ki prejemajo coaching, da ima vsak priložnost dobiti podporo.",
      "Cilj ni, da skupina reši težavo namesto osebe, ki prejema coaching. Cilj je ustvariti osredotočen prostor, v katerem lahko ta oseba posluša Boga, jasneje vidi situacijo, se uči iz pogledov drugih in prepozna naslednji zvesti korak, pri tem pa ohrani odgovornost za odločitev."
     ],
-    "record_responses": false
+    "record_responses": false,
+    "reminder": "[Spomnite se osnovnih pravil ↓](#ground-rules)"
    },
    {
     "type": "list",
@@ -125,7 +126,8 @@
      "Pogovor obravnavajte kot zaupen, razen kadar skrb za varnost zahteva ustrezno nadaljnje ukrepanje.",
      "Izberite moderatorja pogovora. Moderator skrbi za čas, obliko in ton."
     ],
-    "arrows": true
+    "arrows": true,
+    "section_id": "ground-rules"
    }
   ],
   "attribution": "Prirejeno po Two Four Eight",
@@ -234,7 +236,8 @@
      "Each coaching conversation focuses on one person and one challenge. That person shares openly, listens to the questions and observations of the group, and retains ownership of the next step. Everyone else listens with curiosity, asks questions, offers observations and encouragement, and avoids taking over the problem. Over time, rotate who receives coaching so everyone has an opportunity to be supported.",
      "The goal is not for the group to solve the problem for the person being coached. The goal is to create focused space where that person can listen to God, see the situation more clearly, learn from the perspective of others, and identify a faithful next step while retaining ownership of the decision."
     ],
-    "record_responses": false
+    "record_responses": false,
+    "reminder": "[Remember the ground rules ↓](#ground-rules)"
    },
    {
     "type": "list",
@@ -248,7 +251,8 @@
      "Assume confidentiality unless safety concerns require appropriate follow-up.",
      "Choose a facilitator for the discussion. The facilitator protects the time, format, and tone."
     ],
-    "arrows": true
+    "arrows": true,
+    "section_id": "ground-rules"
    }
   ],
   "attribution": "Adapted from Two Four Eight",

@@ -29,7 +29,7 @@
     "items": [
      {
       "h": "Molite za osebno zaščito",
-      "t": "Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj primer molitve za osebno zaščito."
+      "t": "Začnite s prošnjo Bogu za zaščito, ponižnost in presojanje. Nadenite si Božjo bojno opremo (Efežanom 6,10–18). Če vam pomaga, je spodaj [primer molitve za osebno zaščito](#covering-prayer)."
      },
      {
       "h": "Stopite vmes",
@@ -37,7 +37,7 @@
      },
      {
       "h": "Poslušajte / vprašajte",
-      "t": "Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni moliti z njimi. Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«"
+      "t": "Opazujte, kaj se dogaja okoli vas. Vprašajte: »Gospod, kaj že delaš tukaj in kako naj molim ali se vključim?« Poslušajte njegovo vodstvo in bodite pripravljeni na srečanja, ki jih pripravi Bog. Ko vas opozori na odprte ljudi, bodite pripravljeni [moliti z njimi](/viri/sejmo-myfriends#experience). Če je primerno, lahko rečete: »Danes molim za našo sosesko in ljudi tukaj. Kako lahko molim za vas?«"
      },
      {
       "h": "Odstranjujte plevel",
@@ -57,7 +57,8 @@
    {
     "type": "callout",
     "label": "Primer molitve za osebno zaščito",
-    "text": "Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen."
+    "text": "Oče, zaščiti me v Jezusovem imenu. Pomagaj mi trdno stati v tvoji bojni opremi in se upirati sovražniku. Očisti me greha in me napolni s Svetim Duhom. Danes me vodi s svojo modrostjo in naj tvoje kraljestvo pride v ta kraj. Amen.",
+    "section_id": "covering-prayer"
    }
   ]
  },
@@ -82,7 +83,7 @@
     "items": [
      {
       "h": "Pray for Personal Covering",
-      "t": "Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a sample personal covering prayer is below."
+      "t": "Begin by asking God for protection, humility, and discernment. Put on the armor of God (Ephesians 6:10–18). If needed, a [sample personal covering prayer](#covering-prayer) is below."
      },
      {
       "h": "Stand in the Gap",
@@ -90,7 +91,7 @@
      },
      {
       "h": "Listen / Ask",
-      "t": "Pay attention to what is happening around you. Ask, \"Lord, what are You already doing here, and how should I pray or engage?\" Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to pray with them. If it fits naturally, you can say, \"Today I am praying for our neighborhood and the people here. How can I pray for you?\""
+      "t": "Pay attention to what is happening around you. Ask, \"Lord, what are You already doing here, and how should I pray or engage?\" Listen for His direction and be ready for divine appointments. As God highlights open people, be ready to [pray with them](/viri/en/sow-myfriends#experience). If it fits naturally, you can say, \"Today I am praying for our neighborhood and the people here. How can I pray for you?\""
      },
      {
       "h": "Weed",
@@ -110,7 +111,8 @@
    {
     "type": "callout",
     "label": "Sample Personal Covering Prayer",
-    "text": "Father, cover me in Jesus' name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen."
+    "text": "Father, cover me in Jesus' name. Help me stand firm in Your armor and resist the enemy. Cleanse me from sin and fill me with the Holy Spirit. Lead me by Your wisdom today, and let Your Kingdom come in this place. Amen.",
+    "section_id": "covering-prayer"
    }
   ]
  }

@@ -23,7 +23,8 @@
        "Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi. Ti veroizpovedi dajeta preprosta povzetka osrednjih krščanskih prepričanj, ukoreninjenih v Svetem pismu, in pomagata naše duhovne družine združevati okoli bistva vere.",
        "Veroizpovedi ne nadomeščata Svetega pisma. Sveto pismo ostaja naša končna avtoriteta za življenje, vero in poslanstvo. Pomagata pa nam ostajati v zgodovinski veri Cerkve in skupno življenje osredotočiti na evangelij Jezusa Kristusa.",
        {
-        "heading": "Apostolska veroizpoved"
+        "heading": "Apostolska veroizpoved",
+        "id": "apostles-creed"
        },
        "Verujem v Boga, Očeta vsemogočnega, Stvarnika nebes in zemlje.",
        "In v Jezusa Kristusa, njegovega edinorojenega Sina, našega Gospoda, ki je bil spočet od Svetega Duha, rojen iz device Marije, trpel pod Poncijem Pilatom, bil križan, umrl in bil pokopan; šel je v smrtni kraj, na tretji dan je vstal od mrtvih, šel v nebesa, sedi na desnici Očeta; od tam pride sodit žive in mrtve.",
@@ -57,7 +58,8 @@
         ]
        },
        {
-        "heading": "Praktični načini vključevanja otrok pri Družinski mizi"
+        "heading": "Praktični načini vključevanja otrok pri Družinski mizi",
+        "id": "including-children"
        },
        {
         "items": [
@@ -130,13 +132,15 @@
        },
        "Kruh in kelih nas ne odrešujeta. Odrešeni smo z milostjo po veri v Jezusa Kristusa. Hkrati Gospodova večerja ni nekaj vsakdanjega, kar jemljemo zlahka. Je sveto dejanje, ki ga je Jezus dal svojemu ljudstvu, da ga krepi in oblikuje, ko se ga v veri spominja.",
        {
-        "heading": "Komu je namenjena"
+        "heading": "Komu je namenjena",
+        "id": "who-the-lords-supper-is-for"
        },
        "Gospodova večerja je namenjena Jezusovim sledilcem – tistim, ki so se mu predali in hodijo z njim. Zato spodbujamo vse, ki jo obhajajo, naj to počnejo z vero, s spreobrnjenjem in z iskrenostjo pred Gospodom.",
        "H Gospodovi večerji ljudi ne vabimo kot k prvemu koraku k Jezusu, temveč kot k dejanju vere, v kateri že hodijo z njim. Tisti, ki Jezusu še ne zaupajo, so dobrodošli, da opazujejo, razmišljajo in molijo.",
        "Otroci so del duhovne družine in naj bodo prisotni v življenju mikrocerkve. Spodbujamo jih k sodelovanju pri Gospodovi večerji, ko sami zaupajo Jezusu in lahko kruh in kelih prejmejo z razumevanjem in spoštovanjem. Starši in voditelji naj jih pri tem usmerjajo z molitvijo, Svetim pismom in modrostjo.",
        {
-        "heading": "Beseda o preizkušanju samega sebe"
+        "heading": "Beseda o preizkušanju samega sebe",
+        "id": "self-examination"
        },
        "Sveto pismo nas svari, naj Gospodove večerje ne obhajamo nevredno (1 Korinčanom 11,27–29). To ne pomeni, da moramo biti pred tem popolni. Pomeni pa, da pridemo iskreno.",
        "Pridemo s kesanjem za grehe, z zaupanjem v Kristusa in s prepoznavanjem telesa – z Jezusom in njegovim ljudstvom ravnamo spoštljivo in ljubeče. Pri Gospodovi večerji ni prostora za pretvarjanje. Namenjena je Jezusovim sledilcem, ki vedo, da potrebujejo usmiljenje.",
@@ -202,13 +206,15 @@
        },
        "Krst nas ne odrešuje. Odrešenje je Božji dar milosti, ki ga prejmemo po veri v Jezusa Kristusa. Ko [Nicejsko-carigrajska veroizpoved](/viri/prakse-mikrocerkve#nicene-creed) govori o »enem krstu v odpuščanje grehov«, povzema svetopisemski jezik, ki krst tesno povezuje z evangeljsko obljubo odpuščanja. Ne izraža pa zamisli, da si z vodo samo prislužimo odrešenje ali da ga voda povzroči.",
        {
-        "heading": "Kdo naj se krsti?"
+        "heading": "Kdo naj se krsti?",
+        "id": "who-should-be-baptized"
        },
        "V Apostolskih delih se krstijo ljudje, ki slišijo dobro novico, se spreobrnejo, verujejo in se obrnejo k Jezusu. Zato k krstu spodbujamo vsakogar, ki se je osebno predal Jezusu in še ni bil krščen. Krst ne zahteva dolgega obdobja duhovnega zorenja ali zaključenega programa; je naraven začetni korak poslušnosti.",
        "Apostolska dela opisujejo tudi krst celih družin (Apostolska dela 10,44–48; 16,14–15; 16,31–34). Sveto pismo ne navaja starosti ali okoliščin vsakega posameznika in zvesti kristjani so te odlomke razumeli različno. Zato spoštujemo Jezusove sledilce na obeh straneh tega vprašanja. Nekateri krščujejo tiste, ki osebno izpovejo vero v Jezusa; drugi vključujejo tudi otroke v verujoči družini kot znamenje skupne zvestobe družine Jezusu.",
        "Te razlike ne postavljamo kot meje našega občestva. Molite, preučujte Sveto pismo in po potrebi poiščite modrost pri zrelih voditeljih. Ne glede na prakso družine naj krst jasno kaže na Jezusa in njegov evangelij. Ljudem še naprej pomagamo, da se v skladu s svojimi zmožnostmi osebno odzovejo na evangelij: se spreobrnejo, verujejo, predajo Jezusu in se učijo hoditi za njim.",
        {
-        "heading": "Opomba za naše rimskokatoliško okolje"
+        "heading": "Opomba za naše rimskokatoliško okolje",
+        "id": "roman-catholic-context"
        },
        "Veliko ljudi v Sloveniji je bilo krščenih kot dojenčki. K temu pristopamo ponižno, ljubeče in s pastoralno modrostjo, spoštujemo družine in se zavedamo, da je imel krst dojenčka pogosto globok pomen. Ko ljudje, krščeni kot dojenčki, pozneje osebno začnejo verovati v Jezusa, jim pomagajte v molitvi premisliti, kaj zanje zdaj pomeni zvesta poslušnost.",
        {
@@ -219,13 +225,14 @@
        },
        "Ljudi ne smemo siliti v nobeno smer. Izogibamo se prepirom in se osredotočamo na to, da jim pomagamo zvesto hoditi za Jezusom.",
        {
-        "heading": "Kako obhajamo krst"
+        "heading": "Kako obhajamo krst",
+        "id": "how-we-practice-baptism"
        },
        "Za krst ne potrebujemo posebne stavbe ali poklicnega duhovnika. Lahko se zgodi v reki, jezeru, bazenu ali drugem primernem kraju. Mikrocerkev in, kadar je mogoče, širša mreža naj krst praznujeta in sta mu priča.",
        "**Ko je nekdo pripravljen na krst:**",
        {
         "steps": [
-         "**Povabite njegov oikos.** Spodbudite osebo, ki se bo krstila, naj povabi družino, prijatelje in druge pomembne ljudi, tudi tiste, ki Jezusa še ne poznajo. Krst je naravna priložnost, da slišijo in vidijo evangelij.",
+         "**Povabite njegov [oikos](/viri/zemljevid-oikos).** Spodbudite osebo, ki se bo krstila, naj povabi družino, prijatelje in druge pomembne ljudi, tudi tiste, ki Jezusa še ne poznajo. Krst je naravna priložnost, da slišijo in vidijo evangelij.",
          "**Delite zgodbo.** Povabite osebo, naj pove, kako je doživela Jezusa, zakaj ji je krst pomemben in kaj pomeni hoditi z njim.",
          {
           "t": "**Izpovejte vero.** Postavite preprosta vprašanja, kot so:",
@@ -244,15 +251,9 @@
       ]
      },
      {
-      "id": "safeguarding",
-      "title": "Smernice za zaščito, skrb in radodarnost",
+      "id": "confidentiality",
+      "title": "Skrb, priznavanje grehov in zaupnost",
       "content": [
-       "Mikrocerkve so duhovne družine, vendar niso namenjene delovanju kot terapevtske skupine, krizni centri ali finančne ustanove. Želimo dobro ljubiti drug drugega, hoditi v luči, skrbeti za ranljive in graditi zaupanje v mreži. Te smernice pomagajo zaščititi ljudi in voditelje ter ohranjati zdravo skupno življenje.",
-       "Mikrocerkve še naprej vodijo lokalni voditelji, vendar niso izolirane. Ko težava preseže to, kar najbližji lahko modro in varno obravnavajo, razširite krog podpore – od zaupanja vrednih lokalnih voditeljev do diakonov v regionalnih ekipah ali starešin v državni ekipi, kakor je potrebno. Cilj je zagotoviti zaščito, modrost, odgovornost in zdravo samostojnost na lokalni ravni, ne pa nadzora.",
-       {
-        "heading": "1. Skrb, priznavanje grehov in zaupnost",
-        "id": "confidentiality"
-       },
        "Želimo, da so mikrocerkve prostor, kjer lahko ljudje stvari prinesejo na svetlo, prejmejo molitev ter izkusijo milost, odpuščanje in svobodo. Pri tem moramo ravnati modro in skrbno.",
        {
         "items": [
@@ -262,10 +263,21 @@
          "Člani ne smejo opravljati drugih zaradi tega, kar so povedali."
         ]
        },
-       "Zaupnost je pomembna, vendar ni absolutna. Če je nekdo v nevarnosti, če je ogrožen otrok ali ranljiva oseba, če izvemo za zlorabo, grožnje z nasiljem ali nezakonita dejanja, tega ne skrivamo. Takoj razširite krog podpore in vključite pristojne organe ali nujno pomoč, kadar je to potrebno.",
-       {
-        "heading": "2. Varnost otrok in ranljivih odraslih"
-       },
+       "Zaupnost je pomembna, vendar ni absolutna. Če je nekdo v nevarnosti, če je ogrožen otrok ali ranljiva oseba, če izvemo za zlorabo, grožnje z nasiljem ali nezakonita dejanja, tega ne skrivamo. Takoj razširite krog podpore in vključite pristojne organe ali nujno pomoč, kadar je to potrebno."
+      ],
+      "shared_intro": {
+       "id": "safeguarding",
+       "title": "Smernice za zaščito, skrb in radodarnost",
+       "content": [
+        "Mikrocerkve so duhovne družine, vendar niso namenjene delovanju kot terapevtske skupine, krizni centri ali finančne ustanove. Želimo dobro ljubiti drug drugega, hoditi v luči, skrbeti za ranljive in graditi zaupanje v mreži. Te smernice pomagajo zaščititi ljudi in voditelje ter ohranjati zdravo skupno življenje.",
+        "Mikrocerkve še naprej vodijo lokalni voditelji, vendar niso izolirane. Ko težava preseže to, kar najbližji lahko modro in varno obravnavajo, razširite krog podpore – od zaupanja vrednih lokalnih voditeljev do diakonov v regionalnih ekipah ali starešin v državni ekipi, kakor je potrebno. Cilj je zagotoviti zaščito, modrost, odgovornost in zdravo samostojnost na lokalni ravni, ne pa nadzora."
+       ]
+      }
+     },
+     {
+      "id": "safety",
+      "title": "Varnost otrok in ranljivih odraslih",
+      "content": [
        "Otroci so del duhovne družine in pri njihovi varnosti ni prostora za popuščanje. Mikrocerkve naj ravnajo modro, poskrbijo za preglednost in postavijo jasne meje.",
        {
         "items": [
@@ -276,11 +288,13 @@
          "Če se pojavi skrb, hitro razširite krog podpore in upoštevajte zakonske zahteve."
         ]
        },
-       "Cilj ni strah, temveč zvesta skrb. Zdrava duhovna družina naj bo varen kraj za otroke, ranljive odrasle in vsakogar, ki je lahko ogrožen.",
-       {
-        "heading": "3. Spor in sprava",
-        "id": "reconciliation"
-       },
+       "Cilj ni strah, temveč zvesta skrb. Zdrava duhovna družina naj bo varen kraj za otroke, ranljive odrasle in vsakogar, ki je lahko ogrožen."
+      ]
+     },
+     {
+      "id": "reconciliation",
+      "title": "Spor in sprava",
+      "content": [
        "Ker so mikrocerkve družine, bodo nastajali tudi spori. Naš cilj je sprava, ne izogibanje. Želimo govoriti resnico v ljubezni, odpuščati, kakor je bilo odpuščeno nam, in varovati edinost, ne da bi prezrli greh ali škodo.",
        "**Preprosti koraki iz Mateja 18,15–17:**",
        {
@@ -290,11 +304,13 @@
          "Če je situacija resna, dolgotrajna, nevarna ali vključuje lokalnega voditelja, razširite krog podpore."
         ]
        },
-       "Vsi spori niso enaki. Običajno nesoglasje rešujemo ponižno in z neposrednim pogovorom. Pri vzorcih manipulacije, prisile, groženj, zlorabe ali povzročanja škode pa je treba takoj vključiti širšo podporo. Sprave nikoli ne smemo uporabiti za pritisk na nekoga, naj ostane v nevarni situaciji.",
-       {
-        "heading": "4. Radodarnost in varovala pri ravnanju z denarjem",
-        "id": "generosity"
-       },
+       "Vsi spori niso enaki. Običajno nesoglasje rešujemo ponižno in z neposrednim pogovorom. Pri vzorcih manipulacije, prisile, groženj, zlorabe ali povzročanja škode pa je treba takoj vključiti širšo podporo. Sprave nikoli ne smemo uporabiti za pritisk na nekoga, naj ostane v nevarni situaciji."
+      ]
+     },
+     {
+      "id": "generosity",
+      "title": "Radodarnost in varovala pri ravnanju z denarjem",
+      "content": [
        "Radodarnost živimo kot slavljenje, hkrati pa varujemo poštenost in se izogibamo pritisku. Denar ne sme nikoli postati vir nadzora, favoriziranja, zmede ali manipulacije.",
        "Mikrocerkve naj med [Družinsko mizo](/viri/druzinska-miza) ne zbirajo ali hranijo denarja.",
        {
@@ -321,7 +337,8 @@
     ],
     "banded": true,
     "nav_divider": true,
-    "nav_intro": "Ta vodnik prinaša napotke za skupno življenje in prakse mikrocerkve. Izberite razdelek, ki ga potrebujete."
+    "nav_intro": "Ta vodnik prinaša napotke za skupno življenje in prakse mikrocerkve. Izberite razdelek, ki ga potrebujete.",
+    "expandable": true
    }
   ]
  },
@@ -344,7 +361,8 @@
        "As microchurches, we affirm alongside followers of Jesus across the world and throughout history the historic Christian faith expressed in the Apostles' Creed and the Nicene Creed. Together, these creeds provide simple summaries of core Christian belief, rooted in Scripture, and help unite our Spiritual Families around the essentials of the faith.",
        "These creeds do not replace Scripture. The Bible remains our final authority for life, faith, and mission. But they help us stand within the historic faith of the Church and center our shared life on the gospel of Jesus Christ.",
        {
-        "heading": "The Apostles' Creed"
+        "heading": "The Apostles' Creed",
+        "id": "apostles-creed"
        },
        "I believe in God, the Father almighty, creator of heaven and earth.",
        "I believe in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit and born of the virgin Mary. He suffered under Pontius Pilate, was crucified, died, and was buried; He descended to the dead. On the third day He rose again; He ascended into heaven, and is seated at the right hand of the Father. He will come again to judge the living and the dead.",
@@ -378,7 +396,8 @@
         ]
        },
        {
-        "heading": "Practical ways to include children at Family Table"
+        "heading": "Practical ways to include children at Family Table",
+        "id": "including-children"
        },
        {
         "items": [
@@ -451,13 +470,15 @@
        },
        "The bread and the cup do not save us. Salvation is by grace through faith in Jesus Christ alone. At the same time, the Lord's Supper is not something casual. It is a holy act given by Jesus for the strengthening and formation of His people as they remember Him in faith.",
        {
-        "heading": "Who it is for"
+        "heading": "Who it is for",
+        "id": "who-the-lords-supper-is-for"
        },
        "The Lord's Supper is for followers of Jesus—those who have surrendered to Him and are walking with Him. Because of this, we encourage those who share in it to do so with faith, repentance, and sincerity before the Lord.",
        "We do not invite people to the Table as a first step toward Jesus, but as an act of ongoing faith in Jesus. Those who are not yet trusting in Jesus are welcome to observe, reflect, and pray.",
        "Children are part of the Spiritual Family and should be present in the life of the microchurch. In general, we encourage children to participate in the Lord's Supper when they are personally trusting in Jesus and can receive the bread and cup with understanding and reverence. Parents and leaders should use prayer, Scripture, and wisdom as they guide them.",
        {
-        "heading": "A word about self-examination"
+        "heading": "A word about self-examination",
+        "id": "self-examination"
        },
        "Scripture warns us not to take the Lord's Supper in an unworthy manner (1 Corinthians 11:27–29). This does not mean we must be perfect before coming. It does mean we come honestly.",
        "We come repenting of sin, trusting in Christ, and discerning the body—treating both Jesus and His people with reverence and love. The Table is not for pretending. It is for followers of Jesus who know they need mercy.",
@@ -523,13 +544,15 @@
        },
        "Baptism does not save us. Salvation is God's gift of grace, received through faith in Jesus Christ. When the [Nicene Creed](/viri/en/microchurch-practices#nicene-creed) speaks of \"one baptism for the forgiveness of sins,\" it reflects the biblical language that closely connects baptism with the gospel promise of forgiveness, not the idea that water itself earns or produces salvation.",
        {
-        "heading": "Who should be baptized?"
+        "heading": "Who should be baptized?",
+        "id": "who-should-be-baptized"
        },
        "Throughout Acts, people who hear the good news, repent, believe, and turn to Jesus are baptized. We therefore encourage anyone who has personally surrendered to Jesus and has not been baptized to be baptized. Baptism does not require long spiritual maturity or completion of a program; it is a natural early step of obedience.",
        "Acts also records households being baptized together (Acts 10:44–48; Acts 16:14–15; Acts 16:31–34). Scripture does not tell us the age or circumstances of every person involved, and faithful Christians have understood these passages differently. Because of this, we respect followers of Jesus on both sides of this question. Some baptize those who personally profess faith in Jesus; others also include children within a believing household as a sign of the family's shared allegiance to Jesus.",
        "We do not make this difference a boundary of fellowship. Pray, study Scripture, and seek wisdom from mature leaders as needed. Whatever practice a family follows, baptism should point clearly to Jesus and His gospel. We still help people, as they are able, to personally respond to the gospel by repenting, believing, surrendering to Jesus, and learning to follow Him.",
        {
-        "heading": "A note for our Roman Catholic context"
+        "heading": "A note for our Roman Catholic context",
+        "id": "roman-catholic-context"
        },
        "Many people in Slovenia were baptized as infants. We approach this with humility, love, and pastoral wisdom, honoring families and recognizing that infant baptism often carried deep meaning. When people baptized as infants later come to personal faith in Jesus, help them prayerfully consider faithful obedience now.",
        {
@@ -540,13 +563,14 @@
        },
        "People should not be pressured in either direction. We avoid arguments and focus on helping people faithfully follow Jesus.",
        {
-        "heading": "How we practice baptism"
+        "heading": "How we practice baptism",
+        "id": "how-we-practice-baptism"
        },
        "Baptism does not require a special building or professional clergy. It can happen in a river, lake, pool, or another appropriate place. The microchurch and, when possible, the wider network should celebrate and witness the baptism.",
        "**When someone is ready to be baptized:**",
        {
         "steps": [
-         "**Invite the person's oikos.** Encourage the person being baptized to invite family, friends, and significant people, including those who do not yet know Jesus. Baptism is a natural opportunity for them to hear and see the gospel.",
+         "**Invite the person's [oikos](/viri/en/oikos-map).** Encourage the person being baptized to invite family, friends, and significant people, including those who do not yet know Jesus. Baptism is a natural opportunity for them to hear and see the gospel.",
          "**Share the story.** Invite the person to share a story of experiencing Jesus, why baptism matters, and what it means to walk with Him.",
          {
           "t": "**Confess faith.** Ask simple questions such as:",
@@ -565,15 +589,9 @@
       ]
      },
      {
-      "id": "safeguarding",
-      "title": "Safeguarding, Care, and Generosity Guidelines",
+      "id": "confidentiality",
+      "title": "Care, Confession, and Confidentiality",
       "content": [
-       "Microchurches are Spiritual Families, but they are not meant to function as therapy groups, crisis centers, or financial institutions. We want to love one another well, walk in the light, care for the vulnerable, and build trust across the network. These guidelines help protect people, protect leaders, and keep our shared life healthy.",
-       "Microchurches remain locally led, but they are not isolated. When a concern is beyond the wisdom, safety, or capacity of those closest to it, widen the circle of support—from trusted local leaders to Deacons serving on Regional Teams or Elders serving on the National Team as needed. The goal is protection, wisdom, accountability, and healthy local ownership, not control.",
-       {
-        "heading": "1. Care, confession, and confidentiality",
-        "id": "confidentiality"
-       },
        "We want microchurches to be places where people can bring things into the light, receive prayer, and experience grace, forgiveness, and freedom. At the same time, this must be handled with wisdom and care.",
        {
         "items": [
@@ -583,10 +601,21 @@
          "Members should not gossip about what others share."
         ]
        },
-       "Confidentiality is important, but it is not absolute. If someone is in danger, a child or vulnerable person is at risk, abuse is disclosed, threats of harm are made, or illegal activity is involved, we do not keep that secret. Widen the circle of support immediately and involve the appropriate authorities or emergency help when required.",
-       {
-        "heading": "2. Safety with children and vulnerable adults"
-       },
+       "Confidentiality is important, but it is not absolute. If someone is in danger, a child or vulnerable person is at risk, abuse is disclosed, threats of harm are made, or illegal activity is involved, we do not keep that secret. Widen the circle of support immediately and involve the appropriate authorities or emergency help when required."
+      ],
+      "shared_intro": {
+       "id": "safeguarding",
+       "title": "Safeguarding, Care, and Generosity Guidelines",
+       "content": [
+        "Microchurches are Spiritual Families, but they are not meant to function as therapy groups, crisis centers, or financial institutions. We want to love one another well, walk in the light, care for the vulnerable, and build trust across the network. These guidelines help protect people, protect leaders, and keep our shared life healthy.",
+        "Microchurches remain locally led, but they are not isolated. When a concern is beyond the wisdom, safety, or capacity of those closest to it, widen the circle of support—from trusted local leaders to Deacons serving on Regional Teams or Elders serving on the National Team as needed. The goal is protection, wisdom, accountability, and healthy local ownership, not control."
+       ]
+      }
+     },
+     {
+      "id": "safety",
+      "title": "Safety with Children and Vulnerable Adults",
+      "content": [
        "Children are part of the Spiritual Family, and their safety is non-negotiable. Microchurches should use wisdom, visibility, and clear boundaries.",
        {
         "items": [
@@ -597,11 +626,13 @@
          "If a concern arises, widen the circle of support quickly and follow legal requirements."
         ]
        },
-       "The goal is not fear, but faithful care. A healthy Spiritual Family should be a safe place for children, vulnerable adults, and anyone who may be at risk.",
-       {
-        "heading": "3. Conflict and reconciliation",
-        "id": "reconciliation"
-       },
+       "The goal is not fear, but faithful care. A healthy Spiritual Family should be a safe place for children, vulnerable adults, and anyone who may be at risk."
+      ]
+     },
+     {
+      "id": "reconciliation",
+      "title": "Conflict and Reconciliation",
+      "content": [
        "Because microchurches are family, conflict will happen. Our aim is reconciliation, not avoidance. We want to speak truth in love, forgive as we have been forgiven, and protect unity without ignoring sin or harm.",
        "**A simple path from Matthew 18:15–17:**",
        {
@@ -611,11 +642,13 @@
          "If the situation is serious, ongoing, unsafe, or involves the local leader, widen the circle of support."
         ]
        },
-       "Not every conflict is the same. A normal disagreement should be handled with humility and direct conversation. But patterns of manipulation, coercion, threats, abuse, or harm should be escalated immediately. Reconciliation should never be used to pressure someone to remain in an unsafe situation.",
-       {
-        "heading": "4. Generosity and money safeguards",
-        "id": "generosity"
-       },
+       "Not every conflict is the same. A normal disagreement should be handled with humility and direct conversation. But patterns of manipulation, coercion, threats, abuse, or harm should be escalated immediately. Reconciliation should never be used to pressure someone to remain in an unsafe situation."
+      ]
+     },
+     {
+      "id": "generosity",
+      "title": "Generosity and Money Safeguards",
+      "content": [
        "We practice generosity as worship, but we also protect integrity and avoid pressure. Money should never become a source of control, favoritism, confusion, or manipulation.",
        "Microchurches should not collect or store money during [Family Table](/viri/en/family-table).",
        {
@@ -642,7 +675,8 @@
     ],
     "banded": true,
     "nav_divider": true,
-    "nav_intro": "Use this guide for common practices and questions in microchurch life. Choose a section to jump to the guidance you need."
+    "nav_intro": "Use this guide for common practices and questions in microchurch life. Choose a section to jump to the guidance you need.",
+    "expandable": true
    }
   ]
  }

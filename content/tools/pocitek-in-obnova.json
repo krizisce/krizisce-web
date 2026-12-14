@@ -37,7 +37,7 @@
      },
      {
       "h": "Vsak teden",
-      "t": "Vzpostavite reden ritem sobotnega počitka, ko prenehate z običajnim delom. Kadar je mogoče, si rezervirajte cel dan. Pripravite se vnaprej, da vas nedokončane naloge ne vlečejo vedno znova nazaj. Počivajte, slavite, uživajte v Božjih darovih, preživljajte čas z ljudmi, ki jih imate radi, in naredite prostor za dejavnosti, ki vas obnavljajo in razveseljujejo."
+      "t": "Vzpostavite reden ritem [sobotnega počitka](#design-your-sabbath), ko prenehate z običajnim delom. Kadar je mogoče, si rezervirajte cel dan. Pripravite se vnaprej, da vas nedokončane naloge ne vlečejo vedno znova nazaj. Počivajte, slavite, uživajte v Božjih darovih, preživljajte čas z ljudmi, ki jih imate radi, in naredite prostor za dejavnosti, ki vas obnavljajo in razveseljujejo."
      },
      {
       "h": "V posameznih obdobjih",
@@ -71,12 +71,13 @@
       "h": "Vrnite se",
       "t": "Ob koncu sobotnega počitka se zahvalite Bogu za to, kar ste prejeli, in se vrnite k svojim odgovornostim, ne da bi takoj skušali nadoknaditi vse, česar niste opravili. Pomislite, ali morate v prihodnjem tednu kaj spremeniti glede tempa, prednostnih nalog ali meja."
      }
-    ]
+    ],
+    "section_id": "design-your-sabbath"
    },
    {
     "type": "questions",
     "heading_html": "Pogled na celotno življenje",
-    "lead": "Počitek je en del zdravega vodenja. Občasno – zlasti pri mentorskem coachingu – se upočasnite in opazujte, kaj se dogaja na vseh področjih vašega življenja:",
+    "lead": "Počitek je en del zdravega vodenja. Občasno – zlasti pri [mentorskem coachingu](/viri/mentorski-coaching) – se upočasnite in opazujte, kaj se dogaja na vseh področjih vašega življenja:",
     "items": [
      "Kakšno je trenutno moje življenje z Jezusom?",
      "Kakšni so moji najbližji odnosi? Ali kdo prejema le to, kar ostane od mene?",
@@ -122,7 +123,7 @@
      },
      {
       "h": "Weekly",
-      "t": "Establish a regular Sabbath rhythm when you cease from ordinary work. When possible, protect a full day. Prepare beforehand so unfinished tasks do not continually pull you back. Rest, worship, enjoy God's gifts, spend time with people you love, and make space for activities that restore and delight you."
+      "t": "Establish a regular [Sabbath](#design-your-sabbath) rhythm when you cease from ordinary work. When possible, protect a full day. Prepare beforehand so unfinished tasks do not continually pull you back. Rest, worship, enjoy God's gifts, spend time with people you love, and make space for activities that restore and delight you."
      },
      {
       "h": "Seasonally",
@@ -156,12 +157,13 @@
       "h": "Return",
       "t": "As the Sabbath ends, thank God for what you received and return to your responsibilities without immediately trying to recover everything you did not accomplish. Notice whether anything about your pace, priorities, or boundaries needs to change in the coming week."
      }
-    ]
+    ],
+    "section_id": "design-your-sabbath"
    },
    {
     "type": "questions",
     "heading_html": "A Whole-Person Check-In",
-    "lead": "Rest is one part of healthy leadership. From time to time—especially in Mentor Coaching—slow down and notice what is happening across your life:",
+    "lead": "Rest is one part of healthy leadership. From time to time—especially in [Mentor Coaching](/viri/en/mentor-coaching)—slow down and notice what is happening across your life:",
     "items": [
      "How is my life with Jesus right now?",
      "How are my closest relationships? Is anyone receiving only what is left of me?",

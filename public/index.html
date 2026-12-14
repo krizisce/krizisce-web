@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/shapes.css">
-<link rel="stylesheet" href="assets/municipality-map.css">
+<link rel="stylesheet" href="assets/municipality-map.css?v=2">
 <style>
 /* Layout: D's editorial grid on ivory; F's people and questions; one signature scroll sequence that zooms from a table of three to the map of Slovenia (E's navy drama). */
 :root{
@@ -509,7 +509,7 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
 <script src="assets/brand.js"></script>
 <script src="assets/slovenia.js"></script>
 <script src="assets/kit.js"></script>
-<script src="assets/municipality-map.js"></script>
+<script src="assets/municipality-map.js?v=2"></script>
 <script>
 (function(){
   var reduce=KZ.reduce, NS='http://www.w3.org/2000/svg';
@@ -756,6 +756,9 @@ footer .bib{display:block;margin-top:6px}footer .bib a{color:var(--navy);text-de
       io.observe(sec);
     } else mount();
     addEventListener('kz-lang',function(){ if(frame) mount(selectedInterest,selectedMunicipality); });
+    document.getElementById('obcine').addEventListener('kz-municipality-cleared',function(){
+      if(selectedMunicipality) mount();
+    });
     /* delegated, so the map card button (data-form is set when an občina is picked) works too */
     document.addEventListener('click',function(e){
       var a=e.target.closest&&e.target.closest('a[data-form]');

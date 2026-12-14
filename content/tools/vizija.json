@@ -47,7 +47,7 @@
     "items": [
      {
       "h": "Ljudje in kraji",
-      "t": "Koga vam je Bog položil na srce? Pomislite na svoj oikos, sosesko, delovno mesto, ljudi s skupnimi interesi ali občino."
+      "t": "Koga vam je Bog položil na srce? Pomislite na svoj [oikos](/viri/zemljevid-oikos), sosesko, delovno mesto, ljudi s skupnimi interesi ali občino."
      },
      {
       "h": "Sad kraljestva",
@@ -74,12 +74,12 @@
     "text": "V enem ali dveh stavkih opišite, kaj si želite, da bi Bog storil. Začnete lahko tako: »Zaupam Bogu, da bom videl …«"
    },
    {
-    "type": "text",
-    "heading_html": "Vaš prvi korak",
+    "type": "callout",
     "paragraphs": [
      "Svojo nastajajočo vizijo delite z Jezusovim sledilcem, ki mu zaupate, in skupaj molite zanjo. S kom bi lahko začeli hoditi skupaj in kateri praktičen korak bi lahko naredili ta teden? Zapišite izjavo »Jaz bom …«.",
      "Preden začnete, vam ni treba videti celotne slike. Svojo vizijo še naprej prinašajte pred Boga, jo preverjajte v luči Svetega pisma in jo izpopolnjujte, ko se učite skozi poslušnost."
-    ]
+    ],
+    "first_step": true
    }
   ]
  },
@@ -122,7 +122,7 @@
     "items": [
      {
       "h": "People and places",
-      "t": "Who has God placed on your heart? Consider your oikos, neighborhood, workplace, affinity, or municipality."
+      "t": "Who has God placed on your heart? Consider your [oikos](/viri/en/oikos-map), neighborhood, workplace, affinity, or municipality."
      },
      {
       "h": "Kingdom fruit",
@@ -149,12 +149,12 @@
     "text": "Write one or two sentences describing what you long to see God do. You could begin: \"I am trusting God to see...\""
    },
    {
-    "type": "text",
-    "heading_html": "Your First Step",
+    "type": "callout",
     "paragraphs": [
      "Share your emerging vision with a trusted follower of Jesus and pray about it together. Who could you begin walking with, and what is one practical step you could take this week? Write an \"I will...\" statement.",
      "You do not need to see the whole picture before beginning. Keep bringing your vision before God, weighing it against Scripture, and refining it as you learn through obedience."
-    ]
+    ],
+    "first_step": true
    }
   ]
  }

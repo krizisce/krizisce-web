@@ -1,7 +1,7 @@
 .myfriends-lead{
-  margin-top:18px;
+  margin-top:9px;
   color:var(--ink-soft);
-  font-size:clamp(17px,1.6vw,19px);
+  font-size:17px;
 }
 .myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
 .myfriends-overview#sow{--myfriends-accent:var(--blue)}
@@ -33,7 +33,7 @@
   fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
   fill-opacity:.35;
 }
-.handbook-copy h2{scroll-margin-block-start:16px}
+.practice > summary h2{scroll-margin-block-start:16px}
 .verse-section{padding-block:0 clamp(28px,4vw,48px)}
 .verse-section .verse{margin:0}
 .handbook-copy .verse{margin-block:18px 0;max-width:70ch}
@@ -48,3 +48,6 @@
   .myfriends-overview>.wrap{grid-template-columns:1fr}
   .myfriends-art{width:min(100%,380px);margin-block-start:24px}
 }
+
+body:has(#sow){--practice-color:var(--blue)}
+body:has(#root){--practice-color:var(--mid)}

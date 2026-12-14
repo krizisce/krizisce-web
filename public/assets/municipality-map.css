@@ -30,7 +30,7 @@
 .gmap .tip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));background:var(--ivory);color:var(--navy);font:600 13px/1 var(--sans);padding:8px 10px;border-radius:8px;white-space:nowrap;opacity:0;transition:opacity .15s}
 .gmap .tip.on{opacity:1}
 .mcard{position:absolute;right:0;bottom:0;width:min(340px,100%);background:var(--ivory);color:var(--ink);border-radius:20px;padding:22px;display:grid;gap:10px;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
-.mcard[hidden]{display:none}
+.mcard[hidden],.mcard .btn[hidden]{display:none}
 .mcard .st{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
 .mcard .st .kz-s{width:12px}
 .mcard b{font:700 24px/1.15 var(--display)}

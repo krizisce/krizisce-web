@@ -7,12 +7,20 @@ STAGE_ICONS = tuple(f"/assets/dbs-stages.svg#{stage}" for stage in ("looking-bac
 
 UI = {
     "en": dict(facilitate="Facilitate a DBS", guide="Full guide", first="First meeting",
+               first_help="Hides questions about commitments and sharing from your previous meeting.",
+               mentor_help="Hides the question about the previous meeting’s “I will” step.",
+               suggestion="Suggested for your first meeting",
+               coaching="Looking for someone to coach you?", ask="Ask us about coaching →",
                choose="Choose a passage", search="Search by topic or Scripture reference",
                other="Other sets", other_search="Search by set, topic, or Scripture reference",
                sources="Passage list", scope="Scripture set", all_other="All other sets",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", clear="Remove selection", bookmark="Download bookmark PDF"),
     "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
+               first_help="Skrije vprašanja o korakih in deljenju z zadnjega srečanja.",
+               mentor_help="Skrije vprašanje o koraku »Jaz bom …« z zadnjega srečanja.",
+               suggestion="Predlog za prvo srečanje",
+               coaching="Iščete nekoga, ki bi vas spremljal pri coachingu?", ask="Pozanimajte se o coachingu →",
                choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
                other="Drugi sklopi", other_search="Išči po sklopu, temi ali svetopisemskem sklicu",
                sources="Seznam odlomkov", scope="Svetopisemski sklop", all_other="Vsi drugi sklopi",
@@ -24,12 +32,16 @@ UI = {
 RECAP = {
     "en": dict(title="Group recap", action="Record responses", info="About recording responses",
                explanation="Record the group’s responses here so you can share them, follow up, and celebrate steps of faith together.", name="Name", step="I will…", person="Who I’ll share with",
-               meeting="Next meeting", help="Add what people are comfortable sharing with the group.",
+               meeting="Next meeting", help="Record only what people want to share. Responses are stored temporarily on this device in this tab.",
+               clear="Clear recap", confirm="Clear all responses, the selected passage and the next meeting in this tab?",
+               unavailable="Temporary storage is unavailable. Copy your recap before leaving this page.",
                add="Add a person", remove="Remove entry", copy="Copy recap", share="Share recap",
                copied="Recap copied.", fallback="Select and copy the recap below."),
     "sl": dict(title="Povzetek srečanja", action="Zapiši odgovore", info="O zapisovanju odgovorov",
                explanation="Tu lahko zapišete odgovore skupine, da jih boste lažje delili, se k njim vrnili in se skupaj veselili korakov vere.", name="Ime", step="Jaz bom …", person="S kom bom delil/-a",
-               meeting="Naslednje srečanje", help="Zapišite le tisto, kar želijo udeleženci deliti s skupino.",
+               meeting="Naslednje srečanje", help="Zapišite le tisto, kar želijo udeleženci deliti s skupino. Odgovori so začasno shranjeni v tem zavihku na tej napravi.",
+               clear="Počisti povzetek", confirm="Želite izbrisati vse odgovore, izbrani odlomek in podatke o naslednjem srečanju v tem zavihku?",
+               unavailable="Začasno shranjevanje ni na voljo. Pred odhodom kopirajte povzetek.",
                add="Dodaj osebo", remove="Odstrani vnos", copy="Kopiraj povzetek", share="Deli povzetek",
                copied="Povzetek je kopiran.", fallback="Označi in kopiraj spodnji povzetek."),
 }
@@ -39,27 +51,34 @@ def render_recap(lang):
     u = RECAP[lang]
     return ('<div class="dbs-response-tools" hidden>'
             f'<details class="dbs-recap" data-title="{u["title"]}" data-copied="{u["copied"]}" data-fallback="{u["fallback"]}">'
-            f'<summary>{u["action"]}</summary><div class="dbs-recap-body"><p>{u["help"]}</p>'
+            f'<summary>{u["action"]}</summary><div class="dbs-recap-body" spellcheck="false"><p>{u["help"]}</p><p class="dbs-storage-error" hidden>{u["unavailable"]}</p>'
             '<div class="dbs-entries"></div>'
             '<template><fieldset class="dbs-entry">'
             f'<label>{u["name"]}<input type="text" name="name" autocomplete="off"></label>'
-            f'<label>{u["step"]}<textarea name="step" rows="2"></textarea></label>'
+            f'<label>{u["step"]}<textarea name="step" rows="2" autocomplete="off"></textarea></label>'
             f'<label>{u["person"]}<input type="text" name="person" autocomplete="off"></label>'
             f'<button type="button" class="dbs-remove">{u["remove"]}</button></fieldset></template>'
             f'<button type="button" class="dbs-add">{u["add"]}</button>'
             f'<label>{u["meeting"]}<input type="text" name="meeting" autocomplete="off"></label>'
             f'<div class="dbs-recap-actions"><button type="button" class="btn dbs-copy" disabled>{u["copy"]}</button>'
-            f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button></div>'
+            f'<button type="button" class="btn dbs-share" hidden disabled>{u["share"]}</button>'
+            f'<button type="button" class="dbs-reset" data-confirm="{u["confirm"]}">{u["clear"]}</button></div>'
             f'<p role="status"></p><textarea class="dbs-copy-text" aria-label="{u["title"]}" rows="5" readonly hidden>'
             '</textarea></div></details>'
             f'<details class="dbs-recap-info"><summary class="dbs-toggle" aria-label="{u["info"]}">'
             f'{DISCLOSURE_ICON}</summary><p>{u["explanation"]}</p></details></div>')
 
 
-def render_modes(lang, facilitate=None, *, first_meeting=True):
+def render_modes(lang, facilitate=None, *, first_meeting=True, mentor=False):
     u = UI[lang]
     label = esc(facilitate or u["facilitate"])
-    first = f'<label class="dbs-first"><input type="checkbox">{u["first"]}</label>' if first_meeting else ""
+    first = ""
+    if first_meeting:
+        help_text = u["mentor_help" if mentor else "first_help"]
+        first = (f'<div class="dbs-first-control"><label class="dbs-first"><input type="checkbox" autocomplete="off">{u["first"]}</label>'
+                 f'<button type="button" class="dbs-first-info dbs-toggle" aria-label="{u["first"]}" '
+                 f'aria-expanded="false" aria-controls="dbs-first-help">{DISCLOSURE_ICON}</button></div>'
+                 f'<p id="dbs-first-help" hidden>{help_text}</p>')
     return (f'<div class="dbs-controls" hidden>'
             f'<div class="dbs-modes"><button type="button" data-mode="facilitate" aria-pressed="false">{label}</button>'
             f'<button type="button" data-mode="guide" aria-pressed="true">{u["guide"]}</button></div>'
@@ -67,7 +86,7 @@ def render_modes(lang, facilitate=None, *, first_meeting=True):
 
 
 def render(b, key, lang, rich, render_list, group_cards, process_open, *,
-           intro, note_extras, guide_divider, stage_icons=None, extra_guide="", scripture_set=None, other_sets=()):
+           intro, note_extras, guide_divider, stage_icons=None, coaching=False, extra_guide="", scripture_set=None, other_sets=()):
     u = UI[lang]
     stages = b["stages"]
     stage_icons = stage_icons or STAGE_ICONS
@@ -75,11 +94,15 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
     subtitle = b.get("guide_subtitle")
     intro_class = "dbs-guide dbs-intro" if subtitle else "dbs-guide dbs-intro intro"
     heading = f'<h2 data-key="{key}-subtitle">{esc(subtitle)}</h2>' if subtitle else ""
+    if coaching:
+        intro += (f'<aside class="dbs-coaching">{u["coaching"]} '
+                  f'<a href="#tool-contact" data-coaching>{u["ask"]}</a></aside>')
+    reminder = f'<p class="dbs-reminder">{rich(b["reminder"])}</p>' if b.get("reminder") else ""
     out = [f'<section class="{intro_class}"><div class="wrap">{heading}{intro}</div></section>',
            process_open,
            '<div class="wrap dbs-notes-intro"><details>'
            f'<summary class="dbs-toggle">{esc(b["notes_title"])}{DISCLOSURE_ICON}</summary>'
-           f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></details></div>']
+           f'<p data-key="{key}-notes-intro">{rich(b["notes_intro"])}</p></details>{reminder}</div>']
     for i, stage in enumerate(stages, 1):
         stage_id = f"{key}-stage-{i}"
         notes = {}
@@ -137,6 +160,9 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
         out.append(render_scripture_guide(b, key, rich, group_cards, guide_divider, scripture_set))
     else:
         out.append('</div>')
+    out.append('<script src="/assets/vendor/qrcode-2.0.4.js" defer></script>')
+    if passages:
+        out.append('<script src="/viri/bible-reference.js" defer></script>')
     out.append('<script src="/viri/dbs-lead.js" defer></script>')
     return "".join(out)
 
@@ -158,6 +184,12 @@ def render_scripture_guide(b, key, rich, group_cards, guide_divider, scripture_s
 
 def render_passage_picker(b, key, lang, scripture_set, other_sets):
     u = UI[lang]
+    groups = scripture_set["groups"] if scripture_set else b["passages"]
+    suggestion = ""
+    if any(stage.get("returning_prompts") for stage in b["stages"]):
+        item = next(item for group in groups for item in group["items"] if item.get("first_meeting"))
+        suggestion = (f'<div class="dbs-suggestion" hidden>{u["suggestion"]}'
+                      f'<button type="button" value="{esc(item["ref"])}">{esc(item["t"])} — {esc(item["ref"])}</button></div>')
     set_titles = [scripture_set["heading_html"]] if scripture_set else [esc(group["h"]) for group in b["passages"]]
     other_option, other_scope = "", ""
     search_label = u["search"]
@@ -171,7 +203,7 @@ def render_passage_picker(b, key, lang, scripture_set, other_sets):
                        f'<script type="application/json" class="dbs-other-data">{data}</script>')
         search_label = f'<span data-other-label="{u["other_search"]}">{search_label}</span>'
     return (
-        f'<div class="dbs-picker" id="{key}-picker" hidden>'
+        f'<div class="dbs-picker" id="{key}-picker" hidden>{suggestion}'
         f'<label class="dbs-picker-source">{u["sources"]}<select class="dbs-source-select">'
         + "".join(f'<option value="{i}">{title}</option>'
                   for i, title in enumerate(set_titles))

@@ -5,13 +5,15 @@
   const lang = document.documentElement.lang;
   const formUrl = lang === 'en' ? site.formUrlEn || site.formUrl : site.formUrl;
   const container = document.getElementById('contact-form');
+  const partnership = document.querySelector('[data-partnership]');
+  const coachingGuide = document.querySelector('.dbs-coaching [data-coaching]');
   const email = document.getElementById('contact-email');
 
   if (site.email) {
     email.href = 'mailto:' + site.email;
     email.textContent = site.email;
   }
-  function mountForm(coaching = false) {
+  function mountForm(coaching = Boolean(coachingGuide)) {
     if (!formUrl) return;
     const existing = container.querySelector('iframe');
     if (existing && existing.hasAttribute('data-coaching') === coaching) return;
@@ -25,6 +27,7 @@
 
     // Both Tally forms use this hidden field as the interest checkboxes' default answer.
     if (coaching) url.searchParams.set('interes', 'Coaching');
+    if (partnership) url.searchParams.set('interes', lang === 'en' ? 'I represent an organization' : 'Predstavljam organizacijo');
 
     const frame = document.createElement('iframe');
     if (coaching) frame.dataset.coaching = 'true';
@@ -51,7 +54,7 @@
 
   const toggle = document.getElementById('contact-toggle');
   const panel = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
-  for (const link of document.querySelectorAll('[data-coaching]')) {
+  for (const link of document.querySelectorAll('[data-coaching], [data-partnership]')) {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (panel) {
@@ -59,7 +62,7 @@
         panel.hidden = false;
         toggle.setAttribute('aria-expanded', 'true');
       }
-      mountForm(true);
+      mountForm(link.hasAttribute('data-coaching'));
       if (panel) {
         panel.tabIndex = -1;
         panel.focus({ preventScroll: true });

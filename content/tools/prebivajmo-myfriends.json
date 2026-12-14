@@ -35,7 +35,7 @@
      }
     ],
     "artwork": "/assets/myfriends-love-pray-care-sl.svg",
-    "nav_label": "Na tej strani"
+    "nav_label": "Prakse MyFriends"
    },
    {
     "type": "handbook",
@@ -45,7 +45,7 @@
       "title": "Ljubezen",
       "content": [
        "Delanje učencev se ne začne z orodji, metodami ali trudom. Začne se s prebivanjem. Brez Jezusa ne moremo storiti ničesar, zato naj poslanstvo izvira iz prejemanja Očetove ljubezni in zanašanja nanj, ne iz krivde, pritiska ali dolžnosti. Ko prebivamo v Jezusu, postane njegova ljubezen vir vsega, kar počnemo, njegovo življenje pa po nas obrodi sad.",
-       "**Kako prejemate Očetovo ljubezen? Kaj lahko začnete početi ta teden, da boste globlje prebivali v Jezusu in bo vse, kar delate za druge, izviralo iz njega?**"
+       "Pri poslušanju Boga v njegovi besedi in zanašanju na njegovega Duha vam lahko pomagata vodnika [Čas z Bogom](/viri/cas-z-bogom) in [Biti napolnjen s Svetim Duhom](/viri/biti-napolnjen-s-svetim-duhom)."
       ],
       "resources": [
        "cas-z-bogom",
@@ -54,27 +54,29 @@
       "verse": {
        "text": "»Jaz sem trta, vi mladike. Kdor ostane v meni in jaz v njem, ta rodi obilo sadu, kajti brez mene ne morete storiti ničesar.«",
        "ref": "Janez 15,4–5"
-      }
+      },
+      "application": "Kako prejemate Očetovo ljubezen? Kaj lahko začnete početi ta teden, da boste globlje prebivali v Jezusu in bo vse, kar delate za druge, izviralo iz njega?"
      },
      {
       "id": "pray",
       "title": "Molitev",
       "content": [
        "Božja ljubezen je vir vsega, kar počnemo, molitev pa nam pomaga ostati blizu njegovemu srcu. Molitev ni le orodje, ki podpira gibanje, ampak delo, iz katerega gibanje nastaja. Ko prebivamo v njem, on oblikuje naša srca in molitve. Prisluhnemo mu, da prepoznamo, kje že deluje, ga prosimo, da svojo ljubezen in kraljestvo približa ljudem okoli nas, ter se odzivamo na to, kar nam pokaže.",
-       "**Kakšen ritem molitve vam bo pomagal prisluhniti Bogu, prepoznati, kje že deluje, in v molitvi posredovati za ljudi v vašem oikosu?**"
+       "**Kakšen ritem molitve vam bo pomagal prisluhniti Bogu, prepoznati, kje že deluje, in v molitvi posredovati za ljudi v vašem oikosu?**",
+       "[Molitev poslušanja](/viri/molitev-poslusanja) nam pomaga prisluhniti Bogu. Pri redni molitvi za druge nam lahko pomagata [Molitveni koledar](/viri/molitveni-koledar) in [Molitveni sprehod](/viri/molitveni-sprehod)."
       ],
       "resources": [
        "molitveni-koledar",
        "molitev-poslusanja",
        "molitveni-sprehod"
-      ]
+      ],
+      "application": "Vprašajte Gospoda: »Ali želiš, da danes koga spodbudim? Če da, kaj želiš, da rečem ali storim?«"
      },
      {
       "id": "care",
       "title": "Skrb",
       "content": [
-       "Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako je videti življenje z Jezusom.",
-       "**Vrnite se k svojemu Zemljevidu oikos. Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega še ne veste, jim najprej prisluhnite. Izberite en preprost način, kako boste zanje poskrbeli.**"
+       "Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako je videti življenje z Jezusom."
       ],
       "verse": {
        "text": "»Lačen sem bil in ste mi dali jesti, žejen sem bil in ste mi dali piti, tujec sem bil in ste me sprejeli.«",
@@ -82,7 +84,8 @@
       },
       "resources": [
        "zemljevid-oikos"
-      ]
+      ],
+      "application": "Vrnite se k svojemu [Zemljevidu oikos](/viri/zemljevid-oikos). Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega še ne veste, jim najprej prisluhnite. Izberite en preprost način, kako boste zanje poskrbeli."
      }
     ],
     "banded": true,
@@ -126,7 +129,7 @@
      }
     ],
     "artwork": "/assets/myfriends-love-pray-care-en.svg",
-    "nav_label": "On this page"
+    "nav_label": "MyFriends practices"
    },
    {
     "type": "handbook",
@@ -136,7 +139,7 @@
       "title": "Love",
       "content": [
        "Disciple-making does not begin with tools, methods, or effort. It begins with abiding. Apart from Jesus we can do nothing, so mission should overflow from receiving the Father's love and depending on Him, not from guilt, pressure, or duty. As we abide in Jesus, His love becomes the source of all we do and His life bears fruit through us.",
-       "**How are you receiving the Father’s love? What can you start doing this week to abide more deeply in Jesus, so that everything you do for others flows from Him?**"
+       "For help listening to God in His Word and depending on His Spirit, see [Time With God](/viri/en/time-with-god) and [Being Filled with the Holy Spirit](/viri/en/being-filled-with-the-holy-spirit)."
       ],
       "resources": [
        "cas-z-bogom",
@@ -145,27 +148,29 @@
       "verse": {
        "text": "“I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.”",
        "ref": "John 15:4–5"
-      }
+      },
+      "application": "How are you receiving the Father’s love? What can you start doing this week to abide more deeply in Jesus, so that everything you do for others flows from Him?"
      },
      {
       "id": "pray",
       "title": "Pray",
       "content": [
        "God's love is the source of all we do, and prayer keeps us close to His heart. Prayer is not simply a tool that supports the movement; it is the work from which movement comes. As we abide in Him, He shapes our hearts and prayers. We listen for where He is already at work, ask Him to bring His love and Kingdom near to those around us, and respond to what He shows us.",
-       "**What rhythm of prayer will help you listen for where God is already at work and intercede for people in your oikos?**"
+       "**What rhythm of prayer will help you listen for where God is already at work and intercede for people in your oikos?**",
+       "[Listening Prayer](/viri/en/listening-prayer) makes room to hear from God. A [Prayer Calendar](/viri/en/prayer-calendar) or [Prayer Walking](/viri/en/prayer-walking) can help you pray regularly for others."
       ],
       "resources": [
        "molitveni-koledar",
        "molitev-poslusanja",
        "molitveni-sprehod"
-      ]
+      ],
+      "application": "Ask the Lord, “Is there someone You would have me encourage today? If so, what would You like me to say or do?”"
      },
      {
       "id": "care",
       "title": "Care",
       "content": [
-       "Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father's love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God's love becomes tangible and people can begin to \"come and see\" what life with Jesus looks like.",
-       "**Return to your Oikos Map. Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them.**"
+       "Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father's love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God's love becomes tangible and people can begin to \"come and see\" what life with Jesus looks like."
       ],
       "verse": {
        "text": "“I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me.”",
@@ -173,7 +178,8 @@
       },
       "resources": [
        "zemljevid-oikos"
-      ]
+      ],
+      "application": "Return to your [Oikos Map](/viri/en/oikos-map). Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them."
      }
     ],
     "banded": true,

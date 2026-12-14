@@ -90,7 +90,7 @@
        {
         "id": "feeling-unqualified",
         "prompt": "Prijateljem želim pomagati slediti Jezusu, vendar se za to ne počutim usposobljenega.",
-        "guidance": "Začnite s tem, kar o Jezusu že veste in ste z njim doživeli. V koraku **[Delimo](/viri/sejmo-myfriends#share)** podelite nedavno doživetje ali svetopisemsko zgodbo in povabite k odzivu. V koraku **[Doživimo](/viri/sejmo-myfriends#experience)** pomagajte prijateljem doživeti Jezusovo skrb tako, da z njimi molite za resnično potrebo. Prosite nekoga, naj vam s **[POUK-om](/viri/pouk)** – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – pomaga vaditi.",
+        "guidance": "Začnite s tem, kar o Jezusu že veste in ste z njim doživeli. V koraku **[Delimo](/viri/sejmo-myfriends#share)** podelite nedavno doživetje ali svetopisemsko zgodbo in povabite k odzivu. V koraku **[Doživimo](/viri/sejmo-myfriends#experience)** pomagajte prijateljem doživeti Jezusovo skrb tako, da z njimi molite za resnično potrebo. Prosite nekoga, naj vam s **[POUK-om](/viri/pouk#process)** – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – pomaga vaditi.",
         "resources": [
          "sejmo-myfriends#share",
          "pouk"
@@ -285,7 +285,7 @@
        {
         "id": "sharing-the-conversation",
         "prompt": "V naših svetopisemskih pogovorih največ govorita eden ali dva.",
-        "guidance": "Še enkrat preberite **[Opombe za moderatorja pri Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma#dbs-everyone-shares)**. Tiste, ki so bolj tiho, spodbudite, da povedo svoje mnenje, vendar jih ne silite, če ne želijo govoriti. Tiste, ki so že veliko povedali, pa prijazno prosite, naj malo prisluhnejo še drugim in jim dajo priložnost, da tudi oni kaj povedo. Uporabite **[POUK](/viri/pouk)**, da tudi drugim pomagate postopoma prevzeti del odgovornosti za moderiranje pogovora.",
+        "guidance": "Še enkrat preberite **[Opombe za moderatorja pri Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma#dbs-everyone-shares)**. Tiste, ki so bolj tiho, spodbudite, da povedo svoje mnenje, vendar jih ne silite, če ne želijo govoriti. Tiste, ki so že veliko povedali, pa prijazno prosite, naj malo prisluhnejo še drugim in jim dajo priložnost, da tudi oni kaj povedo. Uporabite **[POUK](/viri/pouk#process)**, da tudi drugim pomagate postopoma prevzeti del odgovornosti za moderiranje pogovora.",
         "resources": [
          "odkrivanje-svetega-pisma#dbs-everyone-shares",
          "pouk"
@@ -348,7 +348,7 @@
        {
         "id": "sharing-responsibility",
         "prompt": "Vse je odvisno od mene, drugi pa redko prevzamejo pobudo.",
-        "guidance": "Uporabite **[POUK](/viri/pouk)**, da nekomu pomagate postopoma prevzeti odgovornost. Pri tem ga spodbujajte, povejte mu, kaj mu gre dobro in kje se lahko še izboljša, nato pa mu prepustite vedno več samostojnosti. Z orodjem **[Mentorski coaching](/viri/mentorski-coaching)** mu pomagajte, da raste in se nauči sam prevzemati odgovornost.",
+        "guidance": "Uporabite **[POUK](/viri/pouk#process)**, da nekomu pomagate postopoma prevzeti odgovornost. Pri tem ga spodbujajte, povejte mu, kaj mu gre dobro in kje se lahko še izboljša, nato pa mu prepustite vedno več samostojnosti. Z orodjem **[Mentorski coaching](/viri/mentorski-coaching)** mu pomagajte, da raste in se nauči sam prevzemati odgovornost.",
         "resources": [
          "pouk",
          "mentorski-coaching"
@@ -359,7 +359,7 @@
        {
         "id": "starting-new-groups",
         "prompt": "Ljudje v naši skupini dosegajo nove prijatelje. Ali naj vse pripeljemo v našo skupino?",
-        "guidance": "Uporabite koraka **[Pošljimo](/viri/sejmo-myfriends#release) / [Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega oikosa. Pri tem jih podpirajte s **[POUK-om](/viri/pouk)**. Orodje **[Množenje mikrocerkva](/viri/mnozenje-mikrocerkva)** vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
+        "guidance": "Uporabite koraka **[Pošljimo](/viri/sejmo-myfriends#release) / [Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega oikosa. Pri tem jih podpirajte s **[POUK-om](/viri/pouk#process)**. Orodje **[Množenje mikrocerkva](/viri/mnozenje-mikrocerkva)** vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
         "resources": [
          "sejmo-myfriends#release",
          "ukoreninimo-se-myfriends#gather"
@@ -382,7 +382,7 @@
        {
         "id": "feeling-unable",
         "prompt": "Vem, kaj moram narediti, ampak se mi zdi, da tega ne bom zmogel.",
-        "guidance": "Pogovorite se z nekom o tem, kaj vas ovira. Uporabite **[Mentorski coaching](/viri/mentorski-coaching)**, da razjasnite naslednji korak, in **[POUK](/viri/pouk)**, da ga skupaj vadite.",
+        "guidance": "Pogovorite se z nekom o tem, kaj vas ovira. Uporabite **[Mentorski coaching](/viri/mentorski-coaching)**, da razjasnite naslednji korak, in **[POUK](/viri/pouk#process)**, da ga skupaj vadite.",
         "resources": [
          "mentorski-coaching",
          "pouk"
@@ -519,7 +519,7 @@
        {
         "id": "feeling-unqualified",
         "prompt": "I want to help my friends follow Jesus, but I don't feel qualified.",
-        "guidance": "Begin with what you already know and experience of Jesus. **[Share](/viri/en/sow-myfriends#share)** a recent experience or Bible story and invite a response. Help friends **[Experience](/viri/en/sow-myfriends#experience)** Jesus' care by praying with them about a real need. Ask someone to use **[MAWL](/viri/en/mawl)**—Model, Assist, Watch, and Leave—to help you practice.",
+        "guidance": "Begin with what you already know and experience of Jesus. **[Share](/viri/en/sow-myfriends#share)** a recent experience or Bible story and invite a response. Help friends **[Experience](/viri/en/sow-myfriends#experience)** Jesus' care by praying with them about a real need. Ask someone to use **[MAWL](/viri/en/mawl#process)**—Model, Assist, Watch, and Leave—to help you practice.",
         "resources": [
          "sejmo-myfriends#share",
          "pouk"
@@ -714,7 +714,7 @@
        {
         "id": "sharing-the-conversation",
         "prompt": "One or two people do most of the talking in our Bible discussions.",
-        "guidance": "Revisit the **[Discovery Bible Study Facilitator's Notes](/viri/en/discovery-bible-study#dbs-everyone-shares)**. Invite quieter members to contribute, while allowing anyone to pass. Kindly ask those who have spoken more to pause so others can contribute. Use **[MAWL](/viri/en/mawl)** to help others share responsibility for facilitating.",
+        "guidance": "Revisit the **[Discovery Bible Study Facilitator's Notes](/viri/en/discovery-bible-study#dbs-everyone-shares)**. Invite quieter members to contribute, while allowing anyone to pass. Kindly ask those who have spoken more to pause so others can contribute. Use **[MAWL](/viri/en/mawl#process)** to help others share responsibility for facilitating.",
         "resources": [
          "odkrivanje-svetega-pisma#dbs-everyone-shares",
          "pouk"
@@ -777,7 +777,7 @@
        {
         "id": "sharing-responsibility",
         "prompt": "Everything depends on me, and others rarely take initiative.",
-        "guidance": "Use **[MAWL](/viri/en/mawl)** to help someone take responsibility, offer feedback, and gradually step back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to support growth and ownership.",
+        "guidance": "Use **[MAWL](/viri/en/mawl#process)** to help someone take responsibility, offer feedback, and gradually step back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to support growth and ownership.",
         "resources": [
          "pouk",
          "mentorski-coaching"
@@ -788,7 +788,7 @@
        {
         "id": "starting-new-groups",
         "prompt": "People in our group are reaching new friends. Should we bring everyone into our group?",
-        "guidance": "Use **[Release](/viri/en/sow-myfriends#release) / [Gather](/viri/en/root-myfriends#gather)** to help emerging disciple-makers start groups within their own oikos. Support them through **[MAWL](/viri/en/mawl)**. **[Multiplying Microchurches](/viri/en/multiplying-microchurches)** can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
+        "guidance": "Use **[Release](/viri/en/sow-myfriends#release) / [Gather](/viri/en/root-myfriends#gather)** to help emerging disciple-makers start groups within their own oikos. Support them through **[MAWL](/viri/en/mawl#process)**. **[Multiplying Microchurches](/viri/en/multiplying-microchurches)** can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
         "resources": [
          "sejmo-myfriends#release",
          "ukoreninimo-se-myfriends#gather"
@@ -811,7 +811,7 @@
        {
         "id": "feeling-unable",
         "prompt": "I know what to do, but I don't feel able to do it.",
-        "guidance": "Talk with someone about what is holding you back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to clarify your next step and **[MAWL](/viri/en/mawl)** to practice it together.",
+        "guidance": "Talk with someone about what is holding you back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to clarify your next step and **[MAWL](/viri/en/mawl#process)** to practice it together.",
         "resources": [
          "mentorski-coaching",
          "pouk"

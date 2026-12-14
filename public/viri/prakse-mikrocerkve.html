@@ -37,6 +37,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -58,7 +59,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -71,7 +72,17 @@ section{padding-block:clamp(40px,5vw,72px)}
 .ctas > .btn:not(.tool-pdf-download),.tool-share-link .btn{background:var(--ivory);border:1px solid var(--mid);color:var(--blue)}
 .ctas > .btn:not(.tool-pdf-download):hover,.tool-share-link .btn:hover{background:var(--paper)}
 .ctas > .btn{padding:12px 16px}
-.meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.ctas .compact-label{display:none}
+@media(max-width:880px){
+  .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
+  .ctas .btn > span:not(.compact-label){display:none}
+  .ctas .btn > .compact-label{display:inline}
+  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+}
+@media(max-width:360px){
+  .ctas > .btn{font-size:14px;padding-inline:9px}
+}
+.attr{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
 /* share dialog */
 .tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
@@ -92,12 +103,16 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
-section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+@media screen{
+  .hero:where(:not(.pathway-hero, :has(.myfriends-lead))){padding-block-end:clamp(16px,2vw,28px)}
+  section:where(.hero + .intro){padding-block-start:clamp(0px,2vw - 10px,10px)}
+  .hero .attr{margin-top:7px}
+}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -184,7 +199,20 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
-.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 17px/1.55 var(--sans);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
@@ -208,7 +236,6 @@ footer a{text-underline-offset:3px}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
-.attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
@@ -256,6 +283,45 @@ footer a{text-underline-offset:3px}
  .reflection-lines::before{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
  .reflection-lines::after{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
 }
+.handbook-band:has(.practice:not([open])){padding-block:clamp(22px,3vw,36px)}
+.practice.pathway-role > summary{
+  display:grid;grid-template-columns:1fr auto;gap:8px 16px;scroll-margin-top:16px;
+}
+.practice > summary h2{font-size:clamp(28px,3.8vw,42px);line-height:1.13}
+.practice-preview{grid-column:1;max-width:70ch;color:var(--ink-soft)}
+.practice[open] .practice-preview{display:none}
+.practice > .handbook-copy{margin-block-start:18px}
+.practice-application{
+  margin-block-start:24px;padding:clamp(16px,3vw,24px);border-radius:12px;
+  background:var(--ivory);color:var(--ink);border:1px solid var(--practice-color,var(--navy));
+  border-top-width:5px;break-inside:avoid;
+}
+.practice-application h3{font:700 clamp(17px,1.7vw,20px)/1.3 var(--display);margin-bottom:8px;color:inherit}
+@media screen and (prefers-color-scheme:dark){
+  .practice-application{background:var(--navy);color:var(--ivory);border-color:#8FB3D1}
+  body:has(#sow) .practice-application{border-color:#719ABB}
+  body:has(#root) .practice-application{border-color:var(--mid)}
+}
+.myfriends-art a:focus-visible path{stroke:var(--ochre);stroke-width:4px}
+@media print{
+  .practice .practice-preview,.practice.pathway-role > summary .pm{display:none}
+  .practice > summary{break-after:avoid}
+  .practice::details-content{content-visibility:visible}
+}
+.practice h3[id],#safeguarding{scroll-margin-block-start:16px}.practice summary h2{overflow-wrap:anywhere}
+.pathway-role > summary{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:44px;list-style:none;cursor:pointer
+}
+.pathway-role > summary::-webkit-details-marker{display:none}
+.pathway-role > summary .pm{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
+}
+.pathway-role > summary .pm svg{width:13px;height:13px}
+.pathway-role > summary:is(:hover,:focus-visible){color:var(--mid)}
+.pathway-role[open] > summary .pm{background:var(--navy);color:var(--ivory);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.pathway-role > summary .pm{transition:none}}
 .handbook-section{padding-block:clamp(28px,4vw,48px)}
 .handbook-section .wrap{border-top:1px solid var(--rule);padding-top:clamp(28px,4vw,48px)}
 .handbook-copy{max-width:70ch}
@@ -269,7 +335,7 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
-.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
 .handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
 .handbook-nav-divider .kz-break{min-block-size:37px}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
@@ -326,24 +392,22 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
         <span aria-hidden="true">/</span>
-        <span>Rastimo</span>
+        <a href="/viri/#grow"><span>Rastimo</span></a>
       </p>
       <h1 data-key="title">Prakse mikrocerkve</h1>
       <div class="ctas">
-        <button class="btn" type="button" onclick="window.print()">Natisni to stran</button>
-        <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Deli to stran</button>
+        <button class="btn" type="button" onclick="window.print()" aria-label="Natisni to stran"><span>Natisni to stran</span><span class="compact-label">Natisni</span></button>
+        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Deli to stran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Deli to stran</span><span class="compact-label">Deli</span></button>
       </div>
-      <p class="meta">Slovensko</p>
     </div>
   </section>
 
   <div class="wrap handbook-nav-intro"><p data-key="b1-nav-intro">Ta vodnik prinaša napotke za skupno življenje in prakse mikrocerkve. Izberite razdelek, ki ga potrebujete.</p></div>
-<div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#creeds">Apostolska in Nicejsko-carigrajska veroizpoved</a><a href="#children">Otroci v življenju mikrocerkve</a><a href="#lords-supper">Gospodova večerja</a><a href="#baptism">Krst</a><a href="#safeguarding">Smernice za zaščito, skrb in radodarnost</a></nav></div>
+<div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#creeds">Apostolska in Nicejsko-carigrajska veroizpoved</a><a href="#children">Otroci v življenju mikrocerkve</a><a href="#lords-supper">Gospodova večerja</a><a href="#baptism">Krst</a><a href="#confidentiality">Skrb, priznavanje grehov in zaupnost</a><a href="#safety">Varnost otrok in ranljivih odraslih</a><a href="#reconciliation">Spor in sprava</a><a href="#generosity">Radodarnost in varovala pri ravnanju z denarjem</a></nav></div>
 <div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>
-<section class="handbook-section handbook-band" id="creeds-section" aria-labelledby="creeds"><div class="wrap"><div class="handbook-copy"><h2 id="creeds" tabindex="-1" data-key="b1.1-h">Apostolska in Nicejsko-carigrajska veroizpoved</h2>
-<p data-key="b1.1.1">Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi. Ti veroizpovedi dajeta preprosta povzetka osrednjih krščanskih prepričanj, ukoreninjenih v Svetem pismu, in pomagata naše duhovne družine združevati okoli bistva vere.</p>
+<section class="handbook-section handbook-band" id="creeds-section" aria-labelledby="creeds"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="creeds" data-key="b1.1-h">Apostolska in Nicejsko-carigrajska veroizpoved</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi.</span></summary><div class="handbook-copy"><p data-key="b1.1.1">Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi. Ti veroizpovedi dajeta preprosta povzetka osrednjih krščanskih prepričanj, ukoreninjenih v Svetem pismu, in pomagata naše duhovne družine združevati okoli bistva vere.</p>
 <p data-key="b1.1.2">Veroizpovedi ne nadomeščata Svetega pisma. Sveto pismo ostaja naša končna avtoriteta za življenje, vero in poslanstvo. Pomagata pa nam ostajati v zgodovinski veri Cerkve in skupno življenje osredotočiti na evangelij Jezusa Kristusa.</p>
-<h3 data-key="b1.1.3">Apostolska veroizpoved</h3>
+<h3 id="apostles-creed" tabindex="-1" data-key="b1.1.3">Apostolska veroizpoved</h3>
 <p data-key="b1.1.4">Verujem v Boga, Očeta vsemogočnega, Stvarnika nebes in zemlje.</p>
 <p data-key="b1.1.5">In v Jezusa Kristusa, njegovega edinorojenega Sina, našega Gospoda, ki je bil spočet od Svetega Duha, rojen iz device Marije, trpel pod Poncijem Pilatom, bil križan, umrl in bil pokopan; šel je v smrtni kraj, na tretji dan je vstal od mrtvih, šel v nebesa, sedi na desnici Očeta; od tam pride sodit žive in mrtve.</p>
 <p data-key="b1.1.6">Verujem v Svetega Duha, sveto vesoljno Cerkev, občestvo svetih, odpuščanje grehov, vstajenje telesa in večno življenje. Amen.</p>
@@ -353,89 +417,80 @@ footer a{text-underline-offset:3px}
 <p data-key="b1.1.10">In v enega Gospoda Jezusa Kristusa, edinorojenega Sina Božjega, ki je iz Očeta rojen pred vsemi veki, Boga od Boga, Luč od Luči, pravega Boga od pravega Boga; rojenega, ne ustvarjenega, enega bistva z Očetom; po njem je vse ustvarjeno.</p>
 <p data-key="b1.1.11">Zaradi nas ljudi in zaradi našega zveličanja je prišel iz nebes in se je utelesil po Svetem Duhu iz Marije Device in postal človek. Bil je tudi križan za nas pod Poncijem Pilatom, trpel je in bil v grob položen. Tretji dan je od mrtvih vstal po pričevanju Pisma in je šel v nebesa; sedi na desnici Očeta; Spet bo prišel v slavi sodit žive in mrtve; njegovemu kraljestvu ne bo konca.</p>
 <p data-key="b1.1.12">In v Svetega Duha, Gospoda, ki oživlja; ki izhaja iz Očeta, ki ga z Očetom in Sinom molimo in slavimo; ki je govoril po prerokih.</p>
-<p data-key="b1.1.13">In v eno, sveto, vesoljno in apostolsko Cerkev. Priznavamo en krst v odpuščanje grehov. Pričakujemo vstajenje mrtvih in življenje v prihodnjem veku. Amen.</p></div></div></section>
-<section class="handbook-section handbook-band paper" id="children-section" aria-labelledby="children"><div class="wrap"><div class="handbook-copy"><h2 id="children" tabindex="-1" data-key="b1.2-h">Otroci v življenju mikrocerkve</h2>
-<p data-key="b1.2.1">Mikrocerkev je duhovna družina. Otroci ne motijo življenja cerkve – so del družine. Želimo, da naši otroci doživijo Jezusa, da zanje molimo, da slišijo Sveto pismo, vidijo, kako se vera naravno živi, in se učijo sodelovati v življenju Božjega ljudstva na način, primeren njihovi starosti.</p>
+<p data-key="b1.1.13">In v eno, sveto, vesoljno in apostolsko Cerkev. Priznavamo en krst v odpuščanje grehov. Pričakujemo vstajenje mrtvih in življenje v prihodnjem veku. Amen.</p></div></details></div></section>
+<section class="handbook-section handbook-band paper" id="children-section" aria-labelledby="children"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="children" data-key="b1.2-h">Otroci v življenju mikrocerkve</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Mikrocerkev je duhovna družina.</span></summary><div class="handbook-copy"><p data-key="b1.2.1">Mikrocerkev je duhovna družina. Otroci ne motijo življenja cerkve – so del družine. Želimo, da naši otroci doživijo Jezusa, da zanje molimo, da slišijo Sveto pismo, vidijo, kako se vera naravno živi, in se učijo sodelovati v življenju Božjega ljudstva na način, primeren njihovi starosti.</p>
 <p data-key="b1.2.2">Otrokom ni treba sodelovati enako kot odraslim, vendar morajo vedeti, da pripadajo družini. Cilj ni ustvariti ločenega programa za otroke, temveč vsaki mikrocerkvi pomagati živeti kot prava duhovna družina, v kateri so otroci dobrodošli, cenjeni, zaščiteni in vključeni.</p>
 <p data-key="b1.2.3"><b>V naših mikrocerkvah naj otroci:</b></p>
 <ul><li data-key="b1.2.4.1">se počutijo sprejete in cenjene,</li><li data-key="b1.2.4.2">doživijo ljubezen in molitev, v katerih je Jezus v središču,</li><li data-key="b1.2.4.3">spoznavajo Sveto pismo na način, primeren njihovi starosti,</li><li data-key="b1.2.4.4">smiselno sodelujejo, niso zgolj v varstvu,</li><li data-key="b1.2.4.5">doživljajo, kako odrasli s svojim zgledom živijo vero, častijo Boga, so mu poslušni, se pokesajo in sodelujejo pri Božjem poslanstvu.</li></ul>
-<h3 data-key="b1.2.5">Praktični načini vključevanja otrok pri Družinski mizi</h3>
+<h3 id="including-children" tabindex="-1" data-key="b1.2.5">Praktični načini vključevanja otrok pri Družinski mizi</h3>
 <ul><li data-key="b1.2.6.1">Začnite s skupnim obrokom. Obroki naravno vključujejo otroke in utrjujejo zavest, da smo družina.</li><li data-key="b1.2.6.2">Naj bo slavljenje preprosto in naj vključuje vse. <a href="/viri/pesmarica">Kratka pesem</a>, psalm ali molitev Oče naš so primerni tudi za otroke. Jezus je sprejel otroško hvalo in njihovo sodelovanje nas spominja, da takšnim pripada Božje kraljestvo.</li><li data-key="b1.2.6.3">Otrokom omogočite sodelovanje pri odkrivanju Svetega pisma na njim primeren način. Ko preberete odlomek, jih vprašajte, kaj so opazili. Lahko jih tudi povabite, da narišejo del zgodbe, jo odigrajo, preprosto obnovijo ali odgovorijo na eno preprosto vprašanje iz odlomka.</li><li data-key="b1.2.6.4">Molite za blagoslov otrok. Z dovoljenjem staršev redno molite preproste molitve blagoslova za otroke po Jezusovem zgledu v Marku 10,13–16.</li><li data-key="b1.2.6.5">Pomagajte otrokom oblikovati preproste korake »Jaz bom …«. Spodbudite jih k enemu majhnemu dejanju poslušnosti, ki ga lahko naredijo v tem tednu: da so prijazni, nekomu odpustijo, molijo za prijatelja, pomagajo doma ali povedo nekaj, kar so se naučili o Jezusu.</li><li data-key="b1.2.6.6">Omogočite otrokom sodelovanje v poslanstvu. Lahko pomagajo sprejemati goste, molijo za ljudi, izdelujejo voščilnice, služijo sosedom, povabijo prijatelje ali sodelujejo pri preprostih dejanjih skrbi. Ni jim treba čakati, da odrastejo, da bi se naučili, da hoja za Jezusom vključuje ljubezen do drugih.</li><li data-key="b1.2.6.7"><b>Razmislite o preprostem ponavljajočem se bogoslužnem odzivu.</b> Izmenjava vprašanj in odgovorov lahko otrokom pomaga zapomniti si, kdo smo in k čemu nas je Jezus poklical. Na primer:<ul class="handbook-dialogue"><li><div class="dialogue-pair"><p><b>Voditelj:</b> K čemu nas je Jezus poklical?</p><p><b>Vsi:</b> Da gremo in delamo učence.</p></div></li><li><div class="dialogue-pair"><p><b>Voditelj:</b> Preden lahko delamo učence, moramo …</p><p><b>Vsi:</b> Biti učenci.</p></div></li><li><div class="dialogue-pair"><p><b>Voditelj:</b> Kako postajamo učenci?</p><p><b>Vsi:</b> Tako da smo z Jezusom, postajamo podobni Jezusu in delamo, kar je delal Jezus.</p></div></li><li><div class="dialogue-pair"><p><b>Voditelj:</b> Koga nam je Jezus poslal na pomoč?</p><p><b>Vsi:</b> Svetega Duha.</p></div></li><li><div class="dialogue-pair"><p><b>Voditelj:</b> Kaj Sveti Duh v nas razvija in nam daje?</p><p><b>Vsi:</b> Sad in darove.</p></div></li></ul></li></ul>
-<p data-key="b1.2.7">Otrokom ni treba vsakič početi vsega, kar počnejo odrasli. Pri nekaterih delih <a href="/viri/druzinska-miza">Družinske mize</a> lahko neposredno sodelujejo, pri drugih pa jim lahko bolj ustreza preprosta dejavnost v bližini. Bistveno je, da ohranimo občutek: smo ena družina.</p>
+<p data-key="b1.2.7">Otrokom ni treba vsakič početi vsega, kar počnejo odrasli. Pri nekaterih delih <a href="/viri/druzinska-miza?mode=guide">Družinske mize</a> lahko neposredno sodelujejo, pri drugih pa jim lahko bolj ustreza preprosta dejavnost v bližini. Bistveno je, da ohranimo občutek: smo ena družina.</p>
 <p data-key="b1.2.8"><b>Nekatere mikrocerkve bodo:</b></p>
 <ul><li data-key="b1.2.9.1">vključevale otroke ves čas in jih občasno nagovorile z njim prilagojenimi vprašanji ali nalogami</li><li data-key="b1.2.9.2">vključevale otroke pri obroku, slavljenju, molitvi in branju Svetega pisma, nato pa jim ponudile starosti primerno dejavnost v bližini</li><li data-key="b1.2.9.3">izmenjevale odrasle, ki otrokom pomagajo sodelovati, pri tem pa poskrbele za preglednost in skrb</li><li data-key="b1.2.9.4">pripravile kratek »čas za otroke«, povezan z istim odlomkom, ki ga berejo odrasli</li></ul>
 <p data-key="b1.2.10">Za otroke so v prvi vrsti odgovorni starši, mikrocerkev pa jih podpira kot duhovna družina. Ne glede na izbrani pristop naj bodo otroci varni, na očeh, dobrodošli in smiselno vključeni.</p>
-<p data-key="b1.2.11">Njihovo premikanje, šepetanje, vprašanja, risbe, molitve in mali »amen« nas spominjajo, da je Cerkev živa in da Bog rad deluje skozi družine in generacije.</p></div></div></section>
-<section class="handbook-section handbook-band" id="lords-supper-section" aria-labelledby="lords-supper"><div class="wrap"><div class="handbook-copy"><h2 id="lords-supper" tabindex="-1" data-key="b1.3-h">Gospodova večerja</h2>
-<p data-key="b1.3.1">Gospodova večerja je dar, ki ga je Jezus dal svojemu ljudstvu. Je preprosto in sveto dejanje slavljenja, pri katerem se Jezusovi sledilci spominjajo njegovega telesa, danega za nas, in njegove krvi, prelite v odpuščanje grehov (Luka 22,19–20; 1 Korinčanom 11,23–26). Ko skupaj jemljemo kruh in kelih, se spominjamo Kristusove smrti, se zahvaljujemo za njegovo milost in skupaj oznanjamo evangelij.</p>
+<p data-key="b1.2.11">Njihovo premikanje, šepetanje, vprašanja, risbe, molitve in mali »amen« nas spominjajo, da je Cerkev živa in da Bog rad deluje skozi družine in generacije.</p></div></details></div></section>
+<section class="handbook-section handbook-band" id="lords-supper-section" aria-labelledby="lords-supper"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="lords-supper" data-key="b1.3-h">Gospodova večerja</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Gospodova večerja je dar, ki ga je Jezus dal svojemu ljudstvu.</span></summary><div class="handbook-copy"><p data-key="b1.3.1">Gospodova večerja je dar, ki ga je Jezus dal svojemu ljudstvu. Je preprosto in sveto dejanje slavljenja, pri katerem se Jezusovi sledilci spominjajo njegovega telesa, danega za nas, in njegove krvi, prelite v odpuščanje grehov (Luka 22,19–20; 1 Korinčanom 11,23–26). Ko skupaj jemljemo kruh in kelih, se spominjamo Kristusove smrti, se zahvaljujemo za njegovo milost in skupaj oznanjamo evangelij.</p>
 <p data-key="b1.3.2">Gospodova večerja ni le osebna. Obhajamo jo kot duhovna družina. Spominja nas, da pripadamo Jezusu in drug drugemu.</p>
 <p data-key="b1.3.3"><b>V naši mreži Gospodovo večerjo razumemo kot:</b></p>
 <ul><li data-key="b1.3.4.1">zapoved, ki jo je Jezus dal svojim učencem</li><li data-key="b1.3.4.2">spomin na Kristusovo smrt za nas</li><li data-key="b1.3.4.3">oznanjevanje evangelija, dokler se ne vrne</li><li data-key="b1.3.4.4">skupno dejanje slavljenja, zahvaljevanja in spominjanja zaveze</li><li data-key="b1.3.4.5">znamenje naše edinosti kot njegovega ljudstva</li></ul>
 <p data-key="b1.3.5">Kruh in kelih nas ne odrešujeta. Odrešeni smo z milostjo po veri v Jezusa Kristusa. Hkrati Gospodova večerja ni nekaj vsakdanjega, kar jemljemo zlahka. Je sveto dejanje, ki ga je Jezus dal svojemu ljudstvu, da ga krepi in oblikuje, ko se ga v veri spominja.</p>
-<h3 data-key="b1.3.6">Komu je namenjena</h3>
+<h3 id="who-the-lords-supper-is-for" tabindex="-1" data-key="b1.3.6">Komu je namenjena</h3>
 <p data-key="b1.3.7">Gospodova večerja je namenjena Jezusovim sledilcem – tistim, ki so se mu predali in hodijo z njim. Zato spodbujamo vse, ki jo obhajajo, naj to počnejo z vero, s spreobrnjenjem in z iskrenostjo pred Gospodom.</p>
 <p data-key="b1.3.8">H Gospodovi večerji ljudi ne vabimo kot k prvemu koraku k Jezusu, temveč kot k dejanju vere, v kateri že hodijo z njim. Tisti, ki Jezusu še ne zaupajo, so dobrodošli, da opazujejo, razmišljajo in molijo.</p>
 <p data-key="b1.3.9">Otroci so del duhovne družine in naj bodo prisotni v življenju mikrocerkve. Spodbujamo jih k sodelovanju pri Gospodovi večerji, ko sami zaupajo Jezusu in lahko kruh in kelih prejmejo z razumevanjem in spoštovanjem. Starši in voditelji naj jih pri tem usmerjajo z molitvijo, Svetim pismom in modrostjo.</p>
-<h3 data-key="b1.3.10">Beseda o preizkušanju samega sebe</h3>
+<h3 id="self-examination" tabindex="-1" data-key="b1.3.10">Beseda o preizkušanju samega sebe</h3>
 <p data-key="b1.3.11">Sveto pismo nas svari, naj Gospodove večerje ne obhajamo nevredno (1 Korinčanom 11,27–29). To ne pomeni, da moramo biti pred tem popolni. Pomeni pa, da pridemo iskreno.</p>
 <p data-key="b1.3.12">Pridemo s kesanjem za grehe, z zaupanjem v Kristusa in s prepoznavanjem telesa – z Jezusom in njegovim ljudstvom ravnamo spoštljivo in ljubeče. Pri Gospodovi večerji ni prostora za pretvarjanje. Namenjena je Jezusovim sledilcem, ki vedo, da potrebujejo usmiljenje.</p>
 <p data-key="b1.3.13">Pred obhajanjem Gospodove večerje si vzemite čas, da priznate grehe, odpustite drugim, poiščete <a href="/viri/prakse-mikrocerkve#reconciliation">spravo</a>, kjer je potrebna, se spomnite evangelija in se zahvalite, da nas Kristus sprejema po milosti.</p>
 <h3 id="how-we-practice-the-lords-supper" tabindex="-1" data-key="b1.3.14">Kako obhajamo Gospodovo večerjo</h3>
-<p data-key="b1.3.15">Gospodovo večerjo lahko preprosto in spoštljivo obhajamo doma, ob mizi ali v drugem primernem okolju. Ta čas lahko vodi zrel Jezusov sledilec ali moderator <a href="/viri/druzinska-miza">Družinske mize</a>.</p>
+<p data-key="b1.3.15">Gospodovo večerjo lahko preprosto in spoštljivo obhajamo doma, ob mizi ali v drugem primernem okolju. Ta čas lahko vodi zrel Jezusov sledilec ali moderator <a href="/viri/druzinska-miza?mode=guide">Družinske mize</a>.</p>
 <p data-key="b1.3.16">Ko mikrocerkev obhaja Gospodovo večerjo, uporabite kruh in kelih. Tradicionalno se uporablja vino; po potrebi je sprejemljiva alternativa grozdni sok. Na začetku pripravite kruh in napolnite kelih.</p>
 <p data-key="b1.3.17"><b>Ta čas vodite takole:</b></p>
-<ol><li data-key="b1.3.18.1"><b>Preberite 1 Korinčanom 11,23–29.</b></li><li data-key="b1.3.18.2"><b>Pojasnite, komu je Gospodova večerja namenjena.</b> Lahko rečete:<ul><li>Danes se skupaj spominjamo Jezusa s hvaležnostjo in z vero. Ko vzamemo kruh in kelih, se spominjamo, kaj je Jezus storil za nas, in izražamo svoje zaupanje vanj. Če to velja zate, si dobrodošel/-la, da sodeluješ pri tem obroku. Če ne, je tudi to v redu. Ta čas lahko izkoristiš za opazovanje, razmislek in molitev.</li></ul></li><li data-key="b1.3.18.3"><b>Povabite člane skupine, naj preiščejo svoja srca.</b> Če so med njimi razdori ali nerazrešen greh, jih spodbudite k <a href="/viri/prakse-mikrocerkve#reconciliation">spravi</a>. Lahko rečete:<ul><li>Preden jemo in pijemo, si vzemimo trenutek, da preiščemo svoja srca, priznamo svoje grehe, poiščemo spravo in prejmemo njegovo milost.</li></ul></li><li data-key="b1.3.18.4"><b>Skupaj vzemite kruh.</b> Lahko rečete:<ul><li>Skupaj vzemimo kruh v spomin na Jezusove besede: »To je moje telo za vas. To delajte v moj spomin.«</li></ul></li><li data-key="b1.3.18.5"><b>Skupaj vzemite kelih.</b> Lahko rečete:<ul><li>Prav tako skupaj vzemimo kelih v spomin na Jezusove besede: »Ta kelih je nova zaveza v moji krvi. Kolikorkrat boste pili, delajte to v moj spomin.«</li></ul></li><li data-key="b1.3.18.6"><b>Zaključite s kratko molitvijo.</b> Zahvalite se Jezusu za njegovo žrtev in milost. Lahko rečete:<ul><li>Jezus, spominjamo se tvoje žrtve, se zahvaljujemo za tvojo milost in pričakujemo tvojo vrnitev. Okrepi nas, da bomo kot tvoje ljudstvo živeli v veri, edinosti in ljubezni. Amen.</li></ul></li></ol></div></div></section>
-<section class="handbook-section handbook-band paper" id="baptism-section" aria-labelledby="baptism"><div class="wrap"><div class="handbook-copy"><h2 id="baptism" tabindex="-1" data-key="b1.4-h">Krst</h2>
-<p data-key="b1.4.1">Krst je Jezusov dar ter dejanje poslušnosti in zvestobe njemu. V Novi zavezi je tesno povezan s spreobrnjenjem, z vero, odpuščanjem, novim življenjem in pripadnostjo Jezusovemu ljudstvu (Matej 28,18–20; Apostolska dela 2,38–41; Rimljanom 6,3–4).</p>
+<ol><li data-key="b1.3.18.1"><b>Preberite 1 Korinčanom 11,23–29.</b></li><li data-key="b1.3.18.2"><b>Pojasnite, komu je Gospodova večerja namenjena.</b> Lahko rečete:<ul><li>Danes se skupaj spominjamo Jezusa s hvaležnostjo in z vero. Ko vzamemo kruh in kelih, se spominjamo, kaj je Jezus storil za nas, in izražamo svoje zaupanje vanj. Če to velja zate, si dobrodošel/-la, da sodeluješ pri tem obroku. Če ne, je tudi to v redu. Ta čas lahko izkoristiš za opazovanje, razmislek in molitev.</li></ul></li><li data-key="b1.3.18.3"><b>Povabite člane skupine, naj preiščejo svoja srca.</b> Če so med njimi razdori ali nerazrešen greh, jih spodbudite k <a href="/viri/prakse-mikrocerkve#reconciliation">spravi</a>. Lahko rečete:<ul><li>Preden jemo in pijemo, si vzemimo trenutek, da preiščemo svoja srca, priznamo svoje grehe, poiščemo spravo in prejmemo njegovo milost.</li></ul></li><li data-key="b1.3.18.4"><b>Skupaj vzemite kruh.</b> Lahko rečete:<ul><li>Skupaj vzemimo kruh v spomin na Jezusove besede: »To je moje telo za vas. To delajte v moj spomin.«</li></ul></li><li data-key="b1.3.18.5"><b>Skupaj vzemite kelih.</b> Lahko rečete:<ul><li>Prav tako skupaj vzemimo kelih v spomin na Jezusove besede: »Ta kelih je nova zaveza v moji krvi. Kolikorkrat boste pili, delajte to v moj spomin.«</li></ul></li><li data-key="b1.3.18.6"><b>Zaključite s kratko molitvijo.</b> Zahvalite se Jezusu za njegovo žrtev in milost. Lahko rečete:<ul><li>Jezus, spominjamo se tvoje žrtve, se zahvaljujemo za tvojo milost in pričakujemo tvojo vrnitev. Okrepi nas, da bomo kot tvoje ljudstvo živeli v veri, edinosti in ljubezni. Amen.</li></ul></li></ol></div></details></div></section>
+<section class="handbook-section handbook-band paper" id="baptism-section" aria-labelledby="baptism"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="baptism" data-key="b1.4-h">Krst</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Krst je Jezusov dar ter dejanje poslušnosti in zvestobe njemu.</span></summary><div class="handbook-copy"><p data-key="b1.4.1">Krst je Jezusov dar ter dejanje poslušnosti in zvestobe njemu. V Novi zavezi je tesno povezan s spreobrnjenjem, z vero, odpuščanjem, novim življenjem in pripadnostjo Jezusovemu ljudstvu (Matej 28,18–20; Apostolska dela 2,38–41; Rimljanom 6,3–4).</p>
 <p data-key="b1.4.2"><b>V naši mreži krst razumemo kot:</b></p>
 <ul><li data-key="b1.4.3.1">zapoved, ki jo je Jezus dal svojim učencem</li><li data-key="b1.4.3.2">dejanje, tesno povezano s spreobrnjenjem, z vero in zvestobo Jezusu</li><li data-key="b1.4.3.3">vidno znamenje očiščenja, odpuščanja in novega življenja, ki ga Bog daje v Kristusu</li><li data-key="b1.4.3.4">javno poistovetenje z Jezusovo smrtjo, pokopom in vstajenjem</li><li data-key="b1.4.3.5">praznovanje z duhovno družino in oikosom krščenca</li></ul>
 <p data-key="b1.4.4">Krst nas ne odrešuje. Odrešenje je Božji dar milosti, ki ga prejmemo po veri v Jezusa Kristusa. Ko <a href="/viri/prakse-mikrocerkve#nicene-creed">Nicejsko-carigrajska veroizpoved</a> govori o »enem krstu v odpuščanje grehov«, povzema svetopisemski jezik, ki krst tesno povezuje z evangeljsko obljubo odpuščanja. Ne izraža pa zamisli, da si z vodo samo prislužimo odrešenje ali da ga voda povzroči.</p>
-<h3 data-key="b1.4.5">Kdo naj se krsti?</h3>
+<h3 id="who-should-be-baptized" tabindex="-1" data-key="b1.4.5">Kdo naj se krsti?</h3>
 <p data-key="b1.4.6">V Apostolskih delih se krstijo ljudje, ki slišijo dobro novico, se spreobrnejo, verujejo in se obrnejo k Jezusu. Zato k krstu spodbujamo vsakogar, ki se je osebno predal Jezusu in še ni bil krščen. Krst ne zahteva dolgega obdobja duhovnega zorenja ali zaključenega programa; je naraven začetni korak poslušnosti.</p>
 <p data-key="b1.4.7">Apostolska dela opisujejo tudi krst celih družin (Apostolska dela 10,44–48; 16,14–15; 16,31–34). Sveto pismo ne navaja starosti ali okoliščin vsakega posameznika in zvesti kristjani so te odlomke razumeli različno. Zato spoštujemo Jezusove sledilce na obeh straneh tega vprašanja. Nekateri krščujejo tiste, ki osebno izpovejo vero v Jezusa; drugi vključujejo tudi otroke v verujoči družini kot znamenje skupne zvestobe družine Jezusu.</p>
 <p data-key="b1.4.8">Te razlike ne postavljamo kot meje našega občestva. Molite, preučujte Sveto pismo in po potrebi poiščite modrost pri zrelih voditeljih. Ne glede na prakso družine naj krst jasno kaže na Jezusa in njegov evangelij. Ljudem še naprej pomagamo, da se v skladu s svojimi zmožnostmi osebno odzovejo na evangelij: se spreobrnejo, verujejo, predajo Jezusu in se učijo hoditi za njim.</p>
-<h3 data-key="b1.4.9">Opomba za naše rimskokatoliško okolje</h3>
+<h3 id="roman-catholic-context" tabindex="-1" data-key="b1.4.9">Opomba za naše rimskokatoliško okolje</h3>
 <p data-key="b1.4.10">Veliko ljudi v Sloveniji je bilo krščenih kot dojenčki. K temu pristopamo ponižno, ljubeče in s pastoralno modrostjo, spoštujemo družine in se zavedamo, da je imel krst dojenčka pogosto globok pomen. Ko ljudje, krščeni kot dojenčki, pozneje osebno začnejo verovati v Jezusa, jim pomagajte v molitvi premisliti, kaj zanje zdaj pomeni zvesta poslušnost.</p>
 <ul><li data-key="b1.4.11.1"><b>Če oseba verjame, da naj bo krst osebna izpoved vere,</b> praznujte ta korak kot iskreno poslušnost, ne kot zavrnitev družine.</li><li data-key="b1.4.11.2"><b>Če oseba verjame, da krst v otroštvu zadostuje,</b> jo spodbudite k javni izpovedi vere na praznovanju z njenim oikosom. Naj pove svojo zgodbo ter jasno izpove zaupanje v Jezusa in zavezanost hoji z njim.</li></ul>
 <p data-key="b1.4.12">Ljudi ne smemo siliti v nobeno smer. Izogibamo se prepirom in se osredotočamo na to, da jim pomagamo zvesto hoditi za Jezusom.</p>
-<h3 data-key="b1.4.13">Kako obhajamo krst</h3>
+<h3 id="how-we-practice-baptism" tabindex="-1" data-key="b1.4.13">Kako obhajamo krst</h3>
 <p data-key="b1.4.14">Za krst ne potrebujemo posebne stavbe ali poklicnega duhovnika. Lahko se zgodi v reki, jezeru, bazenu ali drugem primernem kraju. Mikrocerkev in, kadar je mogoče, širša mreža naj krst praznujeta in sta mu priča.</p>
 <p data-key="b1.4.15"><b>Ko je nekdo pripravljen na krst:</b></p>
-<ol><li data-key="b1.4.16.1"><b>Povabite njegov oikos.</b> Spodbudite osebo, ki se bo krstila, naj povabi družino, prijatelje in druge pomembne ljudi, tudi tiste, ki Jezusa še ne poznajo. Krst je naravna priložnost, da slišijo in vidijo evangelij.</li><li data-key="b1.4.16.2"><b>Delite zgodbo.</b> Povabite osebo, naj pove, kako je doživela Jezusa, zakaj ji je krst pomemben in kaj pomeni hoditi z njim.</li><li data-key="b1.4.16.3"><b>Izpovejte vero.</b> Postavite preprosta vprašanja, kot so:<ul><li>Ali veruješ, da je Jezus vstali Odrešenik in Gospod?</li><li>Ali si svoje zaupanje položil/-a v Jezusa kot svojega Gospoda in Odrešenika?</li><li>Ali si pripravljen/-a hoditi z njim vse dni svojega življenja?</li><li>Na vsako vprašanje lahko oseba odgovori: »Da.«</li></ul></li><li data-key="b1.4.16.4"><b>Krstite z vodo.</b> Krstite v imenu Očeta in Sina in Svetega Duha. Potopitev lepo ponazarja našo združenost z Jezusom v njegovi smrti, pokopu in vstajenju (Rimljanom 6,3–4), vendar je pomen krsta pomembnejši od količine vode ali načina krščevanja.</li><li data-key="b1.4.16.5"><b>Praznujte.</b> Molite za blagoslov krščene osebe ali družine, z veseljem jo sprejmite in skupaj praznujte kot duhovna družina.</li></ol>
-<p data-key="b1.4.17">Krst ni ciljna črta. Vidno zaznamuje začetek življenja pod Jezusovim gospostvom znotraj njegovega ljudstva.</p></div></div></section>
-<section class="handbook-section handbook-band" id="safeguarding-section" aria-labelledby="safeguarding"><div class="wrap"><div class="handbook-copy"><h2 id="safeguarding" tabindex="-1" data-key="b1.5-h">Smernice za zaščito, skrb in radodarnost</h2>
-<p data-key="b1.5.1">Mikrocerkve so duhovne družine, vendar niso namenjene delovanju kot terapevtske skupine, krizni centri ali finančne ustanove. Želimo dobro ljubiti drug drugega, hoditi v luči, skrbeti za ranljive in graditi zaupanje v mreži. Te smernice pomagajo zaščititi ljudi in voditelje ter ohranjati zdravo skupno življenje.</p>
-<p data-key="b1.5.2">Mikrocerkve še naprej vodijo lokalni voditelji, vendar niso izolirane. Ko težava preseže to, kar najbližji lahko modro in varno obravnavajo, razširite krog podpore – od zaupanja vrednih lokalnih voditeljev do diakonov v regionalnih ekipah ali starešin v državni ekipi, kakor je potrebno. Cilj je zagotoviti zaščito, modrost, odgovornost in zdravo samostojnost na lokalni ravni, ne pa nadzora.</p>
-<h3 id="confidentiality" tabindex="-1" data-key="b1.5.3">1. Skrb, priznavanje grehov in zaupnost</h3>
-<p data-key="b1.5.4">Želimo, da so mikrocerkve prostor, kjer lahko ljudje stvari prinesejo na svetlo, prejmejo molitev ter izkusijo milost, odpuščanje in svobodo. Pri tem moramo ravnati modro in skrbno.</p>
-<ul><li data-key="b1.5.5.1">Nikogar ne smemo siliti, naj deli osebne podrobnosti.</li><li data-key="b1.5.5.2">Priznavanje grehov ne sme biti nikoli prisiljeno ali uporabljeno za nadzor nad nekom.</li><li data-key="b1.5.5.3">S tem, kar ljudje delijo v mikrocerkvi, moramo ravnati spoštljivo in skrbno.</li><li data-key="b1.5.5.4">Člani ne smejo opravljati drugih zaradi tega, kar so povedali.</li></ul>
-<p data-key="b1.5.6">Zaupnost je pomembna, vendar ni absolutna. Če je nekdo v nevarnosti, če je ogrožen otrok ali ranljiva oseba, če izvemo za zlorabo, grožnje z nasiljem ali nezakonita dejanja, tega ne skrivamo. Takoj razširite krog podpore in vključite pristojne organe ali nujno pomoč, kadar je to potrebno.</p>
-<h3 data-key="b1.5.7">2. Varnost otrok in ranljivih odraslih</h3>
-<p data-key="b1.5.8">Otroci so del duhovne družine in pri njihovi varnosti ni prostora za popuščanje. Mikrocerkve naj ravnajo modro, poskrbijo za preglednost in postavijo jasne meje.</p>
-<ul><li data-key="b1.5.9.1">Poskrbite, da varstvo otrok poteka na očeh drugih in da je jasno, kdo je zanj odgovoren.</li><li data-key="b1.5.9.2">V občutljivih okoliščinah se izogibajte srečanjem na samem med dvema osebama.</li><li data-key="b1.5.9.3">Poskrbite, da starši vedo, kje so njihovi otroci in kdo skrbi zanje.</li><li data-key="b1.5.9.4">Za molitev, blagoslov, prevoz ali varstvo otrok pridobite dovoljenje staršev in ga spoštujte.</li><li data-key="b1.5.9.5">Če se pojavi skrb, hitro razširite krog podpore in upoštevajte zakonske zahteve.</li></ul>
-<p data-key="b1.5.10">Cilj ni strah, temveč zvesta skrb. Zdrava duhovna družina naj bo varen kraj za otroke, ranljive odrasle in vsakogar, ki je lahko ogrožen.</p>
-<h3 id="reconciliation" tabindex="-1" data-key="b1.5.11">3. Spor in sprava</h3>
-<p data-key="b1.5.12">Ker so mikrocerkve družine, bodo nastajali tudi spori. Naš cilj je sprava, ne izogibanje. Želimo govoriti resnico v ljubezni, odpuščati, kakor je bilo odpuščeno nam, in varovati edinost, ne da bi prezrli greh ali škodo.</p>
-<p data-key="b1.5.13"><b>Preprosti koraki iz Mateja 18,15–17:</b></p>
-<ol><li data-key="b1.5.14.1">Pojdite k osebi na samem in ji povejte resnico v ljubezni.</li><li data-key="b1.5.14.2">Po potrebi pripeljite enega ali dva zrela Jezusova sledilca, ki lahko pomagata.</li><li data-key="b1.5.14.3">Če je situacija resna, dolgotrajna, nevarna ali vključuje lokalnega voditelja, razširite krog podpore.</li></ol>
-<p data-key="b1.5.15">Vsi spori niso enaki. Običajno nesoglasje rešujemo ponižno in z neposrednim pogovorom. Pri vzorcih manipulacije, prisile, groženj, zlorabe ali povzročanja škode pa je treba takoj vključiti širšo podporo. Sprave nikoli ne smemo uporabiti za pritisk na nekoga, naj ostane v nevarni situaciji.</p>
-<h3 id="generosity" tabindex="-1" data-key="b1.5.16">4. Radodarnost in varovala pri ravnanju z denarjem</h3>
-<p data-key="b1.5.17">Radodarnost živimo kot slavljenje, hkrati pa varujemo poštenost in se izogibamo pritisku. Denar ne sme nikoli postati vir nadzora, favoriziranja, zmede ali manipulacije.</p>
-<p data-key="b1.5.18">Mikrocerkve naj med <a href="/viri/druzinska-miza">Družinsko mizo</a> ne zbirajo ali hranijo denarja.</p>
-<ul><li data-key="b1.5.19.1">Ne podajajte košarice za darove.</li><li data-key="b1.5.19.2">Ne hranite skupne gotovinske blagajne.</li><li data-key="b1.5.19.3">Ne pritiskajte na ljudi, naj darujejo.</li><li data-key="b1.5.19.4">Darovanja ne povezujte s pripadnostjo, z voditeljstvom, vplivom ali duhovno zrelostjo.</li></ul>
-<p data-key="b1.5.20"><b>Ko prepoznate potrebo, jo raje zadovoljite na preprost in pregleden način:</b></p>
-<ul><li data-key="b1.5.21.1">skupaj pojdite kupit, kar je potrebno, na primer živila ali potrebščine</li><li data-key="b1.5.21.2">kupite darilni bon in z njim skupaj nekoga blagoslovite</li><li data-key="b1.5.21.3">služite s svojim časom in praktično pomočjo, na primer z obroki, s pomočjo pri selitvi, z varstvom otrok ali s popravili</li><li data-key="b1.5.21.4">če je primerno neposredno plačati račun, to storite ob jasnem dogovoru in pregledno</li></ul>
-<p data-key="b1.5.22">Darovanje mora biti vedno prostovoljno. Ko se pojavi večja ali dolgotrajna finančna potreba, razširite krog podpore, namesto da jo poskušate reševati zasebno znotraj mikrocerkve.</p>
-<p data-key="b1.5.23">Te smernice niso namenjene temu, da bi življenje duhovne družine postalo formalno ali nadzorovano. Širši odnosi nam pomagajo dobro ljubiti, zaščititi ranljive, skrbno ravnati z zaupanjem in ohranjati zdravo lokalno odgovornost, ko mikrocerkve rastejo in se množijo.</p></div></div></section>
+<ol><li data-key="b1.4.16.1"><b>Povabite njegov <a href="/viri/zemljevid-oikos">oikos</a>.</b> Spodbudite osebo, ki se bo krstila, naj povabi družino, prijatelje in druge pomembne ljudi, tudi tiste, ki Jezusa še ne poznajo. Krst je naravna priložnost, da slišijo in vidijo evangelij.</li><li data-key="b1.4.16.2"><b>Delite zgodbo.</b> Povabite osebo, naj pove, kako je doživela Jezusa, zakaj ji je krst pomemben in kaj pomeni hoditi z njim.</li><li data-key="b1.4.16.3"><b>Izpovejte vero.</b> Postavite preprosta vprašanja, kot so:<ul><li>Ali veruješ, da je Jezus vstali Odrešenik in Gospod?</li><li>Ali si svoje zaupanje položil/-a v Jezusa kot svojega Gospoda in Odrešenika?</li><li>Ali si pripravljen/-a hoditi z njim vse dni svojega življenja?</li><li>Na vsako vprašanje lahko oseba odgovori: »Da.«</li></ul></li><li data-key="b1.4.16.4"><b>Krstite z vodo.</b> Krstite v imenu Očeta in Sina in Svetega Duha. Potopitev lepo ponazarja našo združenost z Jezusom v njegovi smrti, pokopu in vstajenju (Rimljanom 6,3–4), vendar je pomen krsta pomembnejši od količine vode ali načina krščevanja.</li><li data-key="b1.4.16.5"><b>Praznujte.</b> Molite za blagoslov krščene osebe ali družine, z veseljem jo sprejmite in skupaj praznujte kot duhovna družina.</li></ol>
+<p data-key="b1.4.17">Krst ni ciljna črta. Vidno zaznamuje začetek življenja pod Jezusovim gospostvom znotraj njegovega ljudstva.</p></div></details></div></section>
+<section class="handbook-section handbook-band" id="safeguarding-section"><div class="wrap"><div class="handbook-copy"><h2 id="safeguarding" tabindex="-1">Smernice za zaščito, skrb in radodarnost</h2><p data-key="b1.5-shared.1">Mikrocerkve so duhovne družine, vendar niso namenjene delovanju kot terapevtske skupine, krizni centri ali finančne ustanove. Želimo dobro ljubiti drug drugega, hoditi v luči, skrbeti za ranljive in graditi zaupanje v mreži. Te smernice pomagajo zaščititi ljudi in voditelje ter ohranjati zdravo skupno življenje.</p><p data-key="b1.5-shared.2">Mikrocerkve še naprej vodijo lokalni voditelji, vendar niso izolirane. Ko težava preseže to, kar najbližji lahko modro in varno obravnavajo, razširite krog podpore – od zaupanja vrednih lokalnih voditeljev do diakonov v regionalnih ekipah ali starešin v državni ekipi, kakor je potrebno. Cilj je zagotoviti zaščito, modrost, odgovornost in zdravo samostojnost na lokalni ravni, ne pa nadzora.</p></div></div></section>
+<section class="handbook-section handbook-band" id="confidentiality-section" aria-labelledby="confidentiality"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="confidentiality" data-key="b1.5-h">Skrb, priznavanje grehov in zaupnost</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Želimo, da so mikrocerkve prostor, kjer lahko ljudje stvari prinesejo na svetlo, prejmejo molitev ter izkusijo milost, odpuščanje in svobodo.</span></summary><div class="handbook-copy"><p data-key="b1.5.1">Želimo, da so mikrocerkve prostor, kjer lahko ljudje stvari prinesejo na svetlo, prejmejo molitev ter izkusijo milost, odpuščanje in svobodo. Pri tem moramo ravnati modro in skrbno.</p>
+<ul><li data-key="b1.5.2.1">Nikogar ne smemo siliti, naj deli osebne podrobnosti.</li><li data-key="b1.5.2.2">Priznavanje grehov ne sme biti nikoli prisiljeno ali uporabljeno za nadzor nad nekom.</li><li data-key="b1.5.2.3">S tem, kar ljudje delijo v mikrocerkvi, moramo ravnati spoštljivo in skrbno.</li><li data-key="b1.5.2.4">Člani ne smejo opravljati drugih zaradi tega, kar so povedali.</li></ul>
+<p data-key="b1.5.3">Zaupnost je pomembna, vendar ni absolutna. Če je nekdo v nevarnosti, če je ogrožen otrok ali ranljiva oseba, če izvemo za zlorabo, grožnje z nasiljem ali nezakonita dejanja, tega ne skrivamo. Takoj razširite krog podpore in vključite pristojne organe ali nujno pomoč, kadar je to potrebno.</p></div></details></div></section>
+<section class="handbook-section handbook-band paper" id="safety-section" aria-labelledby="safety"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="safety" data-key="b1.6-h">Varnost otrok in ranljivih odraslih</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Otroci so del duhovne družine in pri njihovi varnosti ni prostora za popuščanje.</span></summary><div class="handbook-copy"><p data-key="b1.6.1">Otroci so del duhovne družine in pri njihovi varnosti ni prostora za popuščanje. Mikrocerkve naj ravnajo modro, poskrbijo za preglednost in postavijo jasne meje.</p>
+<ul><li data-key="b1.6.2.1">Poskrbite, da varstvo otrok poteka na očeh drugih in da je jasno, kdo je zanj odgovoren.</li><li data-key="b1.6.2.2">V občutljivih okoliščinah se izogibajte srečanjem na samem med dvema osebama.</li><li data-key="b1.6.2.3">Poskrbite, da starši vedo, kje so njihovi otroci in kdo skrbi zanje.</li><li data-key="b1.6.2.4">Za molitev, blagoslov, prevoz ali varstvo otrok pridobite dovoljenje staršev in ga spoštujte.</li><li data-key="b1.6.2.5">Če se pojavi skrb, hitro razširite krog podpore in upoštevajte zakonske zahteve.</li></ul>
+<p data-key="b1.6.3">Cilj ni strah, temveč zvesta skrb. Zdrava duhovna družina naj bo varen kraj za otroke, ranljive odrasle in vsakogar, ki je lahko ogrožen.</p></div></details></div></section>
+<section class="handbook-section handbook-band" id="reconciliation-section" aria-labelledby="reconciliation"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="reconciliation" data-key="b1.7-h">Spor in sprava</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Ker so mikrocerkve družine, bodo nastajali tudi spori.</span></summary><div class="handbook-copy"><p data-key="b1.7.1">Ker so mikrocerkve družine, bodo nastajali tudi spori. Naš cilj je sprava, ne izogibanje. Želimo govoriti resnico v ljubezni, odpuščati, kakor je bilo odpuščeno nam, in varovati edinost, ne da bi prezrli greh ali škodo.</p>
+<p data-key="b1.7.2"><b>Preprosti koraki iz Mateja 18,15–17:</b></p>
+<ol><li data-key="b1.7.3.1">Pojdite k osebi na samem in ji povejte resnico v ljubezni.</li><li data-key="b1.7.3.2">Po potrebi pripeljite enega ali dva zrela Jezusova sledilca, ki lahko pomagata.</li><li data-key="b1.7.3.3">Če je situacija resna, dolgotrajna, nevarna ali vključuje lokalnega voditelja, razširite krog podpore.</li></ol>
+<p data-key="b1.7.4">Vsi spori niso enaki. Običajno nesoglasje rešujemo ponižno in z neposrednim pogovorom. Pri vzorcih manipulacije, prisile, groženj, zlorabe ali povzročanja škode pa je treba takoj vključiti širšo podporo. Sprave nikoli ne smemo uporabiti za pritisk na nekoga, naj ostane v nevarni situaciji.</p></div></details></div></section>
+<section class="handbook-section handbook-band paper" id="generosity-section" aria-labelledby="generosity"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="generosity" data-key="b1.8-h">Radodarnost in varovala pri ravnanju z denarjem</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Radodarnost živimo kot slavljenje, hkrati pa varujemo poštenost in se izogibamo pritisku.</span></summary><div class="handbook-copy"><p data-key="b1.8.1">Radodarnost živimo kot slavljenje, hkrati pa varujemo poštenost in se izogibamo pritisku. Denar ne sme nikoli postati vir nadzora, favoriziranja, zmede ali manipulacije.</p>
+<p data-key="b1.8.2">Mikrocerkve naj med <a href="/viri/druzinska-miza?mode=guide">Družinsko mizo</a> ne zbirajo ali hranijo denarja.</p>
+<ul><li data-key="b1.8.3.1">Ne podajajte košarice za darove.</li><li data-key="b1.8.3.2">Ne hranite skupne gotovinske blagajne.</li><li data-key="b1.8.3.3">Ne pritiskajte na ljudi, naj darujejo.</li><li data-key="b1.8.3.4">Darovanja ne povezujte s pripadnostjo, z voditeljstvom, vplivom ali duhovno zrelostjo.</li></ul>
+<p data-key="b1.8.4"><b>Ko prepoznate potrebo, jo raje zadovoljite na preprost in pregleden način:</b></p>
+<ul><li data-key="b1.8.5.1">skupaj pojdite kupit, kar je potrebno, na primer živila ali potrebščine</li><li data-key="b1.8.5.2">kupite darilni bon in z njim skupaj nekoga blagoslovite</li><li data-key="b1.8.5.3">služite s svojim časom in praktično pomočjo, na primer z obroki, s pomočjo pri selitvi, z varstvom otrok ali s popravili</li><li data-key="b1.8.5.4">če je primerno neposredno plačati račun, to storite ob jasnem dogovoru in pregledno</li></ul>
+<p data-key="b1.8.6">Darovanje mora biti vedno prostovoljno. Ko se pojavi večja ali dolgotrajna finančna potreba, razširite krog podpore, namesto da jo poskušate reševati zasebno znotraj mikrocerkve.</p>
+<p data-key="b1.8.7">Te smernice niso namenjene temu, da bi življenje duhovne družine postalo formalno ali nadzorovano. Širši odnosi nam pomagajo dobro ljubiti, zaščititi ranljive, skrbno ravnati z zaupanjem in ohranjati zdravo lokalno odgovornost, ko mikrocerkve rastejo in se množijo.</p></div></details></div></section><script src="/viri/myfriends-practices.js?v=4d6f070c7f54" defer></script>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/druzinska-miza"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/ritem-222"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/pesmarica"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pesmarica</span><span class="tool-desc">Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/druzinska-miza?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/ritem-222"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/pesmarica"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pesmarica</span><span class="tool-desc">Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

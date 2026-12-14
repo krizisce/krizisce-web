@@ -1,0 +1,13 @@
+.pathway-role > summary{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:44px;list-style:none;cursor:pointer
+}
+.pathway-role > summary::-webkit-details-marker{display:none}
+.pathway-role > summary .pm{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
+}
+.pathway-role > summary .pm svg{width:13px;height:13px}
+.pathway-role > summary:is(:hover,:focus-visible){color:var(--mid)}
+.pathway-role[open] > summary .pm{background:var(--navy);color:var(--ivory);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.pathway-role > summary .pm{transition:none}}

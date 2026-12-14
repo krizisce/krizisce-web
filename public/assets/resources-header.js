@@ -14,6 +14,19 @@
     // Language links also work when browser storage is unavailable.
   }
 
+  // Font swaps can move a fragment after the browser restores the scroll position.
+  // Leave history traversal and specialized disclosures to their existing handlers.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.hasAttribute('data-tool-anchor') &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    window.addEventListener('pageshow', async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => {
+        if (target.matches(':target')) target.scrollIntoView({ behavior: 'instant' });
+      });
+    }, { once: true });
+  }
+
   if (position?.top > 0) root.classList.add('restoring-language');
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -30,8 +43,8 @@
       if (!link || event.defaultPrevented || event.button !== 0 ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      // An explicit challenge link takes precedence over a saved reading position.
-      if (link.hash) return;
+      // An explicit section link takes precedence over a saved reading position.
+      if (link.hash || document.querySelector('.myfriends-overview')) return;
       const readingLine = header.getBoundingClientRect().bottom;
       const section = Array.from(document.querySelectorAll('main :is(section, details)[id]')).findLast(section => {
         const { top, bottom } = section.getBoundingClientRect();
