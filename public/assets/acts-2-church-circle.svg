@@ -3,7 +3,7 @@
   <title id="church-circle-title">Acts 2 church-family circle</title>
   <desc id="church-circle-description">Thirteen hand-drawn symbols inside a circle. From left to right and top to bottom: Gospel, repentance, baptism, Holy Spirit, God's Word, prayer, worship, gathering, fellowship and love, the Lord's Supper, generosity, mission, and signs and wonders.</desc>
 
-  <g fill="none" stroke="#062541" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#0F243F" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
     <path id="circle" stroke-width="3.8"
           d="M253 23 C178 27 105 63 63 131 C33 179 20 235 23 291
              C24 367 55 438 113 483 C161 521 222 537 285 537

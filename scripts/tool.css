@@ -44,7 +44,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 
 /* share dialog */
 .tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
-.tool-share::backdrop{background:rgba(6,37,65,.58)}
+.tool-share::backdrop{background:rgba(15,36,63,.58)}
 .tool-share-heading,.tool-share-link{display:flex;align-items:center;gap:12px}
 .tool-share-heading{justify-content:space-between;margin-bottom:16px}
 .tool-share h2{font:500 clamp(28px,6vw,36px)/1.1 var(--serif);text-wrap:initial}

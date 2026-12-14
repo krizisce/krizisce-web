@@ -12,13 +12,13 @@
       font-weight: 400;
     }
     text {
-      fill: #062541;
+      fill: #0F243F;
       font-family: "Oikos Marker", "Segoe Print", "Comic Sans MS", cursive;
       text-anchor: middle;
     }
     .ring, .stem {
       fill: none;
-      stroke: #062541;
+      stroke: #0F243F;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -26,7 +26,7 @@
     .stem { stroke-width: 1.8; }
   </style>
 
-  <rect x="-24" y="0" width="580" height="390" fill="#F9F3E7"/>
+  <rect x="-24" y="0" width="580" height="390" fill="#F8F3E8"/>
 
   <g id="connections" class="stem">
     <path d="M 223.358,161.608 C 215.233,155.367 205.903,147.242 198.187,136.294" stroke-width="2.15"/>
