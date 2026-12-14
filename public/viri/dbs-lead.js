@@ -3,7 +3,10 @@
   const controls = page.querySelector('.dbs-controls');
   const modes = [...controls.querySelectorAll('[data-mode]')];
   const firstMeeting = controls.querySelector('input');
-  const guideContent = page.querySelectorAll('.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer');
+  // Keep the footer theme preference available while facilitating a pilot meeting.
+  const guideContent = page.querySelectorAll(
+    '.dbs-guide, .hero .ctas, .hero .meta, .tool-related, footer:not([data-family="meeting"] footer)'
+  );
   const returning = page.querySelectorAll('[data-returning]');
   const suggestion = page.querySelector('.dbs-suggestion');
   const icon = page.querySelector('.dbs-share-guide');

@@ -1014,6 +1014,15 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), pilot=False):
         content.append('<script src="/viri/scripture-sets.js" defer></script>')
         return "\n".join(content)
     expandable = practices or b.get("expandable")
+    if pilot and practices:
+        from build_viri import SL, EN
+        labels = SL if lang == "sl" else EN
+        targets = " ".join(esc(group["id"]) + "-section" for group in groups)
+        content.append(f'<div class="practice-bulk" hidden><div class="wrap">'
+                       f'<button type="button" aria-controls="{targets}" '
+                       f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
+                       f'{esc(labels["expand_all"])}</button></div></div>'
+                       '<script src="/assets/practice-toggle.js" defer></script>')
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"

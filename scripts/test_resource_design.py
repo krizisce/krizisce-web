@@ -1,3 +1,4 @@
+import re
 import unittest
 from unittest.mock import patch
 
@@ -49,9 +50,21 @@ class ResourceDesign(unittest.TestCase):
                     self.assertEqual('mode=guide' in tool_card(entry, lang, guide=True), family == "meeting")
                     self.assertNotIn('mode=guide', tool_card(entry, lang))
 
+    def test_practice_control(self):
+        for lang, labels in (("sl", ("Razširi vse", "Strni vse")), ("en", ("Expand all", "Collapse all"))):
+            entry = TOOLS_BY_SLUG["sejmo-myfriends"]
+            source = (ROOT / "public" / (entry["url_" + lang].lstrip("/") + ".html")).read_text()
+            self.assertIn(f'data-expand="{labels[0]}" data-collapse="{labels[1]}"', source)
+            targets = re.search(r'class="practice-bulk".*?aria-controls="([^"]+)"', source)[1].split()
+            self.assertEqual(len(targets), source.count('class="pathway-role practice"'))
+            for target in targets:
+                self.assertEqual(source.count(f'id="{target}"'), 1)
+            self.assertEqual(source.count('class="arrow-list"'), 1)
+
     def test_training(self):
         for directory in ("", "en"):
             source = (ROOT / "public" / directory / "myfriends.html").read_text()
+            self.assertNotIn('→', source.split('<main>', 1)[-1].split('</main>')[0])
             self.assertEqual(source.count('class="hero-callout"'), 1)
             self.assertLess(source.index('class="course-actions"'), source.index('class="hero-callout"'))
             self.assertIn('href="#gostimo"', source)
