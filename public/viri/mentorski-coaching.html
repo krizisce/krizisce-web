@@ -29,6 +29,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -38,14 +39,14 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
 ul{list-style-type:disc}
 :where(ul:not(.blist)) ul{list-style-type:circle}
 :where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
-:target[tabindex="-1"]:focus{outline:none}
+
+
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
@@ -77,7 +78,7 @@ section{padding-block:clamp(40px,5vw,72px)}
   .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
   .ctas .btn > span:not(.compact-label){display:none}
   .ctas .btn > .compact-label{display:inline}
-  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+  .ctas > .tool-app{flex-basis:100%}
 }
 @media(max-width:360px){
   .ctas > .btn{font-size:14px;padding-inline:9px}
@@ -103,7 +104,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
+.verse blockquote p{text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
@@ -132,15 +133,14 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* three truths */
 .truths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .truths li{border-top:3px solid var(--orange);padding-top:16px}
-.truths b{display:block;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
-.truths span{display:block;margin-top:8px;color:var(--ink-soft);font-size:16.5px;line-height:1.5}
+.truths b{display:block;font:700 var(--small)/1.2 var(--display);letter-spacing:-.02em}
+.truths span{display:block;margin-top:var(--line-gap);color:var(--ink-soft);font:var(--reading)}
 @media (max-width:760px){.truths{grid-template-columns:1fr}}
 
 /* reflection */
-.qs{list-style:none;margin:0;padding:0;counter-reset:q;border-top:1px solid var(--navy)}
-.qs li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule);font:500 clamp(18px,1.7vw,21px)/1.4 var(--display);letter-spacing:-.01em}
-.qs li::before{content:counter(q);font:800 22px/1.2 var(--display);color:var(--orange)}
-.qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
+.qs{margin:0;padding-inline-start:1.5em;list-style:decimal;font:var(--question)}
+.qs li+li{margin-top:var(--line-gap)}
+.qs li.wide{font:var(--statement)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 .next p{max-width:none;color:inherit;font:inherit}
@@ -151,7 +151,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
 .paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
-.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action{border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
@@ -177,10 +177,10 @@ footer a{text-underline-offset:3px}
 
 /* print: print the page or use the PDF */
 @media print{
-  body{background:#fff;font-size:11pt}
+  body{background:var(--raised);font-size:11pt}
   .top,.ctas,.tool-share,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
-  .verse,.next{background:#fff;color:#000;border:1px solid #000}
+  .verse,.next{background:var(--raised);color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
   .voice,.hand,.paper{background:#fff}
   .voice,.truths li,.qs li{break-inside:avoid}
@@ -191,13 +191,13 @@ footer a{text-underline-offset:3px}
 .paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
-.step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
-.step .n{grid-row:span 4;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.step{display:grid;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+
 .step h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
-.step p{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:6px}
-.step ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:17px;line-height:1.55}
-.step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
-.step li ul{margin-top:4px}
+.step p{color:var(--ink-soft);margin-top:6px}
+.step ul{margin:var(--line-gap) 0 0;padding-left:1.15em;color:var(--ink-soft)}
+.step li{padding-left:2px}.step li+li{margin-top:var(--line-gap)}.step li::marker{color:var(--orange)}
+.step li ul{margin-top:var(--line-gap)}
 .step b{color:var(--navy);font-weight:600}
 @media screen{
   [data-tool-anchor]:not(section){scroll-margin-top:16px}
@@ -212,8 +212,8 @@ footer a{text-underline-offset:3px}
 .step-action:hover{color:var(--mid)}
 @media(max-width:560px){.step-action{grid-column:1}}
 @media print{.step-action{display:none}}
-.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 17px/1.55 var(--sans);color:var(--navy)}
-@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);color:var(--navy)}
+
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
@@ -223,10 +223,10 @@ footer a{text-underline-offset:3px}
 .arrow-list>li+li{margin-top:10px}
 .arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
 .list-closing{margin-top:20px}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.groups:not(.single-set) .group,.single-set{background:var(--raised);border-radius:var(--r);border:1px solid var(--rule)}
 .group{padding:20px 22px 12px}
-.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.groups.single-set{display:block;padding-inline:var(--pad)}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
 .single-set h3{display:flex;align-items:center;gap:8px}
@@ -235,7 +235,7 @@ footer a{text-underline-offset:3px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
+.chips li{padding:11px 18px;border-radius:999px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 
 /* Discovery Bible Study and its bookmark */
@@ -314,10 +314,9 @@ footer a{text-underline-offset:3px}
 .dbs-toggle::-webkit-details-marker{display:none}
 .dbs-toggle .pm{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;color:var(--mid);transition:transform .35s,background .25s}
 .dbs-toggle .pm svg{width:11px;height:11px}
-.dbs-toggle:hover .pm{color:var(--orange)}
-details[open]>.dbs-toggle .pm,.dbs-first-info[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
-details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .pm{background:var(--blue)}
-.dbs-note>p,.dbs-note-body{margin-top:9px;padding:12px 14px;background:var(--paper);border-inline-start:3px solid var(--ochre);border-radius:4px 10px 10px 4px;color:var(--ink-soft);font:400 1rem/1.55 var(--sans)}
+.dbs-toggle:hover .pm{color:var(--blue)}
+details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none}
+details[open]>.dbs-toggle:hover .pm,.dbs-toggle[aria-expanded=true]:hover .pm{background:var(--blue)}
 .dbs-note-body ul,.dbs-note-body ol{margin:8px 0;padding-inline-start:20px}
 .dbs-note-body li{font:inherit}
 .dbs-note-body>ul>li{padding-block:0}
@@ -344,10 +343,10 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
 .dbs-library .head b{color:var(--navy)}
 .dbs-resources{margin-top:12px}
 .dbs-resources a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-.dbs-picker{grid-column:1/-1;min-width:0;max-inline-size:40rem;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:#fffcf6;color:var(--navy);font-size:1rem}
+.dbs-picker{grid-column:1/-1;min-width:0;max-inline-size:40rem;margin-top:4px;padding:clamp(12px,2.4vw,16px);border:1px solid var(--rule);border-radius:16px;background:var(--raised);color:var(--navy);font-size:1rem}
 .dbs-picker-source{margin-bottom:10px}
 .dbs-picker label:not([hidden]){display:grid;gap:5px;font-size:.94rem}
-.dbs-picker :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-picker :is(input,select){width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:var(--raised);color:var(--navy);font:inherit;font-size:1rem}
 .dbs-other-scope{margin-bottom:10px}
 .dbs-results ol{max-block-size:clamp(12rem,46dvh,29rem);overflow-y:auto;list-style:none;padding:4px;margin:6px -4px 0}
 .dbs-results ol:empty{display:none}
@@ -377,20 +376,18 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   .dbs-resource .dbs-prompts li[hidden],.dbs-resource .dbs-guide[hidden]{display:revert!important}
   .dbs-prompts>li:has(.dbs-note)>p{min-height:0;padding:0}
 }
-.dbs-response-tools{position:relative;margin-top:14px}
-.dbs-recap>summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-inline-end:54px;padding:10px 16px;border-radius:12px;background:var(--ochre);color:var(--navy);font-weight:700;cursor:pointer;list-style:none}
-.dbs-recap>summary:hover{background:#e8b44e}
-.dbs-recap>summary::-webkit-details-marker{display:none}
-.dbs-recap-info{position:absolute;inset:0 0 auto auto;z-index:1}
-.dbs-recap-info summary{display:grid;place-items:center;width:48px;height:48px;margin-inline-start:auto;border:1px solid var(--rule);border-radius:12px;background:#fffcf6;cursor:pointer;list-style:none}
-.dbs-recap-info p{max-width:min(310px,calc(100vw - 48px));margin-top:6px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper);color:var(--navy);box-shadow:0 5px 16px rgba(15,36,63,.12);font-size:.94rem}
-.dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:#fffcf6}
+.dbs-response-tools{margin-top:14px}
+.dbs-recap{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;column-gap:6px}
+.dbs-record{min-height:48px;padding:10px 16px;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+#dbs-record-help,.dbs-recap-body{grid-column:1/-1}
+#dbs-record-help{margin-top:8px;color:var(--ink-soft)}
+.dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--raised)}
 .dbs-recap-body>p{color:var(--ink-soft);font-size:.94rem}
 .dbs-entries{display:grid;gap:10px}
 .dbs-entries:empty{display:none}
 .dbs-entry{min-width:0;margin:0;display:grid;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px}
 .dbs-recap label{display:grid;gap:4px;font-size:.94rem}
-.dbs-recap input,.dbs-recap textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:#fffcf6;color:var(--navy);font:inherit;font-size:1rem}
+.dbs-recap input,.dbs-recap textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:var(--raised);color:var(--navy);font:inherit;font-size:1rem}
 .dbs-recap textarea{resize:vertical}
 .dbs-add,.dbs-remove{justify-self:start;padding:4px 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 .dbs-recap-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -403,13 +400,18 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
 .dbs-heading .dbs-share-guide{flex:none;justify-content:center;padding:0;width:44px;height:44px;min-height:44px;background:var(--ivory);color:var(--blue);border:1px solid var(--mid)}
 .dbs-heading .dbs-share-guide:hover{background:var(--paper)}
 .dbs-first-control{display:flex;align-items:center}
-.dbs-first-info{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
+.dbs-first-info,.dbs-recap-info{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
 #dbs-first-help{flex-basis:100%;color:var(--ink-soft);font-size:.94rem}
 .dbs-intro .dbs-coaching,.dbs-reminder{font:400 .95rem/1.5 var(--sans);margin-top:10px}
 .dbs-reminder{text-align:end;padding-inline-end:var(--dbs-card-inset)}
 .dbs-resource :is(.dbs-coaching,.dbs-reminder,.dbs-note) a,.dbs-reset,.dbs-set-reference{text-decoration:underline;text-underline-offset:4px}
 .dbs-resource .dbs-set-reference,.dbs-resource .dbs-reset,.dbs-resource .dbs-suggestion button{background:none;border:0;padding:0;color:var(--blue)}
-.dbs-resource .dbs-set-reference{min-height:0;font:inherit;white-space:normal;text-align:right}
+.dbs-resource .dbs-library .dbs-set-reference{font:inherit;white-space:normal;text-align:end}
+.dbs-library .group li span{display:flex;justify-content:end}
+@media(max-width:600px){
+  .dbs-library .group li span{justify-content:start}
+  .dbs-resource .dbs-library .dbs-set-reference{text-align:start;margin-block:-8px}
+}
 .dbs-suggestion{font-size:.92rem;margin-bottom:12px;border-bottom:1px solid var(--rule)}
 .dbs-suggestion button{display:block;text-align:start}
 .dbs-resource .dbs-reset{margin-inline-start:auto;font-size:.9rem}
@@ -437,9 +439,12 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="dbs-resource">
+<body class="dbs-resource" data-family="meeting">
 
 <header class="top">
   <div class="wrap">
@@ -465,17 +470,17 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
     </div>
   </section>
 
-  <section class="dbs-guide dbs-intro intro"><div class="wrap"><p data-key="b1-intro">Mentorski coaching pomaga voditeljem in učencem, ki delajo učence, rasti v zvestobi, duhovnem zdravju, spretnostih in množenju, ko se pridružujejo Jezusu v njegovem poslanstvu. Je preprost ritem coachinga, ki ga uporabljamo na celi Poti delanja učencev, da ljudem pomagamo opaziti, kaj Bog dela, se soočiti z resničnimi izzivi in narediti naslednji zvesti korak.</p><p data-key="b1-intro.2">Odkrivanje Svetega pisma in mentorski coaching imata različna namena. Voditelji naj še naprej sodelujejo pri Odkrivanju Svetega pisma s svojimi duhovnimi družinami in skupinami, kjer se vsi zbirajo ob Božji besedi, ubogajo, kar jim govori, in to delijo z drugimi. Mentorski coaching ustvarja drugačen prostor, v katerem se voditelji lahko bolj neposredno osredotočijo na lastno rast, ovire, odnose, spretnosti in odgovornosti. Ker se coaching ukvarja s tem, kar se dejansko dogaja, namesto da bi sledil vnaprej določeni lekciji, lahko pospeši učenje, poslušnost in zdravo množenje.</p><p data-key="b1-intro.3">Mentorski coaching običajno nudi nekdo, ki je že pridobil izkušnje v naslednjem delu poti in lahko drugi osebi pomaga rasti v tej smeri. Diakoni v regionalnih ekipah nudijo coaching voditeljem lokalnih ekip. Voditelji lokalnih ekip ga nudijo duhovnim staršem, vodičem odkrivanja, učencem, ki delajo učence, in drugim novim voditeljem. Coachu ni treba imeti vseh odgovorov ali prevzeti odgovornosti osebe, ki jo podpira. Posluša, postavlja dobra vprašanja, po potrebi deli izkušnje, skupaj vadi spretnosti in uporablja <a href="/viri/pouk#process">POUK</a>, da osebi pomaga rasti v samostojnem prevzemanju odgovornosti in spretnostih.</p><p data-key="b1-intro.4">Cilj ni nadzor ali upravljanje, temveč spodbuda, odgovornost, molitev, praktična podpora in razvoj. Dober coaching pomaga voditeljem, da ostajajo zdravi, prepoznajo, kdaj potrebujejo počitek, podporo ali prilagoditev, se učijo iz sadov in neuspehov, premagujejo ovire ter napredujejo v zvestobi in množenju.</p><p data-key="b1-intro.5">Coach naj se pripravi vnaprej in po potrebi vodi preproste zapiske, da skozi čas spremlja napredek, ovire, molitvene potrebe in naslednje korake. Zapiski naj mu pomagajo dobro služiti osebi, ne pa ustvarjati pritiska ali jo po nepotrebnem nadzirati.</p><aside class="dbs-coaching">Iščete nekoga, ki bi vas spremljal pri coachingu? <a href="#tool-contact" data-coaching>Pozanimajte se o coachingu →</a></aside></div></section><div class="dbs-process paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b1-process-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div></div><div class="wrap dbs-notes-intro"><details><summary class="dbs-toggle">Opombe za moderatorja<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-notes-intro">Opombe za moderatorja so namenjene temu, da coach pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da učenec, ki dela učence, odide s spodbudo in z jasnostjo. Za prikaz opombe kliknite znak plus ob vprašanju.</p></details></div><section class="dbs-stage" id="b1-stage-1" aria-labelledby="b1-stage-1-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-1-title" data-key="b1-stage-1-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#connect"/></svg>Povežimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-1-prompt-1">Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-1">Začnite s tem, kako je voditelj ali učenec, ki dela učence, kot oseba, ne le s tem, kako poteka njegovo služenje. Prisluhnite njegovemu življenju z Jezusom in tudi temu, kar je morda pod površjem: veselje, utrujenost, malodušje, spor, tesnobe, duhovni odpor ali drugi pritiski. Cilj ni vsega popraviti, temveč ustvariti prostor za iskrenost, okrepiti povezanost z Jezusom in graditi zaupanje. Zvestoba lahko včasih pomeni upočasnitev, počitek, delitev odgovornosti ali sprejemanje pomoči – ne zgolj več dela.</p></details></li><li><p data-key="b1-stage-1-prompt-2">Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-2">Ustvarite prostor za praznovanje tega, kar je Bog naredil, in opazujte, kje so sadovi, moč ali zagon. Spodbujajte vsak korak poslušnosti, tudi majhne ali delne korake.</p></details></li><li><p data-key="b1-stage-1-prompt-3">Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-3">Pomagajte učencu, ki dela učence, da se znova poveže z Jezusom, s poslanstvom in z Božjo vizijo za delo. Če je koristno, delite svetopisemski odlomek ali ga spomnite na vizijo, nato pa ga povabite, naj pove, kaj se mu zdaj zdi nujno, pomembno ali vodeno po Duhu.</p></details></li><li data-returning><p data-key="b1-stage-1-prompt-4">Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-4">Praznujte korake vere, ne da bi odgovornost spreminjali v legalizem. Če je korak narejen, se zahvalite in spodbudite poslušnost. Če ni, pomagajte učencu, ki dela učence, prepoznati, kaj se je zgodilo, kaj se je naučil in kakšna podpora ali prilagoditev bi mu lahko pomagala napredovati.</p></details></li></ol></div></div></section><section class="dbs-stage" id="b1-stage-2" aria-labelledby="b1-stage-2-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-2-title" data-key="b1-stage-2-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#coach"/></svg>Podprimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-2-prompt-1">Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="dbs-note-body"><p data-key="b1-stage-2-note-1">Pomagajte učencu, ki dela učence, prepoznati eno glavno oviro, da pogovor ostane osredotočen. To je lahko strah, čas, napetost v odnosih, pomanjkanje jasnosti ali spretnosti, malodušje, duhovni odpor, spor ali kaj drugega. Izberite eno oviro in skupaj iščite rešitev. Koristna dodatna vprašanja so lahko:</p><ul><li data-key="b1-stage-2-note-1-bullets.1.1">Kaj misliš, da je v ozadju tega?</li><li data-key="b1-stage-2-note-1-bullets.1.2">Kaj si že poskusil/-a?</li><li data-key="b1-stage-2-note-1-bullets.1.3">Kako bi v tej situaciji izgledala zvestoba?</li></ul></div></details></li><li><p data-key="b1-stage-2-prompt-2">Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-2-note-2">Izberite eno orodje ali svetopisemsko zgodbo, ki ustreza oviri ali naslednjemu koraku. To so lahko <a href="/viri/zemljevid-oikos">Zemljevid oikos</a>, <a href="/viri/molitveni-koledar">Molitveni koledar</a>, <a href="/viri/molitev-poslusanja">Molitev poslušanja</a>, <a href="/viri/sejmo-myfriends#share">deljenje tega, kako Jezus deluje</a>, <a href="/viri/sejmo-myfriends#experience">molitev z nekom</a> ali drugo ustrezno orodje. Osredotočite se na zvestobo in pomagajte učencu, ki dela učence, prejeti nekaj praktičnega, kar lahko uresniči in po potrebi preda drugim. Kadar je mogoče, uporabite <a href="/viri/pouk#process">POUK</a>: Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej.</p></details></li></ol></div></div></section><section class="dbs-stage" id="b1-stage-3" aria-labelledby="b1-stage-3-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-3-title" data-key="b1-stage-3-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#commission"/></svg>Pošljimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-3-prompt-1">Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«."><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-1">Pomagajte učencu, ki dela učence, da se zaveže k enemu jasnemu naslednjemu koraku. Korak naj bo preprost, konkreten, realen in izvedljiv pred naslednjim pogovorom coachinga. Če je prevelik ali preveč nedoločen, ga skupaj naredite manjšega in jasnejšega.</p></details></li><li><p data-key="b1-stage-3-prompt-2">Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-2">Dogovorite se, kakšna podpora bi učencu, ki dela učence, pomagala narediti naslednji zvesti korak. To je lahko sporočilo, s katerim preverite, kako mu gre, molitev preko telefona, igra vlog, vaja z orodjem, razmislek o težki situaciji ali dogovor, kdaj bo poročal, kako je šlo. Cilj so spodbuda, odgovornost in vse večja samostojnost – ne odvisnost od coacha.</p></details></li><li><p data-key="b1-stage-3-prompt-3">Kaj naj prosimo Boga, da naredi ta teden – v tebi, v ljudeh, ki jim služiš, in v žetvi?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kaj naj prosimo Boga, da naredi ta teden – v tebi, v ljudeh, ki jim služiš, in v žetvi?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-3">Poimensko molite za ljudi, s katerimi je učenec v stiku, za pogum, odprta vrata, duhovno zaščito in jasno poslušnost. Molite tudi, da bo učenec, ki dela učence, okrepljen v ljubezni, veri, ponižnosti in vztrajnosti.</p></details></li><li><p data-key="b1-stage-3-prompt-4">Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-4">Pomagajte učencu, ki dela učence, opaziti, kaj je Bog morda poudaril, in s to povratno informacijo izboljšajte naslednji coaching. Pred zaključkom ponovite korak »Jaz bom …« v eni jasni povedi in se, kadar je nadaljnji coaching smiseln, dogovorite, kdaj se bosta spet dobila.</p></details></li></ol></div></div></section></div><div class="dbs-guide"></div><script src="/assets/vendor/qrcode-2.0.4.js" defer></script><script src="/viri/dbs-lead.js" defer></script>
+  <section class="dbs-guide dbs-intro intro"><div class="wrap"><p data-key="b1-intro">Mentorski coaching pomaga voditeljem in učencem, ki delajo učence, rasti v zvestobi, duhovnem zdravju, spretnostih in množenju, ko se pridružujejo Jezusu v njegovem poslanstvu. Je preprost ritem coachinga, ki ga uporabljamo na celi Poti delanja učencev, da ljudem pomagamo opaziti, kaj Bog dela, se soočiti z resničnimi izzivi in narediti naslednji zvesti korak.</p><p data-key="b1-intro.2">Odkrivanje Svetega pisma in mentorski coaching imata različna namena. Voditelji naj še naprej sodelujejo pri Odkrivanju Svetega pisma s svojimi duhovnimi družinami in skupinami, kjer se vsi zbirajo ob Božji besedi, ubogajo, kar jim govori, in to delijo z drugimi. Mentorski coaching ustvarja drugačen prostor, v katerem se voditelji lahko bolj neposredno osredotočijo na lastno rast, ovire, odnose, spretnosti in odgovornosti. Ker se coaching ukvarja s tem, kar se dejansko dogaja, namesto da bi sledil vnaprej določeni lekciji, lahko pospeši učenje, poslušnost in zdravo množenje.</p><p data-key="b1-intro.3">Mentorski coaching običajno nudi nekdo, ki je že pridobil izkušnje v naslednjem delu poti in lahko drugi osebi pomaga rasti v tej smeri. Diakoni v regionalnih ekipah nudijo coaching voditeljem lokalnih ekip. Voditelji lokalnih ekip ga nudijo duhovnim staršem, vodičem odkrivanja, učencem, ki delajo učence, in drugim novim voditeljem. Coachu ni treba imeti vseh odgovorov ali prevzeti odgovornosti osebe, ki jo podpira. Posluša, postavlja dobra vprašanja, po potrebi deli izkušnje, skupaj vadi spretnosti in uporablja <a href="/viri/pouk#process">POUK</a>, da osebi pomaga rasti v samostojnem prevzemanju odgovornosti in spretnostih.</p><p data-key="b1-intro.4">Cilj ni nadzor ali upravljanje, temveč spodbuda, odgovornost, molitev, praktična podpora in razvoj. Dober coaching pomaga voditeljem, da ostajajo zdravi, prepoznajo, kdaj potrebujejo počitek, podporo ali prilagoditev, se učijo iz sadov in neuspehov, premagujejo ovire ter napredujejo v zvestobi in množenju.</p><p data-key="b1-intro.5">Coach naj se pripravi vnaprej in po potrebi vodi preproste zapiske, da skozi čas spremlja napredek, ovire, molitvene potrebe in naslednje korake. Zapiski naj mu pomagajo dobro služiti osebi, ne pa ustvarjati pritiska ali jo po nepotrebnem nadzirati.</p><aside class="dbs-coaching">Iščete nekoga, ki bi vas spremljal pri coachingu? <a href="#tool-contact" data-coaching>Pozanimajte se o coachingu</a></aside></div></section><div class="dbs-process paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b1-process-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div></div><div class="wrap dbs-notes-intro"><details><summary class="dbs-toggle">Opombe za moderatorja<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-notes-intro">Opombe za moderatorja so namenjene temu, da coach pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da učenec, ki dela učence, odide s spodbudo in z jasnostjo. Za prikaz opombe kliknite znak plus ob vprašanju.</p></details></div><section class="dbs-stage" id="b1-stage-1" aria-labelledby="b1-stage-1-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-1-title" data-key="b1-stage-1-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#connect"/></svg>Povežimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-1-prompt-1">Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-1">Začnite s tem, kako je voditelj ali učenec, ki dela učence, kot oseba, ne le s tem, kako poteka njegovo služenje. Prisluhnite njegovemu življenju z Jezusom in tudi temu, kar je morda pod površjem: veselje, utrujenost, malodušje, spor, tesnobe, duhovni odpor ali drugi pritiski. Cilj ni vsega popraviti, temveč ustvariti prostor za iskrenost, okrepiti povezanost z Jezusom in graditi zaupanje. Zvestoba lahko včasih pomeni upočasnitev, počitek, delitev odgovornosti ali sprejemanje pomoči – ne zgolj več dela.</p></details></li><li><p data-key="b1-stage-1-prompt-2">Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-2">Ustvarite prostor za praznovanje tega, kar je Bog naredil, in opazujte, kje so sadovi, moč ali zagon. Spodbujajte vsak korak poslušnosti, tudi majhne ali delne korake.</p></details></li><li><p data-key="b1-stage-1-prompt-3">Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kje čutiš, da te Bog zdaj vabi, da se mu pridružiš? Kaj se ti zdi najpomembnejše?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-3">Pomagajte učencu, ki dela učence, da se znova poveže z Jezusom, s poslanstvom in z Božjo vizijo za delo. Če je koristno, delite svetopisemski odlomek ali ga spomnite na vizijo, nato pa ga povabite, naj pove, kaj se mu zdaj zdi nujno, pomembno ali vodeno po Duhu.</p></details></li><li data-returning><p data-key="b1-stage-1-prompt-4">Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-1-note-4">Praznujte korake vere, ne da bi odgovornost spreminjali v legalizem. Če je korak narejen, se zahvalite in spodbudite poslušnost. Če ni, pomagajte učencu, ki dela učence, prepoznati, kaj se je zgodilo, kaj se je naučil in kakšna podpora ali prilagoditev bi mu lahko pomagala napredovati.</p></details></li></ol></div></div></section><section class="dbs-stage" id="b1-stage-2" aria-labelledby="b1-stage-2-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-2-title" data-key="b1-stage-2-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#coach"/></svg>Podprimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-2-prompt-1">Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Katera ovira ali kateri izziv ti zdaj povzroča največ težav? Kaj misliš, da ti preprečuje napredovanje?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="dbs-note-body"><p data-key="b1-stage-2-note-1">Pomagajte učencu, ki dela učence, prepoznati eno glavno oviro, da pogovor ostane osredotočen. To je lahko strah, čas, napetost v odnosih, pomanjkanje jasnosti ali spretnosti, malodušje, duhovni odpor, spor ali kaj drugega. Izberite eno oviro in skupaj iščite rešitev. Koristna dodatna vprašanja so lahko:</p><ul><li data-key="b1-stage-2-note-1-bullets.1.1">Kaj misliš, da je v ozadju tega?</li><li data-key="b1-stage-2-note-1-bullets.1.2">Kaj si že poskusil/-a?</li><li data-key="b1-stage-2-note-1-bullets.1.3">Kako bi v tej situaciji izgledala zvestoba?</li></ul></div></details></li><li><p data-key="b1-stage-2-prompt-2">Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kaj bi ti pomagalo, da se zvesto odzoveš – katero orodje, navada, odlomek ali naslednji korak? Bi ti pomagalo, če bi zdaj kaj skupaj vadila?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-2-note-2">Izberite eno orodje ali svetopisemsko zgodbo, ki ustreza oviri ali naslednjemu koraku. To so lahko <a href="/viri/zemljevid-oikos">Zemljevid oikos</a>, <a href="/viri/molitveni-koledar">Molitveni koledar</a>, <a href="/viri/molitev-poslusanja">Molitev poslušanja</a>, <a href="/viri/sejmo-myfriends#share">deljenje tega, kako Jezus deluje</a>, <a href="/viri/sejmo-myfriends#experience">molitev z nekom</a> ali drugo ustrezno orodje. Osredotočite se na zvestobo in pomagajte učencu, ki dela učence, prejeti nekaj praktičnega, kar lahko uresniči in po potrebi preda drugim. Kadar je mogoče, uporabite <a href="/viri/pouk#process">POUK</a>: Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej.</p></details></li></ol></div></div></section><section class="dbs-stage" id="b1-stage-3" aria-labelledby="b1-stage-3-title"><div class="wrap"><div class="dbs-card"><h2 id="b1-stage-3-title" data-key="b1-stage-3-title"><svg class="dbs-stage-icon" viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><use href="/assets/coaching-stages.svg#commission"/></svg>Pošljimo</h2><ol class="dbs-prompts"><li><p data-key="b1-stage-3-prompt-1">Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«.</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kateri korak boš naredil/-a ta teden kot odziv na to, kar ti Bog kaže? Začni z »Jaz bom …«."><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-1">Pomagajte učencu, ki dela učence, da se zaveže k enemu jasnemu naslednjemu koraku. Korak naj bo preprost, konkreten, realen in izvedljiv pred naslednjim pogovorom coachinga. Če je prevelik ali preveč nedoločen, ga skupaj naredite manjšega in jasnejšega.</p></details></li><li><p data-key="b1-stage-3-prompt-2">Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-2">Dogovorite se, kakšna podpora bi učencu, ki dela učence, pomagala narediti naslednji zvesti korak. To je lahko sporočilo, s katerim preverite, kako mu gre, molitev preko telefona, igra vlog, vaja z orodjem, razmislek o težki situaciji ali dogovor, kdaj bo poročal, kako je šlo. Cilj so spodbuda, odgovornost in vse večja samostojnost – ne odvisnost od coacha.</p></details></li><li><p data-key="b1-stage-3-prompt-3">Kaj naj prosimo Boga, da naredi ta teden – v tebi, v ljudeh, ki jim služiš, in v žetvi?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Kaj naj prosimo Boga, da naredi ta teden – v tebi, v ljudeh, ki jim služiš, in v žetvi?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-3">Poimensko molite za ljudi, s katerimi je učenec v stiku, za pogum, odprta vrata, duhovno zaščito in jasno poslušnost. Molite tudi, da bo učenec, ki dela učence, okrepljen v ljubezni, veri, ponižnosti in vztrajnosti.</p></details></li><li><p data-key="b1-stage-3-prompt-4">Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?</p><details class="dbs-note"><summary class="dbs-toggle" aria-label="Opombe za moderatorja: Preden končava: kaj ti je danes najbolj pomagalo? Kaj si želiš zapomniti ali odnesti s seboj?"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><p data-key="b1-stage-3-note-4">Pomagajte učencu, ki dela učence, opaziti, kaj je Bog morda poudaril, in s to povratno informacijo izboljšajte naslednji coaching. Pred zaključkom ponovite korak »Jaz bom …« v eni jasni povedi in se, kadar je nadaljnji coaching smiseln, dogovorite, kdaj se bosta spet dobila.</p></details></li></ol></div></div></section></div><div class="dbs-guide"></div><script src="/assets/vendor/qrcode-2.0.4.js" defer></script><script src="/viri/dbs-lead.js" defer></script>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/pouk"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>POUK</span><span class="tool-desc">Pokažite, opazujte in pomagajte, ugotovite, kaj manjka, ter krenite naprej, da lahko drugi živijo navade delanja učencev in jih predajajo naprej.</span></a></li><li><a class="tool-card" href="/viri/kolegialni-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kolegialni coaching</span><span class="tool-desc">Voditeljem pomagajte pridobiti jasnost in razločevati naslednje korake ter jih spodbudite, da podpirajo drug drugega.</span></a></li><li><a class="tool-card" href="/viri/pot-voditeljstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pot voditeljstva</span><span class="tool-desc">Spoznajte vloge pri delanju učencev ter načine, kako v mreži služimo, oskrbujemo in sodelujemo.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/pouk" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>POUK</span><span class="tool-desc">Pokažite, opazujte in pomagajte, ugotovite, kaj manjka, ter krenite naprej, da lahko drugi živijo navade delanja učencev in jih predajajo naprej.</span></a></li><li><a class="tool-card" href="/viri/kolegialni-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kolegialni coaching</span><span class="tool-desc">Voditeljem pomagajte pridobiti jasnost in razločevati naslednje korake ter jih spodbudite, da podpirajo drug drugega.</span></a></li><li><a class="tool-card" href="/viri/pot-voditeljstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pot voditeljstva</span><span class="tool-desc">Spoznajte vloge pri delanju učencev ter načine, kako v mreži služimo, oskrbujemo in sodelujemo.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

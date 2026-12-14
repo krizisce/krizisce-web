@@ -1,11 +1,15 @@
 """Read the resource catalogue and render cards for the index and tool pages."""
+from urllib.parse import urlsplit
 import html
 import json
 from pathlib import Path
 
 
 CATALOGUE = Path(__file__).resolve().parent.parent / "content/tools.json"
-TOOLS = json.loads(CATALOGUE.read_text(encoding="utf-8"))["tools"]
+FAMILIES = ("general", "meeting", "overview", "reference", "library", "training")
+CATALOG = json.loads(CATALOGUE.read_text(encoding="utf-8"))
+TOOLS = CATALOG["tools"]
+START_HERE = CATALOG["start_here"]
 TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 
@@ -26,13 +30,19 @@ DISCLOSURE_ICON = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"
 esc = html.escape
 
 
-MEETING_URLS = {TOOLS_BY_SLUG[slug][f"url_{lang}"]
-                for slug in ("odkrivanje-svetega-pisma", "druzinska-miza", "mentorski-coaching",
-                             "kolegialni-coaching", "mestna-cerkev") for lang in ("en", "sl")}
+BY_PATH = {tool[f"url_{lang}"]: tool for tool in TOOLS for lang in ("en", "sl")
+           if tool.get(f"url_{lang}")}
 
 
 def guide_link(url):
-    return url + "?mode=guide" if url in MEETING_URLS else url
+    if not url:
+        return url
+    parts = urlsplit(url)
+    if (parts.netloc or BY_PATH.get(parts.path, {}).get("family") != "meeting"
+            or any(pair.partition("=")[0] == "mode" for pair in parts.query.split("&"))):
+        return url
+    query = parts.query + "&" if parts.query else ""
+    return parts._replace(query=query + "mode=guide").geturl()
 
 
 def tool_card(tool, lang, *, soon="", featured="", guide=False):
@@ -52,6 +62,9 @@ def tool_card(tool, lang, *, soon="", featured="", guide=False):
     keywords = tool.get(f"keywords_{lang}")
     attrs = f' data-keywords="{esc(keywords)}"' if keywords else ""
     if url:
+        movement = BY_PATH.get(urlsplit(url).path, {}).get("movement")
+        if movement:
+            attrs += f' data-movement="{esc(movement)}"'
         return f'<li><a class="tool-card" href="{esc(url)}"{attrs}>{label}</a></li>'
     return f'<li><div class="tool-card soon"{attrs}>{label}</div></li>'
 

@@ -11,6 +11,7 @@ from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
 from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, guide_link, library_section, tool_cards
+from myfriends_regions import movement_region
 from tool_qr import svg as qr_svg
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -38,7 +39,6 @@ UI = {
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>'
-ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
 KZ = '<i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
 MYFRIENDS_TRAINING = {
     "sl": {
@@ -138,7 +138,7 @@ def verse_figure(verse, key="verse"):
 def contextual_action(label, href, *, partnership=False):
     attr = ' data-partnership' if partnership else ''
     return (f'<div class="context-action"><a class="step-action" href="{esc(href)}"{attr}>'
-            f'<span>{esc(label)}</span><span aria-hidden="true">→</span></a></div>')
+            f'<span>{esc(label)}</span></a></div>')
 
 
 def library_action(movement, lang):
@@ -211,33 +211,40 @@ def myfriends_overviews(lang):
         yield source, overview
 
 
-def b_myfriends_overview(b, k, lang):
+def practice_card_title(item, numbers):
+    number = numbers.get(item["id"])
+    title = item["h"]
+    return f"{number}. {title.removeprefix(str(number) + '. ')}" if number else title
+
+
+def b_myfriends_overview(b, k, lang, numbers, current):
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
     # Each ring is clipped differently where the movements intersect. Use this
     # illustration's visible contours, excluding lettering after the first Z.
     paths = {path.get("id"): path.get("d").split("Z", 1)[0] + "Z" for path in svg if path.get("id")}
-    if "release-tip" in paths:
-        paths["release"] += paths["release-tip"]
     cards, links = [], []
     for i, item in enumerate(b["items"], 1):
-        anchor, label = esc(item["id"]), esc(item["h"])
+        anchor, label = esc(item["id"]), esc(practice_card_title(item, numbers))
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
                      f'<span class="tool-title" data-key="{k}.{i}-h">{KZ}{label}</span>'
                      f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
-    current_ids = {item["id"] for item in b["items"]}
     for source, overview in myfriends_overviews(lang):
-        for item in overview["items"]:
-            current = item["id"] in current_ids
-            href = "#" + item["id"] if current else url(source, lang)
-            label = item["h"] if current else f'{item["h"]} · {source[lang]["title_plain"]}'
-            links.append(f'<a href="{esc(href)}" tabindex="0" aria-label="{esc(label)}">'
-                         f'<path d="{esc(paths[item["id"]])}"/></a>')
+        if source["id"] == current:
+            for item in overview["items"]:
+                anchor = esc(item["id"])
+                links.append(f'<a href="#{anchor}" tabindex="0" aria-label="{esc(item["h"])}">'
+                             f'<path d="{esc(paths[item["id"]])}"/></a>')
+        else:
+            region = movement_region(current, source["id"])
+            links.append(f'<a href="{esc(url(source, lang))}" tabindex="0" '
+                         f'aria-label="{esc(source[lang]["title_plain"])}">{region}</a>')
     cards_html = f'<ul class="tool-cards" role="list">{"".join(cards)}</ul>'
     art = (f'<nav class="myfriends-art" aria-label="{esc(b["nav_label"])}">'
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
            f'<image href="{esc(b["artwork"])}" width="100%" height="100%" aria-hidden="true"/>'
            f'{"".join(links)}</svg></nav>')
-    return section(b, f'{head(b, k)}{cards_html}{art}', "myfriends-overview")
+    classes = "myfriends-overview" if numbers else "myfriends-overview unnumbered"
+    return section(b, f'{head(b, k)}{cards_html}{art}', classes)
 
 
 def b_cards(b, k):
@@ -277,7 +284,7 @@ def b_steps(b, k, topics=None, *, before_steps=""):
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
         if action := s.get("action"):
             body += (f'<a class="step-action" href="#{esc(action["target"])}" data-key="{k}.{i}-action">'
-                     f'<span>{esc(action["label"])}</span> <span aria-hidden="true">↓</span></a>')
+                     f'<span>{esc(action["label"])}</span></a>')
         anchor = f' id="{esc(s["id"])}" data-tool-anchor' if s.get("id") else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     closing = list_closing(b, k)
@@ -497,7 +504,7 @@ def b_callout(b, k, lang):
                               for i, p in enumerate(paragraphs[after:], after + 1)))
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(guide_link(link["href"]))}" data-key="{k}-link">'
-                  f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
+                  f'{esc(link["label"])}</a>') if link else ""
         label = b.get("label")
         if b.get("first_step"):
             label = "Vaš prvi korak" if lang == "sl" else "Your First Step"
@@ -726,16 +733,19 @@ def challenge_resource(resource, lang, descriptions):
     slug, _, anchor = resource.partition("#")
     tool = TOOLS_BY_SLUG[slug]
     if not anchor:
-        if resource in descriptions:
+        # Preserve the reviewed Slovene POUK exception pending a copy decision.
+        if resource == "pouk" and lang == "sl" and resource in descriptions:
             return {**tool, f"card_{lang}": descriptions[resource]}
         return tool
 
     # Section cards default to the localized copy from their destination.
-    blocks = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))[lang]["blocks"]
-    if slug.endswith("-myfriends"):
+    destination = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))
+    blocks = destination[lang]["blocks"]
+    if any(b["type"] == "myfriends_overview" for b in blocks):
         overview = next(b for b in blocks if b["type"] == "myfriends_overview")
         practice = next(item for item in overview["items"] if item["id"] == anchor)
-        title, description = practice["h"], practice["t"]
+        title = practice_card_title(practice, destination.get("practice_numbers", {}))
+        description = practice["t"]
     elif slug == "odkrivanje-svetega-pisma":
         dbs = next(b for b in blocks if b["type"] == "dbs")
         if anchor == "dbs-everyone-shares":
@@ -802,7 +812,7 @@ def b_challenges(b, k, lang, tool, page_url):
                    f'<nav class="finder-topics" aria-labelledby="{k}-heading">{topics}'
                    f'<a href="#challenge-results" data-topic="" hidden>{esc(finder["browse"])}</a></nav>'
                    f'<a class="finder-starter" id="starter-link" href="#getting-started">'
-                   f'{esc(finder["starter"])} {ICON_ARROW}</a></div>'
+                   f'{esc(finder["starter"])}</a></div>'
                    f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p>'
                    f'<p id="finder-empty" hidden><a class="tlink" href="#challenge-finder">{esc(finder["reset"])}</a></p>'
                    f'<p class="finder-instructions">{esc(finder["instructions"])}</p>'
@@ -833,17 +843,18 @@ def b_challenges(b, k, lang, tool, page_url):
                 resources = [challenge_resource(resource, lang, finder.get("card_descriptions", {}))
                              for resource in item["resources"]]
                 coaching = (f'<a class="tlink challenge-coaching" data-coaching href="#tool-contact">'
-                            f'{esc(finder["coaching"])} <span aria-hidden="true">→</span></a>'
+                            f'{esc(finder["coaching"])}</a>'
                             if item.get("coaching") else "")
                 next_step = (
                     f'<li><div class="tool-card challenge-next">'
                     f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
                     f'<span class="tool-desc" data-key="{item_key}-action">{rich(item["action"])}</span>'
                     '</div></li>')
+                resources_html = tool_cards(resources, lang, leading_card=next_step, guide=True)
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}{share}'
                     f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
-                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step, guide=True)}</div>{coaching}'
+                    f'<div class="challenge-resources">{resources_html}</div>{coaching}'
                     '</div></details>')
             else:
                 resources = "".join(
@@ -968,7 +979,7 @@ def scripture_directory(categories, label, lang):
          "Matching sets ({count})", "No Scripture sets match your search.")
     )
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
-                    f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
+                    '</a></li>' for category in categories)
     hint = ("Select a Scripture reference to use it in a Discovery Bible Study." if lang == "en" else
             "Izberite svetopisemski odlomek, da ga uporabite pri Odkrivanju Svetega pisma.")
     return ('<div class="wrap"><div class="scripture-directory">'
@@ -983,7 +994,7 @@ def scripture_directory(categories, label, lang):
             f'data-empty="{esc(no_results)}"></p></div></div><p class="scripture-hint">{hint}</p></div>')
 
 
-def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
+def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -1021,7 +1032,11 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
                            f'<div class="wrap"><div class="handbook-copy"><h2 id="{intro["id"]}" tabindex="-1">'
                            f'{esc(intro["title"])}</h2>{shared}</div></div></section>')
         tabindex = '' if expandable else ' tabindex="-1"'
-        heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{esc(group["title"])}</h2>'
+        title = esc(group["title"])
+        if practices and numbers and (number := numbers.get(group["id"])):
+            title = title.removeprefix(f"{number}. ")
+            title = f'<span class="n">{number}</span> {title}'
+        heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{title}</h2>'
         parts = [] if expandable else [heading]
         if verse := group.get("verse"):
             parts.append(verse_figure(verse, f"{key}-verse"))
@@ -1055,6 +1070,16 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
             inner = f'<details class="pathway-role practice">{summary}{inner}</details>'
         content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        f'<div class="wrap">{inner}</div></section>')
+    if expandable and len(groups) > 1:
+        from build_viri import SL, EN
+        labels = SL if lang == "sl" else EN
+        targets = " ".join(esc(group["id"]) + "-section" for group in groups)
+        bulk = (f'<div class="practice-bulk" hidden><div class="wrap">'
+                f'<button type="button" aria-controls="{targets}" '
+                f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
+                f'{esc(labels["expand_all"])}</button></div>'
+                '<script src="/assets/practice-toggle.js" defer></script></div>')
+        content.append(bulk)
     return "\n".join(content)
 
 
@@ -1135,7 +1160,7 @@ def myfriends_training_section(lang, divider=False):
         <h2 id="myfriends-training-heading" data-key="myfriends-training-h">{esc(copy['heading'])}</h2>
         <p data-key="myfriends-training-p">{esc(copy['text'])}</p>
       </div>
-      <a class="btn" href="{esc(link)}" data-key="myfriends-training-link">{esc(copy['link'])} {ICON_ARROW}</a>
+      <a class="btn" href="{esc(link)}" data-key="myfriends-training-link">{esc(copy['link'])}</a>
     </div>
   </section>
   """
@@ -1156,7 +1181,7 @@ def related_section(tool_id, lang, divider=False):
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
-        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])} {ICON_ARROW}</a>
+        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
@@ -1180,7 +1205,8 @@ def build(tool, lang):
     download_button = ""
     if has_pdf:
         download = finder["download"] if finder else u["download"]
-        download_button = f'        <a class="btn tool-pdf-download" href="{pdf_url(tool, lang)}" download aria-label="{esc(download)}">{ICON_DL}<span>{esc(download)}</span><span class="compact-label">{esc(u["download"])}</span></a>\n'
+        compact_download = "PDF" if "bookmark_pdf" in tool else u["download"]
+        download_button = f'        <a class="btn tool-pdf-download" href="{pdf_url(tool, lang)}" download aria-label="{esc(download)}">{ICON_DL}<span>{esc(download)}</span><span class="compact-label">{esc(compact_download)}</span></a>\n'
     verse = ""
     if c.get("verse"):
         verse = f'      {verse_figure(c["verse"])}\n'
@@ -1197,7 +1223,7 @@ def build(tool, lang):
         css += (ROOT / "scripts/gatherings.css").read_text(encoding="utf-8")
     if any(b.get("region_directory") for b in c["blocks"]):
         css += (ROOT / "scripts/region-directory.css").read_text(encoding="utf-8")
-    if any(isinstance(entry, dict) for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
+    if any(isinstance(entry, dict) and "quote" in entry for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
     if any(b.get("count_summary") for b in c["blocks"]):
         css += (ROOT / "scripts/count-summary.css").read_text(encoding="utf-8")
@@ -1246,19 +1272,24 @@ def build(tool, lang):
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
-    has_meeting_modes = tool["id"] == "odkrivanje-svetega-pisma" or bool(c.get("facilitation_label"))
+    entry = TOOLS_BY_SLUG[tool["id"]]
+    family = entry["family"]
+    numbers = tool.get("practice_numbers", {})
+    has_meeting_modes = family == "meeting"
     bookmark_button = ""
     if "bookmark_pdf" in tool:
         bookmark_url = pdf_url({"pdf": tool["bookmark_pdf"]}, lang)
-        bookmark_button = (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download>'
-                            f'{ICON_DL}{esc(DBS_UI[lang]["bookmark"])}</a>\n')
+        label = esc(DBS_UI[lang]["bookmark"])
+        short = "Zaznamek" if lang == "sl" else "Bookmark"
+        bookmark_button = (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download aria-label="{label}">'
+                           f'{ICON_DL}<span>{label}</span><span class="compact-label">{short}</span></a>\n')
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     practices = {item["id"]: item["t"] for block in c["blocks"]
                  if block["type"] == "myfriends_overview" for item in block["items"]}
     renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
-                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
+                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
-                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ())),
+                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
@@ -1292,7 +1323,7 @@ def build(tool, lang):
         intro, overview, *closing_blocks = c["blocks"]
         hero_class = " pathway-hero"
         hero_start = '<div class="pathway-hero-heading">\n      '
-        paragraphs = intro["paragraphs"]
+        paragraphs = [p.get("home_intro", p) if isinstance(p, dict) else p for p in intro["paragraphs"]]
         if overview.get("movement_diagram"):
             hero_class += " pathway-hero-movements"
             lead_count = 1
@@ -1328,10 +1359,10 @@ def build(tool, lang):
     if tool.get("app_url"):
         app_lead = f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
         app_action = (f'        <a class="btn tool-app" href="{esc(tool["app_url"])}">'
-                      f'{esc(c["app_label"])} {ICON_ARROW}</a>\n')
+                      f'{esc(c["app_label"])}</a>\n')
     hero_content = f"""{app_lead}      <div class="ctas">
-{app_action}{page_action}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="{esc(u['share'])}">{ICON_SHARE}<span>{esc(u['share'])}</span><span class="compact-label">{short_share}</span></button>
-{bookmark_button}      </div>
+{app_action}{page_action}{bookmark_button}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="{esc(u['share'])}">{ICON_SHARE}<span>{esc(u['share'])}</span><span class="compact-label">{short_share}</span></button>
+      </div>
 """
     if attribution := c.get("attribution"):
         hero_content += f'      <p class="attr">{esc(attribution)}</p>\n'
@@ -1345,7 +1376,10 @@ def build(tool, lang):
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
     last_block = c["blocks"][-1] if c["blocks"] else {}
-    related_divider = tool.get("related_divider") or (
+    ends_on_paper = (last_block.get("type") == "handbook" and last_block.get("banded")
+                     and not last_block.get("categories") and not training
+                     and len(last_block["sections"]) % 2 == int(last_block.get("paper_first", False)))
+    related_divider = tool.get("related_divider") or ends_on_paper or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not training)
     has_divider = (meeting_guide_divider or related_divider or training_divider
                    or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))
@@ -1369,6 +1403,10 @@ def build(tool, lang):
     card_stylesheet = "/assets/resource-cards.css"
     if finder:
         card_stylesheet = versioned_asset(card_stylesheet)
+    page_class += f' data-family="{family}"'
+    css = "@layer base {\n" + css + "\n}"
+    design = ('<script src="/assets/resource-theme.js"></script>\n'
+              '<link rel="stylesheet" href="/assets/resource-design.css">\n')
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1397,7 +1435,7 @@ def build(tool, lang):
 {brand_script}{divider_scripts}{map_assets}<style>
 {css}
 </style>
-</head>
+{design}</head>
 <body{page_class}>
 
 <header class="top">

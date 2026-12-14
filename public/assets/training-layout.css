@@ -16,3 +16,17 @@
   .training-cta-long{display:none}
   .training-cta-short{display:inline}
 }
+
+/* Standard layout for courses without a custom program layout. */
+.course {
+  --display:"Poppins",sans-serif;--serif:"Newsreader",serif;--sans:"Schibsted Grotesk",sans-serif;
+  --r:20px;margin:0;background:var(--page);color:var(--text)
+}
+.course * {box-sizing:border-box}
+.course a:not(.btn) {color:inherit}
+.course h1,.course h2 {margin:0}
+.course .hero {display:grid;align-items:start;gap:var(--block);padding-bottom:var(--section)}
+.course .facts .label {font:600 var(--compact) var(--sans);text-transform:uppercase}
+.course .btn {justify-self:start;padding:14px 22px;border-radius:99px;text-decoration:none}
+.course footer {padding-block:var(--block);border-top:1px solid var(--rule)}
+@media(min-width:861px){.course .hero {grid-template-columns:1.35fr 1fr}}

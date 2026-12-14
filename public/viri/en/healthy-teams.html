@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -35,14 +36,14 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--ivory);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
 ul{list-style-type:disc}
 :where(ul:not(.blist)) ul{list-style-type:circle}
 :where(ul:not(.blist) ul:not(.blist)) ul{list-style-type:square}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:3px}
-:target[tabindex="-1"]:focus{outline:none}
+
+
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.03em}
 h1 em,h2 em{font-style:inherit}
 .label{display:inline-flex;align-items:center;gap:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
@@ -74,7 +75,7 @@ section{padding-block:clamp(40px,5vw,72px)}
   .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
   .ctas .btn > span:not(.compact-label){display:none}
   .ctas .btn > .compact-label{display:inline}
-  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+  .ctas > .tool-app{flex-basis:100%}
 }
 @media(max-width:360px){
   .ctas > .btn{font-size:14px;padding-inline:9px}
@@ -100,7 +101,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
+.verse blockquote p{text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
@@ -129,15 +130,14 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* three truths */
 .truths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .truths li{border-top:3px solid var(--orange);padding-top:16px}
-.truths b{display:block;font:700 20px/1.25 var(--display);letter-spacing:-.02em}
-.truths span{display:block;margin-top:8px;color:var(--ink-soft);font-size:16.5px;line-height:1.5}
+.truths b{display:block;font:700 var(--small)/1.2 var(--display);letter-spacing:-.02em}
+.truths span{display:block;margin-top:var(--line-gap);color:var(--ink-soft);font:var(--reading)}
 @media (max-width:760px){.truths{grid-template-columns:1fr}}
 
 /* reflection */
-.qs{list-style:none;margin:0;padding:0;counter-reset:q;border-top:1px solid var(--navy)}
-.qs li{counter-increment:q;display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule);font:500 clamp(18px,1.7vw,21px)/1.4 var(--display);letter-spacing:-.01em}
-.qs li::before{content:counter(q);font:800 22px/1.2 var(--display);color:var(--orange)}
-.qs li.wide{font-weight:400;font-family:var(--serif);font-size:clamp(19px,1.8vw,22px)}
+.qs{margin:0;padding-inline-start:1.5em;list-style:decimal;font:var(--question)}
+.qs li+li{margin-top:var(--line-gap)}
+.qs li.wide{font:var(--statement)}
 .next{margin-top:clamp(24px,3vw,36px);padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--navy);color:var(--ivory);font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif)}
 .next small{display:block;margin-bottom:10px;font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ochre);font-style:normal}
 .next p{max-width:none;color:inherit;font:inherit}
@@ -148,7 +148,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .callout-with-lead .next{margin-top:16px}
 .next-section{padding-block-start:0}
 .paper+.next-section{padding-block-start:clamp(24px,3vw,40px)}
-.next-action{max-width:44rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.next-action{border-radius:var(--r);background:var(--paper)}
 .next-action .head h2{margin-top:0}
 .next-action .head:last-child{margin-bottom:0}
 .next-reflection .head h2+p{font:italic 400 clamp(20px,2vw,26px)/1.4 var(--serif);color:var(--navy)}
@@ -174,10 +174,10 @@ footer a{text-underline-offset:3px}
 
 /* print: print the page or use the PDF */
 @media print{
-  body{background:#fff;font-size:11pt}
+  body{background:var(--raised);font-size:11pt}
   .top,.ctas,.tool-share,.tool-related,footer img{display:none!important}
   section{padding-block:14pt}
-  .verse,.next{background:#fff;color:#000;border:1px solid #000}
+  .verse,.next{background:var(--raised);color:#000;border:1px solid #000}
   .verse figcaption,.next small{color:#000}
   .voice,.hand,.paper{background:#fff}
   .voice,.truths li,.qs li{break-inside:avoid}
@@ -188,13 +188,13 @@ footer a{text-underline-offset:3px}
 .paper+.process-section>.wrap{padding-block-start:clamp(24px,4vw,48px);border-block-start:1px solid var(--rule)}
 .step-list,.groups,.chips,.blist{margin:0;padding:0;list-style:none}
 .step-list{display:grid;gap:14px;counter-reset:s}
-.step{display:grid;grid-template-columns:52px 1fr;gap:2px 18px;background:#fff;border-radius:var(--r);padding:20px 24px 22px;box-shadow:inset 0 0 0 1px var(--rule)}
-.step .n{grid-row:span 4;font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
+.step{display:grid;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+
 .step h3{font-size:clamp(20px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
-.step p{color:var(--ink-soft);font-size:17px;line-height:1.55;margin-top:6px}
-.step ul{margin:8px 0 0;padding-left:1.15em;color:var(--ink-soft);font-size:17px;line-height:1.55}
-.step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
-.step li ul{margin-top:4px}
+.step p{color:var(--ink-soft);margin-top:6px}
+.step ul{margin:var(--line-gap) 0 0;padding-left:1.15em;color:var(--ink-soft)}
+.step li{padding-left:2px}.step li+li{margin-top:var(--line-gap)}.step li::marker{color:var(--orange)}
+.step li ul{margin-top:var(--line-gap)}
 .step b{color:var(--navy);font-weight:600}
 @media screen{
   [data-tool-anchor]:not(section){scroll-margin-top:16px}
@@ -209,8 +209,8 @@ footer a{text-underline-offset:3px}
 .step-action:hover{color:var(--mid)}
 @media(max-width:560px){.step-action{grid-column:1}}
 @media print{.step-action{display:none}}
-.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 17px/1.55 var(--sans);color:var(--navy)}
-@media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
+.step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);color:var(--navy)}
+
 .blist{border-top:1px solid var(--navy)}
 .blist li{padding:15px 0;border-bottom:1px solid var(--rule);font-size:17.5px;line-height:1.5;color:var(--ink-soft)}
 .blist li b{color:var(--navy);font-weight:600}
@@ -220,10 +220,10 @@ footer a{text-underline-offset:3px}
 .arrow-list>li+li{margin-top:10px}
 .arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
 .list-closing{margin-top:20px}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.groups:not(.single-set) .group,.single-set{background:#fff;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
+.groups:not(.single-set) .group,.single-set{background:var(--raised);border-radius:var(--r);border:1px solid var(--rule)}
 .group{padding:20px 22px 12px}
-.groups.single-set{display:block;max-width:44rem;padding-inline:clamp(16px,3vw,32px)}
+.groups.single-set{display:block;padding-inline:var(--pad)}
 .single-set .group{padding-inline:0}
 .single-set .group+.group{border-top:1px solid var(--rule)}
 .single-set h3{display:flex;align-items:center;gap:8px}
@@ -232,9 +232,9 @@ footer a{text-underline-offset:3px}
 .group li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.4}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
+.chips li{padding:11px 18px;border-radius:999px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
-.list-panel{max-width:52rem;padding:clamp(22px,3vw,34px);border-radius:var(--r);background:var(--paper)}
+.list-panel{padding:var(--pad);border-radius:var(--r);background:var(--paper)}
 .list-panel .head h2{margin-top:0}
 .arrow-list>li>.kz-s{color:var(--arrow-accent,var(--blue))}
 .arrow-list>li>b{color:var(--arrow-accent,inherit)}
@@ -261,9 +261,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="general">
 
 <header class="top">
   <div class="wrap">
@@ -300,11 +303,11 @@ footer a{text-underline-offset:3px}
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/fivefold-ministry"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Fivefold Ministry</span><span class="tool-desc">Recognize different gifts in your team and build a balanced approach to leadership and mission.</span></a></li><li><a class="tool-card" href="/viri/en/gatherings"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Gatherings</span><span class="tool-desc">Create a regional space for community, prayer, Scripture, service, and experiencing God’s Kingdom.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/fivefold-ministry" data-movement="harvest"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>The Fivefold Ministry</span><span class="tool-desc">Recognize different gifts in your team and build a balanced approach to leadership and mission.</span></a></li><li><a class="tool-card" href="/viri/en/gatherings"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Gatherings</span><span class="tool-desc">Create a regional space for community, prayer, Scripture, service, and experiencing God’s Kingdom.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
-        <a class="btn related-more" href="/viri/en/#tool-library">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/en/#tool-library">View more resources</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Contact form"></div>

@@ -24,6 +24,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --sky:#8FB3D1;
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -61,16 +62,11 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px clamp(24px,4vw,64px);align-items:start}
 .hero h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0;text-wrap:pretty}
 .hero .lead{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:18.5px;max-width:66ch;color:var(--ink-soft)}
-.hero .facts{margin-top:14px;font-weight:600;line-height:1.45}
 .hero .intro-session{margin-top:20px;color:var(--ink-soft);font-size:16px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .hero .btn{line-height:1.2}
-.hero-callout{align-self:center;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(18px,2.2vw,28px)}
-.hero-callout h2{font:italic 400 clamp(24px,2.4vw,32px)/1.2 var(--serif);letter-spacing:normal;text-wrap:pretty}
-.hero-callout p{margin-top:18px;font-size:16px;line-height:1.5}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 @media (max-width:640px){
-  main{--gut:max(24px,env(safe-area-inset-left,0px));--gutr:max(24px,env(safe-area-inset-right,0px))}
   .hero .lead{font-size:17px}
 }
 
@@ -80,16 +76,11 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .vision-intro h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06;text-wrap:pretty}
 .vision-intro p{margin-top:16px;max-width:42ch;color:var(--ink-soft)}
 .vision-story{list-style:none;margin:0;padding:0}
-.vision-story li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.vision-story li{display:grid;padding-block:8px}
 .vision-story li:first-child{padding-top:0}
-.vision-story-number,.rlist .step-number{font:800 38px/1 var(--display);letter-spacing:-.05em;color:var(--orange)}
 .vision-story h3{font-size:clamp(18px,1.65vw,21px);line-height:1.25;letter-spacing:-.02em;text-wrap:pretty}
 .vision-story p{margin-top:6px;color:var(--ink-soft)}
 @media (max-width:860px){.vision-grid{grid-template-columns:1fr}}
-@media (max-width:560px){
-  .vision-story li{grid-template-columns:30px minmax(0,1fr)}
-  .vision-story-number,.rlist .step-number{font-size:32px}
-}
 
 /* First practice */
 .first-practice{padding-block:0 clamp(36px,5vw,64px)}
@@ -155,9 +146,8 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .how .head p{max-width:none}
 .rlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .rlist{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4vw,36px)}
-.rlist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:6px 10px;align-content:start;padding-top:16px;border-top:1px solid var(--rule)}
-.rlist .step-number{grid-row:span 2}
-.rlist h3{align-self:center;font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
+.rlist li{display:grid;align-content:start}
+.rlist h3{font:700 clamp(18px,1.65vw,21px)/1.2 var(--display);letter-spacing:-.02em}
 .rlist p{color:var(--ink-soft);font-size:16px;line-height:1.5}
 .lifestyle p+p{margin-top:12px}
 .lifestyle strong{color:var(--navy)}
@@ -216,7 +206,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 
 /* Contact */
 .cta{background:var(--navy);color:var(--ivory);text-align:center}
-.cta .wrap{max-width:960px}
 .cta h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(24px,3.4vw,40px);text-align:left}
 .pth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(20px,3vw,30px);border-radius:var(--r);background:rgba(248,243,232,.1);scroll-margin-top:24px}
@@ -256,9 +245,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-</style>
+}</style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="training-page myfriends-training">
+<body data-family="training" class="training-page myfriends-training">
 
 <header class="top">
   <div class="wrap">
@@ -278,7 +269,15 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MyFriends · usposabljanje</span>
         <h1>Pomagajte prijateljem <em>odkrivati Jezusa.</em></h1>
         <p class="lead">MyFriends je praktično usposabljanje za Jezusove učence. Učimo se živeti z Jezusom tako, da lahko ljudje, ki jih je Bog že postavil v naše življenje, to opazijo in ga tudi sami odkrijejo.</p>
-        <p class="facts">12 tednov · 2 uri na teden · V živo ali prek spleta</p>
+      </div>
+      <aside class="facts" aria-labelledby="course-details">
+        <h2 class="label" id="course-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Podrobnosti</h2>
+        <p><strong>12 tednov · 2 uri na teden · V živo ali prek spleta</strong></p>
+        <p>Nekatere tedne se boste srečali z vsemi udeleženci usposabljanja, druge tedne pa v manjši Lajfstajl skupini od treh do petih ljudi, kjer boste skupaj brali Sveto pismo, molili in se spodbujali. Oboje je vključeno v dve uri na teden.</p>
+        <p>Med srečanji boste to, kar se učite, preizkušali v vsakdanjih odnosih.</p>
+        <p><strong>Delovni zvezek: 20 €</strong></p>
+      </aside>
+      <div class="course-actions">
         <p class="intro-session" id="intro-session-description">Na enournem srečanju lahko vaša cerkev ali skupina preizkusi pristop MyFriends in postavi vprašanja.</p>
         <div class="ctas">
           <a class="btn warm" href="#gostimo" aria-describedby="intro-session-description">Dogovorimo se za uvodno srečanje</a>
@@ -348,7 +347,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>Pomislite na nekoga, ki ga je Bog že postavil v vaše življenje. Morda je to prijatelj, sosed ali sodelavec. Molite zanj po imenu in prosite Boga, naj vam pokaže, kako mu lahko ta teden na preprost način izkažete skrb.</p>
                 <p class="example">Če je imel sodelavec težek teden, mu lahko napišete kratko sporočilo in ga vprašate, kako je, ali mu ponudite, da bi skupaj molila.</p>
-                <a class="pathway-link" href="/viri/prebivajmo-myfriends#care">Raziščite to prakso →</a>
+                <a class="pathway-link" href="/viri/prebivajmo-myfriends#care">Raziščite to prakso</a>
               </div>
             </details>
           </li>
@@ -358,7 +357,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>Spomnite se, kako vam je Jezus pomagal v čem vsakdanjem, denimo pri težki odločitvi ali skrbi, ki se vam je vračala. Ko vam prijatelj omeni kaj podobnega, mu najprej prisluhnite. Če je v pogovoru primeren trenutek, mu s svojimi besedami na kratko povejte, kaj se je zgodilo.</p>
                 <p class="example">Če vam na primer prijatelj pove, da ga skrbi pogovor, ki ga mora opraviti, lahko rečete: »Tudi jaz sem se pred kratkim tako počutil pred težkim pogovorom. Jezusa sem prosil, naj mi pomaga poslušati. Uspelo mi je prisluhniti sogovorniku do konca, ne da bi se takoj začel braniti.«</p>
-                <a class="pathway-link" href="/viri/sejmo-myfriends#share">Raziščite to prakso →</a>
+                <a class="pathway-link" href="/viri/sejmo-myfriends#share">Raziščite to prakso</a>
               </div>
             </details>
           </li>
@@ -368,7 +367,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>Ko vam prijatelj pove, kaj ga skrbi, ga vprašajte, ali bi želel, da že takrat skupaj molita. Če se strinja, na kratko in s svojimi besedami molite za to, kar vam je pravkar povedal.</p>
                 <p class="example">Če vam na primer soseda pove, da gre njen oče na operacijo, jo lahko vprašate: »Ali lahko zdaj s tabo molim za tvojega očeta?« Potem lahko molite: »Jezus, prosim, bodi z njenim očetom med operacijo, pomagaj zdravnikom, da bodo dobro poskrbeli zanj, in daj njeni družini mir, medtem ko čakajo.«</p>
-                <a class="pathway-link" href="/viri/sejmo-myfriends#experience">Raziščite to prakso →</a>
+                <a class="pathway-link" href="/viri/sejmo-myfriends#experience">Raziščite to prakso</a>
               </div>
             </details>
           </li>
@@ -743,7 +742,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2 id="itgm-heading">Imate vizijo za svoje mesto?</h2>
         <p>MyFriends vam pomaga doseči ljudi okoli vas. ITGM vam pomaga, da skupaj z drugimi dosežete svoje mesto, množite učence in oblikujete nove skupnosti vere.</p>
       </div>
-      <a href="/ITGM">Odkrijte ITGM <span aria-hidden="true">→</span></a>
+      <a href="/ITGM">Odkrijte ITGM</a>
     </div>
   </aside>
 </main>

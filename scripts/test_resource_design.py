@@ -1,0 +1,87 @@
+import re
+import unittest
+from unittest.mock import patch
+
+from build_tool import build, RELATED_TOOLS, ROOT
+from resource_cards import BY_PATH, TOOLS_BY_SLUG, guide_link, tool_card
+from starters.resource import resource
+
+
+class ResourceDesign(unittest.TestCase):
+    def test_practice_sequence(self):
+        for key, numbers in (("prebivajmo", []), ("sejmo", list("1234")), ("ukoreninimo-se", list("5678"))):
+            entry = TOOLS_BY_SLUG[key + "-myfriends"]
+            for lang in ("sl", "en"):
+                path = entry["url_"+lang]
+                page = (ROOT / "public" / (path.lstrip("/") + ".html")).read_text()
+                self.assertEqual(re.findall(r'<h2 id="[^"]+" data-key="[^"]+"><span class="n">(\d+)</span>', page), numbers)
+                self.assertEqual(re.findall(r'class="tool-title" data-key="[^"]+"><i[^>]*></i>(\d+)\. ', page), numbers)
+
+    def test_home_sources(self):
+        import build_viri as home
+        from copy import deepcopy
+        for labels in (home.SL, home.EN):
+            original = home.sections(labels)
+            pathway = deepcopy(home.PATHWAY)
+            pathway[labels["lang"]]["blocks"][0]["paragraphs"].reverse()
+            with patch.object(home, "PATHWAY", pathway):
+                self.assertEqual(home.sections(labels), original)
+            with patch.object(home, "TOOLS", home.TOOLS[::-1]):
+                reordered = home.sections(labels)
+            for key in ("cas-z-bogom", "sejmo-myfriends", "odkrivanje-svetega-pisma",
+                        "druzinska-miza", "mentorski-coaching", "zdrave-ekipe"):
+                href = TOOLS_BY_SLUG[key][labels["url_key"]]
+                self.assertIn(f'class="movement-feature" role="list"><li><a class="tool-card" href="{href}"', reordered)
+
+    def test_meeting_links(self):
+        for path, entry in BY_PATH.items():
+            if entry.get("family") == "meeting":
+                self.assertEqual(guide_link(path+"?x=1#notes"), path+"?x=1&mode=guide#notes")
+                self.assertEqual(guide_link(path+"?mode=facilitate"), path+"?mode=facilitate")
+
+    def test_starters(self):
+        for family in ("meeting", "general"):
+            key = "test-" + family
+            copy = {lang: dict(slug=key+"-en", title=lang, description=lang, category=lang,
+                               intro=lang, notes_title=lang, notes_intro=lang, process=lang,
+                               stages=[dict(title=lang, prompts=[lang]) for _ in range(3)],
+                               steps=[(str(i), lang) for i in range(4)], application=lang)
+                    for lang in ("sl", "en")}
+            copy["sl"]["pdf"] = "test.pdf"
+            tool, entry = resource(key, family, "abide", copy)
+            paths = {entry["url_"+lang]: entry for lang in copy}
+            with patch.dict(TOOLS_BY_SLUG, {key: entry}), patch.dict(BY_PATH, paths), \
+                 patch.dict(RELATED_TOOLS, {key: ["post", "cas-z-bogom", "izzivi"]}):
+                for lang in copy:
+                    html = build(tool, lang)
+                    self.assertEqual('class="btn tool-pdf-download"' in html, lang == "sl")
+                    self.assertEqual('onclick="window.print()"' in html, lang == "en")
+                    self.assertEqual(html.count('class="step"'), 4 if family == "general" else 0)
+                    self.assertEqual('class="dbs-modes"' in html, family == "meeting")
+                    self.assertEqual('mode=guide' in tool_card(entry, lang, guide=True), family == "meeting")
+                    self.assertNotIn('mode=guide', tool_card(entry, lang))
+
+    def test_practice_control(self):
+        for lang, labels in (("sl", ("Razširi vse", "Strni vse")), ("en", ("Expand all", "Collapse all"))):
+            entry = TOOLS_BY_SLUG["sejmo-myfriends"]
+            source = (ROOT / "public" / (entry["url_" + lang].lstrip("/") + ".html")).read_text()
+            self.assertIn(f'data-expand="{labels[0]}" data-collapse="{labels[1]}"', source)
+            targets = re.search(r'class="practice-bulk".*?aria-controls="([^"]+)"', source)[1].split()
+            self.assertEqual(len(targets), source.count('class="pathway-role practice"'))
+            for number, target in enumerate(targets, 1):
+                self.assertEqual(source.count(f'id="{target}"'), 1)
+                anchor = target.removesuffix("-section")
+                title = re.search(
+                    rf'<h2 id="{anchor}"[^>]*><span class="n">{number}</span> ([^<]+)</h2>', source
+                )[1]
+                self.assertIn(f'</i>{number}. {title}</span>', source)
+            self.assertEqual(source.count('class="arrow-list"'), 1)
+
+    def test_training(self):
+        for directory in ("", "en"):
+            source = (ROOT / "public" / directory / "myfriends.html").read_text()
+            self.assertNotIn('→', source.split('<main>', 1)[-1].split('</main>')[0])
+            self.assertEqual(source.count('class="hero-callout"'), 1)
+            self.assertLess(source.index('class="course-actions"'), source.index('class="hero-callout"'))
+            self.assertIn('href="#gostimo"', source)
+            self.assertIn('href="#udelezba"', source)
