@@ -72,20 +72,22 @@
 }
 .challenge>summary .pm svg{width:13px;height:13px}
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
-.challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
+.challenge-finder .challenge-preview{padding:4px 0 48px;border:0}
 .challenge-finder .challenge-guidance p{max-width:none;margin-bottom:12px}
 /* Keep the share button outside summary so it has its own keyboard and touch action. */
 .challenge-finder .challenge{position:relative}
 .challenge-anchor{position:absolute;inset:0 auto auto 0;scroll-margin-top:18px}
-.challenge[open]>summary:has(+ .challenge-share:not([hidden])) .pm{margin-inline-start:44px;align-self:flex-start}
+.challenge[open]>summary:has(+ .challenge-share:not([hidden])) .pm{margin-inline-start:48px;align-self:flex-start}
 .challenge-share{
-  position:absolute;inset-block-start:5px;inset-inline-end:36px;
+  position:absolute;inset-block-start:5px;inset-inline-end:40px;
   display:grid;place-items:center;width:44px;height:44px;padding:0;
   color:var(--navy);background:none;border:0;cursor:pointer
 }
+/* Match the 36px disclosure circle inside the 44px touch target. */
+.challenge-share::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor}
 .challenge-share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .challenge-share:hover{color:var(--mid)}
-.challenge-share:focus-visible{outline-offset:-4px;border-radius:50%}
+.challenge-share:focus-visible{outline-offset:-1px;border-radius:50%}
 .challenge-feedback{
   position:fixed;inset-block-end:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
   z-index:40;pointer-events:none;background:var(--navy);color:var(--ivory);border-radius:999px;
