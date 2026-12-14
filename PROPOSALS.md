@@ -22,11 +22,8 @@ Jordan's direction: keep the redesign. The decisions below are now the rules in 
 
 ### To do
 
-1. **Fix Viri search for "DBS" on `main` now (live bug, independent of the redesign).**
-   On krizisce.com/viri/en/ and /viri/, searching `DBS` shows "No resources found". The preview finds it.
-   Cause: `public/viri/index-movements.js` (hand-written, loaded by the generated index pages) only searches each card's title and description, and the card says "Discovery Bible Study" without "DBS".
-   Fix: add the abbreviation to the card text (the tool's title/description in `content/`, then rebuild), or let the script also search a per-tool keywords attribute. Check both languages.
-2. **Slovene search should match word endings.**
+1. **Done (14 Dec 2026):** Viri search finds "DBS" on the live site. Cards can carry search keywords (`keywords_sl` / `keywords_en` in `content/tools.json`); add them for other tools when people search with words that are not in the title or description.
+2. **Slovene search should match word endings.** Partly done on the live site (14 Dec 2026): `public/viri/index-movements.js` drops the last two letters of longer search words, so `molitev` finds *Molitveni koledar* and `sveto pismo` finds *Odkrivanje Svetega pisma*. The redesign's search (PR #96) still needs the same.
    In the preview, `molitev` misses *Molitveni koledar* and *Molitveni sprehod*; `sveto pismo` misses *Odkrivanje Svetega pisma*.
    Options: match on word stems (for example the first 5 letters of each search word), and/or add a `keywords` field per tool in `content/tools.json` listing the common word forms. Apply to the live search too (item 1).
 3. **Dark-mode logo: decided (B″).** Make `logo-dark.svg` on the redesign branch match, and add a dark-mode favicon if needed. Options considered:
@@ -58,7 +55,7 @@ Jordan's direction: keep the redesign. The decisions below are now the rules in 
 
 ## Site-wide
 
-1. **Switch the live site to the new palette (the old hex codes are wrong).**
+1. **Switch the live site to the new palette (the old hex codes are wrong).** In progress: done on branch `claude/dreamy-mayer-5c57u1` (preview: https://claude-dreamy-mayer-5c57u1-krizisce-web.round-limit-2389.workers.dev/), waiting for a human's OK before merging. Still open after that: re-export `public/og.png` (link-preview image) in the new colours, and the PDFs if wanted.
    Old → new: navy `#062541` → `#0F243F`, blue `#104167` → `#1F4064`, mid `#235D80` → `#335C7D`, orange `#D06911` → `#C36F2D`, ochre `#E9A009` → gold `#DEA33A`, ivory `#F9F3E7` → `#F8F3E8`. Also the `rgba(6,37,65,…)` and `rgba(208,105,17,…)` values derived from the old navy and orange.
    Where the old codes are (14 Dec 2026): `public/index.html` (CSS variables), `public/assets/logo.svg`, `favicon.svg`, `brand.js`, `kit.js`, `municipality-map.js`, `resources-layout.css`, the SVG diagrams in `public/assets/` and `public/viri/images/`, `public/404.html`, `public/zasebnost.html` (colours only; leave the legal text alone), `public/ITGM.html`, `public/myfriends.html` and their `/en/` copies, and the generators `scripts/build_tool.py`, `scripts/build_viri.py`, `scripts/tool_qr.py` (about 80 generated `/viri/` pages follow from a rebuild).
    Do it as one branch with a Cloudflare preview (logo and colours need review), and change the generators and rebuild rather than editing generated pages. Re-check paper `#F1E7D3`, sky `#8FB3D1` and soft ink `#3D4B5E` against the new core while doing it. Coordinate with PR #96 so the two do not collide.
