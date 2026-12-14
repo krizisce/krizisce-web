@@ -11,8 +11,10 @@
     email.href = 'mailto:' + site.email;
     email.textContent = site.email;
   }
-  function mountForm() {
-    if (!formUrl || container.firstElementChild) return;
+  function mountForm(coaching = false) {
+    if (!formUrl) return;
+    const existing = container.querySelector('iframe');
+    if (existing && (!coaching || existing.dataset.coaching)) return;
     const url = new URL(formUrl);
     url.pathname = url.pathname.replace('/r/', '/embed/');
     for (const option of ['alignLeft', 'hideTitle', 'transparentBackground', 'dynamicHeight']) {
@@ -21,11 +23,21 @@
     url.searchParams.set('jezik', lang);
     url.searchParams.set('source_page', window.location.pathname);
 
+    // Both Tally forms use this hidden field as the interest checkboxes' default answer.
+    if (coaching) url.searchParams.set('interes', 'Coaching');
+
     const frame = document.createElement('iframe');
+    if (coaching) frame.dataset.coaching = 'true';
     frame.title = container.dataset.title;
     frame.height = '360';
     frame.dataset.tallySrc = url.href;
-    container.appendChild(frame);
+    container.replaceChildren(frame);
+    if (existing) {
+      // The visitor may have already scrolled past the lazy-loaded form.
+      if (window.Tally) window.Tally.loadEmbeds();
+      else frame.src = url.href;
+      return;
+    }
 
     const widget = document.createElement('script');
     widget.src = 'https://tally.so/widgets/embed.js';
@@ -36,6 +48,11 @@
     widget.onerror = function () { frame.src = url.href; };
     document.body.appendChild(widget);
   }
+
+  document.querySelector('[data-coaching]')?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    mountForm(true);
+  });
 
   const toggle = document.getElementById('contact-toggle');
   if (toggle) {

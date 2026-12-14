@@ -126,7 +126,12 @@ SL = dict(
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
     search_tools="Poišči vire", search_empty="Ni zadetkov.",
-    search_example="Npr. molitev", start_tools="Razišči več", pathway_resources="Razišči pot",
+    search_example="Npr. molitev", start_tools="Razišči več", jump_search="Iskanje",
+    training_title="Pridruži se usposabljanju",
+    training={
+        "myfriends": ("Nauči se, kako lahko prijateljem, družini, sosedom in sodelavcem pomagaš odkrivati Jezusa v vsakdanjih odnosih.", "12 tednov", "Spoznaj MyFriends"),
+        "itgm": ("Nauči se delati učence, ustanavljati nove skupnosti vere in skupaj z drugimi doseči ljudi v svojem kraju ali mestu.", "9 tednov", "Spoznaj ITGM"),
+    },
     tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
     help_title="Potrebuješ pomoč pri prvem koraku?",
     help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
@@ -167,7 +172,12 @@ EN = dict(
     leaders="Disciple-Making Network",
     expand_all="Expand all", collapse_all="Collapse all",
     search_tools="Search resources", search_empty="No resources found.",
-    search_example="E.g. prayer", start_tools="Explore more", pathway_resources="Explore the pathway",
+    search_example="E.g. prayer", start_tools="Explore more", jump_search="Search",
+    training_title="Join a training",
+    training={
+        "myfriends": ("Learn to help friends, family, neighbors, and coworkers discover Jesus through everyday relationships.", "12 weeks", "Explore MyFriends"),
+        "itgm": ("Learn to make disciples, start new faith communities, and work with others to reach your town or city.", "9 weeks", "Explore ITGM"),
+    },
     tool_start="Start here", more_tools="More tools for {name}",
     help_title="Need help finding where to start?",
     help_challenges="Find a challenge you recognize and a resource to help you take the next step.",
@@ -252,7 +262,7 @@ def sections(L):
         if gid == "start":
             body = tool_cards(tools, L["lang"], soon=L["soon"]) if tools else f'<p class="none">{esc(L["empty"])}</p>'
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
-                     f'<div class="pathway-intro-copy"><h2 id="pathway-title">{esc(name)}</h2>'
+                     f'<div class="pathway-intro-copy"><h2 id="pathway-title"><span id="tool-library-title">{esc(name)}</span></h2>'
                      f'<p>{esc(handbook_intro[0])}</p></div>'
                      f'<details class="pathway-tools" id="pathway-tools"><summary>'
                      f'{esc(L["start_tools"])}{DISCLOSURE_ICON}</summary><div class="movement-tools">{body}</div></details></section>')
@@ -263,13 +273,33 @@ def sections(L):
     controls = f"""<div class="tool-controls" hidden>
   <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
 </div>"""
-    return (start + '\n' + starting_help(L)
-            + '<section class="tool-sections wrap movements" id="tool-library" aria-labelledby="tool-library-title">\n'
-            + f'<h2 id="tool-library-title">{esc(L["pathway_resources"])}</h2>\n'
+    return (starting_help(L) + '\n' + start
+            + '<section class="tool-sections wrap movements" id="tool-library" aria-labelledby="pathway-title">\n'
             + "\n".join(movements) + '\n' + controls + '\n</section>')
+
+def training_section(L):
+    cards = []
+    for slug, (description, duration, action) in L["training"].items():
+        tool = TOOLS_BY_SLUG[slug]
+        title = tool["title_" + L["lang"]] + (" (ITGM)" if slug == "itgm" else "")
+        cards.append(f"""<a class="training-card" href="{esc(tool[L['url_key']])}">
+        <h3>{esc(title)}</h3>
+        <p>{esc(description)}</p>
+        <span class="training-footer">
+          <strong>{esc(duration)}</strong>
+          <span>{esc(action)}&nbsp;<span aria-hidden="true">→</span></span>
+        </span>
+      </a>""")
+    return f"""<section class="training wrap" aria-labelledby="training-title">
+    <div class="kz-break" aria-hidden="true"></div>
+    <h2 id="training-title">{esc(L['training_title'])}</h2>
+    <div class="start-help-options">{"".join(cards)}</div>
+</section>"""
 
 def starting_help(L):
     challenges = TOOLS_BY_SLUG["izzivi"]
+    extras = [challenges, *(TOOLS_BY_SLUG[slug] for slug in L["training"])]
+    aliases = {t[L["url_key"]]: t["aliases"] for t in TOOLS if t.get("aliases")}
     return f"""<section class="start-help" id="starting-help" aria-labelledby="start-help-title">
   <div class="wrap">
     <h2 id="start-help-title">{esc(L['help_title'])}</h2>
@@ -284,16 +314,16 @@ def starting_help(L):
         <i class="kz-s kz-s-orange" aria-hidden="true"></i>
         <h3>{esc(L['help_disciple_maker'])}</h3>
         <p>{esc(L['help_coaching'])}</p>
-        <a class="start-choice-cta" href="#kontakt">{esc(L['help_connect'])}</a>
+        <a class="start-choice-cta" data-coaching href="#kontakt">{esc(L['help_connect'])}</a>
       </article>
     </div>
     <div class="start-help-search" hidden>
       <label for="tool-search">{esc(L['search_tools'])}</label>
       <input id="tool-search" class="tool-search" type="search" placeholder="{esc(L['search_example'])}" aria-controls="tool-search-results">
     </div>
-    <template id="challenge-search-card">{tool_card(challenges, L["lang"])}</template>
+    <template id="search-extras" data-aliases="{esc(json.dumps(aliases, ensure_ascii=False))}">{tool_cards(extras, L["lang"])}</template>
     <div id="tool-search-results">
-      <p class="search-status none" role="status" data-empty="{esc(L['search_empty'])}"></p>
+      <p class="search-status none" role="status" hidden>{esc(L['search_empty'])} <a href="{esc(challenges[L['url_key']])}">{esc(L['help_explore'])} →</a></p>
       <ul class="search-results tool-cards" role="list"></ul>
     </div>
   </div>
@@ -308,7 +338,10 @@ def finder(L):
     ]
     return f"""<section class="hero" aria-labelledby="finder-title">
   <div class="wrap">
-    <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
+    <div class="hero-links">
+      <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>{esc(L['label'])}</span>
+      <button class="jump-search" type="button" hidden>{esc(L['jump_search'])}</button>
+    </div>
     <div class="hero-panel">
       <div class="finder">
         <h1 id="finder-title">{esc(L['finder_question'])}</h1>
@@ -346,7 +379,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
   .hero-panel{grid-template-columns:1fr;row-gap:0;padding-block-start:12px}
-  .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
+  .hero .dg{order:-1;width:min(80%,288px);margin-inline:auto}
   .hero .pathway-art{width:100%}
   .finder{padding-block-start:0}
 }
@@ -376,7 +409,25 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.pathway-intro,.start-help{margin-block-end:var(--section-gap)}
+.start-help{margin-block-end:var(--section-gap)}
+.pathway-intro{margin-block-end:24px}
+.hero-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.hero-links .hero-label{margin:0}
+.jump-search{border:1px solid var(--navy);color:var(--navy);background:transparent;border-radius:999px;padding:9px 15px;font:600 14px/1.3 var(--sans);cursor:pointer}
+.jump-search:hover{background:var(--paper)}
+.tool-search{scroll-margin-top:52px}
+.training{margin-block:var(--section-gap)}
+.training-card{display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
+@media(min-width:721px){.training-card{grid-row:span 3;grid-template-rows:subgrid}}
+.training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.training-card p{line-height:1.5}
+.training-footer{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:clamp(14px,4vw,17px);font-weight:600;margin-top:8px}
+@media(min-width:721px){.training-footer{font-size:clamp(14px,2.1vw,17px)}}
+.training-footer strong{white-space:nowrap}
+.training-footer>span{text-align:right}
+@media(max-width:360px){.training-card{padding-inline:16px}}
+.training-card:is(:hover,:focus-visible){background:var(--blue)}
+.training-card:is(:hover,:focus-visible) .training-footer>span{text-decoration:underline;text-underline-offset:4px}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
@@ -405,7 +456,6 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
 .start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
 .movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
-.movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
 .movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
 /* Match the resource grid's 16rem minimum card width and 12px gap. */
 @container (inline-size >= calc(48rem + 24px)){.movement{--tool-column:calc((100% - 24px) / 3)}}
@@ -451,7 +501,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .toggle-movements:hover{background:var(--paper)}
 .toggle-movements.is-collapse{background:var(--navy);color:var(--ivory)}
 .toggle-movements.is-collapse:hover{background:var(--blue)}
-.search-status:empty{margin:0}
+.search-status a{text-underline-offset:3px}
 .search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
   .start-help-options{grid-template-columns:minmax(0,1fr)}
@@ -462,9 +512,9 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 @media(prefers-reduced-motion:reduce){.tool-sections .pm,.arrow-fill,.start-choice-cta{transition:none}}
 .none{margin-top:12px;color:var(--ink-soft)}
 .contact{padding-block-end:clamp(64px,9vw,112px)}
-.contact .kz-break{min-block-size:37px}
-.contact-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
-.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
+.training .kz-break{min-block-size:37px;margin-bottom:clamp(40px,5vw,64px)}
+.contact-panel{border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px clamp(32px,5vw,72px);padding-block-start:clamp(40px,5vw,64px)}
+.training h2,.contact h2{color:var(--navy);font-size:clamp(32px,3.6vw,50px);line-height:1.04;margin-bottom:16px}
 .contact p{color:var(--ink-soft);margin-bottom:20px}
 .contact a{text-underline-offset:3px}
 .contact iframe{display:block;width:100%;min-height:360px;border:0}
@@ -515,9 +565,9 @@ def page(L):
 <main>
 {finder(L)}
 {sections(L)}
+{training_section(L)}
 <section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
   <div class="wrap">
-    <div class="kz-break" aria-hidden="true"></div>
     <div class="contact-panel">
       <div>
         <h2 id="contact-title">{esc(L['contact_title'])}</h2>
