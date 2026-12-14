@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invitation to God’s Movement (ITGM) – Križišče</title>
-<meta name="description" content="Nine weeks of training for people who want to multiply disciples and see new faith communities take root in their city. Starts February 8, 2027.">
+<meta name="description" content="Nine weeks of training for people who want to multiply disciples and see new faith communities take root in their city.">
 <!-- Hidden page: not linked from the site, not in the sitemap, and kept out of search engines. -->
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#F8F3E8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Križišče">
 <meta property="og:title" content="Invitation to God’s Movement (ITGM)">
-<meta property="og:description" content="Nine weeks of training in making disciples who make disciples and starting new faith communities. Starts February 8, 2027, on Mondays at 8:15 p.m. Slovenia time on Zoom.">
+<meta property="og:description" content="Nine weeks of training in making disciples who make disciples and starting new faith communities.">
 <meta property="og:image" content="https://krizisce.com/og.png">
 <meta property="og:locale" content="en_US">
 <link rel="alternate" hreflang="sl" href="https://krizisce.com/ITGM">
@@ -64,7 +64,7 @@ section{padding-block:clamp(48px,6vw,88px)}
 .hero .facts h2.label{color:var(--ochre);margin-bottom:6px}
 .facts h2 .kz-s{color:inherit}
 .facts dl{margin:0}
-.facts .row{display:grid;gap:4px;padding:14px 0;border-bottom:1px solid rgba(248,243,232,.16)}
+.facts .row{display:grid;gap:3px;padding:11px 0;border-bottom:1px solid rgba(248,243,232,.16)}
 .facts .row:last-child{border-bottom:0;padding-bottom:0}
 .facts dt{font:500 13px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--sky)}
 .facts dd{margin:0;font:600 18px/1.35 var(--display);letter-spacing:-.015em}
@@ -195,9 +195,26 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 .cycle-disclosure[open] .pm::before,#toggle-weeks[aria-expanded="true"] .pm::before{content:"×"}
 .cycle-disclosure .tl{margin-block:12px 18px}
 .form-link{margin-top:12px;color:var(--ink-soft);font-size:.875rem}
-.formbox iframe[hidden]+.form-link{margin-top:0}
+.itgm-training [hidden]{display:none}
+.inquiry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px}
+.inquiry-grid article,#interest{padding:clamp(20px,3vw,36px);background:var(--ivory);border-radius:var(--r)}
+.inquiry-grid article{display:flex;flex-direction:column;align-items:flex-start}
+.inquiry-grid h3,#interest h3{font-size:clamp(21px,2.4vw,27px);line-height:1.2}
+.inquiry-grid p{margin:14px 0 24px;color:var(--ink-soft);flex:1}
+.inquiry-grid small{margin-top:10px;color:var(--ink-soft)}
+.inquiry-grid .btn,.close .btn[data-closed],.hero .btn[data-closed]{line-height:1.25;text-align:center;justify-content:center;max-width:100%;overflow-wrap:anywhere}
+#interest{max-width:720px;margin:28px auto 0;scroll-margin-top:16px;min-height:0}
+#interest h3{margin-bottom:16px}
+#interest button{margin-top:20px}
+@media(max-width:760px){.inquiry-grid{grid-template-columns:1fr}}
+@media(max-width:440px){
+  .itgm-training .top .wrap{padding-inline:16px}
+  .itgm-training .top .wrap>a{min-width:0}
+  .itgm-training .top img{width:120px;max-width:100%;height:auto}
+  .training-actions .btn{padding-inline:9px}
+}
 .formbox{min-height:0}
-.formbox iframe[hidden],.cycle-controls button[hidden],.steps[hidden]{display:none}
+
 @media (max-width:740px){.week-rhythm{grid-template-columns:1fr}}
 @media (max-width:560px){.grow{grid-template-columns:1fr}}
 </style>
@@ -208,7 +225,8 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <div class="wrap">
     <a href="/" aria-label="Križišče – home"><img src="/assets/logo.svg" alt="Križišče" width="1681" height="356"></a>
     <div class="training-actions">
-      <a class="btn warm" href="#prijava" aria-label="Register for ITGM"><span class="training-cta-long">Register for ITGM</span><span class="training-cta-short">Register</span></a>
+      <a class="btn warm" href="#prijava" data-open hidden aria-label="Register for ITGM"><span class="training-cta-long">Register for ITGM</span><span class="training-cta-short">Register</span></a>
+      <a class="btn warm" href="#prijava" data-closed>Request training</a>
       <nav class="lang" aria-label="Jezik / Language"><a href="/ITGM" lang="sl" hreflang="sl">SL</a><a href="/en/ITGM" lang="en" hreflang="en" aria-current="page">EN</a></nav>
     </div>
   </div>
@@ -225,18 +243,19 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <p class="lead">A nine-week training for Christians who want to make disciples where they live. You’ll pray for your town, take practical steps with people God has put around you, and explore how new communities can form around Jesus.</p>
         <p class="lead">Join on your own or invite a few people to go through it with you.</p>
         <div class="ctas">
-          <a class="btn warm" href="#prijava">Register for ITGM</a>
+          <a class="btn warm" href="#prijava" data-open hidden>Register for ITGM</a>
+          <a class="btn warm" href="#prijava" data-closed>Request a training</a>
           <a class="btn ghost" href="#en-teden">See what a week looks like</a>
         </div>
       </div>
       <aside class="facts" aria-labelledby="itgm-details">
         <h2 class="label" id="itgm-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Details</h2>
         <dl>
-          <div class="row"><dt>Start date</dt><dd>Monday, February 8, 2027</dd></div>
-          <div class="row"><dt>Time</dt><dd>Mondays, 8:15–9:30 p.m. Slovenia time<small>on Zoom</small></dd></div>
-          <div class="row"><dt>Length</dt><dd>9 weeks</dd></div>
-          <div class="row"><dt>Preparation</dt><dd>5 reflections per week<small>30–45 minutes per reflection</small></dd></div>
-          <div class="row"><dt>Cost</dt><dd>€20<small>includes a printed workbook mailed to you</small></dd></div>
+          <div class="row" data-open hidden><dt>Start date</dt><dd><span data-itgm="date"></span></dd></div>
+          <div class="row" data-open hidden><dt>Time</dt><dd><span data-itgm="schedule"></span><small>on Zoom (sessions are in Slovene)</small></dd></div>
+          <div class="row"><dt>Length</dt><dd><span data-itgm="weeks"></span> weeks</dd></div>
+          <div class="row"><dt>Preparation</dt><dd>5 reflections per week<small>30–45 minutes each</small><small>Around 4 hours per week including Zoom</small></dd></div>
+          <div class="row"><dt>Cost</dt><dd><span data-itgm="price"></span><small>Includes a printed workbook mailed to you</small></dd></div>
         </dl>
       </aside>
     </div>
@@ -259,12 +278,12 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
     <div class="wrap">
       <div class="head">
         <h2>What does a week look like?</h2>
-        <p>Set aside time for five reflections during the week, 30–45 minutes each. We meet on Zoom for 75 minutes on Mondays.</p>
+        <p>Set aside time for five reflections during the week, 30–45 minutes each. <span data-itgm="meeting">We meet on Zoom each week.</span></p>
       </div>
       <ol class="process-cards week-rhythm" role="list">
         <li><span class="n" aria-hidden="true">1</span><h3>Watch and reflect.</h3><p>A short, two- to three-minute video and questions in the workbook help you listen to God.</p></li>
         <li><span class="n" aria-hidden="true">2</span><h3>Take a practical step.</h3><p>Try something from the reflection in your relationships or where you live.</p></li>
-        <li><span class="n" aria-hidden="true">3</span><h3>Talk it through together.</h3><p>On Monday’s Zoom call, we share what we noticed, what we learned, and where we got stuck.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Talk it through together.</h3><p><span data-itgm="call">On our weekly Zoom call,</span> we share what we noticed, what we learned, and where we got stuck.</p></li>
       </ol>
       <aside class="sample" aria-labelledby="sample-title">
         <div class="sample-intro">
@@ -428,18 +447,43 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </section>
 
   <section class="signup" id="prijava">
-    <div class="wrap cols">
+    <div class="wrap cols" data-open hidden>
       <div>
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Register</span>
         <h2>Join us</h2>
-        <p class="intro">Starts Monday, February 8, 2027, at 8:15 p.m. Slovenia time on Zoom.</p>
-        <p class="language-note">The weekly Zoom sessions will be led in Slovene. We can provide workbook materials in English.</p>
-        <p class="next"><b>What happens next?</b> After you register, we’ll send payment details (€20) and ask for the address where we should mail your printed workbook.</p>
+        <p class="intro">Starts <span data-itgm="date"></span>, at <span data-itgm="time"></span> on Zoom.</p>
+        <p class="language-note">The weekly Zoom sessions will be led in Slovene. You can choose to receive your printed workbook in English or Slovene.</p>
+        <p class="next"><b>What happens next?</b> After you register, we’ll send payment details (<span data-itgm="price"></span>) and ask for the address where we should mail your printed workbook.</p>
         <p class="more"><a href="mailto:info@krizisce.com?subject=ITGM%20questions">Questions about joining? Email us</a></p>
       </div>
-      <div class="formbox">
-        <iframe data-tally-src="https://tally.so/embed/7XW0gP?alignLeft=1&amp;transparentBackground=1&amp;hideTitle=1&amp;dynamicHeight=1" loading="lazy" width="100%" height="480" title="ITGM registration form" hidden></iframe>
-        <p class="form-link">If the form doesn’t appear, <a href="https://tally.so/r/7XW0gP">open it directly.</a></p>
+      <div class="formbox" id="registration-form" role="group" aria-label="ITGM registration form">
+        <p class="form-link">If the form doesn’t appear, <a>open it directly.</a></p>
+      </div>
+    </div>
+    <div class="wrap" data-closed>
+      <h2>How would you like to start?</h2>
+      <div class="inquiry-grid">
+        <article>
+          <h3>For churches and groups</h3>
+          <p>Interested in going through ITGM with your church, ministry team, or a group of friends? Get in touch to explore how we could organize a training together.</p>
+          <a class="btn warm" data-mail="itgm-group" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Request%20to%20organize%20a%20training&amp;body=Hello%2C%0D%0A%0D%0AWe%20are%20interested%20in%20organizing%20an%20ITGM%20training%20for%20our%20church%2C%20team%2C%20or%20group%20of%20friends.%20We%20would%20like%20to%20explore%20what%20this%20could%20look%20like%20and%20what%20would%20be%20involved.%0D%0A%0D%0AChurch%20or%20group%3A%0D%0ALocation%3A%0D%0AApproximate%20number%20of%20participants%3A">Request a training</a>
+          <small>Opens an email draft.</small>
+        </article>
+        <article>
+          <h3>For individuals</h3>
+          <p>Interested in joining a future ITGM training? Leave your contact information and we'll let you know when the next opportunity becomes available.</p>
+          <button class="btn warm" type="button" aria-controls="interest" aria-expanded="false" hidden>Notify me about the next training</button>
+          <small><a data-mail="itgm-interest" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Next%20training&amp;body=Hello%2C%0D%0A%0D%0APlease%20let%20me%20know%20when%20the%20next%20ITGM%20training%20becomes%20available.">info@krizisce.com</a></small>
+        </article>
+      </div>
+      <div id="interest" class="formbox" role="region" aria-labelledby="interest-title" tabindex="-1" hidden>
+        <h3 id="interest-title">Next ITGM training</h3>
+        <div class="interest-embed" role="group" aria-label="Notification about the next ITGM training">
+          <p class="form-link" hidden>If the form doesn’t appear, <a>open it directly.</a></p>
+        </div>
+        <p class="email-instructions">Email us to be notified about the next training.</p>
+        <p class="more"><a data-mail="itgm-interest" href="mailto:info@krizisce.com?subject=ITGM%20%E2%80%93%20Next%20training&amp;body=Hello%2C%0D%0A%0D%0APlease%20let%20me%20know%20when%20the%20next%20ITGM%20training%20becomes%20available.">info@krizisce.com</a> · <a href="/zasebnost">Privacy</a></p>
+        <button class="btn ghost" type="button">Close</button>
       </div>
     </div>
   </section>
@@ -487,8 +531,14 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   <section class="close">
     <div class="wrap">
       <p class="big">We hope ITGM will mark the beginning of something new where you live. We want to learn to recognize what God is doing, build relationships, and help new followers of Jesus lead others to Him.</p>
-      <p class="small">Nine weeks will pass, but listening to God, taking steps of obedience, and making disciples can become a way of life. We’d love for you to join us.</p>
-      <div class="ctas"><a class="btn warm" href="#prijava">Register for ITGM</a><a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20questions">Questions? Email us</a></div>
+      <p class="small" data-open hidden>Nine weeks will pass, but listening to God, taking steps of obedience, and making disciples can become a way of life. We’d love for you to join us.</p>
+      <p class="small" data-closed>Would you like to explore what ITGM could look like in your community? Organize a training with your church or group, or let us know if you'd like to join the next one.</p>
+      <div class="ctas">
+          <a class="btn warm" href="#prijava" data-open hidden>Register for ITGM</a>
+          <a class="btn warm" href="#prijava" data-closed>Request a training</a>
+          <button class="btn light" type="button" aria-controls="interest" aria-expanded="false" data-closed hidden>Notify me about the next training</button>
+          <a class="btn light" href="mailto:info@krizisce.com?subject=ITGM%20questions">Questions? Email us</a>
+      </div>
     </div>
   </section>
 </main>
@@ -500,13 +550,9 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
   </div>
 </footer>
 
-<script src="https://tally.so/widgets/embed.js" async></script>
+<script src="/assets/itgm.js"></script>
 <script>
 (() => {
-  const iframe = document.querySelector('[data-tally-src]');
-  iframe.src = iframe.dataset.tallySrc;
-  iframe.hidden = false;
-
   const toggleWeeks = document.querySelector('#toggle-weeks');
   const toggleLabel = toggleWeeks.querySelector('.toggle-label');
   const showLabel = toggleLabel.textContent;
