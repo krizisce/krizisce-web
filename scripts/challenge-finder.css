@@ -74,6 +74,24 @@
 .challenge[open]>summary .pm{background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)}
 .challenge-finder .challenge-preview{padding:4px 0 16px;border:0}
 .challenge-finder .challenge-guidance p{max-width:none;margin-bottom:12px}
+/* Keep the share button outside summary so it has its own keyboard and touch action. */
+.challenge-finder .challenge{position:relative}
+.challenge-anchor{position:absolute;inset:0 auto auto 0;scroll-margin-top:18px}
+.challenge[open]>summary:has(+ .challenge-share:not([hidden])) .pm{margin-inline-start:44px;align-self:flex-start}
+.challenge-share{
+  position:absolute;inset-block-start:5px;inset-inline-end:36px;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  color:var(--navy);background:none;border:0;cursor:pointer
+}
+.challenge-share svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.challenge-share:hover{color:var(--mid)}
+.challenge-share:focus-visible{outline-offset:-4px;border-radius:50%}
+.challenge-feedback{
+  position:fixed;inset-block-end:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  z-index:40;pointer-events:none;background:var(--navy);color:var(--ivory);border-radius:999px;
+  font:500 15px/1.3 var(--sans);width:max-content;max-width:90%
+}
+.challenge-feedback:not(:empty){padding:9px 16px}
 @media (prefers-reduced-motion:reduce){.challenge>summary .pm{transition:none}}
 .challenge-finder [hidden]{display:none!important}
 @media (max-width:950px){.finder-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -82,5 +100,5 @@
   .challenge-finder .finder-panel :is(nav,#finder-search,.finder-starter),.challenge-coaching{display:none!important}
   .challenge-finder .challenge{break-inside:avoid}
   .challenge-finder .challenge-group .head{break-after:avoid;background:none;color:var(--ink)}
-  .challenge>summary .pm{display:none}
+  .challenge>summary .pm,.challenge-share,.challenge-feedback{display:none}
 }

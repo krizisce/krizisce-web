@@ -26,6 +26,7 @@
       "title": "Prebivajmo v Očetu",
       "items": [
        {
+        "id": "time-with-god",
         "prompt": "Želim si globljega odnosa z Bogom, vendar si težko vzamem čas zanj.",
         "guidance": "Preizkusite **[Čas z Bogom](/viri/cas-z-bogom)**: preberite kratek odlomek, prisluhnite, molite in se odzovite z enim jasnim korakom poslušnosti. **[Molitev poslušanja](/viri/molitev-poslusanja)** vam lahko pomaga, da se umirite in prisluhnete njegovemu vodstvu.",
         "resources": [
@@ -36,6 +37,7 @@
         "search_terms": "malo časa zaposlen natrpan urnik tišina molitev svetopisemski odlomek"
        },
        {
+        "id": "relying-on-the-spirit",
         "prompt": "Bolj se zanašam na svoj trud kot na Svetega Duha.",
         "guidance": "Čez dan vadite **[Duhovno dihanje](/viri/biti-napolnjen-s-svetim-duhom#spiritual-breathing)**: priznajte greh, prepustite vodstvo Jezusu in se zanašajte na Duha, da vas vodi in opolnomoči.",
         "resources": [
@@ -45,6 +47,7 @@
         "search_terms": "lastne moči nadzor predanost zaupanje Biti napolnjen s Svetim Duhom"
        },
        {
+        "id": "praying-regularly",
         "prompt": "Težko redno in načrtno molim za ljudi.",
         "guidance": "Uporabite **[Zemljevid oikos](/viri/zemljevid-oikos)** in zapišite ljudi, ki jih je Bog postavil okoli vas. **[Molitveni koledar](/viri/molitveni-koledar)** vam lahko pomaga vztrajno moliti, spraševati po konkretnih potrebah in pozneje preveriti, kako jim gre.",
         "resources": [
@@ -55,6 +58,7 @@
         "search_terms": "molitev navada spomniti spomin seznam Zemljevid oikos"
        },
        {
+        "id": "fear-and-shame",
         "prompt": "Ovirajo me strah, sram ali ponavljajoče se laži.",
         "guidance": "Skupaj z Jezusovim učencem, ki mu zaupate, uporabite **[Molitev za svobodo](/viri/molitev-za-svobodo)**, da prepoznate laži in jih nadomestite z Božjo resnico. Če globlje rane ali vzorci potrebujejo pozornost, poiščite pomoč v **[Molitvi preobrazbe](/viri/molitev-preobrazbe)** in nadaljnji skrbi.",
         "resources": [
@@ -73,6 +77,7 @@
       "title": "Sejmo semena Božjega kraljestva",
       "items": [
        {
+        "id": "getting-started",
         "prompt": "Želim delati učence, vendar ne vem, kako začeti.",
         "guidance": "Uporabite **[Vizijo](/viri/vizija)** in svoj **[Zemljevid oikos](/viri/zemljevid-oikos)**, da v molitvi prepoznate ljudi in kraje, ki vam jih je Bog zaupal. Začnite z **[Ljubeznijo](/viri/prebivajmo-myfriends#love) / [Molitvijo](/viri/prebivajmo-myfriends#pray) / [Skrbjo](/viri/prebivajmo-myfriends#care)**: prejemajte Očetovo ljubezen, molite za ljudi po imenu in si prizadevajte poskrbeti za njihove praktične potrebe.",
         "resources": [
@@ -80,10 +85,10 @@
          "prebivajmo-myfriends#care"
         ],
         "action": "Pomislite na nekoga, ki ga redno srečujete. Danes molite zanj po imenu in poiščite en preprost način, kako lahko ta teden poskrbite zanj.",
-        "search_terms": "začetek začetnik prvi korak kako začeti Vizija",
-        "id": "getting-started"
+        "search_terms": "začetek začetnik prvi korak kako začeti Vizija"
        },
        {
+        "id": "feeling-unqualified",
         "prompt": "Prijateljem želim pomagati slediti Jezusu, vendar se za to ne počutim usposobljenega.",
         "guidance": "Začnite s tem, kar o Jezusu že veste in ste z njim doživeli. V koraku **[Delimo](/viri/sejmo-myfriends#share)** podelite nedavno doživetje ali svetopisemsko zgodbo in povabite k odzivu. V koraku **[Doživimo](/viri/sejmo-myfriends#experience)** pomagajte prijateljem doživeti Jezusovo skrb tako, da z njimi molite za resnično potrebo. Prosite nekoga, naj vam s **[POUK-om](/viri/pouk)** – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – pomaga vaditi.",
         "resources": [
@@ -95,6 +100,7 @@
         "coaching": true
        },
        {
+        "id": "making-time",
         "prompt": "Že zdaj imam polno obveznosti. Kako naj najdem čas, da pomagam drugim postati Jezusovi učenci?",
         "guidance": "Uporabite svoj **[Zemljevid oikos](/viri/zemljevid-oikos)**, da opazite ljudi, ki jih že srečujete v službi, šoli, pri obrokih, hobijih ali v soseski. V te ritme vključite **[Molitev](/viri/prebivajmo-myfriends#pray) / [Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share) / [Doživimo](/viri/sejmo-myfriends#experience)**. Izberite en način, kako boste ta teden naredili prostor za nekoga.",
         "resources": [
@@ -105,6 +111,7 @@
         "search_terms": "malo časa zaposlen zaposlena natrpan urnik obveznosti"
        },
        {
+        "id": "beyond-church-events",
         "prompt": "Mojih prijateljev cerkveni dogodki ne zanimajo. Kako jim lahko drugače pomagam spoznati Jezusa?",
         "guidance": "**[Molitev](/viri/prebivajmo-myfriends#pray) / [Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share) / [Doživimo](/viri/sejmo-myfriends#experience)** udejanjajte tam, kjer že delite življenje z drugimi. Obrok, sprehod ali skupna dejavnost lahko ustvarijo prostor za smiseln pogovor in priložnosti za srečanje z Jezusom.",
         "resources": [
@@ -115,6 +122,7 @@
         "search_terms": "cerkev cerkveni dogodki povabilo Pot delanja učencev"
        },
        {
+        "id": "protecting-friendships",
         "prompt": "Bojim se, da bi pogovor o Jezusu lahko pokvaril najino prijateljstvo.",
         "guidance": "**[Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share)** udejanjajte z iskrenim zanimanjem za prijateljevo življenje. Iskreno spregovorite o svoji izkušnji, pustite prostor za odziv in spoštujte morebitne zadržke.",
         "resources": [
@@ -125,6 +133,7 @@
         "search_terms": "strah trema živčen tvegano prijateljstvo Pot delanja učencev"
        },
        {
+        "id": "talking-about-jesus",
         "prompt": "S prijatelji želim govoriti o Jezusu, vendar ne vem, kako.",
         "guidance": "Vadite korak **[Delimo](/viri/sejmo-myfriends#share)** v vsakdanjem jeziku: »V Svetem pismu sem prebral tole in me je spodbudilo k razmisleku o …« ali »Pred kratkim mi je Jezus pomagal …« Bodite kratki in nadaljujte z odprtim vprašanjem.",
         "resources": [
@@ -134,6 +143,7 @@
         "search_terms": "vera pogovor kaj reči pričevanje zgodba Pot delanja učencev"
        },
        {
+        "id": "responding-to-struggles",
         "prompt": "Ljudje mi govorijo o svojih težavah, jaz pa ne vem, kako naj pogovor obrnem na Jezusa.",
         "guidance": "Kadar je ustrezno, v koraku **[Delimo](/viri/sejmo-myfriends#share)** povejte, kako vam je Jezus pomagal v podobni situaciji. V koraku **[Doživimo](/viri/sejmo-myfriends#experience)** pomagajte prijatelju doživeti njegovo skrb: vprašajte: »Ali lahko zdaj molim s teboj?« Molite kratko in konkretno ter izid zaupajte Jezusu. Pozneje vprašajte, kako je s to potrebo.",
         "resources": [
@@ -144,6 +154,7 @@
         "search_terms": "težave stiska ponuditi molitev Pot delanja učencev"
        },
        {
+        "id": "praying-for-needs",
         "prompt": "Skrbi me, da bodo moji prijatelji, če bom molil za njihove potrebe, začeli dojemati Jezusa kot avtomat, ki samo izpolnjuje želje.",
         "guidance": "Uporabite koraka **[Doživimo](/viri/sejmo-myfriends#experience) / [Povežimo](/viri/sejmo-myfriends#connect)**, da prijateljem pomagate doživeti Jezusovo skrb in začeti graditi oseben odnos z njim. Izid zaupajte njegovi ljubezni in modrosti. Povabite prijatelje, naj govorijo neposredno z Jezusom, mu prinesejo svoja vprašanja in se mu zahvalijo.",
         "resources": [
@@ -154,6 +165,7 @@
         "search_terms": "molitev odgovor želje pričakovanja Pot delanja učencev"
        },
        {
+        "id": "little-interest",
         "prompt": "Podelil sem evangelij, vendar se zdi, da mojih prijateljev ne zanima.",
         "guidance": "Vsakemu prijatelju dobro prisluhnite, da boste razumeli, kaj se skriva za njegovim odzivom. Ima kakšno vprašanje, slabo izkušnjo, potrebuje konkretno pomoč ali ga trenutno preprosto ne zanima? Glede na to uporabite **[Molitev](/viri/prebivajmo-myfriends#pray) / [Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share) / [Doživimo](/viri/sejmo-myfriends#experience)**. Spoštujte njegov odziv in ga, če je odprt, povabite k naslednjemu koraku. Še naprej pa na široko sejte semena Božjega kraljestva med čim več ljudi.",
         "resources": [
@@ -164,6 +176,7 @@
         "search_terms": "zavrnitev nezanimanje evangelij Pot delanja učencev"
        },
        {
+        "id": "widening-my-circle",
         "prompt": "Vedno znova vlagam v iste ljudi, vendar opažam le malo odprtosti.",
         "guidance": "Znova si oglejte svoj **[Zemljevid oikos](/viri/zemljevid-oikos)**. Še naprej imejte te ljudi radi, hkrati pa navezujte nove stike. Molite za modrost in presojanje ter bodite pozorni na to, kdo vas sprejema, išče vašo družbo, postavlja vprašanja ali kaže zanimanje.",
         "resources": [
@@ -174,6 +187,7 @@
         "search_terms": "isti ljudje odprtost odnosi"
        },
        {
+        "id": "meeting-new-people",
         "prompt": "Želim spoznati več ljudi, ki bi lahko bili odprti za Jezusa.",
         "guidance": "Preizkusite **[Molitveni sprehod](/viri/molitveni-sprehod)** in **[Post](/viri/post)**, da si vzamete čas za poslušanje Boga, molitev za druge in prepoznavanje priložnosti, kako se povezati z ljudmi in jim pomagati. **[Duhovniška molitev](/viri/duhovniska-molitev)** vam lahko pomaga pri molitvi za ljudi in kraje. Gradite odnose z ljudmi, s katerimi imate skupne interese ali se redno srečujete pri različnih dejavnostih.",
         "resources": [
@@ -184,6 +198,7 @@
         "search_terms": "novi ljudje soseska molitveni sprehod Post"
        },
        {
+        "id": "feeling-discouraged",
         "prompt": "Molim in delam korake, vendar vidim malo sadu in izgubljam pogum.",
         "guidance": "Uporabite **[Mentorski coaching](/viri/mentorski-coaching)** in razmislite, kaj ste do zdaj že poskusili. Bodite pozorni tudi na majhne znake, da Bog deluje, in razmislite, ali je bolje vztrajati ali kaj narediti drugače. Še naprej zvesto sejte in zaupajte Bogu, da bo poskrbel za rast. Če pa ste zaradi razočaranj že čisto brez moči, se vrnite k orodju **[Počitek in obnova](/viri/pocitek-in-obnova)** in dovolite drugim, da vam pomagajo.",
         "resources": [
@@ -203,6 +218,7 @@
       "title": "Ukoreninimo se v Božji besedi",
       "items": [
        {
+        "id": "hesitant-about-the-bible",
         "prompt": "Moji prijatelji so odprti za duhovne pogovore, vendar jih Sveto pismo ne zanima.",
         "guidance": "Vprašajte prijatelje, kaj si mislijo o Svetem pismu, in jim prisluhnite, da boste bolje razumeli, kaj jih morda moti ali zadržuje. Če so pripravljeni poslušati, v koraku **[Delimo](/viri/sejmo-myfriends#share)** z njimi delite kratko svetopisemsko zgodbo, ki se navezuje na njihova vprašanja ali na to, kar trenutno doživljajo. V svetopisemskem sklopu **[Življenjska načela](/viri/svetopisemski-sklopi#life-principles)** boste našli praktične odlomke, ki jih lahko skupaj preberete in se o njih pogovorite.",
         "resources": [
@@ -217,6 +233,7 @@
         "search_terms": "dvom skepticizem Sveto pismo zadržanost Odkrivanje Svetega pisma"
        },
        {
+        "id": "moving-conversations-forward",
         "prompt": "Imamo dobre duhovne pogovore, vendar se zdi, da se nič ne premakne naprej.",
         "guidance": "Uporabite korak **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da prijatelju pomagate povabiti druge iz njegovega oikosa k skupnemu raziskovanju Svetega pisma. Vprašajte: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo? Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
         "resources": [
@@ -227,6 +244,7 @@
         "search_terms": "zastoj pogovori zbiranje povabilo Pot delanja učencev"
        },
        {
+        "id": "open-to-jesus",
         "prompt": "Nekdo je odprt za Jezusa. Kaj bi lahko naredili kot naslednji korak?",
         "guidance": "Začnite z **[Odkrivanjem Svetega pisma](/viri/odkrivanje-svetega-pisma)**. Skupaj berite Božjo besedo, pogovarjajte se o tem, kako jo lahko prenesete v vsakdanje življenje, in to tudi udejanjajte. Z drugimi delite, kar ste odkrili. Za začetek uporabite svetopisemski sklop **[Življenjska načela](/viri/svetopisemski-sklopi#life-principles)**. V koraku **[Pošljimo](/viri/sejmo-myfriends#release)** spodbudite prijatelja, naj tudi drugim pove, kaj je odkril in kaj je doživel z Jezusom.",
         "resources": [
@@ -241,6 +259,7 @@
         "search_terms": "zanimanje radovednost odkrivanje svetega pisma osp dbs"
        },
        {
+        "id": "hesitant-about-groups",
         "prompt": "Moje prijatelje zanima, kaj pravi Sveto pismo, ampak niso ravno prepričani, da bi se pridružili svetopisemski skupini.",
         "guidance": "Morda ni najbolje, da se pridružijo že obstoječi skupini. Raje jim pomagajte, da oblikujejo svojo skupino. V koraku **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)** jih spodbudite, naj povabijo ljudi iz svojega oikosa. Gradite na odnosih, ki jih že imajo, in jim pomagajte, da bodo skupaj odkrivali Boga in se učili živeti po njegovi besedi.",
         "resources": [
@@ -250,6 +269,7 @@
         "search_terms": "oklevanje skupina povabilo pridružiti Pot delanja učencev"
        },
        {
+        "id": "misunderstanding-a-passage",
         "prompt": "Ko kdo narobe razume kakšen odlomek iz Svetega pisma, imam občutek, da moram jaz vse razložiti.",
         "guidance": "Še enkrat preberite **[Opombe za moderatorja pri Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma#dbs-stay-in-the-passage)**. Molite in zaupajte Svetemu Duhu, da bo skupino vodil pri razumevanju Božje besede. Ko kdo pove svoje razmišljanje, ga lahko vprašate: »Kje to vidiš v odlomku?« Skupaj še enkrat preberite odlomek in si vzemite čas, da sami odkrijete, kaj vam govori. Če pa skupina še vedno napačno razume kakšen pomemben del odlomka, prosite za pomoč zrelega Jezusovega učenca.",
         "resources": [
@@ -263,6 +283,7 @@
         "search_terms": "nesporazum učenje razlaga Odkrivanje Svetega pisma"
        },
        {
+        "id": "sharing-the-conversation",
         "prompt": "V naših svetopisemskih pogovorih največ govorita eden ali dva.",
         "guidance": "Še enkrat preberite **[Opombe za moderatorja pri Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma#dbs-everyone-shares)**. Tiste, ki so bolj tiho, spodbudite, da povedo svoje mnenje, vendar jih ne silite, če ne želijo govoriti. Tiste, ki so že veliko povedali, pa prijazno prosite, naj malo prisluhnejo še drugim in jim dajo priložnost, da tudi oni kaj povedo. Uporabite **[POUK](/viri/pouk)**, da tudi drugim pomagate postopoma prevzeti del odgovornosti za moderiranje pogovora.",
         "resources": [
@@ -273,6 +294,7 @@
         "search_terms": "prevladuje zgovoren preveč govori tih moderator Odkrivanje Svetega pisma"
        },
        {
+        "id": "following-through",
         "prompt": "Dobro se pogovarjamo o Svetem pismu, ampak se potem v našem vsakdanjem življenju ne spremeni kaj dosti.",
         "guidance": "Pomagajte vsakemu, da si izbere en preprost, konkreten korak, ki ga bo naredil, in ga pove z besedami: [»Jaz bom …«](/viri/odkrivanje-svetega-pisma#dbs-i-will-note) Vsak naj tudi razmisli, s kom bo to delil. Na naslednjem srečanju se pogovorite, kako jim je šlo. Veselite se vsakega koraka, ko je kdo naredil to, k čemur ga je Bog spodbudil, in skupaj poglejte, kaj jim je pri tem pomagalo in kaj jih je oviralo.",
         "resources": [
@@ -290,6 +312,7 @@
       "title": "Rastimo v duhovno družino",
       "items": [
        {
+        "id": "sharing-life",
         "prompt": "Naša skupina se redno dobiva, ampak smo zunaj srečanj le malo vključeni v življenje drug drugega.",
         "guidance": "V koraku **[Posvetimo se](/viri/ukoreninimo-se-myfriends#commit)** skupaj preberite Apostolska dela 2, razmislite, kako lahko kot skupina skupaj slavite Boga, gradite pristne odnose in sodelujete pri njegovem poslanstvu, ter se temu skupaj zavežite. Tudi med srečanji se spodbujajte, vabite drug drugega k sebi, bodite radodarni, si odpuščajte in si pomagajte na čisto praktične načine. Če razmišljate, kako bi kot skupina naredili ta korak naprej, si pomagajte z orodjem **[Kako postati mikrocerkev](/viri/kako-postati-mikrocerkev)**.",
         "resources": [
@@ -300,6 +323,7 @@
         "search_terms": "skupnost obrok gostoljubje družinska miza Pot delanja učencev"
        },
        {
+        "id": "outward-focus",
         "prompt": "V naši skupini skrbimo drug za drugega, ampak smo kar malo pozabili na ljudi zunaj naše skupine.",
         "guidance": "Skupaj še enkrat poglejte **[Zemljevid oikos](/viri/zemljevid-oikos)** vsakega člana in si pomagajte s svetopisemskim sklopom **[Lajfstajl delanja učencev](/viri/svetopisemski-sklopi#disciple-making-lifestyle)**. Nato se dogovorite za en konkreten korak, ki ga boste kot skupina naredili v okviru **[Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share)**. Če ste mikrocerkev, skupaj preglejte še **[Ritem 2–2–2](/viri/ritem-222)**.",
         "resources": [
@@ -322,6 +346,7 @@
       "title": "Pomnožimo žetev",
       "items": [
        {
+        "id": "sharing-responsibility",
         "prompt": "Vse je odvisno od mene, drugi pa redko prevzamejo pobudo.",
         "guidance": "Uporabite **[POUK](/viri/pouk)**, da nekomu pomagate postopoma prevzeti odgovornost. Pri tem ga spodbujajte, povejte mu, kaj mu gre dobro in kje se lahko še izboljša, nato pa mu prepustite vedno več samostojnosti. Z orodjem **[Mentorski coaching](/viri/mentorski-coaching)** mu pomagajte, da raste in se nauči sam prevzemati odgovornost.",
         "resources": [
@@ -332,6 +357,7 @@
         "search_terms": "predati odgovornost pobuda voditeljstvo"
        },
        {
+        "id": "starting-new-groups",
         "prompt": "Ljudje v naši skupini dosegajo nove prijatelje. Ali naj vse pripeljemo v našo skupino?",
         "guidance": "Uporabite koraka **[Pošljimo](/viri/sejmo-myfriends#release) / [Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega oikosa. Pri tem jih podpirajte s **[POUK-om](/viri/pouk)**. Orodje **[Množenje mikrocerkva](/viri/mnozenje-mikrocerkva)** vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
         "resources": [
@@ -342,6 +368,7 @@
         "search_terms": "nova skupina množenje POUK Množenje mikrocerkva"
        },
        {
+        "id": "feeling-isolated",
         "prompt": "Počutim se osamljenega ali potrebujem pomoč pri presojanju naslednjih korakov.",
         "guidance": "Povežite se z nekom za **[Mentorski coaching](/viri/mentorski-coaching)** ali uporabite **[Kolegialni coaching](/viri/kolegialni-coaching)**, da razmišljate in se učite skupaj z drugimi, ki želijo delati učence.",
         "resources": [
@@ -353,6 +380,7 @@
         "coaching": true
        },
        {
+        "id": "feeling-unable",
         "prompt": "Vem, kaj moram narediti, ampak se mi zdi, da tega ne bom zmogel.",
         "guidance": "Pogovorite se z nekom o tem, kaj vas ovira. Uporabite **[Mentorski coaching](/viri/mentorski-coaching)**, da razjasnite naslednji korak, in **[POUK](/viri/pouk)**, da ga skupaj vadite.",
         "resources": [
@@ -393,7 +421,10 @@
      "card_descriptions": {
       "biti-napolnjen-s-svetim-duhom#spiritual-breathing": "Priznajte svoj greh, prepustite vodstvo Jezusu in se zanesite na Svetega Duha.",
       "pouk": "Pokažite veščino, pomagajte pri vaji, opazujte in spodbudite druge k samostojnosti."
-     }
+     },
+     "share": "Deli ta izziv",
+     "copied": "Povezava je kopirana",
+     "copy_failed": "Povezave ni bilo mogoče kopirati"
     }
    },
    {
@@ -424,6 +455,7 @@
       "title": "Abide in the Father",
       "items": [
        {
+        "id": "time-with-god",
         "prompt": "I want a deeper connection with God, but I struggle to make space.",
         "guidance": "Try **[Time With God](/viri/en/time-with-god)**: read a short passage, listen, pray, and respond with one clear step of obedience. **[Listening Prayer](/viri/en/listening-prayer)** can help you slow down and listen for His leading.",
         "resources": [
@@ -434,6 +466,7 @@
         "search_terms": "devotional quiet time busy"
        },
        {
+        "id": "relying-on-the-spirit",
         "prompt": "I'm relying more on my own effort than on the Holy Spirit.",
         "guidance": "Practice **[Spiritual Breathing](/viri/en/being-filled-with-the-holy-spirit#spiritual-breathing)** throughout the day: confess sin, surrender control to Jesus, and depend on the Spirit to lead and empower you.",
         "resources": [
@@ -443,6 +476,7 @@
         "search_terms": "self reliance surrender Being Filled with the Holy Spirit"
        },
        {
+        "id": "praying-regularly",
         "prompt": "I struggle to pray for people regularly and intentionally.",
         "guidance": "Use an **[Oikos Map](/viri/en/oikos-map)** to name the people God has placed around you. A **[Prayer Calendar](/viri/en/prayer-calendar)** can help you pray consistently, ask about specific needs, and follow up.",
         "resources": [
@@ -453,6 +487,7 @@
         "search_terms": "prayer habit remember Oikos Map"
        },
        {
+        "id": "fear-and-shame",
         "prompt": "Fear, shame, or recurring lies are holding me back.",
         "guidance": "Use **[Freedom Prayer](/viri/en/freedom-prayer)** with a trusted follower of Jesus to recognize lies and replace them with God's truth. Where deeper wounds or patterns need attention, seek help through **[Transformational Prayer](/viri/en/transformational-prayer)** and ongoing care.",
         "resources": [
@@ -471,6 +506,7 @@
       "title": "Sow Seeds of the Kingdom",
       "items": [
        {
+        "id": "getting-started",
         "prompt": "I want to make disciples, but I don't know how to get started.",
         "guidance": "Use **[Vision](/viri/en/vision)** and your **[Oikos Map](/viri/en/oikos-map)** to prayerfully identify people and places God has entrusted to you. Begin with **[Love](/viri/en/abide-myfriends#love) / [Pray](/viri/en/abide-myfriends#pray) / [Care](/viri/en/abide-myfriends#care)**: receive the Father's love, pray for people by name, and seek to meet their practical needs.",
         "resources": [
@@ -478,10 +514,10 @@
          "prebivajmo-myfriends#care"
         ],
         "action": "Think of one person you already see regularly. Pray for them by name today and look for one small way to care for them this week.",
-        "search_terms": "begin beginner first step start Vision",
-        "id": "getting-started"
+        "search_terms": "begin beginner first step start Vision"
        },
        {
+        "id": "feeling-unqualified",
         "prompt": "I want to help my friends follow Jesus, but I don't feel qualified.",
         "guidance": "Begin with what you already know and experience of Jesus. **[Share](/viri/en/sow-myfriends#share)** a recent experience or Bible story and invite a response. Help friends **[Experience](/viri/en/sow-myfriends#experience)** Jesus' care by praying with them about a real need. Ask someone to use **[MAWL](/viri/en/mawl)**—Model, Assist, Watch, and Leave—to help you practice.",
         "resources": [
@@ -493,6 +529,7 @@
         "coaching": true
        },
        {
+        "id": "making-time",
         "prompt": "My life is already full. How can I make time for disciple-making?",
         "guidance": "Use your **[Oikos Map](/viri/en/oikos-map)** to notice people you already encounter through work, school, meals, hobbies, or your neighborhood. Practice **[Pray](/viri/en/abide-myfriends#pray) / [Care](/viri/en/abide-myfriends#care) / [Share](/viri/en/sow-myfriends#share) / [Experience](/viri/en/sow-myfriends#experience)** within those rhythms. Choose one way to make room for a person this week.",
         "resources": [
@@ -503,6 +540,7 @@
         "search_terms": "busy schedule no time"
        },
        {
+        "id": "beyond-church-events",
         "prompt": "My friends aren't interested in church events. How else can I help them know Jesus?",
         "guidance": "Practice **[Pray](/viri/en/abide-myfriends#pray) / [Care](/viri/en/abide-myfriends#care) / [Share](/viri/en/sow-myfriends#share) / [Experience](/viri/en/sow-myfriends#experience)** where you already share life. A meal, a walk, or a shared activity can provide space for meaningful conversation and opportunities to encounter Jesus.",
         "resources": [
@@ -513,6 +551,7 @@
         "search_terms": "church events invitation Sow · MyFriends"
        },
        {
+        "id": "protecting-friendships",
         "prompt": "I'm afraid talking about Jesus will damage my friendship.",
         "guidance": "Practice **[Care](/viri/en/abide-myfriends#care) / [Share](/viri/en/sow-myfriends#share)** with genuine interest in your friend's life. Speak honestly about your own experience, leave room for a response, and respect any hesitation.",
         "resources": [
@@ -523,6 +562,7 @@
         "search_terms": "scared nervous risk afraid friendship Sow · MyFriends"
        },
        {
+        "id": "talking-about-jesus",
         "prompt": "I want to talk about Jesus with my friends, but I don't know how.",
         "guidance": "Practice **[Share](/viri/en/sow-myfriends#share)** using everyday language: \"I read this in the Bible, and it made me think about…\" or \"Recently, Jesus helped me…\" Keep it short and follow with an open question.",
         "resources": [
@@ -532,6 +572,7 @@
         "search_terms": "faith conversation what to say Sow · MyFriends"
        },
        {
+        "id": "responding-to-struggles",
         "prompt": "People share their struggles with me, but I don't know how to bring Jesus into the conversation.",
         "guidance": "When relevant, **[Share](/viri/en/sow-myfriends#share)** how Jesus has helped you in a similar situation. Help your friend **[Experience](/viri/en/sow-myfriends#experience)** His care: ask, \"Can I pray with you right now?\" Pray briefly and specifically, trusting Jesus with the outcome. Follow up about the need.",
         "resources": [
@@ -542,6 +583,7 @@
         "search_terms": "problems struggles offer prayer Sow · MyFriends"
        },
        {
+        "id": "praying-for-needs",
         "prompt": "I'm concerned that praying for my friends' needs will make Jesus seem like a vending machine.",
         "guidance": "Use **[Experience](/viri/en/sow-myfriends#experience) / [Connect](/viri/en/sow-myfriends#connect)** to help your friends encounter Jesus' care and begin relating to Him personally. Trust His love and wisdom with the outcome. Invite your friends to talk directly with Jesus, bring Him their questions, and thank Him.",
         "resources": [
@@ -552,6 +594,7 @@
         "search_terms": "prayer answers demands Sow · MyFriends"
        },
        {
+        "id": "little-interest",
         "prompt": "I've shared the gospel, but my friends don't seem interested.",
         "guidance": "Listen to understand each friend's response. Is there a question, a painful experience, a practical need, or little interest right now? **[Pray](/viri/en/abide-myfriends#pray) / [Care](/viri/en/abide-myfriends#care) / [Share](/viri/en/sow-myfriends#share) / [Experience](/viri/en/sow-myfriends#experience)** as appropriate. Respect the response, offer a next step where there is openness, and continue sowing broadly.",
         "resources": [
@@ -562,6 +605,7 @@
         "search_terms": "rejection uninterested gospel Explore ways to share your faith"
        },
        {
+        "id": "widening-my-circle",
         "prompt": "I keep investing in the same people, but see little openness.",
         "guidance": "Revisit your **[Oikos Map](/viri/en/oikos-map)**. Continue loving those people while widening your relationships. Pray for discernment and notice who welcomes you, seeks connection, asks questions, or shows curiosity.",
         "resources": [
@@ -572,6 +616,7 @@
         "search_terms": "same people little openness"
        },
        {
+        "id": "meeting-new-people",
         "prompt": "I want to meet more people who might be open to Jesus.",
         "guidance": "Try **[Prayer Walking](/viri/en/prayer-walking)** and **[Fasting](/viri/en/fasting)** to listen, intercede, and notice opportunities to connect and serve. **[Priestly Prayer](/viri/en/priestly-prayer)** offers guidance for interceding for people and places. Build relationships through shared interests and regular activities.",
         "resources": [
@@ -582,6 +627,7 @@
         "search_terms": "new people neighborhood prayer walk Fasting"
        },
        {
+        "id": "feeling-discouraged",
         "prompt": "I've been praying and taking steps, but I see little fruit and feel discouraged.",
         "guidance": "Use **[Mentor Coaching](/viri/en/mentor-coaching)** to reflect on what you have tried, notice small signs of God's work, and discern whether to persevere or adjust. Keep sowing faithfully, trusting God for growth. If discouragement has become exhaustion, revisit **[Rest and Renewal](/viri/en/rest-and-renewal)** and receive support.",
         "resources": [
@@ -601,6 +647,7 @@
       "title": "Take Root in the Word",
       "items": [
        {
+        "id": "hesitant-about-the-bible",
         "prompt": "My friends are open to spiritual conversations but aren't interested in the Bible.",
         "guidance": "Ask how your friends see the Bible, and listen to understand any hesitation. When there is openness, **[Share](/viri/en/sow-myfriends#share)** a short Bible story connected to a question or need. The **[Life Principles](/viri/en/scripture-sets#life-principles)** Scripture set offers practical passages to explore together.",
         "resources": [
@@ -615,6 +662,7 @@
         "search_terms": "skeptical scripture hesitation Discovery Bible Study"
        },
        {
+        "id": "moving-conversations-forward",
         "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
         "guidance": "Use **[Gather](/viri/en/root-myfriends#gather)** to help your friend invite others from that person's oikos to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
         "resources": [
@@ -625,6 +673,7 @@
         "search_terms": "stuck conversations gather Root · MyFriends"
        },
        {
+        "id": "open-to-jesus",
         "prompt": "Someone is open to Jesus. What could we do next?",
         "guidance": "Begin **[Discovery Bible Study](/viri/en/discovery-bible-study)**: read, apply, and share God's Word together, starting with the **[Life Principles](/viri/en/scripture-sets#life-principles)** Scripture set. Use **[Release](/viri/en/sow-myfriends#release)** to encourage your friend to share discoveries and experiences of Jesus with others.",
         "resources": [
@@ -639,6 +688,7 @@
         "search_terms": "interested curious discovery dbs"
        },
        {
+        "id": "hesitant-about-groups",
         "prompt": "My friends are curious but hesitant to join a Bible group.",
         "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use **[Gather](/viri/en/root-myfriends#gather)** within their own oikos, building on existing relationships as a foundation for discovery and shared life.",
         "resources": [
@@ -648,6 +698,7 @@
         "search_terms": "hesitant group invite join Root · MyFriends"
        },
        {
+        "id": "misunderstanding-a-passage",
         "prompt": "When someone misunderstands a passage, I feel responsible to explain everything.",
         "guidance": "Revisit the **[Discovery Bible Study Facilitator's Notes](/viri/en/discovery-bible-study#dbs-stay-in-the-passage)**. Pray and trust the Holy Spirit to guide the group through God's Word. Ask, \"Where do you see that in the passage?\" Read the passage again and allow time for discovery. If an important misunderstanding persists, seek help from a mature follower of Jesus.",
         "resources": [
@@ -661,6 +712,7 @@
         "search_terms": "misunderstanding teaching explain Discovery Bible Study"
        },
        {
+        "id": "sharing-the-conversation",
         "prompt": "One or two people do most of the talking in our Bible discussions.",
         "guidance": "Revisit the **[Discovery Bible Study Facilitator's Notes](/viri/en/discovery-bible-study#dbs-everyone-shares)**. Invite quieter members to contribute, while allowing anyone to pass. Kindly ask those who have spoken more to pause so others can contribute. Use **[MAWL](/viri/en/mawl)** to help others share responsibility for facilitating.",
         "resources": [
@@ -671,6 +723,7 @@
         "search_terms": "dominates dominant talks too much quiet facilitator Discovery Bible Study"
        },
        {
+        "id": "following-through",
         "prompt": "We have good Bible discussions, but little seems to change between meetings.",
         "guidance": "Help each person choose a simple, specific [\"I will\" step](/viri/en/discovery-bible-study#dbs-i-will-note) and identify someone to share with. Follow up next time, celebrate obedience, and discuss what helped or made the step difficult.",
         "resources": [
@@ -688,6 +741,7 @@
       "title": "Grow into a Spiritual Family",
       "items": [
        {
+        "id": "sharing-life",
         "prompt": "Our group meets regularly, but we don't share much life together.",
         "guidance": "Use **[Commit](/viri/en/root-myfriends#commit)** to explore Acts 2 and commit to shared worship, community, and mission. Practice encouragement, hospitality, generosity, forgiveness, and practical care between gatherings. Use **[Becoming a Microchurch](/viri/en/becoming-a-microchurch)** if you are considering that step together.",
         "resources": [
@@ -698,6 +752,7 @@
         "search_terms": "community meals hospitality Family Table"
        },
        {
+        "id": "outward-focus",
         "prompt": "Our group cares for one another, but we've lost our outward focus.",
         "guidance": "Revisit everyone's **[Oikos Map](/viri/en/oikos-map)**, use the **[Disciple-Making Lifestyle](/viri/en/scripture-sets#disciple-making-lifestyle)** Scripture set, and choose one shared step of **[Care](/viri/en/abide-myfriends#care) / [Share](/viri/en/sow-myfriends#share)**. For microchurches, review the **[2–2–2 Rhythm](/viri/en/222-rhythm)**.",
         "resources": [
@@ -720,6 +775,7 @@
       "title": "Multiply the Harvest",
       "items": [
        {
+        "id": "sharing-responsibility",
         "prompt": "Everything depends on me, and others rarely take initiative.",
         "guidance": "Use **[MAWL](/viri/en/mawl)** to help someone take responsibility, offer feedback, and gradually step back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to support growth and ownership.",
         "resources": [
@@ -730,6 +786,7 @@
         "search_terms": "delegate responsibility initiative ownership"
        },
        {
+        "id": "starting-new-groups",
         "prompt": "People in our group are reaching new friends. Should we bring everyone into our group?",
         "guidance": "Use **[Release](/viri/en/sow-myfriends#release) / [Gather](/viri/en/root-myfriends#gather)** to help emerging disciple-makers start groups within their own oikos. Support them through **[MAWL](/viri/en/mawl)**. **[Multiplying Microchurches](/viri/en/multiplying-microchurches)** can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
         "resources": [
@@ -740,6 +797,7 @@
         "search_terms": "new group multiplication MAWL Multiplying Microchurches"
        },
        {
+        "id": "feeling-isolated",
         "prompt": "I feel isolated or need help discerning my next steps.",
         "guidance": "Connect with someone for **[Mentor Coaching](/viri/en/mentor-coaching)**, or use **[Peer Coaching](/viri/en/peer-coaching)** to reflect and learn with others seeking to make disciples.",
         "resources": [
@@ -751,6 +809,7 @@
         "coaching": true
        },
        {
+        "id": "feeling-unable",
         "prompt": "I know what to do, but I don't feel able to do it.",
         "guidance": "Talk with someone about what is holding you back. Use **[Mentor Coaching](/viri/en/mentor-coaching)** to clarify your next step and **[MAWL](/viri/en/mawl)** to practice it together.",
         "resources": [
@@ -788,9 +847,44 @@
      "coaching": "Ask us about coaching",
      "card_descriptions": {
       "biti-napolnjen-s-svetim-duhom#spiritual-breathing": "Confess your sin, surrender control to Jesus, and rely on the Holy Spirit."
-     }
+     },
+     "share": "Share this challenge",
+     "copied": "Link copied",
+     "copy_failed": "Could not copy link"
     }
    }
   ]
- }
+ },
+ "challenge_anchors": {
+  "time-with-god": "b1-group-1-1",
+  "relying-on-the-spirit": "b1-group-1-2",
+  "praying-regularly": "b1-group-1-3",
+  "fear-and-shame": "b1-group-1-4",
+  "getting-started": "getting-started",
+  "feeling-unqualified": "b1-group-2-2",
+  "making-time": "b1-group-2-3",
+  "beyond-church-events": "b1-group-2-4",
+  "protecting-friendships": "b1-group-2-5",
+  "talking-about-jesus": "b1-group-2-6",
+  "responding-to-struggles": "b1-group-2-7",
+  "praying-for-needs": "b1-group-2-8",
+  "little-interest": "b1-group-2-9",
+  "widening-my-circle": "b1-group-2-10",
+  "meeting-new-people": "b1-group-2-11",
+  "feeling-discouraged": "b1-group-2-12",
+  "hesitant-about-the-bible": "b1-group-3-1",
+  "moving-conversations-forward": "b1-group-3-2",
+  "open-to-jesus": "b1-group-3-3",
+  "hesitant-about-groups": "b1-group-3-4",
+  "misunderstanding-a-passage": "b1-group-3-5",
+  "sharing-the-conversation": "b1-group-3-6",
+  "following-through": "b1-group-3-7",
+  "sharing-life": "b1-group-4-1",
+  "outward-focus": "b1-group-4-2",
+  "sharing-responsibility": "b1-group-5-1",
+  "starting-new-groups": "b1-group-5-2",
+  "feeling-isolated": "b1-group-5-3",
+  "feeling-unable": "b1-group-5-4"
+ },
+ "retired_challenge_ids": []
 }

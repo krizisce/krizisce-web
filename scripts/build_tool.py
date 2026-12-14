@@ -707,7 +707,36 @@ def challenge_resource(resource, lang, descriptions):
             f"title_{lang}": title, f"card_{lang}": description}
 
 
-def b_challenges(b, k, lang):
+def validate_challenge_ids(tool):
+    # Append new IDs to challenge_anchors (use the ID itself if there is no old URL).
+    # Never edit or remove a published mapping. Reserve deleted IDs in retired_challenge_ids.
+    anchors = tool["challenge_anchors"]
+    retired = set(tool["retired_challenge_ids"])
+    if not retired <= anchors.keys() or "getting-started" not in anchors.keys() - retired:
+        raise ValueError("Invalid retired or missing getting-started challenge ID")
+    used = set()
+    for current, legacy in anchors.items():
+        for name in {current, legacy}:
+            if not re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", name) or name in used:
+                raise ValueError(f"Invalid or duplicate challenge anchor: {name}")
+            used.add(name)
+    for lang in ("sl", "en"):
+        groups = next(b["groups"] for b in tool[lang]["blocks"] if b["type"] == "challenges")
+        seen = set()
+        for group in groups:
+            if group["id"] in used:
+                raise ValueError(f"Challenge anchor conflicts with category {group['id']}")
+            for item in group["items"]:
+                name = item.get("id")
+                if not name or name in seen or name in retired:
+                    raise ValueError(f"Missing, duplicate or retired challenge ID in {lang}: {name}")
+                seen.add(name)
+        if seen != anchors.keys() - retired:
+            raise ValueError(f"Challenge IDs do not match the permanent registry in {lang}: "
+                             f"{seen ^ (anchors.keys() - retired)}")
+
+
+def b_challenges(b, k, lang, tool, page_url):
     finder = b.get("finder")
     if finder:
         counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
@@ -741,10 +770,19 @@ def b_challenges(b, k, lang):
         for j, item in enumerate(group["items"], 1):
             item_key = f"{key}-{j}"
             indicator = DISCLOSURE_ICON if finder else ""
-            prompt = f'<summary data-key="{item_key}-prompt">{esc(item["prompt"])}{indicator}</summary>'
+            alias = ""
+            if finder:
+                item_id = item["id"]
+                legacy = tool["challenge_anchors"][item_id]
+                if legacy != item_id:
+                    alias = f'<span class="challenge-anchor" id="{legacy}" aria-hidden="true"></span>'
+            prompt = f'<summary data-key="{item_key}-prompt">{alias}{esc(item["prompt"])}{indicator}</summary>'
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
             if finder:
-                item_id = esc(item.get("id", item_key))
+                label = esc(finder["share"])
+                share = (f'<button type="button" class="challenge-share" hidden '
+                         f'aria-label="{label}" title="{label}" data-url="{esc(page_url)}#{item_id}">'
+                         f'{ICON_SHARE}</button>')
                 if len(item["resources"]) > 2:
                     raise ValueError(f"Too many featured tools for {item_id}")
                 resources = [challenge_resource(resource, lang, finder.get("card_descriptions", {}))
@@ -758,7 +796,7 @@ def b_challenges(b, k, lang):
                     f'<span class="tool-desc" data-key="{item_key}-action">{rich(item["action"])}</span>'
                     '</div></li>')
                 cards.append(
-                    f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
+                    f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}{share}'
                     f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
                     f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step)}</div>{coaching}'
                     '</div></details>')
@@ -779,7 +817,8 @@ def b_challenges(b, k, lang):
                     f'<div class="wrap">{section_body}</div></section>')
     script = "challenge-finder.js" if finder else "challenges.js"
     if finder:
-        content += "</div>"
+        content += (f'</div><div class="challenge-feedback" role="status" '
+                    f'data-copied="{esc(finder["copied"])}" data-failed="{esc(finder["copy_failed"])}"></div>')
     return content + f'<script src="/viri/{script}" defer></script>'
 
 
@@ -1133,7 +1172,7 @@ def build(tool, lang):
     renderers = {**BLOCKS, "myfriends_overview": b_myfriends_overview, "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
-                 "challenges": lambda b, k: b_challenges(b, k, lang),
+                 "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
     hero_class, hero_start, hero_end = "", "", ""
     meeting_guide_divider = False
@@ -1300,9 +1339,14 @@ def main():
     ids = sys.argv[1:] or [p.stem for p in sorted((ROOT / "content/tools").glob("*.json"))]
     for i in ids:
         tool = json.load(open(ROOT / "content/tools" / (i + ".json"), encoding="utf-8"))
+        if tool["id"] == "izzivi":
+            validate_challenge_ids(tool)
         for lang in ("sl", "en"):
             if lang not in tool: continue
             out = (ROOT / "public" / url(tool, lang).lstrip("/")).with_suffix(".html")
             out.write_text(build(tool, lang), encoding="utf-8")
             print("wrote", out.relative_to(ROOT))
-main()
+
+
+if __name__ == "__main__":
+    main()
