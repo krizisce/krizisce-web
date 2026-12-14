@@ -5,7 +5,7 @@ Usage (repo root):  python3 scripts/build_tool.py            # all tools
 Output: public/viri/<slug>.html (SL) and public/viri/en/<slug>.html (EN).
 Each language has a list of "blocks" (see BLOCKS below). Every text element gets a data-key
 so it can later be matched to a Google Sheet row. A tool may have only "sl" or only "en"."""
-import sys, json, re, html, pathlib, subprocess
+import sys, json, re, html, pathlib
 from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
@@ -21,7 +21,7 @@ UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov",
             process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
-            download="Prenesi PDF", print="Natisni to stran", lang_name="Slovensko", priv="Zasebnost",
+            download="Prenesi PDF", print="Natisni to stran", priv="Zasebnost",
             share="Deli to stran", copy="Kopiraj povezavo", copied="Povezava je kopirana.",
             copy_fallback="Povezava je označena. Kopiraj jo ročno.",
             page_link="Povezava do strani", scan="Skeniraj kodo QR z drugo napravo.", close="Zapri",
@@ -29,7 +29,7 @@ UI = {
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources",
             process="The Process",
             related="Next steps", connect="Connect with us", contact_form="Contact form",
-            download="Download PDF", print="Print this page", lang_name="English", priv="Privacy",
+            download="Download PDF", print="Print this page", priv="Privacy",
             share="Share this page", copy="Copy link", copied="Link copied.",
             copy_fallback="The link is selected. You can copy it manually.",
             page_link="Page link", scan="Scan the QR code with another device.", close="Close",
@@ -62,17 +62,6 @@ def pdf_url(tool, lang):
     if filename.startswith("/viri/"):
         return filename
     return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % filename
-def pdf_info(tool, lang):
-    p = ROOT / "public" / pdf_url(tool, lang).lstrip("/")
-    kb = "%d KB" % round(p.stat().st_size / 1024)
-    try:
-        n = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout).group(1))
-    except Exception:
-        n = 1
-    return n, kb
-def pages_word(n, lang):
-    if lang == "sl": return "%d %s" % (n, "stran" if n == 1 else "strani")
-    return "%d %s" % (n, "page" if n == 1 else "pages")
 
 
 def share_dialog(page_url, u):
@@ -186,18 +175,34 @@ def b_triplet(b, k):
     return section(b, head(b, k) + f'<ul class="truths">{items}</ul>' + closing)
 
 
-def b_myfriends_overview(b, k):
+def myfriends_overviews(lang):
+    for slug in ("prebivajmo-myfriends", "sejmo-myfriends", "ukoreninimo-se-myfriends"):
+        source = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))
+        overview = next(block for block in source[lang]["blocks"] if block["type"] == "myfriends_overview")
+        yield source, overview
+
+
+def b_myfriends_overview(b, k, lang):
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
-    regions = {path.get("id"): path.get("d") for path in svg if path.get("id")}
+    # Each ring is clipped differently where the movements intersect. Use this
+    # illustration's visible contours, excluding lettering after the first Z.
+    paths = {path.get("id"): path.get("d").split("Z", 1)[0] + "Z" for path in svg if path.get("id")}
+    if "release-tip" in paths:
+        paths["release"] += paths["release-tip"]
     cards, links = [], []
     for i, item in enumerate(b["items"], 1):
         anchor, label = esc(item["id"]), esc(item["h"])
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
                      f'<span class="tool-title" data-key="{k}.{i}-h">{KZ}{label}</span>'
                      f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
-        # Illustrator puts the region outline first, followed by cutouts for its lettering.
-        outline = esc(regions[item["id"]].split("Z", 1)[0] + "Z")
-        links.append(f'<a href="#{anchor}" tabindex="0" aria-label="{label}"><path d="{outline}"/></a>')
+    current_ids = {item["id"] for item in b["items"]}
+    for source, overview in myfriends_overviews(lang):
+        for item in overview["items"]:
+            current = item["id"] in current_ids
+            href = "#" + item["id"] if current else url(source, lang)
+            label = item["h"] if current else f'{item["h"]} · {source[lang]["title_plain"]}'
+            links.append(f'<a href="{esc(href)}" tabindex="0" aria-label="{esc(label)}">'
+                         f'<path d="{esc(paths[item["id"]])}"/></a>')
     cards_html = f'<ul class="tool-cards" role="list">{"".join(cards)}</ul>'
     art = (f'<nav class="myfriends-art" aria-label="{esc(b["nav_label"])}">'
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
@@ -673,7 +678,22 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
     return content
 
 
+def challenge_resource(resource, lang, practices):
+    if isinstance(resource, str):
+        return TOOLS_BY_SLUG[resource]
+    if "practice" in resource:
+        return practices[resource["practice"]]
+    return {f"url_{lang}": resource["href"],
+            f"title_{lang}": resource.get("label", resource["title"]),
+            f"card_{lang}": resource["desc"]}
+
+
 def b_challenges(b, k, lang):
+    practices = {
+        item["id"]: {f"url_{lang}": url(source, lang) + "#" + item["id"],
+                     f"title_{lang}": item["h"] + " · MyFriends", f"card_{lang}": item["t"]}
+        for source, overview in myfriends_overviews(lang) for item in overview["items"]
+    }
     finder = b.get("finder")
     if finder:
         counts = " ".join(f'data-count-{plural}="{esc(label)}"' for plural, label in finder["counts"].items())
@@ -713,14 +733,7 @@ def b_challenges(b, k, lang):
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
             if finder:
                 item_id = esc(item.get("id", item_key))
-                resources = [
-                    TOOLS_BY_SLUG[resource] if isinstance(resource, str) else {
-                        f"url_{lang}": resource["href"],
-                        f"title_{lang}": resource.get("label", resource["title"]),
-                        f"card_{lang}": resource["desc"],
-                    }
-                    for resource in item["resources"]
-                ]
+                resources = [challenge_resource(resource, lang, practices) for resource in item["resources"]]
                 next_step = (
                     f'<li><div class="tool-card challenge-next is-emphasized">'
                     f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
@@ -863,7 +876,7 @@ def scripture_directory(categories, label, lang):
             f'data-empty="{esc(no_results)}"></p></div></div></div>')
 
 
-def b_handbook(b, k, lang):
+def b_handbook(b, k, lang, practices=None):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -890,7 +903,9 @@ def b_handbook(b, k, lang):
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
-        parts = [f'<h2 id="{anchor}" tabindex="-1" data-key="{key}-h">{esc(group["title"])}</h2>']
+        tabindex = '' if practices else ' tabindex="-1"'
+        heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{esc(group["title"])}</h2>'
+        parts = [] if practices else [heading]
         if verse := group.get("verse"):
             parts.append(verse_figure(verse, f"{key}-verse"))
         entries = group.get("content", [])
@@ -906,9 +921,18 @@ def b_handbook(b, k, lang):
                 classes += " paper"
         resources = group.get("resources", [])
         cards = handbook_resources(resources, lang) if resources else ""
+        if practices:
+            preview = rich(practices[group["id"]])
+            label = "Preizkusite v praksi" if lang == "sl" else "Put it into practice"
+            parts.append(f'<div class="practice-application"><h3>{label}</h3>'
+                         f'<p data-key="{key}-application">{rich(group["application"])}</p></div>')
+            summary = (f'<summary>{heading}{DISCLOSURE_ICON}'
+                       f'<span class="practice-preview">{preview}</span></summary>')
+        inner = '<div class="handbook-copy">' + "\n".join(parts) + f'</div>{cards}'
+        if practices:
+            inner = f'<details class="pathway-role practice">{summary}{inner}</details>'
         content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
-                       '<div class="wrap"><div class="handbook-copy">' + "\n".join(parts)
-                       + f'</div>{cards}</div></section>')
+                       f'<div class="wrap">{inner}</div></section>')
     return "\n".join(content)
 
 
@@ -1031,14 +1055,10 @@ def build(tool, lang):
     alt = "".join('<link rel="alternate" hreflang="%s" href="https://krizisce.com%s">\n' % (l, url(tool, l)) for l in ("sl", "en") if l in tool)
     finder = next((b["finder"] for b in c["blocks"] if b.get("finder")), None)
     has_pdf = lang in tool.get("pdf", {})
-    meta = u["lang_name"]
     download_button = ""
     if has_pdf:
-        n, kb = pdf_info(tool, lang)
-        meta += " · %s · PDF %s" % (pages_word(n, lang), kb)
         download = finder["download"] if finder else u["download"]
-        download_button = f'        <a class="btn tool-pdf-download" href="{pdf_url(tool, lang)}" download>{ICON_DL}{esc(download)}</a>\n'
-    if c.get("attribution"): meta += ' · <span class="attr">%s</span>' % esc(c["attribution"])
+        download_button = f'        <a class="btn tool-pdf-download" href="{pdf_url(tool, lang)}" download aria-label="{esc(download)}">{ICON_DL}<span>{esc(download)}</span><span class="compact-label">{esc(u["download"])}</span></a>\n'
     verse = ""
     if c.get("verse"):
         verse = f'      {verse_figure(c["verse"])}\n'
@@ -1069,6 +1089,8 @@ def build(tool, lang):
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     pathway_hero = tool.get("pathway_hero")
+    if pathway_hero or "myfriends_overview" in block_types:
+        css += (ROOT / "scripts/disclosure.css").read_text(encoding="utf-8")
     if pathway_hero:
         from build_viri import ART_CSS
         css += ART_CSS + (ROOT / "scripts/pathway-hero.css").read_text(encoding="utf-8")
@@ -1094,13 +1116,16 @@ def build(tool, lang):
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
     has_meeting_modes = tool["id"] == "odkrivanje-svetega-pisma" or bool(c.get("facilitation_label"))
+    bookmark_button = ""
     if "bookmark_pdf" in tool:
         bookmark_url = pdf_url({"pdf": tool["bookmark_pdf"]}, lang)
-        download_button += (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download>'
+        bookmark_button = (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download>'
                             f'{ICON_DL}{esc(DBS_UI[lang]["bookmark"])}</a>\n')
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
-    renderers = {**BLOCKS, "myfriends_overview": b_myfriends_overview, "verse": b_verse,
-                 "handbook": lambda b, k: b_handbook(b, k, lang), "dbs": lambda b, k: b_dbs(b, k, lang),
+    practices = {item["id"]: item["t"] for block in c["blocks"]
+                 if block["type"] == "myfriends_overview" for item in block["items"]}
+    renderers = {**BLOCKS, "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
+                 "handbook": lambda b, k: b_handbook(b, k, lang, practices), "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang),
                  "group_map": lambda b, k: b_group_map(b, k, lang), "steps": lambda b, k: b_steps(b, k, topics)}
@@ -1153,23 +1178,26 @@ def build(tool, lang):
         )])
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+    if practices:
+        body += '<script src="/viri/myfriends-practices.js" defer></script>'
     page_class = ' class="dbs-resource"' if has_meeting_modes else ""
     hero_lead = ""
     if lead := c.get("hero_lead"):
         hero_lead = f'      <div class="myfriends-lead">{lead_paragraphs(lead, "b1-p")}</div>\n'
-    page_action = download_button or f'        <button class="btn" type="button" onclick="window.print()">{esc(u["print"])}</button>\n'
+    short_print, short_share = ("Natisni", "Deli") if lang == "sl" else ("Print", "Share")
+    page_action = download_button or f'        <button class="btn" type="button" onclick="window.print()" aria-label="{esc(u["print"])}"><span>{esc(u["print"])}</span><span class="compact-label">{short_print}</span></button>\n'
     app_action = ""
     app_lead = ""
     if tool.get("app_url"):
         app_lead = f'      <p class="app-lead">{esc(c["desc"])}</p>\n'
-        app_action = (f'        <a class="btn" href="{esc(tool["app_url"])}">'
+        app_action = (f'        <a class="btn tool-app" href="{esc(tool["app_url"])}">'
                       f'{esc(c["app_label"])} {ICON_ARROW}</a>\n')
     hero_content = f"""{app_lead}      <div class="ctas">
-{app_action}{page_action}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog">{ICON_SHARE}{esc(u['share'])}</button>
-      </div>
+{app_action}{page_action}        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="{esc(u['share'])}">{ICON_SHARE}<span>{esc(u['share'])}</span><span class="compact-label">{short_share}</span></button>
+{bookmark_button}      </div>
 """
-    if not app_action:
-        hero_content += f'      <p class="meta">{meta}</p>\n'
+    if attribution := c.get("attribution"):
+        hero_content += f'      <p class="attr">{esc(attribution)}</p>\n'
     if has_meeting_modes:
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
         hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting)}\n{hero_content}'

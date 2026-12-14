@@ -68,7 +68,17 @@ section{padding-block:clamp(40px,5vw,72px)}
 .ctas > .btn:not(.tool-pdf-download),.tool-share-link .btn{background:var(--ivory);border:1px solid var(--mid);color:var(--blue)}
 .ctas > .btn:not(.tool-pdf-download):hover,.tool-share-link .btn:hover{background:var(--paper)}
 .ctas > .btn{padding:12px 16px}
-.meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.ctas .compact-label{display:none}
+@media(max-width:880px){
+  .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
+  .ctas .btn > span:not(.compact-label){display:none}
+  .ctas .btn > .compact-label{display:inline}
+  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+}
+@media(max-width:360px){
+  .ctas > .btn{font-size:14px;padding-inline:9px}
+}
+.attr{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
 /* share dialog */
 .tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
@@ -205,7 +215,6 @@ footer a{text-underline-offset:3px}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
-.attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
@@ -251,10 +260,9 @@ footer a{text-underline-offset:3px}
       </p>
       <h1 data-key="title">Molitveni sprehod</h1>
       <div class="ctas">
-        <a class="btn tool-pdf-download" href="/viri/pdf/molitveni-sprehod-post.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Prenesi PDF</a>
-        <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Deli to stran</button>
+        <a class="btn tool-pdf-download" href="/viri/pdf/molitveni-sprehod-post.pdf" download aria-label="Prenesi PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Prenesi PDF</span><span class="compact-label">Prenesi PDF</span></a>
+        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Deli to stran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Deli to stran</span><span class="compact-label">Deli</span></button>
       </div>
-      <p class="meta">Slovensko · 1 stran · PDF 65 KB</p>
     </div>
   </section>
 

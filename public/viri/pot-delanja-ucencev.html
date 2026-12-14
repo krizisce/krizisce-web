@@ -68,7 +68,17 @@ section{padding-block:clamp(40px,5vw,72px)}
 .ctas > .btn:not(.tool-pdf-download),.tool-share-link .btn{background:var(--ivory);border:1px solid var(--mid);color:var(--blue)}
 .ctas > .btn:not(.tool-pdf-download):hover,.tool-share-link .btn:hover{background:var(--paper)}
 .ctas > .btn{padding:12px 16px}
-.meta{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
+.ctas .compact-label{display:none}
+@media(max-width:880px){
+  .ctas > .btn{padding-inline:12px;gap:6px;justify-content:center}
+  .ctas .btn > span:not(.compact-label){display:none}
+  .ctas .btn > .compact-label{display:inline}
+  .ctas > :is(.dbs-bookmark,.tool-app){flex-basis:100%}
+}
+@media(max-width:360px){
+  .ctas > .btn{font-size:14px;padding-inline:9px}
+}
+.attr{margin-top:14px;font:500 13.5px/1.4 var(--sans);color:var(--ink-soft)}
 
 /* share dialog */
 .tool-share{width:min(540px,calc(100% - 32px));max-height:calc(100% - 32px);padding:clamp(20px,5vw,32px);border:1px solid var(--rule);border-radius:var(--r);background:var(--ivory);color:var(--navy)}
@@ -205,7 +215,6 @@ footer a{text-underline-offset:3px}
 .group li span{color:var(--mid);font-weight:600;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
-.attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
@@ -253,6 +262,19 @@ footer a{text-underline-offset:3px}
  .reflection-lines::before{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
  .reflection-lines::after{content:"";display:block;height:1.75rem;border-block-end:1px solid #999}
 }
+.pathway-role > summary{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  min-height:44px;list-style:none;cursor:pointer
+}
+.pathway-role > summary::-webkit-details-marker{display:none}
+.pathway-role > summary .pm{
+  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+  box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
+}
+.pathway-role > summary .pm svg{width:13px;height:13px}
+.pathway-role > summary:is(:hover,:focus-visible){color:var(--mid)}
+.pathway-role[open] > summary .pm{background:var(--navy);color:var(--ivory);transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.pathway-role > summary .pm{transition:none}}
 
 .pathway-art a:hover path{fill:rgba(255,255,255,.12)}
 .pathway-art a:focus-visible path{stroke:var(--ivory);stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px var(--navy))}
@@ -290,18 +312,6 @@ footer a{text-underline-offset:3px}
 .pathway-movements .head{margin-block-end:10px}
 .pathway-movements .head h2{margin-block-start:0}
 .pathway-roles h3,.pathway-movements .head h2{font-size:clamp(21px,2.4vw,30px);line-height:1.2}
-.pathway-role > summary{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  min-height:44px;list-style:none;cursor:pointer
-}
-.pathway-role > summary::-webkit-details-marker{display:none}
-.pathway-role > summary .pm{
-  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
-  box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
-}
-.pathway-role > summary .pm svg{width:13px;height:13px}
-.pathway-role > summary:is(:hover,:focus-visible){color:var(--mid)}
-.pathway-role[open] > summary .pm{background:var(--navy);color:var(--ivory);transform:rotate(45deg)}
 .pathway-role[open] + .pathway-role-preview{display:none}
 .pathway-role-preview,.pathway-role-content{margin-block-start:10px}
 .pathway-role-content h4{margin:40px 0 8px;font:700 clamp(18px,2vw,22px)/1.3 var(--display)}
@@ -310,7 +320,6 @@ footer a{text-underline-offset:3px}
   font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink)
 }
 .pathway-role-content blockquote{margin:8px 0 0;padding-inline-start:16px;border-inline-start:3px solid var(--ochre)}
-@media(prefers-reduced-motion:reduce){.pathway-role > summary .pm{transition:none}}
 
 /* Keep the circle anchored when translated copy wraps differently. */
 .pathway-hero-movements .overview-diagram{align-self:start}
@@ -325,7 +334,6 @@ footer a{text-underline-offset:3px}
 }
 @media(max-width:460px){
   .pathway-hero-movements .tool-breadcrumb{min-block-size:2lh;letter-spacing:.08em;gap:6px}
-  .pathway-hero-movements .ctas{flex-direction:column;align-items:flex-start}
 }
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
@@ -372,10 +380,9 @@ footer a{text-underline-offset:3px}
       </p>
       <h1 data-key="title">Pot delanja <em>učencev</em></h1>
       <div class="ctas">
-        <a class="btn tool-pdf-download" href="/viri/pdf/pot-delanja-ucencev.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Prenesi PDF</a>
-        <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Deli to stran</button>
+        <a class="btn tool-pdf-download" href="/viri/pdf/pot-delanja-ucencev.pdf" download aria-label="Prenesi PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg><span>Prenesi PDF</span><span class="compact-label">Prenesi PDF</span></a>
+        <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Deli to stran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Deli to stran</span><span class="compact-label">Deli</span></button>
       </div>
-      <p class="meta">Slovensko · 2 strani · PDF 109 KB</p>
       </div>
       <div class="overview-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 420 420" class="pathway pathway-art" role="group" aria-label="Pot delanja učencev: pet gibanj"><image href="/viri/images/pathway-sl.svg" x="90" y="90" width="420" height="420" aria-hidden="true" pointer-events="none" /><a href="#abide" aria-label="Prebivajmo"><path d="M282.7,167.4c2,1.3,2.5,4,1.2,5.9q-8.9,13.8-17.8,27.5c-43.6,14.9-72.3,56.6-70.8,102.6q-9.9-10.6-19.7-21.2c-2.8-3-7.5-3.2-10.5-.4q-11.1,10.3-22.3,20.6c-1-70.3,44.7-132.8,112.1-153Q268.8,158.4,282.7,167.4Z" fill="transparent" /></a><a href="#sow" aria-label="Sejmo"><path d="M415.8,193.7q-2,16.5-4,32.9c-.3,2.3-2.5,4-4.8,3.7q-16.3-2-32.5-4c-27-27.3-66.8-37.6-103.6-26.9q7.8-12.2,15.7-24.3c2.2-3.5,1.2-8.1-2.2-10.3q-12.8-8.3-25.5-16.5C315.6,132.9,376.1,150.5,415.8,193.7Z" fill="transparent" /></a><a href="#root" aria-label="Ukoreninimo se"><path d="M418.6,196.9c58.2,66.8,49.6,168.6-19,224.7q-16.3-2.9-32.6-5.9c-2.3-.4-3.8-2.6-3.4-5q2.9-16.1,5.8-32.2c43.7-38.6,47.4-105.4,8.5-148.6q14.3,1.7,28.7,3.5c4.1.5,7.8-2.4,8.3-6.5Q416.8,211.9,418.6,196.9Z" fill="transparent" /></a><a href="#grow" aria-label="Rastimo"><path d="M366.5,418.8q14.9,2.7,29.8,5.4c-48.2,37.4-113.7,43.5-168,15.7q-3.8-16.1-7.6-32.2c-.6-2.3.9-4.6,3.2-5.2q15.9-3.8,31.9-7.5c36.1,16.8,78.7,11.7,109.9-13.3q-2.6,14.2-5.2,28.5C359.8,414.2,362.4,418.1,366.5,418.8Z" fill="transparent" /></a><a href="#harvest" aria-label="Žetev"><path d="M251.3,392.8q-14,3.3-28.1,6.6c-4,1-6.5,5-5.6,9q3.5,14.8,7,29.5c-17.9-9.8-33.7-23-46.6-38.8-14.1-17.4-33.5-29.8-55.1-35.4q-10-13-19.9-26c-1.4-1.9-1.1-4.6.8-6q13.2-10.1,26.3-20.1,6.8,1.5,13.4,3.6c-.2-2.9-.4-5.8-.5-8.6q12.1-11.3,24.2-22.5c1.8-1.6,4.5-1.5,6.1.2q11.1,12,22.2,24.1C198.4,344.2,219.5,376.1,251.3,392.8Z" fill="transparent" /></a></svg></div>
       <div class="intro pathway-hero-copy"><p data-key="b1.1">Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev. Jezus je ljudi vabil: »Pridite in poglejte«, jih izzival: »Hodite za menoj«, jih klical: »Spreobrnite se in verujte«, jih oblikoval v »ribiče ljudi« in jih pošiljal: »Pojdite in obrodite sad«. Podobno tudi mi prebivamo v Očetu, sejemo semena Božjega kraljestva v vsakdanjih odnosih, vodimo duhovno odprte ljudi, da se ukoreninijo v Božji besedi, skrbimo za nove učence, ko rastejo v duhovne družine, ter množimo žetev, ko so učenci in voditelji poslani v nova okolja odnosov, kjer nastajajo nove skupine odkrivanja in duhovne družine.</p></div>

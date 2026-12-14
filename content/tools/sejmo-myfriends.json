@@ -41,7 +41,7 @@
     ],
     "section_id": "sow",
     "artwork": "/assets/myfriends-sow-sl.svg",
-    "nav_label": "Na tej strani"
+    "nav_label": "Prakse MyFriends"
    },
    {
     "type": "verse",
@@ -99,7 +99,8 @@
       "verse": {
        "text": "»Pojdi domov k svojim ljudem in jim naznani, kako velike reči ti je storil Gospod in se te usmilil.«",
        "ref": "Marko 5,19"
-      }
+      },
+      "application": "Vadite pripovedovanje nedavne zgodbe o tem, kako je Jezus deloval v vašem življenju. Uporabljajte vsakdanji jezik in poskusite zgodbo povedati v 30 sekundah."
      },
      {
       "id": "experience",
@@ -129,30 +130,35 @@
         ]
        },
        "Nič ni narobe, če se po molitvi ne zgodi nič očitnega. Izid zaupajte Jezusu. Tudi takrat ste pokazali praktično skrb in potrebo svojega prijatelja prinesli pred njega. Še naprej sejte semena Božjega kraljestva: iščite nove priložnosti za deljenje in skupno molitev ter opazujte, kako Jezus še naprej deluje."
-      ]
+      ],
+      "application": "Ko vam prijatelj pove, kaj potrebuje, mu najprej prisluhnite. Če je trenutek primeren, mu ponudite, da bi molili z njim, in spoštujte njegov odgovor."
      },
      {
       "id": "connect",
       "title": "3. Povežimo",
       "content": [
        "Ko prijatelji na kakršen koli način doživijo Jezusa, damo slavo njemu, ne sebi. Ko po skupni molitvi nekaj zaznajo ali vidijo Božji odgovor na to, za kar smo prosili, jim pomagamo prepoznati, da Jezus prav zdaj deluje v njihovem življenju.",
-       "Pomagamo jim lahko, da se osebno odzovejo Jezusu, se mu zahvalijo in mu dajo slavo za to, kar se je zgodilo. To je lahko eden prvih trenutkov, ko se odzovejo na njegov izziv: »Hodite za menoj« in naredijo korak k njemu."
+       "Pomagamo jim lahko, da se osebno odzovejo Jezusu, se mu zahvalijo in mu dajo slavo za to, kar se je zgodilo. To je lahko eden prvih trenutkov, ko se odzovejo na njegov izziv: »Hodite za menoj« in naredijo korak k njemu.",
+       "Če želi prijatelj še naprej poslušati Jezusa, mu pokažite, kako preživljate [čas z Bogom](/viri/cas-z-bogom)."
       ],
       "resources": [
        "cas-z-bogom"
-      ]
+      ],
+      "application": "Ko prijatelj prepozna, kako je Jezus deloval v njegovem življenju, ga vprašajte: »Ali se želiš Jezusu zahvaliti s svojimi besedami?«"
      },
      {
       "id": "release",
       "title": "4. Pošljimo",
       "content": [
        "Za mnoge je deljenje svoje izkušnje z Jezusom eden prvih korakov na poti za njim. Ljudem ni treba vedeti vsega, preden lahko delijo to, kar so z Jezusom doživeli. Že od začetka jih spodbujamo, da Jezusa ne le osebno doživijo, ampak pomagajo tudi drugim, da ga doživijo. Namesto da jih vključimo v svoje skupine, jih pošljemo, da delijo z ljudmi, ki so že v njihovem oikosu.",
-       "Bog pogosto ne deluje le po posameznikih, ampak po domovih, prijateljstvih, skupnih interesih in celotnih mrežah odnosov. Pomislite na prijatelje in skupnosti, katerih del so že. Če prijatelj redno hodi v fitnes in tam preživlja čas z ljudmi, si predstavljajte, da Božja ljubezen ne doseže le njega, ampak tudi druge v fitnesu. Ko prijatelje pošljemo doseči njihove prijatelje, se dobra novica širi skozi resnične odnose in doseže ljudi, ki jih sami nikoli ne bi mogli doseči."
+       "Bog pogosto ne deluje le po posameznikih, ampak po domovih, prijateljstvih, skupnih interesih in celotnih mrežah odnosov. Pomislite na prijatelje in skupnosti, katerih del so že. Če prijatelj redno hodi v fitnes in tam preživlja čas z ljudmi, si predstavljajte, da Božja ljubezen ne doseže le njega, ampak tudi druge v fitnesu. Ko prijatelje pošljemo doseči njihove prijatelje, se dobra novica širi skozi resnične odnose in doseže ljudi, ki jih sami nikoli ne bi mogli doseči.",
+       "Če želi prijatelj z drugimi brati Sveto pismo, mu z modelom [POUK](/viri/pouk) pomagajte voditi [Odkrivanje Svetega pisma](/viri/odkrivanje-svetega-pisma)."
       ],
       "resources": [
        "odkrivanje-svetega-pisma",
        "pouk"
-      ]
+      ],
+      "application": "Spodbudite prijatelja, naj z eno osebo iz svojega oikosa deli, kar je doživel z Jezusom."
      }
     ],
     "banded": true,
@@ -162,7 +168,7 @@
     "type": "callout",
     "action": true,
     "label": "Ta teden",
-    "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega Zemljevida oikos. S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak."
+    "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega [Zemljevida oikos](/viri/zemljevid-oikos). S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak."
    }
   ],
   "hero_lead": "Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu. Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo. V priliki seme pade ob pot, na kamnita tla, med trnje in na dobro zemljo. Včasih zgodbo delimo večkrat, preden je prijatelj pripravljen na naslednji korak."
@@ -202,7 +208,7 @@
     ],
     "section_id": "sow",
     "artwork": "/assets/myfriends-sow-en.svg",
-    "nav_label": "On this page"
+    "nav_label": "MyFriends practices"
    },
    {
     "type": "verse",
@@ -260,7 +266,8 @@
       "verse": {
        "text": "“Go home to your friends and tell them how much the Lord has done for you, and how he has had mercy on you.”",
        "ref": "Mark 5:19"
-      }
+      },
+      "application": "Practice telling a recent story of how Jesus has been at work in your life. Use everyday language and see if you can tell it in 30 seconds."
      },
      {
       "id": "experience",
@@ -290,30 +297,35 @@
         ]
        },
        "It is okay if nothing obvious seems to happen after you pray. Trust Jesus with the outcome. Even when nothing obvious happens, you have shown practical care and brought your friend's need to Him. Continue sowing seeds of the Kingdom by looking for other opportunities to share, pray together, and watch for how Jesus continues to work."
-      ]
+      ],
+      "application": "When a friend shares a need, listen first. If the moment feels right, offer to pray with them and respect their answer."
      },
      {
       "id": "connect",
       "title": "3. Connect",
       "content": [
        "When our friends experience Jesus in some way, we give the glory to Him, not to ourselves. When they sense something after we pray with them, or see God answer what we asked, we help them recognize that Jesus is at work in their lives right now.",
-       "We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to \"follow me\" and move toward Him."
+       "We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to \"follow me\" and move toward Him.",
+       "If your friend wants to keep listening to Jesus, show them how you spend [Time With God](/viri/en/time-with-god)."
       ],
       "resources": [
        "cas-z-bogom"
-      ]
+      ],
+      "application": "When a friend recognizes how Jesus has been at work in their life, ask, “Would you like to thank Jesus in your own words?”"
      },
      {
       "id": "release",
       "title": "4. Release",
       "content": [
        "For many people, one of the first steps toward following Jesus is sharing their experience of Him with others. People do not need to know everything before they can share what they have experienced with Jesus. From the beginning, we encourage them not only to experience Jesus personally, but to help others experience Him too. Rather than drawing them into our groups, we release them to share with the people already in their own oikos.",
-       "God often works not only through one person at a time, but through households, friendships, affinities, and whole relational networks. Think about your friends and the communities they are already part of. If a friend regularly goes to the gym and spends time with people there, imagine God's love reaching not only that friend, but others at the gym as well. When we release our friends to reach their friends, the good news travels through real relationships and reaches people we could never reach ourselves."
+       "God often works not only through one person at a time, but through households, friendships, affinities, and whole relational networks. Think about your friends and the communities they are already part of. If a friend regularly goes to the gym and spends time with people there, imagine God's love reaching not only that friend, but others at the gym as well. When we release our friends to reach their friends, the good news travels through real relationships and reaches people we could never reach ourselves.",
+       "If your friend wants to read the Bible with others, use [MAWL](/viri/en/mawl) to help them lead a [Discovery Bible Study](/viri/en/discovery-bible-study)."
       ],
       "resources": [
        "odkrivanje-svetega-pisma",
        "pouk"
-      ]
+      ],
+      "application": "Encourage a friend to share what they’ve experienced with Jesus with one person in their own oikos."
      }
     ],
     "banded": true,
@@ -323,7 +335,7 @@
     "type": "callout",
     "action": true,
     "label": "This week",
-    "text": "Ask Jesus to bring to mind people on your Oikos Map. Who is He inviting you to share with or pray with this week? Write down one name and your next step."
+    "text": "Ask Jesus to bring to mind people on your [Oikos Map](/viri/en/oikos-map). Who is He inviting you to share with or pray with this week? Write down one name and your next step."
    }
   ],
   "hero_lead": "Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to \"follow me.\" As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves. In the parable, seed falls along the path, on rocky ground, among thorns, and on good soil. We may share a story many times before a friend is ready for the next step."

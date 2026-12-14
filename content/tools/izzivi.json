@@ -106,6 +106,9 @@
         "guidance": "**Molitev / Skrb / Delimo / Doživimo** udejanjajte tam, kjer že delite življenje z drugimi. Obrok, sprehod ali skupna dejavnost lahko ustvarijo prostor za smiseln pogovor in priložnosti za srečanje z Jezusom.",
         "resources": [
          {
+          "practice": "share"
+         },
+         {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
           "href": "/viri/pot-delanja-ucencev#sow"
@@ -118,6 +121,9 @@
         "prompt": "Bojim se, da bi pogovor o Jezusu lahko pokvaril najino prijateljstvo.",
         "guidance": "**Skrb / Delimo** udejanjajte z iskrenim zanimanjem za prijateljevo življenje. Iskreno spregovorite o svoji izkušnji, pustite prostor za odziv in spoštujte morebitne zadržke.",
         "resources": [
+         {
+          "practice": "share"
+         },
          {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
@@ -132,6 +138,9 @@
         "guidance": "Vadite korak **Delimo** v vsakdanjem jeziku: »V Svetem pismu sem prebral tole in me je spodbudilo k razmisleku o …« ali »Pred kratkim mi je Jezus pomagal …« Bodite kratki in nadaljujte z odprtim vprašanjem.",
         "resources": [
          {
+          "practice": "share"
+         },
+         {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
           "href": "/viri/pot-delanja-ucencev#sow"
@@ -145,6 +154,9 @@
         "guidance": "Kadar je ustrezno, v koraku **Delimo** povejte, kako vam je Jezus pomagal v podobni situaciji. V koraku **Doživimo** pomagajte prijatelju doživeti njegovo skrb: vprašajte: »Ali lahko zdaj molim s teboj?« Molite kratko in konkretno ter izid zaupajte Jezusu. Pozneje vprašajte, kako je s to potrebo.",
         "resources": [
          {
+          "practice": "experience"
+         },
+         {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
           "href": "/viri/pot-delanja-ucencev#sow"
@@ -157,6 +169,9 @@
         "prompt": "Skrbi me, da bodo moji prijatelji, če bom molil za njihove potrebe, začeli dojemati Jezusa kot avtomat, ki samo izpolnjuje želje.",
         "guidance": "Uporabite koraka **Doživimo / Povežimo**, da prijateljem pomagate doživeti Jezusovo skrb in začeti graditi oseben odnos z njim. Izid zaupajte njegovi ljubezni in modrosti. Povabite prijatelje, naj govorijo neposredno z Jezusom, mu prinesejo svoja vprašanja in se mu zahvalijo.",
         "resources": [
+         {
+          "practice": "connect"
+         },
          {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
@@ -236,6 +251,9 @@
         "guidance": "Uporabite korak **Zbirajmo se**, da prijatelju pomagate povabiti druge iz njegovega oikosa k skupnemu raziskovanju Svetega pisma. Vprašajte: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo? Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
         "resources": [
          {
+          "practice": "gather"
+         },
+         {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
           "href": "/viri/pot-delanja-ucencev#root"
@@ -262,6 +280,9 @@
         "prompt": "Moje prijatelje zanima, kaj pravi Sveto pismo, ampak niso ravno prepričani, da bi se pridružili svetopisemski skupini.",
         "guidance": "Morda ni najbolje, da se pridružijo že obstoječi skupini. Raje jim pomagajte, da oblikujejo svojo skupino. V koraku **Zbirajmo se** jih spodbudite, naj povabijo ljudi iz svojega oikosa. Gradite na odnosih, ki jih že imajo, in jim pomagajte, da bodo skupaj odkrivali Boga in se učili živeti po njegovi besedi.",
         "resources": [
+         {
+          "practice": "gather"
+         },
          {
           "title": "Pot delanja učencev",
           "desc": "Več o tem gibanju in orodjih, ki ga podpirajo.",
@@ -523,7 +544,9 @@
         "prompt": "My friends aren't interested in church events. How else can I help them know Jesus?",
         "guidance": "Practice **Pray / Care / Share / Experience** where you already share life. A meal, a walk, or a shared activity can provide space for meaningful conversation and opportunities to encounter Jesus.",
         "resources": [
-         "sejmo-myfriends"
+         {
+          "practice": "share"
+         }
         ],
         "action": "Invite a friend to do something you both enjoy. Ask how they are doing and make time to listen.",
         "search_terms": "church events invitation"
@@ -532,7 +555,9 @@
         "prompt": "I'm afraid talking about Jesus will damage my friendship.",
         "guidance": "Practice **Care / Share** with genuine interest in your friend's life. Speak honestly about your own experience, leave room for a response, and respect any hesitation.",
         "resources": [
-         "sejmo-myfriends"
+         {
+          "practice": "share"
+         }
         ],
         "action": "Ask, “Would you be open to hearing something that helped me?” If your friend is interested, share briefly and give them room to respond.",
         "search_terms": "scared nervous risk afraid friendship"
@@ -541,7 +566,9 @@
         "prompt": "I want to talk about Jesus with my friends, but I don't know how.",
         "guidance": "Practice **Share** using everyday language: \"I read this in the Bible, and it made me think about…\" or \"Recently, Jesus helped me…\" Keep it short and follow with an open question.",
         "resources": [
-         "sejmo-myfriends"
+         {
+          "practice": "share"
+         }
         ],
         "action": "Finish the sentence “Recently, Jesus helped me…” in your own words. Think of one person you could share it with if it fits the conversation.",
         "search_terms": "faith conversation what to say"
@@ -550,7 +577,9 @@
         "prompt": "People share their struggles with me, but I don't know how to bring Jesus into the conversation.",
         "guidance": "When relevant, **Share** how Jesus has helped you in a similar situation. Help your friend **Experience** His care: ask, \"Can I pray with you right now?\" Pray briefly and specifically, trusting Jesus with the outcome. Follow up about the need.",
         "resources": [
-         "sejmo-myfriends"
+         {
+          "practice": "experience"
+         }
         ],
         "action": "When a friend shares a need, ask, “Would you like me to pray with you right now?” If they say yes, keep your prayer brief and specific.",
         "search_terms": "problems struggles offer prayer"
@@ -559,7 +588,9 @@
         "prompt": "I'm concerned that praying for my friends' needs will make Jesus seem like a vending machine.",
         "guidance": "Use **Experience / Connect** to help your friends encounter Jesus' care and begin relating to Him personally. Trust His love and wisdom with the outcome. Invite your friends to talk directly with Jesus, bring Him their questions, and thank Him.",
         "resources": [
-         "sejmo-myfriends"
+         {
+          "practice": "connect"
+         }
         ],
         "action": "When you pray with a friend, invite them to tell Jesus in their own words what they are hoping for or wondering about.",
         "search_terms": "prayer answers demands"
@@ -634,7 +665,9 @@
         "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
         "guidance": "Use **Gather** to help your friend invite others from that person's oikos to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
         "resources": [
-         "ukoreninimo-se-myfriends"
+         {
+          "practice": "gather"
+         }
         ],
         "action": "Ask, “Would you like to explore a Bible story about that together? Who else might be interested?” If they say yes, agree on a time.",
         "search_terms": "stuck conversations gather"
@@ -657,7 +690,9 @@
         "prompt": "My friends are curious but hesitant to join a Bible group.",
         "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use **Gather** within their own oikos, building on existing relationships as a foundation for discovery and shared life.",
         "resources": [
-         "ukoreninimo-se-myfriends"
+         {
+          "practice": "gather"
+         }
         ],
         "action": "Ask your friend if they’d like to explore a story with you and someone they already know.",
         "search_terms": "hesitant group invite join"
