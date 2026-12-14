@@ -4,7 +4,7 @@ Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
 import json, math, html, pathlib, re
 import xml.etree.ElementTree as ET
-from resource_cards import DISCLOSURE_ICON, START, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
+from resource_cards import DISCLOSURE_ICON, START, START_HERE, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
@@ -229,7 +229,9 @@ def movement_section(gid, name, tools, L):
     heading_content = f'{arrow}<span class="movement-label">{title}</span>'
     description = esc(L["movement_desc"][gid])
     if tools:
-        featured = f'<ul class="movement-feature" role="list">{tool_card(tools[0], L["lang"], soon=L["soon"], featured=L["tool_start"])}</ul>'
+        first = next(t for t in tools if t["slug_sl"] == START_HERE[gid])
+        tools = [first] + [t for t in tools if t is not first]
+        featured = f'<ul class="movement-feature" role="list">{tool_card(first, L["lang"], soon=L["soon"], featured=L["tool_start"])}</ul>'
     else:
         featured = f'<p class="movement-feature none">{esc(L["empty"])}</p>'
     more = ""
@@ -253,7 +255,8 @@ def movement_section(gid, name, tools, L):
 def sections(L):
     blocks = PATHWAY[L["lang"]]["blocks"]
     overview = next(block for block in blocks if block["type"] == "pathway_overview")
-    handbook_intro = next(block["paragraphs"] for block in blocks if block["type"] == "text")
+    handbook_intro, = (p["home_intro"] for block in blocks if block["type"] == "text"
+                       for p in block["paragraphs"] if isinstance(p, dict) and "home_intro" in p)
     titles = {group["id"]: group["title"] for group in overview["groups"]}
     start = ""
     movements = []
@@ -262,7 +265,7 @@ def sections(L):
             body = tool_cards(tools, L["lang"], soon=L["soon"]) if tools else f'<p class="none">{esc(L["empty"])}</p>'
             start = (f'<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title">'
                      f'<div class="pathway-intro-copy"><h2 id="pathway-title"><span id="tool-library-title">{esc(name)}</span></h2>'
-                     f'<p>{esc(handbook_intro[0])}</p></div>'
+                     f'<p>{esc(handbook_intro)}</p></div>'
                      f'<details class="pathway-tools" id="pathway-tools"><summary>'
                      f'{esc(L["start_tools"])}{DISCLOSURE_ICON}</summary><div class="movement-tools">{body}</div></details></section>')
         else:

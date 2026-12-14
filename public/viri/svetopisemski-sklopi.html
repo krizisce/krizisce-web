@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js?v=18941620ab73" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -478,9 +479,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="library">
 
 <header class="top">
   <div class="wrap">
@@ -774,7 +778,7 @@ footer a{text-underline-offset:3px}
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/odkrivanje-svetega-pisma?mode=guide" data-keywords="DBS Sveto pismo Biblija"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odkrivanje Svetega pisma</span><span class="tool-desc">Pomagajte skupini na preprost in ponovljiv način brati, udejanjati in deliti Božjo besedo.</span></a></li><li><a class="tool-card" href="/viri/druzinska-miza?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/cas-z-bogom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/odkrivanje-svetega-pisma?mode=guide" data-keywords="DBS Sveto pismo Biblija" data-movement="root"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odkrivanje Svetega pisma</span><span class="tool-desc">Pomagajte skupini na preprost in ponovljiv način brati, udejanjati in deliti Božjo besedo.</span></a></li><li><a class="tool-card" href="/viri/druzinska-miza?mode=guide" data-movement="grow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/cas-z-bogom" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>

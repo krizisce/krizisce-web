@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -379,9 +380,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="overview">
 
 <header class="top">
   <div class="wrap">
@@ -417,7 +421,7 @@ footer a{text-underline-offset:3px}
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/challenges"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Take your next step</span><span class="tool-desc">Find a disciple-making challenge you recognize and choose one practical step to try this week.</span></a></li><li><a class="tool-card" href="/viri/en/oikos-map"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/challenges"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Take your next step</span><span class="tool-desc">Find a disciple-making challenge you recognize and choose one practical step to try this week.</span></a></li><li><a class="tool-card" href="/viri/en/oikos-map" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>

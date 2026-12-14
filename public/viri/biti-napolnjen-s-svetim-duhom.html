@@ -29,6 +29,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -260,9 +261,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="general">
 
 <header class="top">
   <div class="wrap">
@@ -298,7 +302,7 @@ footer a{text-underline-offset:3px}
     <div class="wrap">
       <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/cas-z-bogom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/molitev-za-svobodo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev za svobodo</span><span class="tool-desc">Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/cas-z-bogom" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/molitev-za-svobodo" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev za svobodo</span><span class="tool-desc">Prepoznajte laži, pokesajte se, prejmite odpuščanje, uprite se sovražniku in laži nadomestite z Božjo resnico.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>

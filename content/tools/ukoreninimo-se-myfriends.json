@@ -261,5 +261,11 @@
    }
   ],
   "hero_lead": "When God reveals spiritually open people, we help them take root in His Word by opening Scripture with them and their friends where they are. Discovery Guides help the group discover Jesus and depend on Him rather than on a leader, while others come alongside to model and assist without taking over. As they read, apply, and share God's Word together as a Discovery Group, they move toward Jesus' call to \"repent and believe.\""
+ },
+ "practice_numbers": {
+  "gather": 5,
+  "discover": 6,
+  "celebrate": 7,
+  "commit": 8
  }
 }

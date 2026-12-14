@@ -29,6 +29,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -260,9 +261,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="general">
 
 <header class="top">
   <div class="wrap">
@@ -298,7 +302,7 @@ footer a{text-underline-offset:3px}
     <div class="wrap">
       <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li><li><a class="tool-card" href="/viri/en/listening-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Listening Prayer</span><span class="tool-desc">Listen for where God may already be at work and how He is leading you to respond.</span></a></li><li><a class="tool-card" href="/viri/en/freedom-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Freedom Prayer</span><span class="tool-desc">Recognize lies, repent, receive forgiveness, rebuke the enemy, and replace lies with God’s truth.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li><li><a class="tool-card" href="/viri/en/listening-prayer" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Listening Prayer</span><span class="tool-desc">Listen for where God may already be at work and how He is leading you to respond.</span></a></li><li><a class="tool-card" href="/viri/en/freedom-prayer" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Freedom Prayer</span><span class="tool-desc">Recognize lies, repent, receive forgiveness, rebuke the enemy, and replace lies with God’s truth.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>

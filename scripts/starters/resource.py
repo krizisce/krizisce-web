@@ -6,7 +6,7 @@ either four (heading, text) steps plus application, or stages and notes.
 def resource(key, family, movement, copy):
     if family not in ("general", "meeting"):
         raise ValueError(family)
-    entry = dict(slug_sl=key, family=family, pilot=True, movement=movement, ring=None, kind=None)
+    entry = dict(slug_sl=key, family=family, movement=movement, ring=None, kind=None)
     tool = dict(id=key, slug={})
     for lang in ("sl", "en"):
         data = copy[lang]

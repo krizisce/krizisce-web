@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -450,9 +451,12 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="dbs-resource">
+<body class="dbs-resource" data-family="meeting">
 
 <header class="top">
   <div class="wrap">
@@ -483,7 +487,7 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Naslednji koraki</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/ritem-222"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/srecanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Srečanja</span><span class="tool-desc">Pripravite regionalno srečanje za skupnost, molitev, odkrivanje Svetega pisma, služenje in doživljanje Božjega kraljestva.</span></a></li><li><a class="tool-card" href="/viri/zaveza-partnerstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zaveza partnerstva</span><span class="tool-desc">Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/ritem-222" data-movement="grow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/srecanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Srečanja</span><span class="tool-desc">Pripravite regionalno srečanje za skupnost, molitev, odkrivanje Svetega pisma, služenje in doživljanje Božjega kraljestva.</span></a></li><li><a class="tool-card" href="/viri/zaveza-partnerstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zaveza partnerstva</span><span class="tool-desc">Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>

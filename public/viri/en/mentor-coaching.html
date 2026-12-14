@@ -29,6 +29,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -437,9 +438,12 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="dbs-resource">
+<body class="dbs-resource" data-family="meeting">
 
 <header class="top">
   <div class="wrap">
@@ -471,7 +475,7 @@ details[open]>.dbs-toggle:hover .pm,.dbs-first-info[aria-expanded=true]:hover .p
     <div class="wrap">
       <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/mawl"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MAWL</span><span class="tool-desc">Model, assist, watch, and leave others equipped to practice and pass on disciple-making habits.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/mawl" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MAWL</span><span class="tool-desc">Model, assist, watch, and leave others equipped to practice and pass on disciple-making habits.</span></a></li><li><a class="tool-card" href="/viri/en/peer-coaching?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Peer Coaching</span><span class="tool-desc">Help leaders gain clarity, discern next steps, and encourage one another.</span></a></li><li><a class="tool-card" href="/viri/en/leadership-pathway"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Leadership Pathway</span><span class="tool-desc">Explore the roles in disciple-making and how we serve, steward, and collaborate across the network.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
