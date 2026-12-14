@@ -105,10 +105,11 @@ h3,.practice h2,.dbs-card h2,.challenge-group h2,.itgm h2 {font-size:var(--small
 .paper .practice-application {background:var(--page)}
 .next-action .head {margin:0}
 .step {grid-template-columns:auto minmax(0,1fr);gap:0 12px}
-.step .n,.vision-story-number,.rlist .step-number {
+:is(.step,.practice) .n,.vision-story-number,.rlist .step-number {
   color:var(--grow);grid-row:1;align-self:first baseline
 }
-.step .n {font-size:calc(var(--small) * 1.2)}
+:is(.step,.practice) .n {font:800 calc(var(--small) * 1.2)/1 var(--display);letter-spacing:-.05em}
+.practice h2 {display:flex;align-items:baseline;gap:12px}
 .step > :not(.n) {grid-column:2}
 .step h3,.vision-story li>div,.rlist h3 {align-self:first baseline}
 .rlist p {grid-column:2}
@@ -197,7 +198,8 @@ summary:hover .pm {background:var(--tint)}
 details[open]>summary:hover .pm {background:var(--blue)}
 .dbs-prompts>li {font:var(--reading)}
 .dbs-prompts>li>p,.dbs-passage-prompt {font:var(--question)}
-.dbs-recap>summary {color:var(--night)}
+.dbs-recap>summary {background:var(--navy);color:var(--ivory)}
+.dbs-recap>summary:hover {background:var(--blue)}
 .dbs-prompts li+li,.group li,.vision-story li,.rlist li {border:0}
 .dbs-conversation h3 {font-family:var(--display);font-weight:700}
 .dbs-stage-icon {fill:var(--grow)}

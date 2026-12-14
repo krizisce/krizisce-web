@@ -211,7 +211,7 @@ def myfriends_overviews(lang):
         yield source, overview
 
 
-def b_myfriends_overview(b, k, lang):
+def b_myfriends_overview(b, k, lang, *, pilot=False):
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
     # Each ring is clipped differently where the movements intersect. Use this
     # illustration's visible contours, excluding lettering after the first Z.
@@ -221,6 +221,8 @@ def b_myfriends_overview(b, k, lang):
     cards, links = [], []
     for i, item in enumerate(b["items"], 1):
         anchor, label = esc(item["id"]), esc(item["h"])
+        if pilot:
+            label = f"{i}. {label}"
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
                      f'<span class="tool-title" data-key="{k}.{i}-h">{KZ}{label}</span>'
                      f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
@@ -1032,7 +1034,11 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), pilot=False):
                            f'<div class="wrap"><div class="handbook-copy"><h2 id="{intro["id"]}" tabindex="-1">'
                            f'{esc(intro["title"])}</h2>{shared}</div></div></section>')
         tabindex = '' if expandable else ' tabindex="-1"'
-        heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{esc(group["title"])}</h2>'
+        title = esc(group["title"])
+        if pilot and practices:
+            title = title.removeprefix(f"{group_index}. ")
+            title = f'<span class="n">{group_index}</span> {title}'
+        heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{title}</h2>'
         parts = [] if expandable else [heading]
         if verse := group.get("verse"):
             parts.append(verse_figure(verse, f"{key}-verse"))
@@ -1269,7 +1275,7 @@ def build(tool, lang):
     practices = {item["id"]: item["t"] for block in c["blocks"]
                  if block["type"] == "myfriends_overview" for item in block["items"]}
     renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
-                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
+                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, pilot=entry.get("pilot")), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
                     tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), pilot=entry.get("pilot")),
                  "dbs": lambda b, k: b_dbs(b, k, lang),

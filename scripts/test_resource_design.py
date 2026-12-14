@@ -57,8 +57,13 @@ class ResourceDesign(unittest.TestCase):
             self.assertIn(f'data-expand="{labels[0]}" data-collapse="{labels[1]}"', source)
             targets = re.search(r'class="practice-bulk".*?aria-controls="([^"]+)"', source)[1].split()
             self.assertEqual(len(targets), source.count('class="pathway-role practice"'))
-            for target in targets:
+            for number, target in enumerate(targets, 1):
                 self.assertEqual(source.count(f'id="{target}"'), 1)
+                anchor = target.removesuffix("-section")
+                title = re.search(
+                    rf'<h2 id="{anchor}"[^>]*><span class="n">{number}</span> ([^<]+)</h2>', source
+                )[1]
+                self.assertIn(f'</i>{number}. {title}</span>', source)
             self.assertEqual(source.count('class="arrow-list"'), 1)
 
     def test_training(self):
