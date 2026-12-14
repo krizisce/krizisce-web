@@ -64,7 +64,7 @@
   color:var(--navy);box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
 }
 .scripture-category-nav .pm svg{width:13px;height:13px}
-.scripture-category-nav details[open] .pm,.set-share:is(:hover,:focus-visible,:active){
+.scripture-category-nav details[open] .pm{
   background:var(--navy);color:var(--ivory);box-shadow:none
 }
 .scripture-category-nav details[open] .pm{transform:rotate(45deg)}
@@ -74,6 +74,8 @@
 .scripture-category .scripture-set{border-bottom:0}
 .set-share{display:none;position:absolute;z-index:1;right:52px;top:14px;border:0;padding:0;background:transparent;cursor:pointer}
 .set-share:not([hidden]):has(+.scripture-set[open]){width:44px;height:44px}
+.set-share:is(:hover,:focus-visible,:active){background:var(--paper)}
+.paper .set-share:is(:hover,:focus-visible,:active){background:color-mix(in srgb,var(--paper) 94%,var(--navy))}
 .set-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media screen{
   .set-item summary h3{min-height:44px}
