@@ -1,12 +1,14 @@
-"""Non-published starters. Write tool to content/tools/<key>.json, append
-entry to tools.json and set related-tools[key] to three other catalogue keys.
-Supply sl/en dictionaries with slug, title, description, category, intro and
-either four (heading, text) steps plus application, or stages and notes.
-"""
-def resource(key, family, movement, copy):
-    if family not in ("general", "meeting"):
+"""Non-public bilingual tool starters. See content/CREATING-RESOURCES.md."""
+from html import escape
+
+from resource_cards import FAMILIES
+
+
+def resource(key, family, movement, copy, *, ring=None):
+    """Return tool JSON and catalogue entry. Training uses the separate HTML starter."""
+    if family not in FAMILIES or family == "training":
         raise ValueError(family)
-    entry = dict(slug_sl=key, family=family, movement=movement, ring=None, kind=None)
+    entry = dict(slug_sl=key, family=family, movement=movement, ring=ring, kind=None)
     tool = dict(id=key, slug={})
     for lang in ("sl", "en"):
         data = copy[lang]
@@ -18,17 +20,36 @@ def resource(key, family, movement, copy):
         if data.get("pdf"):
             tool.setdefault("pdf", {})[lang] = data["pdf"]
         blocks = []
-        tool[lang] = dict(title_plain=data["title"], title_html=data["title"],
+        tool[lang] = dict(title_plain=data["title"], title_html=escape(data["title"]),
                           desc=data["description"], og_desc=data["description"],
                           category=data["category"], blocks=blocks)
         if family == "meeting":
-            blocks.append(dict(type="dbs", guide_intro=data["intro"], stages=data["stages"],
-                               notes_title=data["notes_title"], notes_intro=data["notes_intro"],
-                               record_responses=False))
+            meeting = dict(type="dbs", guide_intro=data["intro"], stages=data["stages"],
+                           notes_title=data["notes_title"], notes_intro=data["notes_intro"],
+                           record_responses=data.get("record_responses", False))
+            for option in ("passages", "passages_from", "notes_from", "group_tips", "group_tips_title"):
+                if option in data:
+                    meeting[option] = data[option]
+            blocks.append(meeting)
+            continue
+        if family == "library":
+            # Use an existing search model with its native options and translated UI.
+            library = data["library"]
+            if library["type"] not in ("hymnal", "handbook"):
+                raise ValueError("Supply paired songs or a categorized Scripture handbook")
+            blocks.append(dict(library, nav_intro=data["intro"]))
+            continue
+        blocks.append(dict(type="text", paragraphs=[data["intro"]]))
+        if family == "overview":
+            tool["pathway_hero"] = True
+            blocks.append(dict(type="pathway_overview", lang=lang, movement_diagram=True,
+                               groups=data["groups"]))
+        elif family == "reference":
+            blocks.append(dict(type="handbook", nav_label=data["nav_label"], sections=data["sections"],
+                               expandable=data.get("expandable", False), banded=data.get("expandable", False)))
         else:
-            blocks.append(dict(type="text", paragraphs=[data["intro"]]))
             blocks.append(dict(type="steps", paper=True, label=data["process"],
                                items=[dict(h=h, t=t) for h, t in data["steps"]]))
-            if data.get("application"):
-                blocks.append(dict(type="callout", first_step=True, text=data["application"]))
+        if data.get("application"):
+            blocks.append(dict(type="callout", first_step=True, text=data["application"]))
     return tool, entry
