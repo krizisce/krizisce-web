@@ -749,7 +749,7 @@ def b_challenges(b, k, lang):
                             f'{esc(finder["coaching"])} <span aria-hidden="true">→</span></a>'
                             if item.get("coaching") else "")
                 next_step = (
-                    f'<li><div class="tool-card challenge-next is-emphasized">'
+                    f'<li><div class="tool-card challenge-next">'
                     f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
                     f'<span class="tool-desc" data-key="{item_key}-action">{rich(item["action"])}</span>'
                     '</div></li>')

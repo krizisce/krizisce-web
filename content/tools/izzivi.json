@@ -19,7 +19,7 @@
    {
     "type": "challenges",
     "nav_label": "Pri čem potrebujete pomoč?",
-    "preview_title": "Korak, ki ga lahko naredite",
+    "preview_title": "Najprej poskusi to",
     "groups": [
      {
       "id": "abide",
@@ -413,7 +413,7 @@
    {
     "type": "challenges",
     "nav_label": "What could you use help with?",
-    "preview_title": "One step to try",
+    "preview_title": "Try this first",
     "groups": [
      {
       "id": "abide",
