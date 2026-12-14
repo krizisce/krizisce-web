@@ -58,7 +58,12 @@
    "notes": "Built from content/tools/zemljevid-oikos.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/zemljevid-oikos",
-   "url_en": "/viri/en/oikos-map"
+   "url_en": "/viri/en/oikos-map",
+   "aliases": [
+    "Oikos Map",
+    "Relational Map",
+    "Zemljevid odnosov"
+   ]
   },
   {
    "slug_sl": "biti-napolnjen-s-svetim-duhom",
@@ -246,7 +251,13 @@
    "url_sl": "/viri/odkrivanje-svetega-pisma",
    "url_en": "/viri/en/discovery-bible-study",
    "keywords_sl": "DBS Sveto pismo Biblija",
-   "keywords_en": "DBS Bible Scripture"
+   "keywords_en": "DBS Bible Scripture",
+   "aliases": [
+    "DBS",
+    "Discovery Bible Study",
+    "Odkrivanje Svetega pisma",
+    "OSP"
+   ]
   },
   {
    "slug_sl": "ukoreninimo-se-myfriends",
@@ -277,7 +288,13 @@
    "notes": "Built from content/tools/diagram-treh-krogov.json. Placed in Root (repent and believe); could be Sow.",
    "status": "built (sl + en)",
    "url_sl": "/viri/diagram-treh-krogov",
-   "url_en": "/viri/en/3-circles"
+   "url_en": "/viri/en/3-circles",
+   "aliases": [
+    "3 Circles",
+    "Three Circles",
+    "3 krogi",
+    "Trije krogi"
+   ]
   },
   {
    "slug_sl": "molitev-preobrazbe",
@@ -351,7 +368,12 @@
    "notes": "Adapted from the Movement Handbook (Movement Translations). Source: content/tools/ritem-222.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/ritem-222",
-   "url_en": "/viri/en/222-rhythm"
+   "url_en": "/viri/en/222-rhythm",
+   "aliases": [
+    "222",
+    "2-2-2",
+    "2 2 2"
+   ]
   },
   {
    "slug_sl": "kako-postati-mikrocerkev",
@@ -410,22 +432,6 @@
    "url_en": "/viri/en/hymnal"
   },
   {
-   "slug_sl": "pet-sluzb",
-   "title_sl": "Pet služb",
-   "file_sl": "Pet sluzb.pdf",
-   "title_en": "The Fivefold Ministry",
-   "card_sl": "Prepoznajte različne darove v ekipi in gradite uravnotežen pristop k voditeljstvu in poslanstvu.",
-   "card_en": "Recognize different gifts in your team and build a balanced approach to leadership and mission.",
-   "file_en": "The Fivefold Ministry.pdf",
-   "movement": "harvest",
-   "ring": null,
-   "kind": null,
-   "notes": "Built from content/tools/pet-sluzb.json via scripts/build_tool.py",
-   "status": "built (sl + en)",
-   "url_en": "/viri/en/fivefold-ministry",
-   "url_sl": "/viri/pet-sluzb"
-  },
-  {
    "slug_sl": "mentorski-coaching",
    "title_sl": "Mentorski coaching",
    "file_sl": "Mentorski coaching.pdf",
@@ -439,7 +445,34 @@
    "notes": "Built from content/tools/mentorski-coaching.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/mentorski-coaching",
-   "url_en": "/viri/en/mentor-coaching"
+   "url_en": "/viri/en/mentor-coaching",
+   "aliases": [
+    "Mentoring",
+    "Mentorstvo",
+    "Mentor Coaching",
+    "Mentorski coaching"
+   ]
+  },
+  {
+   "slug_sl": "pet-sluzb",
+   "title_sl": "Pet služb",
+   "file_sl": "Pet sluzb.pdf",
+   "title_en": "The Fivefold Ministry",
+   "card_sl": "Prepoznajte različne darove v ekipi in gradite uravnotežen pristop k voditeljstvu in poslanstvu.",
+   "card_en": "Recognize different gifts in your team and build a balanced approach to leadership and mission.",
+   "file_en": "The Fivefold Ministry.pdf",
+   "movement": "harvest",
+   "ring": null,
+   "kind": null,
+   "notes": "Built from content/tools/pet-sluzb.json via scripts/build_tool.py",
+   "status": "built (sl + en)",
+   "url_en": "/viri/en/fivefold-ministry",
+   "url_sl": "/viri/pet-sluzb",
+   "aliases": [
+    "APEST",
+    "Fivefold Ministry",
+    "Five Fold Ministry"
+   ]
   },
   {
    "slug_sl": "pocitek-in-obnova",
@@ -478,13 +511,18 @@
    "slug_sl": "itgm",
    "title_sl": "Povabilo v Božje gibanje",
    "title_en": "Invitation to God’s Movement",
-   "card_sl": "Usposabljanje za ekipe, ki želijo v svojem kraju množiti učence in pomagati pri nastajanju novih skupnosti vere.",
-   "card_en": "Training for teams that want to multiply disciples and help new faith communities take root where they live.",
-   "movement": "harvest",
+   "card_sl": "Pridruži se sam ali skupaj z drugimi in odkrij, kako lahko v tvojem kraju rastejo nove skupnosti in učenci pomagajo drugim slediti Jezusu.",
+   "card_en": "Join on your own or with others to explore how disciples and new faith communities can multiply in your town.",
+   "movement": null,
    "ring": null,
-   "kind": null,
+   "kind": "training",
    "url_sl": "/ITGM",
-   "url_en": "/en/ITGM"
+   "url_en": "/en/ITGM",
+   "aliases": [
+    "ITGM",
+    "Invitation to God’s Movement",
+    "Povabilo v Božje gibanje"
+   ]
   },
   {
    "slug_sl": "myfriends",
@@ -492,11 +530,18 @@
    "title_en": "MyFriends Training",
    "card_sl": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.",
    "card_en": "A 12-week group training with weekly sessions and hands-on practice between meetings. Learn how to join a group or host the training.",
-   "movement": "harvest",
+   "movement": null,
    "ring": null,
-   "kind": null,
+   "kind": "training",
    "url_sl": "/myfriends",
-   "url_en": "/en/myfriends"
+   "url_en": "/en/myfriends",
+   "aliases": [
+    "MyFriends",
+    "My Friends",
+    "MF",
+    "MyFriends Training",
+    "Usposabljanje MyFriends"
+   ]
   },
   {
    "slug_sl": "zdrave-ekipe",
@@ -618,7 +663,12 @@
    "notes": "Built from content/tools/pot-delanja-ucencev.json. Start-here page for the whole pathway",
    "status": "built (sl + en)",
    "url_sl": "/viri/pot-delanja-ucencev",
-   "url_en": "/viri/en/disciple-making-pathway"
+   "url_en": "/viri/en/disciple-making-pathway",
+   "aliases": [
+    "DMP",
+    "Disciple-Making Pathway",
+    "Pot delanja učencev"
+   ]
   },
   {
    "slug_sl": "izzivi",

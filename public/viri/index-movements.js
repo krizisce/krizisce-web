@@ -1,5 +1,5 @@
 {
-  const disclosures = Array.from(document.querySelectorAll('.movement-more'));
+  const disclosures = Array.from(document.querySelectorAll('.movement-more, .pathway-tools'));
   const toggleMovements = document.querySelector('.toggle-movements');
   const search = document.querySelector('.tool-search');
   const results = document.querySelector('.search-results');
@@ -42,24 +42,38 @@
   }
 
   if (search) {
-    const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-    const cards = [...document.querySelectorAll('.tool-card')];
-    const challenge = document.getElementById('challenge-search-card')?.content.querySelector('.tool-card');
-    if (challenge) cards.push(challenge);
-    const tools = cards.map(card => ({
-      item: card.parentElement,
-      text: normalize([...card.querySelectorAll('.tool-title, .tool-desc')].map(part => part.textContent)
-        .concat(card.dataset.keywords || '').join(' ')),
-    }));
+    const jump = document.querySelector('.jump-search');
+    jump.hidden = false;
+    jump.addEventListener('click', () => {
+      search.focus({ preventScroll: true });
+      search.scrollIntoView({ block: 'start' });
+    });
+
+    const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+      .replace(/[’']/g, '').replace(/[-–—\s]+/g, ' ').trim();
+    const extras = document.getElementById('search-extras');
+    const aliases = JSON.parse(extras.dataset.aliases);
+    const cards = [...document.querySelectorAll('.tool-card'), ...extras.content.querySelectorAll('.tool-card')];
+    const tools = cards.map(card => {
+      const title = normalize(card.querySelector('.tool-title').textContent);
+      const names = (aliases[card.getAttribute('href')] || []).map(normalize);
+      const text = normalize([title, card.querySelector('.tool-desc')?.textContent, card.dataset.keywords,
+        ...names.filter(name => name.length > 4)].join(' '));
+      return { item: card.parentElement, title, names, text };
+    });
     // Loose match for word endings (molitev → molitveni, sveto → svetega): drop the last two letters of longer words.
     const stem = term => term.length >= 5 ? term.slice(0, Math.max(4, term.length - 2)) : term;
 
     function updateResults() {
       const query = normalize(search.value).trim();
       const terms = query.split(/\s+/).map(stem);
-      const matches = query ? tools.filter(tool => terms.every(term => tool.text.includes(term))) : [];
+      const rank = tool => tool.title === query ? 0 : tool.names.includes(query) ? 1 :
+        tool.title.includes(query) ? 2 : 3;
+      const matches = query ? tools
+        .filter(tool => tool.names.includes(query) || terms.every(term => tool.text.includes(term)))
+        .sort((a, b) => rank(a) - rank(b)) : [];
       results.replaceChildren(...matches.map(tool => tool.item.cloneNode(true)));
-      status.textContent = query && !matches.length ? status.dataset.empty : '';
+      status.hidden = !query || matches.length > 0;
     }
 
     search.addEventListener('input', updateResults);

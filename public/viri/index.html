@@ -45,7 +45,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .finder{padding:clamp(22px,3vw,40px)}
 @media(max-width:860px){
   .hero-panel{grid-template-columns:1fr;row-gap:0;padding-block-start:12px}
-  .hero .dg{order:-1;width:min(100%,360px);margin-inline:auto}
+  .hero .dg{order:-1;width:min(80%,288px);margin-inline:auto}
   .hero .pathway-art{width:100%}
   .finder{padding-block-start:0}
 }
@@ -75,7 +75,21 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .pathway .ring:hover path,.pathway .ring:focus-visible path{fill:#E3DAC3}
 .pathway .ct.sm{font-size:19px}.pathway .ct{font-size:23px;font-weight:600;letter-spacing:-.01em;fill:var(--navy)}
 .pathway a{outline:none}.pathway a:focus-visible .m,.pathway a:focus-visible path{stroke:var(--orange);stroke-width:3}
-.pathway-intro,.start-help{margin-block-end:var(--section-gap)}
+.start-help{margin-block-end:var(--section-gap)}
+.pathway-intro{margin-block-end:24px}
+.hero-links{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.hero-links .hero-label{margin:0}
+.jump-search{border:1px solid var(--navy);color:var(--navy);background:transparent;border-radius:999px;padding:9px 15px;font:600 14px/1.3 var(--sans);cursor:pointer}
+.jump-search:hover{background:var(--paper)}
+.tool-search{scroll-margin-top:52px}
+.training{margin-block:var(--section-gap)}
+.training-card{display:grid;grid-template-rows:auto 1fr auto auto;gap:14px;padding:clamp(24px,3vw,40px);background:var(--navy);color:var(--ivory);border-radius:20px;text-decoration:none}
+@media(min-width:721px){.training-card{grid-row:span 4;grid-template-rows:subgrid}}
+.training-card h3{font-size:clamp(24px,2.4vw,32px);line-height:1.15}
+.training-card p{line-height:1.5}
+.training-card>span{font-weight:600;margin-top:8px}
+.training-card:is(:hover,:focus-visible){background:var(--blue)}
+.training-card:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:4px}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
 .pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
@@ -91,7 +105,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .pathway-tools summary{display:flex;width:max-content;margin-inline-start:auto;gap:12px;padding:8px 0;font:600 15px/1.3 var(--sans)}
 .pathway-tools .movement-tools{padding-top:12px;padding-bottom:0}
 .start-help{background:var(--paper);padding-block:clamp(36px,5vw,68px)}
-.start-help h2{font:400 clamp(28px,3.8vw,44px)/1.15 var(--serif);margin-bottom:clamp(20px,3vw,32px)}
+.start-help h2,.training h2{font:400 clamp(28px,3.8vw,44px)/1.15 var(--serif);margin-bottom:clamp(20px,3vw,32px)}
 .start-help-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
 .start-choice{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:start;gap:14px;padding:clamp(24px,3.3vw,44px);border-radius:24px;overflow:hidden;background:var(--ivory)}
 .start-choice .kz-s{position:absolute;inset-block-start:-16px;inset-inline-end:-12px;width:clamp(74px,9vw,120px)}
@@ -104,7 +118,6 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .start-help-search{width:min(100%,34rem);margin:clamp(24px,3.5vw,44px) auto 0}
 .start-help-search label{display:block;margin-bottom:8px;font:600 16px/1.35 var(--display)}
 .movements{container-type:inline-size;margin-block-end:clamp(28px,5vw,64px)}
-.movements > h2{color:var(--navy);font-size:clamp(28px,3.8vw,44px);line-height:1.15;margin-bottom:clamp(18px,3vw,28px)}
 .movement{--tool-column:calc((100% - 12px) / 2);--arrow-max:330px;--toggle-size:40px;--toggle-gap:12px;--feature-gap:24px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--tool-column);column-gap:var(--feature-gap);padding-block:20px}
 /* Match the resource grid's 16rem minimum card width and 12px gap. */
 @container (inline-size >= calc(48rem + 24px)){.movement{--tool-column:calc((100% - 24px) / 3)}}
@@ -150,7 +163,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .toggle-movements:hover{background:var(--paper)}
 .toggle-movements.is-collapse{background:var(--navy);color:var(--ivory)}
 .toggle-movements.is-collapse:hover{background:var(--blue)}
-.search-status:empty{margin:0}
+.search-status a{text-underline-offset:3px}
 .search-results:not(:empty){margin-top:16px}
 @media(max-width:720px){
   .start-help-options{grid-template-columns:minmax(0,1fr)}
@@ -184,7 +197,10 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
 <main>
 <section class="hero" aria-labelledby="finder-title">
   <div class="wrap">
-    <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Viri</span>
+    <div class="hero-links">
+      <span class="hero-label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Viri</span>
+      <button class="jump-search" type="button" hidden>Skoči na iskanje <span aria-hidden="true">↓</span></button>
+    </div>
     <div class="hero-panel">
       <div class="finder">
         <h1 id="finder-title">Pri čem potrebuješ pomoč?</h1>
@@ -197,7 +213,6 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
     </div>
   </div>
 </section>
-<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title"><div class="pathway-intro-copy"><h2 id="pathway-title">Pot delanja učencev</h2><p>Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev. Jezus je ljudi vabil: »Pridite in poglejte«, jih izzival: »Hodite za menoj«, jih klical: »Spreobrnite se in verujte«, jih oblikoval v »ribiče ljudi« in jih pošiljal: »Pojdite in obrodite sad«. Podobno tudi mi prebivamo v Očetu, sejemo semena Božjega kraljestva v vsakdanjih odnosih, vodimo duhovno odprte ljudi, da se ukoreninijo v Božji besedi, skrbimo za nove učence, ko rastejo v duhovne družine, ter množimo žetev, ko so učenci in voditelji poslani v nova okolja odnosov, kjer nastajajo nove skupine odkrivanja in duhovne družine.</p></div><details class="pathway-tools" id="pathway-tools"><summary>Razišči več<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/kdo-smo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo smo</span><span class="tool-desc">Spoznajte vizijo Križišča za Slovenijo in kaj nas povezuje kot mrežo Jezusovih učencev.</span></a></li><li><a class="tool-card" href="/viri/pot-delanja-ucencev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Raziščite pot</span><span class="tool-desc">Raziščite pet gibanj Poti delanja učencev in prepoznajte naslednji zvesti korak.</span></a></li><li><a class="tool-card" href="/viri/pot-voditeljstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pot voditeljstva</span><span class="tool-desc">Spoznajte vloge pri delanju učencev ter načine, kako v mreži služimo, oskrbujemo in sodelujemo.</span></a></li></ul></div></details></section>
 <section class="start-help" id="starting-help" aria-labelledby="start-help-title">
   <div class="wrap">
     <h2 id="start-help-title">Potrebuješ pomoč pri prvem koraku?</h2>
@@ -212,21 +227,21 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
         <i class="kz-s kz-s-orange" aria-hidden="true"></i>
         <h3>Postani učenec, ki dela učence</h3>
         <p>Pogovorimo se, kako te lahko z mentorstvom podpremo pri delanju učencev.</p>
-        <a class="start-choice-cta" href="#kontakt">Stopi v stik z nami</a>
+        <a class="start-choice-cta" data-coaching href="#kontakt">Stopi v stik z nami</a>
       </article>
     </div>
     <div class="start-help-search" hidden>
       <label for="tool-search">Poišči vire</label>
       <input id="tool-search" class="tool-search" type="search" placeholder="Npr. molitev" aria-controls="tool-search-results">
     </div>
-    <template id="challenge-search-card"><li><a class="tool-card" href="/viri/izzivi"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Naredimo naslednji korak</span><span class="tool-desc">Poiščite izziv pri delanju učencev, ki ga prepoznate, in izberite en praktičen korak za ta teden.</span></a></li></template>
+    <template id="search-extras" data-aliases="{&quot;/viri/zemljevid-oikos&quot;: [&quot;Oikos Map&quot;, &quot;Relational Map&quot;, &quot;Zemljevid odnosov&quot;], &quot;/viri/odkrivanje-svetega-pisma&quot;: [&quot;DBS&quot;, &quot;Discovery Bible Study&quot;, &quot;Odkrivanje Svetega pisma&quot;, &quot;OSP&quot;], &quot;/viri/diagram-treh-krogov&quot;: [&quot;3 Circles&quot;, &quot;Three Circles&quot;, &quot;3 krogi&quot;, &quot;Trije krogi&quot;], &quot;/viri/ritem-222&quot;: [&quot;222&quot;, &quot;2-2-2&quot;, &quot;2 2 2&quot;], &quot;/viri/mentorski-coaching&quot;: [&quot;Mentoring&quot;, &quot;Mentorstvo&quot;, &quot;Mentor Coaching&quot;, &quot;Mentorski coaching&quot;], &quot;/viri/pet-sluzb&quot;: [&quot;APEST&quot;, &quot;Fivefold Ministry&quot;, &quot;Five Fold Ministry&quot;], &quot;/ITGM&quot;: [&quot;ITGM&quot;, &quot;Invitation to God’s Movement&quot;, &quot;Povabilo v Božje gibanje&quot;], &quot;/myfriends&quot;: [&quot;MyFriends&quot;, &quot;My Friends&quot;, &quot;MF&quot;, &quot;MyFriends Training&quot;, &quot;Usposabljanje MyFriends&quot;], &quot;/viri/pot-delanja-ucencev&quot;: [&quot;DMP&quot;, &quot;Disciple-Making Pathway&quot;, &quot;Pot delanja učencev&quot;]}"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/izzivi"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Naredimo naslednji korak</span><span class="tool-desc">Poiščite izziv pri delanju učencev, ki ga prepoznate, in izberite en praktičen korak za ta teden.</span></a></li><li><a class="tool-card" href="/myfriends"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Usposabljanje MyFriends</span><span class="tool-desc">Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.</span></a></li><li><a class="tool-card" href="/ITGM"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Povabilo v Božje gibanje</span><span class="tool-desc">Pridruži se sam ali skupaj z drugimi in odkrij, kako lahko v tvojem kraju rastejo nove skupnosti in učenci pomagajo drugim slediti Jezusu.</span></a></li></ul></template>
     <div id="tool-search-results">
-      <p class="search-status none" role="status" data-empty="Ni zadetkov."></p>
+      <p class="search-status none" role="status" hidden>Ni zadetkov. <a href="/viri/izzivi">Razišči izzive →</a></p>
       <ul class="search-results tool-cards" role="list"></ul>
     </div>
   </div>
-</section><section class="tool-sections wrap movements" id="tool-library" aria-labelledby="tool-library-title">
-<h2 id="tool-library-title">Razišči pot</h2>
+</section>
+<section class="tool-sections pathway-intro wrap" id="start" aria-labelledby="pathway-title"><div class="pathway-intro-copy"><h2 id="pathway-title"><span id="tool-library-title">Pot delanja učencev</span></h2><p>Našo Pot delanja učencev oblikuje pet gibanj: Prebivajmo, Sejmo, Ukoreninimo se, Rastimo in Žetev. Jezus je ljudi vabil: »Pridite in poglejte«, jih izzival: »Hodite za menoj«, jih klical: »Spreobrnite se in verujte«, jih oblikoval v »ribiče ljudi« in jih pošiljal: »Pojdite in obrodite sad«. Podobno tudi mi prebivamo v Očetu, sejemo semena Božjega kraljestva v vsakdanjih odnosih, vodimo duhovno odprte ljudi, da se ukoreninijo v Božji besedi, skrbimo za nove učence, ko rastejo v duhovne družine, ter množimo žetev, ko so učenci in voditelji poslani v nova okolja odnosov, kjer nastajajo nove skupine odkrivanja in duhovne družine.</p></div><details class="pathway-tools" id="pathway-tools"><summary>Razišči več<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/kdo-smo"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Kdo smo</span><span class="tool-desc">Spoznajte vizijo Križišča za Slovenijo in kaj nas povezuje kot mrežo Jezusovih učencev.</span></a></li><li><a class="tool-card" href="/viri/pot-delanja-ucencev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Raziščite pot</span><span class="tool-desc">Raziščite pet gibanj Poti delanja učencev in prepoznajte naslednji zvesti korak.</span></a></li><li><a class="tool-card" href="/viri/pot-voditeljstva"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pot voditeljstva</span><span class="tool-desc">Spoznajte vloge pri delanju učencev ter načine, kako v mreži služimo, oskrbujemo in sodelujemo.</span></a></li></ul></div></details></section><section class="tool-sections wrap movements" id="tool-library" aria-labelledby="pathway-title">
 <section class="movement" id="abide" aria-labelledby="abide-title">
   <div class="movement-intro">
     <h3 class="movement-title" id="abide-title"><button type="button" class="movement-heading movement-trigger" aria-controls="abide-tools" aria-expanded="false" disabled><svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true"><path class="arrow-fill" d="M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76H10Q4 76 4 70V10Q4 4 10 4Z"/><path class="arrow-edge" d="M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76H10Q4 76 4 70V10Q4 4 10 4Z"/></svg><span class="movement-label">Prebivajmo v Očetu</span></button></h3>
@@ -264,8 +279,8 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
     <h3 class="movement-title" id="harvest-title"><button type="button" class="movement-heading movement-trigger" aria-controls="harvest-tools" aria-expanded="false" disabled><svg class="movement-arrow" viewBox="0 0 332 80" preserveAspectRatio="none" aria-hidden="true"><path class="arrow-fill" d="M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76H10Q4 76 4 70V10Q4 4 10 4Z"/><path class="arrow-edge" d="M10 4H296Q300 4 303 8L325 36Q328 40 325 44L303 72Q300 76 296 76H10Q4 76 4 70V10Q4 4 10 4Z"/></svg><span class="movement-label">Pomnožimo žetev</span></button></h3>
     <p class="movement-desc">Nastajajo nove skupine odkrivanja in duhovne družine. Lokalne ekipe podpirajo nove voditelje z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom.</p>
   </div>
-  <ul class="movement-feature" role="list"><li><a class="tool-card" href="/viri/pet-sluzb"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pet služb</span><span class="tool-desc">Prepoznajte različne darove v ekipi in gradite uravnotežen pristop k voditeljstvu in poslanstvu.</span><span class="tool-start">Začni tukaj</span></a></li></ul>
-  <details class="movement-more" id="harvest-tools"><summary aria-label="Več orodij za: Pomnožimo žetev"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/mentorski-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mentorski coaching</span><span class="tool-desc">Voditeljem pomagajte rasti s spodbudo, odgovornostjo, praktičnim usposabljanjem in jasnimi naslednjimi koraki.</span></a></li><li><a class="tool-card" href="/viri/pocitek-in-obnova"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Počitek in obnova</span><span class="tool-desc">Živite v zdravem ritmu dela in počitka, da ostajate ukoreninjeni v Jezusu in dolgoročno zvesto služite.</span></a></li><li><a class="tool-card" href="/viri/mestna-cerkev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mestna cerkev</span><span class="tool-desc">Zberite duhovne družine in mikrocerkve za slavljenje, zgodbe, molitev, spodbudo in skupno poslanstvo.</span></a></li><li><a class="tool-card" href="/ITGM"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Povabilo v Božje gibanje</span><span class="tool-desc">Usposabljanje za ekipe, ki želijo v svojem kraju množiti učence in pomagati pri nastajanju novih skupnosti vere.</span></a></li><li><a class="tool-card" href="/myfriends"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Usposabljanje MyFriends</span><span class="tool-desc">Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.</span></a></li></ul></div></details>
+  <ul class="movement-feature" role="list"><li><a class="tool-card" href="/viri/mentorski-coaching"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mentorski coaching</span><span class="tool-desc">Voditeljem pomagajte rasti s spodbudo, odgovornostjo, praktičnim usposabljanjem in jasnimi naslednjimi koraki.</span><span class="tool-start">Začni tukaj</span></a></li></ul>
+  <details class="movement-more" id="harvest-tools"><summary aria-label="Več orodij za: Pomnožimo žetev"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></summary><div class="movement-tools"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/pet-sluzb"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pet služb</span><span class="tool-desc">Prepoznajte različne darove v ekipi in gradite uravnotežen pristop k voditeljstvu in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/pocitek-in-obnova"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Počitek in obnova</span><span class="tool-desc">Živite v zdravem ritmu dela in počitka, da ostajate ukoreninjeni v Jezusu in dolgoročno zvesto služite.</span></a></li><li><a class="tool-card" href="/viri/mestna-cerkev"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Mestna cerkev</span><span class="tool-desc">Zberite duhovne družine in mikrocerkve za slavljenje, zgodbe, molitev, spodbudo in skupno poslanstvo.</span></a></li></ul></div></details>
 </section>
 <section class="movement" id="leaders" aria-labelledby="leaders-title">
   <div class="movement-intro">
@@ -278,6 +293,20 @@ footer small{font-size:13.5px;color:var(--ink-soft)}footer a{text-underline-offs
 <div class="tool-controls" hidden>
   <button type="button" class="toggle-movements" data-expand="Razširi vse" data-collapse="Strni vse">Razširi vse</button>
 </div>
+</section>
+<section class="training wrap" aria-labelledby="training-title">
+    <h2 id="training-title">Pridruži se usposabljanju</h2>
+    <div class="start-help-options"><a class="training-card" href="/myfriends">
+        <h3>Usposabljanje MyFriends</h3>
+        <p>Nauči se, kako lahko prijateljem, družini, sosedom in sodelavcem pomagaš odkrivati Jezusa v vsakdanjih odnosih.</p>
+        <strong>12 tednov</strong>
+        <span>Spoznaj MyFriends <span aria-hidden="true">→</span></span>
+      </a><a class="training-card" href="/ITGM">
+        <h3>Povabilo v Božje gibanje (ITGM)</h3>
+        <p>Nauči se delati učence, ustanavljati nove skupnosti vere in skupaj z drugimi doseči ljudi v svojem kraju ali mestu.</p>
+        <strong>9 tednov</strong>
+        <span>Spoznaj ITGM <span aria-hidden="true">→</span></span>
+      </a></div>
 </section>
 <section class="contact" id="kontakt" aria-labelledby="contact-title" tabindex="-1">
   <div class="wrap">
