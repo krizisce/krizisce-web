@@ -23,10 +23,7 @@
   padding:8px clamp(8px,1.4vw,14px);border:1px solid var(--rule);border-radius:8px;
   background:var(--ivory);color:var(--navy);font:650 16px/1.3 var(--sans);text-decoration:none
 }
-.scripture-category-nav a span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--navy);color:var(--ivory)}
-.scripture-category-nav a svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;transform:rotate(90deg)}
-.scripture-category-nav a:hover,.scripture-category-nav a:focus-visible{background:var(--navy);color:var(--ivory)}
-.scripture-category-nav a:hover span,.scripture-category-nav a:focus-visible span{background:var(--ivory);color:var(--navy)}
+.scripture-category-nav a:hover,.scripture-category-nav a:focus-visible{background:var(--tint)}
 @media(max-width:720px){.scripture-category-nav ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:360px){.scripture-category-nav ul{grid-template-columns:1fr}}
 .scripture-category.handbook-band{padding-block:clamp(24px,4vw,48px)}

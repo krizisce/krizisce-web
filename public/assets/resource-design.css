@@ -235,6 +235,12 @@ details[open]>summary:hover .pm {background:var(--blue)}
 .mapsec[data-resource-municipality-map] {background:var(--panel);color:var(--cream)}
 .mapsec .legend b {color:var(--cream)}
 .hymnal-song h2 {font-size:var(--small)}
+.scripture-directory :is(h2,label),.scripture-set summary h3,.hymnal-browse {font-size:var(--card-title)}
+.scripture-category-nav summary {min-height:44px}
+.scripture-category .handbook-copy {max-width:48rem}
+.scripture-set-description {font:var(--reading)}
+.scripture-search input::placeholder,.hymnal-search input::placeholder {color:var(--ink-soft);opacity:1}
+.scripture-set-passages .group h4 .kz-s,.single-set h3 .kz-s {align-self:start;margin-top:.5lh;translate:0 -50%}
 .hymnal-number {color:var(--grow)}
 .next {background:var(--panel);padding:var(--pad)}
 .next,.next p {font:var(--scripture);color:var(--cream)}

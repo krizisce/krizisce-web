@@ -38,7 +38,6 @@ UI = {
 }
 ICON_DL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>'
 ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>'
-ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>'
 KZ = '<i class="kz-s kz-s-ochre" aria-hidden="true"></i>'
 MYFRIENDS_TRAINING = {
     "sl": {
@@ -973,7 +972,7 @@ def scripture_directory(categories, label, lang):
          "Matching sets ({count})", "No Scripture sets match your search.")
     )
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
-                    f'<span aria-hidden="true">{ICON_ARROW}</span></a></li>' for category in categories)
+                    '</a></li>' for category in categories)
     hint = ("Select a Scripture reference to use it in a Discovery Bible Study." if lang == "en" else
             "Izberite svetopisemski odlomek, da ga uporabite pri Odkrivanju Svetega pisma.")
     return ('<div class="wrap"><div class="scripture-directory">'
