@@ -57,6 +57,11 @@ def rich(t):  # **bold** and links to resource paths or local anchors; everythin
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
     return re.sub(r"\[([^\[\]\n]+)\]\((/viri/(?:en/)?pdf/[a-z0-9-]+\.pdf|/viri/[a-z0-9/-]+(?:\?mode=(?:guide|facilitate))?(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)",
                   lambda m: f'<a href="{guide_link(m[2])}">{m[1]}</a>', bold)
+def versioned_asset(path):
+    code = (ROOT / "public" / path.lstrip("/")).read_bytes()
+    return f"{path}?v={sha256(code).hexdigest()[:12]}"
+
+
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -129,6 +134,25 @@ def verse_figure(verse, key="verse"):
     return (f'<figure class="verse"><blockquote><p data-key="{key}">{esc(verse["text"])}</p></blockquote>'
             f'<figcaption>{esc(verse["ref"])}</figcaption></figure>')
 
+def contextual_action(label, href, *, partnership=False):
+    attr = ' data-partnership' if partnership else ''
+    return (f'<div class="context-action"><a class="step-action" href="{esc(href)}"{attr}>'
+            f'<span>{esc(label)}</span><span aria-hidden="true">→</span></a></div>')
+
+
+def library_action(movement, lang):
+    labels = {
+        "abide": ("Explore Abide tools", "Orodja za prebivanje"),
+        "sow": ("Explore Sow tools", "Orodja za sejanje"),
+        "root": ("Explore Root tools", "Orodja za ukoreninjenje"),
+        "grow": ("Explore Grow tools", "Orodja za rast"),
+        "harvest": ("Explore Harvest tools", "Orodja za žetev"),
+        "leaders": ("Explore network tools", "Oglejte si orodja za mrežo"),
+    }
+    target = "leaders" if movement in ("serve", "steward", "collaborate") else movement
+    return contextual_action(labels[target][0 if lang == "en" else 1], UI[lang]["index"] + "#" + target)
+
+
 def text_content(b, k):
     paragraphs = []
     for i, entry in enumerate(b["paragraphs"], 1):
@@ -147,6 +171,8 @@ def text_content(b, k):
         paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
     if verse := b.get("verse"):
         paragraphs.append(verse_figure(verse))
+    if label := b.get("partnership"):
+        paragraphs.append(contextual_action(label, "#tool-contact", partnership=True))
     return (head(b, k) if b.get("heading_html") else "") + "".join(paragraphs)
 
 def b_text(b, k):
@@ -642,7 +668,7 @@ def pathway_overview_art(b):
                   lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', diagram(labels))
 
 
-def pathway_role_details(group, key, preview):
+def pathway_role_details(group, key, preview, action):
     detail = group["detail"]
     content = [lead_paragraphs(detail["intro"], f"{key}-detail")]
     for i, block in enumerate(detail["sections"], 1):
@@ -655,7 +681,7 @@ def pathway_role_details(group, key, preview):
         if quote := block.get("quote"):
             content.append(f'<blockquote>{lead_paragraphs(quote, f"{block_key}-quote")}</blockquote>')
     return (f'<details class="pathway-role"><summary><h3 data-key="{key}-h">{esc(group["title"])}</h3>'
-            f'{DISCLOSURE_ICON}</summary><div class="pathway-role-content">{"".join(content)}</div></details>'
+            f'{DISCLOSURE_ICON}</summary><div class="pathway-role-content">{"".join(content)}{action}</div></details>'
             f'<div class="pathway-role-preview">{preview}</div>')
 
 
@@ -677,11 +703,12 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
         key = f"{k}-group-{i}"
         paragraph_lang = f' lang="{esc(group["paragraph_lang"])}"' if group.get("paragraph_lang") else ""
         paragraphs = "".join(f'<p{paragraph_lang} data-key="{key}-{j}">{rich(p)}</p>' for j, p in enumerate(group["paragraphs"], 1))
+        action = library_action(group["id"], b["lang"]) if roles_heading or movements else ""
         if roles_heading:
-            group_content = pathway_role_details(group, key, paragraphs)
+            group_content = pathway_role_details(group, key, paragraphs, action)
         else:
             links = f'<div class="overview-tools">{overview_links(group["tools"])}</div>' if group.get("tools") else ""
-            group_content = head(dict(heading_html=esc(group["title"])), key) + paragraphs + links
+            group_content = head(dict(heading_html=esc(group["title"])), key) + paragraphs + links + action
         content += (f'<section class="intro overview-section" id="{esc(group["id"])}"><div class="wrap">'
                     f'{group_content}</div></section>')
     if roles_heading:
@@ -922,12 +949,18 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
         content.append('<script src="/viri/bible-reference.js" defer></script>')
         content.append('<script src="/viri/scripture-sets.js" defer></script>')
         return "\n".join(content)
+    expandable = practices or b.get("expandable")
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
-        tabindex = '' if practices else ' tabindex="-1"'
+        if intro := group.get("shared_intro"):
+            shared = "".join(handbook_content(intro["content"], f"{key}-shared"))
+            content.append(f'<section class="handbook-section handbook-band" id="{intro["id"]}-section">'
+                           f'<div class="wrap"><div class="handbook-copy"><h2 id="{intro["id"]}" tabindex="-1">'
+                           f'{esc(intro["title"])}</h2>{shared}</div></div></section>')
+        tabindex = '' if expandable else ' tabindex="-1"'
         heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{esc(group["title"])}</h2>'
-        parts = [] if practices else [heading]
+        parts = [] if expandable else [heading]
         if verse := group.get("verse"):
             parts.append(verse_figure(verse, f"{key}-verse"))
         entries = group.get("content", [])
@@ -937,6 +970,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
             parts.extend(handbook_scripture_content(group, key, lang))
         else:
             parts.extend(handbook_content(entries, key))
+        if label := group.get("partnership"):
+            parts.append(contextual_action(label, "#tool-contact", partnership=True))
         if b.get("banded"):
             classes += " handbook-band"
             if group_index % 2 == int(b.get("paper_first", False)):
@@ -948,10 +983,13 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
             label = "Preizkusite v praksi" if lang == "sl" else "Put it into practice"
             parts.append(f'<div class="practice-application"><h3>{label}</h3>'
                          f'<p data-key="{key}-application">{rich(group["application"])}</p></div>')
+        elif expandable:
+            preview = rich(entries[0].split(". ", 1)[0].rstrip(".") + ".")
+        if expandable:
             summary = (f'<summary>{heading}{DISCLOSURE_ICON}'
                        f'<span class="practice-preview">{preview}</span></summary>')
         inner = '<div class="handbook-copy">' + "\n".join(parts) + f'</div>{cards}'
-        if practices:
+        if expandable:
             inner = f'<details class="pathway-role practice">{summary}{inner}</details>'
         content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        f'<div class="wrap">{inner}</div></section>')
@@ -1020,7 +1058,7 @@ def b_hymnal(b, k, tool, lang):
     if text := b.get("nav_intro"):
         intro.append(f'<div class="wrap"><p class="hymnal-intro" data-key="{k}-nav-intro">{rich(text)}</p></div>')
     return "\n".join([*intro, '<div class="hymnal-library">', index, '<div id="hymnal-songs">', *sections,
-                      '</div></div>', '<script src="/viri/hymnal.js" defer></script>'])
+                      '</div></div>', f'<script src="{versioned_asset("/viri/hymnal.js")}" defer></script>'])
 
 
 BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, reflection_form=b_reflection_form, handbook=b_handbook)
@@ -1105,13 +1143,22 @@ def build(tool, lang):
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
                                    ("illustration", "illustration.css"), ("notes", "notes.css"), ("topics", "topics.css"),
                                    ("municipalities", "municipalities-map.css"),
-                                   ("myfriends_overview", "myfriends-overview.css")):
+                                   ("myfriends_overview", "myfriends-overview.css"),
+                                   ("myfriends_overview", "practice-disclosure.css")):
         if block_type in block_types:
             css += (ROOT / "scripts" / stylesheet).read_text(encoding="utf-8")
     if block_types & {"pathway_overview", "challenges", "reflection_form", "handbook"}:
         css += (ROOT / "scripts/viri-overviews.css").read_text(encoding="utf-8")
     pathway_hero = tool.get("pathway_hero")
-    if pathway_hero or "myfriends_overview" in block_types:
+    expandable = any(b.get("expandable") for b in c["blocks"])
+    if expandable:
+        css += (ROOT / "scripts/practice-disclosure.css").read_text(encoding="utf-8")
+        css += ".practice h3[id],#safeguarding{scroll-margin-block-start:16px}.practice summary h2{overflow-wrap:anywhere}\n"
+    partnership = any(b.get("partnership") or any(g.get("partnership") for g in b.get("sections", []))
+                      for b in c["blocks"])
+    if pathway_hero or partnership:
+        css += ".context-action{display:flex;justify-content:flex-end}\n"
+    if pathway_hero or expandable or "myfriends_overview" in block_types:
         css += (ROOT / "scripts/disclosure.css").read_text(encoding="utf-8")
     if pathway_hero:
         from build_viri import ART_CSS
@@ -1203,8 +1250,11 @@ def build(tool, lang):
         )])
     else:
         body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
-    if practices:
-        body += '<script src="/viri/myfriends-practices.js" defer></script>'
+    if practices or expandable or any(b.get("roles_heading") for b in c["blocks"]):
+        script = "/viri/myfriends-practices.js"
+        if not practices:
+            script = versioned_asset(script)
+        body += f'<script src="{script}" defer></script>'
     page_class = ' class="dbs-resource"' if has_meeting_modes else ""
     hero_lead = ""
     if lead := c.get("hero_lead"):
@@ -1243,21 +1293,20 @@ def build(tool, lang):
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 """.lstrip() if has_divider else ""
-    map_assets = """
-<link rel="stylesheet" href="/assets/municipality-map.css">
+    map_assets = f"""
+<link rel="stylesheet" href="{versioned_asset('/assets/municipality-map.css')}">
 <script src="/assets/groups.js" defer></script>
 <script src="/assets/slovenia.js" defer></script>
-<script src="/assets/municipality-map.js" defer></script>
+<script src="{versioned_asset('/assets/municipality-map.js')}" defer></script>
 """.lstrip() if has_group_map else ""
     css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
+    contact_script = versioned_asset("/viri/contact.js") if partnership else "/viri/contact.js"
     share_script = "/assets/tool-share.js"
     if tool["id"] == "svetopisemski-sklopi":
-        share_code = (ROOT / "public" / share_script.lstrip("/")).read_bytes()
-        share_script += f"?v={sha256(share_code).hexdigest()[:12]}"
+        share_script = versioned_asset(share_script)
     card_stylesheet = "/assets/resource-cards.css"
     if finder:
-        card_styles = (ROOT / "public" / card_stylesheet.lstrip("/")).read_bytes()
-        card_stylesheet += f"?v={sha256(card_styles).hexdigest()[:12]}"
+        card_stylesheet = versioned_asset(card_stylesheet)
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1282,7 +1331,7 @@ def build(tool, lang):
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="{share_script}" defer></script>
-<script src="/viri/contact.js" defer></script>
+<script src="{contact_script}" defer></script>
 {brand_script}{divider_scripts}{map_assets}<style>
 {css}
 </style>

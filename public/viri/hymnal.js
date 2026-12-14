@@ -32,8 +32,14 @@
     const searching = terms.length > 0;
     let count = 0;
     for (const { song, versions } of songs) {
-      song.hidden = !versions.some(({ number, title }) => terms.every(term =>
-        /^\d+$/.test(term) ? number === term || title.split(' ').includes(term) : title.includes(term)));
+      const scores = versions.map(({number, title}) => {
+        if (!terms.every(term => /^\d+$/.test(term)
+          ? number === term || title.split(' ').includes(term) : title.includes(term))) return 0;
+        if (number === terms.join(' ')) return 3;
+        return title === terms.join(' ') ? 2 : 1;
+      });
+      song.hidden = !scores.some(Boolean);
+      song.classList.toggle('english-first', searching && scores[1] > scores[0]);
       if (!song.hidden) count++;
     }
     if (searching && !library.classList.contains('is-searching')) setTitlesOpen(false);

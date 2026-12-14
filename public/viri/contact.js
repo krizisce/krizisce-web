@@ -5,7 +5,7 @@
   const lang = document.documentElement.lang;
   const formUrl = lang === 'en' ? site.formUrlEn || site.formUrl : site.formUrl;
   const container = document.getElementById('contact-form');
-  const coaching = document.querySelector('[data-coaching]');
+  const invitation = document.querySelector('[data-coaching], [data-partnership]');
   const email = document.getElementById('contact-email');
 
   if (site.email) {
@@ -20,7 +20,10 @@
       url.searchParams.set(option, '1');
     }
     // Set the default at first mount. Reopening the iframe must preserve edits.
-    if (coaching) url.searchParams.set('interes', 'Coaching');
+    if (invitation) {
+      const organization = lang === 'en' ? 'I represent an organization' : 'Predstavljam organizacijo';
+      url.searchParams.set('interes', invitation.hasAttribute('data-partnership') ? organization : 'Coaching');
+    }
     url.searchParams.set('jezik', lang);
     url.searchParams.set('source_page', window.location.pathname);
 
@@ -49,7 +52,7 @@
       toggle.setAttribute('aria-expanded', String(opening));
       if (opening) mountForm();
     });
-    coaching?.addEventListener('click', event => {
+    invitation?.addEventListener('click', event => {
       event.preventDefault();
       if (panel.hidden) toggle.click();
       panel.scrollIntoView({block:'start'});

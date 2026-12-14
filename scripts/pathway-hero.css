@@ -26,6 +26,7 @@
 }
 
 .pathway-roles{padding:0}
+.pathway-roles summary{scroll-margin-block-start:16px}
 .pathway-roles-heading{padding-block-start:clamp(24px,3vw,40px)}
 .pathway-roles h2{font-size:clamp(30px,3.8vw,48px);line-height:1.1}
 :is(.pathway-roles,.pathway-movements) .overview-section{padding-block:clamp(24px,3vw,40px)}

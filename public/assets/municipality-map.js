@@ -94,7 +94,11 @@
       card.hidden = false;
       contact.hidden = i < 0;
       if (i < 0) {
-        status.textContent = '';
+        root.dispatchEvent(new Event('kz-municipality-cleared'));
+        status.replaceChildren();
+        contact.textContent = '';
+        for (const attr of ['href', 'target', 'rel', 'data-obcina', 'data-form']) contact.removeAttribute(attr);
+        tip.classList.remove('on');
         [detailName.textContent, detailText.textContent] = strings.missing;
         return;
       }
@@ -141,12 +145,16 @@
       const outline = event.target.closest('.ob');
       if (outline) pick(Number(outline.dataset.i));
     });
-    const lowerNames = names.map(name => name.toLowerCase());
+    function normalize(value) {
+      return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+        .trim().replace(/[\s‐‑‒–—−-]+/g, ' ');
+    }
+    const normalizedNames = names.map(normalize);
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const query = input.value.trim().toLowerCase();
-      const exact = lowerNames.indexOf(query);
-      pick(query && exact < 0 ? lowerNames.findIndex(name => name.startsWith(query)) : exact);
+      const query = normalize(input.value);
+      const exact = normalizedNames.indexOf(query);
+      pick(query && exact < 0 ? normalizedNames.findIndex(name => name.startsWith(query)) : exact);
     });
     return {element, markers, names, state, existing, forming, show, refreshLanguage};
   };

@@ -1,12 +1,16 @@
 (() => {
   const language = document.querySelector('.lang a[hreflang]:not([aria-current])');
-  const practices = [...document.querySelectorAll('details.practice')];
+  const practices = [...document.querySelectorAll('details.pathway-role')];
   let closedForPrint;
   let selected;
 
+  function destination(practice) {
+    return practice?.querySelector('summary h2')?.id || practice?.closest('section[id]')?.id || '';
+  }
+
   function select(practice) {
     selected = practice;
-    if (language) language.hash = practice?.querySelector('h2').id || '';
+    if (language) language.hash = destination(practice);
   }
 
   for (const practice of practices) {
@@ -19,7 +23,8 @@
 
   async function reveal() {
     const hash = location.hash;
-    const practice = document.getElementById(hash.slice(1))?.closest('details.practice');
+    const target = document.getElementById(hash.slice(1));
+    const practice = target?.closest('details.pathway-role') || target?.querySelector('details.pathway-role');
     if (!practice) {
       select(null);
       return;
@@ -29,10 +34,11 @@
     await document.fonts.ready;
     requestAnimationFrame(() => {
       if (hash !== location.hash || !practice.open) return;
-      const summary = practice.querySelector('summary');
-      summary.focus({ preventScroll: true });
+      const heading = target.closest('.handbook-copy') ? target : practice.querySelector('summary');
+      if (language && heading === target) language.hash = hash;
+      heading.focus({ preventScroll: true });
       // Shared scroll-padding accounts for the sticky header.
-      summary.scrollIntoView({ behavior: 'instant', block: 'start' });
+      heading.scrollIntoView({ behavior: 'instant', block: 'start' });
     });
   }
 

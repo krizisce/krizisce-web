@@ -53,3 +53,7 @@
   .hymnal-song h2{break-after:avoid}
   .hymnal-stanza{break-inside:avoid}
 }
+
+@media screen and (max-width:759px){
+  .hymnal-song.english-first .hymnal-translation[lang="en"]{order:-1}
+}
