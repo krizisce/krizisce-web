@@ -34,6 +34,11 @@ Jordan's direction: keep the redesign. The items under "Decided" conflict with t
    - B. Tonal lift (recommended): navy → ivory, deep blue → sky `#8FB3D1`, slate → `#5C82A3`. All five pieces stay distinct and keep their dark-to-light order.
    - C. Ivory keyline: true colors with a thin ivory outline. No recoloring, but busier at small sizes.
    - D. Light chip: the normal logo on a small ivory pill. No change to the logo at all.
+   - Claude and Codex both ranked B first. Codex suggested lighter blues (upper left `#B1CCDD`, upper right `#719ABB`) and an all-ivory version (E).
+   - **Current recommendation: B″ ("blend")**: lower left ivory `#F8F3E8`, upper left sky `#8FB3D1` (already in the palette), upper right `#719ABB`, orange and gold unchanged, wordmark ivory.
+     Codex's lighter upper right fixes the weakest piece (contrast on navy goes from 3.9:1 to 5.2:1). Its paler upper left was not taken, because at small sizes it starts to merge with the ivory piece next to it.
+   - Keep E (all ivory) as a one-colour version for uses where colour isn't possible (one-colour print, stamps, embroidery), not as the main dark-mode logo.
+   - Once chosen, use the same reversed logo everywhere it sits on navy: the site, slides, print and merchandise.
 4. **DBS step bar takes too much of the phone screen.**
    The bar pinned to the bottom (the step dots 1-2-3 plus the "Next" button) is 113px tall: about 13% of a 390×844 phone and more on a small iPhone, so less of each question is visible.
    Idea: put the dots and the button on one row, or shrink the dots to a thin progress line; keep the button at least 44px tall.
