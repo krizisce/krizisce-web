@@ -24,7 +24,7 @@
     url.searchParams.set('source_page', window.location.pathname);
 
     // Both Tally forms use this hidden field as the interest checkboxes' default answer.
-    if (coaching) url.searchParams.set('resource_interest', 'Coaching');
+    if (coaching) url.searchParams.set('interes', 'Coaching');
 
     const frame = document.createElement('iframe');
     if (coaching) frame.dataset.coaching = 'true';
