@@ -674,16 +674,18 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
     return content
 
 
-def challenge_resource(resource, lang):
+def challenge_resource(resource, lang, descriptions):
     if isinstance(resource, dict):
         return {f"url_{lang}": resource["href"], f"title_{lang}": resource.get("label", resource["title"]),
                 f"card_{lang}": resource["desc"]}
     slug, _, anchor = resource.partition("#")
     tool = TOOLS_BY_SLUG[slug]
     if not anchor:
+        if resource in descriptions:
+            return {**tool, f"card_{lang}": descriptions[resource]}
         return tool
 
-    # Section cards share the same localized copy as their destination.
+    # Section cards default to the localized copy from their destination.
     blocks = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))[lang]["blocks"]
     if slug.endswith("-myfriends"):
         overview = next(b for b in blocks if b["type"] == "myfriends_overview")
@@ -699,7 +701,8 @@ def challenge_resource(resource, lang):
             description = next(n["prompt"] for stage in dbs["stages"] for n in stage["notes"] if n.get("id") == anchor)
     else:
         section = next(b for b in blocks if b.get("section_id") == anchor)
-        title, description = section["heading_html"], section["paragraphs"][0]
+        title = section["heading_html"]
+        description = descriptions.get(resource, section["paragraphs"][0])
     return {f"url_{lang}": tool[f"url_{lang}"] + "#" + anchor,
             f"title_{lang}": title, f"card_{lang}": description}
 
@@ -744,7 +747,8 @@ def b_challenges(b, k, lang):
                 item_id = esc(item.get("id", item_key))
                 if len(item["resources"]) > 2:
                     raise ValueError(f"Too many featured tools for {item_id}")
-                resources = [challenge_resource(resource, lang) for resource in item["resources"]]
+                resources = [challenge_resource(resource, lang, finder.get("card_descriptions", {}))
+                             for resource in item["resources"]]
                 coaching = (f'<a class="tlink challenge-coaching" data-coaching href="#tool-contact">'
                             f'{esc(finder["coaching"])} <span aria-hidden="true">→</span></a>'
                             if item.get("coaching") else "")
