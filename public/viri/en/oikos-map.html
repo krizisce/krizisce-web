@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -262,9 +263,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="general">
 
 <header class="top">
   <div class="wrap">
@@ -298,7 +302,7 @@ footer a{text-underline-offset:3px}
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/prayer-calendar"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Calendar</span><span class="tool-desc">Use a monthly calendar to pray consistently and intentionally for people in your oikos.</span></a></li><li><a class="tool-card" href="/viri/en/multiply-app"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Multiply App</span><span class="tool-desc">Pray for people around you and record where you notice God at work in everyday relationships.</span></a></li><li><a class="tool-card" href="/viri/en/vision"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vision</span><span class="tool-desc">Prayerfully describe what you long to see God do around you and identify a faithful next step.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/prayer-calendar" data-movement="abide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Calendar</span><span class="tool-desc">Use a monthly calendar to pray consistently and intentionally for people in your oikos.</span></a></li><li><a class="tool-card" href="/viri/en/multiply-app" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Multiply App</span><span class="tool-desc">Pray for people around you and record where you notice God at work in everyday relationships.</span></a></li><li><a class="tool-card" href="/viri/en/vision" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Vision</span><span class="tool-desc">Prayerfully describe what you long to see God do around you and identify a faithful next step.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>

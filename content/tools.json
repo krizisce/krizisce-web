@@ -46,6 +46,8 @@
   },
   {
    "slug_sl": "zemljevid-oikos",
+   "family": "general",
+   "pilot": true,
    "title_sl": "Zemljevid oikos",
    "file_sl": "Zemljevid oikos.pdf",
    "title_en": "Oikos Map",
@@ -115,6 +117,8 @@
   },
   {
    "slug_sl": "sejmo-myfriends",
+   "family": "overview",
+   "pilot": true,
    "title_sl": "Sejmo · MyFriends",
    "title_en": "Sow · MyFriends",
    "card_sl": "Povejte prijatelju, kako Jezus deluje v vašem življenju, in molite z njim za konkretno potrebo.",
@@ -237,6 +241,8 @@
   },
   {
    "slug_sl": "odkrivanje-svetega-pisma",
+   "family": "meeting",
+   "pilot": true,
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
    "title_en": "Discovery Bible Study",
@@ -328,6 +334,7 @@
   },
   {
    "slug_sl": "druzinska-miza",
+   "family": "meeting",
    "title_sl": "Družinska miza",
    "file_sl": "Družinska miza.pdf",
    "title_en": "Family Table",
@@ -433,6 +440,7 @@
   },
   {
    "slug_sl": "mentorski-coaching",
+   "family": "meeting",
    "title_sl": "Mentorski coaching",
    "file_sl": "Mentorski coaching.pdf",
    "title_en": "Mentor Coaching",
@@ -493,6 +501,7 @@
   },
   {
    "slug_sl": "mestna-cerkev",
+   "family": "meeting",
    "title_sl": "Mestna cerkev",
    "file_sl": "Mestna cerkev.pdf",
    "title_en": "City Church",
@@ -526,6 +535,8 @@
   },
   {
    "slug_sl": "myfriends",
+   "family": "training",
+   "pilot": true,
    "title_sl": "Usposabljanje MyFriends",
    "title_en": "MyFriends Training",
    "card_sl": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.",
@@ -561,6 +572,7 @@
   },
   {
    "slug_sl": "kolegialni-coaching",
+   "family": "meeting",
    "title_sl": "Kolegialni coaching",
    "file_sl": "Kolegialni coaching.pdf",
    "title_en": "Peer Coaching",
@@ -623,6 +635,8 @@
   },
   {
    "slug_sl": "zaveza-partnerstva",
+   "family": "reference",
+   "pilot": true,
    "title_sl": "Zaveza partnerstva",
    "title_en": "Covenant of Partnership",
    "card_sl": "Skupna vizija, temelji in zaveze partnerjev, ki v Sloveniji sodelujejo pri delanju učencev.",
@@ -672,6 +686,8 @@
   },
   {
    "slug_sl": "izzivi",
+   "family": "library",
+   "pilot": true,
    "card_title_sl": "Naredimo naslednji korak",
    "card_title_en": "Take your next step",
    "title_sl": "Naredimo naslednji korak (Izzivi)",

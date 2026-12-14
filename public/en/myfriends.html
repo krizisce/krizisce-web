@@ -25,6 +25,7 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
+@layer base {
 :root{
   --sky:#8FB3D1;
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -62,16 +63,11 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:32px clamp(24px,4vw,64px);align-items:start}
 .hero h1{font-size:clamp(40px,5.1vw,76px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:16px 0 0;text-wrap:pretty}
 .hero .lead{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);font-size:18.5px;max-width:66ch;color:var(--ink-soft)}
-.hero .facts{margin-top:14px;font-weight:600;line-height:1.45}
 .hero .intro-session{margin-top:20px;color:var(--ink-soft);font-size:16px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .hero .btn{line-height:1.2}
-.hero-callout{align-self:center;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(18px,2.2vw,28px)}
-.hero-callout h2{font:italic 400 clamp(24px,2.4vw,32px)/1.2 var(--serif);letter-spacing:normal;text-wrap:pretty}
-.hero-callout p{margin-top:18px;font-size:16px;line-height:1.5}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 @media (max-width:640px){
-  main{--gut:max(24px,env(safe-area-inset-left,0px));--gutr:max(24px,env(safe-area-inset-right,0px))}
   .hero .lead{font-size:17px}
 }
 
@@ -217,7 +213,6 @@ section{padding-block:clamp(44px,5.6vw,80px)}
 
 /* Contact */
 .cta{background:var(--navy);color:var(--ivory);text-align:center}
-.cta .wrap{max-width:960px}
 .cta h2{font-size:clamp(32px,4.2vw,54px);line-height:1.06}
 .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:clamp(24px,3.4vw,40px);text-align:left}
 .pth{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:clamp(20px,3vw,30px);border-radius:var(--r);background:rgba(248,243,232,.1);scroll-margin-top:24px}
@@ -257,9 +252,11 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-</style>
+}</style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body class="training-page myfriends-training">
+<body data-family="training" class="training-page myfriends-training">
 
 <header class="top">
   <div class="wrap">
@@ -279,7 +276,15 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <span class="label"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MyFriends training</span>
         <h1>Help your friends <em>discover Jesus.</em></h1>
         <p class="lead">MyFriends is hands-on training for everyday followers of Jesus. Learn to make life with Jesus visible to the people God has already placed around you, so they can discover Him for themselves.</p>
-        <p class="facts">12 weeks · 2 hours a week · In person or online</p>
+      </div>
+      <aside class="facts" aria-labelledby="course-details">
+        <h2 class="label" id="course-details"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Details</h2>
+        <p><strong>12 weeks · 2 hours a week · In person or online</strong></p>
+        <p>Some weeks, you'll meet with the whole training group. Other weeks, you'll meet in a smaller Lifestyle Group of three to five people to read Scripture, pray, and encourage one another. Both are part of the two-hour weekly commitment.</p>
+        <p>Between meetings, you'll put what you're learning into practice in your everyday relationships.</p>
+        <p><strong>Workbook: €20</strong></p>
+      </aside>
+      <div class="course-actions">
         <p class="intro-session" id="intro-session-description">In one hour, your church or group can try the MyFriends approach and ask questions.</p>
         <div class="ctas">
           <a class="btn warm" href="#gostimo" aria-describedby="intro-session-description">Request an Intro Session</a>
@@ -349,7 +354,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>Think of one person God has already placed in your life. It could be a friend, a neighbor, or someone you work with. Pray for them by name and ask God to show you one simple way to care for them this week.</p>
                 <p class="example">For example, if a coworker has had a hard week, you could send a quick text to check in or offer to pray with them.</p>
-                <a class="pathway-link" href="/viri/en/abide-myfriends#care">Explore this practice →</a>
+                <a class="pathway-link" href="/viri/en/abide-myfriends#care">Explore this practice</a>
               </div>
             </details>
           </li>
@@ -359,7 +364,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>Think of a time Jesus helped you with something ordinary, like a hard decision or a worry that kept coming back. When a friend brings up something similar, listen first. If it fits the conversation, briefly share what happened in your own words.</p>
                 <p class="example">For example, if a friend says they’re anxious about a conversation they need to have, you could say, “I felt that way before a hard conversation recently. I asked Jesus to help me listen, and I found I could hear the other person out without jumping in to defend myself.”</p>
-                <a class="pathway-link" href="/viri/en/sow-myfriends#share">Explore this practice →</a>
+                <a class="pathway-link" href="/viri/en/sow-myfriends#share">Explore this practice</a>
               </div>
             </details>
           </li>
@@ -369,7 +374,7 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
               <div class="practice-details">
                 <p>When a friend tells you about something they’re worried about, ask if they’d be open to praying together right then. If they say yes, keep it short and pray in your own words about what they just shared.</p>
                 <p class="example">For example, if a neighbor tells you her dad is going into surgery, you could ask, “Would it be okay if I prayed with you for your dad right now?” Then you might pray, “Jesus, please be with her dad during the operation, help the doctors care for him, and give their family peace while they wait.”</p>
-                <a class="pathway-link" href="/viri/en/sow-myfriends#experience">Explore this practice →</a>
+                <a class="pathway-link" href="/viri/en/sow-myfriends#experience">Explore this practice</a>
               </div>
             </details>
           </li>

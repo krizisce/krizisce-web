@@ -1,4 +1,5 @@
 """Read the resource catalogue and render cards for the index and tool pages."""
+from urllib.parse import urlsplit
 import html
 import json
 from pathlib import Path
@@ -26,16 +27,22 @@ DISCLOSURE_ICON = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"
 esc = html.escape
 
 
-MEETING_URLS = {TOOLS_BY_SLUG[slug][f"url_{lang}"]
-                for slug in ("odkrivanje-svetega-pisma", "druzinska-miza", "mentorski-coaching",
-                             "kolegialni-coaching", "mestna-cerkev") for lang in ("en", "sl")}
+BY_PATH = {tool[f"url_{lang}"]: tool for tool in TOOLS for lang in ("en", "sl")
+           if tool.get(f"url_{lang}")}
 
 
 def guide_link(url):
-    return url + "?mode=guide" if url in MEETING_URLS else url
+    if not url:
+        return url
+    parts = urlsplit(url)
+    if (parts.netloc or BY_PATH.get(parts.path, {}).get("family") != "meeting"
+            or any(pair.partition("=")[0] == "mode" for pair in parts.query.split("&"))):
+        return url
+    query = parts.query + "&" if parts.query else ""
+    return parts._replace(query=query + "mode=guide").geturl()
 
 
-def tool_card(tool, lang, *, soon="", featured="", guide=False):
+def tool_card(tool, lang, *, soon="", featured="", guide=False, pilot=False):
     title = tool.get(f"card_title_{lang}") or tool.get(f"title_{lang}") or tool["title_sl"]
     url = tool.get(f"url_{lang}")
     if guide:
@@ -51,11 +58,15 @@ def tool_card(tool, lang, *, soon="", featured="", guide=False):
         label += f'<span class="tool-start">{esc(featured)}</span>'
     keywords = tool.get(f"keywords_{lang}")
     attrs = f' data-keywords="{esc(keywords)}"' if keywords else ""
+    if pilot and url:
+        movement = BY_PATH.get(urlsplit(url).path, {}).get("movement")
+        if movement:
+            attrs += f' data-movement="{esc(movement)}"'
     if url:
         return f'<li><a class="tool-card" href="{esc(url)}"{attrs}>{label}</a></li>'
     return f'<li><div class="tool-card soon"{attrs}>{label}</div></li>'
 
 
-def tool_cards(tools, lang, *, soon="", leading_card="", guide=False):
-    cards = "".join(tool_card(tool, lang, soon=soon, guide=guide) for tool in tools)
+def tool_cards(tools, lang, *, soon="", leading_card="", guide=False, pilot=False):
+    cards = "".join(tool_card(tool, lang, soon=soon, guide=guide, pilot=pilot) for tool in tools)
     return f'<ul class="tool-cards" role="list">{leading_card}{cards}</ul>'

@@ -840,10 +840,12 @@ def b_challenges(b, k, lang, tool, page_url):
                     f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
                     f'<span class="tool-desc" data-key="{item_key}-action">{rich(item["action"])}</span>'
                     '</div></li>')
+                resources_html = tool_cards(resources, lang, leading_card=next_step, guide=True,
+                                            pilot=TOOLS_BY_SLUG[tool["id"]].get("pilot"))
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}{share}'
                     f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
-                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step, guide=True)}</div>{coaching}'
+                    f'<div class="challenge-resources">{resources_html}</div>{coaching}'
                     '</div></details>')
             else:
                 resources = "".join(
@@ -875,7 +877,7 @@ def b_reflection_form(b, k):
     return section(b, f'<div class="reflection-prompts">{items}</div>')
 
 
-def handbook_resources(resources, lang):
+def handbook_resources(resources, lang, pilot):
     tools = []
     for resource in resources:
         if isinstance(resource, str):
@@ -883,7 +885,7 @@ def handbook_resources(resources, lang):
         else:
             tools.append({f"card_title_{lang}": resource["title"], f"url_{lang}": resource["href"],
                           f"card_{lang}": resource["description"]})
-    return f'<div class="handbook-resources">{tool_cards(tools, lang, guide=True)}</div>'
+    return f'<div class="handbook-resources">{tool_cards(tools, lang, guide=True, pilot=pilot)}</div>'
 
 
 def handbook_content(entries, key):
@@ -983,7 +985,7 @@ def scripture_directory(categories, label, lang):
             f'data-empty="{esc(no_results)}"></p></div></div><p class="scripture-hint">{hint}</p></div>')
 
 
-def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
+def b_handbook(b, k, lang, practices=None, alternate_blocks=(), pilot=False):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -1039,7 +1041,7 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=()):
             if group_index % 2 == int(b.get("paper_first", False)):
                 classes += " paper"
         resources = group.get("resources", [])
-        cards = handbook_resources(resources, lang) if resources else ""
+        cards = handbook_resources(resources, lang, pilot) if resources else ""
         if practices:
             preview = rich(practices[group["id"]])
             label = "Preizkusite v praksi" if lang == "sl" else "Put it into practice"
@@ -1152,7 +1154,7 @@ def related_section(tool_id, lang, divider=False):
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
 {section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
-      {tool_cards(tools, lang, guide=True)}
+      {tool_cards(tools, lang, guide=True, pilot=TOOLS_BY_SLUG[tool_id].get("pilot"))}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
@@ -1246,7 +1248,9 @@ def build(tool, lang):
     if any(stage.get("lead") or stage.get("closing")
            for block in c["blocks"] for stage in block.get("stages", [])):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
-    has_meeting_modes = tool["id"] == "odkrivanje-svetega-pisma" or bool(c.get("facilitation_label"))
+    entry = TOOLS_BY_SLUG[tool["id"]]
+    family = entry.get("family", "general")
+    has_meeting_modes = family == "meeting"
     bookmark_button = ""
     if "bookmark_pdf" in tool:
         bookmark_url = pdf_url({"pdf": tool["bookmark_pdf"]}, lang)
@@ -1258,7 +1262,7 @@ def build(tool, lang):
     renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
-                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ())),
+                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), pilot=entry.get("pilot")),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
@@ -1369,6 +1373,12 @@ def build(tool, lang):
     card_stylesheet = "/assets/resource-cards.css"
     if finder:
         card_stylesheet = versioned_asset(card_stylesheet)
+    design = ""
+    if entry.get("pilot"):
+        page_class += f' data-family="{family}"'
+        css = "@layer base {\n" + css + "\n}"
+        design = ('<script src="/assets/resource-theme.js"></script>\n'
+                  '<link rel="stylesheet" href="/assets/resource-design.css">\n')
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1397,7 +1407,7 @@ def build(tool, lang):
 {brand_script}{divider_scripts}{map_assets}<style>
 {css}
 </style>
-</head>
+{design}</head>
 <body{page_class}>
 
 <header class="top">

@@ -1,0 +1,154 @@
+/* Only opted-in documents load this sheet. Base contains existing layout and
+   interaction geometry. Shared roles below own typography, spacing and surfaces. */
+html:root {
+  --body-size:16px;
+  --reading:400 var(--body-size)/1.55 var(--sans);
+  --large:clamp(30px,22.11px + 2.025vw,48px);
+  --medium:clamp(26px,19.86px + 1.5743vw,40px);
+  --small:clamp(22px,19.36px + .675vw,28px);
+  --scripture:400 18px/1.5 var(--serif);
+  --question:500 18px/1.46 var(--sans);
+  --statement:400 20px/1.35 var(--serif);
+  --compact:14px;
+  --gutter:clamp(16px,8.98px + 1.798vw,32px);
+  --gut:max(var(--gutter),env(safe-area-inset-left,0px));
+  --gutr:max(var(--gutter),env(safe-area-inset-right,0px));
+  --pad:clamp(16px,12.5px + .9vw,24px);
+  --block:clamp(20px,15px + 1.35vw,32px);
+  --section:clamp(40px,26px + 3.6vw,72px);
+  --night:#0F243F;
+  --cream:#F8F3E8;
+  --page:var(--cream);
+  --alternate:#F1E7D3;
+  --raised:#FFFBF4;
+  --panel:var(--night);
+  --text:var(--night);
+  --training:#C8793A;
+  --abide:var(--night);
+  --sow:#1F4064;
+  --root:#335C7D;
+  --grow:#C36F2D;
+  --harvest:#DEA33A;
+  /* Bridge existing layouts and interaction states to the same roles. */
+  --navy:var(--text);--ink:var(--text);--ivory:var(--page);--paper:var(--alternate);
+  --blue:var(--sow);--mid:var(--root);--ochre:var(--harvest);
+  --tint:color-mix(in srgb,var(--text) 9%,var(--raised));
+}
+@media screen {
+  html:root[data-theme=dark] {
+    color-scheme:dark;
+    --page:var(--night);--alternate:#173252;--raised:#1F4064;--panel:var(--raised);
+    --text:var(--cream);--ink-soft:#BDD3E4;--rule:rgba(248,243,232,.24);
+    --abide:var(--cream);--sow:#BDD3E4;--root:#8FB3D1;--grow:#E99F64;
+  }
+  [data-theme=dark] :is(.top,footer) img[src="/assets/logo.svg"] {content:url('/assets/resource-reversed.svg')}
+  [data-theme=dark] :is(.myfriends-art,.tool-illustration img,.pathway-artwork) {
+    background:var(--cream);border-radius:var(--r)
+  }
+  [data-theme=dark] .challenge-group .head {color:var(--night)}
+}
+body,.intro p,.head p,.step :is(p,ul),.list-closing,.arrow-list li,.myfriends-lead,
+.handbook-copy,.practice-preview,.hero .lead,.church .lead,.pth p,.hero .intro-session,
+.dbs-intro p,.dbs-notes-intro p,.dbs-note :is(p,li),.dbs-note-body,.dbs-context,
+.challenge-guidance p,.next-action .head p,.finder-intro p {font:var(--reading)}
+body {overflow-wrap:anywhere}
+.finder-intro {margin-bottom:var(--block)}
+.finder-panel h2,.dbs-intro h2,.tool-share h2 {font-size:var(--small)}
+.practice-options summary:hover {background:transparent}
+.practice-options summary:hover .practice-toggle {background:var(--tint)}
+.practice-options details[open] summary:hover .practice-toggle {background:var(--blue)}
+@media(max-width:370px) {
+  .training-page .top img {width:clamp(74px,26vw,96px);height:auto}
+  .training-actions .btn {padding-inline:8px}
+  .training-page .top .wrap {gap:4px}
+}
+.head,.intro p,.head p,.lead,.next-action,.handbook-copy,.verse,.practice-preview,
+.arrow-list,.list-closing,.dbs-intro p,.dbs-notes-intro p,.dbs-conversation ul,
+.vision-intro p,.challenge-guidance p,.finder-intro p {max-width:none}
+h2:where(:not(.label)) {font-size:var(--large);line-height:1.12}
+.next-action h2,.tool-related h2 {font-size:var(--medium)}
+h3,.practice h2,.dbs-card h2,.challenge-group h2,.itgm h2 {font-size:var(--small);line-height:1.2}
+.verse blockquote p {font:var(--scripture)}
+.verse,.facts,.testimonial-grid .quote,.cta,.btn.tool-pdf-download {background:var(--panel);color:var(--cream)}
+.verse,.next-action,.practice-application,.step,.facts {padding:var(--pad)}
+.step,.dbs-card,.group,.tool-card,.dbs-recap-body,.dbs-recap-info summary,.dbs-picker,
+:is(.dbs-recap,.dbs-picker) :is(input,textarea,select),.tool-share {background:var(--raised)}
+.next-action,.practice-application {background:var(--alternate);color:var(--text);border:0;border-radius:var(--r)}
+.paper .practice-application {background:var(--page)}
+.next-action .head {margin:0}
+.step {grid-template-columns:auto minmax(0,1fr);gap:0 12px}
+.step .n {color:var(--grow);grid-row:1;align-self:start;font-size:var(--small)}
+.step > :not(.n) {grid-column:2}
+.step h3 {align-self:center}
+@media(max-width:560px){.step > :not(.n,h3){grid-column:1/-1}}
+.step-action,.challenge-coaching {font-size:var(--compact);min-height:44px}
+.step-action [aria-hidden],.challenge-coaching [aria-hidden],.related-more svg,.training-invitation .btn svg,.finder-starter svg {display:none}
+.ctas {margin-top:var(--block)}
+body:not(.training-page) .ctas .btn {
+  min-height:36px;padding:8px 14px;font-size:var(--compact);position:relative
+}
+body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:-4px 0}
+.btn.tool-pdf-download:hover {background:color-mix(in srgb,var(--panel) 86%,var(--cream))}
+.btn.warm,.training-invitation .btn {background:var(--training);color:var(--night)}
+.btn.warm:hover,.training-invitation .btn:hover {background:color-mix(in srgb,var(--training) 85%,var(--cream))}
+:focus-visible {outline:3px solid var(--grow);outline-offset:3px}
+footer .wrap {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 8px}
+footer .wrap > :is(small,p) {grid-column:1/-1}
+footer img {max-width:100%;object-fit:contain}
+.theme-choice {font:500 var(--compact) var(--sans);min-height:44px;padding:0 10px;border-radius:24px;
+  background:var(--page);color:var(--text);border:1px solid var(--mid);cursor:pointer}
+.theme-choice:hover {background:var(--tint)}
+@media(max-width:360px) {
+  body:not(.training-page) .ctas .btn {padding-inline:10px}
+}
+/* Cards inherit the destination, never the surrounding answer's movement. */
+[data-movement=abide],#abide {--accent:var(--abide)}
+[data-movement=sow],#sow {--accent:var(--sow)}
+[data-movement=root],#root {--accent:var(--root)}
+[data-movement=grow],#grow {--accent:var(--grow)}
+[data-movement=harvest],#harvest {--accent:var(--harvest)}
+.tool-card {--card-accent:var(--orange)}
+.tool-card[data-movement],.myfriends-overview .tool-card,.challenge-next {--card-accent:var(--accent)}
+a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(--rule)}
+.challenge-next {background:var(--page);border-color:var(--accent)}
+.challenge-next .tool-desc {font-weight:600;color:var(--text)}
+.challenge>summary {font:var(--statement)}
+.challenge-group#grow,[data-topic=grow] {--movement-color:var(--grow)}
+.challenge-next .tool-desc {font-size:var(--body-size)}
+.dbs-notes-intro summary,.dbs-note summary {cursor:pointer}
+.challenge>summary:hover,.practice>summary:hover {background:transparent;color:inherit}
+summary:hover .pm {background:var(--tint)}
+details[open]>summary:hover .pm {background:var(--blue)}
+.dbs-prompts>li {font:var(--reading)}
+.dbs-prompts>li>p,.dbs-passage-prompt {font:var(--question)}
+.dbs-recap>summary {color:var(--night)}
+.dbs-prompts li+li {border-top:0}
+[data-family=reference] .handbook-section {padding-block:var(--section) 0}
+[data-family=reference] .handbook-section .wrap {border:0;padding-top:0}
+
+[data-family=reference] .handbook-section:has(+.tool-related) {padding-bottom:var(--section)}
+/* Course opening */
+.training-page .hero .facts .label {color:var(--ochre)}
+.facts p {padding-top:12px}
+.facts p+p {margin-top:12px;border-top:1px solid rgba(248,243,232,.2)}
+.facts strong {font:600 18px/1.4 var(--display)}
+.facts {border-radius:var(--r)}
+@media(min-width:861px){.facts {grid-column:2;grid-row:1/3}}
+.hero-callout {grid-column:1/-1;border-top:1px solid var(--rule);padding-top:var(--block)}
+.hero-callout h2 {font:400 var(--medium)/1.2 var(--serif);letter-spacing:normal;text-wrap:pretty}
+.hero-callout p {margin-top:16px}
+.hero .intro-session {margin-top:0}
+.pathway-movement.grow {--movement-color:var(--grow)}
+.pathway-movement:is(.grow,.harvest) h3 {color:var(--night)}
+.vision-story-number,.rlist .step-number {color:var(--grow)}
+.pathway-movement-copy,.practice-details p {font:var(--reading)}
+.kz-break {--rule-c:var(--rule)}
+.cta .btn.ghost {color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}
+.cta .btn.ghost:hover {background:var(--cream);color:var(--night)}
+@media(prefers-reduced-motion:reduce){.pm,.btn {transition:none}}
+@media print {
+  body,.paper {background:var(--page);color:var(--text)}
+  .theme-choice,.top,.ctas {display:none}
+  .verse,.verse figcaption,.facts,.training-page .hero .facts .label,.cta,.testimonial-grid .quote {background:none;color:var(--night)}
+  .step,.dbs-card,.tool-card {background:none}
+}

@@ -1,0 +1,58 @@
+import unittest
+from unittest.mock import patch
+
+from build_tool import build, RELATED_TOOLS, ROOT
+from resource_cards import BY_PATH, TOOLS_BY_SLUG, guide_link, tool_card
+from starters.resource import resource
+
+
+class ResourceDesign(unittest.TestCase):
+    def test_isolation(self):
+        for key, entry in TOOLS_BY_SLUG.items():
+            for lang in ("sl", "en"):
+                path = entry.get("url_" + lang)
+                if not path or not path.startswith("/"):
+                    continue
+                page = (ROOT / "public" / path.lstrip("/")).with_suffix(".html")
+                if page.is_file():
+                    source = page.read_text()
+                    self.assertEqual('resource-design.css' in source, bool(entry.get("pilot")), key)
+                    if entry.get("pilot"):
+                        self.assertIn(f'data-family="{entry["family"]}"', source)
+                        self.assertEqual(source.count('resource-theme.js'), 1)
+
+    def test_meeting_links(self):
+        for path, entry in BY_PATH.items():
+            if entry.get("family") == "meeting":
+                self.assertEqual(guide_link(path+"?x=1#notes"), path+"?x=1&mode=guide#notes")
+                self.assertEqual(guide_link(path+"?mode=facilitate"), path+"?mode=facilitate")
+
+    def test_starters(self):
+        for family in ("meeting", "general"):
+            key = "test-" + family
+            copy = {lang: dict(slug=key+"-en", title=lang, description=lang, category=lang,
+                               intro=lang, notes_title=lang, notes_intro=lang, process=lang,
+                               stages=[dict(title=lang, prompts=[lang]) for _ in range(3)],
+                               steps=[(str(i), lang) for i in range(4)], application=lang)
+                    for lang in ("sl", "en")}
+            copy["sl"]["pdf"] = "test.pdf"
+            tool, entry = resource(key, family, "abide", copy)
+            paths = {entry["url_"+lang]: entry for lang in copy}
+            with patch.dict(TOOLS_BY_SLUG, {key: entry}), patch.dict(BY_PATH, paths), \
+                 patch.dict(RELATED_TOOLS, {key: ["post", "cas-z-bogom", "izzivi"]}):
+                for lang in copy:
+                    html = build(tool, lang)
+                    self.assertEqual('class="btn tool-pdf-download"' in html, lang == "sl")
+                    self.assertEqual('onclick="window.print()"' in html, lang == "en")
+                    self.assertEqual(html.count('class="step"'), 4 if family == "general" else 0)
+                    self.assertEqual('class="dbs-modes"' in html, family == "meeting")
+                    self.assertEqual('mode=guide' in tool_card(entry, lang, guide=True), family == "meeting")
+                    self.assertNotIn('mode=guide', tool_card(entry, lang))
+
+    def test_training(self):
+        for directory in ("", "en"):
+            source = (ROOT / "public" / directory / "myfriends.html").read_text()
+            self.assertEqual(source.count('class="hero-callout"'), 1)
+            self.assertLess(source.index('class="course-actions"'), source.index('class="hero-callout"'))
+            self.assertIn('href="#gostimo"', source)
+            self.assertIn('href="#udelezba"', source)

@@ -26,6 +26,7 @@
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js?v=77767407a1a8" defer></script>
 <style>
+@layer base {
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
   --serif:"Newsreader","Iowan Old Style",Georgia,serif;
@@ -317,9 +318,12 @@ footer a{text-underline-offset:3px}
   footer small{max-width:none}
 }
 
+}
 </style>
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-design.css">
 </head>
-<body>
+<body data-family="reference">
 
 <header class="top">
   <div class="wrap">
@@ -395,7 +399,7 @@ footer a{text-underline-offset:3px}
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
       <h2 id="related-heading">Next steps</h2>
-      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/who-we-are"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who We Are</span><span class="tool-desc">Get to know Križišče’s vision for Slovenia and what brings us together as a network of Jesus’ followers.</span></a></li><li><a class="tool-card" href="/viri/en/city-church?mode=guide"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>City Church</span><span class="tool-desc">Bring Spiritual Families and microchurches together for worship, stories, prayer, encouragement, and shared mission.</span></a></li><li><a class="tool-card" href="/viri/en/healthy-teams"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Healthy Teams</span><span class="tool-desc">Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.</span></a></li></ul>
+      <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/who-we-are"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Who We Are</span><span class="tool-desc">Get to know Križišče’s vision for Slovenia and what brings us together as a network of Jesus’ followers.</span></a></li><li><a class="tool-card" href="/viri/en/city-church?mode=guide" data-movement="harvest"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>City Church</span><span class="tool-desc">Bring Spiritual Families and microchurches together for worship, stories, prayer, encouragement, and shared mission.</span></a></li><li><a class="tool-card" href="/viri/en/healthy-teams"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Healthy Teams</span><span class="tool-desc">Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.</span></a></li></ul>
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
