@@ -14,6 +14,7 @@ html:root {
   --gut:max(var(--gutter),env(safe-area-inset-left,0px));
   --gutr:max(var(--gutter),env(safe-area-inset-right,0px));
   --pad:clamp(16px,12.5px + .9vw,24px);
+  --intro-gap:calc(clamp(16px,2vw,28px) + clamp(0px,2vw - 10px,10px));
   --block:clamp(20px,15px + 1.35vw,32px);
   --section:clamp(40px,26px + 3.6vw,72px);
   --night:#0F243F;
@@ -77,12 +78,21 @@ h3,.practice h2,.dbs-card h2,.challenge-group h2,.itgm h2 {font-size:var(--small
 .paper .practice-application {background:var(--page)}
 .next-action .head {margin:0}
 .step {grid-template-columns:auto minmax(0,1fr);gap:0 12px}
-.step .n {color:var(--grow);grid-row:1;align-self:start;font-size:var(--small)}
+.step .n,.vision-story-number,.rlist .step-number {
+  color:var(--grow);grid-row:1;align-self:first baseline
+}
+.step .n {font-size:calc(var(--small) * 1.2)}
 .step > :not(.n) {grid-column:2}
-.step h3 {align-self:center}
+.step h3,.vision-story li>div,.rlist h3 {align-self:first baseline}
+.rlist p {grid-column:2}
 @media(max-width:560px){.step > :not(.n,h3){grid-column:1/-1}}
 .step-action,.challenge-coaching {font-size:var(--compact);min-height:44px}
 .step-action [aria-hidden],.challenge-coaching [aria-hidden],.related-more svg,.training-invitation .btn svg,.finder-starter svg {display:none}
+@media screen {
+  .hero:has(+section.intro:not(.dbs-intro)) {padding-block-end:var(--intro-gap)}
+  .hero + section.intro:not(.dbs-intro) {padding-block-start:0}
+  .myfriends-lead {margin-top:var(--intro-gap)}
+}
 .ctas {margin-top:var(--block)}
 body:not(.training-page) .ctas .btn {
   min-height:36px;padding:8px 14px;font-size:var(--compact);position:relative
@@ -95,7 +105,9 @@ body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:
 footer .wrap {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 8px}
 footer .wrap > :is(small,p) {grid-column:1/-1}
 footer img {max-width:100%;object-fit:contain}
-.theme-choice {font:500 var(--compact) var(--sans);min-height:44px;padding:0 10px;border-radius:24px;
+.theme-choice {
+  -webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;min-width:6.5em;
+  font:500 var(--compact) var(--sans);min-height:44px;padding:0 10px;border-radius:24px;
   background:var(--page);color:var(--text);border:1px solid var(--mid);cursor:pointer}
 .theme-choice:hover {background:var(--tint)}
 @media(max-width:360px) {
@@ -116,6 +128,11 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 .challenge-group#grow,[data-topic=grow] {--movement-color:var(--grow)}
 .challenge-next .tool-desc {font-size:var(--body-size)}
 .dbs-notes-intro summary,.dbs-note summary {cursor:pointer}
+.dbs-notes-intro details>p,.dbs-note>p,.dbs-note-body {
+  margin-block:8px 0;padding:0;border:0;background:none;color:var(--ink-soft)
+}
+.dbs-note-body li {padding-block:0}
+.dbs-note-guide {border:0}
 .challenge>summary:hover,.practice>summary:hover {background:transparent;color:inherit}
 summary:hover .pm {background:var(--tint)}
 details[open]>summary:hover .pm {background:var(--blue)}
@@ -140,7 +157,6 @@ details[open]>summary:hover .pm {background:var(--blue)}
 .hero .intro-session {margin-top:0}
 .pathway-movement.grow {--movement-color:var(--grow)}
 .pathway-movement:is(.grow,.harvest) h3 {color:var(--night)}
-.vision-story-number,.rlist .step-number {color:var(--grow)}
 .pathway-movement-copy,.practice-details p {font:var(--reading)}
 .kz-break {--rule-c:var(--rule)}
 .cta .btn.ghost {color:var(--cream);box-shadow:inset 0 0 0 1px var(--cream)}
