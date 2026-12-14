@@ -37,6 +37,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -58,7 +59,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -102,12 +103,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
 section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -194,6 +195,19 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
 .step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
@@ -273,7 +287,7 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/en/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Resources</span></a>
         <span aria-hidden="true">/</span>
-        <span>Grow</span>
+        <a href="/viri/en/#grow"><span>Grow</span></a>
       </p>
       <h1 data-key="title">What is a Microchurch?</h1>
       <div class="ctas">
@@ -285,6 +299,7 @@ footer a{text-underline-offset:3px}
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">As a Discovery Group matures, those who surrender to Jesus may begin committing to life together as a Spiritual Family.</p><p data-key="b1.2">A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus&#x27; mission within a network of relationships. It may grow within an existing church or <a href="/viri/en/becoming-a-microchurch">intentionally live as a microchurch</a>.</p><blockquote class="pullquote"><p data-key="b1.3">A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.</p></blockquote><p data-key="b1.4">This shared responsibility distinguishes a microchurch, whatever its size, location, or meeting style. Its members recognize that together they belong to Jesus and to one another.</p><p data-key="b1.5">Spiritual Families often emerge through disciple-making as the gospel takes root in relational networks—which the New Testament calls oikos. Rather than pulling people out of their existing relationships, we want to see disciples formed and Spiritual Families emerge where God has already placed them. Microchurches may therefore be very local, within a neighborhood, or very connected within a relational space such as a workplace, affinity, or oikos.</p><p data-key="b1.6"><b>At the same time, no microchurch is meant to function as an independent church.</b> Each belongs to the wider Body of Christ and, within our network, remains connected through shared relationships, mission, and leadership. Because of this, recognized Deacons and Elders serve Spiritual Families across the network rather than being assigned to every individual microchurch.</p><p data-key="b1.7"><b>A microchurch is the people—a Spiritual Family—not the place or the meeting.</b> Its gatherings and rhythms help the family practice its shared identity and mission.</p><p data-key="b1.8"><b>This identity and mission cannot be lived out through a single weekly meeting.</b> Like any healthy family, everyday shared life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, encouraging, and walking through hard seasons side by side. As a healthy Spiritual Family joyfully lives this way together, its shared life and relationships may draw others from outside the group, opening new opportunities for the gospel.</p></div></section>
   <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b2-h">Worship, community, and mission</h2><p data-key="b2-p">For a microchurch to remain healthy, its shared life needs to be shaped by the same <b>DNA</b> that forms us as followers of Jesus. In church-family life, this <b>DNA</b> is expressed through worship, community, and mission:</p></div><ul class="truths"><li><b data-key="b2.1-h">Divine Truth — Worship</b><span data-key="b2.1">We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience. As a Spiritual Family, we express this through lives of worship as we gather around His Word, pray, listen, and obey.</span></li><li><b data-key="b2.2-h">Nurturing Relationships — Community</b><span data-key="b2.2">We live in relationships marked by joyful belonging and sacrificial community. As a Spiritual Family, through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture—loving, bearing burdens, teaching, encouraging, forgiving, and caring for one another in practical ways—and equip one another to love and serve well.</span></li><li><b data-key="b2.3-h">Apostolic Mission — Mission</b><span data-key="b2.3">We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. As a Spiritual Family, in our oikos, affinity, neighborhood, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we make disciples and help people experience His Kingdom.</span></li></ul><p class="list-closing" data-key="b2-closing-1"><b>These three elements—worship, community, and mission—are the irreducible core of church-family life, shaping how a microchurch lives together.</b></p><p class="list-closing" data-key="b2-closing-2">To help Spiritual Families live this core with intention, the <a href="/viri/en/222-rhythm"><b>2–2–2 Rhythm</b></a> provides a simple, ordinary, and flexible monthly trellis for shared worship, connection with the wider body, and outward mission. It gives structure to the life the family is already sharing and helps these priorities remain present even in the midst of busy, scattered lives.</p></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">Your First Step</h2><p data-key="b3">Think about your Spiritual Family. Which of the three areas of life together needs attention right now? Ask one other person what they notice.</p></div></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -294,7 +309,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
-        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/en/#tool-library">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Contact form"></div>

@@ -34,6 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -55,7 +56,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -99,12 +100,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
 section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -191,6 +192,19 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
 .step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
@@ -320,7 +334,7 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
         <span aria-hidden="true">/</span>
-        <span>Rastimo</span>
+        <a href="/viri/#grow"><span>Rastimo</span></a>
       </p>
       <h1 data-key="title">Ritem 2–2–2</h1>
       <div class="ctas">
@@ -343,7 +357,8 @@ footer a{text-underline-offset:3px}
 <ul><li data-key="b2.3.2.1"><b>Zabava:</b> Pripravite odprto povabilo za prijatelje, sosede, sodelavce in ljudi, v katere vlagate, tam, kjer živite, delate in preživljate prosti čas. To je lahko preprost obrok, kava, piknik, večer družabnih iger, druženje ali neko sproščeno okolje, kjer so ljudje sprejeti in lahko izkusijo ljubezen, ki jo delimo kot duhovna družina. V svojih skupnostih želimo spodbujati nastajanje odnosov, ustvarjati prostor za prijateljstva ter ljudem dati priložnost, da okusijo in vidijo dobroto Božjega kraljestva.</li><li data-key="b2.3.2.2"><b>Služenje:</b> Prizadevajte si za blagoslavljanje ljudi v svoji soseski, skupnosti s skupnimi interesi, občini ali mreži odnosov. Preden se odločite, kako boste služili, prisluhnite ljudem okoli sebe in opazite resnične potrebe ljudi ali potrebe, ki jih zlahka spregledamo. Pomagajte sosedu, očistite park, pograbite listje, pripravite obrok, poskrbite za človeka v stiski ali odgovorite na drugo praktično potrebo skupnosti. Ko služimo, želimo živeti tako, da si pri ljudeh okoli sebe pridobivamo naklonjenost (Apostolska dela 2,47). Želimo, da nas vidijo kot blagoslov, da naša ljubezen in prisotnost zanje naredita Božjo dobroto oprijemljivo.</li></ul></div></div></section>
 <section class="handbook-section" id="shared-life-section" aria-labelledby="shared-life"><div class="wrap"><div class="handbook-copy"><h2 id="shared-life" tabindex="-1" data-key="b2.4-h">Skupno življenje in poslanstvo</h2>
 <p data-key="b2.4.1"><b>Ritem 2–2–2 pomaga oblikovati naše skupno življenje, vendar cilj ni sam ritem.</b> Vsak del ima svoj glavni poudarek, toda v vseh naj bo prisoten celoten DNK. Duhovna resnica, Negovalni odnosi in Kraljevsko poslanstvo naj oblikujejo vsakdanje skupno življenje, ne le načrtovanih srečanj.</p>
-<p data-key="b2.4.2">Poleg tega naj člani mikrocerkve še naprej živijo kot učenci, ki delajo učence, v svojem oikosu in skupnostih s skupnimi interesi. Še naprej sejejo semena Božjega kraljestva, zbirajo duhovno odprte ljudi okoli Božje besede v novih skupinah odkrivanja in drugim pomagajo enako živeti v njihovem oikosu. <b>Zdrava mikrocerkev se ne ustavi pri sebi.</b> Ko nastajajo novi učenci in se začenjajo nove skupine odkrivanja, lahko nastajajo nove duhovne družine in se množijo v novih mrežah odnosov.</p></div></div></section>
+<p data-key="b2.4.2">Poleg tega naj člani mikrocerkve še naprej živijo kot učenci, ki delajo učence, v svojem <a href="/viri/zemljevid-oikos">oikosu</a> in skupnostih s skupnimi interesi. Še naprej sejejo semena Božjega kraljestva, <a href="/viri/ukoreninimo-se-myfriends#gather">zbirajo duhovno odprte ljudi</a> okoli Božje besede v novih skupinah odkrivanja in drugim pomagajo enako živeti v njihovem oikosu. <b>Zdrava mikrocerkev se ne ustavi pri sebi.</b> Ko nastajajo novi učenci in se začenjajo nove skupine odkrivanja, lahko nastajajo nove duhovne družine in se množijo v novih mrežah odnosov.</p></div></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">Vaš prvi korak</h2><p data-key="b3">Skupaj poglejte koledar za prihodnji mesec. Za kateri del ritma si morate še vzeti čas? Izberite datum in se dogovorite, kdo bo prevzel pobudo.</p></div></div></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -352,7 +367,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

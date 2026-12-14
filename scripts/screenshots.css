@@ -1,4 +1,4 @@
-.app-lead{max-width:48ch;margin-top:18px;color:var(--ink-soft);font-size:clamp(18px,2vw,22px)}
+.app-lead{max-width:48ch;margin-top:18px;color:var(--ink-soft);font-size:17px}
 .screenshot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:980px}
 .screenshot-grid figure{width:100%;max-width:310px;margin:0 auto}
 .screenshot-grid img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r)}

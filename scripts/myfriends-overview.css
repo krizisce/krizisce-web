@@ -1,7 +1,7 @@
 .myfriends-lead{
   margin-top:18px;
   color:var(--ink-soft);
-  font-size:clamp(17px,1.6vw,19px);
+  font-size:17px;
 }
 .myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
 .myfriends-overview#sow{--myfriends-accent:var(--blue)}

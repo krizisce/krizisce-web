@@ -1,4 +1,4 @@
-.hymnal-intro{margin-block-end:16px;color:var(--ink-soft);font-size:clamp(17px,2vw,19px)}
+.hymnal-intro{margin-block-end:16px;color:var(--ink-soft);font-size:17px}
 .hymnal-navigation{padding-block-end:clamp(16px,2.4vw,24px)}
 .hymnal-index{padding:clamp(12px,2.4vw,24px);border:1px solid var(--rule);border-radius:var(--r);background:var(--paper)}
 .hymnal-browse{

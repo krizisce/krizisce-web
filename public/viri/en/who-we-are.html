@@ -41,6 +41,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -62,7 +63,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -106,12 +107,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
 section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -198,6 +199,19 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
 .step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
@@ -263,7 +277,7 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/en/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Resources</span></a>
         <span aria-hidden="true">/</span>
-        <span>Disciple-Making Pathway</span>
+        <a href="/viri/en/#start"><span>Disciple-Making Pathway</span></a>
       </p>
       <h1 data-key="title">Who We Are</h1>
       <div class="ctas">
@@ -273,7 +287,7 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b1-h">Our Vision</h2></div><p data-key="b1.1">We believe God&#x27;s heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life, and sends His Church to make disciples of all nations, teaching them to obey everything He commanded.</p><p data-key="b1.2">Our vision is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.</p><p data-key="b1.3"><b>We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God&#x27;s Word.</b></p><p data-key="b1.4">As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through restored relationships, practical care, generosity, peace, and hope.</p></div></section>
+  <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b1-h">Our Vision</h2></div><p data-key="b1.1">We believe God&#x27;s heart is for every person in Slovenia to know the love of the Father, be reconciled to Him through Jesus, walk in the power of the Holy Spirit, and grow as a disciple in the community of His people. Through His death and resurrection, Jesus opens the way into this life, and sends His Church to make disciples of all nations, teaching them to obey everything He commanded.</p><p data-key="b1.2"><a href="/viri/en/vision">Our vision</a> is for every person in Slovenia to know someone who truly follows Jesus and to have repeated opportunities to encounter and respond to the good news.</p><p data-key="b1.3"><b>We are trusting God to develop a network of disciple-makers across Slovenia so that, in each of the 212 municipalities (občine), there will be a group of people gathering regularly to read, apply, and share God&#x27;s Word.</b></p><p data-key="b1.4">As people are reconciled to God and learn to live the way of Jesus together, we believe the gospel will bear visible fruit in the places they live—through restored relationships, practical care, generosity, peace, and hope.</p></div></section>
   <section class="mapsec" id="obcine" aria-labelledby="b2-title" data-resource-municipality-map>
     <div class="wrap">
       <div class="maphead">
@@ -295,7 +309,7 @@ footer a{text-underline-offset:3px}
       </div>
     </div>
   </section>
-  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b3-h">Our Network DNA</h2><p data-key="b3-p">Our network is made up of ordinary followers of Jesus learning to live His way in everyday life and helping people around them encounter Him where they are. As we follow Jesus, abide in the Father, and walk in step with the Holy Spirit, God enables us to make disciples wherever we go. This <b>DNA</b> begins in each follower of Jesus and is carried into our relationships, Spiritual Families, teams, and network. It is shaped by three essential elements: Divine Truth, Nurturing Relationships, and Apostolic Mission.</p></div><ul class="truths"><li><b data-key="b3.1-h">Divine Truth</b><span data-key="b3.1">We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience.</span></li><li><b data-key="b3.2-h">Nurturing Relationships</b><span data-key="b3.2">We live in relationships marked by joyful belonging and sacrificial community. Through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture and equip one another to love and serve well.</span></li><li><b data-key="b3.3-h">Apostolic Mission</b><span data-key="b3.3">We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. In our oikos, affinity, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we help people experience His Kingdom.</span></li></ul></div></section>
+  <section class="paper"><div class="wrap"><div class="head"><h2 data-key="b3-h">Our Network DNA</h2><p data-key="b3-p">Our network is made up of ordinary followers of Jesus learning to live His way in everyday life and helping people around them encounter Him where they are. As we follow Jesus, abide in the Father, and walk in step with the Holy Spirit, God enables us to make disciples wherever we go. This <b>DNA</b> begins in each follower of Jesus and is carried into our relationships, Spiritual Families, teams, and network. It is shaped by three essential elements: Divine Truth, Nurturing Relationships, and Apostolic Mission.</p></div><ul class="truths"><li><b data-key="b3.1-h">Divine Truth</b><span data-key="b3.1">We walk with Jesus, abide in the Father&#x27;s love, and are formed by God&#x27;s Word. Through prayer, we depend on God, listen for where He is already at work, and respond with faith and obedience.</span></li><li><b data-key="b3.2-h">Nurturing Relationships</b><span data-key="b3.2">We live in relationships marked by joyful belonging and sacrificial community. Through servant-hearted leadership, we practice the &quot;one another&quot; life of Scripture and equip one another to love and serve well.</span></li><li><b data-key="b3.3-h">Apostolic Mission</b><span data-key="b3.3">We join Jesus in His redemptive mission, sowing seeds of the Kingdom so people who are far from God can encounter Him. In our <a href="/viri/en/oikos-map">oikos</a>, affinity, and občina, we share the good news, make God&#x27;s love tangible, and depend on the Holy Spirit to lead and empower us as we help people experience His Kingdom.</span></li></ul></div></section>
   <section class="intro"><div class="wrap"><div class="head"><h2 data-key="b4-h">Multiplying the Lifestyle</h2></div><p data-key="b4.1">This <b>DNA</b> shapes the life we want to multiply. For every person in Slovenia to have repeated opportunities to encounter Jesus, the good news must spread beyond our existing relationships and communities. We want to see disciples who make disciples, Spiritual Families that nurture new families, and leaders who equip others to lead. Those who receive this life learn to pass it on, carrying the good news into new relationships and places.</p><p data-key="b4.2">People can carry the good news into relationships we may never enter. We help new disciples take responsibility for the mission among their own friends, relatives, neighbors, and coworkers.</p><p data-key="b4.3">Jesus gives life, the Holy Spirit empowers, and God gives the growth. We equip ordinary people through modeling, practice, and encouragement, helping them take faithful steps and equip others too. We look for growing love, character, obedience, and responsibility alongside multiplication.</p></div></section>
   <section class="intro paper"><div class="wrap"><div class="head"><h2 data-key="b5-h">Partnering for the Gospel</h2></div><p data-key="b5.1">We believe local churches and Christian organizations serve complementary roles in God&#x27;s mission. We serve alongside churches and ministries, equipping and connecting ordinary followers of Jesus to make disciples across relational, cultural, and geographic boundaries. We hope to strengthen faithful witness and see new disciples multiply where Jesus is not yet known.</p></div></section>
 
@@ -307,7 +321,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Connect with us</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Connect with us</a></noscript>
-        <a class="btn related-more" href="/viri/en/">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/en/#tool-library">View more resources <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Contact form"></div>

@@ -9,7 +9,7 @@ import sys, json, re, html, pathlib
 from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
-from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, tool_cards
+from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, library_section, tool_cards
 from tool_qr import svg as qr_svg
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,7 +54,7 @@ MYFRIENDS_TRAINING = {
 
 def rich(t):  # **bold** and links to resource paths or local anchors; everything else escaped
     bold = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(t))
-    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', bold)
+    return re.sub(r"\[([^\[\]\n]+)\]\((/viri/(?:en/)?pdf/[a-z0-9-]+\.pdf|/viri/[a-z0-9/-]+(?:#[a-z0-9-]+)?|#[a-z0-9-]+)\)", r'<a href="\2">\1</a>', bold)
 def url(tool, lang):
     return ("/viri/en/%s" if lang == "en" else "/viri/%s") % tool["slug"][lang]
 def pdf_url(tool, lang):
@@ -104,7 +104,7 @@ def head(b, key):
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
-    anchor = f' id="{esc(b["section_id"])}"' if b.get("section_id") else ""
+    anchor = f' id="{esc(b["section_id"])}" data-tool-anchor' if b.get("section_id") else ""
     return '<section%s%s><div class="wrap">%s</div></section>' % (anchor, ' class="%s"' % c if c else "", inner)
 
 def li_html(item, key, marker=""):
@@ -222,7 +222,7 @@ def b_cards(b, k):
     body = "".join(items)
     listing = f'<ul class="voices voice-arrows" role="list">{body}</ul>' if arrows else f'<ol class="voices">{body}</ol>'
     return section(b, head(b, k) + listing)
-def b_steps(b, k, topics=None, *, before_steps="", anchor_prefix=None):
+def b_steps(b, k, topics=None, *, before_steps=""):
     out = []
     for i, s in enumerate(b["items"], 1):
         body = ""
@@ -246,7 +246,10 @@ def b_steps(b, k, topics=None, *, before_steps="", anchor_prefix=None):
             body += (f'<div class="step-topics">{intro}'
                      f'<nav class="topic-links" aria-label="{esc(topics["heading_html"])}">{links}</nav></div>')
         if s.get("quote"): body += '<p class="quote" data-key="%s.%dq">%s</p>' % (k, i, esc(s["quote"]))
-        anchor = f' id="{anchor_prefix}-step-{i}"' if anchor_prefix else ''
+        if action := s.get("action"):
+            body += (f'<a class="step-action" href="#{esc(action["target"])}" data-key="{k}.{i}-action">'
+                     f'<span>{esc(action["label"])}</span> <span aria-hidden="true">↓</span></a>')
+        anchor = f' id="{esc(s["id"])}" data-tool-anchor' if s.get("id") else ''
         out.append('<li class="step"%s><span class="n" aria-hidden="true">%d</span><h3 data-key="%s.%d-h">%s</h3>%s</li>' % (anchor, i, k, i, rich(s["h"]), body))
     closing = list_closing(b, k)
     return section(b, head(b, k) + before_steps + '<ol class="step-list">%s</ol>' % "".join(out) + closing, "process-section")
@@ -421,8 +424,8 @@ def group_cards(b, k, *, heading_tag="h3"):
     return f'<div class="{classes}">{"".join(gs)}</div>'
 def b_groups(b, k):
     inner = head(b, k) + group_cards(b, k)
-    if b.get("practice_columns"):
-        inner = f'<div id="{esc(b["id"])}">{inner}</div>'
+    if b.get("id"):
+        inner = f'<div id="{esc(b["id"])}" data-tool-anchor>{inner}</div>'
     return section(b, inner)
 def b_chips(b, k):
     return section(b, head(b, k) + '<ul class="chips">%s</ul>' % "".join('<li data-key="%s.%d">%s</li>' % (k, i, esc(x)) for i, x in enumerate(b["items"], 1)))
@@ -445,9 +448,9 @@ def region_directory(config):
             '<span class="region-toggle" aria-hidden="true">+</span></summary>'
             f'<dl>{"".join(rows)}</dl></details>')
 
-def b_callout(b, k):
+def b_callout(b, k, lang):
     link, instruction = b.get("link"), b.get("instruction")
-    if link or instruction or b.get("action"):
+    if link or instruction or b.get("action") or b.get("first_step"):
         classes = "next-action next-reflection" if instruction else "next-action"
         body = lead_paragraphs(b.get("paragraphs") or b["text"], k)
         if directory := b.get("region_directory"):
@@ -459,7 +462,10 @@ def b_callout(b, k):
         followup = f'<p data-key="{k}-instruction">{rich(instruction)}</p>' if instruction else ""
         button = (f'<a class="btn" href="{esc(link["href"])}" data-key="{k}-link">'
                   f'{esc(link["label"])} {ICON_ARROW}</a>') if link else ""
-        heading = f'<h2 data-key="{k}-h">{esc(b["label"])}</h2>' if b.get("label") else ""
+        label = b.get("label")
+        if b.get("first_step"):
+            label = "Vaš prvi korak" if lang == "sl" else "Your First Step"
+        heading = f'<h2 data-key="{k}-h">{esc(label)}</h2>' if label else ""
         return section(b, f'<div class="{classes}"><div class="head">'
                        f'{heading}{body}'
                        f'{followup}</div>{button}</div>', "next-section")
@@ -582,8 +588,6 @@ def b_three_circles(b, k):
 
 
 def b_prayer_wheel(b, k):
-    # Preserve the original fragments when the process moves higher on the page.
-    anchor_prefix = "b5"
     wheel = (f'<img class="prayer-wheel" src="{esc(b["artwork"])}" '
              f'alt="{esc(b["heading_html"])}" width="1000" height="1000">')
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
@@ -597,10 +601,10 @@ def b_prayer_wheel(b, k):
     for i, index in enumerate(clockwise, 1):
         label = f'{i}. {b["items"][i - 1]["h"]}'
         path = esc(wedges[index].attrib["d"])
-        links.append(f'<a href="#{anchor_prefix}-step-{i}" tabindex="0" aria-label="{esc(label)}"><path d="{path}"/></a>')
+        links.append(f'<a href="#{esc(b["items"][i - 1]["id"])}" tabindex="0" aria-label="{esc(label)}"><path d="{path}"/></a>')
     controls = f'<svg class="prayer-wheel-links" viewBox="{esc(svg.attrib["viewBox"])}">{"".join(links)}</svg>'
     figure = f'<figure class="prayer-wheel-figure">{wheel}{controls}</figure>'
-    return b_steps(b, k, before_steps=figure, anchor_prefix=anchor_prefix)
+    return b_steps(b, k, before_steps=figure)
 
 
 def overview_links(links):
@@ -1001,7 +1005,7 @@ def b_hymnal(b, k, tool, lang):
                       '</div></div>', '<script src="/viri/hymnal.js" defer></script>'])
 
 
-BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, callout=b_callout, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, reflection_form=b_reflection_form, handbook=b_handbook)
+BLOCKS = dict(text=b_text, illustration=b_illustration, screenshots=b_screenshots, triplet=b_triplet, cards=b_cards, steps=b_steps, list=b_list, notes=b_notes, topics=b_topics, groups=b_groups, chips=b_chips, questions=b_questions, municipalities=b_municipalities, dbs=b_dbs, three_circles=b_three_circles, prayer_wheel=b_prayer_wheel, pathway_overview=b_pathway_overview, reflection_form=b_reflection_form, handbook=b_handbook)
 
 def myfriends_training_section(lang, divider=False):
     copy = MYFRIENDS_TRAINING[lang]
@@ -1034,7 +1038,7 @@ def related_section(tool_id, lang, divider=False):
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
-        <a class="btn related-more" href="{u['index']}">{esc(u['more'])} {ICON_ARROW}</a>
+        <a class="btn related-more" href="{u['index']}#tool-library">{esc(u['more'])} {ICON_ARROW}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
@@ -1124,7 +1128,8 @@ def build(tool, lang):
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     practices = {item["id"]: item["t"] for block in c["blocks"]
                  if block["type"] == "myfriends_overview" for item in block["items"]}
-    renderers = {**BLOCKS, "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
+    renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
+                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices), "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang),
@@ -1270,7 +1275,7 @@ def build(tool, lang):
       {hero_start}<p class="hero-label tool-breadcrumb">
         <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
         <span aria-hidden="true">/</span>
-        <span>{esc(c['category'])}</span>
+        <a href="{u['index']}#{library_section(tool['id'])}"><span>{esc(c['category'])}</span></a>
       </p>
       <h1 data-key="title">{c['title_html']}</h1>
 {hero_content}{hero_lead}{verse}{hero_end}    </div>

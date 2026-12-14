@@ -34,6 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -55,7 +56,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -99,12 +100,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
 section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -191,6 +192,19 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
 .step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
@@ -259,7 +273,7 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
         <span aria-hidden="true">/</span>
-        <span>Sejmo</span>
+        <a href="/viri/#sow"><span>Sejmo</span></a>
       </p>
       <h1 data-key="title">Post</h1>
       <div class="ctas">
@@ -270,8 +284,8 @@ footer a{text-underline-offset:3px}
   </section>
 
   <section class="intro"><div class="wrap"><p data-key="b1.1">Post je prostovoljna odpoved hrani ali drugemu običajnemu delu življenja za določen duhovni namen. Pomaga nam, da se osredotočimo na molitev, izrazimo odvisnost od Boga in iščemo njegov preboj. Lakota ali praznina zaradi tega, čemur smo se odpovedali, nas spominja, naj molimo in pozornost obrnemo h Gospodu. Post se pojavlja skozi celo Sveto pismo. Jezus je o njem učil in prva cerkev se je postila. Lahko se postimo sami ali skupaj z drugimi.</p></div></section>
-  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Določite namen</h3><p data-key="b2.1">Post je več kot zgolj odpovedovanje. Določite, glede česa se želite posebej obrniti na Boga. Lahko se postite za modrost ali vodstvo, preboj v težki situaciji, globljo predanost Bogu ali za človeka, svoj oikos oziroma skupnost. Zapišite en stavek: »Postim se in prosim Boga za ______.«</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Izberite obliko in trajanje</h3><p data-key="b2.2">Začnite z majhnim korakom, na primer z enim obrokom ali enim dnem. Pogosta primera sta:</p><ul><li data-key="b2.2.1">Delni post (omejena prehrana, pogosto imenovan Danielov post)</li><li data-key="b2.2.2">Post ob vodi (brez hrane, samo voda)</li></ul></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Odločite se, ali bo post oseben ali skupen</h3><p data-key="b2.3">Če se postite z drugimi, se dogovorite o začetku in koncu, kako boste molili in kako boste ostajali v stiku.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Načrtujte molitev</h3><p data-key="b2.4">Odločite se, kako boste uporabili čas, ki ga običajno namenjate hranjenju ali dejavnosti, ki ste se ji odpovedali. Lahko berete Sveto pismo, slavite Boga, posredujete v molitvi, uporabite Molitev poslušanja ali se odpravite na Molitveni sprehod.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Odzovite se v poslušnosti</h3><p data-key="b2.5">Na koncu zapišite preprost korak »Jaz bom …«, povezan s tem, kar zaznavate, da Bog govori. Lahko določite, s kom boste stopili v stik, kateri pogovor boste začeli ali kateri naslednji korak k Odkrivanju Svetega pisma boste naredili.</p></li></ol></div></section>
-  <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Opombe</h2></div><ul class="notes-list"><li data-key="b3.1">Ohranite duhovno zdrav post: iščite Boga, ne pozornosti, in naj cilj ne bo »doživeti nekaj posebnega«.</li><li data-key="b3.2">Če imate zdravstvene težave, post od hrane morda ni moder. Začnite z majhnim korakom in ravnajte modro.</li><li data-key="b3.3">Včasih lahko občutite odpor ali malodušje. Ostanite mirni, vztrajajte v molitvi in ohranite preprostost.</li><li data-key="b3.4">Če se postite za poslanstvo, vključite svoj oikos. Molite po imenu za ljudi, ki so daleč od Boga, in prosite za odprta vrata, da jih blagoslovite, z njimi delite in jim pomagate doživeti Jezusa.</li><li data-key="b3.5">Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi.</li></ul></div></section>
+  <section class="process-section paper"><div class="wrap"><div class="head"><h2 class="label" data-key="b2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Postopek</h2></div><ol class="step-list"><li class="step"><span class="n" aria-hidden="true">1</span><h3 data-key="b2.1-h">Določite namen</h3><p data-key="b2.1">Post je več kot zgolj odpovedovanje. Določite, glede česa se želite posebej obrniti na Boga. Lahko se postite za modrost ali vodstvo, preboj v težki situaciji, globljo predanost Bogu ali za človeka, svoj oikos oziroma skupnost. Zapišite en stavek: »Postim se in prosim Boga za ______.«</p></li><li class="step"><span class="n" aria-hidden="true">2</span><h3 data-key="b2.2-h">Izberite obliko in trajanje</h3><p data-key="b2.2">Začnite z majhnim korakom, na primer z enim obrokom ali enim dnem. Pogosta primera sta:</p><ul><li data-key="b2.2.1">Delni post (omejena prehrana, pogosto imenovan Danielov post)</li><li data-key="b2.2.2">Post ob vodi (brez hrane, samo voda)</li></ul></li><li class="step"><span class="n" aria-hidden="true">3</span><h3 data-key="b2.3-h">Odločite se, ali bo post oseben ali skupen</h3><p data-key="b2.3">Če se postite z drugimi, se dogovorite o začetku in koncu, kako boste molili in kako boste ostajali v stiku.</p></li><li class="step"><span class="n" aria-hidden="true">4</span><h3 data-key="b2.4-h">Načrtujte molitev</h3><p data-key="b2.4">Odločite se, kako boste uporabili čas, ki ga običajno namenjate hranjenju ali dejavnosti, ki ste se ji odpovedali. Lahko berete Sveto pismo, slavite Boga, posredujete v molitvi, uporabite <a href="/viri/molitev-poslusanja">Molitev poslušanja</a> ali se odpravite na <a href="/viri/molitveni-sprehod">Molitveni sprehod</a>.</p></li><li class="step"><span class="n" aria-hidden="true">5</span><h3 data-key="b2.5-h">Odzovite se v poslušnosti</h3><p data-key="b2.5">Na koncu zapišite preprost korak »Jaz bom …«, povezan s tem, kar zaznavate, da Bog govori. Lahko določite, s kom boste stopili v stik, kateri pogovor boste začeli ali kateri naslednji korak k <a href="/viri/odkrivanje-svetega-pisma">Odkrivanju Svetega pisma</a> boste naredili.</p></li></ol></div></section>
+  <section class="tool-notes"><div class="wrap"><div class="head"><h2 class="label" data-key="b3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Opombe</h2></div><ul class="notes-list"><li data-key="b3.1">Ohranite duhovno zdrav post: iščite Boga, ne pozornosti, in naj cilj ne bo »doživeti nekaj posebnega«.</li><li data-key="b3.2">Če imate zdravstvene težave, post od hrane morda ni moder. Začnite z majhnim korakom in ravnajte modro.</li><li data-key="b3.3">Včasih lahko občutite odpor ali malodušje. Ostanite mirni, vztrajajte v molitvi in ohranite preprostost.</li><li data-key="b3.4">Če se postite za poslanstvo, vključite svoj <a href="/viri/zemljevid-oikos">oikos</a>. Molite po imenu za ljudi, ki so daleč od Boga, in prosite za odprta vrata, da jih blagoslovite, z njimi delite in jim pomagate doživeti Jezusa.</li><li data-key="b3.5">Do tega, kar zaznate, pristopite ponižno. Preverite to v luči Svetega pisma in tega nikoli ne uporabite za pritisk na druge ali za nadzor nad njimi.</li></ul></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
@@ -280,7 +294,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

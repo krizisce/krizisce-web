@@ -50,7 +50,11 @@
        "Na sredino lista napišite svoje ime.",
        "Okoli imena zapišite skupine ali okolja iz svojega vsakdanjega življenja, na primer družino, starše otrok iz šole, športno ekipo ali sosesko. Vsako skupino ali okolje s črto povežite s svojim imenom.",
        "Okoli skupin dopišite imena ljudi in jih s črtami povežite z ustreznimi skupinami. Tako boste lažje videli, kdo je s kom povezan in kje se odnosi prepletajo."
-      ]
+      ],
+      "action": {
+       "label": "Oglejte si primer",
+       "target": "example-map"
+      }
      }
     ]
    },
@@ -59,7 +63,8 @@
     "src": "/viri/images/oikos-map.svg",
     "width": 580,
     "height": 390,
-    "alt": "Anin zemljevid oikos. Med prijatelji so Peter, Maja in Nina, med sorodniki Eva in Tina, med sosedi Luka in Miha. V planinskem društvu pozna Tomaža, Uršo in Žana."
+    "alt": "Anin zemljevid oikos. Med prijatelji so Peter, Maja in Nina, med sorodniki Eva in Tina, med sosedi Luka in Miha. V planinskem društvu pozna Tomaža, Uršo in Žana.",
+    "section_id": "example-map"
    },
    {
     "type": "list",
@@ -77,9 +82,9 @@
    },
    {
     "type": "callout",
-    "label": "Vaš prvi korak",
     "text": "Kje vas Bog vabi, da bolj načrtno vlagate, da bi nekdo lahko duhovno rasel in pomagal tudi drugim spoznati Jezusa?",
-    "instruction": "Izberite osebo, v katero želite bolj načrtno vlagati, in zapišite naslednji zvesti korak, ki ga lahko naredite ta teden. K zemljevidu se redno vračajte, ko se odnosi razvijajo in se odpirajo nove priložnosti."
+    "instruction": "Izberite osebo, v katero želite bolj načrtno vlagati, in zapišite naslednji zvesti korak, ki ga lahko naredite ta teden. K zemljevidu se redno vračajte, ko se odnosi razvijajo in se odpirajo nove priložnosti.",
+    "first_step": true
    }
   ]
  },
@@ -125,7 +130,11 @@
        "Write your name in the center of a sheet of paper.",
        "Around your name, write the groups or settings that are part of your everyday life, such as your family, school parents, a sports team, or your neighborhood. Connect each one to your name with a line.",
        "Add people’s names around their groups and connect them with lines. This helps you see who is connected and where relationships overlap."
-      ]
+      ],
+      "action": {
+       "label": "See an example",
+       "target": "example-map"
+      }
      }
     ]
    },
@@ -134,7 +143,8 @@
     "src": "/viri/images/oikos-map-en.svg",
     "width": 580,
     "height": 390,
-    "alt": "Ana’s oikos map. Her friends are Peter, Maja, and Nina. Her relatives are Eva and Tina. Her neighbors are Luka and Miha. She knows Tomaž, Urša, and Žan from her hiking club."
+    "alt": "Ana’s oikos map. Her friends are Peter, Maja, and Nina. Her relatives are Eva and Tina. Her neighbors are Luka and Miha. She knows Tomaž, Urša, and Žan from her hiking club.",
+    "section_id": "example-map"
    },
    {
     "type": "list",
@@ -152,9 +162,9 @@
    },
    {
     "type": "callout",
-    "label": "Your First Step",
     "text": "Where is God inviting you to invest more intentionally so that someone can grow and help others encounter Jesus?",
-    "instruction": "Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge."
+    "instruction": "Choose someone to invest in more intentionally, and write down a next faithful step you could take this week. Revisit your map regularly as relationships grow and new opportunities emerge.",
+    "first_step": true
    }
   ]
  }

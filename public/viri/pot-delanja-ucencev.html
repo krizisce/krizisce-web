@@ -34,6 +34,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}p{margin:0}
 /* Count bullet levels from the first marked list, including inside numbered steps and .blist rows. */
@@ -55,7 +56,7 @@ section{padding-block:clamp(40px,5vw,72px)}
 .paper{background:var(--paper)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
-.head p{margin-top:14px;color:var(--ink-soft);font-size:18px}
+.head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
@@ -99,12 +100,12 @@ section{padding-block:clamp(40px,5vw,72px)}
 /* verse */
 .verse{margin:clamp(32px,4vw,52px) 0 0;position:relative;background:var(--navy);color:var(--ivory);border-radius:var(--r);padding:clamp(26px,3.6vw,52px)}
 .verse blockquote{margin:0;padding:0}
-.verse blockquote p{font:italic 400 clamp(20px,2.3vw,29px)/1.4 var(--serif);text-wrap:pretty}
+.verse blockquote p{font:italic 400 17px/1.55 var(--serif);text-wrap:pretty}
 .verse figcaption{margin-top:18px;font:600 13.5px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
 
 /* intro */
 section:where(.hero + .intro){padding-block-start:clamp(0px,4vw - 20px,20px)}
-.intro p{font:400 clamp(19px,1.8vw,22px)/1.55 var(--sans);color:var(--ink);max-width:36em}
+.intro p{font:400 17px/1.55 var(--sans);color:var(--ink);max-width:36em}
 .intro p+p{margin-top:16px}
 .intro b{font-weight:600}
 
@@ -191,6 +192,19 @@ footer a{text-underline-offset:3px}
 .step li{margin-top:5px;padding-left:2px}.step li::marker{color:var(--orange)}
 .step li ul{margin-top:4px}
 .step b{color:var(--navy);font-weight:600}
+@media screen{
+  [data-tool-anchor]:not(section){scroll-margin-top:16px}
+}
+.step-action{
+  grid-column:2;justify-self:end;display:inline-flex;align-items:center;gap:8px;
+  min-height:44px;margin-top:8px;color:var(--navy);font:600 15px/1.4 var(--sans);
+  text-decoration:none
+}
+.step-action span:first-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mid)}
+.step-action span[aria-hidden]{font-size:20px}
+.step-action:hover{color:var(--mid)}
+@media(max-width:560px){.step-action{grid-column:1}}
+@media print{.step-action{display:none}}
 .step .quote{margin:12px 0 0;padding:2px 0 2px 16px;border-left:3px solid var(--ochre);font:italic 400 19px/1.5 var(--serif);color:var(--navy)}
 @media (max-width:560px){.step{grid-template-columns:1fr}.step .n{grid-row:auto;font-size:32px}}
 .blist{border-top:1px solid var(--navy)}
@@ -376,7 +390,7 @@ footer a{text-underline-offset:3px}
       <p class="hero-label tool-breadcrumb">
         <a href="/viri/"><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span>Viri</span></a>
         <span aria-hidden="true">/</span>
-        <span>Pot delanja učencev</span>
+        <a href="/viri/#start"><span>Pot delanja učencev</span></a>
       </p>
       <h1 data-key="title">Pot delanja <em>učencev</em></h1>
       <div class="ctas">
@@ -390,7 +404,7 @@ footer a{text-underline-offset:3px}
     </div>
   </section>
 
-  <div class="pathway-movements"><section class="intro overview-section" id="abide"><div class="wrap"><div class="head"><h2 data-key="b2-group-1-h">Prebivajmo v Očetu</h2></div><p data-key="b2-group-1-1">Da bi lahko drugi »prišli in pogledali« Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha. Prebivanje ni le začetek tega lajfstajla, <b>ampak temelj vsega, kar sledi.</b> Nikoli ga ne prerastemo; molitev in odvisnost od Jezusa ostajata v središču vsakega gibanja.</p></div></section><section class="intro overview-section" id="sow"><div class="wrap"><div class="head"><h2 data-key="b2-group-2-h">Sejmo semena Božjega kraljestva</h2></div><p data-key="b2-group-2-1">Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, <b>ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu.</b> Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo.</p></div></section><section class="intro overview-section" id="root"><div class="wrap"><div class="head"><h2 data-key="b2-group-3-h">Ukoreninimo se v Božji besedi</h2></div><p data-key="b2-group-3-1">Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji <b>odpiramo Sveto pismo tam, kjer so.</b> Vodiči odkrivanja pomagajo skupini odkrivati Jezusa in se zanašati nanj namesto na voditelja, drugi pa jim stojijo ob strani, pokažejo zgled in pomagajo, ne da bi prevzeli vodenje. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: »Spreobrnite se in verujte«.</p></div></section><section class="intro overview-section" id="grow"><div class="wrap"><div class="head"><h2 data-key="b2-group-4-h">Rastimo v duhovno družino</h2></div><p data-key="b2-group-4-1">Ko ljudje postanejo novi učenci, začnejo rasti v duhovne družine in se odzivati na Jezusov klic, naj postanejo »ribiči ljudi«: <b>skupaj slavijo Boga, živijo v skupnosti in ostajajo dejavni v poslanstvu v vsakdanjem življenju.</b> Duhovni starši negujejo to rast z molitvijo, skrbjo, spodbudo, opominjanjem in zgledom ter pomagajo vsakemu članu, da tudi sam dela učence.</p></div></section><section class="intro overview-section" id="harvest"><div class="wrap"><div class="head"><h2 data-key="b2-group-5-h">Pomnožimo žetev</h2></div><p data-key="b2-group-5-1"><b>Cilj ni le rast, ampak množenje:</b> »Pojdite in obrodite sad«. Ko učenci delajo učence, v novih okoljih odnosov nastajajo nove skupine odkrivanja in duhovne družine, novi voditelji pa so poslani, da pomnožijo žetev. Lokalne ekipe jim z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom pomagajo, da ostanejo povezani in se lahko žetev še naprej množi.</p></div></section></div>
+  <div class="pathway-movements"><section class="intro overview-section" id="abide"><div class="wrap"><div class="head"><h2 data-key="b2-group-1-h">Prebivajmo v Očetu</h2></div><p data-key="b2-group-1-1">Da bi lahko drugi »prišli in pogledali« Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, <a href="/viri/molitev-poslusanja">poslušati njegov glas</a> in slediti vodstvu Svetega Duha. Prebivanje ni le začetek tega lajfstajla, <b>ampak temelj vsega, kar sledi.</b> Nikoli ga ne prerastemo; molitev in odvisnost od Jezusa ostajata v središču vsakega gibanja.</p></div></section><section class="intro overview-section" id="sow"><div class="wrap"><div class="head"><h2 data-key="b2-group-2-h">Sejmo semena Božjega kraljestva</h2></div><p data-key="b2-group-2-1">Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, <b>ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu.</b> Sejemo s preprostimi vsakdanjimi koraki: <a href="/viri/sejmo-myfriends#share">delimo, kako Jezus deluje v našem življenju</a>, in drugim pomagamo, da sami doživijo njegovo kraljestvo.</p></div></section><section class="intro overview-section" id="root"><div class="wrap"><div class="head"><h2 data-key="b2-group-3-h">Ukoreninimo se v Božji besedi</h2></div><p data-key="b2-group-3-1">Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji <b><a href="/viri/odkrivanje-svetega-pisma">odpiramo Sveto pismo</a> tam, kjer so.</b> Vodiči odkrivanja pomagajo skupini odkrivati Jezusa in se zanašati nanj namesto na voditelja, drugi pa jim stojijo ob strani, pokažejo zgled in pomagajo, ne da bi prevzeli vodenje. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: »Spreobrnite se in verujte«.</p></div></section><section class="intro overview-section" id="grow"><div class="wrap"><div class="head"><h2 data-key="b2-group-4-h">Rastimo v duhovno družino</h2></div><p data-key="b2-group-4-1">Ko ljudje postanejo novi učenci, začnejo rasti v <a href="/viri/ukoreninimo-se-myfriends#commit">duhovne družine</a> in se odzivati na Jezusov klic, naj postanejo »ribiči ljudi«: <b>skupaj slavijo Boga, živijo v skupnosti in ostajajo dejavni v poslanstvu v vsakdanjem življenju.</b> Duhovni starši negujejo to rast z molitvijo, skrbjo, spodbudo, opominjanjem in zgledom ter pomagajo vsakemu članu, da tudi sam dela učence.</p></div></section><section class="intro overview-section" id="harvest"><div class="wrap"><div class="head"><h2 data-key="b2-group-5-h">Pomnožimo žetev</h2></div><p data-key="b2-group-5-1"><b>Cilj ni le rast, ampak množenje:</b> »Pojdite in obrodite sad«. Ko učenci delajo učence, v novih okoljih odnosov nastajajo nove skupine odkrivanja in duhovne družine, novi voditelji pa so poslani, da pomnožijo žetev. Lokalne ekipe jim z molitvijo, coachingom, skrbjo, spodbudo in skupnim poslanstvom pomagajo, da ostanejo povezani in se lahko žetev še naprej množi.</p></div></section></div>
   <section class="intro"><div class="wrap"><p data-key="b3.1"><b>To je srce lajfstajla delanja učencev: običajni Jezusovi učenci živijo po njegovi poti v vsakdanu, da ga ljudje okoli njih lahko srečajo tam, kjer so.</b> Ko se ljudje spravijo z Bogom in se skupaj učijo živeti po njegovi poti, se mu pridružimo in vidimo, kako se njegovo kraljestvo približuje – človeku za človekom, domu za domom in skupnosti za skupnostjo.</p></div></section>
 
   <section class="tool-related paper" aria-labelledby="related-heading">
@@ -400,7 +414,7 @@ footer a{text-underline-offset:3px}
       <div class="related-actions">
         <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>Stopite v stik z nami</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">Stopite v stik z nami</a></noscript>
-        <a class="btn related-more" href="/viri/">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
+        <a class="btn related-more" href="/viri/#tool-library">Poglej več virov <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         <div id="contact-form" data-title="Obrazec za stik"></div>

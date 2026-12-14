@@ -46,15 +46,21 @@
       "h": "Krenite naprej",
       "t": "Prepustite jim, da veščino ali navado uporabljajo sami. To ne pomeni, da jih zapustite, ampak da jih usposobite za samostojno življenje po tem, kar so se naučili, brez odvisnosti od vas."
      }
-    ]
+    ],
+    "section_id": "process"
    },
    {
     "type": "notes",
     "label": "Opombe",
     "items": [
      "Cilj je, da druga oseba prevzema vse več pobude, vi pa jo vse manj usmerjate. Že zgodaj ji dajte priložnosti, da poskusi, pustite prostor za napake in se uprite skušnjavi, da bi prevzeli nadzor vsakič, ko postane težko. Ostanite dovolj blizu, da jo spodbujate, ji pomagate razmišljati o izkušnjah in ji nudite pomoč, ne da bi sebe ohranjali v središču.",
-     "Skozi te stopnje napredujte s hitrostjo, ki ustreza osebi in veščini, ter se po potrebi vrnite k prikazu ali pomoči. Nekdo je lahko že pripravljen voditi Odkrivanje Svetega pisma, a še vedno potrebuje pomoč pri učenju molitve s prijateljem."
+     "Skozi te stopnje napredujte s hitrostjo, ki ustreza osebi in veščini, ter se po potrebi vrnite k prikazu ali pomoči. Nekdo je lahko že pripravljen voditi [Odkrivanje Svetega pisma](/viri/odkrivanje-svetega-pisma), a še vedno potrebuje pomoč pri učenju [molitve s prijateljem](/viri/sejmo-myfriends#experience)."
     ]
+   },
+   {
+    "type": "callout",
+    "first_step": true,
+    "text": "Pomislite na nekoga, ki mu pomagate rasti kot Jezusovemu učencu. Kateri del vašega naslednjega srečanja bi lahko začel voditi? Presodite, katera stopnja modela POUK bi mu pomagala narediti ta korak."
    }
   ]
  },
@@ -96,15 +102,21 @@
       "h": "Leave",
       "t": "Release them to use it on their own. This does not mean abandoning them, but empowering them to live out what they have learned without depending on you."
      }
-    ]
+    ],
+    "section_id": "process"
    },
    {
     "type": "notes",
     "label": "Notes",
     "items": [
      "The goal is for the other person to take increasing initiative while you provide less direction. Give opportunities to try early, allow room for mistakes, and resist taking over whenever something feels difficult. Stay close enough to encourage, reflect, and help without keeping yourself at the center.",
-     "Move through these stages at a pace suited to the person and the skill, returning to modeling or assistance when needed. Someone may be ready to facilitate a Discovery Bible Study while still needing help learning to pray with a friend."
+     "Move through these stages at a pace suited to the person and the skill, returning to modeling or assistance when needed. Someone may be ready to facilitate a [Discovery Bible Study](/viri/en/discovery-bible-study) while still needing help learning to [pray with a friend](/viri/en/sow-myfriends#experience)."
     ]
+   },
+   {
+    "type": "callout",
+    "first_step": true,
+    "text": "Think of someone you're helping grow as a disciple. What is one part of your next gathering they could begin to lead? Decide which stage of MAWL would help them take that step."
    }
   ]
  }

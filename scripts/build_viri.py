@@ -4,7 +4,7 @@ Run from the repo root:  python3 scripts/build_viri.py
 Pages are static; no build step on Cloudflare. Commit the generated files."""
 import json, math, html, pathlib, re
 import xml.etree.ElementTree as ET
-from resource_cards import DISCLOSURE_ICON, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
+from resource_cards import DISCLOSURE_ICON, START, TOOLS, TOOLS_BY_SLUG, tool_card, tool_cards
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PATHWAY = json.loads((ROOT / "content/tools/pot-delanja-ucencev.json").read_text(encoding="utf-8"))
@@ -191,7 +191,6 @@ EN = dict(
     rg=dict(serve="Serve", steward="Steward", collaborate="Collaborate"),
     file_key="file_en", only_confirmed=True, url_key="url_en")
 
-START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 def groups(L):
     def available(tool):
         return not L["only_confirmed"] or tool.get(L["url_key"]) or tool.get(L["file_key"])
@@ -379,7 +378,7 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .pathway-intro,.start-help{margin-block-end:var(--section-gap)}
 .pathway-intro-copy{margin-bottom:4px}
 .pathway-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin-bottom:16px}
-.pathway-intro p{color:var(--ink-soft);font-size:clamp(17px,1.6vw,19px)}
+.pathway-intro p{color:var(--ink-soft);font-size:17px}
 .movement{border-bottom:1px solid var(--rule)}
 .movements > .movement:first-of-type{border-top:1px solid var(--navy)}
 .tool-sections summary{list-style:none;display:grid;align-items:center;gap:12px 24px;padding:20px 0;cursor:pointer}

@@ -1,4 +1,4 @@
-.intro-bullets{margin:12px 0 0;padding-inline-start:1.35em;font-size:clamp(17px,1.8vw,20px)}
+.intro-bullets{margin:12px 0 0;padding-inline-start:1.35em;font-size:17px}
 .intro-bullets li+li{margin-top:4px}
 .intro-bullets li::marker{color:var(--orange)}
 

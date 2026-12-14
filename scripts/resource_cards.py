@@ -7,6 +7,20 @@ from pathlib import Path
 CATALOGUE = Path(__file__).resolve().parent.parent / "content/tools.json"
 TOOLS = json.loads(CATALOGUE.read_text(encoding="utf-8"))["tools"]
 TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
+START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
+
+
+def library_section(slug):
+    tool = TOOLS_BY_SLUG[slug]
+    if slug in START:
+        return "start"
+    if slug == "izzivi":
+        return "starting-help"
+    if tool["ring"]:
+        return "leaders"
+    return tool["movement"] or "tool-library"
+
+
 DISCLOSURE_ICON = ('<span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14">'
                    '<path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span>')
 esc = html.escape
