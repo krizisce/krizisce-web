@@ -100,12 +100,48 @@ for (const topic of topics) {
 starter.addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (location.hash !== starter.hash) history.pushState(null, '', starter.hash);
+  if (location.hash !== starter.hash) {
+    saveVisit();
+    history.pushState(null, '', starter.hash);
+  }
   openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)), true);
 });
-window.addEventListener('hashchange', showHashTarget);
-filterChallenges();
-showHashTarget();
+// Keep each visit on its own history entry. Shared links never inherit filters.
+function saveVisit() {
+  const visit = {
+    hash: location.hash, query: search.value, topic: activeTopic, y: window.scrollY,
+    open: cards.filter(card => card.details.open).map(card => card.details.id),
+  };
+  history.replaceState({ ...history.state, visit }, '');
+}
+
+function restoreVisit(visit) {
+  search.value = visit.query;
+  activeTopic = visit.topic;
+  for (const { details } of cards) details.open = visit.open.includes(details.id);
+  filterChallenges();
+  const scroll = () => window.scrollTo({ top: visit.y, behavior: 'instant' });
+  scroll();
+  document.fonts.ready.then(() => requestAnimationFrame(scroll));
+}
+
+document.querySelector('#challenge-results').addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (link && !link.hasAttribute('data-coaching')) saveVisit();
+});
+window.addEventListener('pagehide', saveVisit);
+window.addEventListener('popstate', event => {
+  if (event.state?.visit?.hash === location.hash) restoreVisit(event.state.visit);
+  else showHashTarget();
+});
+
+const visit = history.state?.visit;
+if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && visit?.hash === location.hash) {
+  restoreVisit(visit);
+} else {
+  filterChallenges();
+  showHashTarget();
+}
 
 let printState;
 window.addEventListener('beforeprint', () => {

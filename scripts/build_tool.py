@@ -132,7 +132,8 @@ def li_html(item, key, marker=""):
         )
         nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
     accent = f' style="--arrow-accent:var(--{esc(item["arrow_color"])})"' if marker and item.get("arrow_color") else ""
-    return f'<li data-key="{key}"{accent}>{marker}{rich(item["t"])}{nested}</li>'
+    anchor = f' id="{esc(item["id"])}"' if item.get("id") else ""
+    return f'<li data-key="{key}"{accent}{anchor}>{marker}{rich(item["t"])}{nested}</li>'
 
 def verse_figure(verse, key="verse"):
     return (f'<figure class="verse"><blockquote><p data-key="{key}">{esc(verse["text"])}</p></blockquote>'
@@ -673,6 +674,36 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
     return content
 
 
+def challenge_resource(resource, lang):
+    if isinstance(resource, dict):
+        return {f"url_{lang}": resource["href"], f"title_{lang}": resource.get("label", resource["title"]),
+                f"card_{lang}": resource["desc"]}
+    slug, _, anchor = resource.partition("#")
+    tool = TOOLS_BY_SLUG[slug]
+    if not anchor:
+        return tool
+
+    # Section cards share the same localized copy as their destination.
+    blocks = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))[lang]["blocks"]
+    if slug.endswith("-myfriends"):
+        overview = next(b for b in blocks if b["type"] == "myfriends_overview")
+        practice = next(item for item in overview["items"] if item["id"] == anchor)
+        title, description = practice["h"], practice["t"]
+    elif slug == "odkrivanje-svetega-pisma":
+        dbs = next(b for b in blocks if b["type"] == "dbs")
+        if anchor == "dbs-everyone-shares":
+            title = dbs["group_tips_title"]
+            description = next(t["t"] for t in dbs["group_tips"] if isinstance(t, dict) and t.get("id") == anchor)
+        else:
+            title = dbs["notes_title"]
+            description = next(n["prompt"] for stage in dbs["stages"] for n in stage["notes"] if n.get("id") == anchor)
+    else:
+        section = next(b for b in blocks if b.get("section_id") == anchor)
+        title, description = section["heading_html"], section["paragraphs"][0]
+    return {f"url_{lang}": tool[f"url_{lang}"] + "#" + anchor,
+            f"title_{lang}": title, f"card_{lang}": description}
+
+
 def b_challenges(b, k, lang):
     finder = b.get("finder")
     if finder:
@@ -682,13 +713,10 @@ def b_challenges(b, k, lang):
             f'{KZ}<span>{esc(group["topic_label"])}</span></a>'
             for group in b["groups"])
         reflection = finder["reflection"]
-        content = (f'<div class="wrap finder-intro"><p>{esc(finder["intro"])}</p>'
-                   f'<p class="finder-reflection">{esc(reflection["invitation"])}<br>'
-                   f'<strong>{esc(reflection["questions"])}</strong></p>'
-                   f'<p>{esc(finder["instructions"])}</p></div>'
+        content = (f'<div class="wrap finder-intro"><p>{esc(finder["intro"])}</p></div>'
                    f'<section class="finder-controls" id="challenge-finder" aria-labelledby="{k}-heading">'
-                   f'<div class="wrap"><div class="finder-panel"><h2 id="{k}-heading" tabindex="-1">'
-                   f'{esc(b["nav_label"])}</h2>'
+                   f'<div class="wrap"><div class="finder-panel"><p>{esc(reflection["invitation"])}</p>'
+                   f'<h2 id="{k}-heading" tabindex="-1">{esc(reflection["questions"])}</h2>'
                    f'<div id="finder-search" role="search" hidden>'
                    f'<label for="challenge-search" class="finder-visually-hidden">{esc(finder["search"])}</label>'
                    f'<div class="finder-search-row">'
@@ -700,6 +728,7 @@ def b_challenges(b, k, lang):
                    f'{esc(finder["starter"])} {ICON_ARROW}</a></div>'
                    f'<p id="finder-status" role="status" {counts} data-empty="{esc(finder["empty"])}"></p>'
                    f'<p id="finder-empty" hidden><a class="tlink" href="#challenge-finder">{esc(finder["reset"])}</a></p>'
+                   f'<p class="finder-instructions">{esc(finder["instructions"])}</p>'
                    '</div></section><div id="challenge-results">')
     else:
         content = overview_nav(b["groups"], b["nav_label"])
@@ -713,14 +742,12 @@ def b_challenges(b, k, lang):
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
             if finder:
                 item_id = esc(item.get("id", item_key))
-                resources = [
-                    TOOLS_BY_SLUG[resource] if isinstance(resource, str) else {
-                        f"url_{lang}": resource["href"],
-                        f"title_{lang}": resource.get("label", resource["title"]),
-                        f"card_{lang}": resource["desc"],
-                    }
-                    for resource in item["resources"]
-                ]
+                if len(item["resources"]) > 2:
+                    raise ValueError(f"Too many featured tools for {item_id}")
+                resources = [challenge_resource(resource, lang) for resource in item["resources"]]
+                coaching = (f'<a class="tlink challenge-coaching" data-coaching href="#tool-contact">'
+                            f'{esc(finder["coaching"])} <span aria-hidden="true">→</span></a>'
+                            if item.get("coaching") else "")
                 next_step = (
                     f'<li><div class="tool-card challenge-next is-emphasized">'
                     f'<span class="tool-title" data-key="{item_key}-heading">{KZ}{esc(b["preview_title"])}</span>'
@@ -729,7 +756,7 @@ def b_challenges(b, k, lang):
                 cards.append(
                     f'<details id="{item_id}" data-search="{esc(item["search_terms"])}" class="challenge">{prompt}'
                     f'<div class="challenge-preview"><div class="challenge-guidance">{guidance}</div>'
-                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step)}</div>'
+                    f'<div class="challenge-resources">{tool_cards(resources, lang, leading_card=next_step)}</div>{coaching}'
                     '</div></details>')
             else:
                 resources = "".join(
