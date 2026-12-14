@@ -53,3 +53,19 @@
 }
 .pathway-role-content blockquote{margin:8px 0 0;padding-inline-start:16px;border-inline-start:3px solid var(--ochre)}
 @media(prefers-reduced-motion:reduce){.pathway-role > summary .pm{transition:none}}
+
+/* Keep the circle anchored when translated copy wraps differently. */
+.pathway-hero-movements .overview-diagram{align-self:start}
+@media(max-width:620px){
+  .pathway-hero-movements h1{
+    font-size:clamp(34px,11vw,42px);
+    min-block-size:2lh;
+    max-inline-size:10em;
+    text-wrap:balance;
+  }
+  :lang(sl) .pathway-hero-movements h1{max-inline-size:7em}
+}
+@media(max-width:460px){
+  .pathway-hero-movements .tool-breadcrumb{min-block-size:2lh;letter-spacing:.08em;gap:6px}
+  .pathway-hero-movements .ctas{flex-direction:column;align-items:flex-start}
+}
