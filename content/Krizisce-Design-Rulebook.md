@@ -1,10 +1,10 @@
 # Križišče Resources | Design rulebook
 
-**14 December 2026 · Stage 1 review complete · English and Slovene**
+**14 December 2026 · Stage 2 preview revisions · English and Slovene**
 
 For the Resources homepages, resources and training pages. The public Križišče homepage and Jordan’s alternate design remain separate. This guide describes the intended result. Use the existing website for details it leaves open. If an earlier comparison differs, follow this rulebook.
 
-The Stage 1 examples are Oikos Map, Discovery Bible Study (DBS), Sow MyFriends, Covenant of Partnership, Challenges and MyFriends training. Use them as visual references in both languages. The rules for other pages describe the intended rollout. Design approval leaves publication, registration status and editorial changes separate.
+The Stage 1 examples are Oikos Map, Discovery Bible Study (DBS), Sow MyFriends, Covenant of Partnership, Challenges and MyFriends training. Use them as visual references in both languages. The Stage 2 preview extends these rules to all six families. Design approval leaves publication, registration status and editorial changes separate.
 
 ## When someone asks for a new tool
 
@@ -52,7 +52,7 @@ Use Poppins for standard headings and Newsreader for the existing resource title
 | Related blocks | 20–32 px |
 | Major section breathing room | 40–72 px |
 
-Use one owner for each gap to avoid double spacing. Match the gap between the top action row and the introduction on Oikos and Sow. Use the shared introduction gap once, about 16 px on phones and up to 38 px on desktop. Keep the gap between adjacent controls separate from the space around the row. Use existing branded dividers at meaningful breaks. Avoid extra borders between ordinary rows.
+Use one owner for each gap to avoid double spacing. Match the gap between the top action row and the introduction on Oikos and Sow. Use the shared introduction gap once, about 16 px on phones and up to 38 px on desktop. Keep the gap between adjacent controls separate from the space around the row. Use existing branded dividers at meaningful breaks. Avoid extra borders between ordinary rows. Keep 16 px between application copy and a following action. Give branded dividers space for the full animation, including above and below navigation controls. When a final band and Next Steps share a background, separate them with a branded divider.
 
 ### Numbers and Križišče bullets
 
@@ -65,7 +65,7 @@ Use one owner for each gap to avoid double spacing. Match the gap between the to
 
 Keep a step number next to its heading at every width. On phones let the supporting text below span the full card width. Use the Grow accent for large numbers in each theme. Keep each number available once to screen readers, through list semantics or the heading text.
 
-Apply the first-line rule to teaching lists, toolcards, topic filters, pathway steps and training exercises. Measure half the first line height from its top and center the mark there. Avoid fixed pixel offsets. On a two-line exercise button the triangle sits beside “Pray for” while the plus stays centered in the button.
+Apply the first-line rule to teaching lists, toolcards, topic filters, pathway steps and training exercises. Use 11 px triangles for teaching points, passage subheadings and sample reflection prompts. Set marker width independently of heading size. Keep the 12 px toolcard symbol. Measure half the first line height from its top and center the mark there. Avoid fixed pixel offsets. On a two-line exercise button the triangle sits beside “Pray for” while the plus stays centered in the button.
 
 ### Color and theme
 
@@ -88,6 +88,8 @@ Use role names for colors so one change updates every consumer. Reserve the ligh
 **Branded dividers.** Match the header logo in the active theme, including dividers drawn inline. In dark mode replace the navy, deep blue and slate pieces with `#F8F3E8`, `#8FB3D1` and `#719ABB` respectively. Retain the logo’s orange `#C36F2D` and gold `#DEA33A`. Use the theme’s quiet rule color for the lines beside the mark.
 
 **Theme control.** Follow the device until the visitor chooses a preference. Use a single small control at the bottom right on the same line as the Križišče logo. Center the selected text in an outlined pill with no visible arrow. Use a 14 px label, at least 44 px of height and an accessible name. Offer System, Light and Dark in English and Sistemska, Svetla and Temna in Slovene. Include it in both Facilitate and Full guide. Selecting System clears the saved override and follows device changes immediately. Keep the preference across participating pages and language switches. Fall back gracefully if storage is unavailable. Keep the top of the page clear. Use light, legible print styling. The public homepage stays light.
+
+**Embedded forms.** Check actual labels, entered text, fields and controls on both page and panel backgrounds. Transparent contact, registration and interest forms need light text in dark mode. Apply the theme to the existing embed without reloading it or changing its destination, preselection, or entered values. Check the form again after switching back to light mode.
 
 ### Shared components
 
@@ -118,19 +120,19 @@ DBS, Family Table, Mentor Coaching, Peer Coaching and City Church share a meetin
 
 Place facilitator guidance directly under its question with an 8 px gap. Use the softer text color and keep the text flush with the question. Remove legacy panel fills, stripes, borders and extra inner padding from individual notes, nested guidance and the introductory explanation. Reserve room beside the question for the toggle. Keep editable responses visually distinct.
 
-Where recording is supported, use the primary **Record responses** control in Facilitate with the light and dark pairings in the color table. Keep its adjacent information control separate. Use the blue hover color for the active theme. Reserve warm orange for training actions.
+Where recording is supported, use the primary **Record responses** control in Facilitate with the light and dark pairings in the color table. Use the same standalone circular plus/cross and 44 px hit area as the first-meeting help. Place the explanation directly below the control row, above any open response fields. Keep the explanation and response fields independently expandable. Use the blue hover color for the active theme. Reserve warm orange for training actions.
 
 Keep ground rules at the bottom with a quiet link where applicable. Link existing tool names in notes sparingly. Preserve City Church’s particular structure. Keep first-meeting options, passage selection and responses only where supported. Recaps can include passage and responses with the intended sharing person. Retain temporary recovery and clearing. A public meeting link may carry a passage, never private responses. Avoid a global last-passage setting or a next-facilitator field.
 
 ### 3. Interactive overview
 
-Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. Put one compact, right-aligned outlined control above the practices. Show **Expand all** when any are closed and **Collapse all** when all are open. Update it after individual changes and deep links. Use **Razširi vse** and **Strni vse** in Slovene. Local graphic targets reveal the matching section. Across MyFriends movements, land at the top of the appropriate page. Keep training invitations separate from Next Steps.
+Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. On MyFriends pages put one compact, right-aligned outlined control after the last practice, above This week. Leave room between the control and the application panel. Show **Expand all** when any are closed and **Collapse all** when all are open. Update it after individual changes and deep links. Use **Razširi vse** and **Strni vse** in Slovene. Each local practice on the MyFriends diagram has its own link that opens the matching section. Group all segments of each other movement into one link with one hover state and one keyboard stop. Use its page title as the accessible name and land at the top of that page. Keep training invitations separate from Next Steps.
 
 **MyFriends sequence.** Match each practice card to its section by stable ID. Use the same practice number in both places and in both languages. Keep numbers out of the anchor IDs. Preserve the sequence across pages.
 
 | Overview | Cards | Section headings |
 |---|---|---|
-| Abide | Unnumbered | Unnumbered. Reserve layout space to align titles with Sow and Root. |
+| Abide | Unnumbered. Keep the normal symbol-to-title gap. | Unnumbered. Reserve layout space in the section headings only to align titles with Sow and Root. |
 | Sow | 1. Share, 2. Experience, 3. Connect, 4. Release | Large orange numbers 1–4 beside small headings |
 | Root | 5. Gather, 6. Discover, 7. Celebrate, 8. Commit | Continue with large orange numbers 5–8 |
 
@@ -138,14 +140,17 @@ Use the localized action names. Render each number once, including when source t
 
 ### 4. Reference guide
 
-Use the same heading and spacing rules for 2–2–2 Rhythm, Microchurch Practices, Covenant of Partnership and Who We Are. Keep the Covenant fully visible. Preserve the map and short open sections. For long practice sections use independent disclosures with stable links, including the four subdivisions at the end. A baptism overview link opens the practice. A how-to link opens the relevant instructions directly. Use inline links or a concise route to related tools where useful.
+Use the same heading and spacing rules for 2–2–2 Rhythm, Microchurch Practices, Covenant of Partnership and Who We Are. Keep the Covenant fully visible. Preserve the map and short open sections. On Microchurch Practices keep the bulk control above the practices, with space after the animated divider. For long practice sections use independent disclosures with stable links, including the four subdivisions at the end. A baptism overview link opens the practice. A how-to link opens the relevant instructions directly. Use inline links or a concise route to related tools where useful.
 
 ### 5. Searchable library
 
 Challenges, Scripture Sets and Hymnal share search, clear, result feedback and accessible no-results states. Preserve each library’s matching and presentation.
 
 - **Challenges.** Preserve search, category, expanded items and scroll position on return. Keep entry sharing beside the plus. Use an ivory Try this first card in light mode with a movement-colored border, top accent, standard symbol and bold suggestion. Use the corresponding dark surface in dark mode. This is the one special application card. Feature at most two additional tools. Link relevant names in answers and offer preselected coaching only where appropriate.
-- **Scripture Sets.** Keep the collapsible category control in place while searching. Show title and description for a set match, or the matching passage line for a verse match. Keep the passage itself clickable, the small share control, the existing reading width and concise introduction.
+- **Scripture Sets.** Keep the collapsible category control in place while searching. Show title and description for a set match, or the matching passage line for a verse match. Keep the passage itself clickable, the small share control, the existing reading width and concise introduction. Leave a block gap after the instruction to select a Scripture reference.
+  - Use medium category headings such as Exploring Jesus and small set titles such as Discipleship. Match the visible plus and share circles to the set title size, 22–28 px, with a 44 px or larger interaction area. Keep the closed plus outlined and the open cross filled. Preserve contrasting ink while hovering in either theme.
+  - When opening a set with a longer introduction, hide the short description. Restore it on collapse unless a passage match is displayed. Keep the description when it is the only introduction.
+  - In every passage list, including Time With God, use the card title size for internal subheadings with an 11 px first-line triangle. Use the same quiet separator between rows in lists and tables. Outline the full rounded container on all four sides.
 - **Hymnal.** Preserve paired songs, search and mobile usability. Leave new features for another project.
 
 ### 6. Training
@@ -156,11 +161,13 @@ ITGM and MyFriends can use distinctive headlines, imagery and program layouts. S
 
 **MyFriends practice buttons.** Use the smaller card title treatment for all three exercise labels, including “Pray for someone and show you care”. Keep the first-line triangle, the separate rotating plus and the raised card surface. Allow several exercises to remain open. Reveal their content in print.
 
-**ITGM.** Preserve the nine-week details, preparation and weekly commitment, session language, workbook choices and current registration or interest path. Keep coaching and self-guided options available where already offered.
+**ITGM.** Use the teaching marker size for daily reflection questions. Keep registration guidance in ordinary body type with a readable heading on the raised surface. Reduce the number of grid columns before long words such as “communities” split. Preserve the nine-week details, preparation and weekly commitment, session language, workbook choices and current registration or interest path. Keep coaching and self-guided options available where already offered.
 
 ## Resources homepage
 
-Keep its existing layout and interactive finder. It is the entrance to these families. Keep the shared search, jump link, pathway navigation, Start here recommendations, complete expand/collapse behavior, training invitations and contact preselection. Preserve its special headline and diagram treatment. The public site homepage is outside this rulebook.
+Keep its existing layout and interactive finder. It is the entrance to these families. Keep the shared search, jump link, pathway navigation, Start here recommendations, complete expand/collapse behavior, training invitations and contact preselection. Preserve its special headline and diagram treatment. Use the panel color for the introductory finder so it stands out from the page in dark mode. Leave 16 px above search results, a block gap below the pathway cards and section spacing around training.
+
+**Decorative corner exception.** Take your next step and Become a disciple-maker use large cropped Križišče corner triangles, following the public homepage treatment. Use the theme’s Sow and Grow colors on raised cards. Keep the shapes clear of wrapped headings. Reserve these decorative corners for this pair of invitation cards. The public site homepage is outside this rulebook.
 
 
 ## Review before extending a template

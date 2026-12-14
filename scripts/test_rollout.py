@@ -81,3 +81,19 @@ class Rollout(unittest.TestCase):
             self.assertGreater(len(sections), 1)
             self.assertEqual(targets, sections)
             self.assertIn('/assets/practice-toggle.js', page)
+
+    def test_myfriends_diagrams_and_controls(self):
+        for lang in ("sl", "en"):
+            for slug, local_count in (("prebivajmo-myfriends", 3), ("sejmo-myfriends", 4),
+                                      ("ukoreninimo-se-myfriends", 4)):
+                page = (ROOT / "public" / (TOOLS_BY_SLUG[slug]["url_" + lang].lstrip("/") + ".html")).read_text()
+                art = page.split('class="myfriends-art"', 1)[1].split('</nav>', 1)[0]
+                links = re.findall(r'<a href="([^"]+)"', art)
+                self.assertEqual(len([x for x in links if x.startswith("#")]), local_count)
+                remote = [x for x in links if not x.startswith("#")]
+                self.assertEqual(len(remote), 2)
+                self.assertEqual(len(set(remote)), 2)
+                self.assertTrue(all("#" not in x for x in remote))
+                self.assertEqual(art.count("<path "), 11)
+                self.assertLess(page.rindex('class="pathway-role practice"'), page.index('class="practice-bulk"'))
+                self.assertLess(page.index('class="practice-bulk"'), page.index('class="next-section"'))

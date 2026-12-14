@@ -17,6 +17,15 @@
     const summary = set.querySelector('summary');
     const description = summary.querySelector('.scripture-set-description');
     const preview = node.querySelector('.set-preview');
+    // Keep the summary's accessible description in sync with its visible text.
+    const hasIntroduction = Boolean(set.querySelector('.scripture-set-passages > p'));
+    function updateSummary() {
+      description.hidden = !preview.hidden || (set.open && hasIntroduction);
+      if (description.hidden) summary.removeAttribute('aria-describedby');
+      else summary.setAttribute('aria-describedby', description.id);
+    }
+    set.addEventListener('toggle', updateSummary);
+    updateSummary();
     const rows = [...set.querySelectorAll('.scripture-ref')].map(link => {
       const row = link.closest('li,tr');
       const topic = row.querySelector('em,th').textContent;
@@ -28,7 +37,7 @@
     const title = normalize(summary.querySelector('span').textContent);
     const alternate = normalize(node.dataset.altTitle);
     const category = normalize(home.querySelector('h2').dataset.altTitle);
-    return {node, home, set, summary, description, preview, rows, titles:[title, alternate], topics:texts(topics),
+    return {node, home, set, summary, updateSummary, preview, rows, titles:[title, alternate], topics:texts(topics),
       text:[title, alternate, category, texts(topics), texts(prose), ...rows.map(r => normalize(r.link.textContent))].join(' ')};
   });
 
@@ -59,9 +68,7 @@
     }
     const count = item.preview.childElementCount;
     item.preview.hidden = !count;
-    item.description.hidden = Boolean(count);
-    if (count) item.summary.removeAttribute('aria-describedby');
-    else item.summary.setAttribute('aria-describedby', item.description.id);
+    item.updateSummary();
     return count;
   }
 

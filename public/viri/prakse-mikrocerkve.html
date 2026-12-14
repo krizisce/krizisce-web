@@ -224,7 +224,7 @@ footer a{text-underline-offset:3px}
 .arrow-list>li>.kz-s{position:absolute;inset-inline-start:0;inset-block-start:.5em}
 .list-closing{margin-top:20px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:14px}
-.groups:not(.single-set) .group,.single-set{background:var(--raised);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rule)}
+.groups:not(.single-set) .group,.single-set{background:var(--raised);border-radius:var(--r);border:1px solid var(--rule)}
 .group{padding:20px 22px 12px}
 .groups.single-set{display:block;padding-inline:var(--pad)}
 .single-set .group{padding-inline:0}
@@ -327,7 +327,7 @@ footer a{text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
 .handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
-.handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
+.handbook-nav-divider{padding-block-start:var(--block)}
 .handbook-nav-divider .kz-break{min-block-size:37px}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
 .handbook-copy .handbook-dialogue{margin-block:12px 0}
@@ -399,7 +399,7 @@ footer a{text-underline-offset:3px}
   <div class="wrap handbook-nav-intro"><p data-key="b1-nav-intro">Ta vodnik prinaša napotke za skupno življenje in prakse mikrocerkve. Izberite razdelek, ki ga potrebujete.</p></div>
 <div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#creeds">Apostolska in Nicejsko-carigrajska veroizpoved</a><a href="#children">Otroci v življenju mikrocerkve</a><a href="#lords-supper">Gospodova večerja</a><a href="#baptism">Krst</a><a href="#confidentiality">Skrb, priznavanje grehov in zaupnost</a><a href="#safety">Varnost otrok in ranljivih odraslih</a><a href="#reconciliation">Spor in sprava</a><a href="#generosity">Radodarnost in varovala pri ravnanju z denarjem</a></nav></div>
 <div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>
-<div class="practice-bulk" hidden><div class="wrap"><button type="button" aria-controls="creeds-section children-section lords-supper-section baptism-section confidentiality-section safety-section reconciliation-section generosity-section" data-expand="Razširi vse" data-collapse="Strni vse">Razširi vse</button></div></div><script src="/assets/practice-toggle.js" defer></script>
+<div class="practice-bulk" hidden><div class="wrap"><button type="button" aria-controls="creeds-section children-section lords-supper-section baptism-section confidentiality-section safety-section reconciliation-section generosity-section" data-expand="Razširi vse" data-collapse="Strni vse">Razširi vse</button></div><script src="/assets/practice-toggle.js" defer></script></div>
 <section class="handbook-section handbook-band" id="creeds-section" aria-labelledby="creeds"><div class="wrap"><details class="pathway-role practice"><summary><h2 id="creeds" data-key="b1.1-h">Apostolska in Nicejsko-carigrajska veroizpoved</h2><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="practice-preview">Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi.</span></summary><div class="handbook-copy"><p data-key="b1.1.1">Kot mikrocerkve skupaj z Jezusovimi učenci po vsem svetu in skozi vso zgodovino potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi. Ti veroizpovedi dajeta preprosta povzetka osrednjih krščanskih prepričanj, ukoreninjenih v Svetem pismu, in pomagata naše duhovne družine združevati okoli bistva vere.</p>
 <p data-key="b1.1.2">Veroizpovedi ne nadomeščata Svetega pisma. Sveto pismo ostaja naša končna avtoriteta za življenje, vero in poslanstvo. Pomagata pa nam ostajati v zgodovinski veri Cerkve in skupno življenje osredotočiti na evangelij Jezusa Kristusa.</p>
 <h3 id="apostles-creed" tabindex="-1" data-key="b1.1.3">Apostolska veroizpoved</h3>
@@ -480,6 +480,7 @@ footer a{text-underline-offset:3px}
 
   <section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <h2 id="related-heading">Naslednji koraki</h2>
       <ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/druzinska-miza?mode=guide" data-movement="grow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Družinska miza</span><span class="tool-desc">Zbirajte se kot družina ob slavljenju, Božji besedi, molitvi, skrbi, poslušnosti in poslanstvu.</span></a></li><li><a class="tool-card" href="/viri/ritem-222" data-movement="grow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ritem 2–2–2</span><span class="tool-desc">Dvakrat za slavljenje, dvakrat za širšo skupnost ter dva koraka poslanstva vsak mesec.</span></a></li><li><a class="tool-card" href="/viri/pesmarica" data-movement="grow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pesmarica</span><span class="tool-desc">Pesmi za skupno slavljenje pri Družinski mizi in drugih srečanjih.</span></a></li></ul>
       <div class="related-actions">

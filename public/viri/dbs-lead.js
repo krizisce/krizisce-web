@@ -65,12 +65,13 @@
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     reveal(document.getElementById(link.hash.slice(1)));
   });
-  const firstInfo = controls.querySelector('.dbs-first-info');
-  firstInfo?.addEventListener('click', () => {
-    const help = document.getElementById(firstInfo.getAttribute('aria-controls'));
-    help.hidden = !help.hidden;
-    firstInfo.setAttribute('aria-expanded', String(!help.hidden));
-  });
+  function setExpanded(button, open) {
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  for (const button of page.querySelectorAll('.dbs-first-info, .dbs-recap-info, .dbs-record')) {
+    button.addEventListener('click', () => setExpanded(button, button.getAttribute('aria-expanded') !== 'true'));
+  }
   firstMeeting?.addEventListener('change', updateMeeting);
   if (firstMeeting) updateMeeting();
   showMode(params.get('mode') === 'guide' ? 'guide' : 'facilitate');
@@ -376,7 +377,7 @@
     draft.entries.forEach(values => addEntry(false, values));
   } else addEntry();
   meeting.value = draft.meeting || '';
-  recap.open = Boolean(draft.meeting || rows().some(row => row.some(Boolean)));
+  setExpanded(recap.querySelector('.dbs-record'), Boolean(draft.meeting || rows().some(row => row.some(Boolean))));
   draft = null;
   updateActions();
   share.hidden = typeof navigator.share !== 'function';

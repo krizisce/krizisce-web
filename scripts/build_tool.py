@@ -231,12 +231,15 @@ def b_myfriends_overview(b, k, lang, numbers):
                      f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
     current_ids = {item["id"] for item in b["items"]}
     for source, overview in myfriends_overviews(lang):
-        for item in overview["items"]:
-            current = item["id"] in current_ids
-            href = "#" + item["id"] if current else url(source, lang)
-            label = item["h"] if current else f'{item["h"]} · {source[lang]["title_plain"]}'
-            links.append(f'<a href="{esc(href)}" tabindex="0" aria-label="{esc(label)}">'
-                         f'<path d="{esc(paths[item["id"]])}"/></a>')
+        items = overview["items"]
+        if current_ids == {item["id"] for item in items}:
+            targets = [("#" + item["id"], item["h"], [item]) for item in items]
+        else:
+            # One focusable link and hover state for the whole remote movement.
+            targets = [(url(source, lang), source[lang]["title_plain"], items)]
+        for href, label, regions in targets:
+            shapes = "".join(f'<path d="{esc(paths[item["id"]])}"/>' for item in regions)
+            links.append(f'<a href="{esc(href)}" tabindex="0" aria-label="{esc(label)}">{shapes}</a>')
     cards_html = f'<ul class="tool-cards" role="list">{"".join(cards)}</ul>'
     art = (f'<nav class="myfriends-art" aria-label="{esc(b["nav_label"])}">'
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
@@ -1022,15 +1025,18 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
         content.append('<script src="/viri/scripture-sets.js" defer></script>')
         return "\n".join(content)
     expandable = practices or b.get("expandable")
+    bulk = ""
     if expandable and len(groups) > 1:
         from build_viri import SL, EN
         labels = SL if lang == "sl" else EN
         targets = " ".join(esc(group["id"]) + "-section" for group in groups)
-        content.append(f'<div class="practice-bulk" hidden><div class="wrap">'
-                       f'<button type="button" aria-controls="{targets}" '
-                       f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
-                       f'{esc(labels["expand_all"])}</button></div></div>'
-                       '<script src="/assets/practice-toggle.js" defer></script>')
+        bulk = (f'<div class="practice-bulk" hidden><div class="wrap">'
+                f'<button type="button" aria-controls="{targets}" '
+                f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
+                f'{esc(labels["expand_all"])}</button></div>'
+                '<script src="/assets/practice-toggle.js" defer></script></div>')
+        if not practices:
+            content.append(bulk)
     for group_index, group in enumerate(groups, 1):
         anchor = esc(group["id"])
         key = f"{k}.{group_index}"
@@ -1078,6 +1084,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
             inner = f'<details class="pathway-role practice">{summary}{inner}</details>'
         content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        f'<div class="wrap">{inner}</div></section>')
+    if practices and bulk:
+        content.append(bulk)
     return "\n".join(content)
 
 
@@ -1371,7 +1379,10 @@ def build(tool, lang):
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'
     last_block = c["blocks"][-1] if c["blocks"] else {}
-    related_divider = tool.get("related_divider") or (
+    ends_on_paper = (last_block.get("type") == "handbook" and last_block.get("banded")
+                     and not last_block.get("categories") and not training
+                     and len(last_block["sections"]) % 2 == int(last_block.get("paper_first", False)))
+    related_divider = tool.get("related_divider") or ends_on_paper or (
         last_block.get("type") in ("steps", "prayer_wheel") and last_block.get("paper") and not training)
     has_divider = (meeting_guide_divider or related_divider or training_divider
                    or any(b["type"] == "handbook" and b.get("nav_divider") for b in c["blocks"]))

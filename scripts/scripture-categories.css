@@ -32,12 +32,10 @@
 .scripture-category .scripture-set{margin:0;border-bottom:1px solid var(--rule);scroll-margin-block-start:12px}
 .scripture-set summary{display:block;cursor:pointer;list-style:none;padding-block:14px;border-radius:4px;scroll-margin-block-start:12px}
 .scripture-set summary::-webkit-details-marker{display:none}
-.scripture-set summary h3{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:4px 12px;color:var(--navy);font:600 clamp(17px,2.1vw,21px)/1.3 var(--sans)}
-.scripture-set-description{grid-column:1;color:var(--ink-soft);font:400 16px/1.5 var(--sans)}
-.scripture-set summary .pm{grid-area:1/2/span 2;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;color:var(--blue)}
-.scripture-set summary .pm svg{width:14px;height:14px}
-.scripture-set[open] summary .pm svg{transform:rotate(45deg)}
-.scripture-set summary:hover .pm,.scripture-set[open] summary .pm{background:var(--navy);border-color:var(--navy);color:var(--ivory)}
+.scripture-set summary h3{display:grid;grid-template-columns:minmax(0,1fr) var(--small);gap:6px 12px;color:var(--navy)}
+.scripture-set-description{grid-column:1/-1;color:var(--ink-soft)}
+.scripture-set[open]:has(.scripture-set-passages>p) .scripture-set-description{display:none}
+.scripture-set summary .pm{grid-area:1/-2;align-self:start;margin-top:.125em}
 .scripture-set-passages{padding-block:0 20px}
 .scripture-set-passages>p{max-width:70ch;margin:0 0 12px;color:var(--ink-soft)}
 .scripture-set-passages .group h4{display:flex;align-items:center;gap:8px;font:700 var(--small)/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
@@ -48,7 +46,6 @@
   .scripture-category.handbook-band{padding-block:0}
   .scripture-category h2,.scripture-set summary,.scripture-set-passages .group h4{break-after:avoid}
   .scripture-set summary h3{display:block}
-  .scripture-set-description{display:block}
   .scripture-set summary .pm{display:none}
 }
 
@@ -56,40 +53,28 @@
 .scripture-category-nav summary::-webkit-details-marker{display:none}
 .scripture-category-nav summary h2{display:flex;align-items:center;justify-content:space-between;margin:0}
 .scripture-category-nav ul{margin-top:12px}
-.scripture-category-nav .pm,.set-share:not([hidden]):has(+.scripture-set[open]){
-  display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;
+.scripture-category-nav .pm,.scripture-set summary .pm,.set-share:not([hidden]):has(+.scripture-set[open]){
+  display:grid;place-items:center;flex:none;width:var(--small);height:var(--small);border-radius:50%;
   color:var(--navy);box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
 }
-.scripture-category-nav .pm svg{width:13px;height:13px}
-.scripture-category-nav details[open] .pm{
-  background:var(--navy);color:var(--ivory);box-shadow:none
+:is(.scripture-category-nav,.scripture-set) .pm svg{width:50%;height:50%}
+:is(.scripture-category-nav details,.scripture-set)[open]>summary .pm{
+  transform:rotate(45deg);background:var(--navy);color:var(--ivory);box-shadow:none
 }
-.scripture-category-nav details[open] .pm{transform:rotate(45deg)}
-.scripture-hint{font-size:.95rem;color:var(--ink-soft)}
+.scripture-hint{color:var(--ink-soft)}
 .set-item{position:relative}
 .handbook-copy>.set-item{margin:0;border-bottom:1px solid var(--rule)}
 .scripture-category .scripture-set{border-bottom:0}
-.set-share{display:none;position:absolute;z-index:1;right:52px;top:14px;border:0;padding:0;background:transparent;cursor:pointer}
-.set-share:not([hidden]):has(+.scripture-set[open]){width:44px;height:44px}
-.set-share:is(:hover,:focus-visible,:active){background:var(--paper)}
-.paper .set-share:is(:hover,:focus-visible,:active){background:color-mix(in srgb,var(--paper) 94%,var(--navy))}
-.set-share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.set-share{display:none;position:absolute;z-index:1;right:calc(var(--small) + 22px);top:calc(14px + var(--small)*.125);border:0;padding:0;background:transparent;cursor:pointer}
+.set-share::before{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+.set-share:is(:hover,:focus-visible,:active){background:var(--tint)}
+.set-share svg{width:56%;height:56%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media screen{
-  .set-item summary h3{min-height:44px}
-  .set-item:has(.set-share:not([hidden])) .scripture-set[open] summary h3{grid-template-columns:minmax(0,1fr) 44px 44px;column-gap:8px}
-  .set-item summary .pm{grid-column:-2/-1}
-  .scripture-set-description{grid-column:1/-2}
-  .set-item:has(.set-share:not([hidden])) .scripture-set[open] .scripture-set-description{grid-column:1/-3}
+  .set-item:has(.set-share:not([hidden])) .scripture-set[open] summary h3{grid-template-columns:minmax(0,1fr) var(--small) var(--small);column-gap:22px}
   .scripture-set[open]+.set-preview{display:none}
   .passage-match{background:rgba(222,168,60,.16)}
 }
-/* Keep passage links outside the disclosure, aligned with its description. */
 .scripture-set:not([open]):has(+.set-preview:not([hidden])) summary{padding-bottom:4px}
-@media screen and (min-width:601px){
-  .set-item:has(.set-preview:not([hidden])) .scripture-set:not([open]) summary h3{min-height:0}
-  .scripture-set:not([open]):has(+.set-preview:not([hidden])) .pm{position:absolute;right:0;top:14px}
-  .set-preview{padding-inline-end:56px}
-}
 .set-preview{padding-bottom:14px;color:var(--ink-soft)}
 .set-preview>div+div{margin-top:8px}
 .set-preview>div{display:flex;justify-content:space-between;gap:6px 14px;font:400 16px/1.5 var(--sans)}
@@ -100,9 +85,8 @@
   .set-preview>div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
   .set-preview a{justify-self:start;text-align:start}
   .set-item summary h3>span:first-child{overflow-wrap:anywhere}
-  .set-item summary h3 .scripture-set-description,.set-item:has(.set-share:not([hidden])) .scripture-set[open] .scripture-set-description{grid-column:1/-1;grid-row:3}
 }
-@media(prefers-reduced-motion:reduce){.scripture-category-nav .pm,.set-share{transition:none}}
+@media(prefers-reduced-motion:reduce){.scripture-category-nav .pm,.scripture-set .pm,.set-share{transition:none}}
 @media print{
   .set-share,.set-preview,.scripture-hint{display:none!important}
   .scripture-ref{text-decoration:none;color:inherit}
