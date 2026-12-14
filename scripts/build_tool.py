@@ -1250,6 +1250,10 @@ def build(tool, lang):
 <script src="/assets/municipality-map.js" defer></script>
 """.lstrip() if has_group_map else ""
     css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
+    share_script = "/assets/tool-share.js"
+    if tool["id"] == "svetopisemski-sklopi":
+        share_code = (ROOT / "public" / share_script.lstrip("/")).read_bytes()
+        share_script += f"?v={sha256(share_code).hexdigest()[:12]}"
     card_stylesheet = "/assets/resource-cards.css"
     if finder:
         card_styles = (ROOT / "public" / card_stylesheet.lstrip("/")).read_bytes()
@@ -1277,7 +1281,7 @@ def build(tool, lang):
 <link rel="stylesheet" href="{card_stylesheet}">
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/tool-share.js" defer></script>
+<script src="{share_script}" defer></script>
 <script src="/viri/contact.js" defer></script>
 {brand_script}{divider_scripts}{map_assets}<style>
 {css}
