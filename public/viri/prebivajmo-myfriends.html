@@ -25,6 +25,9 @@
 <script src="/assets/site.js" defer></script>
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -207,6 +210,54 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.myfriends-lead{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:clamp(17px,1.6vw,19px);
+}
+.myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
+.myfriends-overview#sow{--myfriends-accent:var(--blue)}
+.myfriends-overview#root{--myfriends-accent:var(--mid)}
+.myfriends-overview>.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(24px,5vw,72px);
+}
+.myfriends-overview .head{grid-column:1/-1;max-width:none}
+.myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
+.myfriends-overview .tool-cards{grid-template-columns:1fr}
+.myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
+.myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
+.myfriends-art{justify-self:center;width:min(100%,480px)}
+.myfriends-art svg{display:block;width:100%;height:auto}
+.myfriends-art a path{fill:transparent;cursor:pointer}
+.myfriends-art a:is(:hover,:focus-visible) path{
+  fill:var(--myfriends-accent);
+  fill-opacity:.2;
+  stroke:var(--myfriends-accent);
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+}
+:is(#sow,#root) .myfriends-art a:is(:hover,:focus-visible) path{
+  fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
+  fill-opacity:.35;
+}
+.handbook-copy h2{scroll-margin-block-start:16px}
+.verse-section{padding-block:0 clamp(28px,4vw,48px)}
+.verse-section .verse{margin:0}
+.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy>.arrow-list{padding-inline-start:0}
+.handbook-resources{margin-block-start:24px}
+.training-invitation:has(.kz-break){padding-block-start:0}
+.training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+@media screen{
+  .verse-section .verse,.handbook-copy .verse{color:#fff}
+}
+@media(max-width:720px){
+  .myfriends-overview>.wrap{grid-template-columns:1fr}
+  .myfriends-art{width:min(100%,380px);margin-block-start:24px}
+}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
 .pathway{display:block;width:100%;height:auto}
@@ -266,6 +317,23 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
+.handbook-nav-divider .kz-break{min-block-size:37px}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media screen{
+  .handbook-band{padding-block:clamp(40px,5vw,68px)}
+}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .dialogue-pair{break-inside:avoid}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -314,32 +382,30 @@ footer a{text-underline-offset:3px}
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Deli to stran</button>
       </div>
       <p class="meta">Slovensko</p>
+      <div class="myfriends-lead"><p data-key="b1-p">Da bi lahko drugi »prišli in pogledali« Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha. Prebivanje ni le začetek tega lajfstajla, ampak temelj vsega, kar sledi. Nikoli ga ne prerastemo; molitev in odvisnost od Jezusa ostajata v središču vsakega gibanja.</p></div>
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Prebivajmo v Očetu</h2><p data-key="b1-p">Da bi lahko drugi »prišli in pogledali« Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha. Prebivanje ni le začetek tega lajfstajla, ampak temelj vsega, kar sledi. Nikoli ga ne prerastemo; molitev in odvisnost od Jezusa ostajata v središču vsakega gibanja.</p></div><ul class="truths"><li><b data-key="b1.1-h">Ljubezen</b><span data-key="b1.1">Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz življenja z Jezusom.</span></li><li><b data-key="b1.2-h">Molitev</b><span data-key="b1.2">Prisluhnite, kje Bog že deluje, in si vzemite čas za molitev za svoj oikos — ljudi, s katerimi ste v rednem stiku.</span></li><li><b data-key="b1.3-h">Skrb</b><span data-key="b1.3">Opazite resnične potrebe in s preprostimi, vsakdanjimi dejanji skrbi ljudem približajte Božjo ljubezen.</span></li></ul></div></section>
-  <div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#love">Ljubezen</a><a href="#pray">Molitev</a><a href="#care">Skrb</a></nav></div>
-<section class="handbook-section" id="love-section" aria-labelledby="love"><div class="wrap"><div class="handbook-copy"><h2 id="love" tabindex="-1" data-key="b2.1-h">Ljubezen</h2>
-<p data-key="b2.1.1">»Jaz sem trta, vi mladike. Kdor ostane v meni in jaz v njem, ta rodi obilo sadu, kajti brez mene ne morete storiti ničesar.« — Janez 15,4–5</p>
-<p data-key="b2.1.2">Delanje učencev se ne začne z orodji, metodami ali trudom. Začne se s prebivanjem. Brez Jezusa ne moremo storiti ničesar, zato naj poslanstvo izvira iz prejemanja Očetove ljubezni in zanašanja nanj, ne iz krivde, pritiska ali dolžnosti. Ko prebivamo v Jezusu, postane njegova ljubezen vir vsega, kar počnemo, njegovo življenje pa po nas obrodi sad.</p>
-<p data-key="b2.1.3"><b>Kako prejemate Očetovo ljubezen? Kaj lahko začnete početi ta teden, da boste globlje prebivali v Jezusu in bo vse, kar delate za druge, izviralo iz njega?</b></p>
-<ul><li><a href="/viri/cas-z-bogom">Čas z Bogom</a></li></ul></div></div></section>
-<section class="handbook-section" id="pray-section" aria-labelledby="pray"><div class="wrap"><div class="handbook-copy"><h2 id="pray" tabindex="-1" data-key="b2.2-h">Molitev</h2>
+  <section class="myfriends-overview"><div class="wrap"><div class="head"><h2 data-key="b1-h">Prebivajmo v Očetu</h2></div><ul class="tool-cards" role="list"><li><a class="tool-card" href="#love"><span class="tool-title" data-key="b1.1-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ljubezen</span><span class="tool-desc" data-key="b1.1">Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz življenja z Jezusom.</span></a></li><li><a class="tool-card" href="#pray"><span class="tool-title" data-key="b1.2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev</span><span class="tool-desc" data-key="b1.2">Prisluhnite, kje Bog že deluje, in si vzemite čas za molitev za svoj oikos — ljudi, s katerimi ste v rednem stiku.</span></a></li><li><a class="tool-card" href="#care"><span class="tool-title" data-key="b1.3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Skrb</span><span class="tool-desc" data-key="b1.3">Opazite resnične potrebe in s preprostimi, vsakdanjimi dejanji skrbi ljudem približajte Božjo ljubezen.</span></a></li></ul><nav class="myfriends-art" aria-label="Na tej strani"><svg viewBox="0 0 600 600"><image href="/assets/myfriends-love-pray-care-sl.svg" width="100%" height="100%" aria-hidden="true"/><a href="#love" tabindex="0" aria-label="Ljubezen"><path d="M256.8,111.7q-12.7,3.2-25.3,6.4c-4,1-6.4,5.1-5.4,9.1q3,11.7,6,23.5c-37.9-24.5-87-22.9-123.1,4.1q-13.9-.9-27.8-1.8c-2.3-.1-4.1-2.2-4-4.5q.9-14.5,1.8-28.9C130.6,79.6,201.8,76.4,256.8,111.7Z"/></a><a href="#pray" tabindex="0" aria-label="Molitev"><path d="M81,156.2q12.1.7,24.2,1.5c-36.6,29.8-49.5,80-31.9,123.9q-4.3,13.1-8.7,26.3c-.8,2.3-3.2,3.5-5.5,2.7q-13.7-4.5-27.4-9.1c-26.7-62.9-8.8-135.9,44-179.2q-.8,13-1.6,26C73.8,152.4,76.9,155.9,81,156.2Z"/></a><a href="#care" tabindex="0" aria-label="Skrb"><path d="M317.2,107.6q4.4,13.1,8.9,26.3c-8.5,21.5-9.8,45.2-3.8,67.5,20.7,77.4-21.3,157.7-96.6,184.8-75.4,27.1-158.9-8-192.3-80.8q12.4,4.1,24.7,8.2c3.9,1.3,8.2-.8,9.5-4.7q3.8-11.5,7.6-23c13.9,30.6,41.2,53,73.9,60.5,32.8,7.6,67.1-.5,93-21.8,25.9-21.4,40.4-53.6,39.2-87.2-1.2-33.5-17.9-64.6-45.3-84.1q-3.4-13.4-6.8-26.9c-.6-2.3.8-4.6,3.1-5.2q14-3.6,28-7.2c6.7,4.6,12.9,9.6,18.7,15.1q2.3-7.6,5.3-14.9,13.7-4.6,27.4-9.3C314,104.1,316.4,105.3,317.2,107.6Z"/></a></svg></nav></div></section>
+  <section class="handbook-section handbook-band paper" id="love-section" aria-labelledby="love"><div class="wrap"><div class="handbook-copy"><h2 id="love" tabindex="-1" data-key="b2.1-h">Ljubezen</h2>
+<figure class="verse"><blockquote><p data-key="b2.1-verse">»Jaz sem trta, vi mladike. Kdor ostane v meni in jaz v njem, ta rodi obilo sadu, kajti brez mene ne morete storiti ničesar.«</p></blockquote><figcaption>Janez 15,4–5</figcaption></figure>
+<p data-key="b2.1.1">Delanje učencev se ne začne z orodji, metodami ali trudom. Začne se s prebivanjem. Brez Jezusa ne moremo storiti ničesar, zato naj poslanstvo izvira iz prejemanja Očetove ljubezni in zanašanja nanj, ne iz krivde, pritiska ali dolžnosti. Ko prebivamo v Jezusu, postane njegova ljubezen vir vsega, kar počnemo, njegovo življenje pa po nas obrodi sad.</p>
+<p data-key="b2.1.2"><b>Kako prejemate Očetovo ljubezen? Kaj lahko začnete početi ta teden, da boste globlje prebivali v Jezusu in bo vse, kar delate za druge, izviralo iz njega?</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/cas-z-bogom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Čas z Bogom</span><span class="tool-desc">Učite se slišati Boga skozi Sveto pismo in molitev.</span></a></li><li><a class="tool-card" href="/viri/biti-napolnjen-s-svetim-duhom"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Biti napolnjen s Svetim Duhom</span><span class="tool-desc">Predajte nadzor Jezusu in se zanašajte na Svetega Duha, tudi s prakso Duhovnega dihanja.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band" id="pray-section" aria-labelledby="pray"><div class="wrap"><div class="handbook-copy"><h2 id="pray" tabindex="-1" data-key="b2.2-h">Molitev</h2>
 <p data-key="b2.2.1">Božja ljubezen je vir vsega, kar počnemo, molitev pa nam pomaga ostati blizu njegovemu srcu. Molitev ni le orodje, ki podpira gibanje, ampak delo, iz katerega gibanje nastaja. Ko prebivamo v njem, on oblikuje naša srca in molitve. Prisluhnemo mu, da prepoznamo, kje že deluje, ga prosimo, da svojo ljubezen in kraljestvo približa ljudem okoli nas, ter se odzivamo na to, kar nam pokaže.</p>
-<p data-key="b2.2.2"><b>Kakšen ritem molitve vam bo pomagal prisluhniti Bogu, prepoznati, kje že deluje, in v molitvi posredovati za ljudi v vašem oikosu?</b></p>
-<ul><li><a href="/viri/molitveni-koledar">Molitveni koledar</a></li></ul></div></div></section>
-<section class="handbook-section" id="care-section" aria-labelledby="care"><div class="wrap"><div class="handbook-copy"><h2 id="care" tabindex="-1" data-key="b2.3-h">Skrb</h2>
-<p data-key="b2.3.1">»Lačen sem bil in ste mi dali jesti, žejen sem bil in ste mi dali piti, tujec sem bil in ste me sprejeli.« — Matej 25,34–36</p>
-<p data-key="b2.3.2">Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako je videti življenje z Jezusom.</p>
-<p data-key="b2.3.3"><b>Vrnite se k svojemu Zemljevidu oikos. Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega še ne veste, jim najprej prisluhnite. Izberite en preprost način, kako boste zanje poskrbeli.</b></p>
-<ul><li><a href="/viri/zemljevid-oikos">Zemljevid oikos</a></li></ul></div></div></section>
+<p data-key="b2.2.2"><b>Kakšen ritem molitve vam bo pomagal prisluhniti Bogu, prepoznati, kje že deluje, in v molitvi posredovati za ljudi v vašem oikosu?</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/molitveni-koledar"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni koledar</span><span class="tool-desc">Uporabite mesečni koledar, da boste vztrajno in zavestno molili za ljudi v svojem oikosu.</span></a></li><li><a class="tool-card" href="/viri/molitev-poslusanja"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev poslušanja</span><span class="tool-desc">Prisluhnite, kje Bog morda že deluje in kako vas vodi k odzivu.</span></a></li><li><a class="tool-card" href="/viri/molitveni-sprehod"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitveni sprehod</span><span class="tool-desc">Med sprehodom prisluhnite, kje Bog že deluje, in v molitvi posredujte za ljudi in kraje.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band paper" id="care-section" aria-labelledby="care"><div class="wrap"><div class="handbook-copy"><h2 id="care" tabindex="-1" data-key="b2.3-h">Skrb</h2>
+<figure class="verse"><blockquote><p data-key="b2.3-verse">»Lačen sem bil in ste mi dali jesti, žejen sem bil in ste mi dali piti, tujec sem bil in ste me sprejeli.«</p></blockquote><figcaption>Matej 25,34–36</figcaption></figure>
+<p data-key="b2.3.1">Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako je videti življenje z Jezusom.</p>
+<p data-key="b2.3.2"><b>Vrnite se k svojemu Zemljevidu oikos. Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega še ne veste, jim najprej prisluhnite. Izberite en preprost način, kako boste zanje poskrbeli.</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/zemljevid-oikos"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zemljevid oikos</span><span class="tool-desc">Prepoznajte ljudi in okolja odnosov, kamor vas je Bog že postavil ali poslal.</span></a></li></ul></div></div></section>
   <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">Ta teden</h2><p data-key="b3">Zapišite en korak, ki ga boste naredili ta teden, in kdaj ga boste naredili.</p></div></div></div></section>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Nadaljujte z MyFriends</h2>
-        <p data-key="myfriends-training-p">Z MyFriends se učimo živeti Pot delanja učencev tako, da orodja in veščine uporabljamo v vsakdanjem življenju. Skupaj se učimo Jezusovega načina življenja in med tednom v svojih odnosih vadimo preproste navade delanja učencev. Ko se spet srečamo, se pogovorimo o tem, kaj smo izkusili, prilagodimo naslednje korake in rastemo naprej.</p>
+        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Vadite skupaj z MyFriends</h2>
+        <p data-key="myfriends-training-p">Na usposabljanju MyFriends te korake vadite z drugimi in jih med srečanji preizkušate v vsakdanjih odnosih. Ko se spet srečate, se pogovorite o tem, kako je šlo, in se učite, kako prijateljem pomagati narediti naslednji korak z Jezusom.</p>
       </div>
       <a class="btn" href="/myfriends" data-key="myfriends-training-link">Več o usposabljanju MyFriends <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
     </div>

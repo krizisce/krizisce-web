@@ -25,6 +25,9 @@
 <script src="/assets/site.js" defer></script>
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -207,6 +210,54 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.myfriends-lead{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:clamp(17px,1.6vw,19px);
+}
+.myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
+.myfriends-overview#sow{--myfriends-accent:var(--blue)}
+.myfriends-overview#root{--myfriends-accent:var(--mid)}
+.myfriends-overview>.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(24px,5vw,72px);
+}
+.myfriends-overview .head{grid-column:1/-1;max-width:none}
+.myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
+.myfriends-overview .tool-cards{grid-template-columns:1fr}
+.myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
+.myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
+.myfriends-art{justify-self:center;width:min(100%,480px)}
+.myfriends-art svg{display:block;width:100%;height:auto}
+.myfriends-art a path{fill:transparent;cursor:pointer}
+.myfriends-art a:is(:hover,:focus-visible) path{
+  fill:var(--myfriends-accent);
+  fill-opacity:.2;
+  stroke:var(--myfriends-accent);
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+}
+:is(#sow,#root) .myfriends-art a:is(:hover,:focus-visible) path{
+  fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
+  fill-opacity:.35;
+}
+.handbook-copy h2{scroll-margin-block-start:16px}
+.verse-section{padding-block:0 clamp(28px,4vw,48px)}
+.verse-section .verse{margin:0}
+.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy>.arrow-list{padding-inline-start:0}
+.handbook-resources{margin-block-start:24px}
+.training-invitation:has(.kz-break){padding-block-start:0}
+.training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+@media screen{
+  .verse-section .verse,.handbook-copy .verse{color:#fff}
+}
+@media(max-width:720px){
+  .myfriends-overview>.wrap{grid-template-columns:1fr}
+  .myfriends-art{width:min(100%,380px);margin-block-start:24px}
+}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
 .pathway{display:block;width:100%;height:auto}
@@ -266,6 +317,23 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
+.handbook-nav-divider .kz-break{min-block-size:37px}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media screen{
+  .handbook-band{padding-block:clamp(40px,5vw,68px)}
+}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .dialogue-pair{break-inside:avoid}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -314,36 +382,36 @@ footer a{text-underline-offset:3px}
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Share this page</button>
       </div>
       <p class="meta">English</p>
-      <figure class="verse"><blockquote><p data-key="verse">“We have found the Messiah” (which means Christ). He brought him to Jesus.</p></blockquote><figcaption>John 1:40–42a</figcaption></figure>
+      <div class="myfriends-lead"><p data-key="b1-p">When God reveals spiritually open people, we help them take root in His Word by opening Scripture with them and their friends where they are. Discovery Guides help the group discover Jesus and depend on Him rather than on a leader, while others come alongside to model and assist without taking over. As they read, apply, and share God&#x27;s Word together as a Discovery Group, they move toward Jesus&#x27; call to &quot;repent and believe.&quot;</p></div>
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Take Root in the Word</h2><p data-key="b1-p">When God reveals spiritually open people, we help them take root in His Word by opening Scripture with them and their friends where they are. Discovery Guides help the group discover Jesus and depend on Him rather than on a leader, while others come alongside to model and assist without taking over. As they read, apply, and share God&#x27;s Word together as a Discovery Group, they move toward Jesus&#x27; call to &quot;repent and believe.&quot;</p></div><ul class="blist"><li data-key="b1.1"><b>Gather</b> · Equip spiritually open friends to gather people they already know for Discovery Bible Study (DBS).</li><li data-key="b1.2"><b>Discover</b> · Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word together.</li><li data-key="b1.3"><b>Celebrate</b> · Invite those who are ready to repent and believe. Celebrate new life in Jesus with the people close to them.</li><li data-key="b1.4"><b>Commit</b> · Build shared commitment to Jesus, one another, and mission as a Spiritual Family.</li></ul></div></section>
-  <div class="wrap"><nav class="overview-nav" aria-label="On this page"><a href="#gather">Gather</a><a href="#discover">Discover</a><a href="#celebrate">Celebrate</a><a href="#commit">Commit</a></nav></div>
-<section class="handbook-section" id="gather-section" aria-labelledby="gather"><div class="wrap"><div class="handbook-copy"><h2 id="gather" tabindex="-1" data-key="b2.1-h">5. Gather</h2>
-<p data-key="b2.1.1">When friends want to learn more about Jesus, help them invite people they already know. The group starts with relationships where trust already exists. Begin with a group if you can, or with one other person. As they begin to meet regularly, let your friend serve as the Discovery Guide. Come alongside to model and help as your friend leads.</p>
-<h3 data-key="b2.1.2">Help Your Friends Gather People from Their Oikos</h3>
-<ul><li data-key="b2.1.3.1">Encourage your friend to invite people from their oikos who are curious about Jesus.</li><li data-key="b2.1.3.2">Find a time and place that fit their everyday lives, such as over lunch or after work.</li><li data-key="b2.1.3.3">Use Discovery Bible Study and begin with a passage from the Life Principles set.</li></ul>
-<ul><li><a href="/viri/en/discovery-bible-study">Discovery Bible Study</a></li><li><a href="/viri/en/scripture-sets#life-principles">Life Principles</a></li></ul></div></div></section>
-<section class="handbook-section" id="discover-section" aria-labelledby="discover"><div class="wrap"><div class="handbook-copy"><h2 id="discover" tabindex="-1" data-key="b2.2-h">6. Discover</h2>
-<p data-key="b2.2.1">When the group is meeting regularly and wants to learn more about Jesus, begin the Genesis to Jesus set. These passages help the group see how the story of Scripture points to Jesus. The set ends with Nicodemus’s story and an invitation to repent and believe.</p>
-<h3 data-key="b2.2.2">Help the Group Discover Jesus Through the Story of Scripture</h3>
-<ul><li data-key="b2.2.3.1">Meet regularly, ideally weekly, and read the next passage together.</li><li data-key="b2.2.3.2">Ask each person to name one concrete “I will” step to put the passage into practice.</li><li data-key="b2.2.3.3">Ask whom they could share the passage with or tell about how God is working in their lives.</li></ul>
-<ul><li><a href="/viri/en/scripture-sets#genesis-to-jesus">Genesis to Jesus</a></li></ul></div></div></section>
-<section class="handbook-section" id="celebrate-section" aria-labelledby="celebrate"><div class="wrap"><div class="handbook-copy"><h2 id="celebrate" tabindex="-1" data-key="b2.3-h">7. Celebrate</h2>
-<p data-key="b2.3.1">When someone is ready, invite them to repent and believe in Jesus, even while others are still discovering. Repentance and faith mean turning from our own way, trusting Jesus, and surrendering to Him as Lord.</p>
-<p data-key="b2.3.2">Encourage them to celebrate new life with friends, family, and others in their oikos. Baptism can be the focus of the celebration as a public expression of faith, or they can mark the decision with a simple gathering.</p>
-<ul><li><a href="/viri/en/3-circles">3 Circles Diagram</a></li></ul></div></div></section>
-<section class="handbook-section" id="commit-section" aria-labelledby="commit"><div class="wrap"><div class="handbook-copy"><h2 id="commit" tabindex="-1" data-key="b2.4-h">8. Commit</h2>
-<p data-key="b2.4.1">Help new disciples grow as a Spiritual Family that depends on Jesus, worships together, cares for one another, and lives on mission. That commitment takes shape in ordinary life as they eat together, help and serve one another, forgive each other, and walk through hard seasons side by side.</p>
-<ul><li><a href="/viri/en/family-table">Family Table</a></li></ul></div></div></section>
+  <section id="root" class="myfriends-overview"><div class="wrap"><div class="head"><h2 data-key="b1-h">Take Root in the Word</h2></div><ul class="tool-cards" role="list"><li><a class="tool-card" href="#gather"><span class="tool-title" data-key="b1.1-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Gather</span><span class="tool-desc" data-key="b1.1">Equip spiritually open friends to gather people they already know for Discovery Bible Study (DBS).</span></a></li><li><a class="tool-card" href="#discover"><span class="tool-title" data-key="b1.2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discover</span><span class="tool-desc" data-key="b1.2">Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word together.</span></a></li><li><a class="tool-card" href="#celebrate"><span class="tool-title" data-key="b1.3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Celebrate</span><span class="tool-desc" data-key="b1.3">Invite those who are ready to repent and believe. Celebrate new life in Jesus with the people close to them.</span></a></li><li><a class="tool-card" href="#commit"><span class="tool-title" data-key="b1.4-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Commit</span><span class="tool-desc" data-key="b1.4">Build shared commitment to Jesus, one another, and mission as a Spiritual Family.</span></a></li></ul><nav class="myfriends-art" aria-label="On this page"><svg viewBox="0 0 600 600"><image href="/assets/myfriends-root-en.svg" width="100%" height="100%" aria-hidden="true"/><a href="#gather" tabindex="0" aria-label="Gather"><path d="M291.8,320.1q13.7,4.7,27.4,9.4c-36.7,14.9-61.8,49.2-64.9,88.7q-11.2,12-22.3,24c-1.6,1.8-4.3,1.9-6.1.3q-12.1-11.3-24.2-22.5c2.5-60.5,39.6-114.2,95.2-138q-4.8,14.3-9.7,28.7C285.9,314.6,287.9,318.8,291.8,320.1Z"/></a><a href="#discover" tabindex="0" aria-label="Discover"><path d="M337.1,552.4c1.2,2,.5,4.6-1.5,5.8l-28.5,16.8c-64-22.3-106.6-83.1-105.6-150.8q11.2,10.3,22.3,20.6c3,2.8,7.7,2.6,10.5-.4q9.9-10.7,19.7-21.3c-1.5,44.4,25.2,84.8,66.5,101Q328.8,538.2,337.1,552.4Z"/></a><a href="#celebrate" tabindex="0" aria-label="Celebrate"><path d="M478.1,486.7q3.9,16.1,7.8,32.2c-39.8,54.8-110.3,78-174.9,57.4q13.1-7.7,26.2-15.3c3.5-2.1,4.7-6.7,2.6-10.2q-7.3-12.5-14.6-25c42,14.2,88.5.4,115.9-34.5q15.9-3.9,31.8-7.7C475.2,483,477.6,484.4,478.1,486.7Z"/></a><a href="#commit" tabindex="0" aria-label="Commit"><path d="M506.2,372.1c17.7,47.8,11,101.3-17.9,143.4q-3.5-14.8-7.1-29.5c-1-4-5-6.5-9-5.5q-14.1,3.4-28.1,6.8c19.9-27.9,24.9-63.9,13.2-96.2-11.6-32.3-38.3-56.9-71.5-65.8-20.4-5.5-42-4.6-62,2.4q-15.5-5.3-31-10.5c-2.2-.8-3.4-3.2-2.7-5.5q5.4-15.6,10.7-31.3c2.6-1,5.2-2,7.9-2.9-16.1-18.2-27.7-39.9-34-63.3-5.5-20.6-17.2-39-33.4-52.8q-4.1-16.3-8.3-32.7c-.6-2.3.8-4.7,3.1-5.3q15.8-4,31.5-8c3.4,2.6,6.7,5.2,9.9,8.1.9-2.7,1.9-5.3,2.9-8q15.7-5.3,31.3-10.6c2.3-.8,4.7.4,5.5,2.7q5.2,15.5,10.5,31c-20.3,57.6,12.7,120.3,71.7,136.1C448.7,287.9,488.5,324.2,506.2,372.1Z"/></a></svg></nav></div></section>
+  <section class="handbook-section handbook-band paper" id="gather-section" aria-labelledby="gather"><div class="wrap"><div class="handbook-copy"><h2 id="gather" tabindex="-1" data-key="b2.1-h">5. Gather</h2>
+<figure class="verse"><blockquote><p data-key="b2.1-verse">One of the two who heard John speak and followed Jesus was Andrew, Simon Peter&#x27;s brother. He first found his own brother Simon and said to him, “We have found the Messiah” (which means Christ). He brought him to Jesus.</p></blockquote><figcaption>John 1:40–42a</figcaption></figure>
+<p data-key="b2.1.1">As you sow seeds of the Kingdom with your friends, some people will become ready to learn more about Jesus. Remember that God&#x27;s heart is not only for your friends, but also for their families and the people around them who do not yet know Him (Acts 2:39), so do not shortcut the process by pulling them away from their own relationships and into your group. Encourage them to share with others in their oikos. Because these people already share relationships and everyday life, the group they gather often begins with natural trust and connection.</p>
+<p data-key="b2.1.2">Help them gather those who are open to take root in God&#x27;s Word by reading, applying, and sharing it together through the Discovery Bible Study (DBS). Ideally, begin with a group, though you may start with one other person. As they meet regularly, they become a Discovery Group, with your friend serving as the Discovery Guide. Come alongside to model and assist without taking over.</p>
+<h3 data-key="b2.1.3">In Practice: Help Your Friends Gather People from Their Oikos</h3>
+<p data-key="b2.1.4">From the beginning, look for ways to help your friends gather others and take ownership of the group, not just meet with you one-on-one.</p>
+<ol><li data-key="b2.1.5.1">Equip your friends to share their experiences with Jesus and pray with people in their oikos. This will help them notice who is most spiritually open, especially those who begin sharing what they experience and inviting others in their oikos to discover more. Those interested in learning more about Jesus can then be gathered into a group.</li><li data-key="b2.1.5.2">Encourage them to gather people from their own relationships.</li><li data-key="b2.1.5.3">Help the group gather in everyday places: after work, at the gym, over lunch, or at the playground while the children play.</li><li data-key="b2.1.5.4">Start with the Life Principles Scripture set.</li></ol></div></div></section>
+<section class="handbook-section handbook-band" id="discover-section" aria-labelledby="discover"><div class="wrap"><div class="handbook-copy"><h2 id="discover" tabindex="-1" data-key="b2.2-h">6. Discover</h2>
+<p data-key="b2.2.1">Once a Discovery Group is meeting consistently and is eager to learn more about Jesus, a Discovery Guide can help the group take root in the Word by beginning the Genesis to Jesus Scripture set. This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God.</p>
+<p data-key="b2.2.2">As the group reads, applies, and shares God&#x27;s Word together, people begin to see how the story of Scripture points to Jesus. They discover the love of God, the sinfulness of humanity, and the person and work of Jesus. At the same time, their lives begin to change as they respond to the Word with obedience through their &quot;I will&quot; steps and share with others how God is working in their lives. As they obey and share what they are reading, they are not only learning the Bible—they are being shaped by it. The Scripture set culminates in the story of Nicodemus and a challenge to repent and believe by surrendering to Jesus and receiving the new life He gives.</p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/discovery-bible-study"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discovery Bible Study</span><span class="tool-desc">Help the group read, apply, and share God’s Word simply and reproducibly.</span></a></li><li><a class="tool-card" href="/viri/en/scripture-sets#genesis-to-jesus"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Genesis to Jesus</span><span class="tool-desc">Follow the story of Scripture from creation to Jesus and His invitation to new life.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band paper" id="celebrate-section" aria-labelledby="celebrate"><div class="wrap"><div class="handbook-copy"><h2 id="celebrate" tabindex="-1" data-key="b2.3-h">7. Celebrate</h2>
+<p data-key="b2.3.1">As people become ready—whether during Genesis to Jesus or after completing it—invite them to repent and believe in Jesus. Do not wait for the whole group to be ready. Continue helping others discover Jesus while those who surrender begin taking deeper steps with Him and His people. Use the 3 Circles Diagram to summarize the gospel and invite a response.</p>
+<p data-key="b2.3.2">To repent and believe is more than agreeing that what we have learned about Jesus is true or simply wanting His forgiveness. It means turning from our own way, trusting Him, and surrendering to Him as Lord. This is the most important decision a person can make. When people take that step, encourage them to share it with others. Like other important milestones in life, it should be celebrated with friends, family, and others in their oikos. Often, the celebration can center on baptism as a public expression of faith and new life in Jesus. At other times, the decision can be celebrated through another simple gathering. Celebration highlights both the importance and the public nature of the decision.</p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/3-circles"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>3 Circles Diagram</span><span class="tool-desc">Summarize the gospel clearly when people are ready to repent and believe.</span></a></li><li><a class="tool-card" href="/viri/en/microchurch-practices#baptism"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Baptism</span><span class="tool-desc">Explore what baptism means and how to celebrate it with the people in your oikos.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band" id="commit-section" aria-labelledby="commit"><div class="wrap"><div class="handbook-copy"><h2 id="commit" tabindex="-1" data-key="b2.4-h">8. Commit</h2>
+<p data-key="b2.4.1">As people begin walking with Jesus, they need more than information. They need community and a Spiritual Family to help them grow in His way and live it out together. Like a healthy family, everyday life matters: eating together, helping one another, serving, celebrating, confessing sin, forgiving, and walking through hard seasons side by side. Spiritual Parents help nurture this kind of life, but the goal is not dependence on them. The goal is mature disciples who depend on Christ, obey Him, worship together, care for one another, and live on mission as a family.</p>
+<p data-key="b2.4.2">A Spiritual Family is a small group of ordinary people who have surrendered to Jesus, live in everyday gospel community, and take responsibility for Jesus&#x27; mission within a network of relationships. It may grow within an existing church or intentionally live as a microchurch. A microchurch is a Spiritual Family that intentionally lives as a simple and reproducible expression of the Church and takes responsibility for practicing church-family life together.</p>
+<p data-key="b2.4.3">In either case, the goal is the same: new followers of Jesus are welcomed, strengthened, and equipped to walk with Him and, in time, help others do the same. As we live this life on mission together, Spiritual Families can become known for their love, care, and shared life, opening the way for multiplication.</p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/family-table"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Family Table</span><span class="tool-desc">Gather as a family around worship, God’s Word, prayer, care, obedience, and mission.</span></a></li><li><a class="tool-card" href="/viri/en/what-is-a-microchurch"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>What is a Microchurch?</span><span class="tool-desc">Explore what a microchurch is and how a Spiritual Family lives out worship, community, and mission.</span></a></li></ul></div></div></section>
   <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">This week</h2><p data-key="b3">Who among your friends wants to learn more about Jesus? Ask whom they’d like to invite to open the Bible together, and offer to help them get started.</p></div></div></div></section>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Do more with MyFriends</h2>
-        <p data-key="myfriends-training-p">MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practice simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.</p>
+        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Practice together with MyFriends</h2>
+        <p data-key="myfriends-training-p">In MyFriends training, you’ll practice these steps with others and try them in your everyday relationships between meetings. When you meet again, you’ll talk through what happened and learn how to help your friends take their next step with Jesus.</p>
       </div>
       <a class="btn" href="/en/myfriends" data-key="myfriends-training-link">Learn about MyFriends training <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
     </div>

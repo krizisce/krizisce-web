@@ -25,6 +25,9 @@
 <script src="/assets/site.js" defer></script>
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -207,6 +210,54 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.myfriends-lead{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:clamp(17px,1.6vw,19px);
+}
+.myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
+.myfriends-overview#sow{--myfriends-accent:var(--blue)}
+.myfriends-overview#root{--myfriends-accent:var(--mid)}
+.myfriends-overview>.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(24px,5vw,72px);
+}
+.myfriends-overview .head{grid-column:1/-1;max-width:none}
+.myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
+.myfriends-overview .tool-cards{grid-template-columns:1fr}
+.myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
+.myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
+.myfriends-art{justify-self:center;width:min(100%,480px)}
+.myfriends-art svg{display:block;width:100%;height:auto}
+.myfriends-art a path{fill:transparent;cursor:pointer}
+.myfriends-art a:is(:hover,:focus-visible) path{
+  fill:var(--myfriends-accent);
+  fill-opacity:.2;
+  stroke:var(--myfriends-accent);
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+}
+:is(#sow,#root) .myfriends-art a:is(:hover,:focus-visible) path{
+  fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
+  fill-opacity:.35;
+}
+.handbook-copy h2{scroll-margin-block-start:16px}
+.verse-section{padding-block:0 clamp(28px,4vw,48px)}
+.verse-section .verse{margin:0}
+.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy>.arrow-list{padding-inline-start:0}
+.handbook-resources{margin-block-start:24px}
+.training-invitation:has(.kz-break){padding-block-start:0}
+.training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+@media screen{
+  .verse-section .verse,.handbook-copy .verse{color:#fff}
+}
+@media(max-width:720px){
+  .myfriends-overview>.wrap{grid-template-columns:1fr}
+  .myfriends-art{width:min(100%,380px);margin-block-start:24px}
+}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
 .pathway{display:block;width:100%;height:auto}
@@ -266,6 +317,23 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
+.handbook-nav-divider .kz-break{min-block-size:37px}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media screen{
+  .handbook-band{padding-block:clamp(40px,5vw,68px)}
+}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .dialogue-pair{break-inside:avoid}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -314,37 +382,47 @@ footer a{text-underline-offset:3px}
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Share this page</button>
       </div>
       <p class="meta">English</p>
-      <figure class="verse"><blockquote><p data-key="verse">“A sower went out to sow.”</p></blockquote><figcaption>Matthew 13:3–9</figcaption></figure>
+      <div class="myfriends-lead"><p data-key="b1-p">Before people are ready for deeper commitment, they often need to begin experiencing Jesus&#x27; way of life and His invitation to &quot;follow me.&quot; As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves. In the parable, seed falls along the path, on rocky ground, among thorns, and on good soil. We may share a story many times before a friend is ready for the next step.</p></div>
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Sow Seeds of the Kingdom</h2><p data-key="b1-p">Before people are ready for deeper commitment, they often need to begin experiencing Jesus&#x27; way of life and His invitation to &quot;follow me.&quot; As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves. In the parable, seed falls along the path, on rocky ground, among thorns, and on good soil. We may share a story many times before a friend is ready for the next step.</p></div><ul class="blist"><li data-key="b1.1"><b>Share</b> · Tell short, recent stories of how Jesus is at work in your life, using everyday language.</li><li data-key="b1.2"><b>Experience</b> · Pray briefly with friends about real needs, trusting Jesus to make Himself known.</li><li data-key="b1.3"><b>Connect</b> · Help friends recognize Jesus at work and respond to Him in their own words.</li><li data-key="b1.4"><b>Release</b> · Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know.</li></ul></div></section>
-  <div class="wrap"><nav class="overview-nav" aria-label="On this page"><a href="#share">Share</a><a href="#experience">Experience</a><a href="#connect">Connect</a><a href="#release">Release</a></nav></div>
-<section class="handbook-section" id="share-section" aria-labelledby="share"><div class="wrap"><div class="handbook-copy"><h2 id="share" tabindex="-1" data-key="b2.1-h">1. Share</h2>
-<p data-key="b2.1.1">“Go home to your friends and tell them how much the Lord has done for you, and how he has had mercy on you.” — Mark 5:15–20</p>
-<p data-key="b2.1.2">Share how your relationship with Jesus is shaping your everyday life right now. A good story can be a small moment when Jesus guided you, comforted you, changed you, or answered a prayer. These stories help friends see what life with Jesus looks like in practice.</p>
-<p data-key="b2.1.3"><b>What kinds of everyday experiences from your life could you share to help others see the difference Jesus makes?</b></p>
-<h3 data-key="b2.1.4">Share a Recent Story of How Jesus Has Been at Work</h3>
-<p data-key="b2.1.5">Keep it to about 30 seconds. Choose something recent that the person you’re talking to can relate to. Use simple, everyday language.</p>
-<ul><li data-key="b2.1.6.1"><b>Before</b> · What was going on in your life?</li><li data-key="b2.1.6.2"><b>What happened</b> · How did you experience Jesus in that situation?</li><li data-key="b2.1.6.3"><b>After</b> · What changed, even in a small way?</li></ul>
-<p data-key="b2.1.7">After you share, follow up with an open question like: &quot;Has anything like that ever happened to you?&quot; or &quot;What do you think about that?&quot;</p></div></div></section>
-<section class="handbook-section" id="experience-section" aria-labelledby="experience"><div class="wrap"><div class="handbook-copy"><h2 id="experience" tabindex="-1" data-key="b2.2-h">2. Experience</h2>
-<p data-key="b2.2.1">As friends hear how Jesus has met you in real situations, trust can grow. When they tell you about a need or worry, offer to pray with them. Bring that specific need to Jesus together and ask Him to act in His love and wisdom. Praying together gives friends a chance to experience His peace and care for themselves.</p>
-<h3 data-key="b2.2.2">Pray with Your Friends to Experience Jesus</h3>
-<p data-key="b2.2.3">Pray to Jesus. Keep it brief, about 15 seconds, and pray with your eyes open. Use everyday language, ask Jesus to meet the need they shared, and trust Him with the outcome.</p>
-<ol><li data-key="b2.2.4.1">When a friend shares a worry or need, explain that asking Jesus for help is something you normally do in situations like this.</li><li data-key="b2.2.4.2">Ask, “Can I pray with you right now, out loud?” Pray if your friend says yes.</li><li data-key="b2.2.4.3">Pray together about the need that was shared. Thank Jesus for His love and care for that friend.</li><li data-key="b2.2.4.4">After the prayer, ask something simple like: &quot;Has anyone ever prayed for you like that before?&quot; or &quot;How did that feel for you?&quot;</li></ol>
-<p data-key="b2.2.5">Even if nothing obvious happens after you pray, you’ve shown practical care and brought your friend’s need to Jesus. Trust Him with the outcome and keep looking for opportunities to share and pray together.</p></div></div></section>
-<section class="handbook-section" id="connect-section" aria-labelledby="connect"><div class="wrap"><div class="handbook-copy"><h2 id="connect" tabindex="-1" data-key="b2.3-h">3. Connect</h2>
-<p data-key="b2.3.1">When a friend senses something after you pray together or sees an answer to prayer, help them recognize that Jesus is at work in their life. Invite them to thank Him and respond in their own words.</p></div></div></section>
-<section class="handbook-section" id="release-section" aria-labelledby="release"><div class="wrap"><div class="handbook-copy"><h2 id="release" tabindex="-1" data-key="b2.4-h">4. Release</h2>
-<p data-key="b2.4.1">Encourage friends to share what they’ve experienced with Jesus and pray with the people in their own oikos. If they want to discover Jesus with others, help them gather friends to open the Bible together. Come alongside as they take the lead.</p></div></div></section>
-  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">This week</h2><p data-key="b3">Ask Jesus to bring to mind people on your Oikos Map. Who is He inviting you to share with or pray with this week? Write down one name and your next step.</p></div></div></div></section>
+  <section id="sow" class="myfriends-overview"><div class="wrap"><div class="head"><h2 data-key="b1-h">Sow Seeds of the Kingdom</h2></div><ul class="tool-cards" role="list"><li><a class="tool-card" href="#share"><span class="tool-title" data-key="b1.1-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Share</span><span class="tool-desc" data-key="b1.1">Tell short, recent stories of how Jesus is at work in your life, using everyday language.</span></a></li><li><a class="tool-card" href="#experience"><span class="tool-title" data-key="b1.2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Experience</span><span class="tool-desc" data-key="b1.2">Pray briefly with friends about real needs, trusting Jesus to make Himself known.</span></a></li><li><a class="tool-card" href="#connect"><span class="tool-title" data-key="b1.3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Connect</span><span class="tool-desc" data-key="b1.3">Help friends recognize Jesus at work and respond to Him in their own words.</span></a></li><li><a class="tool-card" href="#release"><span class="tool-title" data-key="b1.4-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Release</span><span class="tool-desc" data-key="b1.4">Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know.</span></a></li></ul><nav class="myfriends-art" aria-label="On this page"><svg viewBox="0 0 600 600"><image href="/assets/myfriends-sow-en.svg" width="100%" height="100%" aria-hidden="true"/><a href="#share" tabindex="0" aria-label="Share"><path d="M459,43.7c1.4,2,.9,4.7-1,6q-13.3,9.6-26.6,19.1c-44.4-2.1-85.2,24.1-101.9,65.2q-4.7-13.7-9.4-27.4c-1.3-3.9-5.5-6-9.4-4.7q-14.4,4.9-28.7,9.8c26.6-62.3,90.2-100.6,157.7-94.9Q449.4,30.3,459,43.7Z"/></a><a href="#experience" tabindex="0" aria-label="Experience"><path d="M580.3,140.9q-10.1,13-20.2,26.1c-1.4,1.9-4.1,2.3-6,.8q-13-10-26-20c-10.8-43-47.6-74.5-91.8-78.7q11.7-8.4,23.5-16.8c3.4-2.4,4.1-7,1.7-10.4q-8.8-12.3-17.6-24.7C511.2,24.7,566.2,74.6,580.3,140.9Z"/></a><a href="#connect" tabindex="0" aria-label="Connect"><path d="M581.1,145c12.3,66.6-19.5,133.6-78.9,166.2q-15.4-5.8-30.9-11.7c-2.2-.9-3.4-3.3-2.5-5.5q5.8-15.4,11.6-30.7c38.1-22.8,57.7-67.2,48.8-110.7q11.5,8.9,23,17.7c3.2,2.5,7.9,1.9,10.4-1.3Q571.8,157,581.1,145Z"/></a><a href="#release" tabindex="0" aria-label="Release"><path d="M470.2,302.4q14.1,5.4,28.3,10.8c-34.7,17.9-74.9,22.2-112.7,12.1-20.4-5.5-42-4.6-62,2.4q-15.5-5.3-31-10.5c-2.2-.8-3.4-3.2-2.6-5.5q5.3-15.6,10.6-31.3c2.6-1,5.2-2,7.9-2.9-16.1-18.2-27.7-39.9-34-63.3-5.5-20.6-17.1-39-33.4-52.8l-8.3-32.7c-.6-2.3.8-4.7,3.1-5.3q15.8-4,31.5-8,5.1,3.8,9.9,8.1c.9-2.7,1.9-5.3,2.9-8q15.7-5.3,31.3-10.6c2.3-.8,4.7.4,5.5,2.7q5.2,15.5,10.5,31c-14.4,40.8-2.2,86.3,30.7,114.4,32.8,28.2,79.6,33.3,117.8,12.8q-5.2,13.5-10.3,27C464.4,296.7,466.3,301,470.2,302.4Z"/></a></svg></nav></div></section>
+  <section class="verse-section"><div class="wrap"><figure class="verse"><blockquote><p data-key="b2">And he told them many things in parables, saying: “A sower went out to sow. And as he sowed, some seeds fell along the path, and the birds came and devoured them. Other seeds fell on rocky ground, where they did not have much soil, and immediately they sprang up, since they had no depth of soil, but when the sun rose they were scorched. And since they had no root, they withered away. Other seeds fell among thorns, and the thorns grew up and choked them. Other seeds fell on good soil and produced grain, some a hundredfold, some sixty, some thirty. He who has ears, let him hear.”</p></blockquote><figcaption>Matthew 13:3–9</figcaption></figure></div></section>
+  <section class="handbook-section handbook-band paper" id="share-section" aria-labelledby="share"><div class="wrap"><div class="handbook-copy"><h2 id="share" tabindex="-1" data-key="b3.1-h">1. Share</h2>
+<figure class="verse"><blockquote><p data-key="b3.1-verse">“Go home to your friends and tell them how much the Lord has done for you, and how he has had mercy on you.”</p></blockquote><figcaption>Mark 5:19</figcaption></figure>
+<p data-key="b3.1.1">Sharing how Jesus is at work in your everyday life can help people begin to understand who He is. This step is not mainly about sharing your conversion testimony from the past or explaining theological truths. It is about sharing how your relationship with Jesus is shaping your everyday life right now. Share something people can understand and relate to—the simpler, the better. Many of the best stories to share are small, everyday moments—simple stories of how Jesus guides us, provides for us, corrects us, comforts us, answers prayer, or changes us.</p>
+<p data-key="b3.1.2">Many people have never met someone whose relationship with God is personal and active in everyday life. When we share our stories, they can help our friends see what life with Jesus looks like in practice. The goal is not to argue people into believing, but to help them see that Jesus is present and at work in ordinary life. As we keep sowing these stories over time, their hearts may begin to open toward Him.</p>
+<ul class="arrow-list" role="list"><li data-key="b3.1.3.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Many people are more open to a real story from your life than to a theological explanation or debate.</li><li data-key="b3.1.3.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Your friends are interested in your life, so it is natural to share with them what matters most to you.</li><li data-key="b3.1.3.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Sharing your experiences can provoke new thoughts in your friends, such as: &quot;Is it possible that God exists and works in this way?&quot;</li></ul>
+<h3 data-key="b3.1.4">Share a Recent Story of How Jesus Has Been at Work</h3>
+<ul><li data-key="b3.1.5.1">Keep it short—about 30 seconds—so it is easy for others to engage with.</li><li data-key="b3.1.5.2">Share something recent and relevant to the person you are talking to.</li><li data-key="b3.1.5.3">Use simple, everyday language and avoid church or Bible terms your friends may not understand.</li></ul>
+<p data-key="b3.1.6"><b>A helpful way to shape your story is to use three parts:</b></p>
+<ol><li data-key="b3.1.7.1"><b>Before:</b> What was going on in your life?</li><li data-key="b3.1.7.2"><b>What happened:</b> How did you experience Jesus in that situation?</li><li data-key="b3.1.7.3"><b>After:</b> What changed, even in a small way?</li></ol>
+<p data-key="b3.1.8">After you share, follow up with an open question like: &quot;Has anything like that ever happened to you?&quot; or &quot;What do you think about that?&quot;</p>
+<h3 data-key="b3.1.9">Kinds of Everyday Experiences You Can Share</h3>
+<ul class="arrow-list" role="list"><li data-key="b3.1.10.1"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Something you read in the Bible recently</li><li data-key="b3.1.10.2"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Answers to prayer</li><li data-key="b3.1.10.3"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>A new perspective God has given you</li><li data-key="b3.1.10.4"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>A struggle you’re going through with God right now</li><li data-key="b3.1.10.5"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>A way God has provided for you</li></ul></div></div></section>
+<section class="handbook-section handbook-band" id="experience-section" aria-labelledby="experience"><div class="wrap"><div class="handbook-copy"><h2 id="experience" tabindex="-1" data-key="b3.2-h">2. Experience</h2>
+<p data-key="b3.2.1">Having a personal experience with Jesus can help people begin to see that He is real. Experiences do not replace the need to understand who Jesus is and, in time, respond to His call to &quot;repent and believe.&quot; But they can help our friends become more open, more curious, and more willing to consider Him for themselves. As you share honestly about your own life with Jesus, your friends hear how He has met you in real situations. This can build trust, and they may begin to share their own struggles and needs.</p>
+<p data-key="b3.2.2">When they do, it is natural to offer help that comes from Jesus and invite them to experience His Kingdom in a tangible way. When people encounter Jesus for themselves, He begins to move from someone they have only heard about to someone they have experienced personally. This can open their hearts in a new way, because they are no longer only taking your word for it—they have an experience of their own.</p>
+<p data-key="b3.2.3">The most common way we can help our friends experience Jesus is by praying with them when they share a need, worry, or struggle. As we bring that need to Jesus together, we pray simply and expectantly, asking Him to act in His love and wisdom. They may experience His peace, healing, freedom, an answer to prayer, or His love and care in a tangible way.</p>
+<h3 data-key="b3.2.4">In Practice: Pray with Your Friends to Experience Jesus</h3>
+<ul><li data-key="b3.2.5.1">Direct your prayer to Jesus, since the word &quot;God&quot; can mean many different things to different people.</li><li data-key="b3.2.5.2">Pray briefly—about 15 seconds—and pray with your eyes open.</li><li data-key="b3.2.5.3">Keep it simple, specific, and faith-filled. Ask Jesus to meet the need they shared, and trust Him with the outcome. Avoid church language.</li></ul>
+<p data-key="b3.2.6"><b>Your interaction could look like this:</b></p>
+<ol><li data-key="b3.2.7.1">When a friend shares a worry or need, explain that asking Jesus for help is something you normally do in situations like this.</li><li data-key="b3.2.7.2">Ask, &quot;Can I pray with you right now, out loud?&quot;</li><li data-key="b3.2.7.3">Pray together about the need that was shared.</li><li data-key="b3.2.7.4">Thank Jesus for His love and care for that friend.</li><li data-key="b3.2.7.5">After the prayer, ask something simple like: &quot;Has anyone ever prayed for you like that before?&quot; or &quot;How did that feel for you?&quot;</li></ol>
+<p data-key="b3.2.8">It is okay if nothing obvious seems to happen after you pray. Trust Jesus with the outcome. Even when nothing obvious happens, you have shown practical care and brought your friend&#x27;s need to Him. Continue sowing seeds of the Kingdom by looking for other opportunities to share, pray together, and watch for how Jesus continues to work.</p></div></div></section>
+<section class="handbook-section handbook-band paper" id="connect-section" aria-labelledby="connect"><div class="wrap"><div class="handbook-copy"><h2 id="connect" tabindex="-1" data-key="b3.3-h">3. Connect</h2>
+<p data-key="b3.3.1">When our friends experience Jesus in some way, we give the glory to Him, not to ourselves. When they sense something after we pray with them, or see God answer what we asked, we help them recognize that Jesus is at work in their lives right now.</p>
+<p data-key="b3.3.2">We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to &quot;follow me&quot; and move toward Him.</p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band" id="release-section" aria-labelledby="release"><div class="wrap"><div class="handbook-copy"><h2 id="release" tabindex="-1" data-key="b3.4-h">4. Release</h2>
+<p data-key="b3.4.1">For many people, one of the first steps toward following Jesus is sharing their experience of Him with others. People do not need to know everything before they can share what they have experienced with Jesus. From the beginning, we encourage them not only to experience Jesus personally, but to help others experience Him too. Rather than drawing them into our groups, we release them to share with the people already in their own oikos.</p>
+<p data-key="b3.4.2">God often works not only through one person at a time, but through households, friendships, affinities, and whole relational networks. Think about your friends and the communities they are already part of. If a friend regularly goes to the gym and spends time with people there, imagine God&#x27;s love reaching not only that friend, but others at the gym as well. When we release our friends to reach their friends, the good news travels through real relationships and reaches people we could never reach ourselves.</p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/discovery-bible-study"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discovery Bible Study</span><span class="tool-desc">Help the group read, apply, and share God’s Word simply and reproducibly.</span></a></li><li><a class="tool-card" href="/viri/en/mawl"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MAWL</span><span class="tool-desc">Model, assist, watch, and leave others equipped to practice and pass on disciple-making habits.</span></a></li></ul></div></div></section>
+  <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b4-h">This week</h2><p data-key="b4">Ask Jesus to bring to mind people on your Oikos Map. Who is He inviting you to share with or pray with this week? Write down one name and your next step.</p></div></div></div></section>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Do more with MyFriends</h2>
-        <p data-key="myfriends-training-p">MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practice simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.</p>
+        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Practice together with MyFriends</h2>
+        <p data-key="myfriends-training-p">In MyFriends training, you’ll practice these steps with others and try them in your everyday relationships between meetings. When you meet again, you’ll talk through what happened and learn how to help your friends take their next step with Jesus.</p>
       </div>
       <a class="btn" href="/en/myfriends" data-key="myfriends-training-link">Learn about MyFriends training <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
     </div>

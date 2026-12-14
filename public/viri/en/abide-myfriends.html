@@ -25,6 +25,9 @@
 <script src="/assets/site.js" defer></script>
 <script src="/assets/tool-share.js" defer></script>
 <script src="/viri/contact.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+<script src="/assets/kit.js" defer></script>
+<script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <style>
 :root{
   --display:"Poppins","Avenir Next",system-ui,sans-serif;
@@ -207,6 +210,54 @@ footer a{text-underline-offset:3px}
 .chips li{padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);font:500 16px/1.2 var(--sans);color:var(--navy)}
 .attr{color:var(--ink-soft)}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
+.myfriends-lead{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:clamp(17px,1.6vw,19px);
+}
+.myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
+.myfriends-overview#sow{--myfriends-accent:var(--blue)}
+.myfriends-overview#root{--myfriends-accent:var(--mid)}
+.myfriends-overview>.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(24px,5vw,72px);
+}
+.myfriends-overview .head{grid-column:1/-1;max-width:none}
+.myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
+.myfriends-overview .tool-cards{grid-template-columns:1fr}
+.myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
+.myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
+.myfriends-art{justify-self:center;width:min(100%,480px)}
+.myfriends-art svg{display:block;width:100%;height:auto}
+.myfriends-art a path{fill:transparent;cursor:pointer}
+.myfriends-art a:is(:hover,:focus-visible) path{
+  fill:var(--myfriends-accent);
+  fill-opacity:.2;
+  stroke:var(--myfriends-accent);
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+}
+:is(#sow,#root) .myfriends-art a:is(:hover,:focus-visible) path{
+  fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
+  fill-opacity:.35;
+}
+.handbook-copy h2{scroll-margin-block-start:16px}
+.verse-section{padding-block:0 clamp(28px,4vw,48px)}
+.verse-section .verse{margin:0}
+.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy>.arrow-list{padding-inline-start:0}
+.handbook-resources{margin-block-start:24px}
+.training-invitation:has(.kz-break){padding-block-start:0}
+.training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+@media screen{
+  .verse-section .verse,.handbook-copy .verse{color:#fff}
+}
+@media(max-width:720px){
+  .myfriends-overview>.wrap{grid-template-columns:1fr}
+  .myfriends-art{width:min(100%,380px);margin-block-start:24px}
+}
 
 .overview-diagram{display:block;width:min(100%,520px);margin-inline:auto}
 .pathway{display:block;width:100%;height:auto}
@@ -266,6 +317,23 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:18px}
+.handbook-nav-divider{margin-block-start:clamp(22px,3vw,34px)}
+.handbook-nav-divider .kz-break{min-block-size:37px}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media screen{
+  .handbook-band{padding-block:clamp(40px,5vw,68px)}
+}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .dialogue-pair{break-inside:avoid}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -314,32 +382,30 @@ footer a{text-underline-offset:3px}
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg>Share this page</button>
       </div>
       <p class="meta">English</p>
+      <div class="myfriends-lead"><p data-key="b1-p">For others to &quot;come and see&quot; the life of Jesus in us, we must first abide in the Father—receiving His love, listening to His voice, and walking in step with the Holy Spirit. Abiding is not only the beginning of the lifestyle; it is the foundation of everything that follows. We never move beyond it; prayer and dependence on Jesus remain at the heart of every movement.</p></div>
     </div>
   </section>
 
-  <section><div class="wrap"><div class="head"><h2 data-key="b1-h">Abide in the Father</h2><p data-key="b1-p">For others to &quot;come and see&quot; the life of Jesus in us, we must first abide in the Father—receiving His love, listening to His voice, and walking in step with the Holy Spirit. Abiding is not only the beginning of the lifestyle; it is the foundation of everything that follows. We never move beyond it; prayer and dependence on Jesus remain at the heart of every movement.</p></div><ul class="truths"><li><b data-key="b1.1-h">Love</b><span data-key="b1.1">Receive the Father’s love and let disciple-making overflow from life with Jesus.</span></li><li><b data-key="b1.2-h">Pray</b><span data-key="b1.2">Listen for where God is at work and pray intentionally for your oikos — the people you regularly spend time with.</span></li><li><b data-key="b1.3-h">Care</b><span data-key="b1.3">Notice real needs and make God’s love tangible through simple, everyday acts of care.</span></li></ul></div></section>
-  <div class="wrap"><nav class="overview-nav" aria-label="On this page"><a href="#love">Love</a><a href="#pray">Pray</a><a href="#care">Care</a></nav></div>
-<section class="handbook-section" id="love-section" aria-labelledby="love"><div class="wrap"><div class="handbook-copy"><h2 id="love" tabindex="-1" data-key="b2.1-h">Love</h2>
-<p data-key="b2.1.1">“I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.” — John 15:4–5</p>
-<p data-key="b2.1.2">Disciple-making does not begin with tools, methods, or effort. It begins with abiding. Apart from Jesus we can do nothing, so mission should overflow from receiving the Father&#x27;s love and depending on Him, not from guilt, pressure, or duty. As we abide in Jesus, His love becomes the source of all we do and His life bears fruit through us.</p>
-<p data-key="b2.1.3"><b>How are you receiving the Father’s love? What can you start doing this week to abide more deeply in Jesus, so that everything you do for others flows from Him?</b></p>
-<ul><li><a href="/viri/en/time-with-god">Time With God</a></li></ul></div></div></section>
-<section class="handbook-section" id="pray-section" aria-labelledby="pray"><div class="wrap"><div class="handbook-copy"><h2 id="pray" tabindex="-1" data-key="b2.2-h">Pray</h2>
+  <section class="myfriends-overview"><div class="wrap"><div class="head"><h2 data-key="b1-h">Abide in the Father</h2></div><ul class="tool-cards" role="list"><li><a class="tool-card" href="#love"><span class="tool-title" data-key="b1.1-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Love</span><span class="tool-desc" data-key="b1.1">Receive the Father’s love and let disciple-making overflow from life with Jesus.</span></a></li><li><a class="tool-card" href="#pray"><span class="tool-title" data-key="b1.2-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pray</span><span class="tool-desc" data-key="b1.2">Listen for where God is at work and pray intentionally for your oikos — the people you regularly spend time with.</span></a></li><li><a class="tool-card" href="#care"><span class="tool-title" data-key="b1.3-h"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Care</span><span class="tool-desc" data-key="b1.3">Notice real needs and make God’s love tangible through simple, everyday acts of care.</span></a></li></ul><nav class="myfriends-art" aria-label="On this page"><svg viewBox="0 0 600 600"><image href="/assets/myfriends-love-pray-care-en.svg" width="100%" height="100%" aria-hidden="true"/><a href="#love" tabindex="0" aria-label="Love"><path d="M256.8,111.7q-12.7,3.2-25.3,6.4c-4,1-6.4,5.1-5.4,9.1q3,11.7,6,23.5c-37.9-24.5-87-22.9-123.1,4.1q-13.9-.9-27.8-1.8c-2.3-.1-4.1-2.2-4-4.5q.9-14.5,1.8-28.9C130.6,79.6,201.8,76.4,256.8,111.7Z"/></a><a href="#pray" tabindex="0" aria-label="Pray"><path d="M81,156.2q12.1.7,24.2,1.5c-36.6,29.8-49.5,80-31.9,123.9l-8.7,26.3c-.8,2.3-3.2,3.5-5.5,2.7q-13.7-4.5-27.4-9.1c-26.7-62.9-8.8-135.9,44-179.2q-.8,13-1.6,26C73.8,152.4,76.9,155.9,81,156.2Z"/></a><a href="#care" tabindex="0" aria-label="Care"><path d="M317.2,107.6q4.4,13.1,8.9,26.3c-8.5,21.5-9.8,45.2-3.8,67.5,20.7,77.4-21.3,157.7-96.6,184.8-75.4,27.1-158.9-8-192.3-80.8q12.4,4.1,24.8,8.2c3.9,1.3,8.1-.8,9.4-4.7q3.8-11.5,7.6-23c13.9,30.6,41.2,53,73.9,60.5,32.7,7.6,67.1-.5,93-21.8,25.9-21.4,40.4-53.6,39.2-87.2-1.2-33.5-17.9-64.6-45.3-84.1q-3.4-13.4-6.8-26.9c-.6-2.3.8-4.6,3.1-5.2q14-3.6,28-7.2c6.7,4.6,12.9,9.6,18.7,15.1,1.5-5.1,3.3-10,5.3-14.9q13.7-4.6,27.4-9.3C314,104.1,316.4,105.3,317.2,107.6Z"/></a></svg></nav></div></section>
+  <section class="handbook-section handbook-band paper" id="love-section" aria-labelledby="love"><div class="wrap"><div class="handbook-copy"><h2 id="love" tabindex="-1" data-key="b2.1-h">Love</h2>
+<figure class="verse"><blockquote><p data-key="b2.1-verse">“I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.”</p></blockquote><figcaption>John 15:4–5</figcaption></figure>
+<p data-key="b2.1.1">Disciple-making does not begin with tools, methods, or effort. It begins with abiding. Apart from Jesus we can do nothing, so mission should overflow from receiving the Father&#x27;s love and depending on Him, not from guilt, pressure, or duty. As we abide in Jesus, His love becomes the source of all we do and His life bears fruit through us.</p>
+<p data-key="b2.1.2"><b>How are you receiving the Father’s love? What can you start doing this week to abide more deeply in Jesus, so that everything you do for others flows from Him?</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/time-with-god"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Time With God</span><span class="tool-desc">Learn to hear from God through Scripture and prayer.</span></a></li><li><a class="tool-card" href="/viri/en/being-filled-with-the-holy-spirit"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Being Filled with the Holy Spirit</span><span class="tool-desc">Surrender control to Jesus and depend on the Holy Spirit, including through the practice of Spiritual Breathing.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band" id="pray-section" aria-labelledby="pray"><div class="wrap"><div class="handbook-copy"><h2 id="pray" tabindex="-1" data-key="b2.2-h">Pray</h2>
 <p data-key="b2.2.1">God&#x27;s love is the source of all we do, and prayer keeps us close to His heart. Prayer is not simply a tool that supports the movement; it is the work from which movement comes. As we abide in Him, He shapes our hearts and prayers. We listen for where He is already at work, ask Him to bring His love and Kingdom near to those around us, and respond to what He shows us.</p>
-<p data-key="b2.2.2"><b>What rhythm of prayer will help you listen for where God is already at work and intercede for people in your oikos?</b></p>
-<ul><li><a href="/viri/en/prayer-calendar">Prayer Calendar</a></li></ul></div></div></section>
-<section class="handbook-section" id="care-section" aria-labelledby="care"><div class="wrap"><div class="handbook-copy"><h2 id="care" tabindex="-1" data-key="b2.3-h">Care</h2>
-<p data-key="b2.3.1">“I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me.” — Matthew 25:34–36</p>
-<p data-key="b2.3.2">Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father&#x27;s love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God&#x27;s love becomes tangible and people can begin to &quot;come and see&quot; what life with Jesus looks like.</p>
-<p data-key="b2.3.3"><b>Return to your Oikos Map. Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them.</b></p>
-<ul><li><a href="/viri/en/oikos-map">Oikos Map</a></li></ul></div></div></section>
+<p data-key="b2.2.2"><b>What rhythm of prayer will help you listen for where God is already at work and intercede for people in your oikos?</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/prayer-calendar"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Calendar</span><span class="tool-desc">Use a monthly calendar to pray consistently and intentionally for people in your oikos.</span></a></li><li><a class="tool-card" href="/viri/en/listening-prayer"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Listening Prayer</span><span class="tool-desc">Listen for where God may already be at work and how He is leading you to respond.</span></a></li><li><a class="tool-card" href="/viri/en/prayer-walking"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Prayer Walking</span><span class="tool-desc">As you walk, listen for where God is already at work and intercede for people and places.</span></a></li></ul></div></div></section>
+<section class="handbook-section handbook-band paper" id="care-section" aria-labelledby="care"><div class="wrap"><div class="handbook-copy"><h2 id="care" tabindex="-1" data-key="b2.3-h">Care</h2>
+<figure class="verse"><blockquote><p data-key="b2.3-verse">“I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me.”</p></blockquote><figcaption>Matthew 25:34–36</figcaption></figure>
+<p data-key="b2.3.1">Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father&#x27;s love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God&#x27;s love becomes tangible and people can begin to &quot;come and see&quot; what life with Jesus looks like.</p>
+<p data-key="b2.3.2"><b>Return to your Oikos Map. Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them.</b></p></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/oikos-map"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Oikos Map</span><span class="tool-desc">Recognize the people and relational spaces where God has already placed or sent you.</span></a></li></ul></div></div></section>
   <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b3-h">This week</h2><p data-key="b3">Write down one step you’ll take this week and when you’ll take it.</p></div></div></div></section>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">
     <div class="wrap">
+      <div class="kz-break" aria-hidden="true"></div>
       <div class="head">
-        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Do more with MyFriends</h2>
-        <p data-key="myfriends-training-p">MyFriends helps us live out the Disciple-Making Pathway by putting these tools and skills into practice in everyday life. Together we learn the way of Jesus, practice simple disciple-making habits in our relationships during the week, then come back to reflect, adjust, and keep growing.</p>
+        <h2 id="myfriends-training-heading" data-key="myfriends-training-h">Practice together with MyFriends</h2>
+        <p data-key="myfriends-training-p">In MyFriends training, you’ll practice these steps with others and try them in your everyday relationships between meetings. When you meet again, you’ll talk through what happened and learn how to help your friends take their next step with Jesus.</p>
       </div>
       <a class="btn" href="/en/myfriends" data-key="myfriends-training-link">Learn about MyFriends training <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg></a>
     </div>

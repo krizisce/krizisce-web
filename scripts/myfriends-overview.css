@@ -1,0 +1,48 @@
+.myfriends-lead{
+  margin-top:18px;
+  color:var(--ink-soft);
+  font-size:clamp(17px,1.6vw,19px);
+}
+.myfriends-overview{--myfriends-accent:var(--navy);padding-block-start:0}
+.myfriends-overview#sow{--myfriends-accent:var(--blue)}
+.myfriends-overview#root{--myfriends-accent:var(--mid)}
+.myfriends-overview>.wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  align-items:start;
+  column-gap:clamp(24px,5vw,72px);
+}
+.myfriends-overview .head{grid-column:1/-1;max-width:none}
+.myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
+.myfriends-overview .tool-cards{grid-template-columns:1fr}
+.myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
+.myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
+.myfriends-art{justify-self:center;width:min(100%,480px)}
+.myfriends-art svg{display:block;width:100%;height:auto}
+.myfriends-art a path{fill:transparent;cursor:pointer}
+.myfriends-art a:is(:hover,:focus-visible) path{
+  fill:var(--myfriends-accent);
+  fill-opacity:.2;
+  stroke:var(--myfriends-accent);
+  stroke-width:2px;
+  vector-effect:non-scaling-stroke;
+}
+:is(#sow,#root) .myfriends-art a:is(:hover,:focus-visible) path{
+  fill:color-mix(in srgb,var(--myfriends-accent),var(--ivory) 65%);
+  fill-opacity:.35;
+}
+.handbook-copy h2{scroll-margin-block-start:16px}
+.verse-section{padding-block:0 clamp(28px,4vw,48px)}
+.verse-section .verse{margin:0}
+.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy>.arrow-list{padding-inline-start:0}
+.handbook-resources{margin-block-start:24px}
+.training-invitation:has(.kz-break){padding-block-start:0}
+.training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
+@media screen{
+  .verse-section .verse,.handbook-copy .verse{color:#fff}
+}
+@media(max-width:720px){
+  .myfriends-overview>.wrap{grid-template-columns:1fr}
+  .myfriends-art{width:min(100%,380px);margin-block-start:24px}
+}
