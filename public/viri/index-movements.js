@@ -48,12 +48,15 @@
     if (challenge) cards.push(challenge);
     const tools = cards.map(card => ({
       item: card.parentElement,
-      text: normalize(Array.from(card.querySelectorAll('.tool-title, .tool-desc'), part => part.textContent).join(' ')),
+      text: normalize([...card.querySelectorAll('.tool-title, .tool-desc')].map(part => part.textContent)
+        .concat(card.dataset.keywords || '').join(' ')),
     }));
+    // Loose match for word endings (molitev → molitveni, sveto → svetega): drop the last two letters of longer words.
+    const stem = term => term.length >= 5 ? term.slice(0, Math.max(4, term.length - 2)) : term;
 
     function updateResults() {
       const query = normalize(search.value).trim();
-      const terms = query.split(/\s+/);
+      const terms = query.split(/\s+/).map(stem);
       const matches = query ? tools.filter(tool => terms.every(term => tool.text.includes(term))) : [];
       results.replaceChildren(...matches.map(tool => tool.item.cloneNode(true)));
       status.textContent = query && !matches.length ? status.dataset.empty : '';

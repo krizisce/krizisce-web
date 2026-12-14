@@ -244,7 +244,9 @@
    "notes": "Built from content/tools/odkrivanje-svetega-pisma.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/odkrivanje-svetega-pisma",
-   "url_en": "/viri/en/discovery-bible-study"
+   "url_en": "/viri/en/discovery-bible-study",
+   "keywords_sl": "DBS Sveto pismo Biblija",
+   "keywords_en": "DBS Bible Scripture"
   },
   {
    "slug_sl": "ukoreninimo-se-myfriends",
