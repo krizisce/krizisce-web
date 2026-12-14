@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGES = ("ITGM", "myfriends")
 TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label", "data-replay-label", "data-hide-label"}
 LINKS = {
+    "/viri/prebivajmo-myfriends#care": "/viri/en/abide-myfriends#care",
+    "/viri/sejmo-myfriends#share": "/viri/en/sow-myfriends#share",
+    "/viri/sejmo-myfriends#experience": "/viri/en/sow-myfriends#experience",
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
     "/viri/#start": "/viri/en/#start",

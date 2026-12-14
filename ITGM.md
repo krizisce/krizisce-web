@@ -18,14 +18,4 @@ For copy edits, update public/ITGM.html and content/training-en.json, then run `
 
 The [English](https://tally.so/r/gb5rRd) and [Slovene](https://tally.so/r/7Xd5BL) forms are separate from registration. Use these responses only for ITGM notifications. Review both lists when announcing the next training. The forms collect requests and do not send announcements automatically.
 
-| Setting | English | Slovene |
-| --- | --- | --- |
-| Required short text fields | First name, Last name | Ime, Priimek |
-| Required email field | Email address | E-poštni naslov |
-| Optional short text | Municipality | Občina |
-| Explanation | We'll use your contact information to let you know about future ITGM training opportunities. | Tvoje kontaktne podatke bomo uporabili za obveščanje o prihodnjih usposabljanjih ITGM. |
-| Link below explanation | [Privacy](https://krizisce.com/zasebnost) | [Zasebnost](https://krizisce.com/zasebnost) |
-| Submit | Notify me | Obvestite me |
-| Confirmation | Thank you! We'll let you know when the next ITGM training becomes available. | Hvala! Obvestili te bomo, ko bo znan termin naslednjega usposabljanja ITGM. |
-
-If replacing a form, publish the replacement and copy its public Tally link (the plain /r/ URL without query parameters) into `interest.en` or `interest.sl` in the training block. Leave a language blank for email only. Preview with registration closed, check both notification buttons, direct links and closing the panel, then publish with the desired status.
+See [the shared interest form checklist](TRAINING-FORMS.md) for the updated drafts, coaching questions, confirmations and configuration in public/assets/training-forms.js.

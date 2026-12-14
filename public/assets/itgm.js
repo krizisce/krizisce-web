@@ -7,8 +7,7 @@
     meetingMinutes: 75, // weekly, starting at the same local time as the first session
     weeks: 9,
     euros: 20,
-    registration: { sl: 'https://tally.so/r/9NQolY', en: 'https://tally.so/r/7XW0gP' },
-    interest: { sl: 'https://tally.so/r/7Xd5BL', en: 'https://tally.so/r/gb5rRd' } // Leave blank for email inquiries.
+    registration: { sl: 'https://tally.so/r/9NQolY', en: 'https://tally.so/r/7XW0gP' }
   };
 
   const lang = document.documentElement.lang;
@@ -36,43 +35,6 @@
   set('price', en ? '€' + training.euros : training.euros + ' €');
   set('weeks', training.weeks);
 
-  // Only create an iframe and its direct link when needed.
-  function embed(box, url) {
-    const iframe = document.createElement('iframe');
-    iframe.title = box.getAttribute('aria-label');
-    iframe.height = '480';
-    iframe.loading = 'lazy';
-    iframe.src = url.replace('/r/', '/embed/') + '?alignLeft=1&transparentBackground=1&hideTitle=1&dynamicHeight=1';
-    box.prepend(iframe);
-    box.querySelector('.form-link a').href = url;
-    box.querySelector('.form-link').hidden = false;
-    if (!document.querySelector('script[src="https://tally.so/widgets/embed.js"]')) {
-      const script = document.createElement('script');
-      script.src = 'https://tally.so/widgets/embed.js';
-      document.head.append(script);
-    }
-  }
-
-  const panel = document.querySelector('#interest');
-  const triggers = document.querySelectorAll('[aria-controls="interest"]');
-  const interestURL = training.interest[lang];
-  function showInterest(show) {
-    if (show && interestURL && !panel.querySelector('iframe')) {
-      embed(panel.querySelector('.interest-embed'), interestURL);
-    }
-    panel.hidden = !show;
-    triggers.forEach(button => button.setAttribute('aria-expanded', String(show)));
-    const target = show ? panel : triggers[0];
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: show ? 'start' : 'center' });
-  }
-  triggers.forEach(button => {
-    button.hidden = false;
-    button.addEventListener('click', () => showInterest(button !== triggers[0] || panel.hidden));
-  });
-  panel.querySelector('button').addEventListener('click', () => showInterest(false));
-  panel.querySelector('.email-instructions').hidden = Boolean(interestURL);
-
   let previous, timer;
   function refresh() {
     clearTimeout(timer);
@@ -95,7 +57,7 @@
       : (open && day === 'ponedeljek' ? 'Na ponedeljkovem srečanju' : 'Na tedenskem srečanju'));
     const box = document.querySelector('#registration-form');
     if (open) {
-      embed(box, training.registration[lang]);
+      trainingForms.embed(box, training.registration[lang]);
     } else {
       box.querySelector('iframe')?.remove();
       box.querySelector('a').removeAttribute('href');
