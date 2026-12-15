@@ -15,7 +15,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const regions = JSON.parse(stage.dataset.regions);
   const city = regions.find(region => region.districts);
-  const {o: places, boundaries, districts} = window.KZMAP;
+  const {o: places, boundaries, perimeter, districts} = window.KZMAP;
   const {existing, forming} = window.KZ_GROUPS;
   const en = document.documentElement.lang === 'en';
   const text = (english, slovene) => en ? english : slovene;
@@ -34,10 +34,16 @@
   }
 
   const outlines = [...map.querySelectorAll('.ob')];
-  const lines = document.createElementNS(svg.namespaceURI, 'path');
-  lines.setAttribute('class', 'region-lines');
-  lines.setAttribute('d', boundaries.join(''));
-  svg.insertBefore(lines, svg.lastElementChild);
+  function addBorder(className, d) {
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('class', className);
+    path.setAttribute('d', d);
+    path.setAttribute('aria-hidden', 'true');
+    svg.insertBefore(path, svg.lastElementChild);
+    return path;
+  }
+  const lines = addBorder('region-lines', boundaries.join(''));
+  addBorder('country-outline', perimeter);
   const capital = places.findIndex(place => place.n === 'Ljubljana');
   outlines[capital].classList.add('capital');
   map.querySelector('.pt[data-i="' + capital + '"]').classList.add('capital');

@@ -112,9 +112,11 @@ class PostRelease(unittest.TestCase):
                     if layer == "o" and regions[names[0]] != regions[names[1]]:
                         borders.add((a, b))
             # Unpaired edges must trace a single continuous exterior, with no interior gaps.
-            if layer == "districts":
+            exterior = [edge for edge, names in owners.items() if len(names) == 1]
+            if layer == "o":
+                self.assertCountEqual(exterior, segments(geometry["perimeter"]))
+            else:
                 capital = next(place for place in geometry["o"] if place["n"] == "Ljubljana")
-                exterior = [edge for edge, names in owners.items() if len(names) == 1]
                 self.assertCountEqual(exterior, segments(capital["d"]))
             self.assertTrue(all(len(neighbors) == 2 for neighbors in perimeter.values()))
             pending = [next(iter(perimeter))]

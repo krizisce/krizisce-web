@@ -7,9 +7,14 @@
 [data-theme=dark] .mapsec[data-resource-municipality-map] .gmap{--land:var(--night);--selected:var(--panel)}
 .mapsec .mapstage{max-width:980px;margin-inline:auto}
 .mapsec .map-window{position:relative;overflow:hidden}
+.mapsec .gmap :is(.ob,.district,.country-outline){
+  stroke-width:calc(1.05 * var(--map-weight,1));stroke-linejoin:round
+}
+.mapsec .gmap .country-outline{fill:none;stroke:none;pointer-events:none}
+[data-theme=dark] .mapsec .gmap .country-outline{stroke:var(--night)}
 .mapsec .gmap :is(.ob,.district){
-  fill:var(--land);stroke:var(--panel);stroke-width:calc(1.05 * var(--map-weight,1));
-  stroke-linejoin:round;transition:fill .25s;cursor:pointer
+  fill:var(--land);stroke:var(--panel);
+  transition:fill .25s;cursor:pointer
 }
 .mapsec .gmap :is(.in-region,.district){fill:var(--region)}
 .mapsec .gmap .sel:is(.ob,.district){fill:var(--selected)}
