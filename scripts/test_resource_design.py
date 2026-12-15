@@ -31,6 +31,33 @@ class ResourceDesign(unittest.TestCase):
                 self.assertEqual(re.findall(r'<h2 id="[^"]+" data-key="[^"]+"><span class="n">(\d+)</span>', page), numbers)
                 self.assertEqual(re.findall(r'class="tool-title" data-key="[^"]+"><i[^>]*></i>(\d+)\. ', page), numbers)
 
+    def test_pathway_playback_is_local_and_preserves_static_links(self):
+        import build_viri as home
+        from xml.etree import ElementTree
+
+        for labels in (home.SL, home.EN):
+            lang = labels["lang"]
+            with self.subTest(lang=lang):
+                page = build(home.PATHWAY, lang)
+                static = home.index_diagram(labels)
+                hero = ElementTree.fromstring(re.search(
+                    r'<svg [^>]*class="pathway pathway-art".*?</svg>', page, re.S)[0])
+                layer = hero[0]
+                self.assertEqual(layer.get("id"), "journey-art")
+                self.assertEqual(layer.get("display"), "none")
+                self.assertEqual(layer.get("pointer-events"), "none")
+                hero.remove(layer)
+                self.assertEqual(ElementTree.tostring(hero, encoding="unicode"), static)
+                replay = "Ponovno predvajaj animacijo" if lang == "sl" else "Replay animation"
+                self.assertEqual(page.count(f'class="journey-replay" aria-label="{replay}" hidden'), 1)
+                index = home.page(labels)
+                self.assertIn(static, index)
+                leadership = TOOLS_BY_SLUG["pot-voditeljstva"]["url_" + lang]
+                other = (ROOT / "public" / (leadership.lstrip("/") + ".html")).read_text()
+                for document in (index, other):
+                    self.assertNotIn("journey-replay", document)
+                    self.assertNotIn("journey-art", document)
+
     def test_home_sources(self):
         import build_viri as home
         from copy import deepcopy

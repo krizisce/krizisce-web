@@ -316,6 +316,34 @@ footer a{text-underline-offset:3px}
   .pathway-hero-movements > .wrap{grid-template-areas:"heading heading" "copy diagram" "closing closing"}
   .pathway-hero-movements .overview-diagram{max-width:360px}
 }
+/* Let both introductions wrap around their artwork on desktop. */
+@media screen and (min-width:861px) {
+  .pathway-hero > .wrap{
+    display:flow-root;
+    /* Preserve the original 1.3fr / 1fr columns until the text clears the diagram. */
+    --diagram-gap:clamp(24px,4vw,56px);
+    --diagram-column:calc((100% - var(--diagram-gap)) / 2.3);
+    --diagram-limit:520px;
+    --rim-offset:calc(16 / 600);
+  }
+  .pathway-hero-movements > .wrap{
+    --diagram-limit:360px;
+    --rim-offset:.1033;
+  }
+  .pathway-hero-heading{padding-bottom:8px}
+  .pathway-hero:not(.pathway-hero-movements) .pathway-hero-heading{
+    max-width:calc(100% - var(--diagram-column) - var(--diagram-gap))
+  }
+  .pathway-hero .overview-diagram{
+    --diagram-size:min(var(--diagram-limit),var(--diagram-column));
+    --diagram-inset:calc((var(--diagram-column) - var(--diagram-size)) / 2);
+    float:right;width:var(--diagram-size);
+    margin-inline:calc(var(--diagram-gap) + var(--diagram-inset)) var(--diagram-inset);
+    /* Align the visible rim, accounting for the transparent top of each SVG. */
+    margin-block:calc(5px - var(--diagram-size) * var(--rim-offset)) 0;
+  }
+  .pathway-hero-closing{margin-top:16px;text-wrap:pretty}
+}
 @media(max-width:860px){
   .pathway-hero-copy{margin-block-start:8px}
   .pathway-hero > .wrap{
@@ -354,6 +382,29 @@ footer a{text-underline-offset:3px}
 }
 @media(max-width:460px){
   .pathway-hero-movements .tool-breadcrumb{min-block-size:2lh;letter-spacing:.08em;gap:6px}
+}
+
+/* Only the Disciple-Making Pathway hero opts into playback. Print the static diagram. */
+.journey-replay{display:none}
+@media screen {
+  .overview-diagram[data-journey]{position:relative}
+  [data-journey] .pathway-art{overflow:visible}
+  [data-journey] #journey-art{display:inline}
+  [data-journey] .pathway-art > image,
+  [data-journey]:not([data-journey="complete"]) .pathway-art > a{display:none}
+  [data-journey] .journey-replay:not([hidden]){
+    position:absolute;right:0;bottom:0;display:grid;place-items:center;
+    width:44px;height:44px;padding:0;border:0;border-radius:50%;
+    color:var(--text);background:transparent;cursor:pointer;touch-action:manipulation
+  }
+  .journey-replay svg{padding:7px;border:1px solid currentColor;border-radius:50%}
+  .journey-replay:hover svg{background:var(--tint)}
+  .journey-replay[aria-disabled]{pointer-events:none;opacity:0}
+  .journey-replay[aria-disabled]:focus-visible{opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-journey="complete"] .journey-replay{animation:journey-fade .2s ease-out}
+  @keyframes journey-fade{from{opacity:0}}
 }
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
@@ -407,7 +458,437 @@ footer a{text-underline-offset:3px}
         <button class="btn tool-share-open" type="button" aria-haspopup="dialog" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg><span>Share this page</span><span class="compact-label">Share</span></button>
       </div>
       </div>
-      <div class="overview-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 420 420" class="pathway pathway-art" role="group" aria-label="The Disciple-Making Pathway: five movements"><image href="/viri/images/pathway-en.svg" x="90" y="90" width="420" height="420" aria-hidden="true" pointer-events="none" /><a href="#abide" aria-label="Abide"><path d="M247.5,177c2.2.7,3.5,3.1,2.8,5.4q-4.8,15.6-9.7,31.3c-35.9,24.7-52.8,69-42.4,111.3q-11.8-8.3-23.6-16.7c-3.4-2.3-8-1.5-10.4,1.8q-8.7,12.4-17.5,24.8c-14.7-64.9,13-132.1,69.2-167.7L247.5,177Z" fill="transparent" /></a><a href="#sow" aria-label="Sow"><path d="M400.7,212.1c0,2.3-1.8,4.3-4.2,4.3q-16.4.2-32.8.4c-34.5-26.5-81.9-28.8-119-5.8q4.3-13.8,8.6-27.7c1.2-3.9-1-8.1-4.9-9.3q-14.5-4.5-28.9-9c57.1-34.1,129.6-28.5,180.8,14Q400.5,195.5,400.7,212.1Z" fill="transparent" /></a><a href="#root" aria-label="Root"><path d="M403.5,181.7c50.1,43.8,67.1,114.4,42.6,176.3q-15.7,5.3-31.3,10.6c-2.3.8-4.7-.4-5.5-2.7q-5.2-15.5-10.5-31c14.5-41.1,2.1-86.9-31.2-115q14.5-.2,28.9-.4c4.1,0,7.4-3.4,7.4-7.5Q403.7,196.9,403.5,181.7Z" fill="transparent" /></a><a href="#grow" aria-label="Grow"><path d="M415.8,371.6q14.3-4.9,28.7-9.7c-26.2,61.2-88.1,99.2-154.5,95q-9.9-13.3-19.8-26.5c-1.4-1.9-1-4.6.9-6q13.1-9.8,26.2-19.6c43.6,1.1,83.3-24.9,99.7-65.3q4.7,13.8,9.3,27.5C407.7,370.8,411.9,372.9,415.8,371.6Z" fill="transparent" /></a><a href="#harvest" aria-label="Harvest"><path d="M292.4,404.5q-11.6,8.7-23.2,17.3c-3.3,2.5-4,7.2-1.5,10.4q9,12.2,18.1,24.3c-30.9-2.8-60.3-14.7-84.5-34.2-17.5-14.1-38.9-22.2-61.3-23.1q-12.4-10.7-24.9-21.4c-1.8-1.5-2-4.2-.4-6q10.8-12.6,21.5-25.1c4.7,0,9.3.2,13.9.7-.9-2.8-1.7-5.6-2.4-8.5q9.6-13.5,19.1-27c1.4-1.9,4-2.4,6-1q13.4,9.5,26.7,18.9C211.9,371.6,248.9,401.3,292.4,404.5Z" fill="transparent" /></a></svg></div>
+      <div class="overview-diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 420 420" class="pathway pathway-art" role="group" aria-label="The Disciple-Making Pathway: five movements"><g id="journey-art" aria-hidden="true" display="none" pointer-events="none" data-outlines="[[[[444.5,361.9],[418.3,423.1],[356.4,461.1],[290,456.9]],[[290,456.9],[283.4,448.0333],[276.8,439.2],[270.2,430.4]],[[270.2,430.4],[268.8,428.5],[269.2,425.8],[271.1,424.4]],[[271.1,424.4],[279.8333,417.8667],[288.5667,411.3333],[297.3,404.8]],[[297.3,404.8],[340.9,405.9],[380.6,379.9],[397,339.5]]],[[[285.8,456.5],[219.6,450.5],[164.3,403.5],[147.7,338.9]],[[147.7,338.9],[154.1,329.9],[160.4667,320.9],[166.8,311.9]],[[166.8,311.9],[168.2,310],[170.8,309.5],[172.8,310.9]],[[172.8,310.9],[181.7333,317.2333],[190.6333,323.5333],[199.5,329.8]],[[199.5,329.8],[211.9,371.6],[248.9,401.3],[292.4,404.5]]],[[[146.7,334.9],[132,270],[159.7,202.8],[215.9,167.2]],[[215.9,167.2],[226.4333,170.4667],[247.5,177],[247.5,177]],[[247.5,177],[249.7,177.7],[251,180.1],[250.3,182.4]],[[250.3,182.4],[247.1,192.8],[243.8667,203.2333],[240.6,213.7]],[[240.6,213.7],[204.7,238.4],[187.8,282.7],[198.2,325]]],[[[219.5,165],[276.6,130.9],[349.1,136.5],[400.3,179]],[[400.3,179],[400.4333,190],[400.5667,201.0333],[400.7,212.1]],[[400.7,212.1],[400.7,214.4],[398.9,216.4],[396.5,216.4]],[[396.5,216.4],[385.5667,216.5333],[374.6333,216.6667],[363.7,216.8]],[[363.7,216.8],[329.2,190.3],[281.8,188],[244.7,211]]],[[[403.5,181.7],[453.6,225.5],[470.6,296.1],[446.1,358]],[[446.1,358],[435.6333,361.5333],[425.2,365.0667],[414.8,368.6]],[[414.8,368.6],[412.5,369.4],[410.1,368.2],[409.3,365.9]],[[409.3,365.9],[405.8333,355.5667],[402.3333,345.2333],[398.8,334.9]],[[398.8,334.9],[413.3,293.8],[400.9,248],[367.6,219.9]]]]" data-harvest="[[[285.8,456.5],[254.9,453.7],[225.5,441.8],[201.3,422.3]],[[201.3,422.3],[183.8,408.2],[162.4,400.1],[140,399.2]],[[140,399.2],[131.7333,392.0667],[123.4333,384.9333],[115.1,377.8]],[[115.1,377.8],[113.3,376.3],[113.1,373.6],[114.7,371.8]],[[114.7,371.8],[121.9,363.4],[129.0667,355.0333],[136.2,346.7]],[[136.2,346.7],[140.9,346.7],[145.5,346.9],[150.1,347.4]],[[150.1,347.4],[149.2,344.6],[148.4,341.8],[147.7,338.9]]]">
+<defs>
+  <mask id="journey-overlap0" maskUnits="userSpaceOnUse" x="76" y="76" width="448" height="448" style="mask-type:luminance">
+    <rect x="76" y="76" width="448" height="448" fill="white" />
+    <path fill="black" stroke="black" stroke-width="6.3" stroke-linejoin="round" />
+  </mask>
+  <mask id="journey-overlap1" maskUnits="userSpaceOnUse" x="76" y="76" width="448" height="448" style="mask-type:luminance">
+    <rect x="76" y="76" width="448" height="448" fill="white" />
+    <path fill="black" stroke="black" stroke-width="6.3" stroke-linejoin="round" />
+  </mask>
+  <mask id="journey-overlap2" maskUnits="userSpaceOnUse" x="76" y="76" width="448" height="448" style="mask-type:luminance">
+    <rect x="76" y="76" width="448" height="448" fill="white" />
+    <path fill="black" stroke="black" stroke-width="6.3" stroke-linejoin="round" />
+  </mask>
+  <mask id="journey-overlap3" maskUnits="userSpaceOnUse" x="76" y="76" width="448" height="448" style="mask-type:luminance">
+    <rect x="76" y="76" width="448" height="448" fill="white" />
+    <path fill="black" stroke="black" stroke-width="6.3" stroke-linejoin="round" />
+  </mask>
+  <mask id="journey-overlap4" maskUnits="userSpaceOnUse" x="76" y="76" width="448" height="448" style="mask-type:luminance">
+    <rect x="76" y="76" width="448" height="448" fill="white" />
+    <path fill="black" stroke="black" stroke-width="6.3" stroke-linejoin="round" />
+  </mask>
+  <clipPath id="journey-reveal" clipPathUnits="userSpaceOnUse"><path id="journey-sector" d="M0 0Z" /></clipPath>
+  <clipPath id="journey-window"><circle cx="300" cy="300" r="95.4" /></clipPath>
+</defs>
+
+<g id="journey-rings" clip-path="url(#journey-reveal)">
+<g>
+    <path fill="#f9f3e8" d="M439,208.1c45.3,68.5,33.9,159.9-26.9,215.2-60.8,55.2-152.8,58-216.7,6.4-15.9-12.8-35.5-20.2-55.8-21.1-1.1,0-2.2-.1-3.3-.1q-13.7-11.8-27.3-23.5c-5.8-5-6.4-13.6-1.5-19.4q12.2-14.2,24.4-28.4c1.5,0,2.9,0,4.4,0,.4,0,.9,0,1.3,0-17.7-76.9,21.1-155.6,92.8-188.6C305.1,114.3,393.6,139.5,439,208.1Z" />
+    <path fill="#052541" d="M436.3,209.8c44.5,67.2,33.3,156.9-26.3,211.1-59.6,54.3-149.9,56.9-212.7,6.3-16.4-13.2-36.6-20.8-57.6-21.7-.7,0-1.5-.1-2.2-.1-.5-.5-1.1-1-1.6-1.5q-12.4-10.6-24.9-21.3c-4.4-3.8-4.9-10.5-1.1-14.9q11.7-13.7,23.5-27.3c.9,0,1.9,0,2.9,0,1.8,0,3.5,0,5.3.1-19.5-76.5,18.4-156.1,90.1-189C305,117.8,391.9,142.6,436.3,209.8Z" />
+    <path fill="#f9f3e8" d="M433.7,211.5c43.6,66,32.7,153.9-25.8,207.1-58.5,53.2-147.1,55.8-208.6,6.2-16.9-13.7-37.8-21.6-59.5-22.5-.3,0-.7,0-1.1,0-.2-.3-.5-.5-.8-.7q-12.4-10.7-24.8-21.4c-3.1-2.7-3.5-7.4-.8-10.5q11.2-13.1,22.5-26.2c.5,0,1,0,1.5,0,3.1,0,6.3.2,9.5.4-21.7-76.1,15.4-156.6,87.2-189.6C304.9,121.3,390.1,145.6,433.7,211.5Z" />
+</g>
+
+<g>
+  <circle cx="300" cy="300" r="105.2" fill="#f9f3e8" />
+  <path fill="#052541" d="M396.3,267.4c18,53.2-10.6,110.9-63.7,128.9-53.2,18-110.9-10.5-128.9-63.7-18-53.2,10.5-110.9,63.7-128.9C320.6,185.7,378.3,214.2,396.3,267.4Z" />
+  <path fill="#f9f3e8" d="M393.3,268.4c17.4,51.6-10.2,107.5-61.7,124.9-51.6,17.4-107.5-10.2-124.9-61.7s10.2-107.5,61.7-124.9C320,189.3,375.9,216.9,393.3,268.4Z" />
+</g>
+</g>
+<g id="journey-paperCenter" opacity="0"><circle cx="300" cy="300" r="96.5" fill="#f9f3e8" /></g>
+
+<g id="journey-borders" fill="#f9f3e8" stroke="#f9f3e8" stroke-width="6.3" stroke-linejoin="round"><path /><path /><path /><path /><path /></g>
+<path mask="url(#journey-overlap4)" />
+<path mask="url(#journey-overlap0)" />
+<path mask="url(#journey-overlap1)" />
+<path mask="url(#journey-overlap2)" />
+<path mask="url(#journey-overlap3)" />
+
+<g id="journey-names" fill="#f9f3e8" clip-path="url(#journey-reveal)">
+<path d="M437.9,296.6c0,3.8,0,7.6-.2,11.3-.9,0-1.8,0-2.7-.1,0-1.3.1-2.6.2-3.8l-11.3-.4c0-1,0-2.1,0-3.2,3.8,0,7.6,0,11.3,0,0-1.2,0-2.5,0-3.8C436.1,296.6,437,296.6,437.9,296.6Z" />
+<path d="M437.6,287.8c.1,1.4,0,2.7-.6,3.9-.5,1.2-1.4,2.1-2.4,2.8-1.1.7-2.4,1.1-3.7,1.1-1.3,0-2.6-.2-3.7-.8s-2-1.4-2.7-2.4c-.6-.9-1.1-2.1-1.2-3.3,0-1.2.1-2.4.6-3.5.5-1.1,1.2-2.1,2.2-2.8,1-.8,2.3-1.3,3.6-1.5,1.2-.2,2.6,0,3.7.5,1.2.5,2.2,1.3,2.9,2.3C437,285.2,437.5,286.5,437.6,287.8ZM433.7,290.9c.6-.7.9-1.7.8-2.8,0-.5-.2-1.1-.4-1.5-.2-.5-.5-.9-.9-1.1-.4-.3-.9-.6-1.4-.7-.5,0-1.1,0-1.7,0-.6,0-1.1.2-1.6.4-.5.2-.9.5-1.2.9-.7.7-1,1.6-.9,2.7.1,1.1.6,2,1.4,2.5.7.6,1.8.9,2.9.8.6,0,1.2-.1,1.7-.3C432.9,291.6,433.3,291.3,433.7,290.9Z" />
+<path d="M435.2,271.5c.3,1.3.2,2.7-.2,3.9-.4,1.2-1.1,2.3-2,3.1-1,.8-2.3,1.3-3.5,1.5-1.3.2-2.7,0-3.8-.3s-2.2-1.2-3-2.1c-.8-.8-1.3-1.9-1.5-3.1-.3-1.2-.2-2.4.1-3.6.3-1.1,1-2.2,1.9-3,.9-.9,2-1.6,3.3-1.9s2.6-.3,3.8,0c1.2.3,2.3,1,3.1,2C434.3,269,434.9,270.2,435.2,271.5ZM431.6,275.1c.6-.8.8-1.9.6-2.9s-.4-1.1-.6-1.5-.7-.8-1.1-1c-.4-.3-.9-.4-1.4-.5s-1.2,0-1.7.2c-.6.1-1.1.3-1.6.6-.5.3-.8.6-1.1,1-.5.8-.7,1.8-.5,2.8.2,1.1.8,1.9,1.6,2.4.8.4,1.9.6,3.1.4.5,0,1.1-.3,1.6-.5C431,275.8,431.3,275.5,431.6,275.1Z" />
+<path d="M431.2,257.4c.4,1.1.5,2.2.3,3s-.4,1.7-1,2.2c-.5.6-1.2,1-2,1.2-.8.3-1.7.2-2.6,0-.8-.4-1.5-1-2.1-1.8q-2.2,2.3-4.4,4.5c-.4-1.2-.7-2.3-1.1-3.5,1.4-1.4,2.8-2.8,4.2-4.3-.1-.2-.2-.5-.3-.7q-2.5.8-5,1.7c-.3-1-.7-2.1-1.1-3.1q6.6-2.4,13.1-4.8Q430.3,254.6,431.2,257.4ZM428.5,259.6c.2-.4.2-.9,0-1.5q-.4-1-.7-2.1c-1.1.4-2.2.8-3.3,1.2.2.6.4,1.3.7,2,.2.6.5,1,.8,1.2s.9.2,1.4,0C427.9,260.3,428.3,260,428.5,259.6Z" />
+<path d="M386.7,407.4q-1.7,1.4-3.4,2.7-3.8-3-7.4-6.1,1.8,4.4,3.5,8.9c-1.2.8-2.4,1.6-3.6,2.4q-5.4-4.8-10.5-9.8,1.5-1,2.9-1.9,3.6,3.7,7.3,7.3-1.8-4.9-3.8-9.7c1-.7,1.9-1.4,2.9-2.1,2.6,2.3,5.3,4.5,8,6.6-1.5-3.1-3.1-6.1-4.7-9.2q1.3-1.1,2.6-2.2Q383.8,400.7,386.7,407.4Z" />
+<path d="M369,415.6c0,1.3-.3,2.5-1,3.6-.7,1.1-1.7,2-2.9,2.6-1.2.7-2.5,1-3.8,1-1.2,0-2.5-.4-3.5-1.2-1.1-.7-1.9-1.7-2.5-2.9s-.8-2.5-.7-3.7c0-1.3.5-2.4,1.2-3.4.6-1,1.5-1.8,2.6-2.4,1-.6,2.2-.9,3.4-.9,1.2,0,2.4.4,3.5,1,1,.6,2,1.6,2.7,2.7C368.6,413.1,369,414.4,369,415.6ZM365.5,416.8c.3-1,0-2.1-.5-3.1-.3-.5-.7-.9-1.1-1.3-.4-.4-.8-.6-1.2-.8-1-.3-2-.1-2.9.3s-1.5,1.3-1.8,2.2c-.1.5-.1,1,0,1.5s.2,1.1.5,1.6c.2.5.5,1,.9,1.4.4.4.8.6,1.3.8.9.3,1.9.2,3-.3C364.7,418.6,365.3,417.7,365.5,416.8Z" />
+<path d="M356.9,425.7c-1.2.6-2.5,1.1-3.7,1.6q-2.4-1.8-4.8-3.7c-.2,0-.5.2-.7.3.6,1.6,1.2,3.3,1.9,4.9-1.2.4-2.3.8-3.4,1.2q-2.3-6.5-4.7-13.1,2.6-.9,5.1-2c.9-.3,1.8-.5,2.7-.5.8.1,1.5.4,2.1.8.6.5,1.1,1.1,1.5,1.8.3.9.5,1.8.3,2.6s-.7,1.7-1.6,2.4C353.4,423.3,355.1,424.5,356.9,425.7ZM349.9,419.9c.1-.4.1-.9-.1-1.4-.2-.5-.5-.8-.9-1-.4-.1-.9,0-1.4.1-.7.3-1.3.5-1.9.8.4,1.1.8,2.1,1.2,3.2.7-.2,1.3-.5,2-.7C349.3,420.6,349.7,420.3,349.9,419.9Z" />
+<path d="M343.1,169c1.2.4,2.4.8,3.7,1.2q-4.2,5.9-8,12c-1.3-.4-2.5-.7-3.8-1.1q.3-4.7.4-9.5-2.3,4.2-4.5,8.3c-1.3-.3-2.5-.6-3.8-.9,0-4.8-.3-9.6-.6-14.4,1.2.3,2.5.5,3.8.8q-.1,5.2-.4,10.4,2.4-4.7,5-9.3c1.2.4,2.5.7,3.8,1.1q-.3,5.2-.7,10.4Q340.5,173.5,343.1,169Z" />
+<path d="M342.8,426.2c0,.9-.1,1.8-.5,2.7s-1,1.7-1.8,2.4c-.7.7-1.7,1.3-2.9,1.6-1.4.4-2.8.4-4,.1-1.2-.3-2.3-.9-3.2-1.8-.8-.9-1.4-2.1-1.7-3.4-.3-1.3-.2-2.6,0-3.8.4-1.2,1-2.2,1.8-3,.9-.8,1.9-1.5,3.2-1.8,1.5-.4,2.9-.4,4.2,0s2.3,1.3,3.1,2.5c-1.1.4-2.3.8-3.5,1.1-.4-.3-.8-.6-1.3-.7s-1.1,0-1.7.1c-1,.3-1.7.9-2.2,1.8-.4.8-.5,1.8-.2,3,.3,1.2.9,2.2,1.8,2.7.8.5,1.9.6,3.1.2.8-.2,1.5-.6,1.9-1.2s.7-1.3.7-2.1c-1.4.4-2.8.8-4.2,1.2-.2-.8-.4-1.6-.7-2.4,2.4-.7,4.8-1.4,7.1-2.2C342.1,424.2,342.5,425.2,342.8,426.2Z" />
+<path d="M323.7,167.4c.5,1.2.6,2.5.3,3.8s-.8,2.5-1.6,3.5c-.8,1-1.8,1.7-2.9,2.1-1,.4-2.2.6-3.5.4-1.2-.1-2.3-.6-3.3-1.3-.9-.7-1.7-1.6-2.2-2.8-.5-1.1-.8-2.4-.7-3.7.1-1.3.5-2.6,1.3-3.6s1.7-1.8,2.9-2.3,2.6-.7,3.9-.5c1.3.2,2.6.7,3.6,1.5C322.5,165.2,323.3,166.2,323.7,167.4ZM320.6,170.7c.1-.6.1-1.2,0-1.8,0-.5-.3-1-.5-1.4-.6-.8-1.5-1.3-2.6-1.4-.5,0-1.1,0-1.6,0-.5.2-.9.4-1.3.7-.4.3-.7.7-.9,1.2s-.4,1.1-.4,1.7,0,1.1,0,1.7c.2.5.4.9.7,1.3.5.8,1.4,1.3,2.4,1.4,1.1.2,2,0,2.8-.7S320.4,171.8,320.6,170.7Z" />
+<path d="M306.9,163.1c.9.8,1.4,1.9,1.4,3.2-1.2,0-2.5-.1-3.8-.2,0-.4-.1-.8-.4-1.1-.3-.2-.8-.4-1.2-.4-.5,0-.8.1-1.1.3-.2.2-.4.6-.4,1s.2.7.7,1c.4.3,1.1.6,2,.9.9.3,1.6.6,2.1,1,.6.3,1.1.7,1.4,1.2s.6,1.3.5,2.1c0,.8-.3,1.5-.7,2.2-.4.6-1,1.1-1.8,1.4s-1.6.5-2.6.5c-.9,0-1.8-.2-2.6-.5s-1.4-.9-1.8-1.5-.8-1.4-.8-2.3c1.2,0,2.4,0,3.5,0,0,.5.3.9.6,1.1.2.3.6.5,1.1.5.5,0,.9-.1,1.2-.3s.4-.6.4-1c0-.3,0-.6-.3-.9s-.5-.4-.8-.5c-.4-.2-.8-.4-1.4-.6-.9-.3-1.6-.5-2.2-.8-.6-.3-1.1-.7-1.5-1.2s-.7-1.3-.7-2.2c0-1.3.5-2.3,1.5-3,.9-.8,2.3-1.2,3.8-1.1C304.7,161.9,306,162.4,306.9,163.1Z" />
+<path d="M246.1,411.7c-.4.8-.8,1.6-1.2,2.5-1.1-.6-2.1-1.1-3.2-1.6q-2.6,5-5.2,9.9c-1-.5-2.1-1.1-3.1-1.6q2.7-5,5.4-9.9c-1.1-.6-2.1-1.2-3.1-1.8.4-.8.9-1.5,1.4-2.3Q241.5,409.5,246.1,411.7Z" />
+<path d="M234.1,406.2c.4,1,.3,2.2-.3,3.3-1.1-.6-2.1-1.2-3.1-1.9.2-.3.3-.8.2-1.1-.1-.4-.4-.7-.8-1-.3-.2-.6-.3-.9-.2-.4,0-.6.2-.9.5-.2.4-.2.8,0,1.3.2.4.6,1,1.1,1.7.6.8,1.1,1.4,1.4,2,.4.5.6,1.1.6,1.8,0,.6,0,1.3-.5,2-.4.7-1,1.2-1.7,1.6s-1.5.4-2.3.3c-.9,0-1.9-.4-2.8-1-.9-.6-1.6-1.3-2.1-2.1-.5-.7-.8-1.5-.8-2.3s.2-1.7.7-2.4c1,.7,2,1.4,3,2.1-.2.5-.3.9-.2,1.3.1.4.4.7.8,1,.5.3.9.4,1.3.4s.7-.2.9-.6c.2-.3.2-.6.1-.9s-.2-.6-.4-.9-.5-.7-.9-1.2c-.6-.8-1.1-1.4-1.4-2-.3-.6-.5-1.2-.5-1.8s.2-1.4.7-2.1c.8-1.1,1.8-1.6,2.9-1.7s2.4.2,3.5,1C233,404.1,233.8,405.1,234.1,406.2Z" />
+<path d="M226.2,399.7c-.5.7-1,1.5-1.6,2.2-1.3-1-2.6-2-3.9-3-.6.7-1.2,1.4-1.8,2.2q1.8,1.4,3.6,2.7c-.6.7-1.1,1.4-1.6,2.1q-1.9-1.3-3.7-2.8c-.6.8-1.2,1.6-1.9,2.4,1.4,1.1,2.8,2.2,4.2,3.3l-1.6,2.2q-3.6-2.7-7-5.6,4.5-5.4,9-10.7Q223,397.3,226.2,399.7Z" />
+<path d="M216.3,391.5c.9.8,1.7,1.6,2.6,2.3q-6.4,3.8-13.1,7.1-1.6-1.5-3.2-3.1,3.1-6.8,6.6-13.3c.8.8,1.6,1.7,2.4,2.5q-2.6,4.9-5,9.9Q211.5,394.3,216.3,391.5Z" />
+<path d="M206.6,382.5c.2.8.2,1.6,0,2.3-.3.7-.7,1.4-1.3,1.9-.7.6-1.5,1-2.4,1.1-.9.1-1.8-.1-2.7-.7-.7,2-1.3,4.1-1.9,6.2-.9-1-1.8-2-2.7-3q1-2.9,2.1-5.7c-.2-.3-.4-.5-.5-.7q-2.1,1.7-4.1,3.4c-.8-1-1.5-1.9-2.3-2.9q5.6-4.2,11.1-8.5c1.1,1.4,2.2,2.8,3.4,4.2C206,380.9,206.4,381.7,206.6,382.5ZM203.5,383.1c0-.4,0-.9-.5-1.3-.4-.5-.9-1.1-1.3-1.6-.9.7-1.8,1.5-2.7,2.2.5.5.9,1.1,1.4,1.6.4.5.8.7,1.2.8s.9-.2,1.3-.5C203.3,383.9,203.5,383.5,203.5,383.1Z" />
+<path d="M202.9,218.5c.7.6,1.4,1.2,2.1,1.8-1.7,2-3.4,4.2-5,6.3q-5.6-4.1-11.2-8.2,2.6-3.7,5.5-7.1c.7.6,1.4,1.1,2.1,1.7-1.1,1.4-2.2,2.8-3.3,4.2.7.5,1.5,1.1,2.2,1.7q1.4-1.8,2.9-3.6c.7.6,1.3,1.1,2,1.7q-1.4,1.7-2.8,3.5c.8.6,1.6,1.3,2.4,1.9C200.8,221.1,201.9,219.8,202.9,218.5Z" />
+<path d="M196.1,367.8c.7,1,1.4,2,2.1,3.1q-4.4,5.9-8.3,12.3-1.2-1.6-2.3-3.1c.5-.7,1-1.4,1.5-2.1-1-1.5-2-3-3-4.5q-1.3.3-2.5.6c-.7-1.1-1.4-2.1-2-3.2Q188.9,369.6,196.1,367.8ZM190.8,375.7q1.6-2.2,3.2-4.3c-1.7.5-3.4,1-5.2,1.4C189.4,373.8,190.1,374.8,190.8,375.7Z" />
+<path d="M195.7,226.9c.6,1.1.8,2.2.7,3.4-.1,1.2-.6,2.4-1.3,3.6-.9,1.4-1.7,2.8-2.6,4.2q-6-3.5-12.1-7c.9-1.6,1.9-3.1,2.9-4.7.8-1.3,1.8-2.3,2.9-2.9,1.1-.6,2.4-.9,3.6-.8,1.2,0,2.4.5,3.5,1.3C194.4,224.8,195.2,225.8,195.7,226.9ZM192.5,232.5c.7-1.1.9-2.1.7-3.1,0-.4-.3-.9-.6-1.3-.3-.5-.8-.9-1.3-1.2-.5-.3-1-.6-1.6-.7s-1-.2-1.5,0c-1,.2-1.9.8-2.6,1.9-.3.5-.6,1-.9,1.5q3.5,2.1,7,4.2C191.9,233.4,192.2,232.9,192.5,232.5Z" />
+<path d="M191.2,359.6c.6,1,1.1,1.9,1.6,2.8q-6,3.6-12,7.1-.9-1.6-1.8-3.1c1.7-1,3.4-1.9,5-2.8-.8-1.6-1.6-3.1-2.4-4.7-1.8.8-3.5,1.7-5.2,2.5-.5-1.1-1-2.1-1.5-3.2q6.3-3,12.6-5.9c.5,1,.9,1.9,1.4,2.9-1.6.8-3.2,1.6-4.9,2.4q1.2,2.4,2.4,4.7Q188.8,361,191.2,359.6Z" />
+<path d="M179.2,233.4l12.2,6.7c-.5,1-1,1.9-1.5,2.9q-6.2-3.2-12.4-6.4C178,235.5,178.6,234.4,179.2,233.4Z" />
+<path d="M187.6,245.2c.3,1,.1,2.2-.5,3.4q-1.2,2.8-2.4,5.7l-13-5.2c.8-2,1.7-4.1,2.6-6.1.6-1.3,1.5-2.3,2.4-2.7.9-.5,1.9-.5,2.9,0,.8.4,1.3.9,1.6,1.5.3.6.4,1.3.2,2.1.5-.7,1.2-1.1,2-1.3.7-.1,1.5,0,2.2.4C186.7,243.5,187.3,244.3,187.6,245.2ZM184.4,248c.2-.5.3-.9.2-1.3-.1-.4-.5-.7-.8-.9s-.9-.2-1.3,0c-.4.1-.7.5-.9,1-.4.7-.7,1.5-1,2.2.9.4,1.9.8,2.8,1.2C183.7,249.5,184.1,248.7,184.4,248ZM179.2,246c.2-.5.3-1,.2-1.4s-.4-.7-.8-.8c-.4-.2-.8-.2-1.2,0-.3,0-.6.5-.9,1-.3.7-.6,1.4-.9,2.1.9.4,1.8.8,2.7,1.1C178.6,247.4,178.9,246.7,179.2,246Z" />
+<path d="M184.2,255.6c-.4,1.1-.8,2.2-1.2,3.2-.8,0-1.7,0-2.6,0q-.8,2.4-1.5,4.8c.7.5,1.4,1,2.1,1.5-.3,1-.6,2.1-.9,3.2q-6.1-4.1-12-8.7c.4-1.3.8-2.6,1.2-3.9Q176.8,255.4,184.2,255.6ZM177.7,258.8c-1.8,0-3.6,0-5.4,0,1.4,1.1,2.9,2.1,4.3,3.2C177,260.9,177.3,259.8,177.7,258.8Z" />
+</g>
+<g clip-path="url(#journey-window)">
+  <g id="journey-lift" transform="translate(0 84)">
+    <path fill="#052541" d="M321.8,324.9H404V405H196V324.9H278.2q9.8-5.7,19.6-11.4c1.4-.7,3-.7,4.3,0Q312,319.2,321.8,324.9Z" />
+    <g id="journey-pathwayWord" fill="#f9f3e7" opacity="0">
+<path d="M264.1,348.1l1.5.5v.4h-5.7v-.4c0,0,1.9-.6,1.9-.6l4.1-12.8-1.5-.5.1-.4h4L264.1,348.1ZM268.7,341.6q1,0,1.8-.3t1.3-.7.9-1.2.3-1.7-.3-1.3-1-.8-1.8-.3h-3.6l.5-1h3.6q1.8,0,2.9.4t1.5,1.2.5,1.7-.4,2-1.4,1.6-2.1,1.1-2.9.4h-4.4l.3-1.1H268.7Z" />
+<path d="M279.1,348.4l1.2-3.5h.3q-.9,1.3-1.6,2.1t-1.3,1.3-1.1.7-1,.2c-.4,0-.8,0-1.2-.2q-.4-.2-.7-.7-.3-.5-.3-1.3,0-.8.4-1.8.3-1.1.9-2,.6-1,1.4-1.9.8-.8,1.8-1.3,1-.5,2-.5.7,0,1.2.3c.3.1.6.4.9.8l-.5.6c0-.2-.2-.4-.4-.5s-.5-.2-.8-.2q-.8,0-1.5.4-.7.5-1.3,1.3-.6.8-1,1.6-.4.9-.7,1.7-.2.8-.2,1.3c0,.3,0,.6.2.7q.3.2.7.2.3,0,.9-.3.5-.3,1.1-.8.6-.5,1.1-1.3.5-.7.9-1.5l1.4-4,1.3-.2h.8l-3,8.6-.2-.5q.4,0,.9-.1.5-.2,1-.5.5-.3,1.1-.8l.3.4q-1.2,1.4-2.2,2-1,.6-1.9.6-.6,0-.8-.3C279,348.9,279,348.7,279.1,348.4Z" />
+<path d="M287.9,346.2c0,.2,0,.4-.1.5,0,.1,0,.2,0,.3,0,0,0,.2,0,.2,0,.2,0,.3,0,.3q0,.1.2.1t.6-.3.9-.7,1-1.1l.5.3q-.5.8-1,1.5t-1.1,1-1,.7-1,.2-.9-.3-.3-1c0-.2,0-.5,0-.8q.1-.5.3-1l2.6-8.6h2L287.9,346.2ZM285.7,340.6l.2-1h6.3l-.2,1H285.7Z" />
+<path d="M294.5,346.6l-.8,2.4h-2l4.4-13.7q-.2-.2-.4-.4t-.5-.3-.6-.3v-.3c.2,0,3.8-.6,3.8-.6h.3l-3.5,10.6h-.2c.4-.8.8-1.4,1.2-1.9q.6-.8,1.2-1.4.7-.6,1.4-1,.6-.3,1.3-.3,1.1,0,1.5.4.4.4.4,1.1,0,.4-.1.8-.2.5-.4,1l-2.2,5.5v-.5c.2,0,.5,0,.8-.1q.5-.2,1-.5.5-.3,1-.8l.4.4q-.9.9-1.6,1.5-.7.6-1.4.8-.6.3-1.2.3-.9,0-1.1-.3-.2-.2.1-.9l2.3-5.7q.1-.2.2-.5c0-.1,0-.3,0-.4s0-.3,0-.4c-.2-.1-.4-.2-.7-.2s-.7.2-1.2.4q-.6.5-1.2,1.2-.7.8-1.3,1.8Q294.9,345.3,294.5,346.6Z" />
+<path d="M311.7,339.6h1.9l-2,6.7c0,.2,0,.3,0,.5-.1.1-.1.2-.1.3q0,.5.2.6t.6.2,1.2-.3,1-1,.9-1.3.7-1.4.2-1.2-.2-.7-.4-.6-.5-.4c-.1-.2-.2-.3-.2-.4q0-.6.5-.9t.9-.3.7.2c.2,0,.4.3.5.5.1.3.2.6.2.9q0,1-.4,2.1-.3,1.2-.9,2.3-.6,1-1.4,1.9-.8.9-1.8,1.4-.9.6-1.9.6-.9,0-1.3-.4-.5-.3-.5-1.1c0-.2,0-.4,0-.7q.1-.3.3-.7l.3-1.1h.2c-.3.8-.6,1.4-.9,1.9q-.5.7-1.1,1.2-.5.4-1.1.7-.5.2-1,.2-.9,0-1.4-.5-.5-.5-.5-1.3,0-.6.3-1.3l1.9-5.3h-.2c-.3,0-.6,0-.8.2q-.4.1-.8.5-.3.4-.8,1.2l-.4-.2q.3-.9.8-1.6.4-.6.9-.9.5-.4,1-.6.6-.1,1.2-.1c.2,0,.4,0,.5,0,.2,0,.4,0,.6,0s.3.1.4.2l-2.3,6.7c0,.2-.1.3-.2.5,0,.1,0,.2,0,.3q0,.4.2.6c.2.1.4.2.6.2q.6,0,1.1-.5.6-.5,1.1-1.4.5-.9.8-2L311.7,339.6Z" />
+<path d="M324,348.4l1.3-3.5h.3q-.9,1.3-1.6,2.1t-1.3,1.3-1.1.7-1,.2c-.5,0-.8,0-1.2-.2q-.4-.2-.7-.7-.3-.5-.3-1.3,0-.8.4-1.8.3-1.1.9-2,.6-1,1.4-1.9.8-.8,1.8-1.3,1-.5,2-.5.7,0,1.2.3c.3.1.6.4.9.8l-.5.6c0-.2-.2-.4-.4-.5s-.5-.2-.8-.2q-.8,0-1.5.4-.7.5-1.3,1.3-.6.8-1,1.6-.4.9-.7,1.7-.2.8-.2,1.3c0,.3,0,.6.2.7q.3.2.7.2.3,0,.9-.3.5-.3,1.1-.8.6-.5,1.1-1.3.5-.7.8-1.5l1.5-4,1.3-.2h.8l-3,8.6-.2-.5q.4,0,.9-.1.5-.2,1-.5.5-.3,1.1-.8l.3.4q-1.2,1.4-2.2,2-1,.6-1.9.6-.6,0-.8-.3C324,348.9,324,348.7,324,348.4Z" />
+<path d="M334.2,349.7l.3-.3q.9-1.3,1.5-2.4t1-2.3.5-2.4.1-2.7c.3,0,.5-.1.7-.2s.5,0,.7,0,.4,0,.5.1q.1.1.1.4,0,.6,0,1.3-.2.6-.5,1.5-.3.8-.7,1.8-.5.9-1.1,2.1-.7,1.1-1.5,2.4-1.4,2.2-2.6,3.5-1.2,1.3-2.2,1.8-1,.6-2,.6-.9,0-1.3-.4-.4-.4-.4-1,0-.5.3-.9.3-.3.8-.3c0,0,.1,0,.2.1q.2.1.5.5.3.3.6.4c.2,0,.3.1.5.1q.5,0,1.1-.4.7-.5,1.4-1.3Q333.5,350.8,334.2,349.7ZM330.2,343.5h-.6q.2-1.2.5-2,.3-.8.6-1.2.4-.5.9-.7.5-.2,1-.2.4,0,.6,0,.2.2.4.6.1.3.3.9.1.6.3,1.7.2,1.1.5,2.8.2,1.7.5,4.2l-1.7,1.6q-.2-1.8-.4-3-.2-1.3-.3-2.3-.2-1-.3-1.7-.1-.8-.2-1.4-.2-.8-.3-1.1,0-.4-.1-.5c-.1,0-.2-.1-.3-.1q-.2,0-.5.2-.2.2-.5.7Q330.4,342.6,330.2,343.5Z" />
+    </g>
+  </g>
+</g>
+<g id="journey-titleText" fill="#052541" opacity="0">
+<path d="M225.2,286.6q1.7.9,2.6,2.4t.9,3.7-.9,3.7-2.6,2.5-3.9.8h-5.2v-14h5.2Q223.5,285.7,225.2,286.6ZM224.1,295.7q1.1-1,1.1-3,0-1.9-1.1-3-1.1-1.1-3-1.1h-1.6v8.2h1.6Q223,296.8,224.1,295.7Z" />
+<path d="M230.8,286.9q-.5-.5-.5-1.3t.5-1.4,1.5-.5,1.5.5.5,1.4-.5,1.3-1.5.5T230.8,286.9ZM234,288.6v11.1h-3.4v-11.1H234Z" />
+<path d="M238.5,299.4q-1.2-.5-1.8-1.4t-.8-1.9h3.4q0,.6.5.9.5.4,1.2.4c.4,0,.8-.1,1-.3.2-.1.4-.4.4-.6s-.2-.6-.5-.7q-.5-.3-1.7-.5-1.2-.3-2-.6-.8-.3-1.3-1-.6-.7-.6-1.8,0-1,.5-1.8.5-.8,1.6-1.2,1-.5,2.4-.5,2.1,0,3.3,1.1,1.2,1,1.4,2.7h-3.1q-.1-.6-.6-.9-.4-.3-1.1-.3-.6,0-.9.2-.3.2-.3.6,0,.5.5.7.5.3,1.6.5,1.2.3,2,.6.8.4,1.4,1,.6.7.6,1.9,0,1-.6,1.7-.5.8-1.6,1.3-1,.4-2.3.4Q239.6,299.9,238.5,299.4Z" />
+<path d="M247.7,291.1q.7-1.3,2-2t2.9-.7,3.5,1.1,1.8,3.1h-3.6q-.5-1.3-1.8-1.3-.9,0-1.5.8-.5.7-.5,2.1,0,1.3.5,2,.6.8,1.5.8,1.3,0,1.8-1.3h3.6q-.4,2-1.8,3.1-1.4,1.1-3.5,1.1-1.7,0-2.9-.7-1.3-.7-2-2-.7-1.3-.7-3Q247,292.4,247.7,291.1Z" />
+<path d="M260,286.9q-.6-.5-.6-1.3t.6-1.4,1.5-.5,1.4.5.6,1.4-.6,1.3-1.4.5T260,286.9ZM263.2,288.6v11.1h-3.4v-11.1H263.2Z" />
+<path d="M270.5,288.9q.9-.5,2-.5t2.5.7,1.8,2,.7,3-.7,3.1-1.8,2-2.5.7-2-.5-1.4-1.2v6.9h-3.4v-16.5h3.4v1.6Q269.6,289.4,270.5,288.9ZM273.3,292.1q-.7-.7-1.8-.7-1,0-1.7.7-.7.8-.7,2.1,0,1.2.7,2,.7.7,1.7.7,1,0,1.8-.7.7-.8.7-2.1Q274,292.9,273.3,292.1Z" />
+<path d="M282.7,284.9v14.8h-3.4v-14.8H282.7Z" />
+<path d="M295.6,295h-7.7q0,1,.7,1.6t1.4.5,1.8-1.1h3.6q-.2,1.1-1,2-.7.9-1.8,1.4-1.1.5-2.5.5-1.6,0-2.9-.7-1.3-.7-2-2-.7-1.3-.7-3,0-1.8.7-3.1.7-1.3,2-2,1.3-.7,2.9-.7,1.7,0,2.9.7,1.3.7,2,1.9.7,1.3.7,3Q295.7,294.5,295.6,295ZM292.2,293.1q0-.9-.6-1.4-.6-.5-1.5-.5-.9,0-1.5.5-.5.5-.7,1.4H292.2Z" />
+<path d="M306.1,291.3v2.8h-8.8v-2.8H306.1Z" />
+<path d="M325,285.7v14h-3.4v-8.4l-3.2,8.4h-2.7l-3.2-8.4v8.4h-3.4v-14h4l4,9.7,3.9-9.7H325Z" />
+<path d="M327.4,291.1q.7-1.3,1.8-2t2.5-.7,2.1.5,1.3,1.3v-1.6h3.5v11.1h-3.5v-1.5q-.5.7-1.4,1.2-.8.5-2,.5-1.4,0-2.5-.7-1.1-.7-1.8-2-.6-1.3-.6-3.1Q326.8,292.4,327.4,291.1ZM334.4,292.1q-.7-.7-1.7-.7-1,0-1.7.7-.7.8-.7,2,0,1.3.7,2.1.7.7,1.7.7,1,0,1.7-.7.7-.8.7-2Q335.1,292.9,334.4,292.1Z" />
+<path d="M347.8,299.7l-3.4-4.6v4.6h-3.4v-14.8h3.4v8.2l3.4-4.5h4.2l-4.6,5.6,4.7,5.5H347.8Z" />
+<path d="M353.6,286.9q-.5-.5-.5-1.3t.5-1.4,1.5-.5,1.5.5.5,1.4-.5,1.3-1.5.5T353.6,286.9ZM356.8,288.6v11.1h-3.4v-11.1H356.8Z" />
+<path d="M369.2,289.7q1.2,1.3,1.2,3.5v6.5h-3.4v-6q0-1.1-.6-1.8t-1.5-.6-1.6.6-.6,1.8v6h-3.4v-11.1h3.4v1.5q.6-.8,1.4-1.2.9-.4,2-.4Q368.1,288.5,369.2,289.7Z" />
+<path d="M379.1,288.9q.9.5,1.4,1.3v-1.6h3.4v11.1q0,1.6-.6,2.8t-1.9,2-3.1.7-4-1.1-1.8-3.2h3.4q.2.6.8,1,.6.4,1.4.4,1.1,0,1.7-.6.7-.6.7-2v-1.6q-.5.8-1.4,1.3-.9.5-2.1.5-1.4,0-2.5-.7-1.1-.7-1.7-2-.7-1.3-.7-3.1,0-1.7.7-3,.6-1.3,1.7-2,1.1-.7,2.5-.7Q378.2,288.4,379.1,288.9ZM379.8,292.1q-.8-.7-1.8-.7-1,0-1.7.7-.7.8-.7,2,0,1.3.7,2.1.7.7,1.7.7,1,0,1.8-.7.7-.8.7-2Q380.5,292.9,379.8,292.1Z" />
+</g>
+</g><image href="/viri/images/pathway-en.svg" x="90" y="90" width="420" height="420" aria-hidden="true" pointer-events="none" /><a href="#abide" aria-label="Abide"><path d="M247.5,177c2.2.7,3.5,3.1,2.8,5.4q-4.8,15.6-9.7,31.3c-35.9,24.7-52.8,69-42.4,111.3q-11.8-8.3-23.6-16.7c-3.4-2.3-8-1.5-10.4,1.8q-8.7,12.4-17.5,24.8c-14.7-64.9,13-132.1,69.2-167.7L247.5,177Z" fill="transparent" /></a><a href="#sow" aria-label="Sow"><path d="M400.7,212.1c0,2.3-1.8,4.3-4.2,4.3q-16.4.2-32.8.4c-34.5-26.5-81.9-28.8-119-5.8q4.3-13.8,8.6-27.7c1.2-3.9-1-8.1-4.9-9.3q-14.5-4.5-28.9-9c57.1-34.1,129.6-28.5,180.8,14Q400.5,195.5,400.7,212.1Z" fill="transparent" /></a><a href="#root" aria-label="Root"><path d="M403.5,181.7c50.1,43.8,67.1,114.4,42.6,176.3q-15.7,5.3-31.3,10.6c-2.3.8-4.7-.4-5.5-2.7q-5.2-15.5-10.5-31c14.5-41.1,2.1-86.9-31.2-115q14.5-.2,28.9-.4c4.1,0,7.4-3.4,7.4-7.5Q403.7,196.9,403.5,181.7Z" fill="transparent" /></a><a href="#grow" aria-label="Grow"><path d="M415.8,371.6q14.3-4.9,28.7-9.7c-26.2,61.2-88.1,99.2-154.5,95q-9.9-13.3-19.8-26.5c-1.4-1.9-1-4.6.9-6q13.1-9.8,26.2-19.6c43.6,1.1,83.3-24.9,99.7-65.3q4.7,13.8,9.3,27.5C407.7,370.8,411.9,372.9,415.8,371.6Z" fill="transparent" /></a><a href="#harvest" aria-label="Harvest"><path d="M292.4,404.5q-11.6,8.7-23.2,17.3c-3.3,2.5-4,7.2-1.5,10.4q9,12.2,18.1,24.3c-30.9-2.8-60.3-14.7-84.5-34.2-17.5-14.1-38.9-22.2-61.3-23.1q-12.4-10.7-24.9-21.4c-1.8-1.5-2-4.2-.4-6q10.8-12.6,21.5-25.1c4.7,0,9.3.2,13.9.7-.9-2.8-1.7-5.6-2.4-8.5q9.6-13.5,19.1-27c1.4-1.9,4-2.4,6-1q13.4,9.5,26.7,18.9C211.9,371.6,248.9,401.3,292.4,404.5Z" fill="transparent" /></a></svg><button type="button" class="journey-replay" aria-label="Replay animation" hidden><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4v6H10M4 10a8.3 8.3 0 1 1 .8 6.3"/></svg></button><script>
+// Approved Pathway artwork. Keep the original colors, curves and timing in both themes.
+(() => {
+  'use strict';
+  const hero = document.currentScript.parentElement;
+  const svg = hero.querySelector('.pathway-art');
+  const art = svg.querySelector('#journey-art');
+  const replay = hero.querySelector('.journey-replay');
+  const sl = document.documentElement.lang === 'sl';
+  const outlines = JSON.parse(art.dataset.outlines);
+  const harvest = JSON.parse(art.dataset.harvest);
+
+  const startColors=['#d06911','#e9a009','#062541','#104167','#235d80'];
+  const endColors=['#d06a28','#e9a123','#052541','#0f4267','#235e80'];
+  const rad=Math.PI/180;
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const mix=(p,q,t)=>p.map((x,i)=>lerp(x,q[i],t));
+  function ease(t,a,b){
+    const u=Math.max(0,Math.min(1,(t-a)/(b-a)));
+    return u*u*(3-2*u);
+  }
+  function rotate([x,y],a) {
+    let c=Math.cos(rad*a),s=Math.sin(rad*a);
+    return [x*c-y*s,x*s+y*c];
+  }
+  const spin=([x,y],a)=>rotate([x-300,y-300],a).map(v=>v+300);
+  const line=(a,b)=>[a,mix(a,b,1/3),mix(a,b,2/3),b];
+  // Rounded triangle in its own coordinate system, based on the gold
+  // arrow in krizisce-icon.svg. The local y axis runs clockwise.
+  const A=[53.675,-42.87],B=[63.965,-25.05],C=[10.285,67.92],
+        D=[-10.295,67.92],E=[-63.965,-25.05],F=[-53.675,-42.87];
+  const triangle=[
+    [A,[62.815,-42.87],[68.535,-32.97],B],line(B,C),
+    [C,[5.715,75.84],[-5.715,75.84],D],line(D,E),
+    [E,[-68.535,-32.97],[-62.825,-42.87],F],
+    line(F,A)
+  ];
+  function arc(p,q){
+    const a=Math.atan2(p[1]-300,p[0]-300), b=Math.atan2(q[1]-300,q[0]-300);
+    const d=Math.atan2(Math.sin(b-a),Math.cos(b-a)), k=4/3*Math.tan(d/4);
+    return [p,[p[0]-k*(p[1]-300),p[1]+k*(p[0]-300)],
+      [q[0]+k*(q[1]-300),q[1]-k*(q[0]-300)],q];
+  }
+  // Use a single rigid transform for the entire pivot. Land the triangle's
+  // original base on the segment's straight back edge at the ring radius.
+  function positionTriangle(piece,i,turn){
+    const outer=piece[0][0],inner=piece[4][3];
+    const theta=18+72*i;
+    const axis=Math.atan2(outer[1]-inner[1],outer[0]-inner[0])/rad;
+    // Unwrap the local rotation before interpolation, including across ±180°.
+    const localAxis=((axis-theta+540)%360)-180;
+    const base=mix(outer,inner,.5);
+    const mid=rotate(base.map(v=>v-300),-theta);
+    const offset=rotate([0,42.87*.4],localAxis);
+    const center=mix([103.4,0],[mid[0]+offset[0],mid[1]+offset[1]],turn);
+    const size=lerp(.77,.4,turn),angle=lerp(90,localAxis,turn);
+    return triangle.map(seg=>seg.map(p=>{
+      const point=rotate(p.map(x=>x*size),angle);
+      return rotate([center[0]+point[0],center[1]+point[1]],theta).map(c=>c+300);
+    }));
+  }
+  const launch=outlines.map((part,i)=>positionTriangle(part,i,1));
+  // The Slovene segments have unequal lengths. Rotate each head over
+  // its own span, keeping the start and end times common to all five.
+  const polar=p=>Math.atan2(p[1]-300,p[0]-300)/rad;
+  const advance=(a,b)=>(polar(b)-polar(a)+360)%360;
+  const spans=outlines.map(p=>sl ? (advance(p[0][0],p[0][3])+advance(p[4][3],p[4][0]))/2 : 69.8);
+  function sweepShape(piece,i,u){
+    if(u===0)return launch[i];
+    const outer=piece[0][0],inner=piece[4][3];
+    if(u>=1)return [...piece,line(inner,outer)];
+    // Split the two rounded base corners at their widest point. Add arcs
+    // between the stationary back and the moving tip, with no change in
+    // tip proportions during the turn or at the start of the sweep.
+    const source=launch[i];
+    const [backA,frontA]=split(source[0],.75);
+    const [frontB,backB]=split(source[4],.25);
+    const flatten=ease(u,0,.32);
+    const shorten=ease(u,.09,.86);
+    const tailA=backA.map(p=>mix(p,outer,flatten));
+    const tailB=backB.map(p=>mix(p,inner,flatten));
+    const head=[frontA,...source.slice(1,4),frontB].map((seg,j)=>seg.map((p,k)=>{
+      const target=j===0?piece[1][0]:j===4?piece[3][3]:piece[j][k];
+      return mix(spin(p,spans[i]*u),spin(target,-spans[i]*(1-u)),shorten);
+    }));
+    const edges=[arc(tailA[3],head[0][0]),arc(head[4][3],tailB[0])];
+    const exact=ease(u,.86,1);
+    for(let n=0;n<2;n++){
+      const original=piece[n*4],base=arc(original[0],original[3]);
+      edges[n]=edges[n].map((p,j)=>p.map((v,k)=>
+        v+exact*(original[j][k]-base[j][k])));
+    }
+    return [tailA,edges[0],...head,edges[1],tailB,line(tailB[3],tailA[0])];
+  }
+  function split(curve,t){
+    const [a,b,c,d]=curve;
+    const u=mix(a,b,t),v=mix(b,c,t),w=mix(c,d,t);
+    const p=mix(u,v,t),q=mix(v,w,t),r=mix(p,q,t);
+    return [[a,u,p,r],[r,q,w,d]];
+  }
+  // At this point the outside shoulder reaches the fork in the artwork.
+  // Follow the same eased sweep for both heads, with no second timer.
+  const forkAt=sl ? findFork() : .46586573412;
+  function findFork(){
+    const target=advance(outlines[1][0][0],harvest[1][0]);
+    let low=.1,high=.9;
+    for(let n=0;n<36;n++){
+      const u=(low+high)/2, shoulder=sweepShape(outlines[1],1,u)[2][0];
+      if(advance(outlines[1][0][0],shoulder)<target)low=u;
+      else high=u;
+    }
+    return (low+high)/2;
+  }
+  const bearing=([x,y])=>Math.atan2(y,x)/rad;
+  const diff=(a,b)=>a.map((v,k)=>v-b[k]);
+  const forkAngle=bearing(diff(harvest[4][3],harvest[2][0]))-
+                  bearing(diff(outlines[1][3][3],outlines[1][1][0]));
+  function addExit(shape,u){
+    if(u<=forkAt)return shape;
+    if(u>=1)return [...harvest,...shape.slice(1)];
+    const t=(u-forkAt)/(1-forkAt);
+    const outside=split(harvest[1],t)[0];
+    const anchor=shape[2][0],dest=outside[3];
+    // The new head starts as an exact copy of the moving yellow tip.
+    // Steer it along the outward curve, keeping its length in sync.
+    const twin=shape.slice(2,7).map((seg,j)=>seg.map((p,k)=>{
+      const delta=rotate(diff(p,anchor),forkAngle*t);
+      const q=delta.map((v,n)=>v+dest[n]);
+      const goal=j===0?harvest[2][0]:j===4?harvest[4][3]:harvest[j+1][k];
+      const endPoint=j===0?outlines[1][1][0]:j===4?outlines[1][3][3]:outlines[1][j][k];
+      const endDelta=rotate(diff(endPoint,outlines[1][1][0]),forkAngle);
+      return q.map((v,n)=>v+(goal[n]-harvest[2][0][n]-endDelta[n])*ease(t,.35,1));
+    }));
+    // Trim the two facing edges where the heads intersect. Once they
+    // separate, expose the short curved join from the original artwork.
+    const a=twin[3][0],b=shape[3][0];
+    const d=diff(twin[3][3],a),e=diff(shape[3][3],b);
+    const cross=(p,q)=>p[0]*q[1]-p[1]*q[0];
+    const k=cross(d,e),v=diff(b,a);
+    const s=cross(v,e)/k,r=cross(v,d)/k;
+    const fold=1-ease(t,.23,.47);
+    const reach=lerp(Math.min(1,Math.max(0,s)),.45,fold);
+    const left=split(twin[3],reach)[0],x=left[3];
+    const [width,rise,dx,dy]=sl ? [13.4,3.6,.5,8.6] : [13.9,.7,2.4,8.5];
+    const slope=rise/width;
+    const contact=(x[1]-b[1]+slope*(b[0]-x[0]))/(e[1]-slope*e[0]);
+    const start=lerp(Math.min(1,Math.max(0,s<1?r:contact)),.55,fold);
+    const right=split(shape[3],start)[1],y=right[0];
+    const center=mix(anchor,shape[6][3],.5);
+    const bridge=[];
+    if(s<1){
+      const join=mix(mix(x,y,.5),center,fold);
+      bridge.push(line(x,join),line(join,y));
+    } else {
+      // At the end of the fork the two tips are far enough apart for
+      // the small return curve to meet the circular outside edge.
+      const height=Math.max(0,(x[1]-y[1]+slope*(y[0]-x[0]))/(1-slope*dx/dy));
+      const joint=[y[0]+height*dx/dy,y[1]+height];
+      const joinCurve=(a,b,curve,size)=>curve.map((p,n)=>{
+        const f=n/3;
+        return mix(a,b,f).map((v,k)=>v+size*(p[k]-lerp(curve[0][k],curve[3][k],f)));
+      });
+      bridge.push(joinCurve(x,joint,harvest[5],(joint[0]-x[0])/width),
+                  joinCurve(joint,y,harvest[6],height/dy));
+    }
+    return [harvest[0],outside,...twin.slice(0,3),left,...bridge,right,...shape.slice(4)];
+  }
+  function frame(ms){
+    const turn=ease(ms,300,1080),wipe=ease(ms,1080,shapeEnd);
+    return outlines.map((part,i)=>{
+      let curves=turn<1?positionTriangle(part,i,turn):sweepShape(part,i,wipe);
+      if(i===1) curves=addExit(curves,wipe);
+      const rgb=[1,3,5].map(k=>Math.round(lerp(parseInt(startColors[i].slice(k,k+2),16),
+        parseInt(endColors[i].slice(k,k+2),16),wipe)));
+      return {rgb,curves};
+    });
+  }
+
+  const el=id=>art.querySelector('#journey-'+id);
+  const paths=art.querySelectorAll(':scope > path');
+  const overlaps=art.querySelectorAll('mask path');
+  const borders=el('borders').querySelectorAll('path');
+  const shapeEnd=2070;
+  // Follow the broad base of the yellow arrowhead at the Žetev–Prebivajmo join.
+  // Begin 150 ms early so the leading edge is moving as the arrows settle.
+  // Extend the rear edge of Prebivajmo to the notch at the yellow fork. The
+  // slightly tilted cut keeps the fork's outer outline for the end of the lap.
+  const rearInner=outlines[2][4][3],rearOuter=sl ? [133.4,301.3] : [137.6,335.9];
+  function edgeAt(radius){
+    const [x,y]=diff(rearInner,[300,300]),[dx,dy]=diff(rearOuter,rearInner);
+    const a=dx*dx+dy*dy,b=x*dx+y*dy,c=x*x+y*y-radius*radius;
+    const u=(Math.sqrt(b*b-a*c)-b)/a;
+    return Math.atan2(y+dy*u,x+dx*u);
+  }
+  const outerOrigin=edgeAt(219),innerOrigin=edgeAt(95.35);
+  const sweepStart=shapeEnd-150;
+  const lap=2100;
+  // Preserve the original speed at the handoff. Integrating a smooth
+  // velocity ramp avoids a jump when the reveal accelerates or slows.
+  function sweepProgress(elapsed,ms){
+    if(elapsed<=0)return 0;
+    if(elapsed>=ms)return 1;
+    const lead=150, rampIn=480, rampOut=600;
+    const entry=1/4950, exit=0;
+    const cruise=(1-entry*(lead+rampIn/2)-exit*rampOut/2)/
+      (ms-lead-(rampIn+rampOut)/2);
+    const ramp=(x,span)=>{
+      if(x<=0)return 0;
+      if(x>=span)return x-span/2;
+      const u=x/span;
+      return span*u*u*u*(1-u/2);
+    };
+    return entry*elapsed+(cruise-entry)*ramp(elapsed-lead,rampIn)
+          +(exit-cruise)*ramp(elapsed-ms+rampOut,rampOut);
+  }
+  // Use short arcs so the endpoints of any arc remain distinct at the join.
+  // The center has its own layer. Never switch to a solid clipping disc.
+  function sectorPath(progress){
+    if(progress<=0)return 'M0 0Z';
+    const point=(r,a)=>(300+r*Math.cos(a)).toFixed(5)+' '+(300+r*Math.sin(a)).toFixed(5);
+    const closed=progress>=.99997;
+    const step=(closed?1:progress)*Math.PI/2;
+    let d='M'+point(219,outerOrigin);
+    for(let n=1;n<=4;n++){
+      d+=' A219 219 0 0 1 '+point(219,outerOrigin+n*step);
+    }
+    d+=(closed?'Z M':' L')+point(95.35,innerOrigin+4*step);
+    for(let n=3;n>=0;n--){
+      d+=' A95.35 95.35 0 0 0 '+point(95.35,innerOrigin+n*step);
+    }
+    return d+'Z';
+  }
+  const lapEnd=sweepStart+lap, titleStart=lapEnd+120, titleEnd=titleStart+990;
+  function finish(t){
+    const progress=sweepProgress(t-sweepStart,lap);
+    const sector=sectorPath(progress);
+    if(sector!==lastSector){
+      el('sector').setAttribute('d',sector);
+      lastSector=sector;
+    }
+    // Keep the field clear while the edge travels around the lettering.
+    el('paperCenter').setAttribute('opacity',ease(t,lapEnd-330,titleStart));
+    const rise=1-ease(t,titleStart,titleEnd);
+    el('lift').setAttribute('transform','translate(0 '+84*rise+')');
+    el('pathwayWord').setAttribute('opacity',ease(t,titleStart+490,titleEnd));
+    const title=ease(t,titleStart+250,titleStart+930);
+    el('titleText').setAttribute('opacity',title);
+    el('titleText').setAttribute('transform','translate(0 '+8*(1-title)+')');
+  }
+  let fixedRing=false, lastSector=null;
+  function render(time){
+    if(!fixedRing || time<shapeEnd){
+      fixedRing=time>=shapeEnd;
+      frame(time).forEach(({curves,rgb},i)=>{
+        const coords=p=>p.map(c=>c.toFixed(3)).join(' ');
+        const d='M'+coords(curves[0][0])+curves.map(s=>'C'+s.slice(1).map(coords).join(' ')).join('')+'Z';
+        paths[i].setAttribute('d',d);
+        // Each tip covers the next flat edge, including the last-to-first join.
+        overlaps[i].setAttribute('d',d);
+        borders[i].setAttribute('d',d);
+        paths[i].setAttribute('fill','rgb('+rgb.join(',')+')');
+      });
+    }
+    finish(time);
+  }
+
+  // Keep the static image and its five links intact until the first frame is ready.
+  let observer, previous, elapsed;
+  function fallback() {
+    observer?.disconnect();
+    delete hero.dataset.journey;
+    replay.hidden = true;
+  }
+
+  function complete() {
+    hero.dataset.journey = 'complete';
+    replay.removeAttribute('aria-disabled');
+    replay.hidden = false;
+  }
+
+  function tick(now) {
+    try {
+      // The reference caps long frames, including a return from a background tab.
+      if (previous != null) elapsed += Math.min(70, now - previous);
+      previous = now;
+      render(Math.min(elapsed, titleEnd));
+      if (elapsed >= titleEnd) complete();
+      else requestAnimationFrame(tick);
+    } catch {
+      fallback();
+    }
+  }
+
+  function play() {
+    if (hero.dataset.journey === 'playing') return;
+    try {
+      observer?.disconnect();
+      elapsed = 0;
+      previous = null;
+      render(0);
+      hero.dataset.journey = 'playing';
+      // Native disabled would drop keyboard focus during replay.
+      replay.setAttribute('aria-disabled', 'true');
+      requestAnimationFrame(tick);
+    } catch {
+      fallback();
+    }
+  }
+
+  try {
+    replay.addEventListener('click', play);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      render(titleEnd);
+      complete();
+    } else {
+      render(0);
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) play();
+      });
+      observer.observe(svg);
+      hero.dataset.journey = 'waiting';
+    }
+  } catch {
+    fallback();
+  }
+})();
+</script></div>
       <div class="intro pathway-hero-copy"><p data-key="b1.1">Our Disciple-Making Pathway is shaped by five movements: Abide, Sow, Root, Grow, and Harvest. Jesus invited people to &quot;come and see,&quot; challenged them to &quot;follow me,&quot; called them to &quot;repent and believe,&quot; formed them to become &quot;fishers of men,&quot; and sent them to &quot;go and bear fruit.&quot; In the same way, we abide in the Father, sow seeds of the Kingdom in everyday relationships, guide spiritually open people to take root in God&#x27;s Word, nurture new disciples as they grow into Spiritual Families, and multiply the harvest as disciples and leaders are sent into new relational spaces where new Discovery Groups and Spiritual Families emerge.</p></div>
       <div class="intro pathway-hero-closing"><p data-key="b1.2"><b>These five movements give us a simple map—not a rigid sequence—for the disciple-making lifestyle.</b> People grow at different speeds, and the movements overlap. Like a trellis in a vineyard, the pathway supports growth; it is not the fruit and should never become the focus. We continue practicing all five movements as we mature.</p><p data-key="b1.3">The pathway helps us recognize how people are responding to Jesus and discern a faithful next step toward deeper trust, surrender, obedience, mission, and fruitfulness. It becomes real through ordinary choices: making time to pray, offering care, opening Scripture, obeying what Jesus shows us, and helping someone else do the same. We learn together, and the life we receive becomes a life we can pass on.</p></div>
     </div>

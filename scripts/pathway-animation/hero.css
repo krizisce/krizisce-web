@@ -1,0 +1,23 @@
+
+/* Only the Disciple-Making Pathway hero opts into playback. Print the static diagram. */
+.journey-replay{display:none}
+@media screen {
+  .overview-diagram[data-journey]{position:relative}
+  [data-journey] .pathway-art{overflow:visible}
+  [data-journey] #journey-art{display:inline}
+  [data-journey] .pathway-art > image,
+  [data-journey]:not([data-journey="complete"]) .pathway-art > a{display:none}
+  [data-journey] .journey-replay:not([hidden]){
+    position:absolute;right:0;bottom:0;display:grid;place-items:center;
+    width:44px;height:44px;padding:0;border:0;border-radius:50%;
+    color:var(--text);background:transparent;cursor:pointer;touch-action:manipulation
+  }
+  .journey-replay svg{padding:7px;border:1px solid currentColor;border-radius:50%}
+  .journey-replay:hover svg{background:var(--tint)}
+  .journey-replay[aria-disabled]{pointer-events:none;opacity:0}
+  .journey-replay[aria-disabled]:focus-visible{opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-journey="complete"] .journey-replay{animation:journey-fade .2s ease-out}
+  @keyframes journey-fade{from{opacity:0}}
+}

@@ -18,6 +18,34 @@
   .pathway-hero-movements > .wrap{grid-template-areas:"heading heading" "copy diagram" "closing closing"}
   .pathway-hero-movements .overview-diagram{max-width:360px}
 }
+/* Let both introductions wrap around their artwork on desktop. */
+@media screen and (min-width:861px) {
+  .pathway-hero > .wrap{
+    display:flow-root;
+    /* Preserve the original 1.3fr / 1fr columns until the text clears the diagram. */
+    --diagram-gap:clamp(24px,4vw,56px);
+    --diagram-column:calc((100% - var(--diagram-gap)) / 2.3);
+    --diagram-limit:520px;
+    --rim-offset:calc(16 / 600);
+  }
+  .pathway-hero-movements > .wrap{
+    --diagram-limit:360px;
+    --rim-offset:.1033;
+  }
+  .pathway-hero-heading{padding-bottom:8px}
+  .pathway-hero:not(.pathway-hero-movements) .pathway-hero-heading{
+    max-width:calc(100% - var(--diagram-column) - var(--diagram-gap))
+  }
+  .pathway-hero .overview-diagram{
+    --diagram-size:min(var(--diagram-limit),var(--diagram-column));
+    --diagram-inset:calc((var(--diagram-column) - var(--diagram-size)) / 2);
+    float:right;width:var(--diagram-size);
+    margin-inline:calc(var(--diagram-gap) + var(--diagram-inset)) var(--diagram-inset);
+    /* Align the visible rim, accounting for the transparent top of each SVG. */
+    margin-block:calc(5px - var(--diagram-size) * var(--rim-offset)) 0;
+  }
+  .pathway-hero-closing{margin-top:16px;text-wrap:pretty}
+}
 @media(max-width:860px){
   .pathway-hero-copy{margin-block-start:8px}
   .pathway-hero > .wrap{
