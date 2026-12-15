@@ -16,6 +16,20 @@
       v: ['Something new could start here', "There's no group here yet. Maybe it starts with you – a few friends and our support.", 'Start a group'],
     },
   };
+  // The public homepage retains its own invitations and result descriptions.
+  const resourceCopy = {
+    sl: {
+      ...copy.sl,
+      e: [copy.sl.e[0], 'V tej občini se ljudje že srečujejo in skupaj odkrivajo Jezusovo pot. Z veseljem vas povežemo z njimi.', copy.sl.e[2]],
+      f: [copy.sl.f[0], 'Tukaj se oblikuje nova skupina. Pridružite se ji lahko že od začetka.', 'Želim se pridružiti'],
+      v: [copy.sl.v[0], 'V tej občini še ne poznamo nobene skupine. Lahko jo začnete z nekaj prijatelji. Pri tem vam z veseljem pomagamo.', 'Začnite skupino'],
+    },
+    en: {
+      ...copy.en,
+      f: [copy.en.f[0], copy.en.f[1], 'I’d like to join'],
+      v: [copy.en.v[0], 'We don’t know of a group here yet. You could start one with a few friends, and we’d be glad to help.', copy.en.v[2]],
+    },
+  };
   const colors = {e: '#0F243F', f: '#DEA33A', v: '#8FB3D1'};
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'sl';
 
@@ -42,6 +56,7 @@
   }
 
   KZ.municipalityMap = function (root, onContact = resourceContact) {
+    const messages = root.hasAttribute('data-resource-municipality-map') ? resourceCopy : copy;
     const {w, h, o: municipalities} = window.KZMAP;
     const {existing = [], forming = []} = window.KZ_GROUPS || {};
     const names = municipalities.map(municipality => municipality.n);
@@ -89,7 +104,7 @@
     function pick(i) {
       selection = i;
       element.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
-      const strings = copy[language()];
+      const strings = messages[language()];
       card.hidden = false;
       contact.hidden = i < 0;
       if (i < 0) {

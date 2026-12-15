@@ -13,13 +13,13 @@
   "title_html": "Naredimo naslednji <em>korak</em>",
   "desc": "Poiščite situacijo, ki jo poznate, in izberite en konkreten korak, da boste sledili Jezusu ali pri tem pomagali komu drugemu.",
   "og_desc": "Poiščite situacijo, ki jo poznate, in izberite en konkreten korak, da boste sledili Jezusu ali pri tem pomagali komu drugemu.",
-  "category": "Začni tukaj",
-  "kicker": "Začni tukaj",
+  "category": "Začnite tukaj",
+  "kicker": "Začnite tukaj",
   "blocks": [
    {
     "type": "challenges",
     "nav_label": "Pri čem potrebujete pomoč?",
-    "preview_title": "Najprej poskusi to",
+    "preview_title": "Najprej poskusite to",
     "groups": [
      {
       "id": "abide",
@@ -89,7 +89,7 @@
        },
        {
         "id": "feeling-unqualified",
-        "prompt": "Prijateljem želim pomagati slediti Jezusu, vendar se za to ne počutim usposobljenega.",
+        "prompt": "Prijateljem želim pomagati slediti Jezusu, vendar se mi zdi, da za to nisem dovolj usposobljen/-a.",
         "guidance": "Začnite s tem, kar o Jezusu že veste in ste z njim doživeli. V koraku **[Delimo](/viri/sejmo-myfriends#share)** podelite nedavno doživetje ali svetopisemsko zgodbo in povabite k odzivu. V koraku **[Doživimo](/viri/sejmo-myfriends#experience)** pomagajte prijateljem doživeti Jezusovo skrb tako, da z njimi molite za resnično potrebo. Prosite nekoga, naj vam s **[POUK-om](/viri/pouk#process)** – Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej – pomaga vaditi.",
         "resources": [
          "sejmo-myfriends#share",
@@ -129,13 +129,13 @@
          "prebivajmo-myfriends#care",
          "sejmo-myfriends#share"
         ],
-        "action": "Vprašajte prijatelja: »Bi ti lahko povedal, kaj je meni pomagalo?« Če ga zanima, povejte na kratko in mu dajte prostor za odziv.",
+        "action": "Vprašajte prijatelja: »Ti lahko povem, kaj je meni pomagalo?« Če ga zanima, povejte na kratko in mu dajte prostor za odziv.",
         "search_terms": "strah trema živčen tvegano prijateljstvo Pot delanja učencev"
        },
        {
         "id": "talking-about-jesus",
         "prompt": "S prijatelji želim govoriti o Jezusu, vendar ne vem, kako.",
-        "guidance": "Vadite korak **[Delimo](/viri/sejmo-myfriends#share)** v vsakdanjem jeziku: »V Svetem pismu sem prebral tole in me je spodbudilo k razmisleku o …« ali »Pred kratkim mi je Jezus pomagal …« Bodite kratki in nadaljujte z odprtim vprašanjem.",
+        "guidance": "Vadite korak **[Delimo](/viri/sejmo-myfriends#share)** v vsakdanjem jeziku: »V Svetem pismu sem prebral tole in me je spodbudilo k razmišljanju o …« ali »Pred kratkim mi je Jezus pomagal …« Bodite kratki in nadaljujte z odprtim vprašanjem.",
         "resources": [
          "sejmo-myfriends#share"
         ],
@@ -150,12 +150,12 @@
          "sejmo-myfriends#experience",
          "sejmo-myfriends#share"
         ],
-        "action": "Ko vam prijatelj zaupa svojo stisko, ga vprašajte: »Bi ti bilo v redu, če zdaj skupaj moliva?« Če se strinja, molite na kratko in za to, kar je povedal.",
+        "action": "Ko vam prijatelj zaupa svojo stisko, ga vprašajte: »Ali lahko zdaj molim s teboj?« Če se strinja, molite na kratko in za to, kar je povedal.",
         "search_terms": "težave stiska ponuditi molitev Pot delanja učencev"
        },
        {
         "id": "praying-for-needs",
-        "prompt": "Skrbi me, da bodo moji prijatelji, če bom molil za njihove potrebe, začeli dojemati Jezusa kot avtomat, ki samo izpolnjuje želje.",
+        "prompt": "Skrbi me, da bodo moji prijatelji, če molim za njihove potrebe, začeli dojemati Jezusa kot avtomat, ki samo izpolnjuje želje.",
         "guidance": "Uporabite koraka **[Doživimo](/viri/sejmo-myfriends#experience) / [Povežimo](/viri/sejmo-myfriends#connect)**, da prijateljem pomagate doživeti Jezusovo skrb in začeti graditi oseben odnos z njim. Izid zaupajte njegovi ljubezni in modrosti. Povabite prijatelje, naj govorijo neposredno z Jezusom, mu prinesejo svoja vprašanja in se mu zahvalijo.",
         "resources": [
          "sejmo-myfriends#connect",
@@ -166,7 +166,7 @@
        },
        {
         "id": "little-interest",
-        "prompt": "Podelil sem evangelij, vendar se zdi, da mojih prijateljev ne zanima.",
+        "prompt": "Podelil/-a sem evangelij, vendar se zdi, da mojih prijateljev ne zanima.",
         "guidance": "Vsakemu prijatelju dobro prisluhnite, da boste razumeli, kaj se skriva za njegovim odzivom. Ima kakšno vprašanje, slabo izkušnjo, potrebuje konkretno pomoč ali ga trenutno preprosto ne zanima? Glede na to uporabite **[Molitev](/viri/prebivajmo-myfriends#pray) / [Skrb](/viri/prebivajmo-myfriends#care) / [Delimo](/viri/sejmo-myfriends#share) / [Doživimo](/viri/sejmo-myfriends#experience)**. Spoštujte njegov odziv in ga, če je odprt, povabite k naslednjemu koraku. Še naprej pa na široko sejte semena Božjega kraljestva med čim več ljudi.",
         "resources": [
          "prebivajmo-myfriends#pray",
@@ -205,7 +205,7 @@
          "mentorski-coaching",
          "pocitek-in-obnova"
         ],
-        "action": "Prosite nekoga, ki mu zaupate, da skupaj premislita o nečem, kar ste že poskusili. Pogovorita se, ali s tem nadaljevati, kaj spremeniti ali si vzeti čas za počitek.",
+        "action": "Z nekom, ki mu zaupate, se pogovorite o nečem, kar ste že poskusili. Skupaj razmislite, ali je bolje vztrajati, kaj spremeniti ali si vzeti čas za počitek.",
         "search_terms": "malodušje izgorelost izčrpan utrujen počitek",
         "coaching": true
        }
@@ -235,12 +235,12 @@
        {
         "id": "moving-conversations-forward",
         "prompt": "Imamo dobre duhovne pogovore, vendar se zdi, da se nič ne premakne naprej.",
-        "guidance": "Uporabite korak **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da prijatelju pomagate povabiti druge iz njegovega oikosa k skupnemu raziskovanju Svetega pisma. Vprašajte: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo? Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
+        "guidance": "Uporabite korak **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da prijatelju pomagate povabiti druge iz njegovega [oikosa](/viri/zemljevid-oikos) k skupnemu raziskovanju Svetega pisma. Vprašajte: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo? Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
         "resources": [
          "ukoreninimo-se-myfriends#gather",
          "ukoreninimo-se-myfriends#discover"
         ],
-        "action": "Vprašajte: »Bi skupaj prebrali svetopisemsko zgodbo o tem? Koga bi to še zanimalo?« Če so za, se dogovorite za čas.",
+        "action": "Vprašajte prijatelja: »Bi želel, da skupaj pogledava, kaj o tem pravi Sveto pismo?« Če se strinja, ga vprašajte: »Poznaš še koga, ki bi ga to zanimalo?« Nato se dogovorite, kdaj in kje se boste dobili.",
         "search_terms": "zastoj pogovori zbiranje povabilo Pot delanja učencev"
        },
        {
@@ -261,7 +261,7 @@
        {
         "id": "hesitant-about-groups",
         "prompt": "Moje prijatelje zanima, kaj pravi Sveto pismo, ampak niso ravno prepričani, da bi se pridružili svetopisemski skupini.",
-        "guidance": "Morda ni najbolje, da se pridružijo že obstoječi skupini. Raje jim pomagajte, da oblikujejo svojo skupino. V koraku **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)** jih spodbudite, naj povabijo ljudi iz svojega oikosa. Gradite na odnosih, ki jih že imajo, in jim pomagajte, da bodo skupaj odkrivali Boga in se učili živeti po njegovi besedi.",
+        "guidance": "Morda ni najbolje, da se pridružijo že obstoječi skupini. Raje jim pomagajte, da oblikujejo svojo skupino. V koraku **[Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)** jih spodbudite, naj povabijo ljudi iz svojega [oikosa](/viri/zemljevid-oikos). Gradite na odnosih, ki jih že imajo, in jim pomagajte, da bodo skupaj odkrivali Boga in se učili živeti po njegovi besedi.",
         "resources": [
          "ukoreninimo-se-myfriends#gather"
         ],
@@ -319,7 +319,7 @@
          "ukoreninimo-se-myfriends#commit",
          "kako-postati-mikrocerkev"
         ],
-        "action": "Ta teden povabite koga iz skupine na obrok in se pogovorita, kako bi se lahko podprla.",
+        "action": "Ta teden povabite koga iz skupine na obrok. Pogovorite se o tem, kako si lahko pomagate.",
         "search_terms": "skupnost obrok gostoljubje družinska miza Pot delanja učencev"
        },
        {
@@ -359,17 +359,17 @@
        {
         "id": "starting-new-groups",
         "prompt": "Ljudje v naši skupini dosegajo nove prijatelje. Ali naj vse pripeljemo v našo skupino?",
-        "guidance": "Uporabite koraka **[Pošljimo](/viri/sejmo-myfriends#release) / [Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega oikosa. Pri tem jih podpirajte s **[POUK-om](/viri/pouk#process)**. Orodje **[Množenje mikrocerkva](/viri/mnozenje-mikrocerkva)** vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
+        "guidance": "Uporabite koraka **[Pošljimo](/viri/sejmo-myfriends#release) / [Zbirajmo se](/viri/ukoreninimo-se-myfriends#gather)**, da nastajajočim učencem, ki tudi sami delajo učence, pomagate začeti nove skupine med ljudmi iz njihovega [oikosa](/viri/zemljevid-oikos). Pri tem jih podpirajte s **[POUK-om](/viri/pouk#process)**. Orodje **[Množenje mikrocerkva](/viri/mnozenje-mikrocerkva)** vam lahko pomaga pripraviti in poslati nove voditelje, da začnejo nove duhovne družine, hkrati pa ostanete med seboj povezani.",
         "resources": [
          "sejmo-myfriends#release",
          "ukoreninimo-se-myfriends#gather"
         ],
-        "action": "Vprašajte nekoga, ki že navezuje stike z novimi prijatelji, ali bi mu lahko pomagali začeti srečanje z njimi.",
+        "action": "Vprašajte nekoga, ki že navezuje stike z novimi prijatelji, ali želi pomoč pri organizaciji prvega srečanja z njimi.",
         "search_terms": "nova skupina množenje POUK Množenje mikrocerkva"
        },
        {
         "id": "feeling-isolated",
-        "prompt": "Počutim se osamljenega ali potrebujem pomoč pri presojanju naslednjih korakov.",
+        "prompt": "Počutim se osamljeno ali potrebujem pomoč pri presojanju naslednjih korakov.",
         "guidance": "Povežite se z nekom za **[Mentorski coaching](/viri/mentorski-coaching)** ali uporabite **[Kolegialni coaching](/viri/kolegialni-coaching)**, da razmišljate in se učite skupaj z drugimi, ki želijo delati učence.",
         "resources": [
          "mentorski-coaching",
@@ -381,7 +381,7 @@
        },
        {
         "id": "feeling-unable",
-        "prompt": "Vem, kaj moram narediti, ampak se mi zdi, da tega ne bom zmogel.",
+        "prompt": "Vem, kaj moram narediti, ampak se mi zdi, da je to zame pretežko.",
         "guidance": "Pogovorite se z nekom o tem, kaj vas ovira. Uporabite **[Mentorski coaching](/viri/mentorski-coaching)**, da razjasnite naslednji korak, in **[POUK](/viri/pouk#process)**, da ga skupaj vadite.",
         "resources": [
          "mentorski-coaching",
@@ -400,9 +400,9 @@
      "starter": "Ste šele na začetku? Poskusite z majhnim korakom",
      "search": "Poiščite izzive",
      "placeholder": "Poskusite »molitev« ali »skupina«",
-     "clear": "Počisti",
+     "clear": "Počistite",
      "browse": "Vse teme",
-     "download": "Prenesi vodnik po izzivih (PDF)",
+     "download": "Prenesite vodnik po izzivih (PDF)",
      "empty": "Noben izziv ne ustreza iskanju.",
      "counts": {
       "one": "Najden je {count} izziv.",
@@ -412,27 +412,19 @@
      },
      "reset": "Počistite filtre in prikažite vse izzive",
      "reflection": {
-      "invitation": "Ustavite se za molitev in razmislek:",
+      "invitation": "Ustavite se za molitev in razmišljanje:",
       "questions": "Kje vidite Božje delovanje? Kje se vam zdi, da ste obtičali?"
      },
-     "intro": "Presojanje in izvajanje naslednjega koraka z vsako osebo v vašem oikosu je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči.",
+     "intro": "Presojanje in izvajanje naslednjega zvestega koraka z vsako osebo v vašem [oikosu](/viri/zemljevid-oikos) je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči.",
      "instructions": "Poiščite situacijo, ki ustreza vaši, izberite eno orodje ali prakso in izbrano preizkusite skupaj z nekom. Skupaj razmislite o tem, kaj ste se naučili, in naredite naslednji korak, da boste zvesto sledili Jezusu.",
      "coaching": "Vprašajte nas o coachingu",
      "card_descriptions": {
       "biti-napolnjen-s-svetim-duhom#spiritual-breathing": "Priznajte svoj greh, prepustite vodstvo Jezusu in se zanesite na Svetega Duha."
      },
-     "share": "Deli ta izziv",
+     "share": "Delite ta izziv",
      "copied": "Povezava je kopirana",
      "copy_failed": "Povezave ni bilo mogoče kopirati"
     }
-   },
-   {
-    "type": "text",
-    "heading_html": "Praktična pomoč pri pogostih izzivih delanja učencev",
-    "paragraphs": [
-     "Presojanje in izvajanje naslednjega koraka z vsako osebo v vašem oikosu je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči. Ustavite se za molitev in razmislek: Kje vidite Božje delovanje? Kje se vam zdi, da ste obtičali?",
-     "Poiščite situacijo, ki ustreza vaši, izberite eno orodje ali prakso in izbrano preizkusite skupaj z nekom. Skupaj razmislite o tem, kaj ste se naučili, in naredite naslednji korak, da boste zvesto sledili Jezusu."
-    ]
    }
   ]
  },
@@ -578,7 +570,7 @@
          "sejmo-myfriends#experience",
          "sejmo-myfriends#share"
         ],
-        "action": "When a friend shares a need, ask, “Would you like me to pray with you right now?” If they say yes, keep your prayer brief and specific.",
+        "action": "When a friend shares a need, ask, “Can I pray with you right now?” If they say yes, keep your prayer brief and specific.",
         "search_terms": "problems struggles offer prayer Sow · MyFriends"
        },
        {
@@ -663,12 +655,12 @@
        {
         "id": "moving-conversations-forward",
         "prompt": "We have good spiritual conversations, but nothing seems to move forward.",
-        "guidance": "Use **[Gather](/viri/en/root-myfriends#gather)** to help your friend invite others from that person's oikos to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
+        "guidance": "Use **[Gather](/viri/en/root-myfriends#gather)** to help your friend invite others from that person's [oikos](/viri/en/oikos-map) to explore Scripture together. Ask, \"Would you like to explore a Bible story about that together? Who else might be interested?\" Agree on a time and place.",
         "resources": [
          "ukoreninimo-se-myfriends#gather",
          "ukoreninimo-se-myfriends#discover"
         ],
-        "action": "Ask, “Would you like to explore a Bible story about that together? Who else might be interested?” If they say yes, agree on a time.",
+        "action": "Ask a friend, “Would you like to explore a Bible story about that together?” If they say yes, ask, “Who else might be interested?” Agree on a time and place.",
         "search_terms": "stuck conversations gather Root · MyFriends"
        },
        {
@@ -689,7 +681,7 @@
        {
         "id": "hesitant-about-groups",
         "prompt": "My friends are curious but hesitant to join a Bible group.",
-        "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use **[Gather](/viri/en/root-myfriends#gather)** within their own oikos, building on existing relationships as a foundation for discovery and shared life.",
+        "guidance": "Connecting them with an existing group may not be the best next step. Help them become the group. Use **[Gather](/viri/en/root-myfriends#gather)** within their own [oikos](/viri/en/oikos-map), building on existing relationships as a foundation for discovery and shared life.",
         "resources": [
          "ukoreninimo-se-myfriends#gather"
         ],
@@ -787,7 +779,7 @@
        {
         "id": "starting-new-groups",
         "prompt": "People in our group are reaching new friends. Should we bring everyone into our group?",
-        "guidance": "Use **[Release](/viri/en/sow-myfriends#release) / [Gather](/viri/en/root-myfriends#gather)** to help emerging disciple-makers start groups within their own oikos. Support them through **[MAWL](/viri/en/mawl#process)**. **[Multiplying Microchurches](/viri/en/multiplying-microchurches)** can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
+        "guidance": "Use **[Release](/viri/en/sow-myfriends#release) / [Gather](/viri/en/root-myfriends#gather)** to help emerging disciple-makers start groups within their own [oikos](/viri/en/oikos-map). Support them through **[MAWL](/viri/en/mawl#process)**. **[Multiplying Microchurches](/viri/en/multiplying-microchurches)** can help you prepare and send leaders as new Spiritual Families emerge, while staying connected.",
         "resources": [
          "sejmo-myfriends#release",
          "ukoreninimo-se-myfriends#gather"
@@ -841,7 +833,7 @@
       "invitation": "Pause to pray and reflect:",
       "questions": "Where do you see God at work? Where do you feel stuck?"
      },
-     "intro": "Discerning and taking the next faithful step with each person in your oikos is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us.",
+     "intro": "Discerning and taking the next faithful step with each person in your [oikos](/viri/en/oikos-map) is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us.",
      "instructions": "Find a situation that fits, choose one tool or practice, and try it with someone. Reflect together on what you learn and take the next faithful step.",
      "coaching": "Ask us about coaching",
      "card_descriptions": {

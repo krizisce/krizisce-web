@@ -14,10 +14,12 @@ def page(slug, lang):
 
 class PostRelease(unittest.TestCase):
     def test_library_actions(self):
-        for lang, root, short, suffix in (("en", "/viri/en/", "View more", " resources"),
+        for lang, root, default_short, suffix in (("en", "/viri/en/", "View more", " resources"),
                                           ("sl", "/viri/", "Poglej več", " virov")):
             for slug in RELATED_TOOLS:
                 with self.subTest(slug=slug, lang=lang):
+                    reviewed = slug in {"izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"}
+                    short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]
                     self.assertIn('aria-controls="tool-contact"', actions)
                     self.assertIn('<noscript><a class="btn" href="mailto:info@krizisce.com">', actions)

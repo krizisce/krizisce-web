@@ -798,11 +798,10 @@ def challenge_resource(resource, lang, descriptions):
         description = practice["t"]
     elif slug == "odkrivanje-svetega-pisma":
         dbs = next(b for b in blocks if b["type"] == "dbs")
+        title = dbs["notes_title"]
         if anchor == "dbs-everyone-shares":
-            title = dbs["group_tips_title"]
             description = next(t["t"] for t in dbs["group_tips"] if isinstance(t, dict) and t.get("id") == anchor)
         else:
-            title = dbs["notes_title"]
             description = next(n["prompt"] for stage in dbs["stages"] for n in stage["notes"] if n.get("id") == anchor)
     else:
         section = next(b for b in blocks if b.get("section_id") == anchor)
@@ -850,7 +849,7 @@ def b_challenges(b, k, lang, tool, page_url):
             f'{KZ}<span>{esc(group["topic_label"])}</span></a>'
             for group in b["groups"])
         reflection = finder["reflection"]
-        content = (f'<div class="wrap finder-intro"><p>{esc(finder["intro"])}</p></div>'
+        content = (f'<div class="wrap finder-intro"><p>{rich(finder["intro"])}</p></div>'
                    f'<section class="finder-controls" id="challenge-finder" aria-labelledby="{k}-heading">'
                    f'<div class="wrap"><div class="finder-panel"><p>{esc(reflection["invitation"])}</p>'
                    f'<h2 id="{k}-heading" tabindex="-1">{esc(reflection["questions"])}</h2>'
@@ -1247,6 +1246,14 @@ def myfriends_training_section(lang, divider=False):
   </section>
   """
 
+def tool_ui(tool_id, lang):
+    if lang == "sl" and tool_id in {"izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"}:
+        return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
+                    download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
+                    copy="Kopirajte povezavo", scan="Skenirajte kodo QR z drugo napravo.", close="Zaprite")
+    return UI[lang]
+
+
 def related_section(tool_id, lang, divider=False):
     slugs = RELATED_TOOLS.get(tool_id, [])
     if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
@@ -1254,7 +1261,7 @@ def related_section(tool_id, lang, divider=False):
     tools = [TOOLS_BY_SLUG[slug] for slug in slugs]
     if missing := [slug for slug, tool in zip(slugs, tools) if not tool.get(f"url_{lang}")]:
         raise ValueError(f"{tool_id}: related resources without {lang} links: {', '.join(missing)}")
-    u = UI[lang]
+    u = tool_ui(tool_id, lang)
     suffix = u["more"].removeprefix(u["more_short"])
     library_label = f'<span>{esc(u["more_short"])}<span class="library-suffix">{esc(suffix)}</span></span>'
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
@@ -1275,7 +1282,7 @@ def related_section(tool_id, lang, divider=False):
   </section>"""
 
 def build(tool, lang):
-    c, u = tool[lang], UI[lang]
+    c, u = tool[lang], tool_ui(tool["id"], lang)
     page_url = f"https://krizisce.com{url(tool, lang)}"
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
     en_url = url(tool, "en") if "en" in tool else "/viri/en/"
@@ -1451,7 +1458,7 @@ def build(tool, lang):
     hero_lead = ""
     if lead := c.get("hero_lead"):
         hero_lead = f'      <div class="myfriends-lead">{lead_paragraphs(lead, "b1-p")}</div>\n'
-    short_print, short_share = ("Natisni", "Deli") if lang == "sl" else ("Print", "Share")
+    short_print, short_share = u["print"].split()[0], u["share"].split()[0]
     page_action = download_button or f'        <button class="btn" type="button" onclick="window.print()" aria-label="{esc(u["print"])}"><span>{esc(u["print"])}</span><span class="compact-label">{short_print}</span></button>\n'
     app_action = ""
     app_lead = ""
