@@ -384,6 +384,7 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
   body,.paper {background:var(--page);color:var(--text)}
   .theme-pill,.top,.ctas,.practice-bulk,.training-actions,.email-action {display:none}
   .resource-home .hero-panel,.resource-home .finder :is(a,p),.training-card,.close,.close p.small,.next,.next p,.next small,.verse,.verse figcaption,.facts,.training-page .hero .facts .label,.cta,.testimonial-grid .quote {background:none;color:var(--night)}
+  body:not(.training-page) .next {background:#fff;color:var(--night);border:1px solid currentColor;break-inside:avoid}
   .step,.dbs-card,.tool-card,.challenge-group .head,.practice-box {background:none;color:var(--night)}
   .challenge-group .head p,.pathway-movement h3 {color:var(--night)}
   .pathway-arrow,.pathway-controls,.practice-toggle {display:none}
