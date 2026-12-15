@@ -29,7 +29,7 @@
      },
      {
       "h": "Opazujte življenje cerkvene družine",
-      "t": "Katere dejavnosti ali značilnosti življenja cerkvene družine vidite? Vsako omenjeno značilnost zapišite ali narišite s preprostim simbolom na papir ali tablo. Prepoznati bi morali naslednje:",
+      "t": "Katere dejavnosti ali značilnosti življenja cerkvene družine vidiš? Vsako omenjeno značilnost zapišite ali narišite s preprostim simbolom na papir ali tablo. Prepoznati bi morali naslednje:",
       "bullets": [
        "Evangelij (v. 36)",
        "Spreobrnjenje (v. 38)",
@@ -81,9 +81,8 @@
     "label": "Začetni svetopisemski sklop",
     "heading_html": "Življenje cerkvene družine v Apostolskih delih 2",
     "lead": [
-     "Ta svetopisemski sklop pomaga novim ali zorečim duhovnim družinam utrditi življenje cerkvene družine, ki ga vidimo v Apostolskih delih 2.",
-     "Novim duhovnim družinam priporočamo, da po dejavnosti iz Apostolskih del 2,36–47 začnejo s tem sklopom. Cilj je oblikovati skupen jezik in zdrave ritme duhovne družine, ki jo oblikuje Sveto pismo in se zanaša na Duha. Te odlomke uporabite pri [Družinski mizi](/viri/druzinska-miza).",
-     "Pri nekaterih odlomkih najdete povezave do orodij, ki jih lahko preizkusite skupaj in z njimi rastete kot cerkvena družina."
+     "Ta svetopisemski sklop pomaga novim ali zorečim duhovnim družinam utrditi življenje cerkvene družine, ki ga vidimo v Apostolskih delih 2. Vsaka tema vključuje ključni odlomek in po potrebi tudi dodatno praktično orodje, ki skupini pomaga preprosto in na ponovljiv način živeti v skladu s svetopisemsko resničnostjo.",
+     "Novim duhovnim družinam priporočamo, da po dejavnosti iz Apostolskih del 2,36–47 začnejo s tem sklopom. Cilj je oblikovati skupen jezik in zdrave ritme duhovne družine, ki jo oblikuje Sveto pismo in se zanaša na Duha. Te odlomke uporabite pri [Družinski mizi](/viri/druzinska-miza)."
     ],
     "practice_columns": [
      "Tema",
@@ -245,7 +244,9 @@
        }
       ]
      }
-    ]
+    ],
+    "meeting_tool": "druzinska-miza",
+    "meeting_hint": "Ko izberete svetopisemski sklic, se odprejo vprašanja za Družinsko mizo z že izbranim odlomkom."
    }
   ]
  },
@@ -326,9 +327,8 @@
     "label": "Starting Scripture set",
     "heading_html": "Acts 2 Church-Family Life",
     "lead": [
-     "This Scripture set helps new or maturing Spiritual Families become established in the church-family life we see in Acts 2.",
-     "We recommend that new Spiritual Families begin with this set after completing the Acts 2:36–47 activity. The goal is to establish shared language and healthy rhythms as a Spiritual Family—shaped by Scripture and dependent on the Spirit. Use these passages in your [Family Table](/viri/en/family-table) times.",
-     "Some passages link to tools you can practice together as you grow into church-family life."
+     "This Scripture set helps new or maturing Spiritual Families become established in the church-family life we see in Acts 2. Each theme includes a key passage and, when helpful, an optional practice tool that can help the group live out that biblical reality in a simple, reproducible way.",
+     "We recommend that new Spiritual Families begin with this set after completing the Acts 2:36–47 activity. The goal is to establish shared language and healthy rhythms as a Spiritual Family—shaped by Scripture and dependent on the Spirit. Use these passages in your [Family Table](/viri/en/family-table) times."
     ],
     "practice_columns": [
      "Theme",
@@ -490,7 +490,9 @@
        }
       ]
      }
-    ]
+    ],
+    "meeting_tool": "druzinska-miza",
+    "meeting_hint": "Select a reference to open the Family Table questions with that passage already selected."
    }
   ]
  }

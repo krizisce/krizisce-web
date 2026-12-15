@@ -537,8 +537,17 @@ def group_cards(b, k, *, heading_tag="h3", dbs_url=None):
         gs.append(f'<div class="group">{heading}{rows}</div>')
     classes = "groups scripture-cards single-set" if b.get("single_set") else "groups scripture-cards"
     return f'<div class="{classes}">{"".join(gs)}</div>'
-def b_groups(b, k):
-    inner = head(b, k) + group_cards(b, k)
+def embedded_group_cards(b, key, lang):
+    # The catalog supplies its own DBS destination for the same passage data.
+    if not b.get("meeting_tool"):
+        return group_cards(b, key)
+    destination = TOOLS_BY_SLUG[b["meeting_tool"]]["url_" + lang]
+    hint = f'<p class="scripture-hint" data-key="{key}-hint">{esc(b["meeting_hint"])}</p>'
+    return hint + group_cards(b, key, dbs_url=destination)
+
+
+def b_groups(b, k, lang=None):
+    inner = head(b, k) + embedded_group_cards(b, k, lang)
     if b.get("id"):
         inner = f'<div id="{esc(b["id"])}" data-tool-anchor>{inner}</div>'
     return section(b, inner)
@@ -1284,6 +1293,8 @@ def tool_ui(tool_id, lang):
         "molitveni-sprehod", "post", "duhovniska-molitev", "multiply-app",
         "odkrivanje-svetega-pisma", "ukoreninimo-se-myfriends", "diagram-treh-krogov",
         "molitev-preobrazbe", "svetopisemski-sklopi",
+        "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
+        "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
     }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
@@ -1410,11 +1421,13 @@ def build(tool, lang):
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
     practices = {item["id"]: item["t"] for block in c["blocks"]
                  if block["type"] == "myfriends_overview" for item in block["items"]}
-    renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
+    renderers = {**BLOCKS, "groups": lambda b, k: b_groups(b, k, lang),
+                 "callout": lambda b, k: b_callout(b, k, lang),
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
                     tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers,
-                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends", "ukoreninimo-se-myfriends"}),
+                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends",
+                                          "ukoreninimo-se-myfriends", "prakse-mikrocerkve"}),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
@@ -1442,7 +1455,8 @@ def build(tool, lang):
             final_paper = False  # The Scripture library is on the page surface.
         other_sets = other_dbs_sets(curated_ids, lang) if curated_ids else ()
         guide_body = "\n  ".join(renderers[b["type"]](b, f"b{i}") for i, b in enumerate(guide_blocks, 2))
-        body = render_dbs_lead(meeting, "b1", lang, rich, b_list, group_cards,
+        body = render_dbs_lead(meeting, "b1", lang, rich, b_list,
+                               lambda block, key: embedded_group_cards(block, key, lang),
                                dbs_process_open(lang, "b1"),
                                intro=lead_paragraphs(meeting["guide_intro"], "b1-intro"),
                                note_extras=lambda note, key: meeting_note_extras(note, key, lang, url(tool, lang)),

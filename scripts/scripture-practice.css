@@ -14,3 +14,11 @@
   .scripture-practice tbody :is(th,td){padding:0;border:0}
   .scripture-practice tbody td:last-child:not(:empty){padding-block-start:2px}
 }
+.scripture-hint{color:var(--ink-soft)}
+.handbook-nav-intro a,.scripture-ref{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.scripture-ref:hover{color:var(--navy)}
+.scripture-hint:has(+.groups){margin-bottom:14px}
+@media print{
+  .scripture-hint{display:none!important}
+  .scripture-ref{text-decoration:none;color:inherit}
+}

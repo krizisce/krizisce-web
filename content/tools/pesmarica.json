@@ -18,13 +18,13 @@
   "blocks": [
    {
     "type": "hymnal",
-    "nav_label": "Prebrskaj pesmi",
+    "nav_label": "Prebrskajte pesmi",
     "nav_intro": "Skupaj zapojte preprosto pesem slavljenja. Besedilo lahko natisnete, pojete brez spremljave, ob posnetku ali slavite na drug preprost način, pri katerem skupina lahko sodeluje.",
     "search_label": "Iščite po naslovu ali številki",
     "search_empty": "Ni zadetkov.",
     "search_found": "Zadetki ({count})",
     "search_clear": "Počisti",
-    "recording_label": "Poslušaj na YouTubu",
+    "recording_label": "Poslušajte na YouTubu",
     "songs": [
      {
       "id": "how-deep-the-fathers-love-for-us",
