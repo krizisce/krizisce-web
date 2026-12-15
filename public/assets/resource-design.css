@@ -343,6 +343,9 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
   }
   [data-theme=dark] img[src="/assets/acts-2-church-circle.svg"] {content:url('/assets/acts-2-church-circle-dark.svg')}
   [data-theme=dark] .cycle {--navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D}
+  [data-theme=dark] .municipalities-map img {
+    content:url('/viri/images/slovenia-regions.svg#dark');background:transparent
+  }
 }
 /* Transparent Tally embeds supply their own light-theme ink across origins. */
 @media screen {

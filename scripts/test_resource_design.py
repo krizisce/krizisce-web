@@ -8,6 +8,20 @@ from starters.resource import resource
 
 
 class ResourceDesign(unittest.TestCase):
+    def test_vision_dark_map_matches_homepage(self):
+        public = ROOT / "public"
+        home = (public / "index.html").read_text()
+        css = (public / "assets/municipality-map.css").read_text()
+        vision = (public / "viri/images/slovenia-regions.svg").read_text()
+        navy = re.search(r"--navy:\s*(#[\da-fA-F]+)", home)[1]
+        rule = re.search(r"\.gmap \.ob\s*\{([^}]+)", css)[1].replace("var(--navy)", navy)
+        colors = dict(re.findall(r"(fill|stroke):\s*([^;]+)", rule))
+        land = re.search(r'<use href="#slovenia" fill="([^"]+)"', vision)[1]
+        dark = dict(re.findall(r":root:target > (?:use|g)\s*\{\s*(fill|stroke):\s*([^;]+)", vision))
+        self.assertEqual((dark.get("fill", land).lower(), dark["stroke"].lower()),
+                         (colors["fill"].lower(), colors["stroke"].lower()),
+                         "Update the homepage and Vision dark map colors together.")
+
     def test_practice_sequence(self):
         for key, numbers in (("prebivajmo", []), ("sejmo", list("1234")), ("ukoreninimo-se", list("5678"))):
             entry = TOOLS_BY_SLUG[key + "-myfriends"]
