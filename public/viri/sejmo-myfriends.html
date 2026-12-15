@@ -253,7 +253,6 @@ footer a{text-underline-offset:3px}
 }
 .myfriends-overview .head{grid-column:1/-1;max-width:none}
 .myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
-.myfriends-overview .tool-cards{grid-template-columns:1fr}
 .myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
 .myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
 .myfriends-art{justify-self:center;width:min(100%,480px)}
@@ -275,9 +274,14 @@ footer a{text-underline-offset:3px}
 .practice > summary h2{scroll-margin-block-start:16px}
 .verse-section{padding-block:0 clamp(28px,4vw,48px)}
 .verse-section .verse{margin:0}
-.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy .verse{max-width:70ch}
 .handbook-copy>.arrow-list{padding-inline-start:0}
-.handbook-resources{margin-block-start:24px}
+.practice[open]{--practice-gap:clamp(24px,20.5px + .9vw,32px)}
+.practice[open]>.handbook-copy,
+.practice[open]>.handbook-resources,
+.practice[open]>.handbook-copy>:is(.verse + *,.practice-application){margin-block:var(--practice-gap) 0}
+.practice[open]>.handbook-copy>:first-child{margin-block-start:0}
+.practice[open]>.handbook-copy>p+p{margin-block-start:calc(var(--practice-gap) / 2)}
 .training-invitation:has(.kz-break){padding-block-start:0}
 .training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 @media screen{
@@ -377,8 +381,7 @@ body:has(#root){--practice-color:var(--mid)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
 .handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
-.handbook-nav-divider{padding-block-start:var(--block)}
-.handbook-nav-divider .kz-break{min-block-size:37px}
+.wrap:has(>.overview-nav):has(+.handbook-band){padding-block-end:var(--section)}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
 .handbook-copy .handbook-dialogue{margin-block:12px 0}
 .handbook-dialogue>li+li{margin-block-start:10px}
@@ -390,7 +393,7 @@ body:has(#root){--practice-color:var(--mid)}
   .dialogue-pair{grid-template-columns:1fr;gap:2px}
 }
 @media print{
-  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }
 @media screen and (min-width:881px){
@@ -456,7 +459,7 @@ body:has(#root){--practice-color:var(--mid)}
 <h3 data-key="b3.1.4">Delite nedavno zgodbo o tem, kako je Jezus deloval</h3>
 <ul><li data-key="b3.1.5.1">Bodite kratki – približno 30 sekund – da se drugi zlahka vključijo.</li><li data-key="b3.1.5.2">Delite nekaj nedavnega, kar je pomembno za človeka, s katerim govorite.</li><li data-key="b3.1.5.3">Uporabljajte preprost vsakdanji jezik in se izogibajte cerkvenim ali svetopisemskim izrazom, ki jih vaši prijatelji morda ne razumejo.</li></ul>
 <p data-key="b3.1.6"><b>Zgodbo lahko oblikujete v treh delih:</b></p>
-<ol><li data-key="b3.1.7.1"><b>Prej:</b> Kaj se je dogajalo v vašem življenju?</li><li data-key="b3.1.7.2"><b>Kaj se je zgodilo:</b> Kako ste v tej situaciji doživeli Jezusa?</li><li data-key="b3.1.7.3"><b>Potem:</b> Kaj se je spremenilo, četudi le malo?</li></ol>
+<ol><li data-key="b3.1.7.1" class="labelled-instruction"><b>Prej:</b> Kaj se je dogajalo v vašem življenju?</li><li data-key="b3.1.7.2" class="labelled-instruction"><b>Kaj se je zgodilo:</b> Kako ste v tej situaciji doživeli Jezusa?</li><li data-key="b3.1.7.3" class="labelled-instruction"><b>Potem:</b> Kaj se je spremenilo, četudi le malo?</li></ol>
 <p data-key="b3.1.8">Ko zgodbo delite, postavite odprto vprašanje, na primer: »Se ti je kdaj zgodilo kaj podobnega?« ali »Kaj meniš o tem?«</p>
 <h3 data-key="b3.1.9">Katere vsakdanje izkušnje lahko delite</h3>
 <ul><li data-key="b3.1.10.1">Nekaj, kar ste pred kratkim prebrali v Svetem pismu</li><li data-key="b3.1.10.2">Odgovori na molitev</li><li data-key="b3.1.10.3">Nov pogled, ki vam ga je Bog dal</li><li data-key="b3.1.10.4">Stiska, skozi katero trenutno hodite z Bogom</li><li data-key="b3.1.10.5">Kako je Bog poskrbel za vas</li></ul>
@@ -478,7 +481,7 @@ body:has(#root){--practice-color:var(--mid)}
 <p data-key="b3.4.2">Bog pogosto ne deluje le po posameznikih, ampak po domovih, prijateljstvih, skupnih interesih in celotnih mrežah odnosov. Pomislite na prijatelje in skupnosti, katerih del so že. Če prijatelj redno hodi v fitnes in tam preživlja čas z ljudmi, si predstavljajte, da Božja ljubezen ne doseže le njega, ampak tudi druge v fitnesu. Ko prijatelje pošljemo doseči njihove prijatelje, se dobra novica širi skozi resnične odnose in doseže ljudi, ki jih sami nikoli ne bi mogli doseči.</p>
 <p data-key="b3.4.3">Če želi prijatelj z drugimi brati Sveto pismo, mu z modelom <a href="/viri/pouk#process">POUK</a> pomagajte voditi <a href="/viri/odkrivanje-svetega-pisma?mode=facilitate">Odkrivanje Svetega pisma</a>.</p>
 <div class="practice-application"><h3>Preizkusite v praksi</h3><p data-key="b3.4-application">Spodbudite prijatelja, naj z eno osebo iz svojega oikosa deli, kar je doživel z Jezusom.</p></div></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/odkrivanje-svetega-pisma?mode=guide" data-keywords="DBS Sveto pismo Biblija" data-movement="root"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odkrivanje Svetega pisma</span><span class="tool-desc">Pomagajte skupini na preprost in ponovljiv način brati, udejanjati in deliti Božjo besedo.</span></a></li><li><a class="tool-card" href="/viri/pouk" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>POUK</span><span class="tool-desc">Pokažite, opazujte in pomagajte, ugotovite, kaj manjka, ter krenite naprej, da lahko drugi živijo navade delanja učencev in jih predajajo naprej.</span></a></li></ul></div></details></div></section>
-<div class="practice-bulk" hidden><div class="wrap"><div class="kz-break" aria-hidden="true"></div><button type="button" aria-controls="share-section experience-section connect-section release-section" data-expand="Razširi vse" data-collapse="Strni vse">Razširi vse</button></div><script src="/assets/practice-toggle.js" defer></script></div>
+<div class="practice-bulk" hidden><div class="wrap"><hr aria-hidden="true"><button type="button" aria-controls="share-section experience-section connect-section release-section" data-expand="Razširi vse" data-collapse="Strni vse">Razširi vse</button></div><script src="/assets/practice-toggle.js" defer></script></div>
   <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b4-h">Ta teden</h2><p data-key="b4">Prosite Jezusa, naj vas spomni na ljudi iz vašega <a href="/viri/zemljevid-oikos">Zemljevida oikos</a>. S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak.</p></div></div></div></section><script src="/viri/myfriends-practices.js" defer></script>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">

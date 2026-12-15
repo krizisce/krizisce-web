@@ -37,7 +37,10 @@
     control.className = 'theme-choice';
     control.setAttribute('aria-label', labels[0]);
     ['system', 'light', 'dark'].forEach((value, i) => control.add(new Option(labels[i+1], value)));
-    document.querySelector('footer .wrap a').after(control);
+    const pill = document.createElement('span');
+    pill.className = 'theme-pill';
+    pill.append(control);
+    document.querySelector('footer .wrap a').after(pill);
     control.addEventListener('change', () => {
       choice = control.value;
       paint();

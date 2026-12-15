@@ -92,19 +92,24 @@
     "lead": "Vsak od nas se lahko uči in prispeva na vseh petih področjih. Eno ali dve področji pa lahko pri našem služenju drugim še posebej izstopata. Naslednja vprašanja vam lahko pomagajo odkriti, kje lahko največ prispevate. Ne gre za to, da bi se dali v neki predalček, ampak da bolje prepoznate svoje darove in močna področja. Bodite pozorni na stvari, ki se v vašem življenju ponavljajo, na dobre sadove svojega delovanja in na to, kaj v vas prepoznavajo drugi Jezusovi sledilci, ki jim zaupate.",
     "items": [
      {
-      "h": "Katera potreba vas običajno najprej nagovori?"
+      "h": "Prepoznajte potrebo",
+      "t": "Katera potreba vas običajno najprej nagovori?"
      },
      {
-      "h": "Kaj vam je Bog položil na srce, česar ne morete prezreti?"
+      "h": "Prisluhnite Bogu",
+      "t": "Kaj vam je Bog položil na srce, česar ne morete prezreti?"
      },
      {
-      "h": "Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?"
+      "h": "Opazujte sadove",
+      "t": "Kje vas je Bog vedno znova uporabljal za blagoslov drugim in za prinašanje sadu?"
      },
      {
-      "h": "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?"
+      "h": "Poiščite potrditev",
+      "t": "Kaj v vas potrjujejo Jezusovi učenci, ki jim zaupate?"
      },
      {
-      "h": "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
+      "h": "Premislite o ceni",
+      "t": "Pri katerem služenju ste pripravljeni vztrajati, tudi ko vas veliko stane?"
      }
     ]
    },
@@ -199,19 +204,24 @@
     "lead": "Each of us can learn from and contribute to all five areas, while one or two may be more prominent in how we serve. These questions offer a starting point for discerning your contribution, rather than a fixed label. Look for repeated themes, fruit, and affirmation from trusted followers of Jesus.",
     "items": [
      {
-      "h": "What burden do you tend to notice first?"
+      "h": "Notice the Need",
+      "t": "What burden do you tend to notice first?"
      },
      {
-      "h": "What has God put on your heart that you cannot ignore?"
+      "h": "Listen to God",
+      "t": "What has God put on your heart that you cannot ignore?"
      },
      {
-      "h": "Where has God consistently used you to bless others and bear fruit?"
+      "h": "Look for Fruit",
+      "t": "Where has God consistently used you to bless others and bear fruit?"
      },
      {
-      "h": "What do trusted followers of Jesus affirm in you?"
+      "h": "Seek Affirmation",
+      "t": "What do trusted followers of Jesus affirm in you?"
      },
      {
-      "h": "What ministry work are you willing to keep doing, even when costly?"
+      "h": "Consider the Cost",
+      "t": "What ministry work are you willing to keep doing, even when costly?"
      }
     ]
    },

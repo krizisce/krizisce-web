@@ -1,6 +1,5 @@
 .handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
-.handbook-nav-divider{padding-block-start:var(--block)}
-.handbook-nav-divider .kz-break{min-block-size:37px}
+.wrap:has(>.overview-nav):has(+.handbook-band){padding-block-end:var(--section)}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
 .handbook-copy .handbook-dialogue{margin-block:12px 0}
 .handbook-dialogue>li+li{margin-block-start:10px}
@@ -12,6 +11,6 @@
   .dialogue-pair{grid-template-columns:1fr;gap:2px}
 }
 @media print{
-  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }

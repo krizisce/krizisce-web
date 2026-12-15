@@ -168,7 +168,9 @@
       ],
       "partnership": "Pogovorite se z nami o sodelovanju"
      }
-    ]
+    ],
+    "banded": true,
+    "paper_first": true
    }
   ]
  },
@@ -336,7 +338,9 @@
       ],
       "partnership": "Talk with us about partnership"
      }
-    ]
+    ],
+    "banded": true,
+    "paper_first": true
    }
   ]
  }

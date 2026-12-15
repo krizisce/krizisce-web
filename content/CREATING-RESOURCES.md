@@ -8,12 +8,16 @@ Run Python from the repository root with `PYTHONPATH=scripts`. The [tool starter
 
 | Family | Input and options |
 |---|---|
-| general | Supply process, ordered steps as heading and text pairs, and optional application. Add native blocks for maps or diagrams. |
-| meeting | Supply stages with prompts, notes_title and notes_intro. Choose record_responses, passages or passages_from, notes_from and group tips as needed. Keep special guide features with their original sources. |
+| general | Supply process, ordered steps with short headings and full instructions or questions in the supporting text, and optional application. Add native blocks for maps or diagrams. |
+| meeting | Supply stages with prompts, notes_title and notes_intro. Choose record_responses, passage_ids for simple library sets or passages_from for a grouped set, notes_from and group tips as needed. Keep special guide features with their original sources. |
 | overview | Supply groups with id, title and paragraphs for the five movement targets. For a practice graphic use a myfriends_overview block and a handbook with matching IDs. Use practice_numbers only for numbered practices. |
-| reference | Supply nav_label and sections with id, title and content. Use expandable for long independent disclosures. |
+| reference | Supply sections with id, title and content. Use expandable for independent disclosures with an optional nav_intro. Use nav_label for jump buttons on visible sections with alternating bands. |
 | library | Supply the library block with paired songs and search labels, or a categorized Scripture handbook. Preserve each library’s search model. Challenges also requires the published anchor registry and retired IDs. |
 | training | Start with [Slovene HTML](../scripts/starters/training.html). Replace all placeholders with approved, escaped text, the route and the approved destination. Use the training workflow below. |
+
+Mark a new major teaching block with `major_start: true` in both languages. The renderer compares full-width surfaces before adding a divider. Use `subheading` on a list for a supporting heading. Keep review questions unboxed before an application. Use `action: true` with a custom callout label.
+
+Define each localized passage collection once under its stable ID in Scripture Sets or reference the original tool with `source_tool`. Reuse those IDs in meetings. Supply `passages_title`, `passages_intro` and the `related` library link for the guide. Let the renderer populate both the guide and the picker.
 
 ### Four-step example
 

@@ -27,7 +27,8 @@ def resource(key, family, movement, copy, *, ring=None):
             meeting = dict(type="dbs", guide_intro=data["intro"], stages=data["stages"],
                            notes_title=data["notes_title"], notes_intro=data["notes_intro"],
                            record_responses=data.get("record_responses", False))
-            for option in ("passages", "passages_from", "notes_from", "group_tips", "group_tips_title"):
+            for option in ("passage_ids", "passages_from", "passages_title", "passages_intro", "related",
+                           "notes_from", "group_tips", "group_tips_title"):
                 if option in data:
                     meeting[option] = data[option]
             blocks.append(meeting)
@@ -45,8 +46,9 @@ def resource(key, family, movement, copy, *, ring=None):
             blocks.append(dict(type="pathway_overview", lang=lang, movement_diagram=True,
                                groups=data["groups"]))
         elif family == "reference":
-            blocks.append(dict(type="handbook", nav_label=data["nav_label"], sections=data["sections"],
-                               expandable=data.get("expandable", False), banded=data.get("expandable", False)))
+            blocks.append(dict(type="handbook", nav_label=None if data.get("expandable") else data.get("nav_label"),
+                               sections=data["sections"], expandable=data.get("expandable", False),
+                               banded=True, paper_first=not data.get("expandable")))
         else:
             blocks.append(dict(type="steps", paper=True, label=data["process"],
                                items=[dict(h=h, t=t) for h, t in data["steps"]]))

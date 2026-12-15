@@ -33,7 +33,8 @@
      "O tem, kar zaznate, govorite ponižno. Lahko rečete: »Sprašujem se, ali …« ali »Zdi se mi …« Osebo povabite, naj to, kar poveste, preveri v luči Svetega pisma, in ji pustite, da se z vami ne strinja. Vtisa ne uporabite za pritisk nanjo, usmerjanje njenega ravnanja ali nadzor nad njo.",
      "Redna molitev, Sveto pismo, duhovna družina in coaching pomagajo, da se resnica ukorenini in oblikuje vsakdanje življenje. Pomembni so tako veliki preboji kot vsakdanji koraki vere in poslušnosti."
     ],
-    "arrows": true
+    "arrows": true,
+    "major_start": true
    },
    {
     "type": "steps",
@@ -137,7 +138,8 @@
        "Ne predpostavljajte, da je vsaka stiska demonska. Stiske, neželenih misli ali telesnih simptomov ne jemljite kot dokaz duhovnega zatiranja. Ne osredotočajte se na prepoznavanje duhov. V posebej intenzivnih ali zapletenih okoliščinah poiščite pomoč zrelih ljudi, ki jim zaupate."
       ]
      }
-    ]
+    ],
+    "major_start": true
    }
   ]
  },
@@ -166,7 +168,8 @@
      "Offer impressions humbly. Say, “I wonder whether…” or “I sense…” rather than claiming certainty. Invite the person to weigh what you share against Scripture and give them freedom to disagree. Do not use an impression to pressure, direct, or control them.",
      "Continued prayer, Scripture, Spiritual Family, and coaching help truth take root and shape everyday life. Both significant breakthroughs and daily steps of faith and obedience matter."
     ],
-    "arrows": true
+    "arrows": true,
+    "major_start": true
    },
    {
     "type": "steps",
@@ -270,7 +273,8 @@
        "Do not assume every struggle is demonic or treat distress, unwanted thoughts, or physical symptoms as proof of spiritual oppression. Do not become preoccupied with identifying spirits. In unusually intense or complex situations, involve mature, trusted help."
       ]
      }
-    ]
+    ],
+    "major_start": true
    }
   ]
  }

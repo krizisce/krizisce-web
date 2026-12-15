@@ -11,6 +11,9 @@ html:root {
   --question:500 18px/1.46 var(--sans);
   --statement:400 20px/1.35 var(--serif);
   --compact:14px;
+  --action-height:36px;
+  --action-inset:4px;
+  --action-size:max(var(--compact),.875rem);
   --line-gap:6px;
   --gutter:clamp(16px,8.98px + 1.798vw,32px);
   --gut:max(var(--gutter),env(safe-area-inset-left,0px));
@@ -72,7 +75,7 @@ body {overflow-wrap:anywhere}
 .arrow-list,.list-closing,.dbs-intro p,.dbs-notes-intro p,.dbs-conversation ul,
 .vision-intro p,.challenge-guidance p,.finder-intro p,.itgm .summary,.quote p {max-width:none}
 footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topics a,
-.dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,.dbs-set-reference,
+.dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,
 .dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
 .finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
@@ -104,7 +107,7 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
 .practice-options summary {grid-template-columns:12px minmax(0,1fr) auto}
 :is(.arrow-list>li,.voice-arrows .voice,.finder-topics,.practice-options,.pathway-steps,.sample-questions,
     .cycle-disclosure summary,.scripture-cards .group,.single-set) .kz-s {width:11px;height:11px}
-.tool-title,.single-set h3,.scripture-set-passages .group h4,.finder-choices a {column-gap:12px}
+.tool-title,.scripture-cards .group :is(h3,h4),.finder-choices a {column-gap:12px}
 .tool-title .kz-s {width:12px;height:12px}
 :is(.pathway-steps,.tool-title,.finder-topics,.practice-options,.finder-choices,.cycle-disclosure summary) .kz-s {
   align-self:start;margin-top:.5lh;translate:0 -50%
@@ -163,9 +166,9 @@ h3,.practice h2,.dbs-card h2,.challenge-group h2,.itgm h2 {font-size:var(--small
 }
 .ctas {margin-top:var(--block)}
 body:not(.training-page) .ctas .btn {
-  min-height:36px;padding:8px 14px;font-size:var(--compact);position:relative
+  min-height:var(--action-height);padding:8px 14px;font-size:var(--action-size);line-height:1;position:relative
 }
-body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:-4px 0}
+body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:calc(-1 * var(--action-inset)) 0}
 .btn.tool-pdf-download:hover {background:color-mix(in srgb,var(--panel) 86%,var(--cream))}
 .btn.warm,.training-invitation .btn {
   background:var(--training);color:var(--night);font-family:var(--display);font-weight:700
@@ -179,11 +182,18 @@ body:not(.training-page) .ctas .btn::before {content:"";position:absolute;inset:
 footer .wrap {display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px 8px}
 footer .wrap > :is(small,p) {grid-column:1/-1}
 footer img {max-width:100%;object-fit:contain}
+/* The transparent native control retains the full target, including both edges. */
+.theme-pill {display:grid;position:relative}
+.theme-pill::before {
+  content:"";position:absolute;inset:var(--action-inset) 0;pointer-events:none;
+  background:var(--page);border:1px solid var(--mid);border-radius:999px
+}
+.theme-pill:hover::before {background:var(--tint)}
 .theme-choice {
   -webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;min-width:6.5em;
-  font:500 var(--compact) var(--sans);min-height:44px;padding:0 10px;border-radius:24px;
-  background:var(--page);color:var(--text);border:1px solid var(--mid);cursor:pointer}
-.theme-choice:hover {background:var(--tint)}
+  position:relative;font:500 var(--action-size)/1 var(--sans);border-radius:999px;
+  min-height:calc(var(--action-height) + 2 * var(--action-inset));padding:12px;
+  background:transparent;color:var(--text);border:0;cursor:pointer}
 @media(max-width:360px) {
   body:not(.training-page) .ctas .btn {padding-inline:10px}
 }
@@ -212,7 +222,19 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 .practice-options details[open] .practice-toggle::before {content:"+"}
 .practice-bulk {padding-block:var(--block);background:var(--page)}
 .practice-bulk .wrap {display:grid;justify-items:end}
-.practice-bulk .kz-break {width:100%;min-height:37px;margin-block-end:var(--section)}
+.practice-bulk:has(hr) {padding-block-start:0}
+.practice-bulk hr {width:100%;margin:0 0 20px;border:0;border-top:1px solid var(--rule)}
+.myfriends-overview .tool-cards {grid-template-columns:minmax(0,1fr)}
+ol>li.labelled-instruction::marker {font-weight:700}
+.intro .truths {margin-block-start:var(--block)}
+.list-subheading {font:700 var(--small)/1.2 var(--display);margin-bottom:var(--block)}
+.list-subheading+ul {margin-block:0}
+.major-divider .kz-break {min-block-size:37px}
+@media screen {
+  section:has(+.major-divider) {padding-block-end:calc(var(--section) / 2)}
+  .major-divider+section {padding-block-start:calc(var(--section) / 2)}
+  .major-divider+section .head h2:first-child {margin-top:0}
+}
 .practice-bulk button {
   min-height:44px;padding:8px 16px;border:1px solid currentColor;border-radius:999px;
   color:var(--text);background:var(--page);cursor:pointer;font:600 var(--compact)/1.2 var(--sans)
@@ -230,8 +252,10 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 
 .dbs-notes-intro summary,.dbs-note summary {cursor:pointer}
 .dbs-notes-intro details>p,.dbs-note>p,.dbs-note-body {
-  margin-block:8px 0;padding:0;border:0;background:none;color:var(--ink-soft)
+  margin-block:8px 0;padding:clamp(12px,10px + .5vw,16px);border:0;border-radius:var(--r);
+  background:var(--page);color:var(--text);font:var(--reading)
 }
+.dbs-notes-intro details>p {background:var(--raised)}
 .dbs-note-body li {padding-block:0}
 .dbs-note-guide {border:0}
 .dbs-prompts>li {font:var(--reading)}
@@ -251,6 +275,7 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 [data-family=reference] .handbook-section:not(.handbook-band) {padding-block:var(--section) 0}
 [data-family=reference] .handbook-section .wrap {border:0;padding-top:0}
 
+[data-family=reference] .handbook-section:not(.handbook-band):has(+.next-section),
 [data-family=reference] .handbook-section:has(+.tool-related) {padding-bottom:var(--section)}
 /* Shared variants used by the index and specialist tools. */
 .resource-home .hero-panel :focus-visible {outline-color:var(--cream)}
@@ -290,7 +315,7 @@ a.tool-card:is(:hover,:focus-visible) {background:var(--tint);border-color:var(-
 .single-set>.group {background:transparent}
 .scripture-set-description {font:var(--reading)}
 .scripture-search input::placeholder,.hymnal-search input::placeholder {color:var(--ink-soft);opacity:1}
-.scripture-set-passages .group h4 .kz-s,.single-set h3 .kz-s {align-self:start;margin-top:.5lh;translate:0 -50%}
+.scripture-cards .group :is(h3,h4) .kz-s {align-self:start;margin-top:.5lh;translate:0 -50%}
 .hymnal-number {color:var(--grow)}
 .circles-static img,.municipalities-map img {box-sizing:border-box;padding:12px}
 body:not(.training-page) .next {background:var(--panel);padding:var(--pad)}
@@ -336,7 +361,7 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
 @media(prefers-reduced-motion:reduce){.pm,.btn,.practice-toggle {transition:none}}
 @media print {
   body,.paper {background:var(--page);color:var(--text)}
-  .theme-choice,.top,.ctas,.practice-bulk,.training-actions,.email-action {display:none}
+  .theme-pill,.top,.ctas,.practice-bulk,.training-actions,.email-action {display:none}
   .resource-home .hero-panel,.resource-home .finder :is(a,p),.training-card,.close,.close p.small,.next,.next p,.next small,.verse,.verse figcaption,.facts,.training-page .hero .facts .label,.cta,.testimonial-grid .quote {background:none;color:var(--night)}
   .step,.dbs-card,.tool-card,.challenge-group .head,.practice-box {background:none;color:var(--night)}
   .challenge-group .head p,.pathway-movement h3 {color:var(--night)}

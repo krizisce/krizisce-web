@@ -470,12 +470,106 @@
      {
       "id": "life-principles",
       "title": "Življenjska načela",
-      "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "S sklopom Življenjska načela pomagajte ljudem okusiti vrednote Božjega kraljestva. Odlomki so tematski in jih lahko obravnavate v poljubnem vrstnem redu."
       ],
       "category": "sets-exploring-jesus",
-      "description": "Začnite s temo, ki vam je blizu, denimo s skrbmi, odpuščanjem, odnosi ali življenjskimi prednostnimi nalogami. Odkrijte, kaj o njej uči Jezus."
+      "description": "Začnite s temo, ki vam je blizu, denimo s skrbmi, odpuščanjem, odnosi ali življenjskimi prednostnimi nalogami. Odkrijte, kaj o njej uči Jezus.",
+      "groups": [
+       {
+        "items": [
+         {
+          "t": "Spor",
+          "ref": "Matej 5,21–26"
+         },
+         {
+          "t": "Prioritete",
+          "ref": "Matej 6,19–24"
+         },
+         {
+          "t": "Zaskrbljenost",
+          "ref": "Matej 6,25–34"
+         },
+         {
+          "t": "Modrost",
+          "ref": "Matej 7,24–27"
+         },
+         {
+          "t": "Sejanje",
+          "ref": "Matej 13,1–9"
+         },
+         {
+          "t": "Besede",
+          "ref": "Matej 15,1–20"
+         },
+         {
+          "t": "Odpuščanje",
+          "ref": "Matej 18,21–35"
+         },
+         {
+          "t": "Kako živeti",
+          "ref": "Matej 22,34–40"
+         },
+         {
+          "t": "Vlaganje",
+          "ref": "Matej 25,14–30"
+         },
+         {
+          "t": "Služenje",
+          "ref": "Matej 25,31–46"
+         },
+         {
+          "t": "Ponižnost",
+          "ref": "Marko 9,33–37"
+         },
+         {
+          "t": "Predanost",
+          "ref": "Marko 10,17–27"
+         },
+         {
+          "t": "Radodarnost",
+          "ref": "Marko 12,41–44"
+         },
+         {
+          "t": "Sovražniki",
+          "ref": "Luka 6,27–36"
+         },
+         {
+          "t": "Obsojanje drugih",
+          "ref": "Luka 6,37–42"
+         },
+         {
+          "t": "Usmiljenje",
+          "ref": "Luka 7,36–50"
+         },
+         {
+          "t": "Ljubezen do drugih",
+          "ref": "Luka 10,25–37"
+         },
+         {
+          "t": "Božja ljubezen",
+          "ref": "Luka 15,11–32",
+          "first_meeting": true
+         },
+         {
+          "t": "Hvaležnost",
+          "ref": "Luka 17,11–19"
+         },
+         {
+          "t": "Napuh",
+          "ref": "Luka 18,9–14"
+         },
+         {
+          "t": "Večno življenje",
+          "ref": "Janez 3,16–21"
+         },
+         {
+          "t": "Pot",
+          "ref": "Janez 14,1–14"
+         }
+        ]
+       }
+      ]
      },
      {
       "id": "stories-of-hope",
@@ -585,12 +679,106 @@
      {
       "id": "genesis-to-jesus",
       "title": "Od Geneze do Jezusa",
-      "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "Ta sklop pomaga ljudem odkriti osrednje sporočilo Svetega pisma in videti, kdo je Jezus v širši Božji zgodbi. Ljudem pomaga odkrivati Jezusa, razumeti evangelij in se pripraviti na odziv nanj s kesanjem in vero."
       ],
       "category": "sets-exploring-jesus",
-      "description": "Odkrijte širšo zgodbo Svetega pisma, od stvarjenja in človeške zlomljenosti do Jezusove smrti, vstajenja in povabila k veri."
+      "description": "Odkrijte širšo zgodbo Svetega pisma, od stvarjenja in človeške zlomljenosti do Jezusove smrti, vstajenja in povabila k veri.",
+      "groups": [
+       {
+        "items": [
+         {
+          "t": "Stvarjenje",
+          "ref": "1 Mojzes 1,1–2,3"
+         },
+         {
+          "t": "Padec",
+          "ref": "1 Mojzes 2,15–3,24"
+         },
+         {
+          "t": "Potop",
+          "ref": "1 Mojzes 6,5–7,12; 8,6–17; 9,8–17"
+         },
+         {
+          "t": "Abraham",
+          "ref": "1 Mojzes 12,1–3; 15,1–18; 17,1–8"
+         },
+         {
+          "t": "Izak",
+          "ref": "1 Mojzes 22,1–19"
+         },
+         {
+          "t": "Zaveza",
+          "ref": "Jozue 24,1–28"
+         },
+         {
+          "t": "Nova zaveza",
+          "ref": "Jeremija 31,31–34"
+         },
+         {
+          "t": "Služabnik",
+          "ref": "Izaija 53"
+         },
+         {
+          "t": "Rojstvo",
+          "ref": "Luka 1,26–38; 2,1–20"
+         },
+         {
+          "t": "Krst",
+          "ref": "Matej 3; Janez 1,29–34"
+         },
+         {
+          "t": "Skušnjava",
+          "ref": "Matej 4,1–11"
+         },
+         {
+          "t": "Jezusovo služenje",
+          "ref": "Matej 4,17–25"
+         },
+         {
+          "t": "Molitev",
+          "ref": "Matej 6,5–15"
+         },
+         {
+          "t": "Samarijanka",
+          "ref": "Janez 4,5–30.39–42"
+         },
+         {
+          "t": "Hromi",
+          "ref": "Luka 5,17–26"
+         },
+         {
+          "t": "Obsedeni",
+          "ref": "Marko 5,1–20"
+         },
+         {
+          "t": "Izgubljeni sin",
+          "ref": "Luka 15,1–2.11–32"
+         },
+         {
+          "t": "Lazar",
+          "ref": "Janez 11,1–53"
+         },
+         {
+          "t": "Smrt",
+          "ref": "Marko 14,22–15,47"
+         },
+         {
+          "t": "Vstajenje",
+          "ref": "Luka 24,1–49"
+         },
+         {
+          "t": "Poslušnost",
+          "ref": "Matej 7,24–29; Jakob 1,22"
+         },
+         {
+          "t": "Nikodem",
+          "ref": "Janez 3,1–21"
+         }
+        ],
+        "numbered": true
+       }
+      ]
      },
      {
       "id": "sermon-on-the-mount",
@@ -2286,12 +2474,106 @@
      {
       "id": "life-principles",
       "title": "Life Principles",
-      "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "Use the Life Principles set to help people get a taste of Kingdom values. These passages are topical and can be done in any order."
       ],
       "category": "sets-exploring-jesus",
-      "description": "Start with a topic that matters to you, such as worry, forgiveness, relationships, or priorities, and explore what Jesus teaches about it."
+      "description": "Start with a topic that matters to you, such as worry, forgiveness, relationships, or priorities, and explore what Jesus teaches about it.",
+      "groups": [
+       {
+        "items": [
+         {
+          "t": "Conflict",
+          "ref": "Matthew 5:21–26"
+         },
+         {
+          "t": "Priorities",
+          "ref": "Matthew 6:19–24"
+         },
+         {
+          "t": "Anxiety",
+          "ref": "Matthew 6:25–34"
+         },
+         {
+          "t": "Wisdom",
+          "ref": "Matthew 7:24–27"
+         },
+         {
+          "t": "Sowing",
+          "ref": "Matthew 13:1–9"
+         },
+         {
+          "t": "Words",
+          "ref": "Matthew 15:1–20"
+         },
+         {
+          "t": "Forgiveness",
+          "ref": "Matthew 18:21–35"
+         },
+         {
+          "t": "How to Live",
+          "ref": "Matthew 22:34–40"
+         },
+         {
+          "t": "Investing",
+          "ref": "Matthew 25:14–30"
+         },
+         {
+          "t": "Serving",
+          "ref": "Matthew 25:31–46"
+         },
+         {
+          "t": "Humility",
+          "ref": "Mark 9:33–37"
+         },
+         {
+          "t": "Surrender",
+          "ref": "Mark 10:17–27"
+         },
+         {
+          "t": "Generosity",
+          "ref": "Mark 12:41–44"
+         },
+         {
+          "t": "Enemies",
+          "ref": "Luke 6:27–36"
+         },
+         {
+          "t": "Judging Others",
+          "ref": "Luke 6:37–42"
+         },
+         {
+          "t": "Mercy",
+          "ref": "Luke 7:36–50"
+         },
+         {
+          "t": "Loving Others",
+          "ref": "Luke 10:25–37"
+         },
+         {
+          "t": "God's Love",
+          "ref": "Luke 15:11–32",
+          "first_meeting": true
+         },
+         {
+          "t": "Thankfulness",
+          "ref": "Luke 17:11–19"
+         },
+         {
+          "t": "Pride",
+          "ref": "Luke 18:9–14"
+         },
+         {
+          "t": "Eternal Life",
+          "ref": "John 3:16–21"
+         },
+         {
+          "t": "The Way",
+          "ref": "John 14:1–14"
+         }
+        ]
+       }
+      ]
      },
      {
       "id": "stories-of-hope",
@@ -2401,12 +2683,106 @@
      {
       "id": "genesis-to-jesus",
       "title": "Genesis to Jesus",
-      "passages_from": "odkrivanje-svetega-pisma",
       "content": [
        "This set helps people discover the core message of the Bible and see who Jesus is in the larger story of God. It helps people discover Jesus, understand the gospel, and prepare to respond to Him in repentance and faith."
       ],
       "category": "sets-exploring-jesus",
-      "description": "Discover the bigger story of the Bible, from creation and humanity’s brokenness to Jesus’ death, resurrection, and invitation to faith."
+      "description": "Discover the bigger story of the Bible, from creation and humanity’s brokenness to Jesus’ death, resurrection, and invitation to faith.",
+      "groups": [
+       {
+        "items": [
+         {
+          "t": "Creation",
+          "ref": "Genesis 1:1–2:3"
+         },
+         {
+          "t": "Fall",
+          "ref": "Genesis 2:15–3:24"
+         },
+         {
+          "t": "Flood",
+          "ref": "Genesis 6:5–7:12, 8:6–17, 9:8–17"
+         },
+         {
+          "t": "Abraham",
+          "ref": "Genesis 12:1–3, 15:1–18, 17:1–8"
+         },
+         {
+          "t": "Isaac",
+          "ref": "Genesis 22:1–19"
+         },
+         {
+          "t": "Covenant",
+          "ref": "Joshua 24:1–28"
+         },
+         {
+          "t": "New Covenant",
+          "ref": "Jeremiah 31:31–34"
+         },
+         {
+          "t": "The Servant",
+          "ref": "Isaiah 53"
+         },
+         {
+          "t": "Birth",
+          "ref": "Luke 1:26–38, 2:1–20"
+         },
+         {
+          "t": "Baptism",
+          "ref": "Matthew 3; John 1:29–34"
+         },
+         {
+          "t": "Temptation",
+          "ref": "Matthew 4:1–11"
+         },
+         {
+          "t": "Jesus' Ministry",
+          "ref": "Matthew 4:17–25"
+         },
+         {
+          "t": "Prayer",
+          "ref": "Matthew 6:5–15"
+         },
+         {
+          "t": "Samaritan",
+          "ref": "John 4:5–30, 39–42"
+         },
+         {
+          "t": "Paralytic",
+          "ref": "Luke 5:17–26"
+         },
+         {
+          "t": "Demoniac",
+          "ref": "Mark 5:1–20"
+         },
+         {
+          "t": "Prodigal Son",
+          "ref": "Luke 15:1–2, 11–32"
+         },
+         {
+          "t": "Lazarus",
+          "ref": "John 11:1–53"
+         },
+         {
+          "t": "Death",
+          "ref": "Mark 14:22–15:47"
+         },
+         {
+          "t": "Resurrection",
+          "ref": "Luke 24:1–49"
+         },
+         {
+          "t": "Obedience",
+          "ref": "Matthew 7:24–29; James 1:22"
+         },
+         {
+          "t": "Nicodemus",
+          "ref": "John 3:1–21"
+         }
+        ],
+        "numbered": true
+       }
+      ]
      },
      {
       "id": "sermon-on-the-mount",

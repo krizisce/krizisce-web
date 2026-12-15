@@ -45,7 +45,8 @@ class PostRelease(unittest.TestCase):
                 before, after = html.split('class="practice-bulk" hidden>')
                 last = before.rsplit('<section class="', 1)[1].split('"')[0]
                 control = after.split('<button', 1)[0]
-                self.assertEqual(control.count('class="kz-break"'), int("paper" not in last.split()))
+                self.assertNotIn("kz-break", control)
+                self.assertEqual(control.count('<hr aria-hidden="true">'), int("paper" not in last.split()))
                 if slug.endswith("-myfriends"):
                     invitation = after.split('class="training-invitation"')[1].split('<h2')[0]
                     self.assertEqual(invitation.count('class="kz-break"'), 1)

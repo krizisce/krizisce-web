@@ -294,8 +294,7 @@ footer a{text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
 .handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
-.handbook-nav-divider{padding-block-start:var(--block)}
-.handbook-nav-divider .kz-break{min-block-size:37px}
+.wrap:has(>.overview-nav):has(+.handbook-band){padding-block-end:var(--section)}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
 .handbook-copy .handbook-dialogue{margin-block:12px 0}
 .handbook-dialogue>li+li{margin-block-start:10px}
@@ -307,7 +306,7 @@ footer a{text-underline-offset:3px}
   .dialogue-pair{grid-template-columns:1fr;gap:2px}
 }
 @media print{
-  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }
 .scripture-practice{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;text-align:start;font-size:16px;line-height:1.4}
@@ -326,6 +325,12 @@ footer a{text-underline-offset:3px}
   .scripture-practice tbody :is(th,td){padding:0;border:0}
   .scripture-practice tbody td:last-child:not(:empty){padding-block-start:2px}
 }
+.scripture-cards:not(.single-set)>.group{padding-inline:var(--pad)}
+.scripture-cards .group h3{display:flex;align-items:center}
+.scripture-cards .group h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.scripture-cards .group li{position:relative;min-block-size:44px}
+/* Fill the padded row without changing line height or reaching into adjacent rows. */
+.scripture-cards li :is(.dbs-set-reference,.scripture-ref)::after{content:"";position:absolute;inset:0}
 .scripture-cards .group :is(li,.scripture-row){gap:6px 14px;align-items:center}
 .scripture-cards .group>:is(ul,ol):first-child>li:first-child,
 .dbs-library .scripture-cards:not(.single-set) .group>:is(ul,ol)>li:first-child{border-top:0}
