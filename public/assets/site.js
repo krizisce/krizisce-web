@@ -8,8 +8,8 @@ window.KZ_SITE = {
     sl: {
       odkrivam: "Želim odkriti več",
       zacenjam: "Želim začeti skupino",
-      partner: "Rad/-a bi izvedel/-a več o partnerstvu.",
-      coaching: "Želim si coachinga."
+      partner: "Želim izvedeti več o partnerstvu",
+      coaching: "Želim si coachinga"
     },
     en: {
       odkrivam: "I'd like to explore more",
