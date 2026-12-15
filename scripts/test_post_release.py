@@ -22,6 +22,8 @@ class PostRelease(unittest.TestCase):
                         "izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva",
                         "cas-z-bogom", "prebivajmo-myfriends", "zemljevid-oikos",
                         "biti-napolnjen-s-svetim-duhom", "molitev-poslusanja", "molitveni-koledar",
+                        "sejmo-myfriends", "vizija", "molitev-za-svobodo", "pouk",
+                        "molitveni-sprehod", "post", "duhovniska-molitev", "multiply-app",
                     }
                     short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]
