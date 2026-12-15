@@ -4,7 +4,7 @@
 
 For the Resources homepages, resources and training pages. The public Križišče homepage and Jordan’s alternate design remain separate. This guide describes the intended result. Use the existing website for details it leaves open. If an earlier comparison differs, follow this rulebook.
 
-Stages 1 and 2 are live across all six families. The repository copy at `content/Krizisce-Design-Rulebook.md` is the authoritative standard for future changes. Keep this file current when an exception becomes a shared rule. Use Oikos Map, Discovery Bible Study (DBS), Sow MyFriends, Covenant of Partnership, Challenges and MyFriends training as bilingual examples. Registration, publication and editorial decisions remain separate. The 15 December refinements below describe the intended changes for the next implementation and review.
+Stages 1 and 2 are live across all six families. The repository copy at `content/Krizisce-Design-Rulebook.md` is the authoritative standard for future changes. Keep this file current when an exception becomes a shared rule. Use Oikos Map, Discovery Bible Study (DBS), Sow MyFriends, Covenant of Partnership, Challenges and MyFriends training as bilingual examples. Registration, publication and editorial decisions remain separate. The refinements approved on 15 December are part of this standard.
 
 ## When someone asks for a new tool
 
