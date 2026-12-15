@@ -48,11 +48,13 @@ html:root {
     --abide:var(--cream);--sow:#BDD3E4;--root:#8FB3D1;--grow:#E99F64;
   }
   [data-theme=dark] :is(.top,footer) img[src="/assets/logo.svg"] {content:url('/assets/resource-reversed.svg')}
+  [data-theme=dark] img[src="/viri/images/oikos-map.svg"] {content:url('/viri/images/oikos-map-dark.svg')}
+  [data-theme=dark] img[src="/viri/images/oikos-map-en.svg"] {content:url('/viri/images/oikos-map-en-dark.svg')}
   /* Match the three cool tones in the reversed logo. */
   [data-theme=dark] .kz-break .kz-navy path {fill:var(--cream)}
   [data-theme=dark] .kz-break .kz-blue path {fill:var(--root)}
   [data-theme=dark] .kz-break .kz-mid path {fill:#719ABB}
-  [data-theme=dark] :is(.myfriends-art,.tool-illustration img,.pathway-artwork) {
+  [data-theme=dark] :is(.myfriends-art,.pathway-artwork) {
     background:var(--cream);border-radius:var(--r)
   }
   [data-theme=dark] .challenge-group .head {color:var(--night)}
