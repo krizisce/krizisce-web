@@ -253,7 +253,6 @@ footer a{text-underline-offset:3px}
 }
 .myfriends-overview .head{grid-column:1/-1;max-width:none}
 .myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
-.myfriends-overview .tool-cards{grid-template-columns:1fr}
 .myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
 .myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
 .myfriends-art{justify-self:center;width:min(100%,480px)}
@@ -275,9 +274,14 @@ footer a{text-underline-offset:3px}
 .practice > summary h2{scroll-margin-block-start:16px}
 .verse-section{padding-block:0 clamp(28px,4vw,48px)}
 .verse-section .verse{margin:0}
-.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy .verse{max-width:70ch}
 .handbook-copy>.arrow-list{padding-inline-start:0}
-.handbook-resources{margin-block-start:24px}
+.practice[open]{--practice-gap:clamp(24px,20.5px + .9vw,32px)}
+.practice[open]>.handbook-copy,
+.practice[open]>.handbook-resources,
+.practice[open]>.handbook-copy>:is(.verse + *,.practice-application){margin-block:var(--practice-gap) 0}
+.practice[open]>.handbook-copy>:first-child{margin-block-start:0}
+.practice[open]>.handbook-copy>p+p{margin-block-start:calc(var(--practice-gap) / 2)}
 .training-invitation:has(.kz-break){padding-block-start:0}
 .training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 @media screen{
@@ -377,8 +381,7 @@ body:has(#root){--practice-color:var(--mid)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
 .handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
-.handbook-nav-divider{padding-block-start:var(--block)}
-.handbook-nav-divider .kz-break{min-block-size:37px}
+.wrap:has(>.overview-nav):has(+.handbook-band){padding-block-end:var(--section)}
 .handbook-band .wrap{border-block-start:0;padding-block-start:0}
 .handbook-copy .handbook-dialogue{margin-block:12px 0}
 .handbook-dialogue>li+li{margin-block-start:10px}
@@ -390,7 +393,7 @@ body:has(#root){--practice-color:var(--mid)}
   .dialogue-pair{grid-template-columns:1fr;gap:2px}
 }
 @media print{
-  .handbook-nav-intro,.handbook-nav-divider{display:none}
+  .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }
 @media screen and (min-width:881px){
@@ -456,7 +459,7 @@ body:has(#root){--practice-color:var(--mid)}
 <h3 data-key="b3.1.4">Share a Recent Story of How Jesus Has Been at Work</h3>
 <ul><li data-key="b3.1.5.1">Keep it short—about 30 seconds—so it is easy for others to engage with.</li><li data-key="b3.1.5.2">Share something recent and relevant to the person you are talking to.</li><li data-key="b3.1.5.3">Use simple, everyday language and avoid church or Bible terms your friends may not understand.</li></ul>
 <p data-key="b3.1.6"><b>A helpful way to shape your story is to use three parts:</b></p>
-<ol><li data-key="b3.1.7.1"><b>Before:</b> What was going on in your life?</li><li data-key="b3.1.7.2"><b>What happened:</b> How did you experience Jesus in that situation?</li><li data-key="b3.1.7.3"><b>After:</b> What changed, even in a small way?</li></ol>
+<ol><li data-key="b3.1.7.1" class="labelled-instruction"><b>Before:</b> What was going on in your life?</li><li data-key="b3.1.7.2" class="labelled-instruction"><b>What happened:</b> How did you experience Jesus in that situation?</li><li data-key="b3.1.7.3" class="labelled-instruction"><b>After:</b> What changed, even in a small way?</li></ol>
 <p data-key="b3.1.8">After you share, follow up with an open question like: &quot;Has anything like that ever happened to you?&quot; or &quot;What do you think about that?&quot;</p>
 <h3 data-key="b3.1.9">Kinds of Everyday Experiences You Can Share</h3>
 <ul><li data-key="b3.1.10.1">Something you read in the Bible recently</li><li data-key="b3.1.10.2">Answers to prayer</li><li data-key="b3.1.10.3">A new perspective God has given you</li><li data-key="b3.1.10.4">A struggle you’re going through with God right now</li><li data-key="b3.1.10.5">A way God has provided for you</li></ul>
@@ -478,7 +481,7 @@ body:has(#root){--practice-color:var(--mid)}
 <p data-key="b3.4.2">God often works not only through one person at a time, but through households, friendships, affinities, and whole relational networks. Think about your friends and the communities they are already part of. If a friend regularly goes to the gym and spends time with people there, imagine God&#x27;s love reaching not only that friend, but others at the gym as well. When we release our friends to reach their friends, the good news travels through real relationships and reaches people we could never reach ourselves.</p>
 <p data-key="b3.4.3">If your friend wants to read the Bible with others, use <a href="/viri/en/mawl#process">MAWL</a> to help them lead a <a href="/viri/en/discovery-bible-study?mode=facilitate">Discovery Bible Study</a>.</p>
 <div class="practice-application"><h3>Put it into practice</h3><p data-key="b3.4-application">Encourage a friend to share what they’ve experienced with Jesus with one person in their own oikos.</p></div></div><div class="handbook-resources"><ul class="tool-cards" role="list"><li><a class="tool-card" href="/viri/en/discovery-bible-study?mode=guide" data-keywords="DBS Bible Scripture" data-movement="root"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Discovery Bible Study</span><span class="tool-desc">Help the group read, apply, and share God’s Word simply and reproducibly.</span></a></li><li><a class="tool-card" href="/viri/en/mawl" data-movement="sow"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>MAWL</span><span class="tool-desc">Model, assist, watch, and leave others equipped to practice and pass on disciple-making habits.</span></a></li></ul></div></details></div></section>
-<div class="practice-bulk" hidden><div class="wrap"><div class="kz-break" aria-hidden="true"></div><button type="button" aria-controls="share-section experience-section connect-section release-section" data-expand="Expand all" data-collapse="Collapse all">Expand all</button></div><script src="/assets/practice-toggle.js" defer></script></div>
+<div class="practice-bulk" hidden><div class="wrap"><hr aria-hidden="true"><button type="button" aria-controls="share-section experience-section connect-section release-section" data-expand="Expand all" data-collapse="Collapse all">Expand all</button></div><script src="/assets/practice-toggle.js" defer></script></div>
   <section class="next-section"><div class="wrap"><div class="next-action"><div class="head"><h2 data-key="b4-h">This week</h2><p data-key="b4">Ask Jesus to bring to mind people on your <a href="/viri/en/oikos-map">Oikos Map</a>. Who is He inviting you to share with or pray with this week? Write down one name and your next step.</p></div></div></div></section><script src="/viri/myfriends-practices.js" defer></script>
 
   <section class="training-invitation" aria-labelledby="myfriends-training-heading">

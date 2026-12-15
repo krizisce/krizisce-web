@@ -250,6 +250,12 @@ footer a{text-underline-offset:3px}
   .scripture-practice tbody :is(th,td){padding:0;border:0}
   .scripture-practice tbody td:last-child:not(:empty){padding-block-start:2px}
 }
+.scripture-cards:not(.single-set)>.group{padding-inline:var(--pad)}
+.scripture-cards .group h3{display:flex;align-items:center}
+.scripture-cards .group h3 .kz-s{width:11px;color:var(--blue);transform:rotate(90deg)}
+.scripture-cards .group li{position:relative;min-block-size:44px}
+/* Fill the padded row without changing line height or reaching into adjacent rows. */
+.scripture-cards li :is(.dbs-set-reference,.scripture-ref)::after{content:"";position:absolute;inset:0}
 .scripture-cards .group :is(li,.scripture-row){gap:6px 14px;align-items:center}
 .scripture-cards .group>:is(ul,ol):first-child>li:first-child,
 .dbs-library .scripture-cards:not(.single-set) .group>:is(ul,ol)>li:first-child{border-top:0}

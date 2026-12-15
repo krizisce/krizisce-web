@@ -10,7 +10,7 @@
 .dbs-resource .dbs-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
 .dbs-resource .hero .ctas{gap:8px 12px;margin-top:14px}
 .dbs-modes{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--paper)}
-.dbs-resource button:not(.btn){min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
+.dbs-resource :where(main) button:not(.btn,.dbs-set-reference){min-height:44px;font:600 .94rem/1.2 var(--sans);color:var(--navy);cursor:pointer}
 .dbs-modes button{padding:8px 14px;border:0;border-radius:12px;background:none}
 .dbs-resource button[aria-pressed=true]{background:var(--navy);color:var(--ivory)}
 .dbs-first{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-inline:4px;font-size:.95rem;cursor:pointer}
@@ -24,7 +24,7 @@
 .dbs-notes-intro{padding-bottom:10px}
 .dbs-notes-intro summary{display:grid;grid-template-columns:auto 44px;align-items:center;width:fit-content;min-height:44px;margin-inline-start:auto;padding-inline-end:calc(var(--dbs-card-inset) + 1px);font-weight:600}
 .dbs-notes-intro summary .pm{justify-self:center}
-.dbs-notes-intro p{margin-bottom:8px}
+.dbs-notes-intro .dbs-reminder{margin-bottom:8px}
 .dbs-conversation{padding-top:10px}
 .dbs-conversation h3{margin-bottom:5px;font:600 1.05rem/1.35 var(--sans)}
 .dbs-conversation ul{margin:0;padding-inline-start:20px}
@@ -48,7 +48,7 @@ details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rota
 .dbs-note-body li{font:inherit}
 .dbs-note-body>ul>li{padding-block:0}
 .dbs-note-body li+li{border-top:0}
-.dbs-note-guide{margin-top:8px;border-top:1px solid var(--rule)}
+.dbs-note-guide{margin-top:8px}
 .dbs-note-guide summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--navy);font-weight:600}
 .dbs-note-guide p+p,.dbs-note-guide li+li{margin-top:5px}
 .dbs-note-guide ol,.dbs-note-guide ul{margin-block:4px}
@@ -110,13 +110,14 @@ details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rota
 #dbs-record-help{margin-top:8px;color:var(--ink-soft)}
 .dbs-recap-body{display:grid;gap:12px;margin-top:10px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--raised)}
 .dbs-recap-body>p{color:var(--ink-soft);font-size:.94rem}
-.dbs-entries{display:grid;gap:10px}
+.dbs-entries{display:grid;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
 .dbs-entries:empty{display:none}
-.dbs-entry{min-width:0;margin:0;display:grid;gap:8px;padding:12px;border:1px solid var(--rule);border-radius:10px}
+.dbs-entry{min-width:0;margin:0;display:grid;gap:8px;padding:0;border:0;background:none}
+.dbs-entry+.dbs-entry{border-top:1px solid var(--rule);padding-top:12px}
 .dbs-recap label{display:grid;gap:4px;font-size:.94rem}
 .dbs-recap input,.dbs-recap textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--mid);border-radius:8px;background:var(--raised);color:var(--navy);font:inherit;font-size:1rem}
 .dbs-recap textarea{resize:vertical}
-.dbs-add,.dbs-remove{justify-self:start;padding:4px 8px;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.dbs-add,.dbs-remove{justify-self:start;padding:4px 0;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
 .dbs-recap-actions{display:flex;flex-wrap:wrap;gap:8px}
 .dbs-recap-actions .btn:disabled{opacity:.55;cursor:default;transform:none}
 .dbs-recap [role=status]:empty{display:none}
@@ -133,11 +134,11 @@ details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rota
 .dbs-reminder{text-align:end;padding-inline-end:var(--dbs-card-inset)}
 .dbs-resource :is(.dbs-coaching,.dbs-reminder,.dbs-note) a,.dbs-reset,.dbs-set-reference{text-decoration:underline;text-underline-offset:4px}
 .dbs-resource .dbs-set-reference,.dbs-resource .dbs-reset,.dbs-resource .dbs-suggestion button{background:none;border:0;padding:0;color:var(--blue)}
-.dbs-resource .dbs-library .dbs-set-reference{font:inherit;white-space:normal;text-align:end}
+.dbs-resource .dbs-library .dbs-set-reference{cursor:pointer;font:inherit;white-space:normal;text-align:end}
 .dbs-library .group li span{display:flex;justify-content:end}
 @media(max-width:600px){
   .dbs-library .group li span{justify-content:start}
-  .dbs-resource .dbs-library .dbs-set-reference{text-align:start;margin-block:-8px}
+  .dbs-resource .dbs-library .dbs-set-reference{text-align:start}
 }
 .dbs-suggestion{font-size:.92rem;margin-bottom:12px;border-bottom:1px solid var(--rule)}
 .dbs-suggestion button{display:block;text-align:start}

@@ -14,7 +14,6 @@
 }
 .myfriends-overview .head{grid-column:1/-1;max-width:none}
 .myfriends-overview .head h2{margin-top:0;text-wrap:wrap}
-.myfriends-overview .tool-cards{grid-template-columns:1fr}
 .myfriends-overview .tool-card{--card-accent:var(--myfriends-accent)}
 .myfriends-overview a:focus-visible{outline-color:var(--myfriends-accent)}
 .myfriends-art{justify-self:center;width:min(100%,480px)}
@@ -36,9 +35,14 @@
 .practice > summary h2{scroll-margin-block-start:16px}
 .verse-section{padding-block:0 clamp(28px,4vw,48px)}
 .verse-section .verse{margin:0}
-.handbook-copy .verse{margin-block:18px 0;max-width:70ch}
+.handbook-copy .verse{max-width:70ch}
 .handbook-copy>.arrow-list{padding-inline-start:0}
-.handbook-resources{margin-block-start:24px}
+.practice[open]{--practice-gap:clamp(24px,20.5px + .9vw,32px)}
+.practice[open]>.handbook-copy,
+.practice[open]>.handbook-resources,
+.practice[open]>.handbook-copy>:is(.verse + *,.practice-application){margin-block:var(--practice-gap) 0}
+.practice[open]>.handbook-copy>:first-child{margin-block-start:0}
+.practice[open]>.handbook-copy>p+p{margin-block-start:calc(var(--practice-gap) / 2)}
 .training-invitation:has(.kz-break){padding-block-start:0}
 .training-invitation .kz-break{min-block-size:37px;margin-block-end:clamp(24px,4vw,48px)}
 @media screen{

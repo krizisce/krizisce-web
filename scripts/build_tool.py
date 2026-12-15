@@ -114,8 +114,10 @@ def section(b, inner, cls=""):
     anchor = f' id="{esc(b["section_id"])}" data-tool-anchor' if b.get("section_id") else ""
     return '<section%s%s><div class="wrap">%s</div></section>' % (anchor, ' class="%s"' % c if c else "", inner)
 
-def li_html(item, key, marker=""):
-    if isinstance(item, str): return f'<li data-key="{key}">{marker}{rich(item)}</li>'
+def li_html(item, key, marker="", *, ordered=False):
+    text = item if isinstance(item, str) else item["t"]
+    attrs = ' class="labelled-instruction"' if ordered and text.startswith("**") else ""
+    if isinstance(item, str): return f'<li data-key="{key}"{attrs}>{marker}{rich(item)}</li>'
     sub = "".join("<li>%s</li>" % rich(s) for s in item.get("sub", []))
     nested = f"<ul>{sub}</ul>" if sub else ""
     if dialogue := item.get("dialogue"):
@@ -129,7 +131,7 @@ def li_html(item, key, marker=""):
         nested += f'<ul class="handbook-dialogue">{pairs}</ul>'
     accent = f' style="--arrow-accent:var(--{esc(item["arrow_color"])})"' if marker and item.get("arrow_color") else ""
     anchor = f' id="{esc(item["id"])}"' if item.get("id") else ""
-    return f'<li data-key="{key}"{accent}{anchor}>{marker}{rich(item["t"])}{nested}</li>'
+    return f'<li data-key="{key}"{attrs}{accent}{anchor}>{marker}{rich(item["t"])}{nested}</li>'
 
 def verse_figure(verse, key="verse"):
     return (f'<figure class="verse"><blockquote><p data-key="{key}">{esc(verse["text"])}</p></blockquote>'
@@ -167,9 +169,8 @@ def text_content(b, k):
         items = "".join(li_html(item, f"{k}-bullet-{i}") for i, item in enumerate(bullets, 1))
         paragraphs.append(f'<ul class="intro-bullets">{items}</ul>')
     if summary := b.get("count_summary"):
-        counts = "".join(f'<li><b>{esc(str(item["count"]))}</b><span>{esc(item["title"])}</span></li>'
-                         for item in summary["items"])
-        paragraphs.append(f'<ul class="rhythm-summary" role="list" aria-label="{esc(summary["label"])}">{counts}</ul>')
+        labels = [{"h": f'{item["count"]} {item["title"]}'} for item in summary["items"]]
+        paragraphs.append(truths(labels, k + "-summary", summary["label"]))
     if verse := b.get("verse"):
         paragraphs.append(verse_figure(verse))
     if label := b.get("partnership"):
@@ -197,11 +198,19 @@ def b_screenshots(b, k):
         )
     return section(b, head(b, k) + '<div class="screenshot-grid">' + "".join(figures) + '</div>')
 
+def truths(items, key, label=None):
+    attrs = f' role="list" aria-label="{esc(label)}"' if label else ""
+    rows = []
+    for i, item in enumerate(items, 1):
+        detail = f'<span data-key="{key}.{i}">{rich(item["t"])}</span>' if item.get("t") else ""
+        rows.append(f'<li><b data-key="{key}.{i}-h">{esc(item["h"])}</b>{detail}</li>')
+    return f'<ul class="truths"{attrs}>{"".join(rows)}</ul>'
+
+
 def b_triplet(b, k):
-    items = "".join('<li><b data-key="%s.%d-h">%s</b><span data-key="%s.%d">%s</span></li>' % (k, i, esc(x["h"]), k, i, rich(x["t"])) for i, x in enumerate(b["items"], 1))
     closing = "".join(f'<p class="list-closing" data-key="{k}-closing-{i}">{rich(t)}</p>'
                       for i, t in enumerate(b.get("closing", []), 1))
-    return section(b, head(b, k) + f'<ul class="truths">{items}</ul>' + closing)
+    return section(b, head(b, k) + truths(b["items"], k) + closing)
 
 
 def myfriends_overviews(lang):
@@ -299,7 +308,9 @@ def b_list(b, k):
     elif b.get("bullets"):
         attrs = ""
     items = "".join(li_html(x, f"{k}.{i}", KZ if arrows else "") for i, x in enumerate(b["items"], 1))
-    inner = head(b, k) + f'<ul{attrs}>{items}</ul>' + list_closing(b, k)
+    heading = (f'<h2 class="list-subheading" data-key="{k}-h">{rich(b["subheading"])}</h2>'
+               if b.get("subheading") else head(b, k))
+    inner = heading + f'<ul{attrs}>{items}</ul>' + list_closing(b, k)
     if b.get("panel"):
         inner = f'<div class="list-panel">{inner}</div>'
     return section(b, inner, "stacked-list" if b.get("stacked_titles") else "")
@@ -322,6 +333,13 @@ def scripture_practice_rows(group, key, columns, dbs_url):
                     f'<td role="cell">{reference_html(item, dbs_url)}</td><td role="cell">{practice}</td></tr>')
     return (f'<table class="scripture-practice" role="table" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead role="rowgroup"><tr role="row">{headers}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>')
+
+
+def topic_paper(block, index):
+    """Start opposite the introduction, alternating the full-width topic bands."""
+    return bool(block.get("paper")) != bool(index % 2)
+
+
 def b_topics(b, k):
     topics = []
     for i, topic in enumerate(b["items"], 1):
@@ -335,20 +353,21 @@ def b_topics(b, k):
         if questions := topic.get("questions"):
             items = "".join(li_html(question, f"{k}.{i}-q{j}", KZ) for j, question in enumerate(questions, 1))
             paragraphs += f'<h4>{esc(b["questions_heading"])}</h4><ul class="arrow-list" role="list">{items}</ul>'
-        topics.append(f'<div class="tool-topic"><h3 id="{esc(topic["id"])}" tabindex="-1" '
-                      f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
+        anchor = esc(topic["id"])
+        surface = " paper" if topic_paper(b, i) else ""
+        topics.append(f'<article class="tool-topic{surface}" aria-labelledby="{anchor}"><div class="wrap">'
+                      f'<h3 id="{anchor}" tabindex="-1" data-key="{k}.{i}-h">{esc(topic["title"])}</h3>'
+                      f'{paragraphs}</div></article>')
     response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>' if b.get("response") else ""
-    return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
+    surface = " paper" if b.get("paper") else ""
+    return (f'<section class="tool-topics"><div class="topic-intro{surface}"><div class="wrap">'
+            f'{head(b, k)}{response}</div></div>{"".join(topics)}</section>')
+
+
 def source_scripture_set(tool_id, set_id, lang):
     source = json.loads((ROOT / "content/tools" / f"{tool_id}.json").read_text(encoding="utf-8"))
     return next(block for block in source[lang]["blocks"]
                 if block["type"] == "groups" and block.get("id") == set_id)
-
-
-def source_dbs_set(tool_id, set_id, lang):
-    source = json.loads((ROOT / "content/tools" / f"{tool_id}.json").read_text(encoding="utf-8"))
-    return next(collection for block in source[lang]["blocks"] if block["type"] == "dbs"
-                for collection in block["passages"] if collection["id"] == set_id)
 
 
 def handbook_scripture_groups(entries):
@@ -371,9 +390,31 @@ def handbook_scripture_groups(entries):
     return groups
 
 
-def other_dbs_sets(curated_ids, lang):
+def scripture_library(lang):
     library = json.loads((ROOT / "content/tools/svetopisemski-sklopi.json").read_text(encoding="utf-8"))
-    block = next(block for block in library[lang]["blocks"] if block.get("scripture_cards"))
+    return next(block for block in library[lang]["blocks"] if block.get("scripture_cards"))
+
+
+def library_set(section, lang):
+    """Resolve the same localized definition for the library, a guide or its picker."""
+    if source := section.get("source_tool"):
+        return source_scripture_set(source, section["id"], lang)
+    groups = section.get("groups") or handbook_scripture_groups(section.get("content", []))
+    return dict(heading_html=esc(section["title"]), single_set=True, groups=groups)
+
+
+def curated_passages(ids, lang):
+    sections = {s["id"]: s for s in scripture_library(lang)["sections"]}
+    for key in ids:
+        section = sections[key]
+        group, = library_set(section, lang)["groups"]
+        if group.get("h"):
+            raise ValueError(f"{key} has internal headings, use passages_from")
+        yield {**group, "id": key, "h": section["title"]}
+
+
+def other_dbs_sets(curated_ids, lang):
+    block = scripture_library(lang)
     standalone_categories = {"sets-exploring-jesus", "sets-discipleship-and-community"}
     collections = []
     for category in block["categories"]:
@@ -383,12 +424,7 @@ def other_dbs_sets(curated_ids, lang):
         for section in block["sections"]:
             if section["id"] in curated_ids or section["category"] != category_id:
                 continue
-            if source := section.get("source_tool"):
-                groups = source_scripture_set(source, section["id"], lang)["groups"]
-            elif source := section.get("passages_from"):
-                groups = [{**source_dbs_set(source, section["id"], lang), "h": None}]
-            else:
-                groups = handbook_scripture_groups(section["content"])
+            groups = library_set(section, lang)["groups"]
             subset = section["title"] if grouped else ""
             passages = [
                 dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
@@ -410,8 +446,7 @@ def meeting_scripture_set(source, lang):
         tool = json.loads((ROOT / "content/tools" / f'{source["tool"]}.json').read_text(encoding="utf-8"))
         section = next(group for block in tool[lang]["blocks"] if block["type"] == "handbook"
                        for group in block["sections"] if group["id"] == section_id)
-        return dict(heading_html=esc(section["title"]), single_set=True,
-                    groups=handbook_scripture_groups(section["content"]))
+        return library_set(section, lang)
     return source_scripture_set(source["tool"], source["id"], lang)
 
 
@@ -450,17 +485,16 @@ def scripture_group_rows(items, key, *, numbered=False, dbs_url=None):
 
 def group_cards(b, k, *, heading_tag="h3", dbs_url=None):
     gs = []
-    marker = KZ if b.get("single_set") else ""
     for gi, g in enumerate(b["groups"], 1):
         if columns := b.get("practice_columns"):
             key = f"{k}.{gi}"
             gs.append(f'<div class="group"><{heading_tag} id="{key}-heading" data-key="{key}-h">'
-                      f'{marker}{esc(g["h"])}</{heading_tag}>'
+                      f'{KZ}{esc(g["h"])}</{heading_tag}>'
                       + scripture_practice_rows(g, key, columns, dbs_url) + '</div>')
             continue
         key = f"{k}.{gi}"
         rows = scripture_group_rows(g["items"], key, numbered=g.get("numbered", False), dbs_url=dbs_url)
-        heading = (f'<{heading_tag} data-key="{key}-h">{marker}{esc(g["h"])}</{heading_tag}>'
+        heading = (f'<{heading_tag} data-key="{key}-h">{KZ}{esc(g["h"])}</{heading_tag}>'
                    if g.get("h") else "")
         gs.append(f'<div class="group">{heading}{rows}</div>')
     classes = "groups scripture-cards single-set" if b.get("single_set") else "groups scripture-cards"
@@ -912,7 +946,9 @@ def handbook_content(entries, key):
         else:
             tag = "ol" if "steps" in entry else "ul"
             items = entry["steps"] if tag == "ol" else entry["items"]
-            parts.append(f'<{tag}>' + "".join(li_html(item, f"{item_key}.{i}") for i, item in enumerate(items, 1)) + f'</{tag}>')
+            rows = "".join(li_html(item, f"{item_key}.{i}", ordered=tag == "ol")
+                           for i, item in enumerate(items, 1))
+            parts.append(f'<{tag}>{rows}</{tag}>')
     return parts
 
 
@@ -937,15 +973,9 @@ def meeting_note_extras(note, key, lang, page_url):
 def handbook_scripture_content(group, key, lang, *, heading_tag="h3", dbs_url=None):
     entries = group.get("content", [])
     parts = handbook_content((entry for entry in entries if isinstance(entry, str)), key)
-    if source_tool := group.get("source_tool"):
-        scripture_set = source_scripture_set(source_tool, group["id"], lang)
-        if scripture_set.get("lead"):
-            parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
-    elif source_tool := group.get("passages_from"):
-        passages = source_dbs_set(source_tool, group["id"], lang)
-        scripture_set = dict(single_set=True, groups=[{**passages, "h": None}])
-    else:
-        scripture_set = dict(single_set=True, groups=handbook_scripture_groups(entries))
+    scripture_set = library_set(group, lang)
+    if scripture_set.get("lead"):
+        parts.append(lead_paragraphs(scripture_set["lead"], f"{key}-lead"))
     if scripture_set["groups"]:
         parts.append(group_cards(scripture_set, f"{key}-set", heading_tag=heading_tag, dbs_url=dbs_url))
     return parts
@@ -1000,6 +1030,8 @@ def ends_on_paper(blocks, practices=False):
     if not blocks:
         return False
     last = blocks[-1]
+    if last["type"] == "topics":
+        return topic_paper(last, len(last["items"]))
     if last["type"] == "handbook":
         # Categories finish on the page surface, as does the practice toolbar.
         count = len(last["sections"])
@@ -1009,17 +1041,28 @@ def ends_on_paper(blocks, practices=False):
     return bool(last.get("paper"))
 
 
+def needs_major_divider(previous, block, *, after_intro=False):
+    """Separate peer teaching sections and full teaching lists after opening prose."""
+    if not previous or ends_on_paper([previous]) != bool(block.get("paper")):
+        return False
+    teaching_list = (after_intro and previous["type"] == "text"
+                     and not previous.get("heading_html")
+                     and block["type"] in ("list", "triplet")
+                     and bool(block.get("heading_html")) and not block.get("panel"))
+    peer_sections = all(part.get("heading_html") and not part.get("panel")
+                        and part["type"] != "callout" for part in (previous, block))
+    return block.get("major_start", teaching_list or peer_sections)
+
+
 def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
+    if intro := b.get("nav_intro"):
+        content.append(f'<div class="wrap handbook-nav-intro">{lead_paragraphs(intro, k + "-nav-intro")}</div>')
     if nav_label := b.get("nav_label"):
-        if intro := b.get("nav_intro"):
-            content.append(f'<div class="wrap handbook-nav-intro">{lead_paragraphs(intro, k + "-nav-intro")}</div>')
         nav = scripture_directory(categories, nav_label, lang) if categories else overview_nav(groups, nav_label)
         content.append(nav)
-        if b.get("nav_divider"):
-            content.append('<div class="wrap handbook-nav-divider"><div class="kz-break" aria-hidden="true"></div></div>')
     if categories:
         alternate = {item["id"]: item["title"] for block in alternate_blocks if block.get("categories")
                      for item in block["sections"] + block["categories"]}
@@ -1089,7 +1132,7 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
         from build_viri import SL, EN
         labels = SL if lang == "sl" else EN
         targets = " ".join(esc(group["id"]) + "-section" for group in groups)
-        divider = '' if handbook_paper(b, len(groups)) else '<div class="kz-break" aria-hidden="true"></div>'
+        divider = '' if handbook_paper(b, len(groups)) else '<hr aria-hidden="true">'
         bulk = (f'<div class="practice-bulk" hidden><div class="wrap">{divider}'
                 f'<button type="button" aria-controls="{targets}" '
                 f'data-expand="{esc(labels["expand_all"])}" data-collapse="{esc(labels["collapse_all"])}">'
@@ -1235,14 +1278,12 @@ def build(tool, lang):
     if any(isinstance(item, dict) and item.get("arrow_color")
            for b in c["blocks"] if b["type"] == "list" and b.get("arrows") for item in b["items"]):
         css += (ROOT / "scripts/arrow-colors.css").read_text(encoding="utf-8")
-    if any(b.get("stacked_titles") or b.get("questions_heading") for b in c["blocks"]):
+    if any(b.get("stacked_titles") for b in c["blocks"]):
         css += (ROOT / "scripts/gatherings.css").read_text(encoding="utf-8")
     if any(b.get("region_directory") for b in c["blocks"]):
         css += (ROOT / "scripts/region-directory.css").read_text(encoding="utf-8")
     if any(isinstance(entry, dict) and "quote" in entry for b in c["blocks"] if b["type"] == "text" for entry in b["paragraphs"]):
         css += (ROOT / "scripts/pullquote.css").read_text(encoding="utf-8")
-    if any(b.get("count_summary") for b in c["blocks"]):
-        css += (ROOT / "scripts/count-summary.css").read_text(encoding="utf-8")
     for block_type, stylesheet in (("dbs", "dbs.css"), ("three_circles", "three-circles.css"),
                                    ("prayer_wheel", "prayer-wheel.css"), ("screenshots", "screenshots.css"),
                                    ("illustration", "illustration.css"), ("notes", "notes.css"), ("topics", "topics.css"),
@@ -1276,8 +1317,8 @@ def build(tool, lang):
     if any(b.get("practice_columns") or any(g.get("source_tool") for g in b.get("sections", []))
            for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
-    if "groups" in block_types or any(b.get("scripture_cards") or b.get("passages") or b.get("passages_from")
-                                      for b in c["blocks"]):
+    set_fields = ("scripture_cards", "passage_ids", "passages", "passages_from")
+    if "groups" in block_types or any(b.get(field) for b in c["blocks"] for field in set_fields):
         css += (ROOT / "scripts/scripture-sets.css").read_text(encoding="utf-8")
     if any(b["type"] == "handbook" and b.get("categories") for b in c["blocks"]):
         css += (ROOT / "scripts/scripture-categories.css").read_text(encoding="utf-8")
@@ -1315,6 +1356,8 @@ def build(tool, lang):
     meeting_guide_divider = False
     if has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
+        if ids := meeting.get("passage_ids"):
+            meeting = {**meeting, "passages": list(curated_passages(ids, lang))}
         scripture_set = None
         curated_ids = {collection["id"] for collection in meeting.get("passages", [])}
         if source := meeting.get("passages_from"):
@@ -1362,7 +1405,16 @@ def build(tool, lang):
             renderers[b["type"]](b, f"b{i}") for i, b in enumerate(closing_blocks, 3)
         )])
     else:
-        body = "\n  ".join(renderers[b["type"]](b, "b%d" % i) for i, b in enumerate(c["blocks"], 1))
+        parts = []
+        previous = None
+        for i, block in enumerate(c["blocks"], 1):
+            if needs_major_divider(previous, block, after_intro=(i == 2)):
+                surface = " paper" if block.get("paper") else ""
+                parts.append(f'<div class="major-divider{surface}"><div class="wrap">'
+                             '<div class="kz-break" aria-hidden="true"></div></div></div>')
+            parts.append(renderers[block["type"]](block, f"b{i}"))
+            previous = block
+        body = "\n  ".join(parts)
     if practices or expandable or any(b.get("roles_heading") for b in c["blocks"]):
         script = "/viri/myfriends-practices.js"
         if not practices:

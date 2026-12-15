@@ -294,6 +294,22 @@ footer a{text-underline-offset:3px}
 .handbook-copy a{text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.handbook-section{padding-block:0}.handbook-section .wrap{padding-top:20pt}.handbook-copy h3{break-after:avoid}}
+.handbook-nav-intro p{margin-bottom:16px;color:var(--ink-soft);font-size:17px}
+.wrap:has(>.overview-nav):has(+.handbook-band){padding-block-end:var(--section)}
+.handbook-band .wrap{border-block-start:0;padding-block-start:0}
+.handbook-copy .handbook-dialogue{margin-block:12px 0}
+.handbook-dialogue>li+li{margin-block-start:10px}
+.dialogue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media screen{
+  .handbook-band{padding-block:clamp(40px,5vw,68px)}
+}
+@media(max-width:560px){
+  .dialogue-pair{grid-template-columns:1fr;gap:2px}
+}
+@media print{
+  .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
+  .dialogue-pair{break-inside:avoid}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,
@@ -348,18 +364,18 @@ footer a{text-underline-offset:3px}
   </section>
 
   <div class="wrap"><nav class="overview-nav" aria-label="Na tej strani"><a href="#shared-vision">Naša skupna vizija</a><a href="#foundation">Naš temelj</a><a href="#commitments">Naše medsebojne zaveze</a><a href="#open-hands">Naše odprte roke</a><a href="#ongoing-relationship">Naš trajni odnos</a><a href="#joining-and-stepping-back">Pridružitev partnerstvu in umik iz njega</a></nav></div>
-<section class="handbook-section" id="shared-vision-section" aria-labelledby="shared-vision"><div class="wrap"><div class="handbook-copy"><h2 id="shared-vision" tabindex="-1" data-key="b1.1-h">Naša skupna vizija</h2>
+<section class="handbook-section handbook-band paper" id="shared-vision-section" aria-labelledby="shared-vision"><div class="wrap"><div class="handbook-copy"><h2 id="shared-vision" tabindex="-1" data-key="b1.1-h">Naša skupna vizija</h2>
 <p data-key="b1.1.1"><b>Skupaj za delanje učencev v Sloveniji</b></p>
 <p data-key="b1.1.2">Verjamemo, da si Bog želi, da vsak človek v Sloveniji spozna Očetovo ljubezen, se po Jezusu spravi z njim, hodi v moči Svetega Duha in raste kot učenec v skupnosti njegovega ljudstva. Jezus s svojo smrtjo in vstajenjem odpira pot v to življenje. Pošilja svojo Cerkev delat učence iz vseh narodov in jih učit izpolnjevati vse, kar je zapovedal.</p>
 <p data-key="b1.1.3">Naša vizija je, da bi vsak človek v Sloveniji poznal nekoga, ki resnično sledi Jezusu, in imel vedno znova priložnost, da se sreča z dobro novico in se nanjo odzove.</p>
 <p data-key="b1.1.4">Bogu zaupamo, da bo po vsej Sloveniji razvil mrežo učencev, ki delajo učence, tako da se bo v vsaki od 212 občin redno zbirala skupina ljudi, ki bere, udejanja in deli Božjo besedo.</p>
 <p data-key="b1.1.5">Ko se ljudje spravijo z Bogom in se skupaj učijo živeti na Jezusov način, verjamemo, da bo evangelij obrodil viden sad tam, kjer živijo: v obnovljenih odnosih, praktični skrbi, radodarnosti, miru in upanju.</p></div></div></section>
-<section class="handbook-section" id="foundation-section" aria-labelledby="foundation"><div class="wrap"><div class="handbook-copy"><h2 id="foundation" tabindex="-1" data-key="b1.2-h">Naš temelj</h2>
+<section class="handbook-section handbook-band" id="foundation-section" aria-labelledby="foundation"><div class="wrap"><div class="handbook-copy"><h2 id="foundation" tabindex="-1" data-key="b1.2-h">Naš temelj</h2>
 <p data-key="b1.2.1">Združujejo nas naslednja prepričanja:</p>
 <ul><li data-key="b1.2.2.1">Sveto pismo je Božja beseda in merodajno merilo, po katerem želimo oblikovati svoje življenje in služenje.</li><li data-key="b1.2.2.2">Potrjujemo zgodovinsko krščansko vero, izraženo v Apostolski in Nicejsko-carigrajski veroizpovedi.</li><li data-key="b1.2.2.3">Jezusov evangelij je Božja moč za odrešenje in preobrazbo.</li><li data-key="b1.2.2.4">Veliko poslanstvo (Matej 28,18–20) vsakega Jezusovega sledilca kliče k delanju učencev, ki delajo učence.</li><li data-key="b1.2.2.5">Največja zapoved (Matej 22,37–40) nas kliče, da Boga ljubimo z vsem svojim bitjem, bližnje pa požrtvovalno – in tako oblikuje našo motivacijo in odnose.</li><li data-key="b1.2.2.6">Sveti Duh daje običajnim ljudem moč, da živijo in množijo Jezusovo življenje, kjer koli so.</li></ul>
 <p data-key="b1.2.3">Zavezujemo se živeti in služiti na načine, ki spoštujejo Kristusovo Cerkev v Sloveniji – s spoštovanjem lokalnih občestev in brez razdiralnih ali manipulativnih praks, kot so tekmovanje za ljudi, pritisk pri odločitvah ali spodkopavanje lokalnih voditeljev.</p>
 <p data-key="b1.2.4">Ta prepričanja tvorijo jedro našega partnerstva, o katerem ne sklepamo kompromisov.</p></div></div></section>
-<section class="handbook-section" id="commitments-section" aria-labelledby="commitments"><div class="wrap"><div class="handbook-copy"><h2 id="commitments" tabindex="-1" data-key="b1.3-h">Naše medsebojne zaveze</h2>
+<section class="handbook-section handbook-band paper" id="commitments-section" aria-labelledby="commitments"><div class="wrap"><div class="handbook-copy"><h2 id="commitments" tabindex="-1" data-key="b1.3-h">Naše medsebojne zaveze</h2>
 <p data-key="b1.3.1">Kot partnerji v tej viziji se zavezujemo, da bomo:</p>
 <h3 data-key="b1.3.2">1. Molitev in zanašanje na Boga</h3>
 <ul><li data-key="b1.3.3.1">Molili drug za drugega ter za množenje učencev in zdravih skupnosti vere po Sloveniji.</li><li data-key="b1.3.3.2">Skupno molitev vključili kot reden del partnerstva ter iskali priložnosti za skupno molitev na regionalni in državni ravni, kolikor zmožnosti dopuščajo.</li><li data-key="b1.3.3.3">Ostajali odvisni od Boga in ga prosili, naj odpira vrata, obudi delavce, krepi svojo Cerkev in nas vodi v svojem poslanstvu.</li></ul>
@@ -378,18 +394,18 @@ footer a{text-underline-offset:3px}
 <ul><li data-key="b1.3.16.1">vidimo, kje delanje učencev raste v vseh 212 občinah;</li><li data-key="b1.3.16.2">konkretno molimo za ljudi, skupine, skupnosti in voditelje;</li><li data-key="b1.3.16.3">prepoznamo kraje, kjer je delanja učencev malo ali ga ni, in prosimo Boga, naj nam pokaže, kje nas vabi k odzivu.</li></ul>
 <p data-key="b1.3.17">Uporabljali preprosto skupno orodje, kot je zemljevid ali preglednica, da ohranjamo širok pregled nad tem, kje se ljudje redno zbirajo ob Božji besedi, kje se učenci množijo in katere občine dosegamo.</p>
 <p data-key="b1.3.18">Ta skupni pregled posodobili vsaj trikrat letno.</p></div></div></section>
-<section class="handbook-section" id="open-hands-section" aria-labelledby="open-hands"><div class="wrap"><div class="handbook-copy"><h2 id="open-hands" tabindex="-1" data-key="b1.4-h">Naše odprte roke</h2>
+<section class="handbook-section handbook-band" id="open-hands-section" aria-labelledby="open-hands"><div class="wrap"><div class="handbook-copy"><h2 id="open-hands" tabindex="-1" data-key="b1.4-h">Naše odprte roke</h2>
 <p data-key="b1.4.1">Zavedamo se, da Bog deluje skozi številne oblike služenja. Naše partnerstvo je osredotočeno na Jezusa, odvisno od Svetega Duha, zasidrano v Svetem pismu in združeno s skupno vizijo – ne z enakimi metodami.</p>
 <p data-key="b1.4.2">Dopuščamo svobodo pri stvareh, kot so:</p>
 <ul><li data-key="b1.4.3.1">jezik in izrazoslovje;</li><li data-key="b1.4.3.2">orodja, gradiva in pristopi k usposabljanju;</li><li data-key="b1.4.3.3">oblike skupin in ritmi služenja;</li><li data-key="b1.4.3.4">cerkvene strukture in strukture služb;</li><li data-key="b1.4.3.5">kulturne in lokalne oblike delovanja;</li><li data-key="b1.4.3.6">identiteta organizacije.</li></ul>
 <p data-key="b1.4.4">Nekateri deli naše mreže uporabljajo določene ritme, orodja in strukture, ki nam pomagajo živeti to vizijo. Partnerskim cerkvam in službam ni treba sprejeti istih praks. Želimo, da partnerji ostajajo zvesti svoji poklicanosti in okolju, medtem ko skupaj sledimo skupnemu poslanstvu.</p>
 <p data-key="b1.4.5">Pri vsem ostajamo odprti glede metod in trdno združeni v poslanstvu.</p></div></div></section>
-<section class="handbook-section" id="ongoing-relationship-section" aria-labelledby="ongoing-relationship"><div class="wrap"><div class="handbook-copy"><h2 id="ongoing-relationship" tabindex="-1" data-key="b1.5-h">Naš trajni odnos</h2>
+<section class="handbook-section handbook-band paper" id="ongoing-relationship-section" aria-labelledby="ongoing-relationship"><div class="wrap"><div class="handbook-copy"><h2 id="ongoing-relationship" tabindex="-1" data-key="b1.5-h">Naš trajni odnos</h2>
 <p data-key="b1.5.1">Dogovorimo se, da bomo redno pregledovali sodelovanje, praznovali sad, odkrito obravnavali izzive in skupaj iskali Božje vodstvo.</p>
 <p data-key="b1.5.2">V praksi ostajamo povezani z molitvijo, s coachingom, komunikacijo, skupnim učenjem in vse jasnejšo sliko tega, kje Bog deluje po Sloveniji.</p>
 <p data-key="b1.5.3">Državna ekipa pomaga služiti partnerstvu in ga usklajevati tako, da:</p>
 <ul><li data-key="b1.5.4.1">sklicuje dogovorjene ritme molitve, kolegialnega coachinga, komunikacije in skupnega učenja;</li><li data-key="b1.5.4.2">pomaga ohranjati skupno sliko tega, kje delanje učencev raste, kje se skupine zbirajo ob Božji besedi in kje po Sloveniji nastajajo nove skupnosti vere;</li><li data-key="b1.5.4.3">pomaga partnerjem, da ostajajo povezani, obveščeni in usklajeni glede skupne vizije, ne da bi izvajala nadzor ali oblast nad njihovimi službami.</li></ul></div></div></section>
-<section class="handbook-section" id="joining-and-stepping-back-section" aria-labelledby="joining-and-stepping-back"><div class="wrap"><div class="handbook-copy"><h2 id="joining-and-stepping-back" tabindex="-1" data-key="b1.6-h">Pridružitev partnerstvu in umik iz njega</h2>
+<section class="handbook-section handbook-band" id="joining-and-stepping-back-section" aria-labelledby="joining-and-stepping-back"><div class="wrap"><div class="handbook-copy"><h2 id="joining-and-stepping-back" tabindex="-1" data-key="b1.6-h">Pridružitev partnerstvu in umik iz njega</h2>
 <p data-key="b1.6.1">Novi partnerji se pridružijo skozi osebni pogovor z obstoječimi partnerji in s potrditvijo te zaveze.</p>
 <p data-key="b1.6.2">Če partnerji kadar koli začutijo, da ne morejo živeti teh zavez, se strinjajo, da se bodo o tem odkrito pogovorili z drugimi v partnerstvu in se po potrebi umaknili v duhu milosti in edinosti.</p>
 <p data-key="b1.6.3">Po njegovi milosti se zavezujemo delati z ramo ob rami za širjenje evangelija in množenje učencev po Sloveniji ter zaupati Bogu, da se bodo v vsaki občini ljudje redno zbirali ter brali, udejanjali in delili Božjo besedo.</p>
