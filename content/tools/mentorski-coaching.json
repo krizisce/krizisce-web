@@ -32,7 +32,8 @@
       "notes": [
        {
         "prompt": "Kako si v resnici – osebno, duhovno in pri delu, ki ti ga je Bog zaupal?",
-        "text": "Začnite s tem, kako je voditelj ali učenec, ki dela učence, kot oseba, ne le s tem, kako poteka njegovo služenje. Prisluhnite njegovemu življenju z Jezusom in tudi temu, kar je morda pod površjem: veselje, utrujenost, malodušje, spor, tesnobe, duhovni odpor ali drugi pritiski. Cilj ni vsega popraviti, temveč ustvariti prostor za iskrenost, okrepiti povezanost z Jezusom in graditi zaupanje. Zvestoba lahko včasih pomeni upočasnitev, počitek, delitev odgovornosti ali sprejemanje pomoči – ne zgolj več dela."
+        "text": "Začnite s tem, kako je voditelj ali učenec, ki dela učence, kot oseba, ne le s tem, kako poteka njegovo služenje. Prisluhnite njegovemu življenju z Jezusom in tudi temu, kar je morda pod površjem: veselje, utrujenost, malodušje, spor, tesnobe, duhovni odpor ali drugi pritiski. Cilj ni vsega popraviti, temveč ustvariti prostor za iskrenost, okrepiti povezanost z Jezusom in graditi zaupanje. Zvestoba lahko včasih pomeni upočasnitev, počitek, delitev odgovornosti ali sprejemanje pomoči – ne zgolj več dela.",
+        "followup": "Za poglobljen pogovor si oglejte razdelek [Pogled na celotno življenje](/viri/pocitek-in-obnova#whole-person-check-in)."
        },
        {
         "prompt": "Kje si v zadnjem času videl/-a Boga delovati – v svojem življenju, pri drugih ali v žetvi?",
@@ -88,7 +89,7 @@
        },
        {
         "prompt": "Kakšna podpora bi ti pomagala narediti ta korak, ne da bi postal/-a odvisen/-na od mene?",
-        "text": "Dogovorite se, kakšna podpora bi učencu, ki dela učence, pomagala narediti naslednji zvesti korak. To je lahko sporočilo, s katerim preverite, kako mu gre, molitev preko telefona, igra vlog, vaja z orodjem, razmislek o težki situaciji ali dogovor, kdaj bo poročal, kako je šlo. Cilj so spodbuda, odgovornost in vse večja samostojnost – ne odvisnost od coacha."
+        "text": "Dogovorite se, kakšna podpora bi učencu, ki dela učence, pomagala narediti naslednji zvesti korak. To je lahko sporočilo, s katerim preverite, kako mu gre, molitev preko telefona, igra vlog, vaja z orodjem, razmišljanje o težki situaciji ali dogovor, kdaj bo poročal, kako je šlo. Cilj so spodbuda, odgovornost in vse večja samostojnost – ne odvisnost od coacha."
        },
        {
         "prompt": "Kaj naj prosimo Boga, da naredi ta teden – v tebi, v ljudeh, ki jim služiš, in v žetvi?",
@@ -112,7 +113,7 @@
     "record_responses": false
    }
   ],
-  "facilitation_label": "Moderiraj mentorski coaching"
+  "facilitation_label": "Moderirajte mentorski coaching"
  },
  "en": {
   "title_plain": "Mentor Coaching",
@@ -138,7 +139,8 @@
       "notes": [
        {
         "prompt": "How are you really doing—personally, spiritually, and in the work God has given you?",
-        "text": "Begin by checking in on the Disciple-Maker or leader as a person, not just on ministry activity. Listen for the person's life with Jesus as well as what may be beneath the surface: joy, fatigue, discouragement, conflict, anxiety, spiritual resistance, or other pressures. The goal is not to fix everything, but to create space for honesty, strengthen connection with Jesus, and build trust. Faithfulness may sometimes mean slowing down, resting, sharing responsibility, or receiving help—not simply doing more."
+        "text": "Begin by checking in on the Disciple-Maker or leader as a person, not just on ministry activity. Listen for the person's life with Jesus as well as what may be beneath the surface: joy, fatigue, discouragement, conflict, anxiety, spiritual resistance, or other pressures. The goal is not to fix everything, but to create space for honesty, strengthen connection with Jesus, and build trust. Faithfulness may sometimes mean slowing down, resting, sharing responsibility, or receiving help—not simply doing more.",
+        "followup": "For a deeper conversation, see [A Whole-Person Check-In](/viri/en/rest-and-renewal#whole-person-check-in)."
        },
        {
         "prompt": "Where have you seen God at work recently—in your own life, in others, or in the harvest?",

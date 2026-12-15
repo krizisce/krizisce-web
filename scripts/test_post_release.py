@@ -28,6 +28,7 @@ class PostRelease(unittest.TestCase):
                         "molitev-preobrazbe", "svetopisemski-sklopi",
                         "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
                         "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
+                        "mentorski-coaching", "pet-sluzb", "pocitek-in-obnova", "mestna-cerkev",
                     }
                     short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]

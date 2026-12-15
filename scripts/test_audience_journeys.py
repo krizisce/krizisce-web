@@ -55,6 +55,31 @@ class AudienceJourneys(unittest.TestCase):
             for tool in ("molitev-za-svobodo", "pet-sluzb"):
                 self.assertIn(TOOLS_BY_SLUG[tool]["url_" + lang], links)
 
+    def test_harvest_meeting_links_and_transition(self):
+        for lang, first in (("en", "John 13:1–17, 34–35"), ("sl", "Janez 13,1–17.34–35")):
+            mentor = page("mentorski-coaching", lang)
+            rest = TOOLS_BY_SLUG["pocitek-in-obnova"]["url_" + lang]
+            self.assertEqual(page("pocitek-in-obnova", lang).count('id="whole-person-check-in"'), 1)
+            note = mentor.split('<details class="dbs-note">', 1)[1].split('</details>', 1)[0]
+            self.assertIn(f'href="{rest}#whole-person-check-in"', note)
+
+            city = page("mestna-cerkev", lang)
+            self.assertEqual(city.count('class="dbs-note"'), 13)
+            self.assertEqual(city.count('data-key="b1-stage-3-transition"'), 1)
+            before, after = city.split('<p class="dbs-context" data-key="b1-stage-3-transition">')
+            self.assertTrue(before.endswith('</details></li></ol>'))
+            self.assertIn('data-key="b1-stage-3-prompt-2"', before)
+            self.assertIn('data-key="b1-stage-3-prompt-3"', after)
+            catalog = page("svetopisemski-sklopi", lang).split('<summary id="the-one-another-life"')[1].split('</details>')[0]
+            pattern = r'<a class="scripture-ref" href="([^"]+)">([^<]+)</a>'
+            readings = [label for _, label in re.findall(pattern, catalog)]
+            self.assertEqual(len(readings), 17)
+            self.assertEqual(readings[0], first)
+            destination = TOOLS_BY_SLUG["mestna-cerkev"]["url_" + lang]
+            self.assertEqual(re.findall(pattern, city),
+                             [(f'{destination}?mode=facilitate&amp;ref={quote(ref, safe="")}', ref)
+                              for ref in readings])
+
     def test_acts_two_passage_destinations(self):
         for lang in ("en", "sl"):
             family = TOOLS_BY_SLUG["druzinska-miza"]["url_" + lang]
