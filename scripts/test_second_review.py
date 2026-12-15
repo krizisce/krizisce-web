@@ -83,6 +83,38 @@ class SecondReview(unittest.TestCase):
                                  dict(heading_html=None, subheading="Supporting list")):
                     self.assertFalse(needs_major_divider(intro, {**teaching, **override}, after_intro=True))
 
+    def test_open_topic_libraries(self):
+        for lang in ("en", "sl"):
+            for slug, count in (("srecanja", 5), ("molitev-preobrazbe", 7)):
+                tool = source(slug)
+                topics = tool[lang]["blocks"][-1]
+                html = page(slug, lang)
+                library = html.split('<section class="tool-topics">')[1].split('</section>')[0]
+                self.assertNotIn("<details", library)
+                self.assertNotIn('class="kz-break"', library)
+                bands = re.findall(r'<article class="tool-topic( paper)?" aria-labelledby="([^"]+)">(.*?)</article>',
+                                   library, flags=re.S)
+                self.assertEqual(len(bands), count)
+                for i, ((surface, anchor, body), topic) in enumerate(zip(bands, topics["items"])):
+                    self.assertEqual(surface, " paper" if i % 2 == 0 else "")
+                    self.assertEqual(anchor, topic["id"])
+                    self.assertIn(f'href="#{anchor}"', html)
+                    self.assertIn(f'<h3 id="{anchor}"', body)
+                    if slug == "srecanja":
+                        self.assertIn(f'<h4>{topics["questions_heading"]}</h4>', body)
+                        if topic.get("scripture"):
+                            self.assertIn(f'<h4>{topics["scripture_heading"]}</h4>', body)
+                        if topic.get("resource"):
+                            self.assertIn(rich(topic["resource"]) + "</h4>", body)
+                        self.assertEqual(body.count("<li "), len(topic["questions"]))
+                # Both libraries currently have an odd count. Exercise the other ending too.
+                for expected in (1, 0):
+                    closing = html.split('class="tool-related paper"')[1].split('<h2')[0]
+                    self.assertEqual(closing.count('class="kz-break"'), expected)
+                    if expected:
+                        topics["items"].pop()
+                        html = build(tool, lang)
+
     def test_adjacent_section_headings(self):
         for lang in ("en", "sl"):
             previous, review, application = source("zdrave-ekipe")[lang]["blocks"][-3:]

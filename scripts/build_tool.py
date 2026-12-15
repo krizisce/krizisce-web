@@ -333,6 +333,13 @@ def scripture_practice_rows(group, key, columns, dbs_url):
                     f'<td role="cell">{reference_html(item, dbs_url)}</td><td role="cell">{practice}</td></tr>')
     return (f'<table class="scripture-practice" role="table" aria-labelledby="{key}-heading"><colgroup><col><col><col></colgroup>'
             f'<thead role="rowgroup"><tr role="row">{headers}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table>')
+
+
+def topic_paper(block, index):
+    """Start opposite the introduction, alternating the full-width topic bands."""
+    return bool(block.get("paper")) != bool(index % 2)
+
+
 def b_topics(b, k):
     topics = []
     for i, topic in enumerate(b["items"], 1):
@@ -346,10 +353,17 @@ def b_topics(b, k):
         if questions := topic.get("questions"):
             items = "".join(li_html(question, f"{k}.{i}-q{j}", KZ) for j, question in enumerate(questions, 1))
             paragraphs += f'<h4>{esc(b["questions_heading"])}</h4><ul class="arrow-list" role="list">{items}</ul>'
-        topics.append(f'<div class="tool-topic"><h3 id="{esc(topic["id"])}" tabindex="-1" '
-                      f'data-key="{k}.{i}-h">{esc(topic["title"])}</h3>{paragraphs}</div>')
+        anchor = esc(topic["id"])
+        surface = " paper" if topic_paper(b, i) else ""
+        topics.append(f'<article class="tool-topic{surface}" aria-labelledby="{anchor}"><div class="wrap">'
+                      f'<h3 id="{anchor}" tabindex="-1" data-key="{k}.{i}-h">{esc(topic["title"])}</h3>'
+                      f'{paragraphs}</div></article>')
     response = f'<p class="topic-response" data-key="{k}-response">{rich(b["response"])}</p>' if b.get("response") else ""
-    return section(b, head(b, k) + response + '<div class="tool-topic-list">' + "".join(topics) + '</div>', "tool-topics")
+    surface = " paper" if b.get("paper") else ""
+    return (f'<section class="tool-topics"><div class="topic-intro{surface}"><div class="wrap">'
+            f'{head(b, k)}{response}</div></div>{"".join(topics)}</section>')
+
+
 def source_scripture_set(tool_id, set_id, lang):
     source = json.loads((ROOT / "content/tools" / f"{tool_id}.json").read_text(encoding="utf-8"))
     return next(block for block in source[lang]["blocks"]
@@ -1016,6 +1030,8 @@ def ends_on_paper(blocks, practices=False):
     if not blocks:
         return False
     last = blocks[-1]
+    if last["type"] == "topics":
+        return topic_paper(last, len(last["items"]))
     if last["type"] == "handbook":
         # Categories finish on the page surface, as does the practice toolbar.
         count = len(last["sections"])
@@ -1262,7 +1278,7 @@ def build(tool, lang):
     if any(isinstance(item, dict) and item.get("arrow_color")
            for b in c["blocks"] if b["type"] == "list" and b.get("arrows") for item in b["items"]):
         css += (ROOT / "scripts/arrow-colors.css").read_text(encoding="utf-8")
-    if any(b.get("stacked_titles") or b.get("questions_heading") for b in c["blocks"]):
+    if any(b.get("stacked_titles") for b in c["blocks"]):
         css += (ROOT / "scripts/gatherings.css").read_text(encoding="utf-8")
     if any(b.get("region_directory") for b in c["blocks"]):
         css += (ROOT / "scripts/region-directory.css").read_text(encoding="utf-8")

@@ -40,7 +40,7 @@ Use the existing self-hosted fonts. The introduction uses ordinary body type. It
 | Challenge statement | 20 px | 20 px | Newsreader, regular upright |
 | Compact control | 14 px | 14 px | Short action labels and supporting information |
 
-Use Poppins for standard headings and Newsreader for the existing resource titles. Scale headings smoothly between the endpoints. Use the card title size only for compact component labels. Use the three heading sizes for section headings. Keep long titles readable in Slovene and let them wrap.
+Use Poppins for standard headings and Newsreader for the existing resource titles. Scale headings smoothly between the endpoints. Use the card title size for compact component labels and the labels within an individual gathering model. Use the three heading sizes for section headings. Keep long titles readable in Slovene and let them wrap.
 
 **Align the whole page.** Use one centered wrapper, currently 1240 px maximum, with 16 px phone gutters, safe-area protection and up to 32 px desktop gutters. Related headings, introductions, paragraphs, steps and answers share the available width. Remove stray two-thirds widths and paragraph caps. A split introduction with a diagram, a Scripture Sets reading layout and a card grid have a reason to use columns. If reading width changes later, change the shared wrapper.
 
@@ -122,6 +122,8 @@ Use role names for colors so one change updates every consumer. Reserve the ligh
 ### 1. General tool
 
 Use the standard header, introduction, ordered content blocks, optional application and common closing. Preserve illustrations, exercises, maps and other useful variations. Prefer a relevant phrase in the introduction for an in-page link. When a step needs help, allow a single unobtrusive link at its lower right. Examples include Time With God step 2 to passages and Oikos step 5 to the example. Inline MAWL references can land on the process while ordinary cards open the full page.
+
+**Always-open topic libraries.** In Gatherings and Transformational Prayer, show every model or issue in full. Keep the existing jump links and give each topic its own full-width band, alternating the page and alternate surfaces in both themes. Begin on the opposite surface from the introduction. Align content to the shared wrapper with 40–72 px above and below each topic. Let the surface change separate the topics. Check the last band against Next Steps using the usual divider rule. Use small Poppins Bold headings (22–28 px) for the topics. Use the next size down (17–20 px) for Scripture Options, Possible Questions and the related resource inside a model. Keep the text and questions at 16 px.
 
 **List subheadings.** When a standalone line serves as the title of a supporting list, use the existing small heading style (22–28 px Poppins Bold) with the appropriate semantic heading level. Keep the list at 16 px. On Priestly Prayer, use this treatment for the sentence introducing ordinary rhythms. Leave introductory prose and ordinary list explanations in body type.
 

@@ -19,6 +19,8 @@ Consecutive teaching blocks with full headings start separate major sections aut
 
 Define each localized passage collection once under its stable ID in Scripture Sets or reference the original tool with `source_tool`. Reuse those IDs in meetings. Supply `passages_title`, `passages_intro` and the `related` library link for the guide. Let the renderer populate both the guide and the picker.
 
+Use a `topics` block for an always-open library like the gathering models or prayer issues. Give each item a stable `id`, a `title` and `paragraphs`. The renderer handles alternating bands and the transition to Next Steps. Use `scripture_heading` and `questions_heading` for the smaller labels within each model.
+
 ### Four-step example
 
 The example uses disposable content. Run `python3 scripts/preview_resources.py` to see the real components in a local temporary site. Open the two printed URLs, try both languages, then press Ctrl+C. Use `--check` for a build without a server. Examples never enter the shipping catalogue.
