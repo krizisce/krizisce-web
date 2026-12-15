@@ -20,22 +20,26 @@
      {
       "id": "gather",
       "h": "Zbirajmo se",
-      "t": "Pomagajte duhovno odprtim prijateljem zbrati ljudi iz njihovega oikosa za Odkrivanje Svetega pisma."
+      "t": "Opremite duhovno odprte prijatelje, da za Odkrivanje Svetega pisma zberejo svoj oikos – ljudi, ki jih že poznajo.",
+      "card_description": "Pomagajte duhovno odprtim prijateljem zbrati ljudi iz njihovega oikosa za Odkrivanje Svetega pisma."
      },
      {
       "id": "discover",
       "h": "Odkrivajmo",
-      "t": "Skupaj berite, udejanjajte in delite Božjo besedo ter skozi njeno zgodbo odkrivajte Jezusa."
+      "t": "Raziskujte svetopisemsko zgodbo, da bi spoznali Jezusa. Berite, udejanjajte in delite Božjo besedo.",
+      "card_description": "Skupaj berite, udejanjajte in delite Božjo besedo ter skozi njeno zgodbo odkrivajte Jezusa."
      },
      {
       "id": "celebrate",
       "h": "Praznujmo",
-      "t": "Pripravljene povabite, naj se spreobrnejo in verujejo. Z njihovimi bližnjimi praznujte novo življenje v Jezusu."
+      "t": "Tiste, ki so pripravljeni, povabite, naj se spreobrnejo in verujejo. Skupaj z njihovim oikosom praznujte novo življenje.",
+      "card_description": "Pripravljene povabite, naj se spreobrnejo in verujejo. Z njihovimi bližnjimi praznujte novo življenje v Jezusu."
      },
      {
       "id": "commit",
       "h": "Posvetimo se",
-      "t": "Kot duhovna družina se posvetite Jezusu, drug drugemu in skupnemu poslanstvu."
+      "t": "Kot duhovna družina gradite skupno predanost Jezusu, drug drugemu in poslanstvu.",
+      "card_description": "Kot duhovna družina se posvetite Jezusu, drug drugemu in skupnemu poslanstvu."
      }
     ],
     "section_id": "root",
@@ -91,9 +95,9 @@
       "id": "celebrate",
       "title": "7. Praznujmo",
       "content": [
-       "Ko ljudje postanejo pripravljeni – med sklopom [Od Geneze do Jezusa](/viri/svetopisemski-sklopi#genesis-to-jesus) ali po njem – jih povabite, naj se spreobrnejo in verujejo v Jezusa. Ne čakajte, da bo pripravljena vsa skupina. Še naprej pomagajte drugim odkrivati Jezusa, medtem ko tisti, ki se mu predajo, začnejo poglabljati življenje z njim in njegovim ljudstvom. Z Diagramom treh krogov lahko povzamete evangelij in povabite k odzivu.",
-       "Spreobrniti se in verovati pomeni več kot strinjati se, da je to, kar smo se naučili o Jezusu, res, ali si zgolj želeti njegovega odpuščanja. Pomeni obrniti se od svoje poti, mu zaupati in se mu predati kot Gospodu. To je najpomembnejša odločitev, ki jo človek lahko sprejme. Ko ljudje naredijo ta korak, jih spodbudite, da ga delijo z drugimi. Tako kot druge pomembne življenjske mejnike naj tudi ta korak praznujejo s prijatelji, družino in drugimi v svojem oikosu. Pogosto je lahko v središču praznovanja krst kot javni izraz vere in novega življenja v Jezusu. Lahko pa odločitev praznujete tudi na drugem preprostem srečanju. Praznovanje poudari pomembnost in javno naravo odločitve.",
-       "Pri pogovoru o dobri novici vam lahko pomaga [Diagram treh krogov](/viri/diagram-treh-krogov). Pogovorite se, kaj [krst](/viri/prakse-mikrocerkve#baptism) pomeni za nekoga, ki se je odločil slediti Jezusu."
+       "Ko ljudje postanejo pripravljeni – med sklopom [Od Geneze do Jezusa](/viri/svetopisemski-sklopi#genesis-to-jesus) ali po njem – jih povabite, naj se spreobrnejo in verujejo v Jezusa. Ne čakajte, da bo pripravljena vsa skupina. Še naprej pomagajte drugim odkrivati Jezusa, medtem ko tisti, ki se mu predajo, začnejo poglabljati življenje z njim in njegovim ljudstvom. Z [Diagramom treh krogov](/viri/diagram-treh-krogov) lahko povzamete evangelij in povabite k odzivu.",
+       "Spreobrniti se in verovati pomeni več kot strinjati se, da je to, kar smo se naučili o Jezusu, res, ali si zgolj želeti njegovega odpuščanja. Pomeni obrniti se od svoje poti, mu zaupati in se mu predati kot Gospodu. To je najpomembnejša odločitev, ki jo lahko oseba sprejme. Ko ljudje naredijo ta korak, jih spodbudite, da ga delijo z drugimi. Tako kot druge pomembne življenjske mejnike naj tudi ta korak praznujejo s prijatelji, družino in drugimi v svojem oikosu. Pogosto je lahko v središču praznovanja krst kot javni izraz vere in novega življenja v Jezusu. Lahko pa odločitev praznujete tudi na drugem preprostem srečanju. Praznovanje poudari pomembnost in javno naravo odločitve.",
+       "Pogovorite se, kaj [krst](/viri/prakse-mikrocerkve#baptism) pomeni za nekoga, ki se je odločil slediti Jezusu."
       ],
       "resources": [
        "diagram-treh-krogov",
@@ -148,17 +152,20 @@
      {
       "id": "gather",
       "h": "Gather",
-      "t": "Equip spiritually open friends to gather people they already know for Discovery Bible Study (DBS)."
+      "t": "Equip spiritually open friends to gather their oikos, the people they already know, for Discovery Bible Study (DBS).",
+      "card_description": "Equip spiritually open friends to gather people they already know for Discovery Bible Study (DBS)."
      },
      {
       "id": "discover",
       "h": "Discover",
-      "t": "Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word together."
+      "t": "Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word.",
+      "card_description": "Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word together."
      },
      {
       "id": "celebrate",
       "h": "Celebrate",
-      "t": "Invite those who are ready to repent and believe. Celebrate new life in Jesus with the people close to them."
+      "t": "Invite those ready to repent and believe. Celebrate new life with their oikos.",
+      "card_description": "Invite those who are ready to repent and believe. Celebrate new life in Jesus with the people close to them."
      },
      {
       "id": "commit",
@@ -219,9 +226,9 @@
       "id": "celebrate",
       "title": "7. Celebrate",
       "content": [
-       "As people become ready—whether during [Genesis to Jesus](/viri/en/scripture-sets#genesis-to-jesus) or after completing it—invite them to repent and believe in Jesus. Do not wait for the whole group to be ready. Continue helping others discover Jesus while those who surrender begin taking deeper steps with Him and His people. Use the 3 Circles Diagram to summarize the gospel and invite a response.",
+       "As people become ready—whether during [Genesis to Jesus](/viri/en/scripture-sets#genesis-to-jesus) or after completing it—invite them to repent and believe in Jesus. Do not wait for the whole group to be ready. Continue helping others discover Jesus while those who surrender begin taking deeper steps with Him and His people. Use the [3 Circles Diagram](/viri/en/3-circles) to summarize the gospel and invite a response.",
        "To repent and believe is more than agreeing that what we have learned about Jesus is true or simply wanting His forgiveness. It means turning from our own way, trusting Him, and surrendering to Him as Lord. This is the most important decision a person can make. When people take that step, encourage them to share it with others. Like other important milestones in life, it should be celebrated with friends, family, and others in their oikos. Often, the celebration can center on baptism as a public expression of faith and new life in Jesus. At other times, the decision can be celebrated through another simple gathering. Celebration highlights both the importance and the public nature of the decision.",
-       "The [3 Circles Diagram](/viri/en/3-circles) can help you talk about the good news. Discuss what [baptism](/viri/en/microchurch-practices#baptism) means for someone who has decided to follow Jesus."
+       "Discuss what [baptism](/viri/en/microchurch-practices#baptism) means for someone who has decided to follow Jesus."
       ],
       "resources": [
        "diagram-treh-krogov",

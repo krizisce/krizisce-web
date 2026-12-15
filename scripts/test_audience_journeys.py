@@ -2,8 +2,10 @@
 import json
 import re
 import unittest
+from html import unescape
+from urllib.parse import parse_qs, urlsplit
 
-from build_tool import ROOT, reference_translations
+from build_tool import ROOT, reference_translations, scripture_library
 from resource_cards import TOOLS_BY_SLUG
 from test_post_release import page
 
@@ -24,8 +26,53 @@ class AudienceJourneys(unittest.TestCase):
             for slug in ("mentorski-coaching", "kolegialni-coaching"):
                 self.assertNotIn("dbs-reference-translations", page(slug, lang))
 
+    def test_catalog_passages_and_practices(self):
+        for lang in ("en", "sl"):
+            library = scripture_library(lang)
+            self.assertEqual(len(library["categories"]), 12)
+            self.assertEqual(len(library["sections"]), 78)
+            catalog = page("svetopisemski-sklopi", lang)
+            destination = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"]["url_" + lang]
+            refs = re.findall(r'<a class="scripture-ref" href="([^"]+)">([^<]+)</a>', catalog)
+            self.assertEqual(len(refs), 760)
+            translations = reference_translations(lang)
+            for href, label in refs:
+                url = urlsplit(unescape(href))
+                self.assertEqual(url.path, destination)
+                self.assertEqual(parse_qs(url.query), {"mode": ["facilitate"], "ref": [unescape(label)]})
+                self.assertIn(unescape(label), translations)
+            movement = catalog.split('<summary id="disciple-making-lifestyle"')[1].split('</details>')[0]
+            self.assertEqual(movement.count('class="scripture-practice"'), 5)
+            self.assertEqual(movement.count('class="scripture-ref"'), 19)
+            self.assertEqual(movement.count('<td role="cell"></td>'), 6)
+            links = re.findall(r'<td role="cell"><a href="([^"]+)"', movement)
+            self.assertEqual(len(links), 13)
+            for tool, anchors in (("prebivajmo-myfriends", ("love", "pray", "care")),
+                                  ("sejmo-myfriends", ("share", "experience", "connect", "release")),
+                                  ("ukoreninimo-se-myfriends", ("gather", "discover", "celebrate", "commit"))):
+                for anchor in anchors:
+                    self.assertIn(TOOLS_BY_SLUG[tool]["url_" + lang] + "#" + anchor, links)
+            for tool in ("molitev-za-svobodo", "pet-sluzb"):
+                self.assertIn(TOOLS_BY_SLUG[tool]["url_" + lang], links)
+
+    def test_corrected_passage_ranges(self):
+        forward, reverse = reference_translations("en"), reference_translations("sl")
+        for english, slovene in (
+            ("Genesis 31:22–55", "1 Mojzes 31,22–32,1"),
+            ("Genesis 32:1–21", "1 Mojzes 32,2–22"),
+            ("Genesis 32:22–32", "1 Mojzes 32,23–33"),
+            ("Jonah 1:1–17", "Jona 1,1–2,1"),
+            ("Song of Songs 6:13–8:4", "Visoka pesem 7,1–8,4"),
+            ("1 Samuel 24:1–22", "1 Samuel 24,2–23"),
+            ("1 Samuel 20:1–42", "1 Samuel 20,1–21,1"),
+            ("Daniel 6:1–24", "Daniel 6,2–25"),
+            ("1 Samuel 24; Matthew 5:43–48", "1 Samuel 24; Matej 5,43–48"),
+        ):
+            self.assertEqual(forward[english], slovene)
+            self.assertEqual(reverse[slovene], english)
+
     def test_library_destinations(self):
-        for lang, recovery in (("sl", "Počisti iskanje in prikaži vse svetopisemske sklope"),
+        for lang, recovery in (("sl", "Počistite iskanje in prikažite vse svetopisemske sklope"),
                                ("en", "Clear search and show all Scripture sets")):
             library = page("svetopisemski-sklopi", lang)
             self.assertIn('<summary id="fear-and-anxiety"', library)

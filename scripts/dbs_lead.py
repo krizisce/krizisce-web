@@ -16,16 +16,16 @@ UI = {
                sources="Passage list", scope="Scripture set", all_other="All other sets",
                empty="No matching passages.", custom="Enter a reference", example="e.g. John 3:16–21",
                use="Use passage", clear="Remove selection", bookmark="Download bookmark PDF"),
-    "sl": dict(facilitate="Moderiraj srečanje", guide="Celoten vodnik", first="Prvo srečanje",
+    "sl": dict(facilitate="Moderirajte srečanje", guide="Celoten vodnik", first="Prvo srečanje",
                first_help="Skrije vprašanja o korakih in deljenju z zadnjega srečanja.",
                mentor_help="Skrije vprašanje o koraku »Jaz bom …« z zadnjega srečanja.",
                suggestion="Predlog za prvo srečanje",
                coaching="Iščete nekoga, ki bi vas spremljal pri coachingu?", ask="Pozanimajte se o coachingu",
-               choose="Izberi odlomek", search="Išči po temi ali svetopisemskem sklicu",
-               other="Drugi sklopi", other_search="Išči po sklopu, temi ali svetopisemskem sklicu",
+               choose="Izberite odlomek", search="Iščite po temi ali svetopisemskem sklicu",
+               other="Drugi sklopi", other_search="Iščite po sklopu, temi ali svetopisemskem sklicu",
                sources="Seznam odlomkov", scope="Svetopisemski sklop", all_other="Vsi drugi sklopi",
-               empty="Ni zadetkov.", custom="Vpiši svetopisemski sklic", example="npr. Janez 3,16–21",
-               use="Uporabi odlomek", clear="Odstrani izbiro", bookmark="Prenesi PDF zaznamka"),
+               empty="Ni zadetkov.", custom="Vpišite svetopisemski sklic", example="npr. Janez 3,16–21",
+               use="Uporabite odlomek", clear="Odstranite izbiro", bookmark="Prenesite PDF zaznamka"),
 }
 
 
@@ -37,12 +37,12 @@ RECAP = {
                unavailable="Temporary storage is unavailable. Copy your recap before leaving this page.",
                add="Add a person", remove="Remove entry", copy="Copy recap", share="Share recap",
                copied="Recap copied.", fallback="Select and copy the recap below."),
-    "sl": dict(title="Povzetek srečanja", action="Zapiši odgovore", info="O zapisovanju odgovorov",
+    "sl": dict(title="Povzetek srečanja", action="Zapišite odgovore", info="O zapisovanju odgovorov",
                explanation="Tu lahko zapišete odgovore skupine, da jih boste lažje delili, se k njim vrnili in se skupaj veselili korakov vere.", name="Ime", step="Jaz bom …", person="S kom bom delil/-a",
                meeting="Naslednje srečanje", help="Zapišite le tisto, kar želijo udeleženci deliti s skupino. Odgovori so začasno shranjeni v tem zavihku na tej napravi.",
-               clear="Počisti povzetek", confirm="Želite izbrisati vse odgovore, izbrani odlomek in podatke o naslednjem srečanju v tem zavihku?",
+               clear="Počistite povzetek", confirm="Želite izbrisati vse odgovore, izbrani odlomek in podatke o naslednjem srečanju v tem zavihku?",
                unavailable="Začasno shranjevanje ni na voljo. Pred odhodom kopirajte povzetek.",
-               add="Dodaj osebo", remove="Odstrani vnos", copy="Kopiraj povzetek", share="Deli povzetek",
+               add="Dodajte osebo", remove="Odstranite vnos", copy="Kopirajte povzetek", share="Delite povzetek",
                copied="Povzetek je kopiran.", fallback="Označi in kopiraj spodnji povzetek."),
 }
 
