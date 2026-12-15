@@ -7,8 +7,8 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
-from build_tool import challenge_resource, practice_card_title
-from resource_cards import BY_PATH, CATALOG, FAMILIES, library_section
+from build_tool import challenge_resource
+from resource_cards import BY_PATH, CATALOG, FAMILIES, PRACTICES, library_section, practice_card
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -65,11 +65,8 @@ def check_source(catalog, related):
                     ids = [i["id"] for i in b["items"]]
                     sections = next(h["sections"] for h in blocks if h["type"] == "handbook")
                     require(ids == [s["id"] for s in sections], f"{key}: practice IDs")
-                    numbers = data.get("practice_numbers", {})
-                    for section in sections:
-                        n = numbers.get(section["id"])
-                        if n:
-                            require(section["title"].startswith(f"{n}. "), f"{key}: practice number")
+                    require(ids == [pid for pid, record in PRACTICES.items() if record["parent"] == key],
+                            f"{key}: canonical practice order")
         if shapes[0] != shapes[1] and key != "izzivi":
             print(f"Review language-specific block order on {key}: {shapes}")
     require(set(catalog["start_here"]) == {*catalog["movements"], "leaders"}, "Incomplete Start here")
@@ -155,7 +152,8 @@ def named_cards(entry, lang):
     for block in tool[lang]["blocks"]:
         if block["type"] == "myfriends_overview":
             for item in block["items"]:
-                add("#" + item["id"], practice_card_title(item, tool.get("practice_numbers", {})), item["t"])
+                card = practice_card(item["id"], lang)
+                add(card["url_" + lang], card["title_" + lang], card["card_" + lang])
         elif block["type"] == "handbook":
             for section in block["sections"]:
                 for ref in section.get("resources", []):

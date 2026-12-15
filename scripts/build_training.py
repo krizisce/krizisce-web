@@ -10,15 +10,13 @@ import re
 from urllib.parse import quote
 
 
-from resource_cards import TOOLS
+from resource_cards import PRACTICES, TOOLS
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = tuple(t["url_sl"].lstrip("/") for t in TOOLS if t["family"] == "training")
 TEXT_ATTRIBUTES = {"alt", "aria-label", "placeholder", "title", "data-stop-label", "data-replay-label", "data-hide-label"}
 LINKS = {
-    "/viri/prebivajmo-myfriends#care": "/viri/en/abide-myfriends#care",
-    "/viri/sejmo-myfriends#share": "/viri/en/sow-myfriends#share",
-    "/viri/sejmo-myfriends#experience": "/viri/en/sow-myfriends#experience",
+    **{p["url_sl"]: p["url_en"] for p in PRACTICES.values()},
     "/ITGM": "/en/ITGM",
     "/myfriends": "/en/myfriends",
     "/viri/#start": "/viri/en/#start",
