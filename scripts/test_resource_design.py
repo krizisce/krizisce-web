@@ -76,7 +76,7 @@ class ResourceDesign(unittest.TestCase):
                     self.assertNotIn('mode=guide', tool_card(entry, lang))
 
     def test_practice_control(self):
-        for lang, labels in (("sl", ("Razširi vse", "Strni vse")), ("en", ("Expand all", "Collapse all"))):
+        for lang, labels in (("sl", ("Razširite vse", "Strnite vse")), ("en", ("Expand all", "Collapse all"))):
             entry = TOOLS_BY_SLUG["sejmo-myfriends"]
             source = (ROOT / "public" / (entry["url_" + lang].lstrip("/") + ".html")).read_text()
             self.assertIn(f'data-expand="{labels[0]}" data-collapse="{labels[1]}"', source)

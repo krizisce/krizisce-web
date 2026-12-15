@@ -1254,6 +1254,8 @@ def tool_ui(tool_id, lang):
         "izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva",
         "cas-z-bogom", "prebivajmo-myfriends", "zemljevid-oikos",
         "biti-napolnjen-s-svetim-duhom", "molitev-poslusanja", "molitveni-koledar",
+        "sejmo-myfriends", "vizija", "molitev-za-svobodo", "pouk",
+        "molitveni-sprehod", "post", "duhovniska-molitev", "multiply-app",
     }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
@@ -1384,7 +1386,7 @@ def build(tool, lang):
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
                     tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers,
-                    formal=tool["id"] == "prebivajmo-myfriends"),
+                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends"}),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),

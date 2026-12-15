@@ -20,27 +20,37 @@
      {
       "id": "share",
       "h": "Delimo",
-      "t": "V vsakdanjem jeziku povejte kratko, nedavno zgodbo o tem, kako Jezus deluje v vašem življenju."
+      "t": "V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju.",
+      "card_description": "V vsakdanjem jeziku povejte kratko, nedavno zgodbo o tem, kako Jezus deluje v vašem življenju."
      },
      {
       "id": "experience",
       "h": "Doživimo",
-      "t": "Na kratko molite s prijatelji za njihove potrebe in zaupajte, da se jim bo Jezus dal spoznati."
+      "t": "S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel.",
+      "card_description": "Na kratko molite s prijatelji za njihove potrebe in zaupajte, da se jim bo Jezus dal spoznati."
      },
      {
       "id": "connect",
       "h": "Povežimo",
-      "t": "Pomagajte prijateljem prepoznati, kako Jezus deluje, in se mu odzvati s svojimi besedami."
+      "t": "Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami.",
+      "card_description": "Pomagajte prijateljem prepoznati, kako Jezus deluje, in se mu odzvati s svojimi besedami."
      },
      {
       "id": "release",
       "h": "Pošljimo",
-      "t": "Spodbudite prijatelje, naj delijo, kako Jezus deluje, in molijo z ljudmi iz svojega oikosa, ki jih že poznajo."
+      "t": "Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo.",
+      "card_description": "Spodbudite prijatelje, naj delijo, kako Jezus deluje, in molijo z ljudmi iz svojega oikosa, ki jih že poznajo."
      }
     ],
     "section_id": "sow",
     "artwork": "/assets/myfriends-sow-sl.svg",
     "nav_label": "Prakse MyFriends"
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Sejanje ne poteka vedno po ravni poti od Delimo do Doživimo, Povežimo in Pošljimo. Morda bomo delili večkrat, preden bo nekdo pripravljen na naslednji korak, ali se vrnili k prejšnjim korakom, ko Bog še naprej deluje."
+    ]
    },
    {
     "type": "verse",
@@ -69,7 +79,7 @@
        {
         "items": [
          "Bodite kratki – približno 30 sekund – da se drugi zlahka vključijo.",
-         "Delite nekaj nedavnega, kar je pomembno za človeka, s katerim govorite.",
+         "Delite nekaj nedavnega, kar je pomembno za osebo, s katero govorite.",
          "Uporabljajte preprost vsakdanji jezik in se izogibajte cerkvenim ali svetopisemskim izrazom, ki jih vaši prijatelji morda ne razumejo."
         ]
        },
@@ -137,7 +147,7 @@
       "title": "3. Povežimo",
       "content": [
        "Ko prijatelji na kakršen koli način doživijo Jezusa, damo slavo njemu, ne sebi. Ko po skupni molitvi nekaj zaznajo ali vidijo Božji odgovor na to, za kar smo prosili, jim pomagamo prepoznati, da Jezus prav zdaj deluje v njihovem življenju.",
-       "Pomagamo jim lahko, da se osebno odzovejo Jezusu, se mu zahvalijo in mu dajo slavo za to, kar se je zgodilo. To je lahko eden prvih trenutkov, ko se odzovejo na njegov izziv: »Hodite za menoj« in naredijo korak k njemu.",
+       "Pomagamo jim lahko, da se osebno odzovejo Jezusu, se mu zahvalijo in mu dajo slavo za to, kar se je zgodilo. To je lahko eden prvih trenutkov, ko se odzovejo na njegov izziv: »Hodite za menoj« in naredijo korak k njemu. Ko hodimo ob svojih prijateljih, jim pomagamo, da se sami učijo zanašati na Jezusa. Z njim se lahko kadar koli pogovarjajo neposredno, tudi ko nas ni zraven.",
        "Če želi prijatelj še naprej poslušati Jezusa, mu pokažite, kako preživljate [čas z Bogom](/viri/cas-z-bogom)."
       ],
       "resources": [
@@ -167,10 +177,10 @@
     "type": "callout",
     "action": true,
     "label": "Ta teden",
-    "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega [Zemljevida oikos](/viri/zemljevid-oikos). S kom vas ta teden vabi deliti izkušnjo z njim ali moliti? Zapišite eno ime in naslednji korak."
+    "text": "Prosite Jezusa, naj vas spomni na ljudi iz vašega [Zemljevida oikos](/viri/zemljevid-oikos). Kje morda že deluje? S kom vas ta teden vabi deliti svoje izkušnje z njim ali moliti? Zapišite eno ime in naslednji korak."
    }
   ],
-  "hero_lead": "Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej izkusiti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu. Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo. V priliki seme pade ob pot, na kamnita tla, med trnje in na dobro zemljo. Včasih zgodbo delimo večkrat, preden je prijatelj pripravljen na naslednji korak."
+  "hero_lead": "Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej doživeti Jezusov način življenja in njegovo povabilo: »Hodite za menoj«. Kot učenci, ki delajo učence, smo podobni kmetom, ki vedno sejemo semena Božjega kraljestva široko in zvesto ter rast zaupamo Bogu. Sejemo s preprostimi vsakdanjimi koraki: delimo, kako Jezus deluje v našem življenju, in drugim pomagamo, da sami doživijo njegovo kraljestvo."
  },
  "en": {
   "title_plain": "Sow · MyFriends",
@@ -197,17 +207,25 @@
      {
       "id": "connect",
       "h": "Connect",
-      "t": "Help friends recognize Jesus at work and respond to Him in their own words."
+      "t": "Guide friends to recognize Jesus at work and respond to Him in their own words.",
+      "card_description": "Help friends recognize Jesus at work and respond to Him in their own words."
      },
      {
       "id": "release",
       "h": "Release",
-      "t": "Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know."
+      "t": "Encourage friends to share how Jesus is at work and pray with their own oikos, the people they already know.",
+      "card_description": "Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know."
      }
     ],
     "section_id": "sow",
     "artwork": "/assets/myfriends-sow-en.svg",
     "nav_label": "MyFriends practices"
+   },
+   {
+    "type": "text",
+    "paragraphs": [
+     "Sowing is not always a straight path from Share to Experience to Connect to Release. We may share many times before someone is ready for the next step, or return to earlier steps as God continues to work."
+    ]
    },
    {
     "type": "verse",
@@ -304,7 +322,7 @@
       "title": "3. Connect",
       "content": [
        "When our friends experience Jesus in some way, we give the glory to Him, not to ourselves. When they sense something after we pray with them, or see God answer what we asked, we help them recognize that Jesus is at work in their lives right now.",
-       "We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to \"follow me\" and move toward Him.",
+       "We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to \"follow me\" and move toward Him. As we walk alongside our friends, we help them learn to depend on Jesus for themselves. They can talk directly to Him anytime, even when we’re not there.",
        "If your friend wants to keep listening to Jesus, show them how you spend [Time With God](/viri/en/time-with-god)."
       ],
       "resources": [
@@ -324,7 +342,7 @@
        "odkrivanje-svetega-pisma",
        "pouk"
       ],
-      "application": "Encourage a friend to share what they’ve experienced with Jesus with one person in their own oikos."
+      "application": "Encourage a friend to tell one person in their own oikos what they’ve experienced with Jesus."
      }
     ],
     "banded": true,
@@ -334,10 +352,10 @@
     "type": "callout",
     "action": true,
     "label": "This week",
-    "text": "Ask Jesus to bring to mind people on your [Oikos Map](/viri/en/oikos-map). Who is He inviting you to share with or pray with this week? Write down one name and your next step."
+    "text": "Ask Jesus to bring to mind people on your [Oikos Map](/viri/en/oikos-map). Where may He already be at work? Who is He inviting you to share with or pray with this week? Write down one name and your next step."
    }
   ],
-  "hero_lead": "Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to \"follow me.\" As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves. In the parable, seed falls along the path, on rocky ground, among thorns, and on good soil. We may share a story many times before a friend is ready for the next step."
+  "hero_lead": "Before people are ready for deeper commitment, they often need to begin experiencing Jesus' way of life and His invitation to \"follow me.\" As Disciple-Makers, we are like farmers, always sowing seeds of the Kingdom broadly and faithfully, trusting God for the growth. We sow through simple, everyday steps—sharing how Jesus is at work in our lives and helping others experience His Kingdom for themselves."
  },
  "practice_numbers": {
   "share": 1,
