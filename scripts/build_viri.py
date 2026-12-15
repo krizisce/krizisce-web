@@ -399,8 +399,8 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
   text-decoration:none;
 }
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:var(--block);text-underline-offset:3px}
-.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
+.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:var(--block);text-decoration:none}
+.finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .pathway{display:block;width:100%;height:auto}

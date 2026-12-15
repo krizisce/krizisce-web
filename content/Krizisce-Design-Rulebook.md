@@ -209,7 +209,7 @@ ITGM and MyFriends can use distinctive headlines, imagery and program layouts. S
 
 Keep its existing layout and interactive finder. It is the entrance to these families. Keep the shared search, jump link, pathway navigation, Start here recommendations, complete expand/collapse behavior, training invitations and contact preselection. Preserve its special headline and diagram treatment. Use the panel color for the introductory finder so it stands out from the page in dark mode. Leave 16 px above search results, a block gap below the pathway cards and section spacing around training.
 
-**One small step.** Keep this link immediately after the five quiz statements. Use their typography and color, an underline, a block gap above it and no triangle. Link directly to the getting-started challenge. Keep Browse all resources secondary.
+**One small step.** Keep this link immediately after the five quiz statements. Match their typography and color, leave a block gap above it and omit the triangle and underline. Link directly to the getting-started challenge. Underline Browse all resources and keep its smaller type.
 
 **Decorative corner exception.** Take your next step and Become a disciple-maker use large cropped Križišče corner triangles, following the public homepage treatment. Use the theme’s Sow and Grow colors on raised cards. Keep the shapes clear of wrapped headings. Reserve these decorative corners for this pair of invitation cards. The public site homepage is outside this rulebook.
 
