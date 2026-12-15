@@ -26,6 +26,8 @@ class PostRelease(unittest.TestCase):
                         "molitveni-sprehod", "post", "duhovniska-molitev", "multiply-app",
                         "odkrivanje-svetega-pisma", "ukoreninimo-se-myfriends", "diagram-treh-krogov",
                         "molitev-preobrazbe", "svetopisemski-sklopi",
+                        "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
+                        "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
                     }
                     short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]

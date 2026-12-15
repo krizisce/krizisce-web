@@ -3,9 +3,9 @@ import json
 import re
 import unittest
 from html import unescape
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, quote, urlsplit
 
-from build_tool import ROOT, reference_translations, scripture_library
+from build_tool import ROOT, reference_translations, scripture_library, source_scripture_set
 from resource_cards import TOOLS_BY_SLUG
 from test_post_release import page
 
@@ -54,6 +54,36 @@ class AudienceJourneys(unittest.TestCase):
                     self.assertIn(TOOLS_BY_SLUG[tool]["url_" + lang] + "#" + anchor, links)
             for tool in ("molitev-za-svobodo", "pet-sluzb"):
                 self.assertIn(TOOLS_BY_SLUG[tool]["url_" + lang], links)
+
+    def test_acts_two_passage_destinations(self):
+        for lang in ("en", "sl"):
+            family = TOOLS_BY_SLUG["druzinska-miza"]["url_" + lang]
+            dbs = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"]["url_" + lang]
+            acts = source_scripture_set("kako-postati-mikrocerkev", "acts-2-scripture-set", lang)
+            readings = [item["ref"] for group in acts["groups"] for item in group["items"]]
+            self.assertEqual(len(readings), 18)
+            catalog = page("svetopisemski-sklopi", lang).split('<summary id="acts-2-scripture-set"')[1].split('</details>')[0]
+            self.assertNotIn(acts["meeting_hint"], catalog)
+            for slug in ("druzinska-miza", "kako-postati-mikrocerkev", "svetopisemski-sklopi"):
+                with self.subTest(lang=lang, slug=slug):
+                    embedded = slug != "svetopisemski-sklopi"
+                    body = page(slug, lang) if embedded else catalog
+                    if embedded:
+                        self.assertEqual(body.count(acts["meeting_hint"]), 1)
+                        self.assertLess(body.index(acts["meeting_hint"]), body.index('<table'))
+                    tables = re.findall(r'<table class="scripture-practice".*?</table>', body, re.S)
+                    self.assertEqual(len(tables), 3)
+                    rows = "".join(tables)
+                    refs = re.findall(r'<a class="scripture-ref" href="([^"]+)">([^<]+)</a>', rows)
+                    destination = family if embedded else dbs
+                    self.assertEqual(refs, [(f'{destination}?mode=facilitate&amp;ref={quote(ref, safe="")}', ref)
+                                            for ref in readings])
+                    tools = re.findall(r'<a href="([^"]+)">', rows)
+                    self.assertEqual(len(tools), 13)
+                    self.assertIn(family + "?mode=guide", tools)
+                    for anchor in ("generosity", "reconciliation"):
+                        self.assertRegex(rows, rf'<th [^>]+><a href="[^"]+#{anchor}">[^<]+</a></th>'
+                                               r'<td [^>]+><a [^>]+>[^<]+</a></td><td role="cell"></td>')
 
     def test_corrected_passage_ranges(self):
         forward, reverse = reference_translations("en"), reference_translations("sl")

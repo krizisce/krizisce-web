@@ -151,6 +151,13 @@
   const clear = page.querySelector('.dbs-clear');
   const cards = page.querySelector('.dbs-library .scripture-cards');
   const singleSet = cards.classList.contains('single-set');
+  // Follow embedded references as native links so Back and new tabs work.
+  // Keep the first-meeting choice with the tab's draft, never in the recap text.
+  const linkedGuide = firstMeeting && cards.querySelector('.scripture-ref');
+  if (linkedGuide && !restored && !params.has('first') && draft.first) {
+    firstMeeting.checked = true;
+    updateMeeting();
+  }
   const setsInGuide = singleSet ? [cards] : [...cards.children];
   const collections = setsInGuide.map(collection => ({
     numbered: Boolean(collection.querySelector('.scripture-numbered')),
@@ -361,9 +368,10 @@
     copyText.value = '';
     status.textContent = '';
     try {
-      if (emptyRecap) sessionStorage.removeItem(storageKey);
+      const first = linkedGuide && firstMeeting.checked;
+      if (emptyRecap && !first) sessionStorage.removeItem(storageKey);
       else sessionStorage.setItem(storageKey, JSON.stringify({
-        reference: reference.textContent, entries: rows(), meeting: meeting.value
+        reference: reference.textContent, entries: rows(), meeting: meeting.value, first: first || undefined
       }));
       storageError.hidden = true;
     } catch {
@@ -393,6 +401,7 @@
   }
 
   add.addEventListener('click', () => addEntry(true));
+  if (linkedGuide) firstMeeting.addEventListener('change', updateActions);
   recap.addEventListener('input', updateActions);
   copy.addEventListener('click', async () => {
     const text = recapText();
