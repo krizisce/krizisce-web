@@ -77,8 +77,10 @@ body {overflow-wrap:anywhere}
 footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topics a,
 .dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,
 .dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
-.finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
+.finder-panel .finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
+/* A recovery link may wrap in a narrow search panel. */
+a.tlink {min-height:44px;line-height:1.45;text-wrap:pretty}
 @media (hover:hover) {
   summary:hover .pm,.practice-options summary:hover .practice-toggle {background:var(--tint)}
   details[open]>summary:hover .pm,.practice-options details[open]>summary:hover .practice-toggle {background:var(--blue)}
@@ -94,7 +96,8 @@ footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topic
 .overview-nav a:hover,.related-more:hover,.btn.ghost:hover {
   background:var(--tint);color:var(--text)
 }
-:is(.step-action,.challenge-coaching,.finder-starter,.pathway-link,.itgm a):hover {
+:is(.step-action,.challenge-coaching,.pathway-link,.itgm a):hover,
+.finder-panel .finder-starter:hover {
   background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:6px
 }
 /* Center on the first line box, even when the item wraps or text is resized. */
@@ -189,6 +192,11 @@ footer img {max-width:100%;object-fit:contain}
   background:var(--page);border:1px solid var(--mid);border-radius:999px
 }
 .theme-pill:hover::before {background:var(--tint)}
+/* Draw focus around the visible pill, keeping the native select's larger tap area. */
+@supports selector(:has(*)) {
+  .theme-choice:focus {outline:none}
+  .theme-pill:has(> :is(:focus-visible,:open))::before {outline:3px solid var(--mid);outline-offset:3px}
+}
 .theme-choice {
   -webkit-appearance:none;appearance:none;text-align:center;text-align-last:center;min-width:6.5em;
   position:relative;font:500 var(--action-size)/1 var(--sans);border-radius:999px;

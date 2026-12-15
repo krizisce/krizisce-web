@@ -24,9 +24,8 @@
     const lang = language();
     const base = lang === 'en' ? site.formUrlEn || site.formUrl : site.formUrl;
     const start = link.dataset.form === 'zacenjam';
-    const interest = lang === 'en' && site.formUrlEn
-      ? (start ? 'I’d like to start a group' : 'I’d like to explore more')
-      : (start ? 'Želim začeti skupino' : 'Želim odkriti več');
+    const labels = site.interests[lang === 'en' && site.formUrlEn ? 'en' : 'sl'];
+    const interest = start ? labels.zacenjam : labels.odkrivam;
 
     if (!base) {
       link.href = 'mailto:' + (site.email || 'info@krizisce.com') + '?subject=' + encodeURIComponent(interest + ' – ' + link.dataset.obcina);

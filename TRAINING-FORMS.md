@@ -1,5 +1,7 @@
 # Training interest forms
 
+The [audience journey handoff](content/TALLY-AUDIENCE-HANDOFF.md) supersedes the MyFriends thank-you text below for the next release. Both MyFriends end screens will use the same new message. The checklist and text below describe the previous release. ITGM stays unchanged.
+
 ## Release checklist
 
 - [x] Prepare two new MyFriends drafts and update the two ITGM notification forms as unpublished changes. Keep ITGM registration and general contact forms separate.
