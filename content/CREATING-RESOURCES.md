@@ -40,6 +40,12 @@ Replace the example dictionaries with approved content before saving. Keep the s
 
 Save the source as `public/<slug>.html`. Add a bilingual catalogue entry with family `training`, URLs `/<slug>` and `/en/<slug>`, and null movement and ring. Run `python3 scripts/build_training.py --list-copy <slug>`. Add the approved strings and any mail translations under the case-sensitive route name in `content/training-en.json`. Review language-specific destinations in `scripts/build_training.py`. Add the bilingual invitation, duration and action to the training section in `scripts/build_viri.py` when listing a new course. Follow [training forms](../TRAINING-FORMS.md) and [ITGM](../ITGM.md). Never infer dates, enable forms or change registration status as part of design work.
 
+## MyFriends practice cards
+
+Edit each practice in its parent tool’s `myfriends_overview.items` in `content/tools/prebivajmo-myfriends.json`, `sejmo-myfriends.json` or `ukoreninimo-se-myfriends.json`. Keep the same `id` in both languages and the matching handbook section. Use plain text in `h` (title) and `t` (short description). Keep numbers in `practice_numbers` and teaching in the handbook section.
+
+`scripts/resource_cards.py` indexes these records by ID in `PRACTICES`. Challenges references a practice as `parent-slug#id`. Rebuild all tools so the introductory cards, panel summaries, Challenges and Scripture Sets stay in sync. Practices are separate from the homepage catalogue.
+
 ## Build and review
 
 ```sh

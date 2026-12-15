@@ -10,7 +10,8 @@ from urllib.parse import quote
 from hashlib import sha256
 from xml.etree import ElementTree
 from dbs_lead import UI as DBS_UI, render as render_dbs_lead, render_modes as render_dbs_modes
-from resource_cards import DISCLOSURE_ICON, TOOLS_BY_SLUG, guide_link, library_section, tool_cards
+from resource_cards import (DISCLOSURE_ICON, MYFRIENDS_PAGES, PRACTICES, TOOLS_BY_SLUG,
+                            guide_link, library_section, practice_card, tool_cards)
 from myfriends_regions import movement_region
 from tool_qr import svg as qr_svg
 
@@ -223,46 +224,39 @@ def b_triplet(b, k):
     return section(b, head(b, k) + truths(b["items"], k) + closing)
 
 
-def myfriends_overviews(lang):
-    for slug in ("prebivajmo-myfriends", "sejmo-myfriends", "ukoreninimo-se-myfriends"):
-        source = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))
-        overview = next(block for block in source[lang]["blocks"] if block["type"] == "myfriends_overview")
-        yield source, overview
-
-
-def practice_card_title(item, numbers):
-    number = numbers.get(item["id"])
-    title = item["h"]
-    return f"{number}. {title.removeprefix(str(number) + '. ')}" if number else title
-
-
-def b_myfriends_overview(b, k, lang, numbers, current):
+def b_myfriends_overview(b, k, lang, current):
     svg = ElementTree.parse(ROOT / "public" / b["artwork"].lstrip("/")).getroot()
     # Each ring is clipped differently where the movements intersect. Use this
     # illustration's visible contours, excluding lettering after the first Z.
     paths = {path.get("id"): path.get("d").split("Z", 1)[0] + "Z" for path in svg if path.get("id")}
     cards, links = [], []
     for i, item in enumerate(b["items"], 1):
-        anchor, label = esc(item["id"]), esc(practice_card_title(item, numbers))
+        practice = PRACTICES[item["id"]]
+        card = practice_card(item["id"], lang)
+        anchor = esc(practice["anchor"])
+        label = esc(card["title_" + lang])
         cards.append(f'<li><a class="tool-card" href="#{anchor}">'
                      f'<span class="tool-title" data-key="{k}.{i}-h">{KZ}{label}</span>'
-                     f'<span class="tool-desc" data-key="{k}.{i}">{rich(item["t"])}</span></a></li>')
-    for source, overview in myfriends_overviews(lang):
-        if source["id"] == current:
-            for item in overview["items"]:
-                anchor = esc(item["id"])
-                links.append(f'<a href="#{anchor}" tabindex="0" aria-label="{esc(item["h"])}">'
+                     f'<span class="tool-desc" data-key="{k}.{i}">{esc(card["card_" + lang])}</span></a></li>')
+    for slug in MYFRIENDS_PAGES:
+        if slug == current:
+            for item in b["items"]:
+                practice = PRACTICES[item["id"]]
+                anchor = esc(practice["anchor"])
+                links.append(f'<a href="#{anchor}" tabindex="0" aria-label="{esc(practice["title_" + lang])}">'
                              f'<path d="{esc(paths[item["id"]])}"/></a>')
         else:
-            region = movement_region(current, source["id"])
-            links.append(f'<a href="{esc(url(source, lang))}" tabindex="0" '
-                         f'aria-label="{esc(source[lang]["title_plain"])}">{region}</a>')
+            region = movement_region(current, slug)
+            source = TOOLS_BY_SLUG[slug]
+            links.append(f'<a href="{esc(source["url_" + lang])}" tabindex="0" '
+                         f'aria-label="{esc(source["title_" + lang])}">{region}</a>')
     cards_html = f'<ul class="tool-cards" role="list">{"".join(cards)}</ul>'
     art = (f'<nav class="myfriends-art" aria-label="{esc(b["nav_label"])}">'
            f'<svg viewBox="{esc(svg.attrib["viewBox"])}">'
            f'<image href="{esc(b["artwork"])}" width="100%" height="100%" aria-hidden="true"/>'
            f'{"".join(links)}</svg></nav>')
-    classes = "myfriends-overview" if numbers else "myfriends-overview unnumbered"
+    numbered = any(PRACTICES[item["id"]]["number"] for item in b["items"])
+    classes = "myfriends-overview" if numbered else "myfriends-overview unnumbered"
     return section(b, f'{head(b, k)}{cards_html}{art}', classes)
 
 
@@ -416,10 +410,8 @@ def library_set(section, lang):
         result["practice_columns"] = acts["practice_columns"]
         links = {link["href"].rsplit("/", 1)[-1]: link for group in acts["groups"]
                  for row in group["items"] for link in row.get("practice", [])}
-        for source, overview in myfriends_overviews(lang):
-            for practice in overview["items"]:
-                anchor = practice["id"]
-                links[anchor] = dict(title="MyFriends · " + practice["h"], href=url(source, lang) + "#" + anchor)
+        for key, practice in PRACTICES.items():
+            links[key] = dict(title="MyFriends · " + practice["title_" + lang], href=practice["url_" + lang])
         for group in groups:
             for row in group["items"]:
                 if target := targets.get(row["t"]):
@@ -826,16 +818,14 @@ def challenge_resource(resource, lang, descriptions):
     if not anchor:
         return tool
 
-    # Section cards default to the localized copy from their destination.
+    if slug in MYFRIENDS_PAGES:
+        if PRACTICES[anchor]["parent"] != slug:
+            raise ValueError(f"Incorrect MyFriends parent: {resource}")
+        return practice_card(anchor, lang)
+
     destination = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text(encoding="utf-8"))
     blocks = destination[lang]["blocks"]
-    if any(b["type"] == "myfriends_overview" for b in blocks):
-        overview = next(b for b in blocks if b["type"] == "myfriends_overview")
-        practice = next(item for item in overview["items"] if item["id"] == anchor)
-        title = practice_card_title(practice, destination.get("practice_numbers", {}))
-        # Challenges cards can retain their own copy when a practice preview changes.
-        description = practice.get("card_description", practice["t"])
-    elif slug == "odkrivanje-svetega-pisma":
+    if slug == "odkrivanje-svetega-pisma":
         dbs = next(b for b in blocks if b["type"] == "dbs")
         title = dbs["notes_title"]
         if anchor == "dbs-everyone-shares":
@@ -1124,7 +1114,7 @@ def needs_major_divider(previous, block, *, after_intro=False):
     return block.get("major_start", teaching_list or peer_sections)
 
 
-def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None, formal=False):
+def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -1160,9 +1150,9 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None, fo
                            f'<div class="wrap"><div class="handbook-copy"><h2 id="{intro["id"]}" tabindex="-1">'
                            f'{esc(intro["title"])}</h2>{shared}</div></div></section>')
         tabindex = '' if expandable else ' tabindex="-1"'
-        title = esc(group["title"])
-        if practices and numbers and (number := numbers.get(group["id"])):
-            title = title.removeprefix(f"{number}. ")
+        practice = practices[group["id"]] if practices else None
+        title = esc(practice["title_" + lang] if practice else group["title"])
+        if practice and (number := practice["number"]):
             title = f'<span class="n">{number}</span> {title}'
         heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{title}</h2>'
         parts = [] if expandable else [heading]
@@ -1183,8 +1173,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None, fo
                 classes += " paper"
         resources = group.get("resources", [])
         cards = handbook_resources(resources, lang) if resources else ""
-        if practices:
-            preview = rich(practices[group["id"]])
+        if practice:
+            preview = esc(practice["card_" + lang])
             label = "Preizkusite v praksi" if lang == "sl" else "Put it into practice"
             parts.append(f'<div class="practice-application"><h3>{label}</h3>'
                          f'<p data-key="{key}-application">{rich(group["application"])}</p></div>')
@@ -1424,7 +1414,6 @@ def build(tool, lang):
         css += '\n.dbs-context{margin:0;padding:14px clamp(16px,3vw,30px);color:var(--ink-soft)}'
     entry = TOOLS_BY_SLUG[tool["id"]]
     family = entry["family"]
-    numbers = tool.get("practice_numbers", {})
     has_meeting_modes = family == "meeting"
     bookmark_button = ""
     if "bookmark_pdf" in tool:
@@ -1434,13 +1423,13 @@ def build(tool, lang):
         bookmark_button = (f'        <a class="btn dbs-bookmark" href="{bookmark_url}" download aria-label="{label}">'
                            f'{ICON_DL}<span>{label}</span><span class="compact-label">{short}</span></a>\n')
     topics = next((b for b in c["blocks"] if b["type"] == "topics"), None)
-    practices = {item["id"]: item["t"] for block in c["blocks"]
+    practices = {item["id"]: PRACTICES[item["id"]] for block in c["blocks"]
                  if block["type"] == "myfriends_overview" for item in block["items"]}
     renderers = {**BLOCKS, "groups": lambda b, k: b_groups(b, k, lang),
                  "callout": lambda b, k: b_callout(b, k, lang),
-                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
+                 "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
-                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers,
+                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()),
                     formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends",
                                           "ukoreninimo-se-myfriends", "prakse-mikrocerkve"}),
                  "dbs": lambda b, k: b_dbs(b, k, lang),

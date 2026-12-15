@@ -1,14 +1,14 @@
 import copy
-import json
+from html import escape
 import re
 import unittest
 from unittest.mock import patch
 
-from build_tool import build, challenge_resource, RELATED_TOOLS, ROOT
+from build_tool import build, RELATED_TOOLS, ROOT
 from build_training import Translation
-from check_resources import check_source, check_pages
+from check_resources import Page, check_source, check_pages, local_file
 from preview_resources import example
-from resource_cards import CATALOG, TOOLS_BY_SLUG
+from resource_cards import CATALOG, MYFRIENDS_PAGES, PRACTICES, TOOLS_BY_SLUG
 from starters.resource import resource
 
 
@@ -62,15 +62,43 @@ class Rollout(unittest.TestCase):
                 self.assertIn(canonical, local_file(path).read_text())
             self.assertIn(canonical, local_file("/viri/en/" if lang == "en" else "/viri/").read_text())
 
-    def test_challenge_practice_labels(self):
-        for slug in ("sejmo-myfriends", "ukoreninimo-se-myfriends"):
-            source = json.loads((ROOT / "content/tools" / f"{slug}.json").read_text())
-            for lang in ("sl", "en"):
-                overview = next(b for b in source[lang]["blocks"] if b["type"] == "myfriends_overview")
-                for item in overview["items"]:
-                    number = source["practice_numbers"][item["id"]]
-                    card = challenge_resource(f"{slug}#{item['id']}", lang, {})
-                    self.assertEqual(card[f"title_{lang}"], f"{number}. {item['h']}")
+    def test_myfriends_practice_cards(self):
+        groups = (("love", "pray", "care"), ("share", "experience", "connect", "release"),
+                  ("gather", "discover", "celebrate", "commit"))
+        self.assertEqual(list(PRACTICES), [key for group in groups for key in group])
+        self.assertEqual([p["number"] for p in PRACTICES.values()], [None] * 3 + list(range(1, 9)))
+        for lang in ("sl", "en"):
+            expected = {}
+            scripture = local_file(TOOLS_BY_SLUG["svetopisemski-sklopi"]["url_" + lang]).read_text()
+            for slug, keys in zip(MYFRIENDS_PAGES, groups):
+                route = TOOLS_BY_SLUG[slug]["url_" + lang]
+                path = local_file(route)
+                source = path.read_text()
+                previews = [c for c in Page(path).cards if c["href"].startswith("#")]
+                self.assertEqual([c["href"] for c in previews], ["#" + key for key in keys])
+                for key, card in zip(keys, previews):
+                    record = PRACTICES[key]
+                    href = route + "#" + key
+                    self.assertEqual(record["parent"], slug)
+                    self.assertEqual(record["url_" + lang], href)
+                    title, desc = record["title_" + lang], record["card_" + lang]
+                    num = record["number"]
+                    expected[href] = (f"{num}. {title}" if num else title, desc)
+                    self.assertEqual((card["title"], card["desc"]), expected[href])
+                    summary = source.split(f'<summary><h2 id="{key}"')[1].split('</summary>')[0]
+                    prefix = f'<span class="n">{num}</span> ' if num else ""
+                    self.assertIn(f'>{prefix}{escape(title)}</h2>', summary)
+                    self.assertIn(f'<span class="practice-preview">{escape(desc)}</span>', summary)
+                    self.assertIn(f'href="{href}">MyFriends · {escape(title)}</a>', scripture)
+
+            challenges = Page(local_file(TOOLS_BY_SLUG["izzivi"]["url_" + lang]))
+            cards = [c for c in challenges.cards if c["href"] in expected]
+            self.assertEqual(len(cards), 22)
+            for card in cards:
+                self.assertEqual((card["title"], card["desc"]), expected[card["href"]])
+            home = local_file("/viri/en/" if lang == "en" else "/viri/").read_text()
+            self.assertEqual(home.split('id="tool-library"')[1].count('class="tool-card"'), 36)
+            self.assertFalse(any(f'href="{href}"' in home for href in expected))
 
     def test_practice_bulk_targets(self):
         from check_resources import local_file

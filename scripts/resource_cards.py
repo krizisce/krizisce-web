@@ -14,6 +14,39 @@ TOOLS_BY_SLUG = {tool["slug_sl"]: tool for tool in TOOLS}
 START = ["kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"]
 
 
+MYFRIENDS_PAGES = ("prebivajmo-myfriends", "sejmo-myfriends", "ukoreninimo-se-myfriends")
+
+
+def practice_catalogue():
+    """Index the parent pages' bilingual previews without adding tools to the library."""
+    records = {}
+    for slug in MYFRIENDS_PAGES:
+        source = json.loads((CATALOGUE.parent / "tools" / f"{slug}.json").read_text(encoding="utf-8"))
+        numbers = source.get("practice_numbers", {})
+        for lang in ("sl", "en"):
+            overview = next(b for b in source[lang]["blocks"] if b["type"] == "myfriends_overview")
+            for item in overview["items"]:
+                key = item["id"]
+                record = records.setdefault(key, dict(parent=slug, anchor=key, number=numbers.get(key)))
+                if record["parent"] != slug or f"title_{lang}" in record:
+                    raise ValueError(f"Duplicate MyFriends practice: {slug}#{key} ({lang})")
+                record[f"title_{lang}"] = item["h"]
+                record[f"card_{lang}"] = item["t"]
+                record[f"url_{lang}"] = TOOLS_BY_SLUG[slug][f"url_{lang}"] + "#" + key
+    return records
+
+
+PRACTICES = practice_catalogue()
+
+
+def practice_card(key, lang):
+    practice = PRACTICES[key]
+    number = practice["number"]
+    title = practice[f"title_{lang}"]
+    return {f"title_{lang}": f"{number}. {title}" if number else title,
+            f"card_{lang}": practice[f"card_{lang}"], f"url_{lang}": practice[f"url_{lang}"]}
+
+
 def library_section(slug):
     tool = TOOLS_BY_SLUG[slug]
     if slug in START:

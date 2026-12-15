@@ -20,6 +20,7 @@
   const resourceCopy = {
     sl: {
       ...copy.sl,
+      missing: [copy.sl.missing[0], 'Preverite zapis ali izberite občino na zemljevidu.'],
       e: [copy.sl.e[0], 'V tej občini se ljudje že srečujejo in skupaj odkrivajo Jezusovo pot. Z veseljem vas povežemo z njimi.', copy.sl.e[2]],
       f: [copy.sl.f[0], 'Tukaj se oblikuje nova skupina. Pridružite se ji lahko že od začetka.', 'Želim se pridružiti'],
       v: [copy.sl.v[0], 'V tej občini še ne poznamo nobene skupine. Lahko jo začnete z nekaj prijatelji. Pri tem vam z veseljem pomagamo.', 'Začnite skupino'],

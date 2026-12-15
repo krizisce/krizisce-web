@@ -20,26 +20,22 @@
      {
       "id": "share",
       "h": "Delimo",
-      "t": "V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju.",
-      "card_description": "V vsakdanjem jeziku povejte kratko, nedavno zgodbo o tem, kako Jezus deluje v vašem življenju."
+      "t": "V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju."
      },
      {
       "id": "experience",
       "h": "Doživimo",
-      "t": "S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel.",
-      "card_description": "Na kratko molite s prijatelji za njihove potrebe in zaupajte, da se jim bo Jezus dal spoznati."
+      "t": "S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel."
      },
      {
       "id": "connect",
       "h": "Povežimo",
-      "t": "Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami.",
-      "card_description": "Pomagajte prijateljem prepoznati, kako Jezus deluje, in se mu odzvati s svojimi besedami."
+      "t": "Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami."
      },
      {
       "id": "release",
       "h": "Pošljimo",
-      "t": "Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo.",
-      "card_description": "Spodbudite prijatelje, naj delijo, kako Jezus deluje, in molijo z ljudmi iz svojega oikosa, ki jih že poznajo."
+      "t": "Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo."
      }
     ],
     "section_id": "sow",
@@ -62,7 +58,6 @@
     "sections": [
      {
       "id": "share",
-      "title": "1. Delimo",
       "content": [
        "Ko delite, kako Jezus deluje v vašem vsakdanjem življenju, lahko ljudem pomagate začeti razumevati, kdo je. Ta korak predvsem ni namenjen deljenju pričevanja o spreobrnjenju iz preteklosti ali razlagi teoloških resnic. Pri njem delimo, kako naš odnos z Jezusom oblikuje naše vsakdanje življenje prav zdaj. Delite nekaj, kar ljudje lahko razumejo in povežejo s svojim življenjem – čim preprosteje, tem bolje. Mnoge najboljše zgodbe so majhni vsakdanji trenutki: preproste zgodbe o tem, kako nas Jezus vodi, poskrbi za nas, nas opominja, tolaži, odgovarja na molitev ali nas spreminja.",
        "Mnogi še nikoli niso srečali nekoga, čigar odnos z Bogom je oseben in dejaven v vsakdanjem življenju. Ko delimo svoje zgodbe, prijateljem pomagamo videti, kako izgleda življenje z Jezusom v praksi. Cilj ni, da jih z argumenti prepričamo v vero, ampak da vidijo, da je Jezus prisoten in deluje v običajnem življenju. Ko te zgodbe vztrajno sejemo, se lahko njihova srca začnejo odpirati zanj.",
@@ -113,7 +108,6 @@
      },
      {
       "id": "experience",
-      "title": "2. Doživimo",
       "content": [
        "Osebna izkušnja z Jezusom lahko ljudem pomaga začeti prepoznavati, da je resničen. Izkušnje ne nadomestijo potrebe po razumevanju, kdo je Jezus, in po odzivu na njegov klic: »Spreobrnite se in verujte«, ko pride čas za to. Lahko pa pomagajo prijateljem postati bolj odprti, radovedni in pripravljeni, da ga sami spoznajo. Ko iskreno delite, kako živite z Jezusom, prijatelji slišijo, kako se je srečal z vami v resničnih okoliščinah. Tako se lahko gradi zaupanje in z vami morda začnejo deliti svoje stiske in potrebe.",
        "Ko to storijo, lahko ponudimo pomoč, ki prihaja od Jezusa, in jih povabimo, da doživijo njegovo kraljestvo na oprijemljiv način. Ko Jezusa srečajo sami, zanje ni več le nekdo, o komer so slišali, ampak nekdo, ki so ga osebno doživeli. To lahko na nov način odpre njihova srca, saj se ne zanašajo več le na vašo besedo – imajo svojo izkušnjo.",
@@ -144,7 +138,6 @@
      },
      {
       "id": "connect",
-      "title": "3. Povežimo",
       "content": [
        "Ko prijatelji na kakršen koli način doživijo Jezusa, damo slavo njemu, ne sebi. Ko po skupni molitvi nekaj zaznajo ali vidijo Božji odgovor na to, za kar smo prosili, jim pomagamo prepoznati, da Jezus prav zdaj deluje v njihovem življenju.",
        "Pomagamo jim lahko, da se osebno odzovejo Jezusu, se mu zahvalijo in mu dajo slavo za to, kar se je zgodilo. To je lahko eden prvih trenutkov, ko se odzovejo na njegov izziv: »Hodite za menoj« in naredijo korak k njemu. Ko hodimo ob svojih prijateljih, jim pomagamo, da se sami učijo zanašati na Jezusa. Z njim se lahko kadar koli pogovarjajo neposredno, tudi ko nas ni zraven.",
@@ -157,7 +150,6 @@
      },
      {
       "id": "release",
-      "title": "4. Pošljimo",
       "content": [
        "Za mnoge je deljenje svoje izkušnje z Jezusom eden prvih korakov na poti za njim. Ljudem ni treba vedeti vsega, preden lahko delijo to, kar so z Jezusom doživeli. Že od začetka jih spodbujamo, da Jezusa ne le osebno doživijo, ampak pomagajo tudi drugim, da ga doživijo. Namesto da jih vključimo v svoje skupine, jih pošljemo, da delijo z ljudmi, ki so že v njihovem oikosu.",
        "Bog pogosto ne deluje le po posameznikih, ampak po domovih, prijateljstvih, skupnih interesih in celotnih mrežah odnosov. Pomislite na prijatelje in skupnosti, katerih del so že. Če prijatelj redno hodi v fitnes in tam preživlja čas z ljudmi, si predstavljajte, da Božja ljubezen ne doseže le njega, ampak tudi druge v fitnesu. Ko prijatelje pošljemo doseči njihove prijatelje, se dobra novica širi skozi resnične odnose in doseže ljudi, ki jih sami nikoli ne bi mogli doseči.",
@@ -207,14 +199,12 @@
      {
       "id": "connect",
       "h": "Connect",
-      "t": "Guide friends to recognize Jesus at work and respond to Him in their own words.",
-      "card_description": "Help friends recognize Jesus at work and respond to Him in their own words."
+      "t": "Guide friends to recognize Jesus at work and respond to Him in their own words."
      },
      {
       "id": "release",
       "h": "Release",
-      "t": "Encourage friends to share how Jesus is at work and pray with their own oikos, the people they already know.",
-      "card_description": "Encourage friends to share how Jesus is at work and pray with people in their own oikos, the people they already know."
+      "t": "Encourage friends to share how Jesus is at work and pray with their own oikos, the people they already know."
      }
     ],
     "section_id": "sow",
@@ -237,7 +227,6 @@
     "sections": [
      {
       "id": "share",
-      "title": "1. Share",
       "content": [
        "Sharing how Jesus is at work in your everyday life can help people begin to understand who He is. This step is not mainly about sharing your conversion testimony from the past or explaining theological truths. It is about sharing how your relationship with Jesus is shaping your everyday life right now. Share something people can understand and relate to—the simpler, the better. Many of the best stories to share are small, everyday moments—simple stories of how Jesus guides us, provides for us, corrects us, comforts us, answers prayer, or changes us.",
        "Many people have never met someone whose relationship with God is personal and active in everyday life. When we share our stories, they can help our friends see what life with Jesus looks like in practice. The goal is not to argue people into believing, but to help them see that Jesus is present and at work in ordinary life. As we keep sowing these stories over time, their hearts may begin to open toward Him.",
@@ -288,7 +277,6 @@
      },
      {
       "id": "experience",
-      "title": "2. Experience",
       "content": [
        "Having a personal experience with Jesus can help people begin to see that He is real. Experiences do not replace the need to understand who Jesus is and, in time, respond to His call to \"repent and believe.\" But they can help our friends become more open, more curious, and more willing to consider Him for themselves. As you share honestly about your own life with Jesus, your friends hear how He has met you in real situations. This can build trust, and they may begin to share their own struggles and needs.",
        "When they do, it is natural to offer help that comes from Jesus and invite them to experience His Kingdom in a tangible way. When people encounter Jesus for themselves, He begins to move from someone they have only heard about to someone they have experienced personally. This can open their hearts in a new way, because they are no longer only taking your word for it—they have an experience of their own.",
@@ -319,7 +307,6 @@
      },
      {
       "id": "connect",
-      "title": "3. Connect",
       "content": [
        "When our friends experience Jesus in some way, we give the glory to Him, not to ourselves. When they sense something after we pray with them, or see God answer what we asked, we help them recognize that Jesus is at work in their lives right now.",
        "We can help them respond to Jesus personally by thanking Him and giving Him glory for what happened. This may be one of the first moments when they respond to His challenge to \"follow me\" and move toward Him. As we walk alongside our friends, we help them learn to depend on Jesus for themselves. They can talk directly to Him anytime, even when we’re not there.",
@@ -332,7 +319,6 @@
      },
      {
       "id": "release",
-      "title": "4. Release",
       "content": [
        "For many people, one of the first steps toward following Jesus is sharing their experience of Him with others. People do not need to know everything before they can share what they have experienced with Jesus. From the beginning, we encourage them not only to experience Jesus personally, but to help others experience Him too. Rather than drawing them into our groups, we release them to share with the people already in their own oikos.",
        "God often works not only through one person at a time, but through households, friendships, affinities, and whole relational networks. Think about your friends and the communities they are already part of. If a friend regularly goes to the gym and spends time with people there, imagine God's love reaching not only that friend, but others at the gym as well. When we release our friends to reach their friends, the good news travels through real relationships and reaches people we could never reach ourselves.",
