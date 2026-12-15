@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from collections import defaultdict
 
 from build_tool import RELATED_TOOLS, ROOT, build, challenge_resource, versioned_asset
 from check_resources import local_file
@@ -57,6 +58,73 @@ class PostRelease(unittest.TestCase):
             refs = scripture.split('-scripture">')[1].split('</p>')[0]
             self.assertEqual(len(refs.split("; ")), 8)
             self.assertEqual(questions.count("<li "), 5)
+
+    def test_who_we_are_map_uses_tracking_directory(self):
+        public = ROOT / "public"
+        regions = json.loads((ROOT / "content/tracking-regions.json").read_text())
+        source = (public / "viri/regional-geometry.js").read_text()
+        geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().rstrip(";"))
+        municipalities = [p for region in regions if not region.get("districts") for p in region["places"]]
+        districts = next(r["places"] for r in regions if r.get("districts"))
+        self.assertCountEqual([p["n"] for p in geometry["o"]], municipalities + ["Ljubljana"])
+        self.assertCountEqual([p["n"] for p in geometry["districts"]], districts)
+        for place in geometry["o"] + geometry["districts"]:
+            self.assertRegex(place["d"], r"^M.+Z$")
+        for lang in ("sl", "en"):
+            html = page("kdo-smo", lang)
+            for asset in ("regional-geometry.js", "regional-map.js", "regional-map.css"):
+                self.assertIn(versioned_asset("/viri/" + asset), html)
+            self.assertNotIn("/assets/slovenia.js", html)
+        home = (public / "index.html").read_text()
+        self.assertIn("assets/slovenia.js", home)
+        self.assertNotIn("regional-geometry.js", home)
+
+    def test_map_edges_form_one_outline_and_match_region_lines(self):
+        source = (ROOT / "public/viri/regional-geometry.js").read_text()
+        geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().rstrip(";"))
+        directory = json.loads((ROOT / "content/tracking-regions.json").read_text())
+        regions = {p: r["name"] for r in directory if not r.get("districts") for p in r["places"]}
+        regions["Ljubljana"] = "MOL"
+
+        # The artwork uses straight segments with absolute coordinates.
+        def segments(path):
+            for part in path.split("M")[1:]:
+                points = part.rstrip("Z").split()
+                if part.endswith("Z"):
+                    points.append(points[0])
+                for a, b in zip(points, points[1:]):
+                    yield tuple(sorted((a, b)))
+
+        for layer in ("o", "districts"):
+            owners = defaultdict(list)
+            for place in geometry[layer]:
+                for edge in segments(place["d"]):
+                    owners[edge].append(place["n"])
+            perimeter = defaultdict(set)
+            borders = set()
+            for (a, b), names in owners.items():
+                if len(names) == 1:
+                    perimeter[a].add(b)
+                    perimeter[b].add(a)
+                else:
+                    self.assertEqual(len(names), 2)
+                    self.assertNotEqual(*names)
+                    if layer == "o" and regions[names[0]] != regions[names[1]]:
+                        borders.add((a, b))
+            # Unpaired edges must trace a single continuous exterior, with no interior gaps.
+            exterior = [edge for edge, names in owners.items() if len(names) == 1]
+            if layer == "o":
+                self.assertCountEqual(exterior, segments(geometry["perimeter"]))
+            else:
+                capital = next(place for place in geometry["o"] if place["n"] == "Ljubljana")
+                self.assertCountEqual(exterior, segments(capital["d"]))
+            self.assertTrue(all(len(neighbors) == 2 for neighbors in perimeter.values()))
+            pending = [next(iter(perimeter))]
+            while pending:
+                pending.extend(perimeter.pop(pending.pop(), ()))
+            self.assertFalse(perimeter)
+            if layer == "o":
+                self.assertCountEqual(borders, [edge for path in geometry["boundaries"] for edge in segments(path)])
 
     def test_tracking_directory(self):
         regions = json.loads((ROOT / "content/tracking-regions.json").read_text())
