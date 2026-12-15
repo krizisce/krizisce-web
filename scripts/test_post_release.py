@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from collections import defaultdict
 
 from build_tool import RELATED_TOOLS, ROOT, build, challenge_resource, versioned_asset
 from check_resources import local_file
@@ -77,6 +78,47 @@ class PostRelease(unittest.TestCase):
         home = (public / "index.html").read_text()
         self.assertIn("assets/slovenia.js", home)
         self.assertNotIn("regional-geometry.js", home)
+
+    def test_map_edges_form_one_outline_and_match_region_lines(self):
+        source = (ROOT / "public/viri/regional-geometry.js").read_text()
+        geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().rstrip(";"))
+        directory = json.loads((ROOT / "content/tracking-regions.json").read_text())
+        regions = {p: r["name"] for r in directory if not r.get("districts") for p in r["places"]}
+        regions["Ljubljana"] = "MOL"
+
+        # The artwork uses straight segments with absolute coordinates.
+        def segments(path):
+            for part in path.split("M")[1:]:
+                points = part.rstrip("Z").split()
+                if part.endswith("Z"):
+                    points.append(points[0])
+                for a, b in zip(points, points[1:]):
+                    yield tuple(sorted((a, b)))
+
+        for layer in ("o", "districts"):
+            owners = defaultdict(list)
+            for place in geometry[layer]:
+                for edge in segments(place["d"]):
+                    owners[edge].append(place["n"])
+            perimeter = defaultdict(set)
+            borders = set()
+            for (a, b), names in owners.items():
+                if len(names) == 1:
+                    perimeter[a].add(b)
+                    perimeter[b].add(a)
+                else:
+                    self.assertEqual(len(names), 2)
+                    self.assertNotEqual(*names)
+                    if layer == "o" and regions[names[0]] != regions[names[1]]:
+                        borders.add((a, b))
+            # Unpaired edges must trace a single continuous exterior, with no interior gaps.
+            self.assertTrue(all(len(neighbors) == 2 for neighbors in perimeter.values()))
+            pending = [next(iter(perimeter))]
+            while pending:
+                pending.extend(perimeter.pop(pending.pop(), ()))
+            self.assertFalse(perimeter)
+            if layer == "o":
+                self.assertCountEqual(borders, [edge for path in geometry["boundaries"] for edge in segments(path)])
 
     def test_tracking_directory(self):
         regions = json.loads((ROOT / "content/tracking-regions.json").read_text())

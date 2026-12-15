@@ -7,7 +7,14 @@
   const input = root.querySelector('#obcina');
   const dialog = root.querySelector('.city-map');
   const inset = dialog.querySelector('.gmap');
-  const regions = JSON.parse(root.querySelector('.mapstage').dataset.regions);
+  const local = dialog.querySelector('.mcard');
+  const stage = root.querySelector('.mapstage');
+  const viewport = stage.querySelector('.map-window');
+  const zoomBar = stage.querySelector('.map-zoom');
+  const zoomOut = zoomBar.querySelector('button');
+  const mobile = matchMedia('(max-width: 760px)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const regions = JSON.parse(stage.dataset.regions);
   const city = regions.find(region => region.districts);
   const {o: places, boundaries, districts} = window.KZMAP;
   const {existing, forming} = window.KZ_GROUPS;
@@ -33,10 +40,10 @@
   lines.setAttribute('d', boundaries.join(''));
   svg.insertBefore(lines, svg.lastElementChild);
   const ljubljana = outlines[places.findIndex(p => p.n === 'Ljubljana')];
-  const capital = ljubljana.cloneNode(false);
-  capital.setAttribute('class', 'capital');
-  capital.removeAttribute('data-i');
-  lines.after(capital);
+  const markers = [...map.querySelectorAll('.pt')];
+  const country = svg.getAttribute('viewBox').split(' ').map(Number);
+  let zoomed = null;
+  let animation;
 
   function summary(container, region) {
     const row = container.querySelector('.region-count');
@@ -53,6 +60,99 @@
   function showRegion(region) {
     outlines.forEach((path, i) => path.classList.toggle('in-region', !!region && byPlace.get(places[i].n) === region));
   }
+
+  // Use the actual outlines so the view fits detached pieces and irregular regions.
+  function regionBox(region) {
+    const boxes = outlines.filter((_, i) => byPlace.get(places[i].n) === region).map(path => path.getBBox());
+    const left = Math.min(...boxes.map(b => b.x));
+    const top = Math.min(...boxes.map(b => b.y));
+    const w = Math.max(...boxes.map(b => b.x + b.width)) - left;
+    const h = Math.max(...boxes.map(b => b.y + b.height)) - top;
+    const width = region === city ? w * 1.03 : Math.max(w, h / 1.1) * 1.1;
+    const height = region === city ? width * 704 / 1024 : Math.max(width * .76, h * 1.1);
+    return [left + (w - width) / 2, top + (h - height) / 2, width, height];
+  }
+
+  function moveMap(target, done) {
+    cancelAnimationFrame(animation);
+    const start = svg.getAttribute('viewBox').split(' ').map(Number);
+    const begin = performance.now();
+    const duration = reducedMotion.matches || !mobile.matches ? 0 : 420;
+    function frame(now) {
+      const t = duration ? Math.min(1, Math.max(0, now - begin) / duration) : 1;
+      const fraction = t * t * (3 - 2 * t);
+      const box = start.map((v, i) => v + (target[i] - v) * fraction);
+      svg.setAttribute('viewBox', box.join(' '));
+      // Keep marks and borders readable as the land grows under them.
+      map.style.setProperty('--map-weight', Math.min(1, box[2] / 430));
+      map.style.setProperty('--pin-scale', Math.min(1, box[2] / 315));
+      if (t < 1) animation = requestAnimationFrame(frame);
+      else if (done) done();
+    }
+    frame(begin);
+  }
+
+  function zoom(region, done) {
+    if (region === zoomed) {
+      if (done) done();
+      return;
+    }
+    zoomed = region;
+    stage.classList.toggle('zoomed', !!region);
+    stage.classList.remove('show-districts');
+    if (inset.parentNode === viewport) dialog.append(inset, local);
+    zoomOut.hidden = !region;
+    zoomBar.querySelector('strong').textContent = region === city ? 'Ljubljana' : region?.name || '';
+    map.querySelector('.tip').classList.remove('on');
+    for (const nodes of [outlines, markers]) {
+      for (const node of nodes) {
+        const owner = byPlace.get(places[node.dataset.i].n);
+        node.classList.toggle('neighbor', !!region && region !== owner);
+      }
+    }
+    moveMap(region ? regionBox(region) : country, () => {
+      // Swap in the detailed artwork at the same scale, in the same window.
+      if (region === city) {
+        viewport.append(inset);
+        stage.append(local);
+        stage.classList.add('show-districts');
+      }
+      if (done) done();
+    });
+  }
+
+  function clearSelection() {
+    card.hidden = true;
+    input.value = '';
+    showRegion(null);
+    map.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
+  }
+
+  function resetZoom() {
+    clearSelection();
+    zoom(null);
+  }
+
+  zoomOut.onclick = resetZoom;
+  mobile.addEventListener('change', () => {
+    if (dialog.open) dialog.close();
+    resetZoom();
+  });
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && zoomed) resetZoom();
+  });
+
+  // Intercept the first tap before the shared map opens a municipality card.
+  viewport.addEventListener('click', event => {
+    if (!mobile.matches) return;
+    const path = event.target.closest('#gmap .ob');
+    if (!path) return;
+    const region = byPlace.get(places[path.dataset.i].n);
+    if (region === city || region === zoomed) return;
+    event.stopPropagation();
+    clearSelection();
+    zoom(region, () => viewport.scrollIntoView({block: 'nearest'}));
+  }, true);
 
   // Match the national marker shapes, keeping the 17 districts out of the national legend.
   const shapes = districts.map(({n, d}, i) =>
@@ -75,7 +175,6 @@
       node.classList.toggle('sel', i === index);
       node.setAttribute('aria-pressed', String(i === index));
     });
-    const local = dialog.querySelector('.mcard');
     inset.querySelector('.tip').classList.remove('on');
     const groups = name ? districtGroups.get(name) || 0 : city.meeting;
     const place = name ? 'Ljubljana – ' + name : 'Ljubljana';
@@ -109,7 +208,7 @@
   function selected(neighborhood = '') {
     const name = card.querySelector('#mBtn').dataset.obcina;
     const region = byPlace.get(name);
-    showRegion(region);
+    if (!mobile.matches) showRegion(region);
     card.querySelector('.region-count').replaceChildren();
     map.querySelector('.tip').classList.remove('on');
     if (region) {
@@ -125,11 +224,19 @@
     }
     if (region === city) {
       district(neighborhood);
+      if (mobile.matches) {
+        card.hidden = true;
+        input.value = neighborhood || name;
+        zoom(city, () => stage.scrollIntoView({block: 'nearest'}));
+        return;
+      }
       const box = ljubljana.getBoundingClientRect();
       dialog.style.setProperty('--from-x', box.left + box.width / 2 - innerWidth / 2 + 'px');
       dialog.style.setProperty('--from-y', box.top + box.height / 2 - innerHeight / 2 + 'px');
       dialog.showModal();
       dialog.scrollTop = 0;
+    } else if (mobile.matches) {
+      zoom(region || null, () => card.scrollIntoView({block: 'nearest'}));
     } else {
       card.scrollIntoView({block: 'nearest'});
     }
@@ -145,13 +252,13 @@
     requested = city.places.find(n => normalize(n) === query) || '';
     if (requested) input.value = 'Ljubljana';
   }, true);
-  input.form.addEventListener('submit', () => selected(requested));
+  input.form.addEventListener('submit', () => {
+    if (mobile.matches) input.blur();
+    selected(requested);
+  });
   card.querySelector('.map-close').onclick = () => {
-    card.hidden = true;
-    input.value = '';
-    showRegion(null);
-    map.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
-    input.focus({preventScroll:true});
+    clearSelection();
+    if (!mobile.matches) input.focus({preventScroll:true});
   };
   inset.onkeydown = event => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -161,7 +268,13 @@
   };
   inset.onclick = event => {
     const path = event.target.closest('.ob');
-    if (path) district(districts[path.dataset.i].n);
+    if (!path) return;
+    const name = districts[path.dataset.i].n;
+    district(name);
+    if (mobile.matches) {
+      input.value = name;
+      local.scrollIntoView({block: 'nearest'});
+    }
   };
   dialog.querySelector('.map-close').onclick = () => dialog.close();
   dialog.onclick = event => {

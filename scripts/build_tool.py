@@ -617,10 +617,12 @@ def b_group_map(b, k, lang):
         field, placeholder, search = "Municipality or Ljubljana district", "e.g. Kamnik or Šiška", "Search"
         legend = ("municipalities with groups", "where groups are forming", "where a group could start")
         districts, close = "Ljubljana districts", "Close details"
+        zoom_hint, zoom_out = "Tap a region to zoom in", "Show all of Slovenia"
     else:
         field, placeholder, search = "Občina ali četrtna skupnost v Ljubljani", "npr. Kamnik ali Šiška", "Poiščite"
         legend = ("občine s skupinami", "občin, kjer se skupine oblikujejo", "občine, kjer se lahko začne skupina")
         districts, close = "Četrtne skupnosti v Ljubljani", "Zaprite podrobnosti"
+        zoom_hint, zoom_out = "Za povečavo se dotaknite regije", "Prikažite vso Slovenijo"
     return f'''<section class="mapsec" id="obcine" aria-labelledby="{k}-title" data-resource-municipality-map>
     <div class="wrap">
       <div class="maphead">
@@ -632,7 +634,11 @@ def b_group_map(b, k, lang):
         </form>
       </div>
       <div class="mapstage" data-regions="{directory}">
-        <div class="gmap" id="gmap"></div>
+        <div class="map-zoom">
+          <span>{zoom_hint}</span><strong aria-live="polite"></strong>
+          <button type="button" class="map-close" aria-label="{zoom_out}" hidden>{DISCLOSURE_ICON}</button>
+        </div>
+        <div class="map-window"><div class="gmap" id="gmap"></div></div>
         <div class="mcard" id="mcard" hidden role="status">
           <button type="button" class="map-close" aria-label="{close}">{DISCLOSURE_ICON}</button>
           <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
