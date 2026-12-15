@@ -2,25 +2,32 @@
 .mapsec[data-resource-municipality-map] .gmap{position:relative;--navy:var(--night);--ivory:var(--cream)}
 .mapsec .mapstage{max-width:980px;margin-inline:auto}
 .mapsec .gmap .ob{stroke-width:1.05}
-.mapsec .gmap .capital{fill:none;stroke:#8fb3d1;stroke-width:1.8;pointer-events:none;stroke-linejoin:round}
-.mapsec .region-lines{fill:none;stroke:#719abb;opacity:.64;stroke-width:1.8;stroke-linejoin:round;pointer-events:none}
+.mapsec .gmap :is(.capital,.region-lines){
+  fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;pointer-events:none
+}
+.mapsec .gmap .pt .ring{display:none;animation:none}
+.mapsec .gmap .pt.sel .rise{transform:none;animation:none}
 .mapsec .ob.in-region:not(.sel):not(:hover){fill:#204264}
 .mapsec .gmap .ob:hover{fill:#315f8a}
 [data-theme=dark] .mapsec #gmap .ob:not(.sel,.in-region,:hover){fill:#294d70}
-[data-theme=dark] .mapsec #gmap .region-lines{stroke:#8fb3d1;opacity:.85}
 [data-theme=dark] .mapsec #gmap .ob.in-region:not(.sel,:hover){fill:#386086}
 .mapsec .gmap .ob.sel{fill:#4274a1}
 .mapsec .gmap .pt.e path{fill:var(--cream)}
 [data-theme=dark] .mapsec .mcard .st .kz-s{color:inherit!important}
 .mapsec .gmap .tip{white-space:normal;width:max-content;max-width:100%;text-align:center;line-height:1.25}
-.mapsec .legend{margin-top:14px}
-.mapsec .city-open,.mapsec .city-back,.mapsec .map-close{
-  color:inherit;background:transparent;border:0;cursor:pointer;font:600 var(--compact)/1.4 var(--sans);min-height:44px
+.mapsec .map-close{
+  position:absolute;z-index:1;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;
+  border:0;background:transparent;padding:0;cursor:pointer;color:inherit;border-radius:50%
 }
-.mapsec .city-open,.mapsec .city-back{display:flex;align-items:center;gap:8px;padding:8px 0}
-.mapsec .city-open{margin:12px auto 0}
-.mapsec .city-open span,.mapsec .city-back span{color:var(--ochre);font-size:20px}
-.mapsec :is(.city-open,.city-back):hover{text-decoration:underline;text-underline-offset:4px}
+.mapsec .map-close .pm{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  color:var(--ivory);background:var(--navy);transform:rotate(45deg)
+}
+.mapsec .map-close .pm svg{width:13px;height:13px}
+.mapsec .map-close:hover .pm{background:var(--blue)}
+.mapsec .city-map .map-close .pm{background:var(--cream);color:var(--night)}
+.mapsec .city-map .map-close:hover .pm{background:#bdd3e4}
+.mapsec .map-close:focus-visible{outline:2px solid currentColor}
 .mapsec .mcard{
   position:relative;margin:16px auto 0;width:100%;max-width:920px;padding:var(--pad);
   gap:6px 24px;align-items:center;grid-template-columns:1fr auto auto;scroll-margin-block:16px
@@ -31,8 +38,7 @@
 .mapsec .region-count{grid-column:2;grid-row:1/4;display:grid;gap:4px;border-left:1px solid var(--rule);padding-left:22px}
 .mapsec .region-count:empty{display:none}
 .mapsec .region-count span{color:var(--ink-soft);font-size:var(--compact)}
-.mapsec .map-close{position:absolute;top:0;right:0;width:44px;font:400 26px/1 var(--sans)}
-.mapsec #mcard{padding-right:44px}
+.mapsec #mcard{padding-right:54px}
 .mapsec .city-map{
   padding:var(--pad);width:min(960px,96vw);max-width:96vw;max-height:94dvh;
   background:var(--night);color:var(--cream);border:1px solid #335c7d;
@@ -40,13 +46,10 @@
 }
 .mapsec .city-map::backdrop{background:rgba(5,16,32,.76)}
 html:has(.city-map[open]){overflow:hidden}
-.mapsec .city-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.mapsec .city-head h3{font-size:var(--small);line-height:1.2}
-.mapsec .city-head select{min-height:44px;max-width:100%;font:500 16px var(--sans);color:var(--night);background:var(--cream);padding:8px 14px;border:0;border-radius:22px}
 .mapsec #district-map svg{margin:12px auto;max-height:49dvh}
-.mapsec #district-map .ob{stroke-width:2.6;stroke:#719abb}
+.mapsec #district-map .ob{stroke-width:2.6;outline:none}
+.mapsec #district-map .ob:focus-visible{stroke:var(--cream);stroke-width:6}
 .mapsec .city-map .mcard{margin-top:0}
-.mapsec :is(.city-back,.city-open,select):focus-visible{outline:2px solid var(--ochre);outline-offset:3px}
 @media(min-width:881px){
   .mapsec #mcard .st:empty~p{grid-column:1/-1}
 }
@@ -54,19 +57,13 @@ html:has(.city-map[open]){overflow:hidden}
   .mapsec .mcard{grid-template-columns:1fr;gap:8px}
   .mapsec .mcard .btn,.mapsec .region-count{grid-column:1;grid-row:auto}
   .mapsec .region-count{border-left:0;border-top:1px solid var(--rule);padding:10px 0 4px;gap:2px}
-  .mapsec .city-head h3{order:-1;width:100%}
-  .mapsec .city-head select{flex:1;min-width:0}
   .mapsec #mcard{padding-right:var(--pad)}
-  .mapsec #mcard :is(.st,b){padding-right:30px}
+  .mapsec #mcard :is(.st,b){padding-right:38px}
   .mapsec .legend{align-items:flex-start;flex-direction:column;max-width:max-content;margin-inline:auto;gap:8px}
 }
 @media(max-width:520px){
-  .mapsec .city-head{gap:10px}
-  .mapsec .city-head h3{order:0}
-  .mapsec .city-head select{flex-basis:100%}
   .mapsec .finder input{padding-inline:10px;font-size:16px}
   .mapsec .finder button{padding-inline:14px}
-  .mapsec .city-open{margin-top:4px}
 }
 @media(max-height:740px) and (max-width:880px){
   .mapsec .city-map{padding:10px 14px}
@@ -80,6 +77,6 @@ html:has(.city-map[open]){overflow:hidden}
   @keyframes city-in{from{transform:translate(var(--from-x),var(--from-y)) scale(.14);opacity:.2}}
 }
 @media(prefers-reduced-motion:reduce){
-  .mapsec .gmap .pt .rise,.mapsec .gmap .pt .ring{animation:none!important;transition:none}
+  .mapsec .gmap .pt .rise{animation:none!important;transition:none}
 }
-@media print{.mapsec .city-open,.mapsec .city-map{display:none}}
+@media print{.mapsec .city-map{display:none}}

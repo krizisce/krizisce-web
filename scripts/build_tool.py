@@ -616,13 +616,11 @@ def b_group_map(b, k, lang):
     if lang == "en":
         field, placeholder, search = "Municipality or Ljubljana district", "e.g. Kamnik or Šiška", "Search"
         legend = ("municipalities with groups", "where groups are forming", "where a group could start")
-        districts, choose, back = "Ljubljana’s 17 districts", "Choose a district", "Back to Slovenia"
-        explore, close = "Explore Ljubljana’s 17 districts", "Close details"
+        districts, close = "Ljubljana districts", "Close details"
     else:
         field, placeholder, search = "Občina ali četrtna skupnost v Ljubljani", "npr. Kamnik ali Šiška", "Poiščite"
         legend = ("občine s skupinami", "občin, kjer se skupine oblikujejo", "občine, kjer se lahko začne skupina")
-        districts, choose, back = "17 četrtnih skupnosti v Ljubljani", "Izberite četrtno skupnost", "Nazaj na Slovenijo"
-        explore, close = "Raziščite 17 četrtnih skupnosti v Ljubljani", "Zaprite podrobnosti"
+        districts, close = "Četrtne skupnosti v Ljubljani", "Zaprite podrobnosti"
     return f'''<section class="mapsec" id="obcine" aria-labelledby="{k}-title" data-resource-municipality-map>
     <div class="wrap">
       <div class="maphead">
@@ -636,18 +634,13 @@ def b_group_map(b, k, lang):
       <div class="mapstage" data-regions="{directory}">
         <div class="gmap" id="gmap"></div>
         <div class="mcard" id="mcard" hidden role="status">
-          <button type="button" class="map-close" aria-label="{close}">×</button>
+          <button type="button" class="map-close" aria-label="{close}">{DISCLOSURE_ICON}</button>
           <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
           <div class="region-count"></div><a class="btn warm" id="mBtn"></a>
         </div>
       </div>
-      <button class="city-open" type="button" aria-haspopup="dialog">{explore} <span aria-hidden="true">↗</span></button>
-      <dialog class="city-map" aria-labelledby="city-title">
-        <div class="city-head">
-          <button type="button" class="city-back" autofocus><span aria-hidden="true">←</span> {back}</button>
-          <h3 id="city-title">{districts}</h3>
-          <select aria-label="{choose}"><option value="">{choose}</option></select>
-        </div>
+      <dialog class="city-map" aria-label="{districts}">
+        <button type="button" class="map-close" aria-label="{esc(UI[lang]['close'])}" autofocus>{DISCLOSURE_ICON}</button>
         <div class="gmap" id="district-map"></div>
         <div class="mcard" role="status">
           <span class="st"></span><b></b><p></p><div class="region-count"></div><a class="btn warm"></a>

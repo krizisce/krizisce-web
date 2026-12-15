@@ -7,7 +7,6 @@
   const input = root.querySelector('#obcina');
   const dialog = root.querySelector('.city-map');
   const inset = dialog.querySelector('.gmap');
-  const picker = dialog.querySelector('select');
   const regions = JSON.parse(root.querySelector('.mapstage').dataset.regions);
   const city = regions.find(region => region.districts);
   const {o: places, boundaries, districts} = window.KZMAP;
@@ -57,24 +56,25 @@
 
   // Match the national marker shapes, keeping the 17 districts out of the national legend.
   const shapes = districts.map(({n, d}, i) =>
-    '<path class="ob" data-i="' + i + '" d="' + d + '"><title>' + n + '</title></path>');
+    '<path class="ob" role="button" tabindex="0" aria-label="' + n + '" data-i="' + i + '" d="' + d + '"/>');
   const pins = districts.map(({n, x, y}, i) => {
     const active = districtGroups.has(n);
     return '<g class="pt in ' + (active ? 'e' : 'v') + '" data-i="' + i + '" transform="translate(' + x + ' ' + y + ')">' +
-      '<circle class="ring" r="6"/><g class="rise"><g transform="scale(' + (active ? .22 : .15) + ')">' +
+      '<g class="rise"><g transform="scale(' + (active ? .22 : .15) + ')">' +
       '<path d="' + KZ.runner + '"/></g></g></g>';
   });
-  inset.innerHTML = '<svg viewBox="-12 -10 1024 704" role="img" aria-labelledby="city-title">' +
+  inset.innerHTML = '<svg viewBox="-12 -10 1024 704" role="group">' +
     shapes.join('') + pins.join('') + '</svg><div class="tip" aria-hidden="true"></div>';
   for (const name of city.places) {
-    picker.add(new Option(name, name));
     root.querySelector('datalist').append(new Option(name, name));
   }
 
   function district(name) {
     const index = districts.findIndex(place => place.n === name);
-    picker.value = name;
-    inset.querySelectorAll('[data-i]').forEach(node => node.classList.toggle('sel', Number(node.dataset.i) === index));
+    inset.querySelectorAll('.ob').forEach((node, i) => {
+      node.classList.toggle('sel', i === index);
+      node.setAttribute('aria-pressed', String(i === index));
+    });
     const local = dialog.querySelector('.mcard');
     inset.querySelector('.tip').classList.remove('on');
     const groups = name ? districtGroups.get(name) || 0 : city.meeting;
@@ -146,20 +146,24 @@
     if (requested) input.value = 'Ljubljana';
   }, true);
   input.form.addEventListener('submit', () => selected(requested));
-  root.querySelector('.city-open').onclick = () => ljubljana.dispatchEvent(new MouseEvent('click', {bubbles:true}));
-  root.querySelector('.map-close').onclick = () => {
+  card.querySelector('.map-close').onclick = () => {
     card.hidden = true;
     input.value = '';
     showRegion(null);
     map.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
     input.focus({preventScroll:true});
   };
-  picker.onchange = () => district(picker.value);
+  inset.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      district(districts[event.target.dataset.i].n);
+    }
+  };
   inset.onclick = event => {
     const path = event.target.closest('.ob');
     if (path) district(districts[path.dataset.i].n);
   };
-  dialog.querySelector('.city-back').onclick = () => dialog.close();
+  dialog.querySelector('.map-close').onclick = () => dialog.close();
   dialog.onclick = event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
