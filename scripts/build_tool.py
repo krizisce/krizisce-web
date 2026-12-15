@@ -633,7 +633,7 @@ def b_group_map(b, k, lang):
           <datalist id="obcine-list"></datalist><button class="btn" type="submit">{esc(search)}</button>
         </form>
       </div>
-      <div class="mapstage" data-regions="{directory}">
+      <div class="mapstage" data-regions="{directory}" data-districts="{districts}">
         <div class="map-zoom">
           <span>{zoom_hint}</span><strong aria-live="polite"></strong>
           <button type="button" class="map-close" aria-label="{zoom_out}" hidden>{DISCLOSURE_ICON}</button>
@@ -644,14 +644,10 @@ def b_group_map(b, k, lang):
           <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
           <div class="region-count"></div><a class="btn warm" id="mBtn"></a>
         </div>
-      </div>
-      <dialog class="city-map" aria-label="{districts}">
-        <button type="button" class="map-close" aria-label="{esc(UI[lang]['close'])}" autofocus>{DISCLOSURE_ICON}</button>
-        <div class="gmap" id="district-map"></div>
-        <div class="mcard" role="status">
+        <div class="mcard" id="district-card" hidden role="status">
           <span class="st"></span><b></b><p></p><div class="region-count"></div><a class="btn warm"></a>
         </div>
-      </dialog>
+      </div>
       <div class="legend">
         <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#F8F3E8"/></svg><b id="nE">0</b> {esc(legend[0])}</span>
         <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#DEA33A"/></svg><b id="nF">0</b> {esc(legend[1])}</span>

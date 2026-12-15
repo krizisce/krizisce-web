@@ -5,9 +5,8 @@
   const svg = map.querySelector('svg');
   const card = root.querySelector('#mcard');
   const input = root.querySelector('#obcina');
-  const dialog = root.querySelector('.city-map');
-  const inset = dialog.querySelector('.gmap');
-  const local = dialog.querySelector('.mcard');
+  const local = root.querySelector('#district-card');
+  const tip = map.querySelector('.tip');
   const stage = root.querySelector('.mapstage');
   const viewport = stage.querySelector('.map-window');
   const zoomBar = stage.querySelector('.map-zoom');
@@ -39,8 +38,10 @@
   lines.setAttribute('class', 'region-lines');
   lines.setAttribute('d', boundaries.join(''));
   svg.insertBefore(lines, svg.lastElementChild);
-  const ljubljana = outlines[places.findIndex(p => p.n === 'Ljubljana')];
-  const markers = [...map.querySelectorAll('.pt')];
+  const capital = places.findIndex(place => place.n === 'Ljubljana');
+  outlines[capital].classList.add('capital');
+  map.querySelector('.pt[data-i="' + capital + '"]').classList.add('capital');
+  const central = regions.find(region => region.name === 'Osrednjeslovenska');
   const country = svg.getAttribute('viewBox').split(' ').map(Number);
   let zoomed = null;
   let animation;
@@ -57,8 +58,12 @@
     row.replaceChildren(label, detail);
   }
 
+  // The regional directory keeps MOL separate for counts. Only its shading is shared.
   function showRegion(region) {
-    outlines.forEach((path, i) => path.classList.toggle('in-region', !!region && byPlace.get(places[i].n) === region));
+    outlines.forEach((path, i) => {
+      const match = byPlace.get(places[i].n) === region || (region === central && i === capital);
+      path.classList.toggle('in-region', !!region && match);
+    });
   }
 
   // Use the actual outlines so the view fits detached pieces and irregular regions.
@@ -68,8 +73,9 @@
     const top = Math.min(...boxes.map(b => b.y));
     const w = Math.max(...boxes.map(b => b.x + b.width)) - left;
     const h = Math.max(...boxes.map(b => b.y + b.height)) - top;
-    const width = region === city ? w * 1.03 : Math.max(w, h / 1.1) * 1.1;
-    const height = region === city ? width * 704 / 1024 : Math.max(width * .76, h * 1.1);
+    // Leave surrounding municipalities visible at the edges of the city view.
+    const width = region === city ? w * (mobile.matches ? 1.24 : 1.42) : Math.max(w, h / 1.1) * 1.1;
+    const height = region === city ? h * 1.34 : Math.max(width * .76, h * 1.1);
     return [left + (w - width) / 2, top + (h - height) / 2, width, height];
   }
 
@@ -77,15 +83,17 @@
     cancelAnimationFrame(animation);
     const start = svg.getAttribute('viewBox').split(' ').map(Number);
     const begin = performance.now();
-    const duration = reducedMotion.matches || !mobile.matches ? 0 : 420;
+    const duration = reducedMotion.matches ? 0 : 460;
+    const pinWidth = mobile.matches ? 315 : 660;
+    const lineWidth = mobile.matches ? 430 : 630;
     function frame(now) {
       const t = duration ? Math.min(1, Math.max(0, now - begin) / duration) : 1;
       const fraction = t * t * (3 - 2 * t);
       const box = start.map((v, i) => v + (target[i] - v) * fraction);
       svg.setAttribute('viewBox', box.join(' '));
       // Keep marks and borders readable as the land grows under them.
-      map.style.setProperty('--map-weight', Math.min(1, box[2] / 430));
-      map.style.setProperty('--pin-scale', Math.min(1, box[2] / 315));
+      map.style.setProperty('--map-weight', Math.min(1, box[2] / lineWidth));
+      map.style.setProperty('--pin-scale', Math.min(1, box[2] / pinWidth));
       if (t < 1) animation = requestAnimationFrame(frame);
       else if (done) done();
     }
@@ -98,45 +106,33 @@
       return;
     }
     zoomed = region;
+    const inCity = region === city;
     stage.classList.toggle('zoomed', !!region);
-    stage.classList.remove('show-districts');
-    if (inset.parentNode === viewport) dialog.append(inset, local);
+    stage.classList.toggle('show-districts', inCity);
+    svg.setAttribute('role', inCity ? 'group' : 'img');
+    local.hidden = !inCity;
     zoomOut.hidden = !region;
-    zoomBar.querySelector('strong').textContent = region === city ? 'Ljubljana' : region?.name || '';
-    map.querySelector('.tip').classList.remove('on');
-    for (const nodes of [outlines, markers]) {
-      for (const node of nodes) {
-        const owner = byPlace.get(places[node.dataset.i].n);
-        node.classList.toggle('neighbor', !!region && region !== owner);
-      }
-    }
-    moveMap(region ? regionBox(region) : country, () => {
-      // Swap in the detailed artwork at the same scale, in the same window.
-      if (region === city) {
-        viewport.append(inset);
-        stage.append(local);
-        stage.classList.add('show-districts');
-      }
-      if (done) done();
-    });
+    zoomBar.querySelector('strong').textContent = inCity ? 'Ljubljana' : region?.name || '';
+    tip.classList.remove('on');
+    moveMap(region ? regionBox(region) : country, done);
   }
 
   function clearSelection() {
     card.hidden = true;
     input.value = '';
-    showRegion(null);
+    showRegion(zoomed);
     map.querySelectorAll('.sel').forEach(node => node.classList.remove('sel'));
   }
 
   function resetZoom() {
-    clearSelection();
     zoom(null);
+    clearSelection();
   }
 
   zoomOut.onclick = resetZoom;
   mobile.addEventListener('change', () => {
-    if (dialog.open) dialog.close();
-    resetZoom();
+    if (zoomed === city) moveMap(regionBox(city));
+    else if (zoomed) resetZoom();
   });
   root.addEventListener('keydown', event => {
     if (event.key === 'Escape' && zoomed) resetZoom();
@@ -151,31 +147,37 @@
     if (region === city || region === zoomed) return;
     event.stopPropagation();
     clearSelection();
+    showRegion(region);
     zoom(region, () => viewport.scrollIntoView({block: 'nearest'}));
   }, true);
 
-  // Match the national marker shapes, keeping the 17 districts out of the national legend.
+  // District paths share the national coordinates and Ljubljana's exact perimeter.
+  // Keep them separate from the shared map's .ob click targets and national totals.
+  const inset = document.createElementNS(svg.namespaceURI, 'g');
+  inset.id = 'district-map';
+  inset.setAttribute('role', 'group');
+  inset.setAttribute('aria-label', stage.dataset.districts);
   const shapes = districts.map(({n, d}, i) =>
-    '<path class="ob" role="button" tabindex="0" aria-label="' + n + '" data-i="' + i + '" d="' + d + '"/>');
-  const pins = districts.map(({n, x, y}, i) => {
+    '<path class="district" role="button" tabindex="0" aria-label="' + n + '" data-i="' + i + '" d="' + d + '"/>');
+  const pins = districts.map(({n, x, y}) => {
     const active = districtGroups.has(n);
-    return '<g class="pt in ' + (active ? 'e' : 'v') + '" data-i="' + i + '" transform="translate(' + x + ' ' + y + ')">' +
-      '<g class="rise"><g transform="scale(' + (active ? .22 : .15) + ')">' +
+    return '<g aria-hidden="true" class="pt in ' + (active ? 'e' : 'v') + '" transform="translate(' + x + ' ' + y + ')">' +
+      '<g class="rise"><g transform="scale(' + (active ? .1 : .07) + ')">' +
       '<path d="' + KZ.runner + '"/></g></g></g>';
   });
-  inset.innerHTML = '<svg viewBox="-12 -10 1024 704" role="group">' +
-    shapes.join('') + pins.join('') + '</svg><div class="tip" aria-hidden="true"></div>';
+  inset.innerHTML = shapes.join('') + pins.join('');
+  svg.insertBefore(inset, lines);
   for (const name of city.places) {
     root.querySelector('datalist').append(new Option(name, name));
   }
 
   function district(name) {
     const index = districts.findIndex(place => place.n === name);
-    inset.querySelectorAll('.ob').forEach((node, i) => {
+    inset.querySelectorAll('.district').forEach((node, i) => {
       node.classList.toggle('sel', i === index);
       node.setAttribute('aria-pressed', String(i === index));
     });
-    inset.querySelector('.tip').classList.remove('on');
+    tip.classList.remove('on');
     const groups = name ? districtGroups.get(name) || 0 : city.meeting;
     const place = name ? 'Ljubljana – ' + name : 'Ljubljana';
     local.querySelector('b').textContent = name || 'Ljubljana';
@@ -208,9 +210,9 @@
   function selected(neighborhood = '') {
     const name = card.querySelector('#mBtn').dataset.obcina;
     const region = byPlace.get(name);
-    if (!mobile.matches) showRegion(region);
+    showRegion(region);
     card.querySelector('.region-count').replaceChildren();
-    map.querySelector('.tip').classList.remove('on');
+    tip.classList.remove('on');
     if (region) {
       summary(card, region);
       const status = card.querySelector('.st');
@@ -224,21 +226,11 @@
     }
     if (region === city) {
       district(neighborhood);
-      if (mobile.matches) {
-        card.hidden = true;
-        input.value = neighborhood || name;
-        zoom(city, () => stage.scrollIntoView({block: 'nearest'}));
-        return;
-      }
-      const box = ljubljana.getBoundingClientRect();
-      dialog.style.setProperty('--from-x', box.left + box.width / 2 - innerWidth / 2 + 'px');
-      dialog.style.setProperty('--from-y', box.top + box.height / 2 - innerHeight / 2 + 'px');
-      dialog.showModal();
-      dialog.scrollTop = 0;
-    } else if (mobile.matches) {
-      zoom(region || null, () => card.scrollIntoView({block: 'nearest'}));
+      card.hidden = true;
+      input.value = neighborhood || name;
+      zoom(city, () => stage.scrollIntoView({block: 'nearest'}));
     } else {
-      card.scrollIntoView({block: 'nearest'});
+      zoom(mobile.matches ? region || null : null, () => card.scrollIntoView({block: 'nearest'}));
     }
   }
 
@@ -260,45 +252,38 @@
     clearSelection();
     if (!mobile.matches) input.focus({preventScroll:true});
   };
+  function chooseDistrict(path) {
+    const name = districts[path.dataset.i].n;
+    district(name);
+    input.value = name;
+    local.scrollIntoView({block: 'nearest'});
+  }
   inset.onkeydown = event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      district(districts[event.target.dataset.i].n);
+      chooseDistrict(event.target);
     }
   };
   inset.onclick = event => {
-    const path = event.target.closest('.ob');
-    if (!path) return;
-    const name = districts[path.dataset.i].n;
-    district(name);
-    if (mobile.matches) {
-      input.value = name;
-      local.scrollIntoView({block: 'nearest'});
+    const path = event.target.closest('.district');
+    if (path) chooseDistrict(path);
+  };
+
+  map.addEventListener('pointermove', event => {
+    const path = event.target.closest('.ob,.district');
+    if (!path || event.pointerType === 'touch') {
+      tip.classList.remove('on');
+      return;
     }
-  };
-  dialog.querySelector('.map-close').onclick = () => dialog.close();
-  dialog.onclick = event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  };
-  for (const panel of [map, inset]) {
-    const tip = panel.querySelector('.tip');
-    panel.addEventListener('pointermove', event => {
-      const path = event.target.closest('.ob');
-      if (!path || event.pointerType === 'touch') {
-        tip.classList.remove('on');
-        return;
-      }
-      const rect = panel.getBoundingClientRect();
-      if (panel === inset) {
-        tip.textContent = districts[path.dataset.i].n;
-        tip.classList.add('on');
-      }
-      const half = tip.offsetWidth / 2;
-      tip.style.left = Math.max(half, Math.min(rect.width - half, event.clientX - rect.left)) + 'px';
-      tip.style.top = event.clientY - rect.top + 'px';
-    });
-    panel.addEventListener('pointerleave', () => tip.classList.remove('on'));
-  }
+    const rect = map.getBoundingClientRect();
+    if (path.classList.contains('district')) {
+      tip.textContent = districts[path.dataset.i].n;
+      tip.classList.add('on');
+    }
+    const half = tip.offsetWidth / 2;
+    tip.style.left = Math.max(half, Math.min(rect.width - half, event.clientX - rect.left)) + 'px';
+    const y = event.clientY - rect.top;
+    tip.classList.toggle('below', y < tip.offsetHeight + 14);
+    tip.style.top = y + 'px';
+  });
 })();
