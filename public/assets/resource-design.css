@@ -350,7 +350,7 @@ body:not(.training-page) .next,.next p {font:var(--scripture);color:var(--cream)
 .practice-application h3 {font-size:var(--card-title)}
 body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2em}
 @media screen {
-  [data-theme=dark] :is(.cycle,.overview-diagram,.municipalities-map img) {
+  [data-theme=dark] :is(.cycle,.municipalities-map img) {
     background:var(--cream);border-radius:var(--r)
   }
   [data-theme=dark] img[src="/assets/acts-2-church-circle.svg"] {content:url('/assets/acts-2-church-circle-dark.svg')}
