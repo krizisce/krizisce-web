@@ -12,20 +12,39 @@
   const icon = page.querySelector('.dbs-share-guide');
   const params = new URLSearchParams(location.search);
   const reference = page.querySelector('.dbs-reference');
+  const language = page.querySelector('.lang a:not([aria-current])');
+  const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  const restored = back && history.state?.meetingGuide;
   let mode;
+  let passage;
+  let translated;
+
+  function updateLanguage() {
+    if (!mode) return;
+    // Keep this visit independent of the last draft in either language. Only
+    // validated references and guide controls may travel with a language link.
+    const state = {mode, first:firstMeeting?.checked, passage};
+    history.replaceState({...history.state, meetingGuide:state}, '');
+    if (!language) return;
+    const query = new URLSearchParams({mode});
+    if (firstMeeting) query.set('first', firstMeeting.checked ? '1' : '0');
+    // An explicit empty reference overrides an older destination draft.
+    if (passage !== undefined) query.set('ref', translated);
+    language.search = query;
+  }
 
   function showMode(value) {
     mode = value;
     modes.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
     guideContent.forEach(element => { element.hidden = mode === 'facilitate'; });
     icon.hidden = mode !== 'facilitate';
-    const language = page.querySelector('.lang a:not([aria-current])');
-    if (language) language.search = '?mode=' + mode;
+    updateLanguage();
   }
 
   function updateMeeting() {
     returning.forEach(item => { item.hidden = firstMeeting.checked; });
     if (suggestion) suggestion.hidden = !firstMeeting.checked;
+    updateLanguage();
   }
 
   function reveal(target) {
@@ -73,8 +92,11 @@
     button.addEventListener('click', () => setExpanded(button, button.getAttribute('aria-expanded') !== 'true'));
   }
   firstMeeting?.addEventListener('change', updateMeeting);
-  if (firstMeeting) updateMeeting();
-  showMode(params.get('mode') === 'guide' ? 'guide' : 'facilitate');
+  if (firstMeeting) {
+    firstMeeting.checked = restored ? restored.first : params.get('first') === '1';
+    updateMeeting();
+  }
+  showMode((restored ? restored.mode : params.get('mode')) === 'guide' ? 'guide' : 'facilitate');
   controls.hidden = false;
   window.addEventListener('hashchange', followHash);
   window.addEventListener('load', followHash, {once:true});
@@ -145,9 +167,18 @@
     return known.has(value) || Boolean(value && value.length <= 120 && BibleReference.parse(value, false));
   }
 
-  const incoming = params.get('ref');
-  const initial = validReference(incoming) ? incoming : draft.reference;
-  if (validReference(initial)) reference.textContent = initial;
+  const translations = JSON.parse(page.querySelector('.dbs-reference-translations').textContent);
+  const referenceKey = value => value.toLowerCase().replace(/[‐‑‒–—−]/g, '-').replace(/\s+/g, '');
+  const equivalents = new Map(Object.entries(translations).map(([ref, other]) => [referenceKey(ref), other]));
+  function setReference(value) {
+    passage = validReference(value) ? value : '';
+    reference.textContent = passage;
+    translated = equivalents.get(referenceKey(passage)) || passage;
+    updateLanguage();
+  }
+
+  const incoming = restored ? restored.passage : params.get('ref');
+  setReference(incoming === '' || validReference(incoming) ? incoming : draft.reference);
   clear.hidden = !reference.textContent;
   suggestion?.querySelector('button').addEventListener('click', event => selectPassage(event.currentTarget.value));
   if (!singleSet) {
@@ -236,7 +267,7 @@
       if (url.hash === '#b1-picker') url.hash = '';
       history.replaceState(history.state, '', url);
     }
-    reference.textContent = value;
+    setReference(value);
     customInput.value = '';
     customInput.setCustomValidity('');
     updateActions();

@@ -77,8 +77,10 @@ body {overflow-wrap:anywhere}
 footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topics a,
 .dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,
 .dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
-.finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
+.finder-panel .finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
+/* A recovery link may wrap in a narrow search panel. */
+a.tlink {min-height:44px;line-height:1.45;text-wrap:pretty}
 @media (hover:hover) {
   summary:hover .pm,.practice-options summary:hover .practice-toggle {background:var(--tint)}
   details[open]>summary:hover .pm,.practice-options details[open]>summary:hover .practice-toggle {background:var(--blue)}

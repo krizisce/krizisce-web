@@ -147,6 +147,8 @@ Where recording is supported, use the primary **Record responses** control in Fa
 
 Keep ground rules at the bottom with a quiet link where applicable. Link existing tool names in notes sparingly. Preserve City Church’s particular structure. Keep first-meeting options, passage selection and responses only where supported. Recaps can include passage and responses with the intended sharing person. Retain temporary recovery and clearing. A public meeting link may carry a passage, never private responses. Avoid a global last-passage setting or a next-facilitator field.
 
+**Meeting language switches.** Keep the mode and any First meeting choice. Carry the selected passage using the bilingual Scripture set rows, including local verse numbering. Keep an unmatched valid reference visible. A cleared passage stays empty even if the other language has a draft. Keep responses, names, notes and commitments out of navigation, public links and analytics. Preserve each visit on Back.
+
 ### 3. Interactive overview
 
 Disciple-Making Pathway, Leadership Pathway and the three MyFriends practice pages share an introduction, linked graphic and ordered sections. Keep a consistent order within each variant. Keep short sections visible when the page already reads well that way. For expandable practices, show the short summary when closed and the full content when open. On MyFriends pages place the shared bulk control between the last practice and This week.
@@ -181,6 +183,7 @@ Use the same heading and spacing rules for 2–2–2 Rhythm, Microchurch Practic
 
 Challenges, Scripture Sets and Hymnal share search, clear, result feedback and accessible no-results states. Preserve each library’s matching and presentation.
 
+- **Library navigation.** In Challenges and Scripture Sets, switch languages by the active expanded item’s stable ID. Show its heading and opening lines below the header after layout. Leave the source search and filters on their own history entry. Restore them, the open items and reading position on Back. Keep ordinary arrivals at the top. For an empty search, pair the result message with a clear-and-show-all link that returns focus to search. Hide instructions that require a result until results return.
 - **Challenges.** Preserve search, category, expanded items and scroll position on return. Keep entry sharing beside the plus. Use an ivory Try this first card in light mode with a movement-colored border, top accent, standard symbol and bold suggestion. Use the corresponding dark surface in dark mode. This is the one special application card. Feature at most two additional tools. Link relevant names in answers and offer preselected coaching only where appropriate.
 - **Scripture Sets.** Keep the collapsible category control in place while searching. Show title and description for a set match, or the matching passage line for a verse match. Keep the passage itself clickable, the small share control, the existing reading width and concise introduction. Leave a block gap after the instruction to select a Scripture reference.
   - Use medium category headings such as Exploring Jesus and small set titles such as Discipleship. Match the visible plus and share circles to the set title size, 22–28 px, with a 44 px or larger interaction area. Keep the closed plus outlined and the open cross filled. Preserve contrasting ink while hovering in either theme.
@@ -205,6 +208,8 @@ ITGM and MyFriends can use distinctive headlines, imagery and program layouts. S
 ## Resources homepage
 
 Keep its existing layout and interactive finder. It is the entrance to these families. Keep the shared search, jump link, pathway navigation, Start here recommendations, complete expand/collapse behavior, training invitations and contact preselection. Preserve its special headline and diagram treatment. Use the panel color for the introductory finder so it stands out from the page in dark mode. Leave 16 px above search results, a block gap below the pathway cards and section spacing around training.
+
+**One small step.** Keep this link immediately after the five quiz statements. Use their typography and color, an underline, a block gap above it and no triangle. Link directly to the getting-started challenge. Keep Browse all resources secondary.
 
 **Decorative corner exception.** Take your next step and Become a disciple-maker use large cropped Križišče corner triangles, following the public homepage treatment. Use the theme’s Sow and Grow colors on raised cards. Keep the shapes clear of wrapped headings. Reserve these decorative corners for this pair of invitation cards. The public site homepage is outside this rulebook.
 

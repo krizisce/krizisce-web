@@ -393,12 +393,13 @@ main{--section-gap:clamp(44px,6.25vw,80px)}
 .finder p{margin-top:12px;max-width:42ch;color:var(--cream);line-height:1.45}
 .finder-choices{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
 .finder-choices li{border-bottom:1px solid color-mix(in srgb,var(--cream) 26%,transparent)}
+.finder-choices a,.finder-starter{color:inherit;font-weight:600;line-height:1.35}
 .finder-choices a{
   display:flex;align-items:baseline;gap:12px;min-height:46px;padding:12px 0;
-  font-weight:600;line-height:1.35;text-decoration:none;
+  text-decoration:none;
 }
 .finder-choices .kz-s{width:13px;color:var(--ochre);transform:rotate(90deg)}
-.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:8px;color:var(--cream);font-size:15px;line-height:1.35;text-underline-offset:3px}
+.finder-starter{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:var(--block);text-underline-offset:3px}
 .finder-browse{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-decoration:none}
 .finder a:hover{color:var(--ochre)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

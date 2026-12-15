@@ -26,8 +26,9 @@
     url.searchParams.set('source_page', window.location.pathname);
 
     // Both Tally forms use this hidden field as the interest checkboxes' default answer.
-    if (coaching) url.searchParams.set('interes', 'Coaching');
-    if (partnership) url.searchParams.set('interes', lang === 'en' ? 'I represent an organization' : 'Predstavljam organizacijo');
+    const labels = site.interests[lang === 'en' && site.formUrlEn ? 'en' : 'sl'];
+    if (coaching) url.searchParams.set('interes', labels.coaching);
+    else if (partnership) url.searchParams.set('interes', labels.partner);
 
     const frame = document.createElement('iframe');
     if (coaching) frame.dataset.coaching = 'true';

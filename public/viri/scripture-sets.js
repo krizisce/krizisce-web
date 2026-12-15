@@ -3,6 +3,8 @@
   const input = search.querySelector('input');
   const clear = search.querySelector('button');
   const status = search.querySelector('[role="status"]');
+  const empty = search.querySelector('.scripture-empty');
+  const hint = document.querySelector('.scripture-hint');
   const browse = document.querySelector('.scripture-category-nav details');
   const categories = [...document.querySelectorAll('.scripture-category')];
   const results = document.createElement('div');
@@ -119,6 +121,8 @@
     }
     display(matches, Boolean(query));
     clear.hidden = !value;
+    hint.hidden = Boolean(query && !matches.length);
+    empty.hidden = !hint.hidden;
     status.textContent = query ? (matches.length ? status.dataset.count.replace('{count}', matches.length) : status.dataset.empty) : '';
   }
 
@@ -127,6 +131,11 @@
     filterSets();
   }
   input.addEventListener('input', () => filterSets());
+  empty.querySelector('a').addEventListener('click', event => {
+    event.preventDefault();
+    reset();
+    input.focus();
+  });
   clear.addEventListener('click', () => {
     reset();
     input.focus({preventScroll:true});
@@ -137,7 +146,10 @@
     const target = document.getElementById(id);
     if (!target?.closest('.scripture-category')) return;
     const set = target.closest('.scripture-set');
-    if (set) set.open = true;
+    if (set) {
+      set.open = true;
+      set.querySelector('summary').focus({preventScroll:true});
+    }
     target.scrollIntoView({behavior:'instant'});
   }
   document.querySelectorAll('.handbook-nav-intro a[href^="#"],.scripture-category-nav a').forEach(link => {
@@ -170,8 +182,10 @@
   window.addEventListener('pageshow', async event => {
     if (event.persisted) return;
     await document.fonts.ready;
-    if (saved) window.scrollTo({top:saved.top, behavior:'instant'});
-    else reveal(location.hash.slice(1));
+    requestAnimationFrame(() => {
+      if (saved) window.scrollTo({top:saved.top, behavior:'instant'});
+      else if (location.hash) reveal(location.hash.slice(1));
+    });
   }, {once:true});
 
   let closedForPrint;

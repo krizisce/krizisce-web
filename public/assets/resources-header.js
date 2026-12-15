@@ -38,6 +38,33 @@
     window.addEventListener('scroll', updateHeader, { passive: true });
     updateHeader();
 
+    // A filtered library has a different layout in each language. Carry the
+    // item's bilingual anchor instead of a pixel offset into the unfiltered list.
+    const librarySearch = document.querySelector('#scripture-search, #challenge-search');
+    if (librarySearch) {
+      const selector = 'details.scripture-set, details.challenge';
+      let latest;
+      document.addEventListener('toggle', event => {
+        if (event.target.matches(selector) && event.target.open) latest = event.target;
+      }, true);
+      function linkResource(event) {
+        const link = event.target.closest('a[hreflang]:not([aria-current])');
+        if (!link) return;
+        const line = header.getBoundingClientRect().bottom;
+        const open = Array.from(document.querySelectorAll(selector))
+          .filter(item => item.open && item.getClientRects().length);
+        const visible = open.filter(item => {
+          const bounds = item.getBoundingClientRect();
+          return bounds.top < innerHeight && bounds.bottom > line;
+        });
+        const candidates = visible.length ? visible : librarySearch.value ? open : [];
+        const active = candidates.includes(latest) ? latest : candidates[0];
+        link.hash = active?.querySelector('summary').id || active?.id || '';
+      }
+      language?.addEventListener('click', linkResource);
+      language?.addEventListener('auxclick', linkResource);
+    }
+
     language?.addEventListener('click', event => {
       const link = event.target.closest('a[hreflang]:not([aria-current])');
       if (!link || event.defaultPrevented || event.button !== 0 ||

@@ -403,6 +403,25 @@ def library_set(section, lang):
     return dict(heading_html=esc(section["title"]), single_set=True, groups=groups)
 
 
+def reference_translations(lang):
+    """Match catalogue rows by bilingual set ID and position, including localized verse numbers."""
+    other = "sl" if lang == "en" else "en"
+    targets = {s["id"]: s for s in scripture_library(other)["sections"]}
+    translations = {}
+    for section in scripture_library(lang)["sections"]:
+        source = library_set(section, lang)["groups"]
+        target = library_set(targets.pop(section["id"]), other)["groups"]
+        if [len(g["items"]) for g in source] != [len(g["items"]) for g in target]:
+            raise ValueError(f'Unpaired Scripture rows in {section["id"]}')
+        for left, right in zip(source, target):
+            for item, equivalent in zip(left["items"], right["items"]):
+                translations.setdefault(item["ref"], set()).add(equivalent["ref"])
+    if targets:
+        raise ValueError(f"Unpaired Scripture sets: {sorted(targets)}")
+    # Keep the original text if different sets give conflicting translations.
+    return {ref: next(iter(matches)) for ref, matches in translations.items() if len(matches) == 1}
+
+
 def curated_passages(ids, lang):
     sections = {s["id"]: s for s in scripture_library(lang)["sections"]}
     for key in ids:
@@ -1007,6 +1026,8 @@ def scripture_directory(categories, label, lang):
     )
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
                     '</a></li>' for category in categories)
+    recovery = ("Clear search and show all Scripture sets" if lang == "en" else
+                "Počisti iskanje in prikaži vse svetopisemske sklope")
     hint = ("Select a Scripture reference to use it in a Discovery Bible Study." if lang == "en" else
             "Izberite svetopisemski odlomek, da ga uporabite pri Odkrivanju Svetega pisma.")
     return ('<div class="wrap"><div class="scripture-directory">'
@@ -1018,7 +1039,9 @@ def scripture_directory(categories, label, lang):
             f'<input id="scripture-search" type="search" placeholder="{esc(placeholder)}" autocomplete="off">'
             f'<button type="button" class="scripture-search-clear" hidden>{esc(clear)}</button></div>'
             f'<p class="scripture-search-status" role="status" data-count="{esc(result_count)}" '
-            f'data-empty="{esc(no_results)}"></p></div></div><p class="scripture-hint">{hint}</p></div>')
+            f'data-empty="{esc(no_results)}"></p>'
+            f'<p class="scripture-empty" hidden><a class="tlink" href="#scripture-search">{recovery}</a></p>'
+            f'</div></div><p class="scripture-hint">{hint}</p></div>')
 
 
 def handbook_paper(block, index):
@@ -1381,6 +1404,10 @@ def build(tool, lang):
                                guide_divider=meeting_guide_divider,
                                stage_icons=tool.get("stage_icons"), coaching=tool["id"] in ("mentorski-coaching", "kolegialni-coaching"),
                                extra_guide=guide_body, scripture_set=scripture_set, other_sets=other_sets)
+        if curated_ids:
+            translations = json.dumps(reference_translations(lang), ensure_ascii=False, separators=(",", ":"))
+            body += ('<script type="application/json" class="dbs-reference-translations">'
+                     + translations.replace("<", "\\u003c") + '</script>')
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     elif pathway_hero:
         intro, overview, *closing_blocks = c["blocks"]

@@ -18,7 +18,6 @@ const groups = [...document.querySelectorAll('.challenge-group')].map(section =>
 }));
 const cards = groups.flatMap(group => group.cards);
 let activeTopic = '';
-const otherLanguage = document.querySelector('.lang a[hreflang]:not([aria-current])');
 
 const feedback = document.querySelector('.challenge-feedback');
 let feedbackTimer;
@@ -96,25 +95,34 @@ function filterChallenges() {
     ? countLabel.replace('{count}', count) : '';
 }
 
-function openChallenge(card, focus = false) {
+function positionChallenge(card) {
+  // Native fragment navigation can move focus again at the end of this task.
+  requestAnimationFrame(() => {
+    if (!card.details.open || card.details.hidden) return;
+    card.summary.focus({ preventScroll: true });
+    card.details.scrollIntoView({ behavior: 'instant' });
+  });
+}
+
+function openChallenge(card) {
   if (card.details.hidden) {
     search.value = '';
     activeTopic = '';
     filterChallenges();
   }
   card.details.open = true;
-  otherLanguage.hash = card.details.id;
-  if (focus) card.summary.focus({ preventScroll: true });
-  card.details.scrollIntoView();
+  positionChallenge(card);
 }
 
 function showHashTarget() {
   const id = location.hash.slice(1);
   const target = document.getElementById(id)?.closest('.challenge');
   const card = cards.find(({ details }) => details === target);
-  otherLanguage.hash = '';
-  if (card) openChallenge(card);
-  else if (groups.some(({ section }) => section.id === id)) {
+  if (card) {
+    openChallenge(card);
+    return card;
+  }
+  if (groups.some(({ section }) => section.id === id)) {
     const section = document.getElementById(id);
     if (section.hidden) {
       activeTopic = id;
@@ -124,15 +132,6 @@ function showHashTarget() {
     }
   }
 }
-
-// After the visitor moves on, let the shared header preserve their new reading position.
-otherLanguage.addEventListener('click', () => {
-  const linked = document.getElementById(location.hash.slice(1))?.closest('.challenge');
-  const bounds = linked?.getBoundingClientRect();
-  const viewing = linked?.open && bounds.top < window.innerHeight &&
-    bounds.bottom > document.querySelector('.top').getBoundingClientRect().bottom;
-  otherLanguage.hash = viewing ? linked.id : '';
-});
 
 searchPanel.hidden = false;
 search.addEventListener('input', filterChallenges);
@@ -165,7 +164,7 @@ starter.addEventListener('click', event => {
     saveVisit();
     history.pushState(null, '', starter.hash);
   }
-  openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)), true);
+  openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)));
 });
 // Keep each visit on its own history entry. Shared links never inherit filters.
 function saveVisit() {
@@ -181,8 +180,6 @@ function restoreVisit(visit) {
   activeTopic = visit.topic;
   for (const { details } of cards) details.open = visit.open.includes(details.id);
   filterChallenges();
-  const linked = document.getElementById(visit.hash.slice(1))?.closest('.challenge');
-  otherLanguage.hash = linked?.open && !linked.hidden ? linked.id : '';
   const scroll = () => window.scrollTo({ top: visit.y, behavior: 'instant' });
   scroll();
   document.fonts.ready.then(() => requestAnimationFrame(scroll));
@@ -203,7 +200,12 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && vi
   restoreVisit(visit);
 } else {
   filterChallenges();
-  showHashTarget();
+  const linked = showHashTarget();
+  if (linked) window.addEventListener('pageshow', async event => {
+    if (event.persisted) return;
+    await document.fonts.ready;
+    positionChallenge(linked);
+  }, {once:true});
 }
 
 let printState;
