@@ -360,7 +360,13 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
   [data-theme=dark] .prayer-wheel-links {top:auto;height:auto;aspect-ratio:1}
   [data-theme=dark] img[src="/assets/prayer-wheel-en.svg"] {content:url('/assets/prayer-wheel-en.svg#dark')}
   [data-theme=dark] img[src="/assets/prayer-wheel-sl.svg"] {content:url('/assets/prayer-wheel-sl.svg#dark')}
-  [data-theme=dark] .cycle {--navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D}
+  [data-theme=dark] .cycle {
+    --navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D;
+    -webkit-mask:url('/assets/itgm-cloud-mask.svg') center / 100% 100% no-repeat;
+    mask:url('/assets/itgm-cloud-mask.svg') center / 100% 100% no-repeat;
+  }
+  /* Match the 16 units above the artwork in the shared cloud mask. */
+  [data-theme=dark] .cycle::before {content:"";display:block;aspect-ratio:970/16}
   [data-theme=dark] .municipalities-map img {
     content:url('/viri/images/slovenia-regions.svg#dark');background:transparent
   }
