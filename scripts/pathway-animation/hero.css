@@ -21,21 +21,3 @@
   [data-journey="complete"] .journey-replay{animation:journey-fade .2s ease-out}
   @keyframes journey-fade{from{opacity:0}}
 }
-
-/* Let each paragraph wrap alongside the diagram and continue below it. */
-@media screen and (min-width:861px) {
-  .pathway-hero-movements > .wrap{display:flow-root}
-  .pathway-hero-movements .pathway-hero-heading{padding-bottom:8px}
-  .pathway-hero-movements .overview-diagram{
-    /* Keep the same centered diagram as the 1.3fr / 1fr hero grid. */
-    --diagram-gap:clamp(24px,4vw,56px);
-    --diagram-column:calc((100% - var(--diagram-gap)) / 2.3);
-    --diagram-size:min(360px,var(--diagram-column));
-    --diagram-inset:calc((var(--diagram-column) - var(--diagram-size)) / 2);
-    float:right;width:var(--diagram-size);
-    margin-inline:calc(var(--diagram-gap) + var(--diagram-inset)) var(--diagram-inset);
-    /* The finished rim begins 43.4 units into the 420-unit viewBox. */
-    margin-block:calc(5px - var(--diagram-size) * .1033) 0;
-  }
-  .pathway-hero-movements .pathway-hero-closing{margin-top:16px;text-wrap:pretty}
-}
