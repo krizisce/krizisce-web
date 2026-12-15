@@ -30,7 +30,7 @@
        "Kaj te Bog vabi, da predaš ali prineseš na svetlo, da lahko hodiš v svobodi in odpuščanju?",
        "Kako bomo danes skupaj slavili Jezusa: s pesmijo, branjem psalma ali molitvijo Očenaš?",
        "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
-       "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?",
+       "Kako ti je šlo, ko si z nekom delil/-a nekaj iz odlomka ali svojo izkušnjo z Bogom?",
        "Kaj želimo, da ljudje okoli nas doživijo prek naše duhovne družine, in kako lahko s tem približamo Božje kraljestvo ljudem v našem oikosu, občini in državi?"
       ],
       "notes": [
@@ -70,7 +70,7 @@
         "text": "Tega in naslednjega vprašanja prvi teden ne boste postavili. V naslednjih tednih pa sta pomembni za medsebojno odgovornost in rast. Poskrbite, da ima vsak priložnost deliti."
        },
        {
-        "prompt": "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?",
+        "prompt": "Kako ti je šlo, ko si z nekom delil/-a nekaj iz odlomka ali svojo izkušnjo z Bogom?",
         "text": "Po potrebi si vzemite čas za molitev za ljudi, s katerimi delite, da bi tudi oni spoznali Boga."
        },
        {
@@ -113,7 +113,7 @@
       "title": "Pogled naprej",
       "prompts": [
        "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "S kom boš delil/-a nekaj iz tega odlomka ali svojo izkušnjo z Bogom?",
        "Ali lahko danes vadimo kakšno spretnost, orodje ali duhovni dar, ki nam bo pomagal zvesteje ubogati, deliti in množiti?",
        "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
        "Kdaj se spet dobimo?"
@@ -124,7 +124,7 @@
         "text": "Želimo biti uresničevalci Besede, ne le poslušalci (Jakob 1,22). Vsak naj deli preprost, praktičen korak, ki ga bo naredil v naslednjih dneh. Korak naj bo jasen odziv na odlomek in naj, kadar je mogoče, vključuje konkretno dejanje vere ali poslušnosti. Če kdo težko najde korak, se ustavite za molitev in prosite Svetega Duha, naj mu pokaže jasen naslednji korak. **ODZIV** je lahko koristno orodje za prepoznavanje načinov odziva na odlomek: Odkrijte resnico o Bogu, Držite se zapovedi, Zgledu sledite, Izogibajte se grehu in Verjemite obljubam / molite. Jasni in konkretni koraki »Jaz bom …« pomagajo vztrajati v poslušnosti in rasti. Te odločitve krepimo z merili **SMART**: Specifičen, Merljiv, Akcijsko usmerjen, Realen in Terminsko določen."
        },
        {
-        "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+        "prompt": "S kom boš delil/-a nekaj iz tega odlomka ali svojo izkušnjo z Bogom?",
         "text": "Cilj je, da Božjo besedo udejanjamo v svojem življenju in k odkrivanju povabimo tudi druge. Pomislite na nekoga, čigar mnenje res cenite, še posebej na koga, ki še ni blizu Bogu. Lahko mu poveste zgodbo, ki ste jo odkrivali, in ga preprosto vprašate: »Kaj meniš o tem?« Morda vas bo presenetilo, kaj opazi. Tako ima ta oseba priložnost odkriti nekaj o Jezusu, vi pa se lahko učite od nje. Sčasoma lahko taki pogovori odprejo vrata za skupno odkrivanje Boga."
        },
        {
@@ -192,7 +192,7 @@
        "What is something God is inviting you to surrender or bring into the light, so you can walk in freedom and forgiveness?",
        "How will we worship Jesus together today—by singing a song, reading a Psalm, or praying the Lord's Prayer?",
        "How did it go with the \"I will\" step you shared last time?",
-       "How did it go when you shared with someone how you experienced God or a passage?",
+       "How did it go when you shared something from the passage or how you experienced God?",
        "What do we want people around us to experience through our Spiritual Family, and how can that help bring God's Kingdom near in our oikos, občina, and nation?"
       ],
       "notes": [
@@ -232,7 +232,7 @@
         "text": "You will not ask this question or the next one in the first week. In later weeks, they are important for accountability and growth. Make sure each person has an opportunity to share."
        },
        {
-        "prompt": "How did it go when you shared with someone how you experienced God or a passage?",
+        "prompt": "How did it go when you shared something from the passage or how you experienced God?",
         "text": "As appropriate, take time to pray for the people you are sharing with, that they would also come to know God."
        },
        {
@@ -275,7 +275,7 @@
       "title": "Looking Forward",
       "prompts": [
        "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-       "With whom will you share how you experienced God or this passage?",
+       "With whom will you share something from this passage or how you experienced God?",
        "Is there a skill, tool, or spiritual gift we can practice today that will help us obey, share, and multiply more faithfully?",
        "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
        "When are we meeting next?"
@@ -286,7 +286,7 @@
         "text": "We want to be doers of the Word, not hearers only (James 1:22). Each person should share a simple, practical step to take in the next few days. The step should be a clear response to the passage and, when possible, require a specific step of faith or obedience. If someone is struggling, pause for prayer and ask the Holy Spirit to bring a clear next step to mind. **SPECK** can be a helpful tool for identifying ways to respond to the passage: Sins to avoid, Promises to claim / Prayers to pray, Examples to follow, Commands to obey, and Knowledge about God. Clear and specific \"I will\" steps help people follow through in obedience and growth. We use **SMART** language to help strengthen these commitments: Specific, Measurable, Action-oriented, Realistic, and Time-bound."
        },
        {
-        "prompt": "With whom will you share how you experienced God or this passage?",
+        "prompt": "With whom will you share something from this passage or how you experienced God?",
         "text": "The goal is not only to apply God's Word personally, but also to invite others into the discovery process. Think of someone whose perspective you genuinely value, especially someone who isn't yet close to God. You could share the story you explored and simply ask, “What do you think about this?” You might be surprised by what they notice. In this way, they have an opportunity to discover something about Jesus, and you have an opportunity to learn from them. Over time, these conversations can open doors to discovering God together."
        },
        {

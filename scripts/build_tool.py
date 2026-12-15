@@ -400,7 +400,21 @@ def library_set(section, lang):
     if source := section.get("source_tool"):
         return source_scripture_set(source, section["id"], lang)
     groups = section.get("groups") or handbook_scripture_groups(section.get("content", []))
-    return dict(heading_html=esc(section["title"]), single_set=True, groups=groups)
+    result = dict(heading_html=esc(section["title"]), single_set=True, groups=groups)
+    if targets := section.get("practice_targets"):
+        acts = source_scripture_set("kako-postati-mikrocerkev", "acts-2-scripture-set", lang)
+        result["practice_columns"] = acts["practice_columns"]
+        links = {link["href"].rsplit("/", 1)[-1]: link for group in acts["groups"]
+                 for row in group["items"] for link in row.get("practice", [])}
+        for source, overview in myfriends_overviews(lang):
+            for practice in overview["items"]:
+                anchor = practice["id"]
+                links[anchor] = dict(title="MyFriends · " + practice["h"], href=url(source, lang) + "#" + anchor)
+        for group in groups:
+            for row in group["items"]:
+                if target := targets.get(row["t"]):
+                    row["practice"] = [links[target]]
+    return result
 
 
 def reference_translations(lang):
@@ -445,11 +459,16 @@ def other_dbs_sets(curated_ids, lang):
                 continue
             groups = library_set(section, lang)["groups"]
             subset = section["title"] if grouped else ""
-            passages = [
-                dict(topic=re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"]),
-                     reference=item["ref"], theme=" · ".join(filter(None, (subset, group.get("h")))))
-                for group in groups for item in group["items"]
-            ]
+            aliases = section.get("search_aliases", {})
+            passages = []
+            for group in groups:
+                theme = " · ".join(filter(None, (subset, group.get("h"))))
+                for item in group["items"]:
+                    topic = re.sub(r"\[([^\[\]]+)\]\(/viri/[^)]+\)", r"\1", item["t"])
+                    passage = dict(topic=topic, reference=item["ref"], theme=theme)
+                    if alias := aliases.get(item["t"]) or aliases.get(section["title"]):
+                        passage["alias"] = alias
+                    passages.append(passage)
             if grouped:
                 category_passages.extend(passages)
             else:
@@ -1006,8 +1025,15 @@ def scripture_set_disclosure(group, key, lang, alternate):
     description = rich(group["description"])
     dbs_url = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"][f"url_{lang}"]
     body = "\n".join(handbook_scripture_content(group, key, lang, heading_tag="h4", dbs_url=dbs_url))
-    share = "Share" if lang == "en" else "Deli"
-    return (f'<div class="set-item" data-alt-title="{esc(alternate)}"><button class="set-share" type="button" aria-label="{share} — {title}" '
+    share = "Share" if lang == "en" else "Delite"
+    # Search has always accepted the set title in either language.
+    aliases = list(group.get("search_aliases", {}).values())
+    other_title = alternate["title"]
+    if previous := alternate.get("search_aliases", {}).get(other_title):
+        aliases.append(previous)
+    aliases = " ".join(aliases)
+    search = f' data-aliases="{esc(aliases)}"' if aliases else ""
+    return (f'<div class="set-item" data-alt-title="{esc(other_title)}"{search}><button class="set-share" type="button" aria-label="{share} — {title}" '
             f'aria-haspopup="dialog" hidden>{ICON_SHARE}</button><details class="scripture-set" id="{anchor}-section">\n'
             f'<summary id="{anchor}" aria-labelledby="{anchor}-title" aria-describedby="{anchor}-description">'
             f'<h3 aria-labelledby="{anchor}-title"><span id="{anchor}-title" data-key="{key}-h">{title}</span>'
@@ -1018,7 +1044,7 @@ def scripture_set_disclosure(group, key, lang, alternate):
 
 def scripture_directory(categories, label, lang):
     search_label, placeholder, clear, result_count, no_results = (
-        ("Iščite po sklopih", "Naslov, tema ali odlomek", "Počisti",
+        ("Iščite po sklopih", "Naslov, tema ali odlomek", "Počistite",
          "Zadetki ({count})", "Noben sklop ne ustreza iskanju.")
         if lang == "sl" else
         ("Search Scripture sets", "Title, topic, or Bible reference", "Clear",
@@ -1027,9 +1053,9 @@ def scripture_directory(categories, label, lang):
     links = "".join(f'<li><a href="#{esc(category["id"])}">{esc(category["title"])}'
                     '</a></li>' for category in categories)
     recovery = ("Clear search and show all Scripture sets" if lang == "en" else
-                "Počisti iskanje in prikaži vse svetopisemske sklope")
-    hint = ("Select a Scripture reference to use it in a Discovery Bible Study." if lang == "en" else
-            "Izberite svetopisemski odlomek, da ga uporabite pri Odkrivanju Svetega pisma.")
+                "Počistite iskanje in prikažite vse svetopisemske sklope")
+    hint = ("Select a reference to open the DBS questions with that passage already selected." if lang == "en" else
+            "Ko izberete svetopisemski sklic, se odprejo vprašanja za Odkrivanje Svetega pisma z že izbranim odlomkom.")
     return ('<div class="wrap"><div class="scripture-directory">'
             '<nav class="scripture-category-nav" aria-labelledby="scripture-category-heading">'
             f'<details><summary><h2 id="scripture-category-heading">{esc(label)}{DISCLOSURE_ICON}</h2></summary><ul role="list">{links}</ul></details></nav>'
@@ -1087,18 +1113,18 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None, fo
         nav = scripture_directory(categories, nav_label, lang) if categories else overview_nav(groups, nav_label)
         content.append(nav)
     if categories:
-        alternate = {item["id"]: item["title"] for block in alternate_blocks if block.get("categories")
+        alternate = {item["id"]: item for block in alternate_blocks if block.get("categories")
                      for item in block["sections"] + block["categories"]}
         for i, category in enumerate(categories, 1):
             anchor = esc(category["id"])
             title = esc(category["title"])
             # End on ivory so the paper-colored related section has a clear boundary.
             band = " paper" if (len(categories) - i) % 2 else ""
-            sets = "\n".join(scripture_set_disclosure(group, f"{k}.{j}", lang, alternate.get(group["id"], ""))
+            sets = "\n".join(scripture_set_disclosure(group, f"{k}.{j}", lang, alternate[group["id"]])
                              for j, group in enumerate(groups, 1) if group["category"] == category["id"])
             content.append(f'<section class="handbook-section handbook-band scripture-category{band}" '
                            f'aria-labelledby="{anchor}"><div class="wrap"><div class="handbook-copy">'
-                           f'<h2 id="{anchor}" data-alt-title="{esc(alternate.get(anchor, ""))}" tabindex="-1">{title}</h2>\n{sets}</div></div></section>')
+                           f'<h2 id="{anchor}" data-alt-title="{esc(alternate[anchor]["title"])}" tabindex="-1">{title}</h2>\n{sets}</div></div></section>')
         content.append('<script src="/assets/vendor/qrcode-2.0.4.js" defer></script>')
         content.append('<script src="/viri/bible-reference.js" defer></script>')
         content.append('<script src="/viri/scripture-sets.js" defer></script>')
@@ -1256,6 +1282,8 @@ def tool_ui(tool_id, lang):
         "biti-napolnjen-s-svetim-duhom", "molitev-poslusanja", "molitveni-koledar",
         "sejmo-myfriends", "vizija", "molitev-za-svobodo", "pouk",
         "molitveni-sprehod", "post", "duhovniska-molitev", "multiply-app",
+        "odkrivanje-svetega-pisma", "ukoreninimo-se-myfriends", "diagram-treh-krogov",
+        "molitev-preobrazbe", "svetopisemski-sklopi",
     }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
@@ -1386,7 +1414,7 @@ def build(tool, lang):
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
                     tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers,
-                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends"}),
+                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends", "ukoreninimo-se-myfriends"}),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
@@ -1425,6 +1453,11 @@ def build(tool, lang):
             translations = json.dumps(reference_translations(lang), ensure_ascii=False, separators=(",", ":"))
             body += ('<script type="application/json" class="dbs-reference-translations">'
                      + translations.replace("<", "\\u003c") + '</script>')
+            library = scripture_library(lang)
+            if library.get("reference_aliases") or library.get("book_aliases"):
+                aliases = dict(books=library.get("book_aliases", {}), refs=library.get("reference_aliases", {}))
+                body += ('<script type="application/json" class="dbs-reference-aliases">'
+                         + json.dumps(aliases, ensure_ascii=False).replace("<", "\\u003c") + '</script>')
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     elif pathway_hero:
         intro, overview, *closing_blocks = c["blocks"]

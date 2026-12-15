@@ -170,6 +170,22 @@
   const translations = JSON.parse(page.querySelector('.dbs-reference-translations').textContent);
   const referenceKey = value => value.toLowerCase().replace(/[‐‑‒–—−]/g, '-').replace(/\s+/g, '');
   const equivalents = new Map(Object.entries(translations).map(([ref, other]) => [referenceKey(ref), other]));
+  const aliases = JSON.parse(page.querySelector('.dbs-reference-aliases')?.textContent || '{}');
+  const books = Object.entries(aliases.books || {});
+  const legacy = new Map(Object.entries(aliases.refs || {}).map(([ref, current]) => [referenceKey(ref), current]));
+  const catalog = new Map([...known].map(ref => [referenceKey(ref), ref]));
+  // Resolve only exact old catalog links. Typed references bypass this migration.
+  function inboundReference(value) {
+    if (!value || known.has(value)) return value;
+    const corrected = legacy.get(referenceKey(value));
+    if (corrected && known.has(corrected)) return corrected;
+    for (const [old, book] of books) {
+      if (value.toLowerCase().startsWith(old.toLowerCase() + ' ')) {
+        return catalog.get(referenceKey(book + value.slice(old.length))) || value;
+      }
+    }
+    return value;
+  }
   function setReference(value) {
     passage = validReference(value) ? value : '';
     reference.textContent = passage;
@@ -177,7 +193,7 @@
     updateLanguage();
   }
 
-  const incoming = restored ? restored.passage : params.get('ref');
+  const incoming = restored ? restored.passage : inboundReference(params.get('ref'));
   setReference(incoming === '' || validReference(incoming) ? incoming : draft.reference);
   clear.hidden = !reference.textContent;
   suggestion?.querySelector('button').addEventListener('click', event => selectPassage(event.currentTarget.value));
@@ -201,13 +217,15 @@
   }
 
   function renderResults() {
-    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    let query = normalize(inboundReference(search.value));
+    for (const [old, book] of books) query = query.replaceAll(normalize(old), normalize(book));
+    const terms = query.trim().split(/\s+/).filter(Boolean);
     const searchingAll = set === 'other' && scope.value === '';
     const active = searchingAll ? (terms.length ? otherCollections : []) :
       [set === 'other' ? otherCollections[Number(scope.value)] : collections[Number(set)]];
     list.classList.toggle('dbs-journey', !searchingAll && active[0].numbered);
     const matches = active.flatMap(collection => collection.passages.flatMap((item, index) => {
-      const text = normalize([collection.title, item.theme, item.topic, item.reference].join(' '));
+      const text = normalize([collection.title, item.theme, item.topic, item.reference, item.alias].join(' '));
       if (!searchLabel.hidden && !terms.every(term => text.includes(term))) return [];
       const allSetsCaption = collection.grouped ? `${collection.title} · ${item.theme}` : collection.title;
       return [{ item, position: index + 1, subtitle: searchingAll ? allSetsCaption : item.theme }];

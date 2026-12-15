@@ -39,7 +39,7 @@
     const title = normalize(summary.querySelector('span').textContent);
     const alternate = normalize(node.dataset.altTitle);
     const category = normalize(home.querySelector('h2').dataset.altTitle);
-    return {node, home, set, summary, updateSummary, preview, rows, titles:[title, alternate], topics:texts(topics),
+    return {node, home, set, summary, updateSummary, preview, rows, titles:[title, alternate], topics:texts(topics) + " " + normalize(node.dataset.aliases || ""),
       text:[title, alternate, category, texts(topics), texts(prose), ...rows.map(r => normalize(r.link.textContent))].join(' ')};
   });
 
@@ -66,6 +66,12 @@
       const label = document.createElement('span');
       label.textContent = topic;
       line.append(label, link.cloneNode(true));
+      const tools = row.querySelector('td:last-child');
+      if (tools?.querySelector('a')) {
+        const practice = document.createElement('span');
+        for (const child of tools.childNodes) practice.append(child.cloneNode(true));
+        line.append(practice);
+      }
       item.preview.append(line);
     }
     const count = item.preview.childElementCount;

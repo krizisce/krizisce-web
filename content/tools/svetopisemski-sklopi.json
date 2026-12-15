@@ -16,7 +16,7 @@
     "type": "handbook",
     "nav_label": "Izberite kategorijo",
     "nav_intro": [
-     "Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri [Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma) lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timoteju 3,16–17).",
+     "Ti svetopisemski sklopi so izhodišče za ljudi na različnih stopnjah delanja učencev. Pomagajo jim odkrivati Sveto pismo in ga udejanjati v vsakdanjem življenju. Pri [Odkrivanju Svetega pisma](/viri/odkrivanje-svetega-pisma) lahko uporabite kateri koli odlomek. Vse Sveto pismo je navdihnjeno od Boga. Uči, graja, popravlja in vzgaja v pravičnosti ter nas usposablja za vsako dobro delo (2 Timotej 3,16–17).",
      "Ne veste, kje začeti? Za prvi pogovor s prijateljem poskusite z [Življenjskimi načeli](#life-principles). Če želite nekomu predstaviti Jezusa, izberite [10 zgodb upanja](#stories-of-hope), če pa želite skupaj odkrivati širšo svetopisemsko zgodbo, izberite sklop [Od Geneze do Jezusa](#genesis-to-jesus)."
     ],
     "sections": [
@@ -38,7 +38,7 @@
          "Življenje prve cerkve: Apostolska dela 2,42–47",
          "Premisliti, koliko stane: Luka 14,25–35",
          "Delati učence: Matej 28,16–20",
-         "Predajati naprej, kar se naučimo: 2 Timoteju 2,1–10",
+         "Predajati naprej, kar se naučimo: 2 Timotej 2,1–10",
          "Živeti po Duhu: Galačanom 5,16–26",
          "Prebivati v Jezusu: Janez 15,1–8",
          "Zaupati Očetu: Matej 6,25–34"
@@ -204,7 +204,7 @@
        {
         "steps": [
          "Učimo se poslušati: 1 Samuel 3,1–18",
-         "Bog pokliče Mojzesa: Eksodus 3,1–15",
+         "Bog pokliče Mojzesa: 2 Mojzes 3,1–15",
          "Bog se sreča z Elijem: 1 Kralji 19,1–18",
          "Poslušati Jezusa: Luka 10,38–42",
          "Prepoznati pastirjev glas: Janez 10,1–18",
@@ -299,6 +299,7 @@
        {
         "items": [
          "Ljubezen: Janez 15,1–11",
+         "Svoboda: Janez 8,31–36",
          "Molitev: Luka 11,1–13",
          "Skrb: Matej 25,31–40"
         ]
@@ -348,7 +349,22 @@
        }
       ],
       "category": "sets-discipleship-and-community",
-      "description": "Spoznajte in vadite pet gibanj delanja učencev, od prebivanja v Jezusu do tega, da drugim pomagate delati učence v njihovih mrežah odnosov."
+      "description": "Spoznajte in vadite pet gibanj delanja učencev, od prebivanja v Jezusu do tega, da drugim pomagate delati učence v njihovih mrežah odnosov.",
+      "practice_targets": {
+       "Ljubezen": "love",
+       "Svoboda": "molitev-za-svobodo",
+       "Molitev": "pray",
+       "Skrb": "care",
+       "Delimo": "share",
+       "Doživimo": "experience",
+       "Povežimo": "connect",
+       "Pošljimo": "release",
+       "Zbirajmo se": "gather",
+       "Odkrivajmo": "discover",
+       "Praznujmo": "celebrate",
+       "Posvetimo se": "commit",
+       "Pet služb": "pet-sluzb"
+      }
      },
      {
       "id": "people-of-peace",
@@ -531,6 +547,10 @@
           "ref": "Marko 12,41–44"
          },
          {
+          "t": "Bodite pripravljeni",
+          "ref": "Marko 13,32–37"
+         },
+         {
           "t": "Sovražniki",
           "ref": "Luka 6,27–36"
          },
@@ -566,6 +586,10 @@
          {
           "t": "Pot",
           "ref": "Janez 14,1–14"
+         },
+         {
+          "t": "Rojevanje sadu",
+          "ref": "Janez 15,1–11"
          }
         ]
        }
@@ -601,9 +625,9 @@
       "content": [
        {
         "steps": [
-         "Bog, ki vidi: Geneza 16,1–16",
-         "Bog sliši svoje ljudstvo: Eksodus 3,1–15",
-         "Bog pove, kakšen je: Eksodus 34,1–9",
+         "Bog, ki vidi: 1 Mojzes 16,1–16",
+         "Bog sliši svoje ljudstvo: 2 Mojzes 3,1–15",
+         "Bog pove, kakšen je: 2 Mojzes 34,1–9",
          "Gospod je moj pastir: Psalm 23,1–6",
          "Bog me pozna: Psalm 139,1–18",
          "Bog in prebivalci Niniv: Jona 3,1–4,11",
@@ -659,7 +683,7 @@
          "Kaj Gospod pričakuje?: Mihej 6,6–8",
          "Izročilo in srce: Marko 7,1–23",
          "Kako živimo vero na skrivnem: Matej 6,1–18",
-         "Dva človeka molita: Luka 18,9–14",
+         "Dve osebi molita: Luka 18,9–14",
          "Verski voditelj obišče Jezusa: Janez 3,1–21",
          "Največja zapoved: Marko 12,28–34",
          "Kaj je najpomembnejše?: Matej 23,23–28",
@@ -667,7 +691,10 @@
          "Vera v dejanjih: Jakob 2,14–26"
         ]
        }
-      ]
+      ],
+      "search_aliases": {
+       "Dve osebi molita": "Dva človeka molita"
+      }
      },
      {
       "id": "beginning-with-jesus",
@@ -832,14 +859,14 @@
          "Sejalec in vrste zemlje: Marko 4,1–20",
          "Rastoče Božje kraljestvo: Marko 4,21–34",
          "Jezus pomiri vihar: Marko 4,35–41",
-         "Jezus osvobodi človeka: Marko 5,1–20",
+         "Jezus osvobodi moškega: Marko 5,1–20",
          "Vera v hudi stiski: Marko 5,21–43",
          "Jezusa zavrnejo doma: Marko 6,1–6",
          "Jezus pošlje dvanajstere: Marko 6,7–13",
          "Janez Krstnik in cena resnice: Marko 6,14–29",
          "Jezus nasiti pet tisoč ljudi: Marko 6,30–44",
          "Jezus hodi po vodi: Marko 6,45–56",
-         "Kaj človeka naredi nečistega: Marko 7,1–23",
+         "Kaj osebo naredi nečisto: Marko 7,1–23",
          "Vera onkraj meja: Marko 7,24–37",
          "Jezus nasiti štiri tisoč ljudi: Marko 8,1–10",
          "Slepota in vid: Marko 8,11–26",
@@ -876,7 +903,11 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "V 52 srečanjih preberite ves Evangelij po Marku in odkrijte, kdo je Jezus, kaj je storil in kaj pomeni hoditi za njim."
+      "description": "V 52 srečanjih preberite Evangelij po Marku in odkrijte, kdo je Jezus, kaj je storil in kaj pomeni hoditi za njim.",
+      "search_aliases": {
+       "Jezus osvobodi moškega": "Jezus osvobodi človeka",
+       "Kaj osebo naredi nečisto": "Kaj človeka naredi nečistega"
+      }
      },
      {
       "id": "masculinity",
@@ -909,7 +940,7 @@
          "Stati drug ob drugem: 2 Samuel 23,8–23",
          "Prisluhniti modremu nasvetu: 1 Kralji 12,1–24",
          "Sprejeti opomin: 2 Samuel 12,1–14",
-         "Predati odgovornost: Numeri 27,12–23"
+         "Predati odgovornost: 4 Mojzes 27,12–23"
         ]
        }
       ]
@@ -924,7 +955,7 @@
         "steps": [
          "David pred Goljatom: 1 Samuel 17,12–50",
          "Predanost z vsem srcem: Marko 10,17–31",
-         "Abrahamova preizkušnja: Geneza 22,1–19",
+         "Abrahamova preizkušnja: 1 Mojzes 22,1–19",
          "Peter se uči gledati drugače: Apostolska dela 10,1–23",
          "Poslani kot priče: Apostolska dela 1,1–11",
          "Vera doma: Jozue 24,1–27"
@@ -941,7 +972,7 @@
        {
         "steps": [
          "Pogum pod pritiskom: Daniel 3,1–30",
-         "Preveč zahtev: Numeri 11,4–34",
+         "Preveč zahtev: 4 Mojzes 11,4–34",
          "Pavel in Sila v ječi: Apostolska dela 16,16–40",
          "Ko nam spodleti: Luka 22,54–62",
          "Napetost doma: Luka 15,11–32",
@@ -952,7 +983,7 @@
      },
      {
       "id": "measuring-up",
-      "title": "Ko se ti zdi, da nisi dovolj dober",
+      "title": "Ko se vam zdi, da niste dovolj dobri",
       "category": "sets-men",
       "description": "Razmislite o odgovornosti, skrbeh in zadovoljstvu, ko se vam zdi, da se morate v službi nenehno dokazovati.",
       "content": [
@@ -961,12 +992,15 @@
          "Delavci v vinogradu: Matej 20,1–16",
          "Uporabiti, kar nam je zaupano: Matej 25,14–30",
          "Kaj lahko zaupamo Bogu?: Sodniki 7,1–25",
-         "Delati pod hudim pritiskom: Eksodus 5,1–21",
-         "Ko nas prevzame skrb: Eksodus 5,22–6,12",
-         "Biti zadovoljen: Geneza 13,1–18"
+         "Delati pod hudim pritiskom: 2 Mojzes 5,1–21",
+         "Ko nas prevzame skrb: 2 Mojzes 5,22–6,12",
+         "Biti zadovoljen: 1 Mojzes 13,1–18"
         ]
        }
-      ]
+      ],
+      "search_aliases": {
+       "Ko se vam zdi, da niste dovolj dobri": "Ko se ti zdi, da nisi dovolj dober"
+      }
      },
      {
       "id": "issues-men-face",
@@ -995,7 +1029,7 @@
        {
         "steps": [
          "Jezus sprejme ženo, ki jo drugi obsojajo: Janez 7,53–8,11",
-         "Lea in Rahela: Geneza 29,31–30,24",
+         "Lea in Rahela: 1 Mojzes 29,31–30,24",
          "Kraljica iz Sabe išče modrost: 1 Kralji 10,1–13",
          "Ljubezen ob Jezusovih nogah: Luka 7,36–50",
          "Žena pripravi prostor za Elizeja: 2 Kralji 4,8–37",
@@ -1012,11 +1046,11 @@
       "content": [
        {
         "steps": [
-         "Ko se ljubezen zaplete: Geneza 29,1–30",
-         "Ko se življenje nepričakovano obrne: Jona 1,1–17",
+         "Ko se ljubezen zaplete: 1 Mojzes 29,1–30",
+         "Ko se življenje nepričakovano obrne: Jona 1,1–2,1",
          "Graditi na trdnih tleh: Matej 7,24–29",
-         "Pričakovanja v družini: Geneza 27,1–40",
-         "Ko se zaupanje poruši: Geneza 16,1–16",
+         "Pričakovanja v družini: 1 Mojzes 27,1–40",
+         "Ko se zaupanje poruši: 1 Mojzes 16,1–16",
          "Srečati Jezusa v žalosti: Janez 20,1–18"
         ]
        }
@@ -1049,10 +1083,10 @@
        {
         "steps": [
          "Spremembe v odnosih: Ruta 1,1–22",
-         "Selitev: Geneza 11,27–12,9",
+         "Selitev: 1 Mojzes 11,27–12,9",
          "Sprememba pri delu: Luka 5,1–11",
          "Ko otroci odraščajo: Luka 2,41–52",
-         "Pred novim življenjskim obdobjem: Geneza 18,1–15",
+         "Pred novim življenjskim obdobjem: 1 Mojzes 18,1–15",
          "Nov začetek z Bogom: Janez 4,7–30"
         ]
        }
@@ -1068,7 +1102,7 @@
         "steps": [
          "Deliti žalost drugega: Janez 11,1–44",
          "Izbrati, kar je pomembno: Luka 10,38–42",
-         "Sprejeti pomoč: Eksodus 18,1–27",
+         "Sprejeti pomoč: 2 Mojzes 18,1–27",
          "Spregovoriti: Estera 4,6–17; 7,1–10",
          "Voditi s pogumom: Sodniki 4,1–24",
          "Biti v miru s seboj: Luka 2,41–52"
@@ -1085,9 +1119,9 @@
        {
         "steps": [
          "Lidija pri delu: Apostolska dela 16,11–15",
-         "Postati eno: Geneza 2,4–25",
+         "Postati eno: 1 Mojzes 2,4–25",
          "Priskilin dar: Apostolska dela 18,1–4.18–28",
-         "Razdeliti si breme: Eksodus 18,1–27",
+         "Razdeliti si breme: 2 Mojzes 18,1–27",
          "Tamarina zgodba: 2 Samuel 13,1–22",
          "Jezus opazi ženo v stiski: Marko 5,24–34"
         ]
@@ -1105,7 +1139,7 @@
          "Elija se počuti samega: 1 Kralji 19,1–18",
          "Dejanje ljubezni: Luka 7,36–50",
          "Deliti življenje: Apostolska dela 2,42–47",
-         "Ustvarjeni za bližino: Geneza 2,4–25",
+         "Ustvarjeni za bližino: 1 Mojzes 2,4–25",
          "Čas zase in čas z drugimi: Marko 1,29–39",
          "Lidija odpre svoj dom: Apostolska dela 16,11–15"
         ]
@@ -1121,10 +1155,10 @@
        {
         "steps": [
          "Zaslužiti za življenje: 2 Kralji 4,1–7",
-         "Odzvati se v krizi: Geneza 39,1–23",
+         "Odzvati se v krizi: 1 Mojzes 39,1–23",
          "Živeti z zdravstvenimi težavami: Janez 5,1–15",
          "Gospodariti s tem, kar imamo: Matej 25,14–30",
-         "Spoprijeti se z napetostmi v družini: Geneza 21,1–21",
+         "Spoprijeti se z napetostmi v družini: 1 Mojzes 21,1–21",
          "Najti spodbudo: Apostolska dela 18,5–17"
         ]
        }
@@ -1156,12 +1190,12 @@
       "content": [
        {
         "steps": [
-         "Iskati partnerja: Geneza 24,1–29.50–67",
+         "Iskati partnerja: 1 Mojzes 24,1–29.50–67",
          "Vaditi samoobvladovanje: Sodniki 14,1–20",
          "Par, ki služi skupaj: Apostolska dela 18,1–4.18–28",
          "Prositi za modrost: 1 Kralji 3,1–28",
          "Soočiti se s strahovi: Sodniki 6,1–40",
-         "Učiti se čakati: Geneza 29,1–30"
+         "Učiti se čakati: 1 Mojzes 29,1–30"
         ]
        }
       ]
@@ -1177,7 +1211,7 @@
          "Poželenje in skušnjava: 2 Samuel 11,1–27",
          "Prevzeti odgovornost: 2 Samuel 12,1–14",
          "Samson in Dalila: Sodniki 16,1–22",
-         "Potrpežljivo čakati: Geneza 29,1–30",
+         "Potrpežljivo čakati: 1 Mojzes 29,1–30",
          "Sprejeti odpuščanje: Luka 7,36–50",
          "Najti moč, ko se čutimo ujete: 2 Kralji 6,8–23"
         ]
@@ -1192,12 +1226,12 @@
       "content": [
        {
         "steps": [
-         "Izbirati prijatelje: 1 Samuel 20,1–42",
+         "Izbirati prijatelje: 1 Samuel 20,1–21,1",
          "Upati si zaupati: Matej 18,21–35",
-         "Kje si ustvariti dom: Numeri 9,15–10,36",
+         "Kje si ustvariti dom: 4 Mojzes 9,15–10,36",
          "Čemu posvetiti življenje: Luka 10,25–37",
          "Uporabiti svoje darove: 1 Samuel 16,14–23",
-         "Zaupati prihodnost Bogu: Geneza 8,1–22"
+         "Zaupati prihodnost Bogu: 1 Mojzes 8,1–22"
         ]
        }
       ]
@@ -1210,12 +1244,12 @@
       "content": [
        {
         "steps": [
-         "Izak in Rebeka: Geneza 24,1–29.50–67",
+         "Izak in Rebeka: 1 Mojzes 24,1–29.50–67",
          "Medsebojno spoštovanje: Ruta 2,1–23",
-         "Ljubezen, ki počaka: Geneza 29,1–30",
+         "Ljubezen, ki počaka: 1 Mojzes 29,1–30",
          "Služiti drug drugemu: Janez 13,1–17",
-         "Skupna življenjska pot: Geneza 2,4–25",
-         "Veseliti se drug drugega: Visoka pesem 6,13–8,4"
+         "Skupna življenjska pot: 1 Mojzes 2,4–25",
+         "Veseliti se drug drugega: Visoka pesem 7,1–8,4"
         ]
        }
       ]
@@ -1228,7 +1262,7 @@
       "content": [
        {
         "steps": [
-         "Delovati kot ekipa: Geneza 2,4–25",
+         "Delovati kot ekipa: 1 Mojzes 2,4–25",
          "Vzeti si čas drug za drugega: Luka 10,38–42",
          "Delo in njegove zahteve: Matej 20,1–16",
          "Jezus si vzame čas zase: Marko 1,29–39",
@@ -1248,9 +1282,9 @@
         "steps": [
          "Moč predanosti: Matej 1,18–25",
          "Moč besed: 2 Samuel 6,1–23",
-         "Ravnati brez premisleka: Geneza 16,1–16",
-         "Soočiti se z nesoglasjem: Geneza 21,1–21",
-         "Ko krivimo drug drugega: Geneza 3,1–24",
+         "Ravnati brez premisleka: 1 Mojzes 16,1–16",
+         "Soočiti se z nesoglasjem: 1 Mojzes 21,1–21",
+         "Ko krivimo drug drugega: 1 Mojzes 3,1–24",
          "Učiti se medsebojnega spoštovanja: Efežanom 5,22–6,9"
         ]
        }
@@ -1268,7 +1302,7 @@
          "Izražati naklonjenost: Visoka pesem 1,15–2,15",
          "Hrepenenje in ponovno srečanje: Visoka pesem 2,16–3,11",
          "Veseliti se drug drugega: Visoka pesem 5,9–6,9",
-         "Nežnost in želja: Visoka pesem 6,13–8,4",
+         "Nežnost in želja: Visoka pesem 7,1–8,4",
          "Moč zveste ljubezni: Visoka pesem 8,5–14"
         ]
        }
@@ -1283,8 +1317,8 @@
        {
         "steps": [
          "Upanje za vso hišo: Apostolska dela 16,16–40",
-         "Moliti za druge: Geneza 18,16–33",
-         "Bogu zaupati, kar imamo radi: Geneza 22,1–19",
+         "Moliti za druge: 1 Mojzes 18,16–33",
+         "Bogu zaupati, kar imamo radi: 1 Mojzes 22,1–19",
          "Postaviti Boga na prvo mesto: 1 Kralji 10,23–11,13",
          "Skupnost, ki moli: Apostolska dela 12,1–19",
          "Družina ob križu: Janez 19,16–27"
@@ -1302,7 +1336,7 @@
         "steps": [
          "Ko se življenje sesuje: Job 1,1–22",
          "Razblinjeno upanje: 2 Kralji 4,8–37",
-         "Žalovanje v zakonu: Geneza 29,31–30,24",
+         "Žalovanje v zakonu: 1 Mojzes 29,31–30,24",
          "Ana izlije svoje srce: 1 Samuel 1,1–28",
          "Jezus joka z žalujočimi: Janez 11,1–44",
          "David žaluje za otrokom: 2 Samuel 12,15–25"
@@ -1322,7 +1356,7 @@
          "Jezusa prinesejo v tempelj: Luka 2,21–40",
          "Pričakovanja staršev: Matej 20,20–28",
          "Soočiti se s težavnim vedenjem: 1 Samuel 3,1–21",
-         "Zaupati otroka Bogu: Geneza 22,1–19",
+         "Zaupati otroka Bogu: 1 Mojzes 22,1–19",
          "Praznovati vrnitev domov: Luka 15,11–32"
         ]
        }
@@ -1336,9 +1370,9 @@
       "content": [
        {
         "steps": [
-         "Čas za počitek: Eksodus 16,1–35",
+         "Čas za počitek: 2 Mojzes 16,1–35",
          "Za skupno mizo: Janez 13,1–17",
-         "Izročilo, ki pripoveduje zgodbo: Eksodus 12,1–30",
+         "Izročilo, ki pripoveduje zgodbo: 2 Mojzes 12,1–30",
          "Skupaj ustvarjati spomine: Marko 6,30–44",
          "Skupaj slaviti Boga: Apostolska dela 2,42–47",
          "Spominjati se, kaj je Bog storil: Jozue 3,14–4,24"
@@ -1355,11 +1389,11 @@
        {
         "steps": [
          "Otrok, ki preseneti starše: Luka 2,41–52",
-         "Odločitve in njihove posledice: Geneza 3,1–24",
+         "Odločitve in njihove posledice: 1 Mojzes 3,1–24",
          "Postavljati meje: 1 Samuel 3,1–21",
-         "Odzvati se na jezo: Numeri 11,4–34",
-         "Tekmovalnost med sorojenci: Geneza 25,19–34",
-         "Jakob se bojuje z Bogom: Geneza 32,22–32"
+         "Odzvati se na jezo: 4 Mojzes 11,4–34",
+         "Tekmovalnost med sorojenci: 1 Mojzes 25,19–34",
+         "Jakob se bojuje z Bogom: 1 Mojzes 32,23–33"
         ]
        }
       ]
@@ -1374,10 +1408,10 @@
         "steps": [
          "Napetosti v družini: Luka 15,11–32",
          "Ko starši ne razumejo: Luka 2,41–52",
-         "Jeza in nepotrpežljivost: Eksodus 32,1–35",
+         "Jeza in nepotrpežljivost: 2 Mojzes 32,1–35",
          "Težke odločitve: Sodniki 14,1–20",
          "Odgovornost staršev: 1 Samuel 3,1–21",
-         "Razumevanje med sorojenci: Geneza 37,1–11"
+         "Razumevanje med sorojenci: 1 Mojzes 37,1–11"
         ]
        }
       ]
@@ -1390,8 +1424,8 @@
       "content": [
        {
         "steps": [
-         "Mojzesa posvojijo: Eksodus 1,22–2,25",
-         "Hagara in Izmael: Geneza 21,1–21",
+         "Mojzesa posvojijo: 2 Mojzes 1,22–2,25",
+         "Hagara in Izmael: 1 Mojzes 21,1–21",
          "Mati, ki sama vzgaja otroka: 1 Kralji 17,1–24",
          "Mož, slep od rojstva: Janez 9,1–34",
          "Otrok z nepričakovanimi darovi: Luka 2,41–52",
@@ -1422,7 +1456,7 @@
       "id": "discovering-my-identity",
       "title": "Odkrivam, kdo sem",
       "category": "sets-youth",
-      "description": "Razmisli o tem, kdo si, o svojih darovih in negotovosti ter o tem, kaj pomeni, da te Jezus kliče.",
+      "description": "Razmislite o tem, kdo ste, o svojih darovih in negotovosti ter o tem, kaj pomeni, da vas Jezus kliče.",
       "content": [
        {
         "steps": [
@@ -1448,7 +1482,7 @@
          "Kaj Bog vidi v nas: 1 Samuel 16,1–13",
          "Biti to, kar sem: 1 Samuel 17,12–50",
          "Začetek prijateljstva: 1 Samuel 18,1–30",
-         "Prijateljstvo pod pritiskom: 1 Samuel 20,1–42",
+         "Prijateljstvo pod pritiskom: 1 Samuel 20,1–21,1",
          "Prijatelji, ki pridejo na pomoč: Marko 2,1–12"
         ]
        }
@@ -1458,11 +1492,11 @@
       "id": "what-do-i-believe",
       "title": "Kaj verujem?",
       "category": "sets-youth",
-      "description": "Spoznaj osnove krščanske vere skozi zgodbe o Bogu, Jezusu, Svetem Duhu in prvi cerkvi.",
+      "description": "Spoznajte osnove krščanske vere skozi zgodbe o Bogu, Jezusu, Svetem Duhu in prvi cerkvi.",
       "content": [
        {
         "steps": [
-         "Bog ustvari svet: Geneza 1,1–2,3",
+         "Bog ustvari svet: 1 Mojzes 1,1–2,3",
          "Obljuba o Jezusu: Luka 1,26–38",
          "Pogum po Svetem Duhu: Apostolska dela 4,1–31",
          "Življenje v cerkvi: Apostolska dela 4,32–37",
@@ -1476,12 +1510,12 @@
       "id": "surviving-day-to-day",
       "title": "Ko je že vsakdan izziv",
       "category": "sets-youth",
-      "description": "Razmisli o pritisku, osamljenosti, razočaranju in neuspehu v vsakdanjem življenju.",
+      "description": "Razmislite o pritisku, osamljenosti, razočaranju in neuspehu v vsakdanjem življenju.",
       "content": [
        {
         "steps": [
          "Soočiti se z viharjem: Marko 4,35–41",
-         "Naporni vsakdan: Eksodus 5,1–21",
+         "Naporni vsakdan: 2 Mojzes 5,1–21",
          "Dobro uporabiti svoje sposobnosti: Matej 25,14–30",
          "Ko se počutim sam: Marko 14,32–42",
          "Soočiti se z razočaranjem: Matej 26,47–56",
@@ -1512,7 +1546,7 @@
       "id": "tough-choices-for-youth",
       "title": "Težke odločitve mladih",
       "category": "sets-youth",
-      "description": "Odkrij, kako lahko vera oblikuje tvoje odločitve ob pritisku vrstnikov, skušnjavah in težkih okoliščinah.",
+      "description": "Odkrijte, kako lahko vera oblikuje vaše odločitve ob pritisku vrstnikov, skušnjavah in težkih okoliščinah.",
       "content": [
        {
         "steps": [
@@ -1521,10 +1555,13 @@
          "Spregovoriti o skrivnostih: 2 Samuel 12,1–14",
          "Ko drugi pritiskajo nate: Marko 6,14–29",
          "Vedeti, kdaj reči ne: Daniel 1,1–21",
-         "Postaviti se za to, v kar verjameš: Daniel 6,1–24"
+         "Postaviti se za to, v kar verjamete: Daniel 6,2–25"
         ]
        }
-      ]
+      ],
+      "search_aliases": {
+       "Postaviti se za to, v kar verjamete": "Postaviti se za to, v kar verjameš"
+      }
      },
      {
       "id": "relationships-at-work",
@@ -1535,7 +1572,7 @@
        {
         "steps": [
          "Služiti ob drugih: Marko 10,35–45",
-         "Odnosi s težavnim vodjem: 1 Samuel 24,1–22",
+         "Odnosi s težavnim vodjem: 1 Samuel 24,2–23",
          "Velikodušno ravnati z oblastjo: Ruta 2,1–23",
          "Izkazati milost tekmecem: 2 Kralji 6,8–23",
          "Sprejeti Božje vodstvo: Sodniki 7,1–25",
@@ -1553,11 +1590,11 @@
        {
         "steps": [
          "Najti mir v viharju: Marko 4,35–41",
-         "Soočiti se s slabim ravnanjem pri delu: Geneza 39,1–23",
-         "Prinesti potrebe drugih pred Boga: Geneza 18,16–33",
-         "Ko se načrti sesujejo: Geneza 11,1–9",
+         "Soočiti se s slabim ravnanjem pri delu: 1 Mojzes 39,1–23",
+         "Prinesti potrebe drugih pred Boga: 1 Mojzes 18,16–33",
+         "Ko se načrti sesujejo: 1 Mojzes 11,1–9",
          "Narediti prostor za počitek: Marko 6,30–44",
-         "Dovoliti drugim, da pomagajo: Eksodus 17,1–16"
+         "Dovoliti drugim, da pomagajo: 2 Mojzes 17,1–16"
         ]
        }
       ]
@@ -1589,10 +1626,10 @@
        {
         "steps": [
          "Ko se mi delo zdi pod častjo: Janez 13,1–17",
-         "Ko nalogi nisem kos: Eksodus 18,1–27",
-         "Ko izgubim delo: Geneza 37,12–36",
-         "Klic v puščavi: Eksodus 3,1–22",
-         "Ko delo izgubi smisel: Eksodus 5,1–21",
+         "Ko nalogi nisem kos: 2 Mojzes 18,1–27",
+         "Ko izgubim delo: 1 Mojzes 37,12–36",
+         "Klic v puščavi: 2 Mojzes 3,1–22",
+         "Ko delo izgubi smisel: 2 Mojzes 5,1–21",
          "Najti delo, ki mi nekaj pomeni: Apostolska dela 16,1–32"
         ]
        }
@@ -1607,14 +1644,17 @@
        {
         "steps": [
          "Najti razlog za nov začetek: Janez 5,1–15",
-         "Biti navzoč za človeka pred menoj: Apostolska dela 8,26–40",
-         "Razmisliti o novi smeri: Geneza 11,27–12,9",
+         "Biti prisoten za osebo pred menoj: Apostolska dela 8,26–40",
+         "Razmisliti o novi smeri: 1 Mojzes 11,27–12,9",
          "Videti, kaj lahko Bog naredi po meni: Luka 5,1–11",
-         "Premisliti o svoji drži: Jona 1,1–17",
+         "Premisliti o svoji drži: Jona 1,1–2,1",
          "Odločiti se, ali ostati ali oditi: Sodniki 6,1–40"
         ]
        }
-      ]
+      ],
+      "search_aliases": {
+       "Biti prisoten za osebo pred menoj": "Biti navzoč za človeka pred menoj"
+      }
      },
      {
       "id": "entrepreneurs",
@@ -1624,12 +1664,12 @@
       "content": [
        {
         "steps": [
-         "Sprejeti prvo tveganje: Geneza 31,1–21",
-         "Ko je na kocki moj ugled: Geneza 31,22–55",
-         "Premisliti o osebni ceni: Geneza 32,1–21",
-         "Opustiti občutek gotovosti: Geneza 32,22–32",
-         "Počasi napredovati: Geneza 33,1–20",
-         "Spomniti se, čemu služi uspeh: Geneza 35,1–15"
+         "Sprejeti prvo tveganje: 1 Mojzes 31,1–21",
+         "Ko je na kocki moj ugled: 1 Mojzes 31,22–32,1",
+         "Premisliti o osebni ceni: 1 Mojzes 32,2–22",
+         "Opustiti občutek gotovosti: 1 Mojzes 32,23–33",
+         "Počasi napredovati: 1 Mojzes 33,1–20",
+         "Spomniti se, čemu služi uspeh: 1 Mojzes 35,1–15"
         ]
        }
       ]
@@ -1642,11 +1682,11 @@
       "content": [
        {
         "steps": [
-         "Ustvarjeni po Božji podobi: Geneza 1,1–2,3",
+         "Ustvarjeni po Božji podobi: 1 Mojzes 1,1–2,3",
          "Jezus nas sprejema: Luka 19,1–10",
          "Bog gleda na srce: 1 Samuel 16,1–13",
          "Zdrava ponižnost: Luka 18,9–14",
-         "Bog nas usposablja: Eksodus 4,1–17",
+         "Bog nas usposablja: 2 Mojzes 4,1–17",
          "Kaj lahko damo: Marko 12,41–44"
         ]
        }
@@ -1660,7 +1700,7 @@
       "content": [
        {
         "steps": [
-         "Ujeti ob morju: Eksodus 14,10–31",
+         "Ujeti ob morju: 2 Mojzes 14,10–31",
          "Pred Goljatom: 1 Samuel 17,32–50",
          "Ko me je strah: Psalm 56,2–14",
          "Skozi najtemnejšo dolino: Psalm 23,1–6",
@@ -1720,9 +1760,9 @@
       "content": [
        {
         "steps": [
-         "Vzeti si odmor: Eksodus 16,1–35",
-         "Soočati se z zahtevami: Eksodus 17,1–16",
-         "Razdeliti si breme: Eksodus 18,1–27",
+         "Vzeti si odmor: 2 Mojzes 16,1–35",
+         "Soočati se z zahtevami: 2 Mojzes 17,1–16",
+         "Razdeliti si breme: 2 Mojzes 18,1–27",
          "Postavljati meje: Luka 10,38–42",
          "Vzeti si čas za molitev: Marko 1,29–39",
          "Skrbeti za ljudi v stiski: Matej 25,31–46"
@@ -1741,8 +1781,8 @@
          "Soočiti se s težkim prehodom: Ruta 1,1–22",
          "Najti nov pogled: Ruta 4,1–22",
          "Vprašati se, kaj je zdaj pomembno: Luka 12,13–21",
-         "Slišati Božji klic: Geneza 11,27–12,9",
-         "Najti nov način služenja: Eksodus 3,1–22",
+         "Slišati Božji klic: 1 Mojzes 11,27–12,9",
+         "Najti nov način služenja: 2 Mojzes 3,1–22",
          "Stopiti naprej v veri: Matej 14,22–33"
         ]
        }
@@ -1756,10 +1796,10 @@
       "content": [
        {
         "steps": [
-         "Pot vere: Geneza 11,27–12,9",
-         "Nikoli prestari za začetek: Geneza 6,5–7,12",
+         "Pot vere: 1 Mojzes 11,27–12,9",
+         "Nikoli prestari za začetek: 1 Mojzes 6,5–7,12",
          "Moč blagoslova: Luka 2,21–40",
-         "Predati odgovornost: Numeri 27,12–23",
+         "Predati odgovornost: 4 Mojzes 27,12–23",
          "Spominjati se Božje zvestobe: Jozue 23,1–16",
          "Z upanjem gledati naprej: Janez 11,1–44"
         ]
@@ -1776,9 +1816,9 @@
         "steps": [
          "Ko nam zmanjka odločnosti: Marko 14,32–42",
          "Zavestno se odločiti: Daniel 1,1–21",
-         "Dovolj za vsak dan: Eksodus 16,1–35",
-         "Ko nas premagajo želje: Numeri 11,4–34",
-         "Ko se želimo obrniti nazaj: Numeri 13,26–14,45",
+         "Dovolj za vsak dan: 2 Mojzes 16,1–35",
+         "Ko nas premagajo želje: 4 Mojzes 11,4–34",
+         "Ko se želimo obrniti nazaj: 4 Mojzes 13,26–14,45",
          "Vztrajati: Jozue 5,13–6,21"
         ]
        }
@@ -1795,9 +1835,9 @@
          "Upanje na vrnitev domov: Luka 15,11–32",
          "Hrepenenje po spravi: 2 Samuel 14,1–33",
          "Razmisliti o odpuščanju: Matej 18,21–35",
-         "Narediti prvi korak: Geneza 45,1–28",
-         "Pripraviti se na težko srečanje: Geneza 32,1–21",
-         "Jakob in Ezav se znova srečata: Geneza 33,1–20"
+         "Narediti prvi korak: 1 Mojzes 45,1–28",
+         "Pripraviti se na težko srečanje: 1 Mojzes 32,2–22",
+         "Jakob in Ezav se znova srečata: 1 Mojzes 33,1–20"
         ]
        }
       ]
@@ -1811,7 +1851,7 @@
        {
         "steps": [
          "Izguba sanj: Ruta 1,1–22",
-         "Soočiti se z jezo: Geneza 4,1–26",
+         "Soočiti se z jezo: 1 Mojzes 4,1–26",
          "Razmisliti o odpuščanju: Matej 18,21–35",
          "Ko se počutim spregledanega: Marko 5,24–34",
          "Bog poskrbi za mater in otroka: 1 Kralji 17,1–24",
@@ -1831,7 +1871,7 @@
          "Ko izgubo težko dojamemo: 2 Kralji 4,8–37",
          "Izraziti jezo: Ruta 1,1–22",
          "Ko rotimo Boga: 2 Samuel 12,15–25",
-         "Globoka žalost: Geneza 37,12–36",
+         "Globoka žalost: 1 Mojzes 37,12–36",
          "Živeti z izgubo: Job 2,1–10",
          "Upanje pred smrtjo: Janez 11,1–44"
         ]
@@ -1850,7 +1890,7 @@
          "Jezus povrne dostojanstvo: Marko 5,24–34",
          "Zgodba o odpuščanju: Matej 18,21–35",
          "Nisi sam: 1 Kralji 19,1–18",
-         "David ohrani varno razdaljo: 1 Samuel 24,1–22",
+         "David ohrani varno razdaljo: 1 Samuel 24,2–23",
          "Upanje na poti v Emavs: Luka 24,13–35"
         ]
        }
@@ -1869,7 +1909,7 @@
          "Priti k Jezusu po pomoč: Luka 8,26–39",
          "Priznati in spremeniti smer: 2 Kralji 23,1–25",
          "Popraviti storjeno škodo: Luka 19,1–10",
-         "Stopiti na pot svobode: Eksodus 14,5–31"
+         "Stopiti na pot svobode: 2 Mojzes 14,5–31"
         ]
        }
       ]
@@ -1945,9 +1985,9 @@
          "Marija in Marta sprejmeta Jezusa: Luka 10,38–42",
          "Ruta ostane z Naomi: Ruta 1,1–22",
          "Oče in dva sinova: Luka 15,11–32",
-         "Abram in Lot naredita prostor drug za drugega: Geneza 13,1–18",
-         "Kajn in Abel: Geneza 4,1–16",
-         "Abraham in Sara v Gerarju: Geneza 20,1–18"
+         "Abram in Lot naredita prostor drug za drugega: 1 Mojzes 13,1–18",
+         "Kajn in Abel: 1 Mojzes 4,1–16",
+         "Abraham in Sara v Gerarju: 1 Mojzes 20,1–18"
         ]
        }
       ]
@@ -2004,7 +2044,23 @@
       "id": "sets-recovery",
       "title": "Okrevanje"
      }
-    ]
+    ],
+    "book_aliases": {
+     "Geneza": "1 Mojzes",
+     "Eksodus": "2 Mojzes",
+     "Numeri": "4 Mojzes",
+     "2 Timoteju": "2 Timotej"
+    },
+    "reference_aliases": {
+     "Geneza 31,22–55": "1 Mojzes 31,22–32,1",
+     "Geneza 32,1–21": "1 Mojzes 32,2–22",
+     "Geneza 32,22–32": "1 Mojzes 32,23–33",
+     "Jona 1,1–17": "Jona 1,1–2,1",
+     "Visoka pesem 6,13–8,4": "Visoka pesem 7,1–8,4",
+     "1 Samuel 24,1–22": "1 Samuel 24,2–23",
+     "1 Samuel 20,1–42": "1 Samuel 20,1–21,1",
+     "Daniel 6,1–24": "Daniel 6,2–25"
+    }
    }
   ]
  },
@@ -2028,7 +2084,7 @@
       "id": "being-a-disciple-of-jesus",
       "title": "Being a Disciple of Jesus",
       "category": "sets-discipleship-and-community",
-      "description": "Explore what Jesus asks of those who follow him, including the cost, the commitment, and the invitation to help others follow him.",
+      "description": "Explore what Jesus asks of those who follow Him, including the cost, the commitment, and the invitation to help others follow Him.",
       "content": [
        {
         "steps": [
@@ -2178,7 +2234,7 @@
       "id": "prayer",
       "title": "Prayer",
       "category": "sets-discipleship-and-community",
-      "description": "Learn how to talk with God, bring him your needs, pray for others, and persevere in prayer, both personally and together.",
+      "description": "Learn how to talk with God, bring Him your needs, pray for others, and persevere in prayer, both personally and together.",
       "content": [
        {
         "steps": [
@@ -2202,7 +2258,7 @@
       "id": "hearing-god",
       "title": "Hearing God",
       "category": "sets-discipleship-and-community",
-      "description": "Explore how God speaks, how to recognize and discern his leading, and how to respond with faith and obedience.",
+      "description": "Explore how God speaks, how to recognize and discern His leading, and how to respond with faith and obedience.",
       "content": [
        "Try this practice together: [Listening Prayer](/viri/en/listening-prayer).",
        {
@@ -2303,6 +2359,7 @@
        {
         "items": [
          "Love: John 15:1–11",
+         "Freedom: John 8:31–36",
          "Pray: Luke 11:1–13",
          "Care: Matthew 25:31–40"
         ]
@@ -2352,7 +2409,22 @@
        }
       ],
       "category": "sets-discipleship-and-community",
-      "description": "Learn and practice the five movements of disciple-making, from abiding in Jesus to helping others make disciples in their own relationships."
+      "description": "Learn and practice the five movements of disciple-making, from abiding in Jesus to helping others make disciples in their own relationships.",
+      "practice_targets": {
+       "Love": "love",
+       "Freedom": "freedom-prayer",
+       "Pray": "pray",
+       "Care": "care",
+       "Share": "share",
+       "Experience": "experience",
+       "Connect": "connect",
+       "Release": "release",
+       "Gather": "gather",
+       "Discover": "discover",
+       "Celebrate": "celebrate",
+       "Commit": "commit",
+       "Fivefold Ministry": "fivefold-ministry"
+      }
      },
      {
       "id": "people-of-peace",
@@ -2535,6 +2607,10 @@
           "ref": "Mark 12:41–44"
          },
          {
+          "t": "Be Prepared",
+          "ref": "Mark 13:32–37"
+         },
+         {
           "t": "Enemies",
           "ref": "Luke 6:27–36"
          },
@@ -2570,6 +2646,10 @@
          {
           "t": "The Way",
           "ref": "John 14:1–14"
+         },
+         {
+          "t": "Bearing Fruit",
+          "ref": "John 15:1–11"
          }
         ]
        }
@@ -2579,7 +2659,7 @@
       "id": "stories-of-hope",
       "title": "10 Stories of Hope",
       "category": "sets-exploring-jesus",
-      "description": "Meet people who encountered Jesus in moments of need, shame, suffering, or uncertainty and discover how he responded to them.",
+      "description": "Meet people who encountered Jesus in moments of need, shame, suffering, or uncertainty and discover how He responded to them.",
       "content": [
        {
         "steps": [
@@ -2601,7 +2681,7 @@
       "id": "what-is-god-like",
       "title": "What Is God Like?",
       "category": "sets-exploring-jesus",
-      "description": "Explore what God is like through stories of how he sees, speaks to, cares for, and responds to people.",
+      "description": "Explore what God is like through stories of how He sees, speaks to, cares for, and responds to people.",
       "content": [
        {
         "steps": [
@@ -2625,7 +2705,7 @@
       "id": "seven-signs-of-john",
       "title": "Seven Signs of John",
       "category": "sets-exploring-jesus",
-      "description": "Explore seven remarkable things Jesus did and discover what they reveal about who he is and why people believe in him.",
+      "description": "Explore seven remarkable things Jesus did and discover what they reveal about who He is and why people believe in Him.",
       "content": [
        {
         "heading": "The Seven Signs"
@@ -2678,7 +2758,7 @@
       "title": "Beginning with Jesus",
       "source_tool": "cas-z-bogom",
       "category": "sets-exploring-jesus",
-      "description": "Begin a daily rhythm of spending time with God through short passages about Jesus, his love, and his invitation to follow him."
+      "description": "Begin a daily rhythm of spending time with God through short passages about Jesus, His love, and His invitation to follow Him."
      },
      {
       "id": "genesis-to-jesus",
@@ -2880,7 +2960,7 @@
        }
       ],
       "category": "sets-exploring-jesus",
-      "description": "Read the whole Gospel of Mark in 52 sessions and discover who Jesus is, what he did, and what it means to follow him."
+      "description": "Read the Gospel of Mark in 52 sessions and discover who Jesus is, what He did, and what it means to follow Him."
      },
      {
       "id": "masculinity",
@@ -3882,7 +3962,7 @@
       "id": "stories-of-jesus-for-families",
       "title": "Stories of Jesus",
       "category": "sets-families-and-kids",
-      "description": "Read one story together at a time, from Jesus coming into the world to his sending out the disciples.",
+      "description": "Read one story together at a time, from Jesus coming into the world to His sending out the disciples.",
       "content": [
        "You can pair these passages with The Jesus Storybook Bible. In the English edition, the matching stories start on pages 176, 208, 214, 236, 244, 264, 272, 280, 286, 302, 310, and 318, in the order listed below.",
        {
@@ -3907,7 +3987,7 @@
       "id": "connecting-with-god-as-a-family",
       "title": "Connecting With God",
       "category": "sets-families-and-kids",
-      "description": "Explore how to talk with God, who Jesus welcomes, and what it means to come to him.",
+      "description": "Explore how to talk with God, who Jesus welcomes, and what it means to come to Him.",
       "content": [
        {
         "steps": [

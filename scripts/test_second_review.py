@@ -23,7 +23,7 @@ class SecondReview(unittest.TestCase):
             self.assertNotIn("passages", meeting)
             self.assertEqual(meeting["passage_ids"], ["life-principles", "genesis-to-jesus"])
             groups = list(curated_passages(meeting["passage_ids"], lang))
-            self.assertEqual([len(g["items"]) for g in groups], [22, 22])
+            self.assertEqual([len(g["items"]) for g in groups], [24, 22])
             self.assertTrue(groups[1]["numbered"])
             self.assertTrue(any(row.get("first_meeting") for g in groups for row in g["items"]))
             guide = page("odkrivanje-svetega-pisma", lang).split('<section class="dbs-library"')[1].split('</section>')[0]

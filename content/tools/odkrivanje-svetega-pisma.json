@@ -28,7 +28,7 @@
        "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
        "Na kakšen način si ta teden doživel/-a Boga?",
        "Kako ti je šlo s korakom »Jaz bom …«, ki si ga delil/-a prejšnjič?",
-       "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?"
+       "Kako ti je šlo, ko si z nekom delil/-a nekaj iz odlomka ali svojo izkušnjo z Bogom?"
       ],
       "notes": [
        {
@@ -37,7 +37,7 @@
        },
        {
         "prompt": "S kakšno potrebo ali izzivom se trenutno soočaš ti ali kdo v tvojem življenju? Kako lahko pomagamo pri eni od omenjenih potreb?",
-        "text": "Pomagajte članom skupine povedati, kaj konkretno potrebujejo sami ali kdo, ki jim je blizu. Skupina se lahko po potrebi odloči pomagati pri eni ali več praktičnih potrebah. Lahko na primer moli z nekom, pomaga pri praktičnem opravilu ali se neposredno obrne na človeka v stiski."
+        "text": "Pomagajte članom skupine povedati, kaj konkretno potrebujejo sami ali kdo, ki jim je blizu. Skupina se lahko po potrebi odloči pomagati pri eni ali več praktičnih potrebah. Lahko na primer moli z nekom, pomaga pri praktičnem opravilu ali se neposredno obrne na osebo v stiski."
        },
        {
         "prompt": "Na kakšen način si ta teden doživel/-a Boga?",
@@ -48,7 +48,7 @@
         "text": "Tega in naslednjega vprašanja prvi teden ne boste postavili. V naslednjih tednih pa sta pomembni za medsebojno odgovornost in rast. Poskrbite, da ima vsak priložnost deliti."
        },
        {
-        "prompt": "Kako ti je šlo, ko si z nekom delil/-a svojo izkušnjo z Bogom ali svetopisemski odlomek?",
+        "prompt": "Kako ti je šlo, ko si z nekom delil/-a nekaj iz odlomka ali svojo izkušnjo z Bogom?",
         "text": "Po potrebi si vzemite čas za molitev za ljudi, s katerimi delite, da bi tudi oni spoznali Boga."
        }
       ],
@@ -88,7 +88,7 @@
       "title": "Pogled naprej",
       "prompts": [
        "Kateri korak boš naredil/-a ta teden kot odziv na ta odlomek? Začni z »Jaz bom …«.",
-       "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+       "S kom boš delil/-a nekaj iz tega odlomka ali svojo izkušnjo z Bogom?",
        "Kdaj se spet dobimo?"
       ],
       "notes": [
@@ -98,7 +98,7 @@
         "id": "dbs-i-will-note"
        },
        {
-        "prompt": "S kom boš delil/-a svojo izkušnjo z Bogom ali ta odlomek?",
+        "prompt": "S kom boš delil/-a nekaj iz tega odlomka ali svojo izkušnjo z Bogom?",
         "text": "Cilj je, da Božjo besedo udejanjamo v svojem življenju in k odkrivanju povabimo tudi druge. Pomislite na nekoga, čigar mnenje res cenite, še posebej na koga, ki še ni blizu Bogu. Lahko mu poveste zgodbo, ki ste jo odkrivali, in ga preprosto vprašate: »Kaj meniš o tem?« Morda vas bo presenetilo, kaj opazi. Tako ima ta oseba priložnost odkriti nekaj o Jezusu, vi pa se lahko učite od nje. Sčasoma lahko taki pogovori odprejo vrata za skupno odkrivanje Boga."
        }
       ]
@@ -159,7 +159,7 @@
        "What is a need or challenge you—or someone in your life—is facing right now? How can we help with one of the needs that was shared?",
        "How have you experienced God this week?",
        "How did it go with the \"I will\" step you shared last time?",
-       "How did it go when you shared with someone how you experienced God or a passage?"
+       "How did it go when you shared something from the passage or how you experienced God?"
       ],
       "notes": [
        {
@@ -179,7 +179,7 @@
         "text": "You will not ask this question or the next one in the first week. In later weeks, they are important for accountability and growth. Make sure each person has an opportunity to share."
        },
        {
-        "prompt": "How did it go when you shared with someone how you experienced God or a passage?",
+        "prompt": "How did it go when you shared something from the passage or how you experienced God?",
         "text": "As appropriate, take time to pray for the people you are sharing with, that they would also come to know God."
        }
       ],
@@ -219,7 +219,7 @@
       "title": "Looking Forward",
       "prompts": [
        "What step will you take this week to respond to this passage? Begin your statement with \"I will...\"",
-       "With whom will you share how you experienced God or this passage?",
+       "With whom will you share something from this passage or how you experienced God?",
        "When are we meeting next?"
       ],
       "notes": [
@@ -229,7 +229,7 @@
         "id": "dbs-i-will-note"
        },
        {
-        "prompt": "With whom will you share how you experienced God or this passage?",
+        "prompt": "With whom will you share something from this passage or how you experienced God?",
         "text": "The goal is not only to apply God's Word personally, but also to invite others into the discovery process. Think of someone whose perspective you genuinely value, especially someone who isn't yet close to God. You could share the story you explored and simply ask, “What do you think about this?” You might be surprised by what they notice. In this way, they have an opportunity to discover something about Jesus, and you have an opportunity to learn from them. Over time, these conversations can open doors to discovering God together."
        }
       ]
