@@ -4,7 +4,7 @@ import re
 import unittest
 
 from build_tool import (ROOT, build, curated_passages, handbook_content, library_set,
-                        meeting_scripture_set, rich, scripture_library)
+                        meeting_scripture_set, needs_major_divider, rich, scripture_library)
 from test_post_release import page
 
 
@@ -65,6 +65,23 @@ class SecondReview(unittest.TestCase):
         for lang in ("en", "sl"):
             for slug in ("sejmo-myfriends", "prakse-mikrocerkve"):
                 self.assertIn('class="labelled-instruction"><b>', page(slug, lang))
+
+    def test_teaching_lists_after_intro(self):
+        for lang in ("en", "sl"):
+            for slug in ("srecanja", "pocitek-in-obnova"):
+                tool = source(slug)
+                intro, teaching = tool[lang]["blocks"][:2]
+                html = page(slug, lang)
+                self.assertEqual(html.count('class="major-divider"'), 1)
+                before, after = html.split('<div class="major-divider">')
+                self.assertIn('<section class="intro">', before)
+                self.assertIn('class="kz-break"', after.split('<section', 1)[0])
+                self.assertIn(teaching["heading_html"], after.split('</section>', 1)[0])
+                self.assertIn('KZ.breaks()', html)
+                self.assertFalse(needs_major_divider(intro, teaching))
+                for override in (dict(paper=True), dict(major_start=False), dict(panel=True),
+                                 dict(heading_html=None, subheading="Supporting list")):
+                    self.assertFalse(needs_major_divider(intro, {**teaching, **override}, after_intro=True))
 
     def test_sections_and_bands(self):
         for lang in ("en", "sl"):

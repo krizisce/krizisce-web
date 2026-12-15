@@ -1025,6 +1025,17 @@ def ends_on_paper(blocks, practices=False):
     return bool(last.get("paper"))
 
 
+def needs_major_divider(previous, block, *, after_intro=False):
+    """Treat a full teaching list after opening prose as a new section by default."""
+    if not previous or ends_on_paper([previous]) != bool(block.get("paper")):
+        return False
+    teaching_list = (after_intro and previous["type"] == "text"
+                     and not previous.get("heading_html")
+                     and block["type"] in ("list", "triplet")
+                     and bool(block.get("heading_html")) and not block.get("panel"))
+    return block.get("major_start", teaching_list)
+
+
 def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
     categories = b.get("categories")
     groups = b["sections"]
@@ -1379,8 +1390,7 @@ def build(tool, lang):
         parts = []
         previous = None
         for i, block in enumerate(c["blocks"], 1):
-            if (previous and block.get("major_start")
-                    and ends_on_paper([previous]) == bool(block.get("paper"))):
+            if needs_major_divider(previous, block, after_intro=(i == 2)):
                 surface = " paper" if block.get("paper") else ""
                 parts.append(f'<div class="major-divider{surface}"><div class="wrap">'
                              '<div class="kz-break" aria-hidden="true"></div></div></div>')
