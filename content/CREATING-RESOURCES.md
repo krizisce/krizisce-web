@@ -15,7 +15,7 @@ Run Python from the repository root with `PYTHONPATH=scripts`. The [tool starter
 | library | Supply the library block with paired songs and search labels, or a categorized Scripture handbook. Preserve each library’s search model. Challenges also requires the published anchor registry and retired IDs. |
 | training | Start with [Slovene HTML](../scripts/starters/training.html). Replace all placeholders with approved, escaped text, the route and the approved destination. Use the training workflow below. |
 
-A full heading on a list or triplet directly after opening prose starts a major section automatically, as on Gatherings. For a supporting list use `subheading` or set `major_start: false`. Mark other major teaching blocks with `major_start: true` in both languages. The renderer compares full-width surfaces before adding a divider. Keep review questions unboxed before an application. Use `action: true` with a custom callout label.
+Consecutive teaching blocks with full headings start separate major sections automatically, as on Healthy Teams. The same applies to a titled list or triplet directly after opening prose, as on Gatherings. For a supporting list use `subheading` or set `major_start: false`. Mark other major teaching blocks with `major_start: true` in both languages. The renderer compares full-width surfaces before adding a divider. Keep review questions unboxed before an application. Use `action: true` with a custom callout label.
 
 Define each localized passage collection once under its stable ID in Scripture Sets or reference the original tool with `source_tool`. Reuse those IDs in meetings. Supply `passages_title`, `passages_intro` and the `related` library link for the guide. Let the renderer populate both the guide and the picker.
 

@@ -1026,14 +1026,16 @@ def ends_on_paper(blocks, practices=False):
 
 
 def needs_major_divider(previous, block, *, after_intro=False):
-    """Treat a full teaching list after opening prose as a new section by default."""
+    """Separate peer teaching sections and full teaching lists after opening prose."""
     if not previous or ends_on_paper([previous]) != bool(block.get("paper")):
         return False
     teaching_list = (after_intro and previous["type"] == "text"
                      and not previous.get("heading_html")
                      and block["type"] in ("list", "triplet")
                      and bool(block.get("heading_html")) and not block.get("panel"))
-    return block.get("major_start", teaching_list)
+    peer_sections = all(part.get("heading_html") and not part.get("panel")
+                        and part["type"] != "callout" for part in (previous, block))
+    return block.get("major_start", teaching_list or peer_sections)
 
 
 def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):

@@ -83,6 +83,23 @@ class SecondReview(unittest.TestCase):
                                  dict(heading_html=None, subheading="Supporting list")):
                     self.assertFalse(needs_major_divider(intro, {**teaching, **override}, after_intro=True))
 
+    def test_adjacent_section_headings(self):
+        for lang in ("en", "sl"):
+            previous, review, application = source("zdrave-ekipe")[lang]["blocks"][-3:]
+            self.assertTrue(needs_major_divider(previous, review))
+            for override in (dict(paper=True), dict(major_start=False), dict(panel=True),
+                             dict(heading_html=None, subheading="Supporting list")):
+                self.assertFalse(needs_major_divider(previous, {**review, **override}))
+            self.assertFalse(needs_major_divider(review, application))
+            html = page("zdrave-ekipe", lang)
+            before, after = html.split('<div class="major-divider">')
+            self.assertIn(previous["heading_html"], before)
+            self.assertIn('class="kz-break"', after.split('<section', 1)[0])
+            listing = after.split('</section>', 1)[0]
+            self.assertIn(review["heading_html"], listing)
+            self.assertEqual(listing.count('<li '), 7)
+            self.assertIn('class="next-action"', after)
+
     def test_sections_and_bands(self):
         for lang in ("en", "sl"):
             for slug in ("mnozenje-mikrocerkva", "molitev-preobrazbe"):
