@@ -327,6 +327,7 @@ ol>li.labelled-instruction::marker {font-weight:700}
 .scripture-search input::placeholder,.hymnal-search input::placeholder {color:var(--ink-soft);opacity:1}
 .scripture-cards .group :is(h3,h4) .kz-s {align-self:start;margin-top:.5lh;translate:0 -50%}
 .hymnal-number {color:var(--grow)}
+.prayer-wheel {aspect-ratio:1}
 .circles-static img,.municipalities-map img {box-sizing:border-box;padding:12px}
 body:not(.training-page) .next {background:var(--panel);padding:var(--pad)}
 body:not(.training-page) .next,.next p {font:var(--scripture);color:var(--cream)}
@@ -338,11 +339,16 @@ body:not(.training-page) .next,.next p {font:var(--scripture);color:var(--cream)
 .practice-application h3 {font-size:var(--card-title)}
 body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2em}
 @media screen {
-  [data-theme=dark] :is(.prayer-wheel,.cycle,.overview-diagram,.municipalities-map img) {
+  [data-theme=dark] :is(.cycle,.overview-diagram,.municipalities-map img) {
     background:var(--cream);border-radius:var(--r)
   }
   [data-theme=dark] img[src="/assets/acts-2-church-circle.svg"] {content:url('/assets/acts-2-church-circle-dark.svg')}
   [data-theme=dark] img[src="/assets/three-circles-diagram.svg"] {content:url('/assets/three-circles-diagram-dark.svg')}
+  /* The dark SVG view adds 24 units above the original 1000-unit square. */
+  [data-theme=dark] .prayer-wheel {aspect-ratio:1000/1024}
+  [data-theme=dark] .prayer-wheel-links {top:auto;height:auto;aspect-ratio:1}
+  [data-theme=dark] img[src="/assets/prayer-wheel-en.svg"] {content:url('/assets/prayer-wheel-en.svg#dark')}
+  [data-theme=dark] img[src="/assets/prayer-wheel-sl.svg"] {content:url('/assets/prayer-wheel-sl.svg#dark')}
   [data-theme=dark] .cycle {--navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D}
   [data-theme=dark] .municipalities-map img {
     content:url('/viri/images/slovenia-regions.svg#dark');background:transparent
