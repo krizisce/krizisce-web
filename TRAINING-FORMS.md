@@ -1,6 +1,6 @@
 # Training interest forms
 
-The [audience journey handoff](content/TALLY-AUDIENCE-HANDOFF.md) supersedes the MyFriends thank-you text below for the next release. Both MyFriends end screens will use the same new message. The checklist and text below describe the previous release. ITGM stays unchanged.
+The [audience journey handoff](content/TALLY-AUDIENCE-HANDOFF.md) records the MyFriends confirmations published on December 15, 2026 and the general contact preselection checks.
 
 ## Release checklist
 
@@ -35,7 +35,7 @@ MyFriends format options are In person / Online / Either and V živo / Na spletu
 
 Put the coaching question, explanation and single checkbox after the other inputs. Keep it independent of the contact fields. It requests a conversation only. No enrollment, payment, general mailing list or extra form is involved.
 
-Use two native Tally thank-you pages. Page 2 is the default. On page 1, use **When** the coaching question **Contains** the single localized coaching option, **Then** **Jump to page** 3. Only page 3 includes the personal contact sentence, directly after the training information. Both pages end with the same practical prompt and link. Open the link in a new tab and leave automatic redirects off.
+Use two native Tally thank-you pages. Page 2 is the default. On page 1, use **When** the coaching question **Contains** the single localized coaching option, **Then** **Jump to page** 3. MyFriends uses identical wording on both pages. For ITGM, only page 3 includes the additional personal contact sentence. Both pages end with the same practical prompt and link. Open the link in a new tab and leave automatic redirects off.
 
 **Notifications.** Keep the coaching answer visible in the submissions table. Filter for the selected option when preparing personal follow-up. If enabled by the ministry, route new-response alerts to an authorized team inbox with the training, language and coaching flag visible. Avoid personal details in the subject. No notification recipients or automations were changed.
 
@@ -57,16 +57,7 @@ Submit button **I'm interested**
 
 #### Thank-you pages 2 and 3
 
-**Thank you for your interest!**
-
-We'll be in touch about upcoming MyFriends training opportunities.
-
-> **Only on page 3**
-> We'll also contact you personally to talk about individual coaching.
-
-In the meantime, take five minutes to prayerfully consider the people God has already placed in your life.
-
-[Create your Oikos Map →](https://krizisce.com/viri/en/oikos-map)
+Use the [published English confirmation and link](content/TALLY-AUDIENCE-HANDOFF.md#english) on both pages.
 
 ### MyFriends · Slovene
 
@@ -84,16 +75,7 @@ Submit button **Zanima me**
 
 #### Thank-you pages 2 and 3
 
-**Hvala za vaše zanimanje!**
-
-Obvestili vas bomo o prihodnjih možnostih usposabljanja MyFriends.
-
-> **Only on page 3**
-> Z vami se bomo tudi osebno povezali za pogovor o individualnem mentorstvu.
-
-Medtem si vzemite pet minut in v molitvi razmislite o ljudeh, ki jih je Bog že postavil v vaše življenje.
-
-[Ustvarite svoj zemljevid oikosa →](https://krizisce.com/viri/zemljevid-oikos)
+Use the [published Slovene confirmation and link](content/TALLY-AUDIENCE-HANDOFF.md#slovene) on both pages.
 
 ### ITGM · English
 
