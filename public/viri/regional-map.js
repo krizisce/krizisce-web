@@ -20,7 +20,7 @@
   const en = document.documentElement.lang === 'en';
   const text = (english, slovene) => en ? english : slovene;
 
-  // Comparison counts. An entry in groups.js represents one group unless specified here.
+  // Confirmed group counts. Each place listed in groups.js has one known group unless specified here.
   const districtGroups = new Map([['Bežigrad', 2], ['Šiška', 1]]);
   const totals = new Map([['Vojnik', 2], ['Ljubljana', [...districtGroups.values()].reduce((a, b) => a + b, 0)]]);
   const count = (name, list) => list.includes(name) ? totals.get(name) || 1 : 0;
