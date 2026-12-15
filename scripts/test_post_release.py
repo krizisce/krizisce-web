@@ -58,6 +58,26 @@ class PostRelease(unittest.TestCase):
             self.assertEqual(len(refs.split("; ")), 8)
             self.assertEqual(questions.count("<li "), 5)
 
+    def test_who_we_are_map_uses_tracking_directory(self):
+        public = ROOT / "public"
+        regions = json.loads((ROOT / "content/tracking-regions.json").read_text())
+        source = (public / "viri/regional-geometry.js").read_text()
+        geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().rstrip(";"))
+        municipalities = [p for region in regions if not region.get("districts") for p in region["places"]]
+        districts = next(r["places"] for r in regions if r.get("districts"))
+        self.assertCountEqual([p["n"] for p in geometry["o"]], municipalities + ["Ljubljana"])
+        self.assertCountEqual([p["n"] for p in geometry["districts"]], districts)
+        for place in geometry["o"] + geometry["districts"]:
+            self.assertRegex(place["d"], r"^M.+Z$")
+        for lang in ("sl", "en"):
+            html = page("kdo-smo", lang)
+            for asset in ("regional-geometry.js", "regional-map.js", "regional-map.css"):
+                self.assertIn(versioned_asset("/viri/" + asset), html)
+            self.assertNotIn("/assets/slovenia.js", html)
+        home = (public / "index.html").read_text()
+        self.assertIn("assets/slovenia.js", home)
+        self.assertNotIn("regional-geometry.js", home)
+
     def test_tracking_directory(self):
         regions = json.loads((ROOT / "content/tracking-regions.json").read_text())
         self.assertEqual(len(regions), 13)

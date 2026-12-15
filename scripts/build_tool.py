@@ -611,26 +611,48 @@ def b_municipalities(b, k):
 
 
 def b_group_map(b, k, lang):
+    regions = json.loads((ROOT / "content/tracking-regions.json").read_text(encoding="utf-8"))
+    directory = esc(json.dumps(regions, ensure_ascii=False, separators=(",", ":")))
     if lang == "en":
-        field, placeholder, search = "Your municipality", "e.g. Kamnik", "Search"
-        legend = ("a group already meets here", "a group is forming", "something new could start here")
+        field, placeholder, search = "Municipality or Ljubljana district", "e.g. Kamnik or Šiška", "Search"
+        legend = ("municipalities with groups", "where groups are forming", "where a group could start")
+        districts, choose, back = "Ljubljana’s 17 districts", "Choose a district", "Back to Slovenia"
+        explore, close = "Explore Ljubljana’s 17 districts", "Close details"
     else:
-        field, placeholder, search = "Vaša občina", "npr. Kamnik", "Poiščite"
-        legend = ("skupina že obstaja", "skupina se oblikuje", "tukaj se lahko začne nekaj novega")
+        field, placeholder, search = "Občina ali četrtna skupnost v Ljubljani", "npr. Kamnik ali Šiška", "Poiščite"
+        legend = ("občine s skupinami", "občin, kjer se skupine oblikujejo", "občine, kjer se lahko začne skupina")
+        districts, choose, back = "17 četrtnih skupnosti v Ljubljani", "Izberite četrtno skupnost", "Nazaj na Slovenijo"
+        explore, close = "Raziščite 17 četrtnih skupnosti v Ljubljani", "Zaprite podrobnosti"
     return f'''<section class="mapsec" id="obcine" aria-labelledby="{k}-title" data-resource-municipality-map>
     <div class="wrap">
       <div class="maphead">
         <h2 id="{k}-title" data-key="{k}-title">{esc(b['title'])}</h2>
         <form class="finder" id="finder" autocomplete="off">
           <label class="municipality-field-label" for="obcina">{esc(field)}</label>
-          <input id="obcina" list="obcine-list" placeholder="{esc(placeholder)}">
+          <input id="obcina" list="obcine-list" placeholder="{esc(placeholder)}" enterkeyhint="search">
           <datalist id="obcine-list"></datalist><button class="btn" type="submit">{esc(search)}</button>
         </form>
       </div>
-      <div class="mapstage">
+      <div class="mapstage" data-regions="{directory}">
         <div class="gmap" id="gmap"></div>
-        <div class="mcard" id="mcard" hidden role="status"><span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p><a class="btn warm" id="mBtn"></a></div>
+        <div class="mcard" id="mcard" hidden role="status">
+          <button type="button" class="map-close" aria-label="{close}">×</button>
+          <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
+          <div class="region-count"></div><a class="btn warm" id="mBtn"></a>
+        </div>
       </div>
+      <button class="city-open" type="button" aria-haspopup="dialog">{explore} <span aria-hidden="true">↗</span></button>
+      <dialog class="city-map" aria-labelledby="city-title">
+        <div class="city-head">
+          <button type="button" class="city-back" autofocus><span aria-hidden="true">←</span> {back}</button>
+          <h3 id="city-title">{districts}</h3>
+          <select aria-label="{choose}"><option value="">{choose}</option></select>
+        </div>
+        <div class="gmap" id="district-map"></div>
+        <div class="mcard" role="status">
+          <span class="st"></span><b></b><p></p><div class="region-count"></div><a class="btn warm"></a>
+        </div>
+      </dialog>
       <div class="legend">
         <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#F8F3E8"/></svg><b id="nE">0</b> {esc(legend[0])}</span>
         <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#DEA33A"/></svg><b id="nF">0</b> {esc(legend[1])}</span>
@@ -1558,9 +1580,11 @@ def build(tool, lang):
 """.lstrip() if has_divider else ""
     map_assets = f"""
 <link rel="stylesheet" href="{versioned_asset('/assets/municipality-map.css')}">
+<link rel="stylesheet" href="{versioned_asset('/viri/regional-map.css')}">
 <script src="/assets/groups.js" defer></script>
-<script src="/assets/slovenia.js" defer></script>
+<script src="{versioned_asset('/viri/regional-geometry.js')}" defer></script>
 <script src="{versioned_asset('/assets/municipality-map.js')}" defer></script>
+<script src="{versioned_asset('/viri/regional-map.js')}" defer></script>
 """.lstrip() if has_group_map else ""
     css += (ROOT / "scripts/tool-desktop.css").read_text(encoding="utf-8")
     contact_script = versioned_asset("/viri/contact.js") if partnership else "/viri/contact.js"
