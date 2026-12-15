@@ -64,7 +64,7 @@
        },
        {
         "prompt": "Kaj ti je izstopalo iz tega, kar si doslej slišal/-a? Kaj začenjaš opažati?",
-        "text": "Oseba, ki prejema coaching, pove, kaj jo nagovarja, kaj se ji zdi pomembno in kakšen uvid se pojavlja. To je trenutek za razmislek, ne za zagovarjanje ali pojasnjevanje."
+        "text": "Oseba, ki prejema coaching, pove, kaj jo nagovarja, kaj se ji zdi pomembno in kakšen uvid se pojavlja. To je trenutek za razmišljanje, ne za zagovarjanje ali pojasnjevanje."
        },
        {
         "prompt": "Kaj zdaj najbolj potrebuješ od tega pogovora coachinga?",
@@ -103,7 +103,7 @@
       ]
      }
     ],
-    "notes_intro": "Opombe za moderatorja so namenjene temu, da moderator pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da razumete namen vsakega vprašanja, ohranjate tok pogovora in pomagate osebi, ki prejema coaching, oditi s spodbudo, z jasnostjo in naslednjim korakom. Za prikaz opombe kliknite znak plus ob vprašanju.",
+    "notes_intro": "Opombe za moderatorja so namenjene temu, da moderator pogovor moderira jasno, skrbno in osredotočeno. Ni jih treba brati na glas ali jim togo slediti. Uporabite jih, da razumete namen vsakega vprašanja, ohranjate tok pogovora in pomagate osebi, ki prejema coaching, oditi s spodbudo, z jasnostjo in naslednjim zvestim korakom. Za prikaz opombe kliknite znak plus ob vprašanju.",
     "guide_intro": [
      "Kolegialni coaching je preprost proces, ki voditelju pomaga pridobiti jasnost, širši pogled in zagon, ne da bi skupino spremenil v prostor za dajanje nasvetov ali reševanje težav. Krepi samostojno prevzemanje odgovornosti, izostri presojanje in gradi spodbudo v ekipi.",
      "Kolegialni coaching je posebej koristen za regionalne ekipe, državno ekipo in srečanja partnerjev mreže, kjer morajo voditelji dobro poslušati, skupaj razločevati in drug drugega spodbujati k zvesti poslušnosti.",
@@ -121,7 +121,7 @@
     "items": [
      "Poslušajte z radovednostjo, da pomagate prepoznati in razumeti, kaj se dogaja.",
      "Ohranjajte ton vere in spodbude. Izogibajte se sramotenju, cinizmu ali pritisku.",
-     "Uprite se dajanju nasvetov ali reševanju težave namesto osebe, ki prejema coaching. Z vprašanji in opažanji ji pomagajte pridobiti uvid, poslušati Boga in presojati naslednji korak.",
+     "Uprite se dajanju nasvetov ali reševanju težave namesto osebe, ki prejema coaching. Z vprašanji in opažanji ji pomagajte pridobiti uvid, poslušati Boga in presojati naslednji zvesti korak.",
      "Naj govori le ena oseba naenkrat. To ohranja osredotočenost in izkazuje spoštovanje osebi, ki prejema coaching.",
      "Pogovor obravnavajte kot zaupen, razen kadar skrb za varnost zahteva ustrezno nadaljnje ukrepanje.",
      "Izberite moderatorja pogovora. Moderator skrbi za čas, obliko in ton."
@@ -131,7 +131,7 @@
    }
   ],
   "attribution": "Prirejeno po Two Four Eight",
-  "facilitation_label": "Moderiraj kolegialni coaching"
+  "facilitation_label": "Moderirajte kolegialni coaching"
  },
  "en": {
   "title_plain": "Peer Coaching",
@@ -144,7 +144,7 @@
    {
     "type": "dbs",
     "nav_label": "Meeting flow",
-    "notes_title": "Facilitator’s notes",
+    "notes_title": "Facilitator's Notes",
     "stages": [
      {
       "title": "Connect",

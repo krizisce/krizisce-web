@@ -89,7 +89,7 @@ body {overflow-wrap:anywhere}
 .vision-intro p,.challenge-guidance p,.finder-intro p,.itgm .summary,.quote p {max-width:none}
 footer small,footer p,.verse figcaption,.tool-desc,.overview-nav a,.finder-topics a,
 .dbs-modes button,.dbs-choose,.dbs-add,.dbs-remove,.dbs-reset,
-.dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,
+.dbs-coaching,.dbs-notes-intro .dbs-reminder a,.hymnal-credit,.scripture-hint,.hero .attr,.head .attr,
 .finder-panel .finder-starter,.finder-browse,.start-choice-cta,.pathway-tools summary,.region-row ul,.cta p.small,
 .pathway-link,.itgm a,.tool-share figcaption,.tool-share-link .btn,.tlink {font-size:var(--compact)}
 /* A recovery link may wrap in a narrow search panel. */

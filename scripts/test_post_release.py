@@ -29,6 +29,8 @@ class PostRelease(unittest.TestCase):
                         "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
                         "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
                         "mentorski-coaching", "pet-sluzb", "pocitek-in-obnova", "mestna-cerkev",
+                        "zdrave-ekipe", "kolegialni-coaching", "skupni-cas-molitve",
+                        "srecanja", "spremljanje-gibanja", "zaveza-partnerstva",
                     }
                     short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]
@@ -36,6 +38,40 @@ class PostRelease(unittest.TestCase):
                     self.assertIn('<noscript><a class="btn" href="mailto:info@krizisce.com">', actions)
                     self.assertIn(f'href="{root}#tool-library" aria-label="{short}{suffix}"', actions)
                     self.assertIn(f'{short}<span class="library-suffix">{suffix}</span>', actions)
+
+    def test_network_resource_sections(self):
+        for lang in ("sl", "en"):
+            prayer = page("skupni-cas-molitve", lang)
+            self.assertEqual(prayer.count("Biglife"), 1)
+            self.assertEqual(prayer.count('class="intro-bullets"'), 1)
+            wheel = prayer.split('id="prayer-wheel"', 1)[1].split('</section>', 1)[0]
+            self.assertIn('</h2><p class="attr">', wheel)
+            self.assertLess(wheel.index("Biglife"), wheel.index('class="intro-bullets"'))
+            self.assertLess(wheel.index('class="intro-bullets"'), wheel.index('class="prayer-wheel-figure"'))
+            self.assertEqual(wheel.count('class="step"'), 12)
+
+            worship = page("srecanja", lang).split('aria-labelledby="worship"', 1)[1].split('</article>', 1)[0]
+            hymnal = TOOLS_BY_SLUG["pesmarica"]["url_" + lang]
+            scripture, questions = worship.split(f'href="{hymnal}"')
+            self.assertEqual(scripture.count("Scripture Options" if lang == "en" else "Možni svetopisemski odlomki"), 1)
+            refs = scripture.split('-scripture">')[1].split('</p>')[0]
+            self.assertEqual(len(refs.split("; ")), 8)
+            self.assertEqual(questions.count("<li "), 5)
+
+    def test_tracking_directory(self):
+        regions = json.loads((ROOT / "content/tracking-regions.json").read_text())
+        self.assertEqual(len(regions), 13)
+        ljubljana, = [r for r in regions if r.get("districts")]
+        self.assertEqual(ljubljana["name"], "Mestna občina Ljubljana")
+        self.assertEqual(len(set(ljubljana["places"])), 17)
+        places = [name for r in regions if not r.get("districts") for name in r["places"]]
+        self.assertEqual(len(places), 211)
+        self.assertEqual(len(set(places)), 211)
+        self.assertNotIn("Ljubljana", places)
+        for lang in ("sl", "en"):
+            directory = page("spremljanje-gibanja", lang).split('class="region-directory">')[1].split('</details>')[0]
+            self.assertEqual(re.findall(r'<span lang="sl">([^<]+)</span>', directory), [r["name"] for r in regions])
+            self.assertEqual(re.findall(r'<li>([^<]+)</li>', directory), [n for r in regions for n in r["places"]])
 
     def test_closing_surfaces(self):
         for lang in ("sl", "en"):

@@ -19,21 +19,19 @@
    {
     "type": "text",
     "paragraphs": [
-     "Skupni čas molitve pomaga Jezusovim sledilcem po vsej mreži skupaj iskati Boga in se zanašati nanj pri delu delanja učencev po Sloveniji. Poslušamo, kje že deluje, posredujemo za ljudi in kraje ter ga prosimo, naj širi svoje kraljestvo in obudi delavce za žetev.",
+     "Skupni čas molitve pomaga Jezusovim sledilcem po vsej mreži skupaj iskati Boga in se zanašati nanj pri delanju učencev po Sloveniji. Poslušamo, kje že deluje, posredujemo za ljudi in kraje ter ga prosimo, naj širi svoje kraljestvo in obudi delavce za žetev.",
      "Skupni čas molitve naj ostane preprost, prilagodljiv in ponovljiv. Regionalne ekipe ga lahko skličejo, kadar imajo dovolj zmožnosti in jasno priložnost za krepitev molitve po regiji. Ne bi smel zahtevati zapletenega načrtovanja ali dovršenega programa. Običajni Jezusovi sledilci naj se zberejo, molijo, poslušajo in se skupaj odzovejo Bogu.",
      "Ena preprosta oblika Skupnega časa molitve je lahko [Molitveno kolo](#prayer-wheel)."
-    ],
-    "bullets": [
-     "Živeti uravnoteženo molitveno življenje, ne le ene vrste molitve.",
-     "Sčasoma graditi vztrajnost v molitvi.",
-     "Moliti v skupnosti z drugimi."
     ]
    },
    {
     "type": "prayer_wheel",
     "paper": true,
     "label": "Postopek",
-    "lead": "Molitveno kolo je preprosto orodje za molitev. Uporabljate ga lahko sami, z molitvenim partnerjem ali v skupini. V dvanajstih korakih, vsakem dolgem približno pet minut, vas vodi skozi dvanajst svetopisemskih vrst molitve. Mnogi so presenečeni, kako hitro mine ura, ko ima molitev strukturo.",
+    "lead": [
+     "Molitveno kolo je preprosto orodje za molitev. Uporabljate ga lahko sami, z molitvenim partnerjem ali v skupini. V dvanajstih korakih, vsakem dolgem približno pet minut, vas vodi skozi dvanajst svetopisemskih vrst molitve. Mnogi so presenečeni, kako hitro mine ura, ko ima molitev strukturo.",
+     "Molitveno kolo vam pomaga:"
+    ],
     "items": [
      {
       "h": "Hvalite",
@@ -67,7 +65,7 @@
      },
      {
       "h": "Posredujte – Za potrebe okoli sebe",
-      "t": "Molite za specifične potrebe okoli sebe: za družino, [oikos](/viri/zemljevid-oikos), skupnosti in občine.",
+      "t": "Molite za konkretne potrebe v svojem okolju: za družino, [oikos](/viri/zemljevid-oikos), skupnosti in občine.",
       "id": "b5-step-7"
      },
      {
@@ -98,7 +96,13 @@
     ],
     "heading_html": "Molitveno kolo",
     "artwork": "/assets/prayer-wheel-sl.svg",
-    "section_id": "prayer-wheel"
+    "section_id": "prayer-wheel",
+    "attribution": "Prirejeno po Biglife",
+    "intro_bullets": [
+     "živeti uravnoteženo molitveno življenje, ne le ene vrste molitve;",
+     "sčasoma graditi vztrajnost v molitvi;",
+     "moliti v skupnosti z drugimi."
+    ]
    },
    {
     "type": "notes",
@@ -109,8 +113,7 @@
      "Če nekaj zaznate za drugo osebo, to ohranite v ponižnosti, pretehtajte ob Svetem pismu in tega nikoli ne uporabite za pritisk ali nadzor nad njo."
     ]
    }
-  ],
-  "attribution": "Prirejeno po Biglife"
+  ]
  },
  "en": {
   "title_plain": "Prayer Times",
@@ -126,18 +129,16 @@
      "Prayer Times help followers of Jesus across the network seek God together in dependence on Him for the work of disciple-making across Slovenia. We listen for where He is already at work, intercede for people and places, and ask Him to advance His Kingdom and raise up laborers for the harvest.",
      "Prayer Times should remain simple, flexible, and reproducible. Regional Teams may convene them when there is capacity and a clear opportunity to strengthen prayer across the region. They should not require complicated planning or a polished program. Ordinary followers of Jesus should be able to gather, pray, listen, and respond to God together.",
      "One simple form a Prayer Time could take is the [Prayer Wheel](#prayer-wheel)."
-    ],
-    "bullets": [
-     "Practice a balanced prayer life, not just one kind of prayer.",
-     "Build endurance in prayer over time.",
-     "Pray as a community with others."
     ]
    },
    {
     "type": "prayer_wheel",
     "paper": true,
     "label": "The Process",
-    "lead": "The Prayer Wheel is a simple tool for practicing prayer. You can use it on your own, with a prayer partner, or in a group. In twelve steps, about five minutes each, it guides you through twelve biblical categories of prayer. Many people are surprised how quickly an hour passes when prayer has structure.",
+    "lead": [
+     "The Prayer Wheel is a simple tool for practicing prayer. You can use it on your own, with a prayer partner, or in a group. In twelve steps, about five minutes each, it guides you through twelve biblical categories of prayer. Many people are surprised how quickly an hour passes when prayer has structure.",
+     "The Prayer Wheel helps you:"
+    ],
     "items": [
      {
       "h": "Praise",
@@ -202,7 +203,13 @@
     ],
     "heading_html": "The Prayer Wheel",
     "artwork": "/assets/prayer-wheel-en.svg",
-    "section_id": "prayer-wheel"
+    "section_id": "prayer-wheel",
+    "attribution": "Adapted from Biglife",
+    "intro_bullets": [
+     "practice a balanced prayer life, not just one kind of prayer;",
+     "build endurance in prayer over time;",
+     "pray as a community with others."
+    ]
    },
    {
     "type": "notes",
@@ -213,7 +220,6 @@
      "If you sense something for someone else, hold it humbly, weigh it against Scripture, and never use it to pressure or control that person."
     ]
    }
-  ],
-  "attribution": "Adapted from Biglife"
+  ]
  }
 }
