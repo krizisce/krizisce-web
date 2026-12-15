@@ -97,6 +97,11 @@ def lead_paragraphs(lead, key):
     return "".join(f'<p data-key="{key + (f".{i}" if i > 1 else "")}">{rich(t)}</p>'
                    for i, t in enumerate(paragraphs, 1))
 
+def intro_bullets(bullets, key):
+    items = "".join(li_html(item, f"{key}-bullet-{i}") for i, item in enumerate(bullets, 1))
+    return f'<ul class="intro-bullets">{items}</ul>'
+
+
 def head(b, key):
     out = '<div class="head">'
     heading = b.get("heading_html")
@@ -109,7 +114,11 @@ def head(b, key):
     if heading:
         anchor = f' id="{esc(b["heading_id"])}" data-tool-anchor tabindex="-1"' if b.get("heading_id") else ""
         out += f'<h2{anchor} data-key="{key}-h">{heading}</h2>'
+    if credit := b.get("attribution"):
+        out += f'<p class="attr">{esc(credit)}</p>'
     if b.get("lead"): out += lead_paragraphs(b["lead"], f"{key}-p")
+    if bullets := b.get("intro_bullets"):
+        out += intro_bullets(bullets, key)
     return out + "</div>"
 def section(b, inner, cls=""):
     c = (cls + (" paper" if b.get("paper") else "")).strip()
@@ -167,9 +176,8 @@ def text_content(b, k):
         else:
             paragraphs.append(f'<blockquote class="pullquote"><p data-key="{key}">'
                               f'{rich(entry["quote"])}</p></blockquote>')
-    if bullets := b.get("bullets"):
-        items = "".join(li_html(item, f"{k}-bullet-{i}") for i, item in enumerate(bullets, 1))
-        paragraphs.append(f'<ul class="intro-bullets">{items}</ul>')
+    if b.get("bullets"):
+        paragraphs.append(intro_bullets(b["bullets"], k))
     if summary := b.get("count_summary"):
         labels = [{"h": f'{item["count"]} {item["title"]}'} for item in summary["items"]]
         paragraphs.append(truths(labels, k + "-summary", summary["label"]))
@@ -1300,6 +1308,8 @@ def tool_ui(tool_id, lang):
         "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
         "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
         "mentorski-coaching", "pet-sluzb", "pocitek-in-obnova", "mestna-cerkev",
+        "zdrave-ekipe", "kolegialni-coaching", "skupni-cas-molitve",
+        "srecanja", "spremljanje-gibanja", "zaveza-partnerstva",
     }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",

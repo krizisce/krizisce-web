@@ -19,16 +19,16 @@
    {
     "type": "text",
     "paragraphs": [
-     "Srečanja so preprosta in gostoljubna druženja, ki jih lahko regionalne ekipe organizirajo, kadar se pokaže primerna priložnost, da se ljudje zberejo. Učenci, ki delajo učence, skupine odkrivanja, duhovne družine, mikrocerkve in lokalne ekipe lahko povabijo prijatelje, sosede in ljudi iz svojega oikosa, da izkusijo skupnost, gostoljubje, molitev, služenje, zgodbe o Božjem delovanju in okus življenja v Božjem kraljestvu.",
+     "Srečanja so preprosta in gostoljubna druženja, ki jih lahko regionalne ekipe organizirajo, kadar se pokaže primerna priložnost, da se ljudje zberejo. Učenci, ki delajo učence, skupine odkrivanja, duhovne družine, mikrocerkve in lokalne ekipe lahko povabijo prijatelje, sosede in ljudi iz svojega oikosa, da doživijo skupnost, gostoljubje, molitev, služenje, zgodbe o Božjem delovanju in okus življenja v Božjem kraljestvu.",
      "Srečanja so občasna, dostopna vstopna priložnost v širši mreži. Imajo jasnejši namen kot zabava, vendar so manj strukturirana kot Mestna cerkev, Družinska miza ali celotno Odkrivanje Svetega pisma. Niso še en obvezen ritem ali program in naj ne tekmujejo z vsakdanjim delanjem učencev, življenjem duhovne družine ali Mestno cerkvijo. Uporabite jih, kadar imate dovolj zmožnosti in jasen namen.",
-     "S hrano, pogovorom, praktično skrbjo, preprostim svetopisemskim odlomkom, molitvijo in skupno dejavnostjo srečanja pomagajo ljudem izkusiti Jezusovo ljubezen in narediti ustrezen naslednji korak k njemu in njegovemu ljudstvu."
+     "S hrano, pogovorom, praktično skrbjo, preprostim svetopisemskim odlomkom, molitvijo in skupno dejavnostjo srečanja pomagajo ljudem doživeti Jezusovo ljubezen in narediti ustrezen naslednji korak k njemu in njegovemu ljudstvu."
     ]
    },
    {
     "type": "list",
     "heading_html": "Osnovni elementi srečanja",
     "items": [
-     "**Dobrodošlica in hrana / kava / dejavnost** Začnite s prostorom, kjer lahko ljudje pridejo, jedo, pijejo kavo, se igrajo, pogovarjajo in se sprostijo. To ni zgolj zapolnjevanje časa. Cilj je, da izkusijo toplino, običajno prijateljstvo, gostoljubje in skupnost, v kateri so dobrodošli.",
+     "**Dobrodošlica in hrana / kava / dejavnost** Začnite s prostorom, kjer lahko ljudje pridejo, jedo, pijejo kavo, se igrajo, pogovarjajo in se sprostijo. To ni zgolj zapolnjevanje časa. Cilj je, da doživijo toplino, običajno prijateljstvo, gostoljubje in skupnost, v kateri so dobrodošli.",
      "**Glavni poudarek** Izberite eno obliko srečanja: vizija, skupnost, slavljenje, negovanje ali poslanstvo. Ne poskušajte vključiti vseh petih. Izberite en jasen poudarek in ga dobro uresničite.",
      "**Opora v Svetem pismu** Vključite kratek svetopisemski odlomek, ki srečanje zasidra v Božji besedi. To je lahko ena vrstica ali kratek odlomek.",
      "**Pogovor ali dejavnost** Izberite nekaj vprašanj ali načrtujte dejavnost, ki ustreza izbrani obliki. Prizadevajte si za odprt, smiseln pogovor, ki gradi odnose in je povezan z Božjim kraljestvom. Vključite vsaj eno vprašanje, usmerjeno navzven: o drugih, vašem [oikosu](/viri/zemljevid-oikos), soseski ali občini.",
@@ -98,7 +98,7 @@
       "title": "Srečanje za skupnost",
       "link_label": "Skupnost",
       "paragraphs": [
-       "Srečanje za skupnost ustvarja sproščen prostor za odnose in pripadnost. S hrano, z igrami, s piknikom, pohodom ali drugo preprosto dejavnostjo pomagajte ljudem uživati v družbi drug drugega ter izkusiti toplino in skrb zdrave duhovne družine."
+       "Srečanje za skupnost ustvarja sproščen prostor za odnose in pripadnost. S hrano, z igrami, s piknikom, pohodom ali drugo preprosto dejavnostjo pomagajte ljudem uživati v družbi drug drugega ter doživeti toplino in skrb zdrave duhovne družine."
       ],
       "scripture": "Apostolska dela 2,42–47; Janez 13,34–35; Rimljanom 12,9–18; Galačanom 6,2; 1 Peter 4,8–10; Hebrejcem 10,24–25",
       "questions": [
@@ -114,16 +114,17 @@
       "title": "Srečanje za slavljenje",
       "link_label": "Slavljenje",
       "paragraphs": [
-       "Srečanje za slavljenje pomaga ljudem usmeriti pozornost k Bogu s petjem, Svetim pismom, molitvijo, zahvaljevanjem, pričevanjem ali razmislekom. Naj bo preprosto in dostopno, da lahko ljudje svobodno opazujejo ali sodelujejo."
+       "Srečanje za slavljenje pomaga ljudem usmeriti pozornost k Bogu s petjem, Svetim pismom, molitvijo, zahvaljevanjem, pričevanjem ali razmišljanjem. Naj bo preprosto in dostopno, da lahko ljudje svobodno opazujejo ali sodelujejo."
       ],
+      "scripture": "Psalm 23; 34,1–8; 46,1–11; 100; Luka 17,11–19; Janez 4,23–24; Kološanom 3,16–17; Razodetje 5,9–13",
+      "resource": "[Pesmarica](/viri/pesmarica)",
       "questions": [
        "Za kaj si zdaj hvaležen/-na?",
        "Kako si v zadnjem času doživel/-a Boga, mir, pomoč ali upanje?",
        "Kaj nosiš v sebi, kar bi rad/-a prinesel/-la pred Boga?",
        "Bi kdo želel molitev za kaj konkretnega?",
        "Ali nam Bog med molitvijo ali slavljenjem prikliče v misli koga, ki naj ga spodbudimo, mu služimo ali zanj molimo?"
-      ],
-      "resource": "[Pesmarica](/viri/pesmarica)"
+      ]
      },
      {
       "id": "nurture",
@@ -269,14 +270,15 @@
       "paragraphs": [
        "A Worship Gathering helps people turn their attention toward God through singing, Scripture, prayer, thanksgiving, testimony, or reflection. Keep it simple and accessible, allowing people to observe or participate freely."
       ],
+      "scripture": "Psalm 23; Psalm 34:1–8; Psalm 46:1–11; Psalm 100; Luke 17:11–19; John 4:23–24; Colossians 3:16–17; Revelation 5:9–13",
+      "resource": "[Hymnal](/viri/en/hymnal)",
       "questions": [
        "What are you thankful for right now?",
        "How have you experienced God, peace, help, or hope recently?",
        "What are you carrying that you would like to bring before God?",
        "Would anyone like prayer for something specific?",
        "As we pray or worship, is God bringing someone to mind whom we should encourage, serve, or pray for?"
-      ],
-      "resource": "[Hymnal](/viri/en/hymnal)"
+      ]
      },
      {
       "id": "nurture",
