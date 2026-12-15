@@ -338,9 +338,10 @@ body:not(.training-page) .next,.next p {font:var(--scripture);color:var(--cream)
 .practice-application h3 {font-size:var(--card-title)}
 body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2em}
 @media screen {
-  [data-theme=dark] :is(.prayer-wheel,.cycle,.step-bullet-illustration img,.overview-diagram,.circles-static img,.municipalities-map img) {
+  [data-theme=dark] :is(.prayer-wheel,.cycle,.overview-diagram,.circles-static img,.municipalities-map img) {
     background:var(--cream);border-radius:var(--r)
   }
+  [data-theme=dark] img[src="/assets/acts-2-church-circle.svg"] {content:url('/assets/acts-2-church-circle-dark.svg')}
   [data-theme=dark] .cycle {--navy:var(--night);--ivory:var(--cream);--blue:#1F4064;--mid:#335C7D}
 }
 /* Transparent Tally embeds supply their own light-theme ink across origins. */
