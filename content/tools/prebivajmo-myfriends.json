@@ -19,18 +19,20 @@
     "items": [
      {
       "h": "Ljubezen",
-      "t": "Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz življenja z Jezusom.",
+      "t": "Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz vašega življenja z Jezusom.",
       "id": "love"
      },
      {
       "h": "Molitev",
-      "t": "Prisluhnite, kje Bog že deluje, in si vzemite čas za molitev za svoj oikos — ljudi, s katerimi ste v rednem stiku.",
-      "id": "pray"
+      "t": "Prisluhnite, kje Bog deluje, in načrtno molite za svoj oikos – ljudi, s katerimi ste v rednem stiku.",
+      "id": "pray",
+      "card_description": "Prisluhnite, kje Bog že deluje, in si vzemite čas za molitev za svoj oikos — ljudi, s katerimi ste v rednem stiku."
      },
      {
       "h": "Skrb",
-      "t": "Opazite resnične potrebe in s preprostimi, vsakdanjimi dejanji skrbi ljudem približajte Božjo ljubezen.",
-      "id": "care"
+      "t": "Opazite resnične potrebe in s preprostimi vsakdanjimi dejanji skrbi naredite Božjo ljubezen otipljivo.",
+      "id": "care",
+      "card_description": "Opazite resnične potrebe in s preprostimi, vsakdanjimi dejanji skrbi ljudem približajte Božjo ljubezen."
      }
     ],
     "artwork": "/assets/myfriends-love-pray-care-sl.svg",
@@ -52,7 +54,7 @@
       ],
       "verse": {
        "text": "»Jaz sem trta, vi mladike. Kdor ostane v meni in jaz v njem, ta rodi obilo sadu, kajti brez mene ne morete storiti ničesar.«",
-       "ref": "Janez 15,4–5"
+       "ref": "Janez 15,5"
       },
       "application": "Kako prejemate Očetovo ljubezen? Kaj lahko začnete početi ta teden, da boste globlje prebivali v Jezusu in bo vse, kar delate za druge, izviralo iz njega?"
      },
@@ -69,22 +71,26 @@
        "molitev-poslusanja",
        "molitveni-sprehod"
       ],
-      "application": "Vprašajte Gospoda: »Ali želiš, da danes koga spodbudim? Če da, kaj želiš, da rečem ali storim?«"
+      "application": "Vprašajte Gospoda: »Gospod, ali želiš, da danes spodbudim katerega od prijateljev, družinskih članov ali sodelavcev? Če da, kaj želiš, da rečem ali storim?«",
+      "verse": {
+       "text": "»Tudi jaz vam pravim: Prosíte in vam bo dano! Iščite in boste našli! Trkajte in se vam bo odprlo!«",
+       "ref": "Luka 11,9"
+      }
      },
      {
       "id": "care",
       "title": "Skrb",
       "content": [
-       "Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako je videti življenje z Jezusom."
+       "Jezus opisuje skrb na zelo preproste in praktične načine. Za ljudi skrbimo zato, ker so Bogu pomembni, ne zgolj zato, da bi jih dosegli. Ko prejemamo Očetovo ljubezen in molimo za svoj oikos, poslušamo, kaj ljudje doživljajo, opazimo resnične potrebe ter iščemo preproste načine, kako jih sprejeti, jim služiti, jih spodbuditi in blagosloviti. Skrb nam pomaga opaziti tudi ljudi, ki so osamljeni, trpijo ali jih zlahka spregledamo. S temi vsakdanjimi dejanji skrbi postane Božja ljubezen oprijemljiva in ljudje lahko začnejo »prihajati in gledati«, kako izgleda življenje z Jezusom. Skrb lahko tudi zmehča zemljo njihovega srca in pripravi pot za sejanje semen Božjega kraljestva."
       ],
       "verse": {
        "text": "»Lačen sem bil in ste mi dali jesti, žejen sem bil in ste mi dali piti, tujec sem bil in ste me sprejeli.«",
-       "ref": "Matej 25,34–36"
+       "ref": "Matej 25,35"
       },
       "resources": [
        "zemljevid-oikos"
       ],
-      "application": "Vrnite se k svojemu [Zemljevidu oikos](/viri/zemljevid-oikos). Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega še ne veste, jim najprej prisluhnite. Izberite en preprost način, kako boste zanje poskrbeli."
+      "application": "Vrnite se k svojemu [Zemljevidu oikos](/viri/zemljevid-oikos). Prosite Boga, naj vam pokaže, za katere ljudi lahko poskrbite ta teden. Kaj doživljajo ali potrebujejo? Če tega ne veste, kako bi jim pa lahko prisluhnili in to izvedeli? Izberite en preprost način, kako boste zanje poskrbeli."
      }
     ],
     "banded": true,
@@ -146,7 +152,7 @@
       ],
       "verse": {
        "text": "“I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing.”",
-       "ref": "John 15:4–5"
+       "ref": "John 15:5"
       },
       "application": "How are you receiving the Father’s love? What can you start doing this week to abide more deeply in Jesus, so that everything you do for others flows from Him?"
      },
@@ -163,22 +169,26 @@
        "molitev-poslusanja",
        "molitveni-sprehod"
       ],
-      "application": "Ask the Lord, “Is there someone You would have me encourage today? If so, what would You like me to say or do?”"
+      "application": "Ask the Lord, “Lord, is there a friend, family member, or teammate You would have me encourage today? If so, what would You like me to say or do?”",
+      "verse": {
+       "text": "“And I tell you, ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you.”",
+       "ref": "Luke 11:9"
+      }
      },
      {
       "id": "care",
       "title": "Care",
       "content": [
-       "Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father's love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God's love becomes tangible and people can begin to \"come and see\" what life with Jesus looks like."
+       "Jesus describes care in very simple and practical ways. We care because people matter to God, not merely as a strategy to reach them. As we receive the Father's love and pray for our oikos, we listen to what people are experiencing, notice real needs, and look for simple ways to welcome, serve, encourage, and bless them. Practicing care also helps us notice people who may be isolated, hurting, or easily overlooked. Through these everyday acts of care, God's love becomes tangible and people can begin to \"come and see\" what life with Jesus looks like. Care can also soften the soil of their hearts and prepare the way for seeds of the Kingdom to be sown."
       ],
       "verse": {
        "text": "“I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me.”",
-       "ref": "Matthew 25:34–36"
+       "ref": "Matthew 25:35"
       },
       "resources": [
        "zemljevid-oikos"
       ],
-      "application": "Return to your [Oikos Map](/viri/en/oikos-map). Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you don’t know yet, start by listening. Choose one simple way to care for them."
+      "application": "Return to your [Oikos Map](/viri/en/oikos-map). Ask God which people He is inviting you to care for this week. What are they experiencing or needing? If you do not know, how could you listen and learn? Choose one simple way to care for them."
      }
     ],
     "banded": true,

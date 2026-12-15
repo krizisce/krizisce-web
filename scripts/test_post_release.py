@@ -18,7 +18,11 @@ class PostRelease(unittest.TestCase):
                                           ("sl", "/viri/", "Poglej več", " virov")):
             for slug in RELATED_TOOLS:
                 with self.subTest(slug=slug, lang=lang):
-                    reviewed = slug in {"izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"}
+                    reviewed = slug in {
+                        "izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva",
+                        "cas-z-bogom", "prebivajmo-myfriends", "zemljevid-oikos",
+                        "biti-napolnjen-s-svetim-duhom", "molitev-poslusanja", "molitveni-koledar",
+                    }
                     short = "Poglejte več" if lang == "sl" and reviewed else default_short
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]
                     self.assertIn('aria-controls="tool-contact"', actions)

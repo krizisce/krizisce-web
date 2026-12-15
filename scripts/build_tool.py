@@ -795,7 +795,8 @@ def challenge_resource(resource, lang, descriptions):
         overview = next(b for b in blocks if b["type"] == "myfriends_overview")
         practice = next(item for item in overview["items"] if item["id"] == anchor)
         title = practice_card_title(practice, destination.get("practice_numbers", {}))
-        description = practice["t"]
+        # Challenges cards can retain their own copy when a practice preview changes.
+        description = practice.get("card_description", practice["t"])
     elif slug == "odkrivanje-svetega-pisma":
         dbs = next(b for b in blocks if b["type"] == "dbs")
         title = dbs["notes_title"]
@@ -1076,7 +1077,7 @@ def needs_major_divider(previous, block, *, after_intro=False):
     return block.get("major_start", teaching_list or peer_sections)
 
 
-def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
+def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None, formal=False):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -1153,6 +1154,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), numbers=None):
     if expandable and len(groups) > 1:
         from build_viri import SL, EN
         labels = SL if lang == "sl" else EN
+        if formal and lang == "sl":
+            labels = dict(SL, expand_all=SL["home_expand_all"], collapse_all=SL["home_collapse_all"])
         targets = " ".join(esc(group["id"]) + "-section" for group in groups)
         divider = '' if handbook_paper(b, len(groups)) else '<hr aria-hidden="true">'
         bulk = (f'<div class="practice-bulk" hidden><div class="wrap">{divider}'
@@ -1247,7 +1250,11 @@ def myfriends_training_section(lang, divider=False):
   """
 
 def tool_ui(tool_id, lang):
-    if lang == "sl" and tool_id in {"izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva"}:
+    if lang == "sl" and tool_id in {
+        "izzivi", "kdo-smo", "pot-delanja-ucencev", "pot-voditeljstva",
+        "cas-z-bogom", "prebivajmo-myfriends", "zemljevid-oikos",
+        "biti-napolnjen-s-svetim-duhom", "molitev-poslusanja", "molitveni-koledar",
+    }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
                     copy="Kopirajte povezavo", scan="Skenirajte kodo QR z drugo napravo.", close="Zaprite")
@@ -1376,7 +1383,8 @@ def build(tool, lang):
     renderers = {**BLOCKS, "callout": lambda b, k: b_callout(b, k, lang),
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, numbers, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
-                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers),
+                    tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()), numbers=numbers,
+                    formal=tool["id"] == "prebivajmo-myfriends"),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
