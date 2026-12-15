@@ -742,6 +742,23 @@ def overview_nav(groups, label):
     return f'<div class="wrap"><nav class="overview-nav" aria-label="{esc(label)}">{links}</nav></div>'
 
 
+def animated_pathway(art, lang):
+    # The approved SVG coordinates already match the five transparent link paths.
+    # Keep the site's viewBox and insert the animation behind those links.
+    folder = ROOT / "scripts/pathway-animation"
+    svg = ElementTree.fromstring(art)
+    svg.insert(0, ElementTree.parse(folder / f"{lang}.svg").getroot())
+    label = "Ponovno predvajaj animacijo" if lang == "sl" else "Replay animation"
+    # Run beside the diagram so the first paint shows the mark even on a slow connection.
+    playback = (folder / "playback.js").read_text(encoding="utf-8")
+    return (ElementTree.tostring(svg, encoding="unicode")
+            + f'<button type="button" class="journey-replay" aria-label="{label}" hidden>'
+            '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M3.5 4v6H10M4 10a8.3 8.3 0 1 1 .8 6.3"/></svg></button>'
+            f'<script>\n{playback}</script>')
+
+
 def pathway_overview_art(b):
     from build_viri import SL, EN, MOVES, artwork_diagram, diagram, index_diagram
 
@@ -1481,6 +1498,10 @@ def build(tool, lang):
         css += (ROOT / "scripts/dbs-lead.css").read_text(encoding="utf-8")
     elif pathway_hero:
         intro, overview, *closing_blocks = c["blocks"]
+        art = pathway_overview_art(overview)
+        if tool["id"] == "pot-delanja-ucencev" and overview.get("movement_diagram"):
+            css += (ROOT / "scripts/pathway-animation/hero.css").read_text(encoding="utf-8")
+            art = animated_pathway(art, lang)
         hero_class = " pathway-hero"
         hero_start = '<div class="pathway-hero-heading">\n      '
         paragraphs = [p.get("home_intro", p) if isinstance(p, dict) else p for p in intro["paragraphs"]]
@@ -1495,7 +1516,7 @@ def build(tool, lang):
             for i, paragraph in enumerate(paragraphs[lead_count:], lead_count + 1)
         )
         hero_end = ('      </div>\n'
-                    f'      <div class="overview-diagram">{pathway_overview_art(overview)}</div>\n'
+                    f'      <div class="overview-diagram">{art}</div>\n'
                     f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
                     f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n')
         body = "\n  ".join([b_pathway_overview(overview, "b2", diagram_in_hero=True), *(
