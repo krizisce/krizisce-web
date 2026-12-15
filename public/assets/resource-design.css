@@ -55,7 +55,18 @@ html:root {
   [data-theme=dark] .kz-break .kz-blue path {fill:var(--root)}
   [data-theme=dark] .kz-break .kz-mid path {fill:#719ABB}
   [data-theme=dark] :is(.myfriends-art,.pathway-artwork) {
-    background:var(--cream);border-radius:var(--r)
+    background:url('/assets/myfriends-outline.svg') center / contain no-repeat
+  }
+  /* Leave the SVG link paths in place above the dark version of each tool. */
+  @supports selector(:has(*)) {
+    .myfriends-art:has(image[href="/assets/myfriends-love-pray-care-sl.svg"]) {--ring-art:url('/assets/myfriends-love-pray-care-sl.svg#OUTLINES')}
+    .myfriends-art:has(image[href="/assets/myfriends-love-pray-care-en.svg"]) {--ring-art:url('/assets/myfriends-love-pray-care-en.svg#OUTLINES')}
+    .myfriends-art:has(image[href="/assets/myfriends-sow-sl.svg"]) {--ring-art:url('/assets/myfriends-sow-sl.svg#OUTLINES')}
+    .myfriends-art:has(image[href="/assets/myfriends-sow-en.svg"]) {--ring-art:url('/assets/myfriends-sow-en.svg#OUTLINES')}
+    .myfriends-art:has(image[href="/assets/myfriends-root-sl.svg"]) {--ring-art:url('/assets/myfriends-root-sl.svg#OUTLINES')}
+    .myfriends-art:has(image[href="/assets/myfriends-root-en.svg"]) {--ring-art:url('/assets/myfriends-root-en.svg#OUTLINES')}
+    [data-theme=dark] .myfriends-art svg {background:var(--ring-art) center / contain no-repeat}
+    [data-theme=dark] .myfriends-art image {display:none}
   }
   [data-theme=dark] .challenge-group .head {color:var(--night)}
 }
