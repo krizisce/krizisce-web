@@ -106,7 +106,9 @@ def head(b, key):
             out += f'<span class="label">{label}</span>'
         else:
             out += f'<h2 class="label" data-key="{key}-h">{label}</h2>'
-    if heading: out += '<h2 data-key="%s-h">%s</h2>' % (key, heading)
+    if heading:
+        anchor = f' id="{esc(b["heading_id"])}" data-tool-anchor tabindex="-1"' if b.get("heading_id") else ""
+        out += f'<h2{anchor} data-key="{key}-h">{heading}</h2>'
     if b.get("lead"): out += lead_paragraphs(b["lead"], f"{key}-p")
     return out + "</div>"
 def section(b, inner, cls=""):
@@ -1001,6 +1003,8 @@ def handbook_content(entries, key):
 
 def meeting_note_extras(note, key, lang, page_url):
     parts = handbook_content([{"items": note["items"]}], f"{key}-bullets") if note.get("items") else []
+    if followup := note.get("followup"):
+        parts.append(f'<p data-key="{key}-followup">{rich(followup)}</p>')
     if guide := note.get("handbook_guide"):
         source = json.loads((ROOT / "content/tools" / f'{guide["tool"]}.json').read_text(encoding="utf-8"))
         entries = next(group["content"] for block in source[lang]["blocks"] if block["type"] == "handbook"
@@ -1295,6 +1299,7 @@ def tool_ui(tool_id, lang):
         "molitev-preobrazbe", "svetopisemski-sklopi",
         "druzinska-miza", "kaj-je-mikrocerkev", "ritem-222", "kako-postati-mikrocerkev",
         "mnozenje-mikrocerkva", "prakse-mikrocerkve", "pesmarica",
+        "mentorski-coaching", "pet-sluzb", "pocitek-in-obnova", "mestna-cerkev",
     }:
         return dict(UI[lang], more="Poglejte več virov", more_short="Poglejte več",
                     download="Prenesite PDF", print="Natisnite to stran", share="Delite to stran",
@@ -1444,7 +1449,9 @@ def build(tool, lang):
         if source := meeting.get("passages_from"):
             scripture_set = meeting_scripture_set(source, lang)
             curated_ids.add(source.get("section") or source["id"])
-            if scripture_set.get("practice_columns"):
+            if hint := meeting.get("passage_hint"):
+                scripture_set = dict(scripture_set, meeting_tool=tool["id"], meeting_hint=hint)
+            if scripture_set.get("practice_columns") or scripture_set.get("meeting_tool"):
                 css += (ROOT / "scripts/scripture-practice.css").read_text(encoding="utf-8")
         if note_source := meeting.get("notes_from"):
             meeting = {**meeting, "stages": meeting_stages_with_shared_notes(meeting["stages"], note_source, lang)}

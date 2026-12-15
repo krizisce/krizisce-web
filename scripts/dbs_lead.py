@@ -139,6 +139,9 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
                                f'</div>{details}{picker}</li>')
             else:
                 divider = ' class="dbs-prompt-divider"' if j == stage.get("divider_before_prompt") else ""
+                if divider and stage.get("transition"):
+                    prompts.append(f'</ol><p class="dbs-context" data-key="{stage_id}-transition">'
+                                   f'{rich(stage["transition"])}</p><ol class="dbs-prompts" start="{j}">')
                 prompts.append(f'<li{divider}{returning}>{question}{details}</li>')
         lead = f'<p class="dbs-context" data-key="{stage_id}-lead">{rich(stage["lead"])}</p>' if stage.get("lead") else ""
         recap = render_recap(lang) if i == len(stages) and b.get("record_responses", True) else ""

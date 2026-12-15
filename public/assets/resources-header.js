@@ -38,6 +38,24 @@
     window.addEventListener('scroll', updateHeader, { passive: true });
     updateHeader();
 
+    // Carry a visible, bilingual heading across the language switch.
+    const headings = [...document.querySelectorAll('h2[data-tool-anchor]')];
+    if (headings.length) {
+      function linkHeading(event) {
+        const link = event.target.closest('a[hreflang]:not([aria-current])');
+        if (!link) return;
+        const line = header.getBoundingClientRect().bottom;
+        const active = headings.find(heading => {
+          const section = heading.closest('section').getBoundingClientRect();
+          return section.bottom > line && (section.top <= line ||
+            (heading.matches(':target') && heading.getBoundingClientRect().top < innerHeight));
+        });
+        link.hash = active?.id || '';
+      }
+      language?.addEventListener('click', linkHeading);
+      language?.addEventListener('auxclick', linkHeading);
+    }
+
     // A filtered library has a different layout in each language. Carry the
     // item's bilingual anchor instead of a pixel offset into the unfiltered list.
     const librarySearch = document.querySelector('#scripture-search, #challenge-search');

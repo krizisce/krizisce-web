@@ -49,7 +49,7 @@
        },
        {
         "prompt": "Kaj želimo, da ljudje okoli nas doživijo prek naše skupnosti, in kako lahko s tem približamo Božje kraljestvo ljudem v našem oikosu, občini in državi?",
-        "text": "To vprašanje zbranim duhovnim družinam pomaga ohranjati vizijo pred očmi, da skupina ostaja usklajena in deluje zavestno. Vizija je usmerjena navznoter in navzven: navznoter v to, kako živimo kot duhovna družina, navzven pa v to, kako želi Bog po nas doseči in blagosloviti druge. Z vprašanjem krepite identiteto, poslanstvo in množenje. Cilj ni vsakič dolg pogovor, ampak pomoč mikrocerkvi, da se spomni, zakaj obstaja. Kadar je primerno, naj več ljudi odgovori s svojimi besedami."
+        "text": "To vprašanje zbranim duhovnim družinam pomaga ohranjati vizijo pred očmi, da skupina ostaja usklajena in deluje zavestno. Vizija je usmerjena navznoter in navzven: navznoter v to, kako živimo kot duhovna družina, navzven pa v to, kako želi Bog po nas doseči in blagosloviti druge. Z vprašanjem krepite identiteto, poslanstvo in množenje. Cilj ni vsakič dolg pogovor, ampak pomoč duhovnim družinam, da se spomnijo, zakaj se zbirajo. Kadar je primerno, naj več ljudi odgovori s svojimi besedami."
        }
       ]
      },
@@ -74,8 +74,15 @@
        "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
        "Kdaj se spet dobimo?"
       ],
-      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah. Znova se zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje.",
-      "divider_before_prompt": 3
+      "lead": "Na prvi dve vprašanji odgovorite v manjših skupinah.",
+      "divider_before_prompt": 3,
+      "transition": "Nato se znova zberite, da vadite spretnost, orodje ali duhovni dar, molite in se dogovorite za naslednje srečanje.",
+      "notes": [
+       {
+        "prompt": "Kdo bo molil za nas, da bomo to, kar smo se danes naučili in doživeli, ta teden dali v prakso?",
+        "text": "To je molitev pošiljanja ob koncu skupnega časa. Molite za korake »Jaz bom …«, za ljudi, s katerimi nameravate deliti, za omenjene potrebe in za vse, kar je skupina vadila. Tako vse zbrane preprosto pošljete v veri in poslušnosti. K molitvi lahko povabite eno osebo, več ljudi h kratkim molitvam ali si vzamete čas za molitev drug za drugega."
+       }
+      ]
      }
     ],
     "notes_from": "druzinska-miza",
@@ -95,10 +102,11 @@
     "related": {
      "url": "/viri/svetopisemski-sklopi",
      "label": "Raziščite še druge svetopisemske sklope"
-    }
+    },
+    "passage_hint": "Ko izberete svetopisemski sklic, se odprejo vprašanja za Mestno cerkev z že izbranim odlomkom."
    }
   ],
-  "facilitation_label": "Moderiraj Mestno cerkev"
+  "facilitation_label": "Moderirajte Mestno cerkev"
  },
  "en": {
   "title_plain": "City Church",
@@ -111,7 +119,7 @@
    {
     "type": "dbs",
     "nav_label": "Meeting flow",
-    "notes_title": "Facilitator’s notes",
+    "notes_title": "Facilitator's Notes",
     "stages": [
      {
       "title": "Looking Back",
@@ -141,7 +149,7 @@
        },
        {
         "prompt": "What do we want people around us to experience through our community, and how can that help bring God's Kingdom near in our oikos, občina, and nation?",
-        "text": "This question keeps the shared vision in front of the Spiritual Families so the group stays aligned and intentional. This vision has both an inward and outward focus: inward, in how we live as a Spiritual Family; outward, in how God wants to reach and bless others through us. Use this question to reinforce identity, mission, and multiplication. The goal is not to create a long discussion every time, but to help the microchurch remember why it exists. Let multiple people answer in their own words when appropriate."
+        "text": "This question keeps the shared vision in front of the Spiritual Families so the group stays aligned and intentional. This vision has both an inward and outward focus: inward, in how we live as a Spiritual Family; outward, in how God wants to reach and bless others through us. Use this question to reinforce identity, mission, and multiplication. The goal is not to create a long discussion every time, but to help the Spiritual Families remember why they gather. Let multiple people answer in their own words when appropriate."
        }
       ]
      },
@@ -166,8 +174,15 @@
        "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
        "When are we meeting next?"
       ],
-      "lead": "Answer the first two questions in your small group. Gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting.",
-      "divider_before_prompt": 3
+      "lead": "Answer the first two questions in your small group.",
+      "divider_before_prompt": 3,
+      "transition": "Then gather again to practice a skill, tool, or spiritual gift, pray, and agree on the next meeting.",
+      "notes": [
+       {
+        "prompt": "Who will pray for us to take what we learned and experienced today and put it into practice this week?",
+        "text": "This serves as a commissioning prayer to conclude the time together. Pray for the \"I will\" commitments, the people you plan to share with, the needs that were discussed, and anything the group practiced. This is a simple way to send everyone out in faith and obedience. You can invite one person to pray, invite several people to pray short prayers, or take time to pray for one another."
+       }
+      ]
      }
     ],
     "notes_from": "druzinska-miza",
@@ -186,8 +201,9 @@
     },
     "related": {
      "url": "/viri/en/scripture-sets",
-     "label": "Browse more Scripture sets"
-    }
+     "label": "Browse more Scripture Sets"
+    },
+    "passage_hint": "Select a reference to open the City Church questions with that passage already selected."
    }
   ],
   "facilitation_label": "Facilitate City Church"
