@@ -1,15 +1,15 @@
-/* The feature panel retains the homepage's map palette in both reading themes. */
+/* Borders match the panel in both themes. Dark mode puts navy land on blue. */
 .mapsec[data-resource-municipality-map] .gmap{position:relative;--navy:var(--night);--ivory:var(--cream)}
 .mapsec .mapstage{max-width:980px;margin-inline:auto}
-.mapsec .gmap .ob{stroke-width:1.05}
+.mapsec .gmap .ob{stroke:var(--panel);stroke-width:1.05}
 .mapsec .gmap :is(.capital,.region-lines){
-  fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;pointer-events:none
+  fill:none;stroke:var(--panel);stroke-width:2.5;stroke-linejoin:round;pointer-events:none
 }
 .mapsec .gmap .pt .ring{display:none;animation:none}
 .mapsec .gmap .pt.sel .rise{transform:none;animation:none}
 .mapsec .ob.in-region:not(.sel):not(:hover){fill:#204264}
 .mapsec .gmap .ob:hover{fill:#315f8a}
-[data-theme=dark] .mapsec #gmap .ob:not(.sel,.in-region,:hover){fill:#294d70}
+[data-theme=dark] .mapsec .gmap .ob:not(.sel,.in-region,:hover){fill:var(--night)}
 [data-theme=dark] .mapsec #gmap .ob.in-region:not(.sel,:hover){fill:#386086}
 .mapsec .gmap .ob.sel{fill:#4274a1}
 .mapsec .gmap .pt.e path{fill:var(--cream)}
@@ -41,7 +41,7 @@
 .mapsec #mcard{padding-right:54px}
 .mapsec .city-map{
   padding:var(--pad);width:min(960px,96vw);max-width:96vw;max-height:94dvh;
-  background:var(--night);color:var(--cream);border:1px solid #335c7d;
+  background:var(--panel);color:var(--cream);border:1px solid #335c7d;
   border-radius:var(--r);overscroll-behavior:contain
 }
 .mapsec .city-map::backdrop{background:rgba(5,16,32,.76)}
