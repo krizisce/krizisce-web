@@ -33,6 +33,9 @@ LINKS = {
 class Translation(HTMLParser):
     def __init__(self, source, copy=None):
         super().__init__()
+        # English registration offers the workbook choice directly in the form.
+        # Keep the whole sentence as one translation key, without the Slovene mail link.
+        source = re.sub(r'<a data-sl-only [^>]+>([^<]+)</a>', r'\1', source)
         self.source = source
         self.copy = copy
         self.keys = dict()

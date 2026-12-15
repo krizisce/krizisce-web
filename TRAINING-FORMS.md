@@ -63,13 +63,13 @@ Use the [published English confirmation and link](content/TALLY-AUDIENCE-HANDOFF
 
 **Zanimanje za usposabljanje MyFriends**
 
-Vaše kontaktne podatke bomo uporabili za obveščanje o možnostih usposabljanja MyFriends in, če boste to želeli, za pogovor o individualnem mentorstvu.
+Vaše kontaktne podatke bomo uporabili za obveščanje o možnostih usposabljanja MyFriends in, če boste to želeli, za pogovor o individualnem coachingu.
 
 **Bi radi začeli že zdaj?**
 
 Ni vam treba čakati na naslednje usposabljanje. Z veseljem se osebno povežemo z vami in vam pomagamo pri naslednjih korakih, da bi vaši prijatelji lahko odkrivali Jezusa.
 
-☐ Zanima me individualno mentorstvo.
+☐ Zanima me individualni coaching.
 
 Submit button **Zanima me**
 
