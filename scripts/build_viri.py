@@ -111,10 +111,10 @@ def index_diagram(L):
 SL = dict(
     lang="sl", locale="sl_SI", base="/viri/", other="/viri/en/", title="Viri | Križišče",
     desc="Praktični viri za naslednji korak na Poti delanja učencev.",
-    label="Viri", finder_question="Pri čem potrebuješ pomoč?",
-    finder_hint="Izberi, kar ti je trenutno najbližje, in poišči vire za naslednji korak na Poti delanja učencev.",
-    finder_starter="Šele začenjaš? Naredi en majhen korak",
-    finder_browse="Prebrskaj vse vire",
+    label="Viri", finder_question="Pri čem potrebujete pomoč?",
+    finder_hint="Izberite, kar vam je trenutno najbližje, in poiščite vire za naslednji korak na Poti delanja učencev.",
+    finder_starter="Šele začenjate? Naredite en majhen korak",
+    finder_browse="Prebrskajte vse vire",
     finder_options={
         "abide": "Želim si vzeti čas za Boga in prisluhniti njegovemu glasu.",
         "sow": "S prijatelji želim deliti, kako Jezus deluje v mojem življenju.",
@@ -125,21 +125,22 @@ SL = dict(
     home="Križišče – domov", priv="Zasebnost", soon="kmalu", empty="Viri prihajajo.",
     leaders="Mreža delanja učencev",
     expand_all="Razširi vse", collapse_all="Strni vse",
-    search_tools="Poišči vire", search_empty="Ni zadetkov.",
-    search_example="Npr. molitev", start_tools="Razišči več", jump_search="Iskanje",
-    training_title="Pridruži se usposabljanju",
+    home_expand_all="Razširite vse", home_collapse_all="Strnite vse",
+    search_tools="Poiščite vire", search_empty="Ni zadetkov.",
+    search_example="Npr. molitev", start_tools="Raziščite več", jump_search="Iskanje",
+    training_title="Pridružite se usposabljanju",
     training={
-        "myfriends": ("Nauči se, kako lahko prijateljem, družini, sosedom in sodelavcem pomagaš odkrivati Jezusa v vsakdanjih odnosih.", "12 tednov", "Spoznaj MyFriends"),
-        "itgm": ("Nauči se delati učence, ustanavljati nove skupnosti vere in skupaj z drugimi doseči ljudi v svojem kraju ali mestu.", "9 tednov", "Spoznaj ITGM"),
+        "myfriends": ("Naučite se, kako lahko prijateljem, družini, sosedom in sodelavcem pomagate odkrivati Jezusa v vsakdanjih odnosih.", "12 tednov", "Spoznajte MyFriends"),
+        "itgm": ("ITGM (Povabilo v Božje gibanje) je niz razmišljanj, nalog in pogovorov, ki vam pomagajo začeti gibanje delanja Jezusovih učencev v mestu, kjer živite, delate in preživljate svoj prosti čas.", "9 tednov", "Spoznajte ITGM"),
     },
-    tool_start="Začni tukaj", more_tools="Več orodij za: {name}",
-    help_title="Potrebuješ pomoč pri prvem koraku?",
-    help_challenges="Poišči izziv, ki ga prepoznaš, in vir, ki ti lahko pomaga narediti naslednji korak.",
-    help_explore="Razišči izzive", help_disciple_maker="Postani učenec, ki dela učence",
-    help_connect="Stopi v stik z nami",
-    help_coaching="Pogovorimo se, kako te lahko z mentorstvom podpremo pri delanju učencev.",
+    tool_start="Začnite tukaj", more_tools="Več orodij za: {name}",
+    help_title="Potrebujete pomoč pri prvem koraku?",
+    help_challenges="Poiščite izziv, ki ga prepoznate, in vir, ki vam lahko pomaga narediti naslednji korak.",
+    help_explore="Raziščite izzive", help_disciple_maker="Postanite učenec, ki dela učence",
+    help_connect="Stopite v stik z nami",
+    help_coaching="Pogovorimo se, kako vas lahko s coachingom podpremo pri delanju učencev.",
     contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
-    contact_intro="Bi rad z nami raziskal ali preizkusil katerega od teh virov? Te zanima, kako začeti skupino? Oglasi se in povej, kaj te zanima.",
+    contact_intro="Bi želeli z nami raziskati ali preizkusiti katerega od teh virov? Vas zanima, kako začeti skupino? Oglasite se in povejte, kaj vas zanima.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
     center=("Pot delanja", "učencev"),
@@ -176,7 +177,7 @@ EN = dict(
     training_title="Join a training",
     training={
         "myfriends": ("Learn to help friends, family, neighbors, and coworkers discover Jesus through everyday relationships.", "12 weeks", "Explore MyFriends"),
-        "itgm": ("Learn to make disciples, start new faith communities, and work with others to reach your town or city.", "9 weeks", "Explore ITGM"),
+        "itgm": ("ITGM is a series of reflections, assignments and conversations to help you initiate Disciple-Making Movements in the city where you live, work and play.", "9 weeks", "Explore ITGM"),
     },
     tool_start="Start here", more_tools="More tools for {name}",
     help_title="Need help finding where to start?",
@@ -270,8 +271,8 @@ def sections(L):
                      f'{esc(L["start_tools"])}{DISCLOSURE_ICON}</summary><div class="movement-tools">{body}</div></details></section>')
         else:
             movements.append(movement_section(gid, titles.get(gid, name), tools, L))
-    expand = esc(L["expand_all"])
-    collapse = esc(L["collapse_all"])
+    expand = esc(L.get("home_expand_all", L["expand_all"]))
+    collapse = esc(L.get("home_collapse_all", L["collapse_all"]))
     controls = f"""<div class="tool-controls" hidden>
   <button type="button" class="toggle-movements" data-expand="{expand}" data-collapse="{collapse}">{expand}</button>
 </div>"""
