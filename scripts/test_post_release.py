@@ -94,6 +94,20 @@ class PostRelease(unittest.TestCase):
         self.assertIn("assets/slovenia.js", home)
         self.assertNotIn("regional-geometry.js", home)
 
+    def test_map_starts_with_one_visible_country_card_below_the_map(self):
+        for lang, country in (("en", "Slovenia"), ("sl", "Slovenija")):
+            section = page("kdo-smo", lang).split('id="obcine"', 1)[1].split('</section>', 1)[0]
+            self.assertEqual(section.count('class="mcard"'), 1)
+            self.assertEqual(section.count('class="map-close"'), 1)
+            self.assertNotIn('class="map-zoom"', section)
+            card = section.split('id="gmap"', 1)[1].split('id="mcard"', 1)[1]
+            self.assertNotIn('hidden', card.split('>', 1)[0])
+            self.assertIn(f'id="mName">{country}</b>', card)
+            self.assertRegex(card, r'class="map-close"[^>]* hidden>')
+            self.assertRegex(card, r'id="mBtn"[^>]* hidden>')
+            for count in ("nE", "nF", "nV"):
+                self.assertIn(f'id="{count}"', card)
+
     def test_map_edges_form_one_outline_and_match_region_lines(self):
         source = (ROOT / "public/viri/regional-geometry.js").read_text()
         geometry = json.loads(source.split("window.KZMAP=", 1)[1].strip().rstrip(";"))
