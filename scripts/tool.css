@@ -30,6 +30,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
+
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
 .tool-breadcrumb{align-items:flex-start}

@@ -2,6 +2,16 @@
 
 Read the [design rulebook](Krizisce-Design-Rulebook.md) and [editorial handoff](CODEX-HANDOFF-VIRI.md). Work on a preview branch. Keep the public homepage, Jordan’s proposal and service settings separate.
 
+## Design at 390 px first
+
+Space should serve the content. Prioritize reading, understanding, navigating and using the resource. Reduce unnecessary spacing and indentation while preserving readability, visual hierarchy, comfortable touch targets and the character of Križišče.
+
+For new and revised pages, establish content order, reading width, hierarchy, controls and touch behavior at 390 CSS px before adapting to larger screens. Use the [shared scale](Krizisce-Design-Rulebook.md#type-and-space) from 320 through 430 px. Keep phone overrides in screen media below 768 px. Preserve the existing wider layouts and print rules.
+
+For example, start with the 52 px header and 30 px logo. Leave 12 px to the breadcrumb, 16 px to a 30 px Newsreader title and 12 px to the first controls. Preserve the 16 px actions-to-introduction gap. On the Resources index leave 10 px between the Resources/Search row and panel. Use 25, 22 and 19 px headings, a 17 px toolcard title, 16 px body and inputs, 18 px Scripture and questions, and 14 px utility labels. Keep the training headline and registration action distinct.
+
+Give 32 px utility pills a 44 px hit area and separate wrapped rows. Use 12 × 14 px toolcard padding, 5 px inside and 8 px between cards. Keep 16 px side gutters with safe areas. For sections, related blocks, paragraphs and general panel padding use 28, 16, 12 and 14 px respectively. Give each gap one owner. Keep the 24 px MyFriends practice gaps. Follow Time With God for step text and nested lists. Check real lines in both languages before removing any indentation.
+
 ## Choose a starter
 
 Run Python from the repository root with `PYTHONPATH=scripts`. The [tool starter](../scripts/starters/resource.py) returns two dictionaries. Save the tool in `content/tools/<key>.json` and append its catalogue entry to `tools` in `content/tools.json`. Check for an existing key before writing. Supply approved Slovene and English copy. Each language needs title, description, category and intro. Supply an English slug and an optional PDF filename per language.
@@ -54,8 +64,32 @@ python3 scripts/build_viri.py
 python3 scripts/build_training.py
 python3 scripts/check_resources.py
 python3 -m unittest discover -s scripts -p 'test_*.py'
+git diff --check
 ```
 
 The resource checker compares every linked toolcard in the generated pages, including search templates, with its language’s catalogue title and description. It uses `card_title_sl` or `card_title_en` when supplied. Start here labels and contextual links do not change the expected wording. A named subtool can use its own title and description when the source declares that section link and copy. A mismatch reports the page, line, destination, expected text and actual text. Correct the source and rebuild.
 
 Change shared type, spacing and theme roles in [resource-design.css](../public/assets/resource-design.css). For example, change `--body-size` once for ordinary copy. Questions and Scripture have independent roles. The [theme control](../public/assets/resource-theme.js) follows the device by default. Keep generated HTML, source and checks together. Rebuild twice, review the diff, compare the rulebook checklist in both languages and present a branch preview before release.
+
+### Browser checks and baseline
+
+Record the starting main commit before editing. Use Python 3, Node 22+ and locally installed Chrome. Set `CHROME` to the executable if it is outside the standard macOS location. No package install is needed. The scripts use the extensionless local preview handler on loopback, a disposable browser profile and software rendering. Keep the review directory outside the repository. Use a fresh output directory for each capture.
+
+```sh
+base=$(git rev-parse origin/main)
+review=$(mktemp -d)
+git archive "$base" public | tar -xf - -C "$review"
+node scripts/compare_resource_layout.mjs "$review/public" "$review/before"
+```
+
+After building, repeat all three generators and check that the diff is identical. Run the following in the same shell.
+
+```sh
+node scripts/test_resource_mobile.mjs
+node scripts/test_resource_journeys.mjs
+node scripts/compare_resource_layout.mjs public "$review/after" "$review/before"
+```
+
+The mobile runner checks the four references in both themes and languages, the catalogue and training pages, 700 px landscape, breakpoint neighbors and representative expanded panels with doubled text. Use `--references` or `--sweep` to isolate failures. The journeys runner includes `scripts/test_resource_interactions.js`, history, safe-area simulation, focus, temporary feedback and replay. Use disposable responses only. Never submit live forms.
+
+Review phone PNGs and geometry side by side. The comparison fails on any changed desktop or print-media PNG or geometry record. Check real print preview too. Inspect differences before repeating a capture. Keep the starting commit fixed. Try the local interaction suite in Safari by running `python3 scripts/preview_resources.py`, opening a printed URL and running `scripts/test_resource_interactions.js` in the console of a disposable tab. Finish the [manual checklist](Krizisce-Design-Rulebook.md#review-before-extending-a-template), including actual phone keyboards, browser bars and orientation changes. Desktop browser frames and simulated insets cannot verify those behaviors.

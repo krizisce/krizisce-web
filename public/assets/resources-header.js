@@ -33,6 +33,33 @@
   document.addEventListener('DOMContentLoaded', async () => {
     const header = document.querySelector('.top');
     const language = header.querySelector('.lang');
+    const phone = matchMedia('screen and (max-width:767px)');
+    // A wrapped training action or enlarged text can make the sticky row taller.
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (phone.matches) root.style.setProperty('--measured-header', header.getBoundingClientRect().height + 'px');
+        else root.style.removeProperty('--measured-header');
+      }).observe(header);
+    }
+
+    // Only disclosure positions and scroll offset belong to this history entry.
+    // Meeting responses and passage selection stay with the existing guide code.
+    const panels = [...document.querySelectorAll('.myfriends-overview ~ section .practice, .dbs-note, .dbs-notes-intro details')];
+    if (panels.length) {
+      window.addEventListener('pagehide', () => {
+        if (!phone.matches) return;
+        const reading = {hash:location.hash, top:scrollY, open:panels.map(panel => panel.open)};
+        history.replaceState({...history.state, reading}, '');
+      });
+      window.addEventListener('pageshow', async event => {
+        const saved = history.state?.reading;
+        if (!phone.matches || saved?.hash !== location.hash ||
+            (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward')) return;
+        panels.forEach((panel, i) => { panel.open = Boolean(saved.open[i]); });
+        await document.fonts.ready;
+        requestAnimationFrame(() => window.scrollTo({top:saved.top, behavior:'instant'}));
+      });
+    }
     function updateHeader() {
       header.classList.toggle('scrolled', window.scrollY > 10);
     }

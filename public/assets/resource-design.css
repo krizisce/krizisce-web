@@ -421,3 +421,88 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
   .pathway-slider.is-cycling .pathway-movement[hidden] {display:block;visibility:visible}
   .training-page section {padding-block:14pt}
 }
+
+/* Phone endpoints. Match the original fluid roles at the tablet boundary. */
+@media screen and (max-width:767px) {
+  html:root {
+    --large:calc(25px + var(--phone-growth) * 12.66 / 338);
+    --medium:calc(22px + var(--phone-growth) * 9.95 / 338);
+    --small:calc(19px + var(--phone-growth) * 5.54 / 338);
+    --phone-gutter:calc(16px + var(--phone-growth) * 6.79 / 338);
+    --gut:max(var(--phone-gutter),env(safe-area-inset-left,0px));
+    --gutr:max(var(--phone-gutter),env(safe-area-inset-right,0px));
+    --pad:calc(14px + var(--phone-growth) * 5.41 / 338);
+    --section:calc(28px + var(--phone-growth) * 25.65 / 338);
+    --block:calc(16px + var(--phone-growth) * 9.37 / 338);
+    --paragraph:calc(12px + var(--phone-growth) * 2 / 338);
+    --title-gap:calc(12px + var(--phone-growth) * 13.37 / 338);
+    --action-height:calc(32px + var(--phone-growth) * 4 / 338);
+    --action-inset:calc((44px - var(--action-height)) / 2);
+  }
+
+  body:not(.training-page) .hero h1 {
+    font-size:calc(30px + var(--phone-growth) * 16.08 / 338);line-height:1.08
+  }
+  .resource-home .finder h1 {font-size:calc(30px + var(--phone-growth) * 6 / 338)}
+  .dbs-resource .hero .dbs-heading h1 {font-size:calc(30px + var(--phone-growth) * 23.76 / 338)}
+  /* Center the 44px icon on a single title line without reserving another row. */
+  .dbs-heading .dbs-share-guide {margin-block:-6px}
+  .hero-links .hero-label {margin:0}
+  .movement-more summary {padding:3px;margin-block:-3px;margin-inline-end:2px}
+  .pathway-tools summary {min-height:44px}
+  /* Preserve the original artwork width as the reading gutters change. */
+  .pathway-hero-movements .overview-diagram {max-width:calc(100vw - 2 * var(--gutter))}
+  .dbs-controls,body:not(.training-page) .ctas {margin-top:var(--title-gap)}
+  .hero-links {margin-bottom:calc(10px + var(--phone-growth) * 6 / 338);flex-wrap:wrap}
+  .tool-breadcrumb a:last-child {overflow-wrap:anywhere;text-wrap:pretty}
+  .tool-breadcrumb a {position:relative}
+  .tool-breadcrumb a::before {content:"";position:absolute;inset:-12px 0 -16px}
+
+  /* Keep the native theme selector at full height. Other pills extend into the row gap. */
+  body:not(.training-page) .ctas {gap:16px 8px}
+  body:not(.training-page) .ctas .btn,.jump-search,.toggle-movements,.practice-bulk button {
+    position:relative;min-height:var(--action-height);padding:5px 12px;
+    max-width:100%;font-size:var(--action-size);line-height:1.2
+  }
+  :is(.jump-search,.toggle-movements,.practice-bulk button)::before {
+    content:"";position:absolute;inset:calc(-1 * var(--action-inset) - 1px) 0
+  }
+  body:not(.training-page) .ctas .btn:not(.tool-pdf-download)::before {
+    inset-block:calc(-1 * var(--action-inset) - 1px)
+  }
+  .tool-controls:not([hidden]) {margin-top:var(--block)}
+  .practice-bulk hr {margin-bottom:var(--block)}
+  .theme-choice {min-width:min(6.5em,50vw)}
+  .practice-bulk button,.toggle-movements {scroll-margin-block:var(--action-inset)}
+  .resource-home main {--section-gap:var(--section)}
+  /* Reserve the iframe's initial height so lazy mounting cannot push the footer away. */
+  .resource-home [data-lazy-form]:empty {min-height:360px}
+  .resource-home .contact-panel {padding-block-start:var(--section)}
+  .resource-home .contact p {margin-bottom:var(--block)}
+  .start-help {padding-block:var(--section)}
+  .start-help h2,.tool-related h2 {margin-bottom:var(--block)}
+  .movement-more .movement-tools {padding-top:calc(12px + var(--phone-growth) * 8 / 338)}
+  .finder-choices,.finder-instructions,.list-closing,
+  .scripture-category-nav:not([hidden]) + .scripture-search {margin-top:var(--block)}
+  #challenge-results {margin-top:var(--block)}
+  .intro p+p,.tool-topic p+p,.handbook-copy>p+p {margin-top:var(--paragraph)}
+  .practice[open] {--practice-gap:calc(24px + var(--phone-growth) * 3.41 / 338)}
+  .dbs-resource {--dbs-card-inset:var(--pad)}
+  .dbs-card h2 {padding-top:var(--pad)}
+  .dbs-recap-body,.hymnal-translation,.reflection-prompt {padding:var(--pad)}
+  .dbs-note-body li {font:var(--reading)}
+  .dbs-resource .dbs-results li button {min-height:44px}
+  .dbs-modes button {min-width:0}
+  .dbs-first input {flex:none}
+  .tool-share-close {flex:none}
+  .training-page main>section:not(.hero,.relationship-vision,.first-practice,.testimonials) {
+    padding-block:var(--section)
+  }
+  .training-page .top .wrap {padding-inline:var(--gut) var(--gutr)}
+  .training-page .top .wrap>a {min-width:0}
+  .training-page .top img {max-width:100%;object-fit:contain}
+}
+@media screen and (max-width:360px) {
+  .dbs-resource .hero .ctas:has(.dbs-bookmark) {column-gap:5px}
+  .dbs-resource .hero .ctas:has(.dbs-bookmark) .btn {padding-inline:7px;gap:4px}
+}

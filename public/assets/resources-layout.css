@@ -85,3 +85,25 @@ body::before {
 @media (max-width: 440px) {
   .top img { height: 30px; }
 }
+
+/* Interpolate from the phone layout to the existing 768px layout. */
+@media screen and (max-width:767px) {
+  :root {
+    --phone-growth:clamp(0px,100vw - 430px,338px);
+    --header-row:calc(52px + var(--phone-growth) * 24 / 338);
+    --hdr:max(var(--header-row),var(--measured-header,0px));
+    --resource-hero-top:calc(12px + var(--phone-growth) * 26.4 / 338);
+  }
+  /* Sticky top moves the header without moving the following content. */
+  body {padding-top:env(safe-area-inset-top,0px)}
+  html {scroll-padding-bottom:env(safe-area-inset-bottom,0px)}
+  .top .wrap {height:auto;min-height:var(--header-row)}
+  body:not(.training-page) .top img {height:calc(30px + var(--phone-growth) * 4 / 338)}
+  .top .wrap>a {display:grid;align-items:center;min-height:44px}
+  .top .lang a {
+    display:grid;place-items:center;position:relative;
+    min-width:44px;min-height:32px;padding:9px 8px;line-height:1.08
+  }
+  .top .lang a::before {content:"";position:absolute;inset:-6px 0}
+  .top :focus-visible {outline-offset:0}
+}

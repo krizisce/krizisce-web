@@ -59,6 +59,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
+
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
 .tool-breadcrumb{align-items:flex-start}
@@ -246,6 +253,9 @@ footer a{text-underline-offset:3px}
 .voice-arrows .voice>h3{color:var(--text)}
 .voice-arrows .voice>.kz-s{grid-row:span 2;color:var(--voice-accent,var(--navy));transform:rotate(90deg)}
 .process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
+@media screen and (max-width:767px){
+  .process-section+.next-section{padding-block-start:var(--section)}
+}
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */
   .head,

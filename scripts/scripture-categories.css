@@ -89,3 +89,9 @@
   .set-item .group{break-inside:auto}
   .set-item :is(li,tr){break-inside:avoid}
 }
+@media screen and (max-width:767px){
+  /* Keep the share and disclosure centers a full target apart at 19px. */
+  .set-item{--set-gap:max(22px,44px - var(--small))}
+  .set-share{right:calc(var(--small) + var(--set-gap))}
+  .set-item:has(.set-share:not([hidden])) .scripture-set[open] summary h3{column-gap:var(--set-gap)}
+}

@@ -19,3 +19,12 @@ a.tool-card:is(:hover,:focus-visible),.tool-card.is-emphasized{
 .tool-card.soon .tool-title{color:var(--ink-soft)}
 .tool-status{font:500 14px/1.4 var(--sans)}
 @media(prefers-reduced-motion:reduce){.tool-card{transition:none}}
+
+@media screen and (max-width:767px) {
+  .tool-cards {gap:calc(8px + var(--phone-growth) * 4 / 338)}
+  .tool-card {
+    --card-growth:calc(var(--phone-growth) * 4 / 338);
+    padding:calc(12px + var(--card-growth)) calc(14px + var(--card-growth));
+    gap:calc(5px + var(--card-growth) / 2)
+  }
+}

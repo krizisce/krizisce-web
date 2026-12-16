@@ -85,6 +85,7 @@
 
   if (!formUrl) return;
   if ('IntersectionObserver' in window) {
+    container.setAttribute('data-lazy-form', '');
     const observer = new IntersectionObserver(function (entries) {
       if (entries.some(function (entry) { return entry.isIntersecting; })) {
         observer.disconnect();
