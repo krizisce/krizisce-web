@@ -310,8 +310,12 @@ ol>li.labelled-instruction::marker {font-weight:700}
   font:var(--reading);max-width:none
 }
 /* Decorative corners are deliberately larger than list markers. */
-.resource-home .start-choice {background:var(--raised);padding:var(--pad)}
-.start-choice .kz-s {width:clamp(74px,9vw,120px)}
+.resource-home .start-choice {--corner-size:clamp(74px,9vw,120px);background:var(--raised);padding:var(--pad)}
+.start-choice .kz-s {width:var(--corner-size)}
+/* In the two-column layout a single-line title can leave the copy beside the triangle. */
+@media (min-width:721px) {
+  .resource-home .start-choice p {margin-inline-end:var(--corner-size);text-wrap:balance}
+}
 .start-choice-challenges .kz-s {color:var(--sow)}
 .start-choice-connect .kz-s {color:var(--grow)}
 .resource-home .finder-choices .kz-s {width:12px}
@@ -351,7 +355,9 @@ body:not(.training-page) .next,.next p {font:var(--scripture);color:var(--cream)
 .voice-arrows .voice>.kz-s {font-size:var(--small);line-height:1.2;margin-top:.5lh;translate:0 -50%}
 .voice-arrows .voice:nth-child(4) {--voice-accent:var(--grow)}
 .step .quote,.pullquote p {font:var(--scripture)}
-.practice-application h3 {font-size:var(--card-title)}
+.practice-application h3,.practice-example .tlink {
+  font:700 var(--card-title)/1.2 var(--display);letter-spacing:-.03em;text-wrap:balance
+}
 body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2em}
 @media screen {
   [data-theme=dark] :is(.cycle,.municipalities-map img) {
