@@ -373,6 +373,7 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
     content:url('/viri/images/slovenia-regions.svg#dark');background:transparent
   }
 }
+.related-contact .contact-response {margin-bottom:16px}
 /* Transparent Tally embeds supply their own light-theme ink across origins. */
 @media screen {
   [data-theme=dark] :is(#contact-form,.training-page .formbox) iframe {
