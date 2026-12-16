@@ -17,8 +17,8 @@
   const countryCounts = rows.map(row => row.querySelector('strong').textContent);
   const countryBack = close.getAttribute('aria-label');
   const tip = map.querySelector('.tip');
+  const header = document.querySelector('.top');
   const stage = root.querySelector('.mapstage');
-  const viewport = stage.querySelector('.map-window');
   const mobile = matchMedia('(max-width: 760px)');
   const phone = matchMedia('(max-width: 500px)');
   const narrow = matchMedia('(max-width: 380px)');
@@ -184,8 +184,8 @@
       ? text('Show region – ', 'Prikažite regijo – ') + parent : countryBack);
     moveMap(zoomed ? regionBox(region, place) : country, () => {
       if (!scroll) return;
-      const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-      const target = stage.offsetHeight + header + 24 <= window.innerHeight ? stage : card;
+      const topPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const target = stage.offsetHeight + topPadding + 24 <= window.innerHeight ? stage : card;
       target.scrollIntoView({block: 'nearest'});
     });
   }
@@ -245,12 +245,7 @@
 
   // Handle navigation before the shared map opens a municipality result.
   root.addEventListener('click', event => {
-    // Include the blank side margins on wide screens without catching card or search clicks.
-    if (!viewport.contains(event.target)) {
-      if (close.hidden || event.target.closest('.mcard,.maphead')) return;
-      const bounds = viewport.getBoundingClientRect();
-      if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
-    }
+    if (event.target.closest('.mcard,.maphead')) return;
     if (event.target.closest('.district')) return;
     const path = event.target.closest('.ob');
     if (!path) {
@@ -381,10 +376,13 @@
       tip.textContent = districts[path.dataset.i].n;
       tip.classList.add('on');
     }
-    const half = tip.offsetWidth / 2;
-    tip.style.left = Math.max(half, Math.min(rect.width - half, event.clientX - rect.left)) + 'px';
-    const y = event.clientY - rect.top;
-    tip.classList.toggle('below', y < tip.offsetHeight + 14);
-    tip.style.top = y + 'px';
+    // Zoomed paths extend beyond the SVG box to the edges of the blue section.
+    const bounds = root.getBoundingClientRect();
+    const margin = tip.offsetWidth / 2 + 8;
+    const x = Math.max(bounds.left + margin, Math.min(bounds.right - margin, event.clientX));
+    const top = Math.max(bounds.top, header?.getBoundingClientRect().bottom || 0);
+    tip.style.left = x - rect.left + 'px';
+    tip.classList.toggle('below', event.clientY - top < tip.offsetHeight + 14);
+    tip.style.top = event.clientY - rect.top + 'px';
   });
 })();

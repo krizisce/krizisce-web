@@ -1,4 +1,15 @@
 /* Borders match the panel in both themes. Dark mode puts navy land on blue. */
+/* Let the SVG run behind the controls. Only the section clips the map. */
+.mapsec[data-resource-municipality-map]{
+  isolation:isolate;overflow:clip;padding-block:var(--section)
+}
+.mapsec .maphead h2{
+  position:relative;z-index:1;width:fit-content;margin:0 auto;
+  -webkit-text-stroke:.1em var(--panel);paint-order:stroke fill
+}
+.mapsec .finder{position:relative;z-index:1;margin-top:var(--block)}
+.mapsec .finder,.mapsec .mcard{outline:6px solid var(--panel)}
+.mapsec .finder:focus-within{outline-offset:2px}
 .mapsec[data-resource-municipality-map] .gmap{
   position:relative;--navy:var(--night);--ivory:var(--cream);
   --land:#1a3656;--selected:var(--root);
@@ -6,7 +17,6 @@
 }
 [data-theme=dark] .mapsec[data-resource-municipality-map] .gmap{--land:var(--night);--selected:var(--panel)}
 .mapsec .mapstage{max-width:980px;margin-inline:auto;scroll-margin-block:12px}
-.mapsec .map-window{position:relative;overflow:hidden}
 .mapsec .gmap :is(.ob,.district,.country-outline){
   stroke-width:calc(1.05 * var(--map-weight,1));stroke-linejoin:round
 }
@@ -35,7 +45,7 @@
 .mapsec .gmap .district:focus-visible{stroke:var(--cream);stroke-width:.45}
 .mapsec .gmap .pt.e path{fill:var(--cream)}
 [data-theme=dark] .mapsec .mcard .st .kz-s{color:inherit!important}
-.mapsec .gmap .tip{white-space:normal;width:max-content;max-width:100%;text-align:center;line-height:1.25}
+.mapsec .gmap .tip{z-index:2;white-space:normal;width:max-content;max-width:100%;text-align:center;line-height:1.25}
 .mapsec .map-close{
   position:absolute;z-index:1;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;
   border:0;background:transparent;padding:0;cursor:pointer;color:inherit;border-radius:50%
@@ -68,23 +78,13 @@
 .mapsec .mcard .legend>span{display:grid;grid-template-columns:14px 1fr auto;gap:10px}
 .mapsec .mcard .legend strong{font-variant-numeric:tabular-nums;font-size:16px}
 .mapsec #mcard{padding-right:54px;container-type:inline-size}
-.mapsec .zoomed .map-window{mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 @media screen and (min-width:761px){
   /* Keep northern municipalities in reach above the card on short laptop screens. */
   .mapsec .gmap svg{max-height:clamp(340px,100svh - var(--hdr) - var(--result-space,215px),660px)}
-  .mapsec .zoomed .map-window{
-    mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent),
-               linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
-    mask-composite:intersect
-  }
 }
 @media screen and (max-width:760px){
   .mapsec .mapstage{margin-top:24px}
   .mapsec .zoomed .gmap svg{max-height:clamp(224px,100svh - var(--hdr) - 370px,520px)}
-  .mapsec .map-window{
-    margin-inline:calc(-1 * var(--gut)) calc(-1 * var(--gutr));
-    padding-inline:var(--gut) var(--gutr)
-  }
   .mapsec .map-window :is(.ob,.district){-webkit-tap-highlight-color:transparent}
   .mapsec .finder input::placeholder{color:var(--ink-soft);opacity:1}
 }
