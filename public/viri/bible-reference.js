@@ -107,5 +107,7 @@ const BibleReference = (() => {
   function overlaps(a, b) {
     return a.some(x => b.some(y => x.book === y.book && x.start <= y.end && y.start <= x.end));
   }
-  return {parse, overlaps};
+  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return {parse, overlaps, normalize};
 })();

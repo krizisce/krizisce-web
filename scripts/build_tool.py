@@ -23,6 +23,7 @@ esc = html.escape
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov", more_short="Poglej več",
             example_question="Kako bi to lahko zvenelo?",
+            section_share="Delite", section_copied="Povezava je kopirana", section_failed="Povezave ni bilo mogoče kopirati",
             process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami",
             download="Prenesi PDF", print="Natisni to stran", priv="Zasebnost",
@@ -32,6 +33,7 @@ UI = {
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources", more_short="View more",
             example_question="What might this sound like?",
+            section_share="Share", section_copied="Link copied", section_failed="Could not copy link",
             process="The Process",
             related="Next steps", connect="Connect with us",
             download="Download PDF", print="Print this page", priv="Privacy",
@@ -72,6 +74,14 @@ def pdf_url(tool, lang):
     if filename.startswith("/viri/"):
         return filename
     return ("/viri/en/pdf/%s" if lang == "en" else "/viri/pdf/%s") % filename
+
+
+def section_share(page_url, anchor, title, lang, kind="section"):
+    if not page_url:
+        return ""
+    label = esc(title if kind == "challenge" else f'{UI[lang]["section_share"]} — {title}')
+    return (f'<button type="button" class="{kind}-share" hidden aria-label="{label}" title="{label}" '
+            f'data-url="{esc(page_url)}#{esc(anchor)}">{ICON_SHARE}</button>')
 
 
 def share_dialog(page_url, u):
@@ -795,7 +805,7 @@ def pathway_overview_art(b):
                   lambda m: m[0] if m[1] in ids else f'href="{b["related_href"]}#{m[1]}"', diagram(labels))
 
 
-def pathway_role_details(group, key, preview, action):
+def pathway_role_details(group, key, preview, action, share):
     detail = group["detail"]
     content = [lead_paragraphs(detail["intro"], f"{key}-detail")]
     for i, block in enumerate(detail["sections"], 1):
@@ -808,11 +818,11 @@ def pathway_role_details(group, key, preview, action):
         if quote := block.get("quote"):
             content.append(f'<blockquote>{lead_paragraphs(quote, f"{block_key}-quote")}</blockquote>')
     return (f'<details class="pathway-role"><summary><h3 data-key="{key}-h">{esc(group["title"])}</h3>'
-            f'{DISCLOSURE_ICON}</summary><div class="pathway-role-content">{"".join(content)}{action}</div></details>'
+            f'{DISCLOSURE_ICON}</summary>{share}<div class="pathway-role-content">{"".join(content)}{action}</div></details>'
             f'<div class="pathway-role-preview">{preview}</div>')
 
 
-def b_pathway_overview(b, k, *, diagram_in_hero=False):
+def b_pathway_overview(b, k, *, diagram_in_hero=False, share_url=None):
     groups = b["groups"]
     art = "" if diagram_in_hero else pathway_overview_art(b)
     roles_heading = b.get("roles_heading")
@@ -832,7 +842,8 @@ def b_pathway_overview(b, k, *, diagram_in_hero=False):
         paragraphs = "".join(f'<p{paragraph_lang} data-key="{key}-{j}">{rich(p)}</p>' for j, p in enumerate(group["paragraphs"], 1))
         action = library_action(group["id"], b["lang"]) if roles_heading or movements else ""
         if roles_heading:
-            group_content = pathway_role_details(group, key, paragraphs, action)
+            share = section_share(share_url, group["id"], group["title"], b["lang"])
+            group_content = pathway_role_details(group, key, paragraphs, action, share)
         else:
             links = f'<div class="overview-tools">{overview_links(group["tools"])}</div>' if group.get("tools") else ""
             group_content = head(dict(heading_html=esc(group["title"])), key) + paragraphs + links + action
@@ -948,10 +959,7 @@ def b_challenges(b, k, lang, tool, page_url):
             prompt = f'<summary data-key="{item_key}-prompt">{alias}{esc(item["prompt"])}{indicator}</summary>'
             guidance = f'<p data-key="{item_key}-guidance">{rich(item["guidance"])}</p>'
             if finder:
-                label = esc(finder["share"])
-                share = (f'<button type="button" class="challenge-share" hidden '
-                         f'aria-label="{label}" title="{label}" data-url="{esc(page_url)}#{item_id}">'
-                         f'{ICON_SHARE}</button>')
+                share = section_share(page_url, item_id, finder["share"], lang, "challenge")
                 if len(item["resources"]) > 2:
                     raise ValueError(f"Too many featured tools for {item_id}")
                 resources = [challenge_resource(resource, lang, finder.get("card_descriptions", {}))
@@ -985,11 +993,10 @@ def b_challenges(b, k, lang, tool, page_url):
                             f'<div class="challenge-list">{"".join(cards)}</div></div>')
         content += (f'<section class="challenge-group" id="{esc(group["id"])}">'
                     f'<div class="wrap">{section_body}</div></section>')
-    script = "challenge-finder.js" if finder else "challenges.js"
     if finder:
-        content += (f'</div><div class="challenge-feedback" role="status" '
-                    f'data-copied="{esc(finder["copied"])}" data-failed="{esc(finder["copy_failed"])}"></div>')
-    return content + f'<script src="/viri/{script}" defer></script>'
+        content += '</div>'
+    script = versioned_asset("/viri/challenge-finder.js") if finder else "/viri/challenges.js"
+    return content + f'<script src="{script}" defer></script>'
 
 
 def b_reflection_form(b, k):
@@ -1072,7 +1079,7 @@ def scripture_set_disclosure(group, key, lang, alternate):
     description = rich(group["description"])
     dbs_url = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"][f"url_{lang}"]
     body = "\n".join(handbook_scripture_content(group, key, lang, heading_tag="h4", dbs_url=dbs_url))
-    share = "Share" if lang == "en" else "Delite"
+    share = UI[lang]["section_share"]
     # Search has always accepted the set title in either language.
     aliases = list(group.get("search_aliases", {}).values())
     other_title = alternate["title"]
@@ -1164,7 +1171,7 @@ def practice_example(group, practice, lang):
             f'<p data-key="{anchor}-scene"><em>{esc(example["scene"])}</em></p>{turns}</div></div>')
 
 
-def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
+def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False, share_url=None):
     categories = b.get("categories")
     groups = b["sections"]
     content = []
@@ -1201,7 +1208,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
                            f'{esc(intro["title"])}</h2>{shared}</div></div></section>')
         tabindex = '' if expandable else ' tabindex="-1"'
         practice = practices[group["id"]] if practices else None
-        title = esc(practice["title_" + lang] if practice else group["title"])
+        name = practice["title_" + lang] if practice else group["title"]
+        title = esc(name)
         if practice and (number := practice["number"]):
             title = f'<span class="n">{number}</span> {title}'
         heading = f'<h2 id="{anchor}"{tabindex} data-key="{key}-h">{title}</h2>'
@@ -1237,7 +1245,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
                        f'<span class="practice-preview">{preview}</span></summary>')
         inner = '<div class="handbook-copy">' + "\n".join(parts) + f'</div>{cards}'
         if expandable:
-            inner = f'<details class="pathway-role practice">{summary}{inner}</details>'
+            share = section_share(share_url, group["id"], name, lang)
+            inner = f'<details class="pathway-role practice">{summary}{share}{inner}</details>'
         content.append(f'<section class="{classes}" id="{anchor}-section" aria-labelledby="{anchor}">'
                        f'<div class="wrap">{inner}</div></section>')
     if expandable and len(groups) > 1:
@@ -1391,6 +1400,7 @@ def related_section(tool_id, lang, divider=False):
 def build(tool, lang):
     c, u = tool[lang], tool_ui(tool["id"], lang)
     page_url = f"https://krizisce.com{url(tool, lang)}"
+    share_url = page_url if tool["id"] in (*MYFRIENDS_PAGES, "pot-voditeljstva", "prakse-mikrocerkve") else None
     sl_url = url(tool, "sl") if "sl" in tool else "/viri/"
     en_url = url(tool, "en") if "en" in tool else "/viri/en/"
     switch = ('<nav class="lang" aria-label="Jezik / Language"><a href="%s" lang="sl" hreflang="sl"%s>SL</a><a href="%s" lang="en" hreflang="en"%s>EN</a></nav>'
@@ -1488,8 +1498,7 @@ def build(tool, lang):
                  "myfriends_overview": lambda b, k: b_myfriends_overview(b, k, lang, tool["id"]), "verse": b_verse,
                  "handbook": lambda b, k: b_handbook(b, k, lang, practices,
                     tool.get("sl" if lang == "en" else "en", {}).get("blocks", ()),
-                    formal=tool["id"] in {"prebivajmo-myfriends", "sejmo-myfriends",
-                                          "ukoreninimo-se-myfriends", "prakse-mikrocerkve"}),
+                    formal=tool["id"] in (*MYFRIENDS_PAGES, "prakse-mikrocerkve"), share_url=share_url),
                  "dbs": lambda b, k: b_dbs(b, k, lang),
                  "hymnal": lambda b, k: b_hymnal(b, k, tool, lang),
                  "challenges": lambda b, k: b_challenges(b, k, lang, tool, page_url),
@@ -1560,7 +1569,7 @@ def build(tool, lang):
                     f'      <div class="overview-diagram">{art}</div>\n'
                     f'      <div class="intro pathway-hero-copy">{lead_content}</div>\n'
                     f'      <div class="intro pathway-hero-closing">{closing_content}</div>\n')
-        body = "\n  ".join([b_pathway_overview(overview, "b2", diagram_in_hero=True), *(
+        body = "\n  ".join([b_pathway_overview(overview, "b2", diagram_in_hero=True, share_url=share_url), *(
             renderers[b["type"]](b, f"b{i}") for i, b in enumerate(closing_blocks, 3)
         )])
     else:
@@ -1606,6 +1615,12 @@ def build(tool, lang):
                  f'aria-haspopup="dialog" aria-label="{esc(u["share"])}" hidden>{ICON_SHARE}</button></div>')
         first_meeting = any(stage.get("returning_prompts") for stage in meeting["stages"])
         hero_content = f'      {render_dbs_modes(lang, c.get("facilitation_label"), first_meeting=first_meeting, mentor=tool["id"] == "mentorski-coaching")}\n{hero_content}'
+    if share_url or finder:
+        kind = "challenge" if finder else "section"
+        css += (ROOT / "scripts/section-share.css").read_text(encoding="utf-8")
+        body += (f'<div class="{kind}-feedback" role="status" data-copied="{esc(u["section_copied"])}" '
+                 f'data-failed="{esc(u["section_failed"])}"></div>'
+                 f'<script src="{versioned_asset("/viri/section-share.js")}" defer></script>')
     if finder:
         css += (ROOT / "scripts/challenge-finder.css").read_text(encoding="utf-8")
         page_class = ' class="challenge-finder"'

@@ -24,7 +24,11 @@
     // Keep this visit independent of the last draft in either language. Only
     // validated references and guide controls may travel with a language link.
     const state = {mode, first:firstMeeting?.checked, passage};
-    history.replaceState({...history.state, meetingGuide:state}, '');
+    const url = new URL(location.href);
+    if (firstMeeting && (firstMeeting.checked || url.searchParams.has('first'))) {
+      url.searchParams.set('first', firstMeeting.checked ? '1' : '0');
+    }
+    history.replaceState({...history.state, meetingGuide:state}, '', url);
     if (!language) return;
     const query = new URLSearchParams({mode});
     if (firstMeeting) query.set('first', firstMeeting.checked ? '1' : '0');
@@ -217,23 +221,21 @@
   let set = '0';
   const queries = {};
 
-  // Accept accents, ordinary hyphens and either chapter/verse separator in search.
-  function normalize(value) {
-    return value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-      .replace(/[,.:]/g, ' ').replace(/[‐‑‒–—−]/g, '-').replace(/\s*-\s*/g, '-');
-  }
-
   function renderResults() {
-    let query = normalize(inboundReference(search.value));
-    for (const [old, book] of books) query = query.replaceAll(normalize(old), normalize(book));
-    const terms = query.trim().split(/\s+/).filter(Boolean);
+    const value = searchLabel.hidden ? '' : search.value;
+    const ranges = BibleReference.parse(value);
+    const terms = BibleReference.normalize(value).split(' ').filter(Boolean);
     const searchingAll = set === 'other' && scope.value === '';
     const active = searchingAll ? (terms.length ? otherCollections : []) :
       [set === 'other' ? otherCollections[Number(scope.value)] : collections[Number(set)]];
     list.classList.toggle('dbs-journey', !searchingAll && active[0].numbered);
     const matches = active.flatMap(collection => collection.passages.flatMap((item, index) => {
-      const text = normalize([collection.title, item.theme, item.topic, item.reference, item.alias].join(' '));
-      if (!searchLabel.hidden && !terms.every(term => text.includes(term))) return [];
+      if (ranges) {
+        if (!BibleReference.overlaps(ranges, BibleReference.parse(item.reference) || [])) return [];
+      } else if (terms.length) {
+        const text = BibleReference.normalize([collection.title, item.theme, item.topic, item.reference, item.alias].join(' '));
+        if (!terms.every(term => text.includes(term))) return [];
+      }
       const allSetsCaption = collection.grouped ? `${collection.title} · ${item.theme}` : collection.title;
       return [{ item, position: index + 1, subtitle: searchingAll ? allSetsCaption : item.theme }];
     }));

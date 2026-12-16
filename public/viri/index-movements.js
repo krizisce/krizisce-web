@@ -11,9 +11,9 @@
     const disclosure = section?.querySelector('.movement-more, .pathway-tools');
     if (disclosure) disclosure.open = true;
     if (section && hash === location.hash) {
-      document.fonts.ready.then(() => {
+      document.fonts.ready.then(() => requestAnimationFrame(() => {
         if (hash === location.hash) target.scrollIntoView({ behavior: 'instant' });
-      });
+      }));
     }
   }
 

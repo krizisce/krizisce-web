@@ -110,6 +110,25 @@ class Rollout(unittest.TestCase):
             self.assertEqual(home.split('id="tool-library"')[1].count('class="tool-card"'), 36)
             self.assertFalse(any(f'href="{href}"' in home for href in expected))
 
+    def test_section_share_destinations(self):
+        counts = dict(zip(MYFRIENDS_PAGES, (3, 4, 4)))
+        counts.update({"pot-voditeljstva": 8, "prakse-mikrocerkve": 8})
+        for slug, tool in TOOLS_BY_SLUG.items():
+            fragments = []
+            for lang in ("sl", "en"):
+                path = tool["url_" + lang]
+                page = local_file(path).read_text()
+                buttons = re.findall(r'</summary><button type="button" class="section-share" hidden [^>]*data-url="([^"]+)"', page)
+                self.assertEqual(len(buttons), counts.get(slug, 0), path)
+                self.assertEqual(page.count('class="section-share"'), len(buttons), path)
+                ids = [url.split("#")[-1] for url in buttons]
+                self.assertEqual(len(ids), len(set(ids)), path)
+                for url, anchor in zip(buttons, ids):
+                    self.assertEqual(url, f"https://krizisce.com{path}#{anchor}")
+                    self.assertEqual(page.count(f'id="{anchor}"'), 1)
+                fragments.append(ids)
+            self.assertEqual(*fragments, slug)
+
     def test_practice_bulk_targets(self):
         from check_resources import local_file
         for lang in ("sl", "en"):
