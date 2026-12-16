@@ -63,6 +63,24 @@ function audit(reference) {
       if(issues.length>6)break;
     }
   }
+  const share=one('.dbs-share-guide');
+  if(share && !share.hidden){
+    const mobile=innerWidth<768;
+    check('Facilitate Share parent',mobile?'dbs-controls':'dbs-heading',share.parentElement.className);
+    if(mobile){
+      const icon=rect(share);
+      check('meeting title width',rect('.dbs-heading').width,rect('h1').width);
+      check('Share right edge',rect('.dbs-controls').right,icon.right);
+      check('Share width',44,icon.width);
+      check('Share height',44,icon.height);
+      check('Share below modes',true,icon.top>=rect('.dbs-modes').bottom+8);
+      if(one('.dbs-first-control')){
+        const first=rect('.dbs-first-control');
+        check('First meeting and Share centers',first.top+first.height/2,icon.top+icon.height/2);
+        check('separate help and Share targets',true,rect('.dbs-first-info').right<=icon.left-8);
+      }
+    }
+  }
   if(!reference)return issues;
   check('loaded font',true,document.fonts.check('500 30px Newsreader'));
   check('language',location.pathname.includes('/en/')?'en':'sl',document.documentElement.lang);
@@ -105,7 +123,13 @@ function audit(reference) {
       size('.dbs-card h2',19);
       size('.dbs-prompts>li>p',18);
       tap('.dbs-share-guide');
+      one('.dbs-first-info').click();
+      check('help below Share',true,rect('#dbs-first-help').top>=rect(share).bottom);
+      share.click();
+      check('Share dialog',true,one('.tool-share').open);
+      one('.tool-share').close();
       one('[data-mode=guide]').click();
+      check('no circle in Full guide',true,share.hidden);
       check('DBS order','tool-pdf-download,dbs-bookmark,tool-share-open',[...document.querySelectorAll('.ctas .btn')].map(e=>e.classList[1]).join());
       pill('.dbs-bookmark');
     }

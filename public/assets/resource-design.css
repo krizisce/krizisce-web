@@ -445,8 +445,15 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
   }
   .resource-home .finder h1 {font-size:calc(30px + var(--phone-growth) * 6 / 338)}
   .dbs-resource .hero .dbs-heading h1 {font-size:calc(30px + var(--phone-growth) * 23.76 / 338)}
-  /* Center the 44px icon on a single title line without reserving another row. */
-  .dbs-heading .dbs-share-guide {margin-block:-6px}
+  .dbs-heading:has(+ .dbs-controls > .dbs-share-guide:not([hidden])) h1 {width:100%}
+  /* Facilitate keeps the mode switch above First meeting and Share. */
+  .dbs-controls:has(> .dbs-share-guide:not([hidden])) {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px
+  }
+  .dbs-modes,#dbs-first-help {grid-column:1/-1}
+  .dbs-modes {justify-self:start;max-width:100%}
+  .dbs-controls .dbs-share-guide {grid-area:2/2}
+  .dbs-first-info {flex:none}
   .hero-links .hero-label {margin:0}
   .movement-more summary {padding:3px;margin-block:-3px;margin-inline-end:2px}
   .pathway-tools summary {min-height:44px}

@@ -10,6 +10,22 @@
   const returning = page.querySelectorAll('[data-returning]');
   const suggestion = page.querySelector('.dbs-suggestion');
   const icon = page.querySelector('.dbs-share-guide');
+  // Move the same button so keyboard order follows the phone layout.
+  const heading = icon.parentElement;
+  const phone = matchMedia('screen and (max-width:767px)');
+  function placeShare() {
+    const focused = document.activeElement === icon;
+    if (phone.matches) {
+      const row = controls.querySelector('.dbs-first-control') || controls.querySelector('.dbs-modes');
+      row.after(icon);
+    } else if (icon.parentElement !== heading) {
+      heading.append(icon);
+    }
+    if (focused) icon.focus({preventScroll:true});
+  }
+  phone.addEventListener('change', placeShare);
+  placeShare();
+
   const params = new URLSearchParams(location.search);
   const reference = page.querySelector('.dbs-reference');
   const language = page.querySelector('.lang a:not([aria-current])');
