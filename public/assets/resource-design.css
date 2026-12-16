@@ -79,6 +79,8 @@ body {overflow-wrap:anywhere}
 .finder-intro {margin-bottom:var(--block)}
 .resource-home .start-help h2 {font-family:var(--display);font-weight:700}
 .finder-panel h2,.dbs-intro h2,.tool-share h2 {font-size:var(--small)}
+.dbs-intro .dbs-coaching:has(>h2) {margin-block-start:var(--block)}
+.dbs-coaching p:last-of-type {margin-block-end:12px}
 @media(max-width:370px) {
   .training-page .top img {width:clamp(74px,26vw,96px);height:auto}
   .training-actions .btn {padding-inline:8px}

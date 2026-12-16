@@ -97,7 +97,12 @@ def render(b, key, lang, rich, render_list, group_cards, process_open, *,
     intro_class = "dbs-guide dbs-intro" if subtitle else "dbs-guide dbs-intro intro"
     heading = f'<h2 data-key="{key}-subtitle">{esc(subtitle)}</h2>' if subtitle else ""
     if coaching:
-        intro += (f'<aside class="dbs-coaching">{u["coaching"]} '
+        invitation = u["coaching"] + " "
+        if copy := b.get("coaching_invitation"):
+            invitation = f'<h2 data-key="{key}-coaching-heading">{esc(copy["heading"])}</h2>'
+            invitation += "".join(f'<p data-key="{key}-coaching-{i}">{rich(text)}</p>'
+                                  for i, text in enumerate(copy["paragraphs"], 1))
+        intro += (f'<aside class="dbs-coaching">{invitation}'
                   f'<a href="#tool-contact" data-coaching>{u["ask"]}</a></aside>')
     reminder = f'<p class="dbs-reminder">{rich(b["reminder"])}</p>' if b.get("reminder") else ""
     out = [f'<section class="{intro_class}"><div class="wrap">{heading}{intro}</div></section>',
