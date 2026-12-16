@@ -31,6 +31,24 @@ class ResourceDesign(unittest.TestCase):
                 self.assertEqual(re.findall(r'<h2 id="[^"]+" data-key="[^"]+"><span class="n">(\d+)</span>', page), numbers)
                 self.assertEqual(re.findall(r'class="tool-title" data-key="[^"]+"><i[^>]*></i>(\d+)\. ', page), numbers)
 
+    def test_myfriends_examples(self):
+        for key, ids in (("sejmo", ["share", "experience", "connect", "release"]),
+                         ("ukoreninimo-se", ["gather", "discover"]), ("prebivajmo", [])):
+            entry = TOOLS_BY_SLUG[key + "-myfriends"]
+            for lang in ("sl", "en"):
+                path = entry["url_" + lang]
+                page = (ROOT / "public" / (path.lstrip("/") + ".html")).read_text()
+                with self.subTest(path=path):
+                    self.assertEqual(re.findall(r'id="([a-z]+)-example"', page), ids)
+                    for anchor in ids:
+                        section = page.split(f'id="{anchor}-section"', 1)[1].split('</section>', 1)[0]
+                        story, exercise = section.split('<div class="practice-application">')
+                        self.assertIn(f'id="{anchor}-example" aria-expanded="false"', story)
+                        self.assertIn(f'aria-controls="{anchor}-example-panel"', story)
+                        self.assertIn(f'<div id="{anchor}-example-panel" hidden>', story)
+                        self.assertTrue(story.rstrip().endswith('</div></div>'))
+                        self.assertTrue(exercise.startswith('<h3>'))
+
     def test_pathway_playback_is_local_and_preserves_static_links(self):
         import build_viri as home
         from xml.etree import ElementTree
