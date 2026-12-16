@@ -20,6 +20,8 @@
   const stage = root.querySelector('.mapstage');
   const viewport = stage.querySelector('.map-window');
   const mobile = matchMedia('(max-width: 760px)');
+  const phone = matchMedia('(max-width: 500px)');
+  const narrow = matchMedia('(max-width: 380px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const regions = JSON.parse(stage.dataset.regions);
   const city = regions.find(region => region.districts);
@@ -64,6 +66,41 @@
   let cityContact;
   let targetBox = country;
   let animation;
+
+  function setStatus(label) {
+    const triangle = document.createElement('i');
+    triangle.className = 'kz-s kz-s-ochre';
+    triangle.setAttribute('aria-hidden', 'true');
+    status.replaceChildren(triangle, label);
+  }
+
+  // Only the visible heading changes. Search, contact links and the map keep the full name.
+  function fitLabels() {
+    const {place, region} = current;
+    title.classList.toggle('long-name', !!place && place.length > 22);
+    if (!place) return;
+    if (phone.matches && /v Slov(enskih|\.) goricah$/.test(place)) {
+      const short = document.createElement('abbr');
+      short.title = place;
+      short.setAttribute('aria-label', place);
+      short.textContent = place.replace(/^Svet[ai] /, 'Sv. ').replace('Slovenskih', 'Slov.');
+      title.replaceChildren(short);
+    } else {
+      title.textContent = place;
+    }
+    const empty = region === city ? !districtGroups.has(place)
+      : !existing.includes(place) && !forming.includes(place);
+    if (empty) {
+      status.lastChild.textContent = text(
+        narrow.matches ? 'Start something new' : 'Something new could start here',
+        phone.matches ? 'Začnite nekaj novega' : 'Tukaj se lahko začne nekaj novega'
+      );
+    } else if (en && count(place, existing) === 1) {
+      status.lastChild.textContent = narrow.matches ? 'A group meets here' : 'A group already meets here';
+    }
+  }
+  phone.addEventListener('change', fitLabels);
+  narrow.addEventListener('change', fitLabels);
 
   function summary(region) {
     const row = card.querySelector('.region-count');
@@ -130,6 +167,7 @@
 
   function display(region, place, zoomed, scroll = true) {
     current = {region, place, zoomed};
+    fitLabels();
     showRegion(region);
     stage.classList.toggle('zoomed', zoomed);
     stage.classList.toggle('show-districts', region === city);
@@ -157,8 +195,8 @@
     card.querySelector('.region-count').replaceChildren();
     const inCity = region === city;
     const size = region ? region.places.length : places.length;
-    status.textContent = size + ' ' + (inCity ? text('districts', 'četrtnih skupnosti')
-      : text('municipalities', size === 4 ? 'občine' : 'občin'));
+    setStatus(size + ' ' + (inCity ? text('districts', 'četrtnih skupnosti')
+      : text('municipalities', size === 4 ? 'občine' : 'občin')));
     title.textContent = inCity ? 'Ljubljana' : region?.name || countryName;
     input.value = inCity ? 'Ljubljana' : '';
     description.textContent = inCity ? text('Select a district.', 'Izberite četrtno skupnost.')
@@ -254,9 +292,7 @@
     const groups = districtGroups.get(name) || 0;
     const place = 'Ljubljana – ' + name;
     input.value = title.textContent = name;
-    status.textContent = groups
-      ? text('Active groups: ', 'Obstoječe skupine: ') + groups
-      : text('Something new could start here', 'Tukaj se lahko začne nekaj novega');
+    setStatus(groups ? text('Active groups: ', 'Obstoječe skupine: ') + groups : '');
     description.textContent = groups
       ? text('We’d love to connect you with people who meet here.', 'Z veseljem vas povežemo z ljudmi, ki se tukaj srečujejo.')
       : text('We don’t know of a group in this district yet. We can help you start one.',

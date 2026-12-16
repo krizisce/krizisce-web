@@ -52,6 +52,8 @@
   gap:6px 24px;align-items:center;grid-template-columns:1fr auto auto;scroll-margin-block:16px
 }
 .mapsec .mcard .st{line-height:1.35;grid-column:1}
+.mapsec .mcard .st .kz-s{color:#8FB3D1}
+.mapsec .mcard abbr[title]{text-decoration:none}
 .mapsec .mcard b,.mapsec .mcard p{grid-column:1;overflow-wrap:anywhere}
 .mapsec .mcard .btn{grid-column:3;grid-row:1/4;max-width:100%;line-height:1.25;white-space:normal}
 .mapsec .region-count{grid-column:2;grid-row:1/4;display:grid;gap:4px;border-left:1px solid var(--rule);padding-left:22px}
@@ -61,11 +63,11 @@
 .mapsec .mcard .legend{
   grid-column:2;grid-row:1/4;display:grid;gap:7px;justify-content:stretch;
   margin:0;padding-left:22px;border-left:1px solid var(--rule);
-  color:var(--ink);font-size:var(--compact);line-height:1.35;min-width:320px
+  color:var(--ink);font-size:var(--compact);line-height:1.35
 }
 .mapsec .mcard .legend>span{display:grid;grid-template-columns:14px 1fr auto;gap:10px}
 .mapsec .mcard .legend strong{font-variant-numeric:tabular-nums;font-size:16px}
-.mapsec #mcard{padding-right:54px}
+.mapsec #mcard{padding-right:54px;container-type:inline-size}
 .mapsec .zoomed .map-window{mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 @media screen and (min-width:761px){
   /* Keep northern municipalities in reach above the card on short laptop screens. */
@@ -87,6 +89,13 @@
   .mapsec .finder input::placeholder{color:var(--ink-soft);opacity:1}
 }
 @media(min-width:881px){
+  /* The key and the regional totals share a divider, independent of the contact label. */
+  .mapsec .mcard{grid-template-columns:52% minmax(0,1fr) auto}
+  .mapsec .mcard:lang(sl){grid-template-columns:43% minmax(0,1fr) auto}
+  .mapsec #mcard .long-name{font-size:clamp(18px,2.9cqi,24px)}
+  .mapsec #mcard:lang(sl) .long-name{font-size:clamp(18px,2.4cqi,24px)}
+  .mapsec .mcard :is(.legend,.region-count){align-self:stretch;align-content:center}
+  .mapsec .mcard:has(.btn[hidden]) .legend{grid-column:2/-1}
   .mapsec #mcard .st:empty~p{grid-column:1/-1}
 }
 @media(max-width:880px){
@@ -95,18 +104,24 @@
   .mapsec .mcard .btn,.mapsec .region-count{grid-column:1;grid-row:auto}
   .mapsec .region-count{border-left:0;border-top:1px solid var(--rule);padding:10px 0 4px;gap:2px}
   .mapsec #mcard{padding-right:var(--pad)}
-  .mapsec #mcard :is(.st,b){padding-right:38px}
+  .mapsec #mcard .st{padding-right:36px}
   .mapsec .mcard .legend{
     grid-column:1;grid-row:auto;min-width:0;padding:12px 0 0;margin-top:4px;
     border-left:0;border-top:1px solid var(--rule)
   }
 }
 @media(max-width:520px){
+  .mapsec #mcard b{font-size:clamp(21px,8cqi,24px);line-height:28px}
+  .mapsec #mcard b.long-name{font-size:clamp(18px,7cqi,24px)}
+  /* Reserve the same response space when a different municipality has shorter copy. */
+  .mapsec #mcard:has(.legend[hidden]) p{min-height:3lh}
   .mapsec .finder input{padding-inline:10px;font-size:16px}
   .mapsec .finder button{padding-inline:14px}
 }
+@media(max-width:374px){
+  .mapsec #mcard:lang(sl):has(.legend[hidden]) p{min-height:4lh}
+}
 @media(max-width:360px){
-  .mapsec #mcard b{font-size:21px}
   .mapsec .finder input::placeholder{font-size:var(--compact)}
 }
 @media(prefers-reduced-motion:reduce){
