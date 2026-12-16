@@ -104,6 +104,13 @@
        "text": "»Pojdi domov k svojim ljudem in jim naznani, kako velike reči ti je storil Gospod in se te usmilil.«",
        "ref": "Marko 5,19"
       },
+      "example": {
+       "scene": "Prijateljici Maji večkrat poveste, kako Jezus deluje v vašem vsakdanjem življenju. Nekega jutra ji ob kavi lahko poveste kaj takega.",
+       "turns": [
+        "Včeraj zjutraj sem z otroki že skoraj izgubila potrpljenje. Zamujali smo in nihče me ni poslušal. Za trenutek sem se ustavila in prosila Jezusa, naj mi pomaga biti potrpežljiva. Skoraj takoj sem se zavedela, da se moram otrokom najprej opravičiti za to, kako sem govorila z njimi. Še vedno smo zamujali, ampak preostanek jutra je bil čisto drugačen.",
+        "Se je tudi tebi že kdaj zgodilo kaj takega?"
+       ]
+      },
       "application": "Vadite pripovedovanje nedavne zgodbe o tem, kako je Jezus deloval v vašem življenju. Uporabljajte vsakdanji jezik in poskusite zgodbo povedati v 30 sekundah."
      },
      {
@@ -134,6 +141,17 @@
        },
        "Nič ni narobe, če se po molitvi ne zgodi nič očitnega. Izid zaupajte Jezusu. Tudi takrat ste pokazali praktično skrb in potrebo svojega prijatelja prinesli pred njega. Še naprej sejte semena Božjega kraljestva: iščite nove priložnosti za deljenje in skupno molitev ter opazujte, kako Jezus še naprej deluje."
       ],
+      "example": {
+       "scene": "Maja je že večkrat slišala, kako Jezusa prosite za pomoč. Nekega dne vam pove, kaj jo skrbi.",
+       "turns": [
+        "**Maja:** Jutri imam razgovor za službo. Vso noč sem razmišljala o tem in skoraj nič spala.",
+        "**Vi:** Kaj te najbolj skrbi?",
+        "**Maja:** Kar vem, da bom čisto zablokirala in pozabila vse, kar sem hotela povedati.",
+        "**Vi:** Veš, ko mene kaj takega skrbi, ponavadi prosim Jezusa, naj mi pomaga. Lahko zdajle molim s tabo?",
+        "**Maja:** Lahko.",
+        "**Vi:** Jezus, hvala ti za Majo in za to, da jo imaš tako rad. Prosim te, da bi nocoj dobro spala in da bi bila jutri na razgovoru mirna in samozavestna. Amen. Kako ti je bilo, ko sem molila s tabo?"
+       ]
+      },
       "application": "Ko vam prijatelj pove, kaj potrebuje, mu najprej prisluhnite. Če je trenutek primeren, mu ponudite, da bi molili z njim, in spoštujte njegov odgovor."
      },
      {
@@ -146,6 +164,19 @@
       "resources": [
        "cas-z-bogom"
       ],
+      "example": {
+       "scene": "Z Majo ste molili za njen razgovor za službo. Ko se naslednjič srečate z njo, jo vprašate, kako je šlo.",
+       "turns": [
+        "**Vi:** Kako je šlo na razgovoru?",
+        "**Maja:** Pravzaprav zelo dobro! Presenetljivo mirna sem bila. Pa še dobro sem spala noč pred razgovorom.",
+        "**Vi:** Saj sva Jezusa prosili ravno za to! Kaj praviš na to?",
+        "**Maja:** Mogoče mi je pa res pomagal.",
+        "**Vi:** Bi se mu rada sama zahvalila?",
+        "**Maja:** Kaj pa naj rečem?",
+        "**Vi:** Kar povej mu to, kar si povedala meni.",
+        "**Maja:** Jezus, hvala, da si mi pomagal na razgovoru. Prosim, pomagaj mi tudi zdaj, ko čakam na odgovor."
+       ]
+      },
       "application": "Ko prijatelj prepozna, kako je Jezus deloval v njegovem življenju, ga vprašajte: »Ali se želiš Jezusu zahvaliti s svojimi besedami?«"
      },
      {
@@ -159,6 +190,17 @@
        "odkrivanje-svetega-pisma",
        "pouk"
       ],
+      "example": {
+       "scene": "Maja vam je povedala, kako ji je Jezus pomagal na razgovoru za službo. Čez nekaj dni omeni svojo sestro.",
+       "turns": [
+        "**Maja:** Tudi moja sestra išče novo službo. Zaradi tega je res pod stresom.",
+        "**Vi:** Si ji že povedala, kaj se je zgodilo, ko sva prosili Jezusa, naj ti pomaga na razgovoru?",
+        "**Maja:** Pravzaprav še ne.",
+        "**Vi:** Kaj pa, če bi ji povedala? Lahko jo tudi vprašaš, če lahko moliš z njo.",
+        "**Maja:** Še nikoli nisem nikomur ponudila, da bi molila z njim.",
+        "**Vi:** Se spomniš, kako sva midve molili skupaj? Tako lahko moliš tudi z njo."
+       ]
+      },
       "application": "Spodbudite prijatelja, naj z eno osebo iz svojega oikosa deli, kar je doživel z Jezusom."
      }
     ],
@@ -273,6 +315,13 @@
        "text": "“Go home to your friends and tell them how much the Lord has done for you, and how he has had mercy on you.”",
        "ref": "Mark 5:19"
       },
+      "example": {
+       "scene": "Over time, you share several stories with your friend Maja about how Jesus is at work in your everyday life. One morning over coffee, you might share something like this.",
+       "turns": [
+        "I was getting pretty frustrated with my kids yesterday morning. We were running late, and nobody was listening to me. I stopped for a minute and asked Jesus to help me be patient. Almost immediately, I realized I needed to apologize to them for how I'd been talking to them. We were still late, but the rest of our morning was completely different.",
+        "Has anything like that ever happened to you?"
+       ]
+      },
       "application": "Practice telling a recent story of how Jesus has been at work in your life. Use everyday language and see if you can tell it in 30 seconds."
      },
      {
@@ -303,6 +352,17 @@
        },
        "It is okay if nothing obvious seems to happen after you pray. Trust Jesus with the outcome. Even when nothing obvious happens, you have shown practical care and brought your friend's need to Him. Continue sowing seeds of the Kingdom by looking for other opportunities to share, pray together, and watch for how Jesus continues to work."
       ],
+      "example": {
+       "scene": "By now, Maja has heard you talk several times about asking Jesus for help. One day, she shares something she's worried about.",
+       "turns": [
+        "**Maja:** I have a job interview tomorrow. I barely slept last night thinking about it.",
+        "**You:** What are you most nervous about?",
+        "**Maja:** I just know I'm going to freeze up and forget everything I wanted to say.",
+        "**You:** You know, when I'm worried about something like that, I usually ask Jesus to help me. Could I pray with you right now?",
+        "**Maja:** Sure.",
+        "**You:** Jesus, thank You for Maja and how much You love her. Please help her sleep well tonight and give her peace and confidence during her interview tomorrow. Amen. How was that for you?"
+       ]
+      },
       "application": "When a friend shares a need, listen first. If the moment feels right, offer to pray with them and respect their answer."
      },
      {
@@ -315,6 +375,19 @@
       "resources": [
        "cas-z-bogom"
       ],
+      "example": {
+       "scene": "You prayed with Maja about her job interview. The next time you see her, you ask how it went.",
+       "turns": [
+        "**You:** How did your interview go?",
+        "**Maja:** Actually, really well! I was surprisingly calm. I even slept well the night before.",
+        "**You:** That's exactly what we asked Jesus for! What do you think about that?",
+        "**Maja:** Maybe He really did help me.",
+        "**You:** Would you like to thank Him yourself?",
+        "**Maja:** What do I say?",
+        "**You:** Just tell Him what you told me.",
+        "**Maja:** Jesus, thank You for helping me with my interview. And please help me while I wait to hear back."
+       ]
+      },
       "application": "When a friend recognizes how Jesus has been at work in their life, ask, “Would you like to thank Jesus in your own words?”"
      },
      {
@@ -328,6 +401,17 @@
        "odkrivanje-svetega-pisma",
        "pouk"
       ],
+      "example": {
+       "scene": "Maja has told you how Jesus helped her with a job interview. A few days later, she mentions her sister.",
+       "turns": [
+        "**Maja:** My sister is looking for a new job, too. She's really stressed about it.",
+        "**You:** Have you told her what happened when we asked Jesus to help you with your interview?",
+        "**Maja:** No, actually, I haven't.",
+        "**You:** Why don't you tell her? You could even offer to pray with her.",
+        "**Maja:** I've never asked anyone if I could pray with them before.",
+        "**You:** Remember how we prayed together? You could do the same thing with her."
+       ]
+      },
       "application": "Encourage a friend to tell one person in their own oikos what they’ve experienced with Jesus."
      }
     ],

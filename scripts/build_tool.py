@@ -22,6 +22,7 @@ esc = html.escape
 
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov", more_short="Poglej več",
+            example_question="Kako bi to lahko zvenelo?",
             process="Postopek",
             related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
             download="Prenesi PDF", print="Natisni to stran", priv="Zasebnost",
@@ -30,6 +31,7 @@ UI = {
             page_link="Povezava do strani", scan="Skeniraj kodo QR z drugo napravo.", close="Zapri",
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources", more_short="View more",
+            example_question="What might this sound like?",
             process="The Process",
             related="Next steps", connect="Connect with us", contact_form="Contact form",
             download="Download PDF", print="Print this page", priv="Privacy",
@@ -1148,6 +1150,20 @@ def needs_major_divider(previous, block, *, after_intro=False):
     return block.get("major_start", teaching_list or peer_sections)
 
 
+def practice_example(group, practice, lang):
+    example = group["example"]
+    anchor = esc(group["id"]) + "-example"
+    question = esc(UI[lang]["example_question"])
+    title = esc(practice["title_" + lang])
+    turns = lead_paragraphs(example["turns"], anchor + "-turn")
+    return (f'<div class="practice-example" hidden>'
+            f'<button type="button" class="tlink" id="{anchor}" aria-expanded="false" '
+            f'aria-controls="{anchor}-panel" aria-label="{question} — {title}">'
+            f'<span>{question}</span>{DISCLOSURE_ICON}</button>'
+            f'<div id="{anchor}-panel" hidden>'
+            f'<p data-key="{anchor}-scene"><em>{esc(example["scene"])}</em></p>{turns}</div></div>')
+
+
 def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
     categories = b.get("categories")
     groups = b["sections"]
@@ -1209,6 +1225,8 @@ def b_handbook(b, k, lang, practices=None, alternate_blocks=(), formal=False):
         cards = handbook_resources(resources, lang) if resources else ""
         if practice:
             preview = esc(practice["card_" + lang])
+            if group.get("example"):
+                parts.append(practice_example(group, practice, lang))
             label = "Preizkusite v praksi" if lang == "sl" else "Put it into practice"
             parts.append(f'<div class="practice-application"><h3>{label}</h3>'
                          f'<p data-key="{key}-application">{rich(group["application"])}</p></div>')
@@ -1388,6 +1406,10 @@ def build(tool, lang):
         verse = f'      {verse_figure(c["verse"])}\n'
     css = CSS
     block_types = {b["type"] for b in c["blocks"]}
+    has_examples = any(group.get("example") for b in c["blocks"] if b["type"] == "handbook"
+                       for group in b["sections"])
+    if has_examples:
+        css += (ROOT / "scripts/practice-examples.css").read_text(encoding="utf-8")
     if tool["id"] == "pet-sluzb":
         css += (ROOT / "scripts/fivefold.css").read_text(encoding="utf-8")
     if any(b["type"] == "list" and b.get("panel") for b in c["blocks"]):
@@ -1550,6 +1572,9 @@ def build(tool, lang):
             parts.append(renderers[block["type"]](block, f"b{i}"))
             previous = block
         body = "\n  ".join(parts)
+    if has_examples:
+        body += f'<script src="{versioned_asset("/viri/practice-examples.js")}" defer></script>'
+        body += '<script src="/assets/vendor/qrcode-2.0.4.js" defer></script>'
     if practices or expandable or any(b.get("roles_heading") for b in c["blocks"]):
         script = "/viri/myfriends-practices.js"
         if not practices:

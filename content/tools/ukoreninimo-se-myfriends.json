@@ -67,6 +67,17 @@
        "text": "Eden od teh, ki sta slišala Janezove besede in šla za Jezusom, je bil Andrej, brat Simona Petra. Ta je najprej našel svojega brata Simona in mu je rekel: »Našli smo Mesija« (kar v prevodu pomeni Maziljenec). Privedel ga je k Jezusu.",
        "ref": "Janez 1,40–42a"
       },
+      "example": {
+       "scene": "Maja je sestri povedala, kako ji je Jezus pomagal. Zdaj vam pripoveduje, o čem se pogovarjata.",
+       "turns": [
+        "**Maja:** Zadnje čase se s sestro kar precej pogovarjava o Bogu.",
+        "**Vi:** Bi s sestro radi skupaj prebrali, kaj je Jezus rekel o skrbeh?",
+        "**Maja:** Ja, mislim, da bi ji bilo to všeč.",
+        "**Vi:** Koga bi to še zanimalo?",
+        "**Maja:** Mogoče najino prijateljico Nino. Ob petkih gremo ponavadi vse tri skupaj na kavo.",
+        "**Vi:** Kaj pa, če ju vprašaš? Lahko ti pokažem, kako lahko skupaj preberete odlomek in se o njem pogovorite."
+       ]
+      },
       "application": "Pomislite na duhovno odprtega prijatelja. Kje bi lahko zbral ljudi, ki jih že pozna, morda ob kosilu ali na igrišču?"
      },
      {
@@ -83,6 +94,19 @@
         "description": "Sledite svetopisemski zgodbi od stvarjenja do Jezusa in njegovega povabila v novo življenje."
        }
       ],
+      "example": {
+       "scene": "Maja, njena sestra in njuna prijateljica Nina se dobijo na kavi. Skupaj preberejo odlomek iz Matejevega evangelija (Mt 6,25–34), nato Maja vodi pogovor.",
+       "turns": [
+        "**Maja:** Kaj nas ta odlomek uči o Bogu?",
+        "**Nina:** Da ve, kaj potrebujemo. O tem še nikoli nisem zares razmišljala.",
+        "**Maja:** Kaj ti je v odlomku še posebej izstopalo?",
+        "**Nina:** Tisti del o skrbeh za jutri. Kar naprej me skrbijo stvari, ki se sploh še niso zgodile.",
+        "**Maja:** Kateri korak boš naredila ta teden kot odziv na ta odlomek?",
+        "**Nina:** Jaz bom vsako jutro najprej povedala Bogu, kaj me skrbi, in ga prosila, naj mi pomaga, da mu bom zaupala.",
+        "**Maja:** S kom bi lahko to delila?",
+        "**Nina:** Z možem. Zadnje čase naju oba skrbi denar."
+       ]
+      },
       "application": "Ko skupaj preberete svetopisemski odlomek, povabite vsakega, naj stavek »Jaz bom …« dopolni z enim konkretnim korakom in pove, s kom bo delil svoje odkritje."
      },
      {
@@ -191,6 +215,17 @@
        "text": "One of the two who heard John speak and followed Jesus was Andrew, Simon Peter's brother. He first found his own brother Simon and said to him, “We have found the Messiah” (which means Christ). He brought him to Jesus.",
        "ref": "John 1:40–42a"
       },
+      "example": {
+       "scene": "Maja told her sister how Jesus helped her. Now she tells you what they’ve been talking about.",
+       "turns": [
+        "**Maja:** My sister and I have actually been talking quite a bit about God lately.",
+        "**You:** Would you be interested in reading something Jesus said about worry together?",
+        "**Maja:** Yeah, I think she'd like that.",
+        "**You:** Who else might be interested?",
+        "**Maja:** Maybe our friend Nina. The three of us usually get coffee on Fridays.",
+        "**You:** Why don't you ask them? I can show you a simple way to read and talk about it together."
+       ]
+      },
       "application": "Think of a spiritually open friend. Where could they gather people they already know, perhaps over lunch or at the playground?"
      },
      {
@@ -207,6 +242,19 @@
         "description": "Follow the story of Scripture from creation to Jesus and His invitation to new life."
        }
       ],
+      "example": {
+       "scene": "Maja, her sister, and their friend Nina meet for coffee. After they read Matthew 6:25–34 together, Maja guides the conversation.",
+       "turns": [
+        "**Maja:** What does this passage teach us about God?",
+        "**Nina:** That He knows what we need. I never really thought about that before.",
+        "**Maja:** What else stands out to you?",
+        "**Nina:** The part about worrying about tomorrow. I spend so much time worrying about things that haven't even happened yet.",
+        "**Maja:** What step will you take this week to respond to this passage?",
+        "**Nina:** I will start each morning by telling God what I'm worried about and asking Him to help me trust Him.",
+        "**Maja:** Who could you share that with?",
+        "**Nina:** My husband. We've both been worrying about money lately."
+       ]
+      },
       "application": "After reading a Bible passage together, invite each person to finish “I will …” with one specific step and name someone they’ll share their discovery with."
      },
      {
