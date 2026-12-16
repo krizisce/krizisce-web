@@ -239,10 +239,9 @@ footer a{text-underline-offset:3px}
 @media print{.step,.group{break-inside:avoid;background:#fff}}
 html:has(.practice-example button:target){scroll-behavior:auto}
 .practice-example .tlink{
-  min-height:44px;padding:0;gap:8px;line-height:1.45;text-align:left;
+  min-height:44px;padding:0;gap:8px;text-align:left;
   scroll-margin-block-start:16px;text-decoration:none
 }
-.practice-example .tlink span:first-child{text-decoration:underline;text-underline-offset:4px}
 .practice-example .pm{
   display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;
   box-shadow:inset 0 0 0 1px currentColor;transition:transform .25s,background .25s
@@ -252,6 +251,7 @@ html:has(.practice-example button:target){scroll-behavior:auto}
   background:var(--navy);color:var(--ivory);box-shadow:none;transform:rotate(45deg)
 }
 @media(hover:hover){
+  .practice-example button:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
   .practice-example button:hover .pm{background:var(--tint)}
   .practice-example [aria-expanded=true]:hover .pm{background:var(--blue)}
 }
