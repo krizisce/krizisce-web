@@ -627,14 +627,12 @@ def b_group_map(b, k, lang):
     directory = esc(json.dumps(regions, ensure_ascii=False, separators=(",", ":")))
     if lang == "en":
         field, placeholder, search = "Municipality or Ljubljana district", "e.g. Kamnik or Šiška", "Search"
-        legend = ("municipalities with groups", "where groups are forming", "where a group could start")
-        districts, close = "Ljubljana districts", "Close details"
-        zoom_hint, zoom_out = "Tap a region to zoom in", "Show all of Slovenia"
+        districts, country, close = "Ljubljana districts", "Slovenia", "Show all of Slovenia"
+        legend = ("Municipalities with groups", "Where groups are forming", "Where a group could start")
     else:
         field, placeholder, search = "Občina ali četrtna skupnost v Ljubljani", "npr. Kamnik ali Šiška", "Poiščite"
-        legend = ("občine s skupinami", "občin, kjer se skupine oblikujejo", "občine, kjer se lahko začne skupina")
-        districts, close = "Četrtne skupnosti v Ljubljani", "Zaprite podrobnosti"
-        zoom_hint, zoom_out = "Za povečavo se dotaknite regije", "Prikažite vso Slovenijo"
+        districts, country, close = "Četrtne skupnosti v Ljubljani", "Slovenija", "Prikažite vso Slovenijo"
+        legend = ("Občine s skupinami", "Kjer se skupine oblikujejo", "Kjer se lahko začne skupina")
     return f'''<section class="mapsec" id="obcine" aria-labelledby="{k}-title" data-resource-municipality-map>
     <div class="wrap">
       <div class="maphead">
@@ -646,24 +644,17 @@ def b_group_map(b, k, lang):
         </form>
       </div>
       <div class="mapstage" data-regions="{directory}" data-districts="{districts}">
-        <div class="map-zoom">
-          <span>{zoom_hint}</span><strong aria-live="polite"></strong>
-          <button type="button" class="map-close" aria-label="{zoom_out}" hidden>{DISCLOSURE_ICON}</button>
-        </div>
         <div class="map-window"><div class="gmap" id="gmap"></div></div>
-        <div class="mcard" id="mcard" hidden role="status">
-          <button type="button" class="map-close" aria-label="{close}">{DISCLOSURE_ICON}</button>
-          <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
-          <div class="region-count"></div><a class="btn warm" id="mBtn"></a>
+        <div class="mcard" id="mcard" role="status" aria-atomic="true">
+          <button type="button" class="map-close" aria-label="{close}" hidden>{DISCLOSURE_ICON}</button>
+          <span class="st" id="mSt"></span><b id="mName">{country}</b><p id="mText"></p>
+          <div class="legend">
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="currentColor"/></svg><span>{legend[0]}</span><strong id="nE">0</strong></span>
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="var(--harvest)"/></svg><span>{legend[1]}</span><strong id="nF">0</strong></span>
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="none" stroke="var(--mid)" stroke-width="14"/></svg><span>{legend[2]}</span><strong id="nV">0</strong></span>
+          </div>
+          <div class="region-count"></div><a class="btn warm" id="mBtn" hidden></a>
         </div>
-        <div class="mcard" id="district-card" hidden role="status">
-          <span class="st"></span><b></b><p></p><div class="region-count"></div><a class="btn warm"></a>
-        </div>
-      </div>
-      <div class="legend">
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#F8F3E8"/></svg><b id="nE">0</b> {esc(legend[0])}</span>
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#DEA33A"/></svg><b id="nF">0</b> {esc(legend[1])}</span>
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> {esc(legend[2])}</span>
       </div>
     </div>
   </section>'''

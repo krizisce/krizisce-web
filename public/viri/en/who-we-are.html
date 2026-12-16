@@ -29,11 +29,11 @@
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
 <link rel="stylesheet" href="/assets/municipality-map.css?v=2e10f80752b0">
-<link rel="stylesheet" href="/viri/regional-map.css?v=78abd3f7468e">
+<link rel="stylesheet" href="/viri/regional-map.css?v=8fddf815b258">
 <script src="/assets/groups.js" defer></script>
 <script src="/viri/regional-geometry.js?v=7f4704b2b50c" defer></script>
 <script src="/assets/municipality-map.js?v=fb7859ab23e6" defer></script>
-<script src="/viri/regional-map.js?v=2a48a5d07dcb" defer></script>
+<script src="/viri/regional-map.js?v=1343e66acf82" defer></script>
 <style>
 @layer base {
 :root{
@@ -316,24 +316,17 @@ footer a{text-underline-offset:3px}
         </form>
       </div>
       <div class="mapstage" data-regions="[{&quot;name&quot;:&quot;Dolenjska&quot;,&quot;places&quot;:[&quot;Črnomelj&quot;,&quot;Dolenjske Toplice&quot;,&quot;Kočevje&quot;,&quot;Kostel&quot;,&quot;Loški Potok&quot;,&quot;Metlika&quot;,&quot;Mirna&quot;,&quot;Mirna Peč&quot;,&quot;Mokronog - Trebelno&quot;,&quot;Novo mesto&quot;,&quot;Osilnica&quot;,&quot;Ribnica&quot;,&quot;Semič&quot;,&quot;Šentjernej&quot;,&quot;Šentrupert&quot;,&quot;Škocjan&quot;,&quot;Šmarješke Toplice&quot;,&quot;Sodražica&quot;,&quot;Straža&quot;,&quot;Trebnje&quot;,&quot;Žužemberk&quot;]},{&quot;name&quot;:&quot;Gorenjska&quot;,&quot;places&quot;:[&quot;Bled&quot;,&quot;Bohinj&quot;,&quot;Cerklje na Gorenjskem&quot;,&quot;Gorenja vas - Poljane&quot;,&quot;Gorje&quot;,&quot;Jesenice&quot;,&quot;Jezersko&quot;,&quot;Kranj&quot;,&quot;Kranjska Gora&quot;,&quot;Naklo&quot;,&quot;Preddvor&quot;,&quot;Radovljica&quot;,&quot;Šenčur&quot;,&quot;Škofja Loka&quot;,&quot;Tržič&quot;,&quot;Železniki&quot;,&quot;Žiri&quot;,&quot;Žirovnica&quot;]},{&quot;name&quot;:&quot;Goriška&quot;,&quot;places&quot;:[&quot;Ajdovščina&quot;,&quot;Bovec&quot;,&quot;Brda&quot;,&quot;Cerkno&quot;,&quot;Idrija&quot;,&quot;Kanal&quot;,&quot;Kobarid&quot;,&quot;Miren - Kostanjevica&quot;,&quot;Nova Gorica&quot;,&quot;Renče - Vogrsko&quot;,&quot;Šempeter - Vrtojba&quot;,&quot;Tolmin&quot;,&quot;Vipava&quot;]},{&quot;name&quot;:&quot;Koroška&quot;,&quot;places&quot;:[&quot;Črna na Koroškem&quot;,&quot;Dravograd&quot;,&quot;Mežica&quot;,&quot;Mislinja&quot;,&quot;Muta&quot;,&quot;Podvelka&quot;,&quot;Prevalje&quot;,&quot;Radlje ob Dravi&quot;,&quot;Ravne na Koroškem&quot;,&quot;Ribnica na Pohorju&quot;,&quot;Slovenj Gradec&quot;,&quot;Vuzenica&quot;]},{&quot;name&quot;:&quot;Notranjska&quot;,&quot;places&quot;:[&quot;Bloke&quot;,&quot;Cerknica&quot;,&quot;Ilirska Bistrica&quot;,&quot;Loška dolina&quot;,&quot;Pivka&quot;,&quot;Postojna&quot;]},{&quot;name&quot;:&quot;Osrednjeslovenska&quot;,&quot;places&quot;:[&quot;Borovnica&quot;,&quot;Brezovica&quot;,&quot;Dobrepolje&quot;,&quot;Dobrova - Polhov Gradec&quot;,&quot;Dol pri Ljubljani&quot;,&quot;Domžale&quot;,&quot;Grosuplje&quot;,&quot;Horjul&quot;,&quot;Ig&quot;,&quot;Ivančna Gorica&quot;,&quot;Kamnik&quot;,&quot;Komenda&quot;,&quot;Log - Dragomer&quot;,&quot;Logatec&quot;,&quot;Lukovica&quot;,&quot;Medvode&quot;,&quot;Mengeš&quot;,&quot;Moravče&quot;,&quot;Škofljica&quot;,&quot;Šmartno pri Litiji&quot;,&quot;Trzin&quot;,&quot;Velike Lašče&quot;,&quot;Vodice&quot;,&quot;Vrhnika&quot;]},{&quot;name&quot;:&quot;Mestna občina Ljubljana&quot;,&quot;places&quot;:[&quot;Bežigrad&quot;,&quot;Center&quot;,&quot;Črnuče&quot;,&quot;Dravlje&quot;,&quot;Golovec&quot;,&quot;Jarše&quot;,&quot;Moste&quot;,&quot;Polje&quot;,&quot;Posavje&quot;,&quot;Rožnik&quot;,&quot;Rudnik&quot;,&quot;Šentvid&quot;,&quot;Šiška&quot;,&quot;Šmarna Gora&quot;,&quot;Sostro&quot;,&quot;Trnovo&quot;,&quot;Vič&quot;],&quot;districts&quot;:true},{&quot;name&quot;:&quot;Pomurska&quot;,&quot;places&quot;:[&quot;Apače&quot;,&quot;Beltinci&quot;,&quot;Cankova&quot;,&quot;Črenšovci&quot;,&quot;Dobrovnik&quot;,&quot;Gornja Radgona&quot;,&quot;Gornji Petrovci&quot;,&quot;Grad&quot;,&quot;Hodoš&quot;,&quot;Kobilje&quot;,&quot;Križevci&quot;,&quot;Kuzma&quot;,&quot;Lendava&quot;,&quot;Ljutomer&quot;,&quot;Moravske Toplice&quot;,&quot;Murska Sobota&quot;,&quot;Odranci&quot;,&quot;Puconci&quot;,&quot;Radenci&quot;,&quot;Razkrižje&quot;,&quot;Rogašovci&quot;,&quot;Šalovci&quot;,&quot;Sveti Jurij ob Ščavnici&quot;,&quot;Tišina&quot;,&quot;Turnišče&quot;,&quot;Velika Polana&quot;,&quot;Veržej&quot;]},{&quot;name&quot;:&quot;Posavska&quot;,&quot;places&quot;:[&quot;Bistrica ob Sotli&quot;,&quot;Brežice&quot;,&quot;Kostanjevica na Krki&quot;,&quot;Krško&quot;,&quot;Radeče&quot;,&quot;Sevnica&quot;]},{&quot;name&quot;:&quot;Primorska&quot;,&quot;places&quot;:[&quot;Ankaran&quot;,&quot;Divača&quot;,&quot;Hrpelje - Kozina&quot;,&quot;Izola&quot;,&quot;Komen&quot;,&quot;Koper&quot;,&quot;Piran&quot;,&quot;Sežana&quot;]},{&quot;name&quot;:&quot;Savinjska&quot;,&quot;places&quot;:[&quot;Braslovče&quot;,&quot;Celje&quot;,&quot;Dobje&quot;,&quot;Dobrna&quot;,&quot;Gornji Grad&quot;,&quot;Kozje&quot;,&quot;Laško&quot;,&quot;Ljubno&quot;,&quot;Luče&quot;,&quot;Mozirje&quot;,&quot;Nazarje&quot;,&quot;Podčetrtek&quot;,&quot;Polzela&quot;,&quot;Prebold&quot;,&quot;Rečica ob Savinji&quot;,&quot;Rogaška Slatina&quot;,&quot;Rogatec&quot;,&quot;Šentjur&quot;,&quot;Slovenske Konjice&quot;,&quot;Šmarje pri Jelšah&quot;,&quot;Šmartno ob Paki&quot;,&quot;Solčava&quot;,&quot;Šoštanj&quot;,&quot;Štore&quot;,&quot;Tabor&quot;,&quot;Velenje&quot;,&quot;Vitanje&quot;,&quot;Vojnik&quot;,&quot;Vransko&quot;,&quot;Žalec&quot;,&quot;Zreče&quot;]},{&quot;name&quot;:&quot;Štajerska&quot;,&quot;places&quot;:[&quot;Benedikt&quot;,&quot;Cerkvenjak&quot;,&quot;Cirkulane&quot;,&quot;Destrnik&quot;,&quot;Dornava&quot;,&quot;Duplek&quot;,&quot;Gorišnica&quot;,&quot;Hajdina&quot;,&quot;Hoče - Slivnica&quot;,&quot;Juršinci&quot;,&quot;Kidričevo&quot;,&quot;Kungota&quot;,&quot;Lenart&quot;,&quot;Lovrenc na Pohorju&quot;,&quot;Majšperk&quot;,&quot;Makole&quot;,&quot;Maribor&quot;,&quot;Markovci&quot;,&quot;Miklavž na Dravskem polju&quot;,&quot;Oplotnica&quot;,&quot;Ormož&quot;,&quot;Pesnica&quot;,&quot;Podlehnik&quot;,&quot;Poljčane&quot;,&quot;Ptuj&quot;,&quot;Rače - Fram&quot;,&quot;Ruše&quot;,&quot;Selnica ob Dravi&quot;,&quot;Šentilj&quot;,&quot;Slovenska Bistrica&quot;,&quot;Središče ob Dravi&quot;,&quot;Starše&quot;,&quot;Sveta Ana&quot;,&quot;Sveta Trojica v Slovenskih goricah&quot;,&quot;Sveti Andraž v Slov. goricah&quot;,&quot;Sveti Jurij v Slovenskih goricah&quot;,&quot;Sveti Tomaž&quot;,&quot;Trnovska vas&quot;,&quot;Videm&quot;,&quot;Zavrč&quot;,&quot;Žetale&quot;]},{&quot;name&quot;:&quot;Zasavska&quot;,&quot;places&quot;:[&quot;Hrastnik&quot;,&quot;Litija&quot;,&quot;Trbovlje&quot;,&quot;Zagorje ob Savi&quot;]}]" data-districts="Ljubljana districts">
-        <div class="map-zoom">
-          <span>Tap a region to zoom in</span><strong aria-live="polite"></strong>
-          <button type="button" class="map-close" aria-label="Show all of Slovenia" hidden><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
-        </div>
         <div class="map-window"><div class="gmap" id="gmap"></div></div>
-        <div class="mcard" id="mcard" hidden role="status">
-          <button type="button" class="map-close" aria-label="Close details"><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
-          <span class="st" id="mSt"></span><b id="mName"></b><p id="mText"></p>
-          <div class="region-count"></div><a class="btn warm" id="mBtn"></a>
+        <div class="mcard" id="mcard" role="status" aria-atomic="true">
+          <button type="button" class="map-close" aria-label="Show all of Slovenia" hidden><span class="pm" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+          <span class="st" id="mSt"></span><b id="mName">Slovenia</b><p id="mText"></p>
+          <div class="legend">
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="currentColor"/></svg><span>Municipalities with groups</span><strong id="nE">0</strong></span>
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="var(--harvest)"/></svg><span>Where groups are forming</span><strong id="nF">0</strong></span>
+            <span><svg aria-hidden="true" viewBox="-80 -70 160 140"><path fill="none" stroke="var(--mid)" stroke-width="14"/></svg><span>Where a group could start</span><strong id="nV">0</strong></span>
+          </div>
+          <div class="region-count"></div><a class="btn warm" id="mBtn" hidden></a>
         </div>
-        <div class="mcard" id="district-card" hidden role="status">
-          <span class="st"></span><b></b><p></p><div class="region-count"></div><a class="btn warm"></a>
-        </div>
-      </div>
-      <div class="legend">
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#F8F3E8"/></svg><b id="nE">0</b> municipalities with groups</span>
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="#DEA33A"/></svg><b id="nF">0</b> where groups are forming</span>
-        <span><svg viewBox="-80 -70 160 140" aria-hidden="true"><path fill="none" stroke="rgba(143,179,209,.8)" stroke-width="14"/></svg><b id="nV">0</b> where a group could start</span>
       </div>
     </div>
   </section>

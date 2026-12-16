@@ -5,7 +5,7 @@
   --region:color-mix(in srgb,var(--land),var(--selected))
 }
 [data-theme=dark] .mapsec[data-resource-municipality-map] .gmap{--land:var(--night);--selected:var(--panel)}
-.mapsec .mapstage{max-width:980px;margin-inline:auto}
+.mapsec .mapstage{max-width:980px;margin-inline:auto;scroll-margin-block:12px}
 .mapsec .map-window{position:relative;overflow:hidden}
 .mapsec .gmap :is(.ob,.district,.country-outline){
   stroke-width:calc(1.05 * var(--map-weight,1));stroke-linejoin:round
@@ -52,69 +52,64 @@
   gap:6px 24px;align-items:center;grid-template-columns:1fr auto auto;scroll-margin-block:16px
 }
 .mapsec .mcard .st{line-height:1.35;grid-column:1}
-.mapsec .mcard b,.mapsec .mcard p{grid-column:1}
+.mapsec .mcard b,.mapsec .mcard p{grid-column:1;overflow-wrap:anywhere}
 .mapsec .mcard .btn{grid-column:3;grid-row:1/4;max-width:100%;line-height:1.25;white-space:normal}
 .mapsec .region-count{grid-column:2;grid-row:1/4;display:grid;gap:4px;border-left:1px solid var(--rule);padding-left:22px}
 .mapsec .region-count:empty{display:none}
 .mapsec .region-count span{color:var(--ink-soft);font-size:var(--compact)}
+.mapsec .mcard :is(.map-close,.legend)[hidden]{display:none}
+.mapsec .mcard .legend{
+  grid-column:2;grid-row:1/4;display:grid;gap:7px;justify-content:stretch;
+  margin:0;padding-left:22px;border-left:1px solid var(--rule);
+  color:var(--ink);font-size:var(--compact);line-height:1.35;min-width:320px
+}
+.mapsec .mcard .legend>span{display:grid;grid-template-columns:14px 1fr auto;gap:10px}
+.mapsec .mcard .legend strong{font-variant-numeric:tabular-nums;font-size:16px}
 .mapsec #mcard{padding-right:54px}
-.mapsec .map-zoom{display:none}
-.mapsec .zoomed .map-zoom{display:block}
-.mapsec .map-zoom>span,.mapsec .map-zoom strong,.mapsec .map-zoom [hidden]{display:none}
-.mapsec .map-zoom .pm{background:var(--cream);color:var(--night)}
-.mapsec .map-zoom .map-close:hover .pm{background:#bdd3e4}
 .mapsec .zoomed .map-window{mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
 @media screen and (min-width:761px){
-  /* Leave room for the result and zoom-out control on short laptop screens. */
-  .mapsec .gmap svg{max-height:660px}
-  .mapsec .show-districts .gmap svg{max-height:clamp(340px,100svh - var(--hdr) - var(--result-space,215px),660px)}
+  /* Keep northern municipalities in reach above the card on short laptop screens. */
+  .mapsec .gmap svg{max-height:clamp(340px,100svh - var(--hdr) - var(--result-space,215px),660px)}
   .mapsec .zoomed .map-window{
     mask-image:linear-gradient(transparent,#000 4%,#000 96%,transparent),
                linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
     mask-composite:intersect
   }
 }
-@media screen and (min-width:761px) and (prefers-reduced-motion:no-preference){
-  .mapsec .gmap svg{transition:max-height .46s ease-in-out}
-}
 @media screen and (max-width:760px){
-  .mapsec .mapstage{margin-top:12px}
-  .mapsec .mapstage .map-zoom{
-    position:relative;display:grid;place-items:center;min-height:44px;
-    color:var(--cream);font-size:var(--compact);margin-bottom:6px
-  }
-  .mapsec .mapstage:not(.zoomed) .map-zoom>span{display:block;opacity:.8}
-  .mapsec .zoomed .map-zoom strong{display:block;font:600 17px/1.3 var(--display)}
-  .mapsec .map-zoom .map-close{top:0;right:0}
+  .mapsec .mapstage{margin-top:24px}
+  .mapsec .zoomed .gmap svg{max-height:clamp(224px,100svh - var(--hdr) - 370px,520px)}
   .mapsec .map-window{
     margin-inline:calc(-1 * var(--gut)) calc(-1 * var(--gutr));
-    padding-inline:var(--gut) var(--gutr);scroll-margin-top:50px
+    padding-inline:var(--gut) var(--gutr)
   }
   .mapsec .map-window :is(.ob,.district){-webkit-tap-highlight-color:transparent}
-  .mapsec .legend b,.mapsec .legend svg{flex:none}
   .mapsec .finder input::placeholder{color:var(--ink-soft);opacity:1}
 }
 @media(min-width:881px){
   .mapsec #mcard .st:empty~p{grid-column:1/-1}
 }
 @media(max-width:880px){
-  .mapsec .show-districts{--result-space:330px}
-  .mapsec .mcard{grid-template-columns:1fr;gap:8px}
+  .mapsec .mapstage{--result-space:330px}
+  .mapsec .mcard{grid-template-columns:minmax(0,1fr);gap:8px}
   .mapsec .mcard .btn,.mapsec .region-count{grid-column:1;grid-row:auto}
   .mapsec .region-count{border-left:0;border-top:1px solid var(--rule);padding:10px 0 4px;gap:2px}
   .mapsec #mcard{padding-right:var(--pad)}
   .mapsec #mcard :is(.st,b){padding-right:38px}
-  .mapsec .legend{align-items:flex-start;flex-direction:column;max-width:max-content;margin-inline:auto;gap:8px}
+  .mapsec .mcard .legend{
+    grid-column:1;grid-row:auto;min-width:0;padding:12px 0 0;margin-top:4px;
+    border-left:0;border-top:1px solid var(--rule)
+  }
 }
 @media(max-width:520px){
   .mapsec .finder input{padding-inline:10px;font-size:16px}
   .mapsec .finder button{padding-inline:14px}
 }
 @media(max-width:360px){
+  .mapsec #mcard b{font-size:21px}
   .mapsec .finder input::placeholder{font-size:var(--compact)}
 }
 @media(prefers-reduced-motion:reduce){
   .mapsec .gmap .pt .rise{animation:none!important;transition:none}
   .mapsec .gmap :is(.ob,.district){transition:none}
 }
-@media print{.mapsec .mapstage .map-zoom{display:none}}
