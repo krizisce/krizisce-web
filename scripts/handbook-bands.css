@@ -14,3 +14,6 @@
   .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }
+@media screen and (max-width:767px){
+  .handbook-band{padding-block:var(--section)}
+}

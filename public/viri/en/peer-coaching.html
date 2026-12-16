@@ -59,6 +59,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
+
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
 .tool-breadcrumb{align-items:flex-start}
@@ -395,8 +402,8 @@ details[open]>.dbs-toggle .pm,.dbs-toggle[aria-expanded=true] .pm{transform:rota
 
 .dbs-heading{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
 .dbs-heading h1{min-width:0;overflow-wrap:anywhere}
-.dbs-heading .dbs-share-guide{flex:none;justify-content:center;padding:0;width:44px;height:44px;min-height:44px;background:var(--ivory);color:var(--blue);border:1px solid var(--mid)}
-.dbs-heading .dbs-share-guide:hover{background:var(--paper)}
+:is(.dbs-heading,.dbs-controls) .dbs-share-guide{flex:none;justify-content:center;padding:0;width:44px;height:44px;min-height:44px;background:var(--ivory);color:var(--blue);border:1px solid var(--mid)}
+:is(.dbs-heading,.dbs-controls) .dbs-share-guide:hover{background:var(--paper)}
 .dbs-first-control{display:flex;align-items:center}
 .dbs-first-info,.dbs-recap-info{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;padding:0}
 #dbs-first-help{flex-basis:100%;color:var(--ink-soft);font-size:.94rem}

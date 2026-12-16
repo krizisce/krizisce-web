@@ -59,6 +59,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
+
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
 .tool-breadcrumb{align-items:flex-start}
@@ -309,6 +316,9 @@ footer a{text-underline-offset:3px}
   .wrap:has(>.overview-nav):has(+.handbook-band){padding:0}
   .dialogue-pair{break-inside:avoid}
 }
+@media screen and (max-width:767px){
+  .handbook-band{padding-block:var(--section)}
+}
 .scripture-practice{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;text-align:start;font-size:16px;line-height:1.4}
 .scripture-practice th,.scripture-practice td{padding:9px 10px 9px 0;border-top:1px solid var(--rule);text-align:start;vertical-align:top;overflow-wrap:anywhere}
 .scripture-practice thead{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -444,6 +454,12 @@ footer a{text-underline-offset:3px}
   .set-share,.set-preview{display:none!important}
   .set-item .group{break-inside:auto}
   .set-item :is(li,tr){break-inside:avoid}
+}
+@media screen and (max-width:767px){
+  /* Keep the share and disclosure centers a full target apart at 19px. */
+  .set-item{--set-gap:max(22px,44px - var(--small))}
+  .set-share{right:calc(var(--small) + var(--set-gap))}
+  .set-item:has(.set-share:not([hidden])) .scripture-set[open] summary h3{column-gap:var(--set-gap)}
 }
 @media screen and (min-width:881px){
   /* Match the width of the numbered steps inside the shared page gutters. */

@@ -24,7 +24,7 @@
 <script src="/assets/resources-header.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/assets/tool-share.js" defer></script>
-<script src="/viri/contact.js?v=1cfcf3c5e2b4" defer></script>
+<script src="/viri/contact.js?v=48bee15edc68" defer></script>
 <script src="/assets/brand.js" defer></script>
 <script src="/assets/kit.js" defer></script>
 <script>document.addEventListener('DOMContentLoaded', () => KZ.breaks(), {once: true});</script>
@@ -67,6 +67,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head{max-width:40em;margin-bottom:clamp(20px,3vw,34px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
+
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
 
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}

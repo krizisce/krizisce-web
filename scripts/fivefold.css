@@ -10,3 +10,6 @@
 .voice-arrows .voice>h3{color:var(--text)}
 .voice-arrows .voice>.kz-s{grid-row:span 2;color:var(--voice-accent,var(--navy));transform:rotate(90deg)}
 .process-section+.next-section{padding-block-start:clamp(40px,5vw,72px)}
+@media screen and (max-width:767px){
+  .process-section+.next-section{padding-block-start:var(--section)}
+}

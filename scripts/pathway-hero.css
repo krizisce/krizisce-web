@@ -85,3 +85,11 @@
 @media(max-width:460px){
   .pathway-hero-movements .tool-breadcrumb{min-block-size:2lh;letter-spacing:.08em;gap:6px}
 }
+@media screen and (max-width:767px){
+  html:root .pathway-hero-movements h1{
+    min-block-size:auto;max-inline-size:none;text-wrap:balance
+  }
+  /* Keep the English compound together when it fits on the first line. */
+  html:lang(en) .pathway-hero-movements h1{text-wrap:wrap}
+  .pathway-hero-movements .tool-breadcrumb{min-block-size:auto}
+}

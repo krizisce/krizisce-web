@@ -144,3 +144,24 @@ class ResourceDesign(unittest.TestCase):
             self.assertLess(source.index('class="course-actions"'), source.index('class="hero-callout"'))
             self.assertIn('href="#gostimo"', source)
             self.assertIn('href="#udelezba"', source)
+
+    def test_phone_roles_are_screen_only(self):
+        # The browser suite verifies the cascade, not just these shared endpoints.
+        expected = {
+            "resources-layout": {"header-row": 52, "resource-hero-top": 12},
+            "resource-design": {"large": 25, "medium": 22, "small": 19,
+                                "phone-gutter": 16, "pad": 14, "section": 28,
+                                "block": 16, "paragraph": 12, "title-gap": 12,
+                                "action-height": 32},
+        }
+        for sheet, roles in expected.items():
+            source = (ROOT / f"public/assets/{sheet}.css").read_text()
+            phone = re.search(r"@media screen and \(max-width:767px\)\s*\{(.*?)\n\}", source, re.S)
+            self.assertIsNotNone(phone, sheet)
+            for role, value in roles.items():
+                with self.subTest(sheet=sheet, role=role):
+                    declaration = re.search(rf"--{role}:([^;]+);", phone[1])
+                    self.assertIsNotNone(declaration, role)
+                    self.assertTrue(declaration[1].startswith(f"calc({value}px + var(--phone-growth)"),
+                                    f"{role} expected {value}px phone endpoint, got {declaration[1]}")
+        self.assertIn("--action-inset:calc((44px - var(--action-height)) / 2)", phone[1])

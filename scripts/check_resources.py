@@ -218,6 +218,13 @@ def check_pages():
             route = entry["url_"+lang]
             source = page(local_file(route))
             require(source.family == entry["family"] and source.lang == lang, f"{route}: family or language")
+            assets = {urlsplit(link).path for link in source.links}
+            required = {"resources-layout.css", "resource-design.css", "resources-header.js"}
+            if source.cards:
+                required.add("resource-cards.css")
+            for name in sorted(required):
+                if "/assets/" + name not in assets:
+                    errors.add(f"{route} ({lang}): expected shared /assets/{name}, missing")
             ordinary += check_cards(source, entry, lang, errors)
             cards += len(source.cards)
             for missing in source.control_targets - source.ids:

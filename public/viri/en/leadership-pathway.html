@@ -59,6 +59,13 @@ section{padding-block:clamp(40px,5vw,72px)}
 .head h2:where(:not(.label)){font-size:clamp(30px,3.8vw,48px);line-height:1.06;margin-top:14px}
 .head p{margin-top:14px;color:var(--ink-soft);font-size:17px}
 
+/* Let specialist sections below keep their own compact or zero edges. */
+@media screen and (max-width:767px){
+  section{padding-block:var(--section)}
+  .head{margin-bottom:var(--block)}
+  .head p{margin-top:var(--paragraph)}
+}
+
 /* hero */
 .hero{padding-block:var(--resource-hero-top) clamp(32px,4vw,56px)}
 .tool-breadcrumb{align-items:flex-start}
@@ -382,6 +389,14 @@ footer a{text-underline-offset:3px}
 }
 @media(max-width:460px){
   .pathway-hero-movements .tool-breadcrumb{min-block-size:2lh;letter-spacing:.08em;gap:6px}
+}
+@media screen and (max-width:767px){
+  html:root .pathway-hero-movements h1{
+    min-block-size:auto;max-inline-size:none;text-wrap:balance
+  }
+  /* Keep the English compound together when it fits on the first line. */
+  html:lang(en) .pathway-hero-movements h1{text-wrap:wrap}
+  .pathway-hero-movements .tool-breadcrumb{min-block-size:auto}
 }
 :is(.challenge-share,.section-share){
   position:absolute;inset-block-start:5px;inset-inline-end:40px;
