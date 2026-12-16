@@ -23,7 +23,7 @@ esc = html.escape
 UI = {
  "sl": dict(locale="sl_SI", home="Križišče – domov", index="/viri/", index_name="Viri", more="Poglej več virov", more_short="Poglej več",
             process="Postopek",
-            related="Naslednji koraki", connect="Stopite v stik z nami", contact_form="Obrazec za stik",
+            related="Naslednji koraki", connect="Stopite v stik z nami",
             download="Prenesi PDF", print="Natisni to stran", priv="Zasebnost",
             share="Deli to stran", copy="Kopiraj povezavo", copied="Povezava je kopirana.",
             copy_fallback="Povezava je označena. Kopiraj jo ročno.",
@@ -31,7 +31,7 @@ UI = {
             credit="Svetopisemski citati: Sveto pismo, Slovenski standardni prevod, © Svetopisemska družba Slovenije."),
  "en": dict(locale="en_US", home="Križišče – home", index="/viri/en/", index_name="Resources", more="View more resources", more_short="View more",
             process="The Process",
-            related="Next steps", connect="Connect with us", contact_form="Contact form",
+            related="Next steps", connect="Connect with us",
             download="Download PDF", print="Print this page", priv="Privacy",
             share="Share this page", copy="Copy link", copied="Link copied.",
             copy_fallback="The link is selected. You can copy it manually.",
@@ -1342,6 +1342,8 @@ def tool_ui(tool_id, lang):
 
 
 def related_section(tool_id, lang, divider=False):
+    from build_viri import SL, EN, contact_form
+
     slugs = RELATED_TOOLS.get(tool_id, [])
     if len(set(slugs)) != 3 or len(slugs) != 3 or tool_id in slugs:
         raise ValueError(f"{tool_id}: list three distinct related resources in content/related-tools.json")
@@ -1362,7 +1364,7 @@ def related_section(tool_id, lang, divider=False):
         <a class="btn related-more" href="{u['index']}#tool-library" aria-label="{esc(u['more'])}">{library_label}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
-        <div id="contact-form" data-title="{esc(u['contact_form'])}"></div>
+        {contact_form(SL if lang == "sl" else EN)}
         <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a>
       </div>
     </div>
