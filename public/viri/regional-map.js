@@ -55,7 +55,7 @@
     return path;
   }
   const lines = addBorder('region-lines', boundaries.join(''));
-  addBorder('country-outline', perimeter);
+  const countryOutline = addBorder('country-outline', perimeter);
   const capital = places.findIndex(place => place.n === 'Ljubljana');
   outlines[capital].classList.add('capital');
   map.querySelector('.pt[data-i="' + capital + '"]').classList.add('capital');
@@ -104,8 +104,15 @@
 
   function summary(region) {
     const row = card.querySelector('.region-count');
-    const label = document.createElement('strong');
+    const label = document.createElement('button');
+    label.type = 'button';
     label.textContent = region.name;
+    label.setAttribute('aria-label', text('Show region – ', 'Prikažite regijo – ') + region.name);
+    label.setAttribute('aria-controls', 'gmap');
+    label.onclick = () => {
+      overview(region);
+      close.focus({preventScroll:true});
+    };
     const detail = document.createElement('span');
     detail.textContent = text(
       'Active groups: ' + region.meeting + ' · Forming: ' + region.forming,
@@ -160,12 +167,75 @@
       map.style.setProperty('--map-weight', Math.min(1, box[2] / lineWidth));
       map.style.setProperty('--pin-scale', Math.min(1, box[2] / pinWidth));
       if (t < 1) animation = requestAnimationFrame(frame);
-      else if (done) done();
+      else {
+        animation = null;
+        if (done) done();
+      }
     }
     frame(begin);
   }
 
+  // Move freely over land. Beyond the border keep a municipality within reach.
+  function panTo(x, y) {
+    const [, , w, h] = targetBox;
+    const cx = x + w / 2, cy = y + h / 2;
+    if (!countryOutline.isPointInFill(new DOMPoint(cx, cy))) {
+      const radius = Math.min(w, h) * .32;
+      let nearest, distance = Infinity;
+      for (const point of places) {
+        const d = Math.hypot(point.x - cx, point.y - cy);
+        if (d < distance) {
+          nearest = point;
+          distance = d;
+        }
+        if (distance <= radius) break;
+      }
+      if (distance > radius) {
+        x += (nearest.x - cx) * (1 - radius / distance);
+        y += (nearest.y - cy) * (1 - radius / distance);
+      }
+    }
+    targetBox = [x, y, w, h];
+    svg.setAttribute('viewBox', targetBox.join(' '));
+  }
+
+  let drag = null;
+  let dragged = false;
+  function endDrag() {
+    drag = null;
+    map.classList.remove('dragging');
+  }
+  root.addEventListener('pointerdown', event => {
+    if (event.isPrimary) dragged = false;
+  }, true);
+  svg.addEventListener('pointerdown', event => {
+    if (!current.zoomed || event.button !== 0 || !event.isPrimary) return;
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    // Capture on the original shape so a tap still activates that municipality.
+    event.target.setPointerCapture(event.pointerId);
+  });
+  svg.addEventListener('pointermove', event => {
+    if (event.pointerId !== drag?.id) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!dragged) {
+      if (Math.hypot(dx, dy) < 7) return;
+      dragged = true;
+      map.classList.add('dragging');
+      if (animation) moveMap(targetBox);
+      drag.scale = svg.getScreenCTM().a;
+    }
+    panTo(targetBox[0] - dx / drag.scale, targetBox[1] - dy / drag.scale);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+  });
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    svg.addEventListener(type, event => {
+      if (event.pointerId === drag?.id) endDrag();
+    });
+  }
+
   function display(region, place, zoomed, scroll = true) {
+    endDrag();
     current = {region, place, zoomed};
     fitLabels();
     showRegion(region);
@@ -246,6 +316,12 @@
   // Handle navigation before the shared map opens a municipality result.
   root.addEventListener('click', event => {
     if (event.target.closest('.mcard,.maphead')) return;
+    // Some browsers generate a click after a drag. Keep keyboard activation intact.
+    if (dragged && event.detail) {
+      dragged = false;
+      event.stopPropagation();
+      return;
+    }
     if (event.target.closest('.district')) return;
     const path = event.target.closest('.ob');
     if (!path) {
@@ -367,7 +443,7 @@
 
   map.addEventListener('pointermove', event => {
     const path = event.target.closest('.ob,.district');
-    if (!path || event.pointerType === 'touch') {
+    if (!path || event.pointerType === 'touch' || (drag && dragged)) {
       tip.classList.remove('on');
       return;
     }

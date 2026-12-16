@@ -5,7 +5,8 @@
 }
 .mapsec .maphead h2{
   position:relative;z-index:1;width:fit-content;margin:0 auto;
-  -webkit-text-stroke:.1em var(--panel);paint-order:stroke fill
+  /* Paint the fill over the inner half, leaving a 1px blue edge around each letter. */
+  -webkit-text-stroke:2px var(--panel);paint-order:stroke fill
 }
 .mapsec .finder{position:relative;z-index:1;margin-top:var(--block)}
 .mapsec .finder,.mapsec .mcard{outline:6px solid var(--panel)}
@@ -28,8 +29,13 @@
 }
 .mapsec .gmap :is(.in-region,.district){fill:var(--region)}
 .mapsec .gmap .sel:is(.ob,.district){fill:var(--selected)}
+.mapsec .zoomed .gmap svg{
+  touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab
+}
+.mapsec .zoomed .gmap :is(.ob,.district){cursor:grab}
+.mapsec .zoomed .gmap.dragging :is(svg,.ob,.district){cursor:grabbing}
 @media(hover:hover){
-  .mapsec .gmap :is(.ob,.district):hover{fill:var(--selected)}
+  .mapsec .gmap:not(.dragging) :is(.ob,.district):hover{fill:var(--selected)}
 }
 .mapsec .gmap .region-lines{
   fill:none;stroke:var(--panel);stroke-width:calc(2.5 * var(--map-weight,1));stroke-linejoin:round;pointer-events:none
@@ -68,6 +74,14 @@
 .mapsec .mcard .btn{grid-column:3;grid-row:1/4;max-width:100%;line-height:1.25;white-space:normal}
 .mapsec .region-count{grid-column:2;grid-row:1/4;display:grid;gap:4px;border-left:1px solid var(--rule);padding-left:22px}
 .mapsec .region-count:empty{display:none}
+.mapsec .region-count button{
+  position:relative;justify-self:start;text-align:left;border:0;background:none;color:inherit;
+  padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--mid)
+}
+.mapsec .region-count button::after{content:"";position:absolute;inset:-9px -6px}
+.mapsec .region-count button:hover{color:var(--mid)}
+.mapsec .region-count button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .mapsec .region-count span{color:var(--ink-soft);font-size:var(--compact)}
 .mapsec .mcard :is(.map-close,.legend)[hidden]{display:none}
 .mapsec .mcard .legend{
