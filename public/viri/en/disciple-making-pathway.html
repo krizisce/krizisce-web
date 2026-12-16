@@ -729,8 +729,17 @@ footer a{text-underline-offset:3px}
     }
     return [harvest[0],outside,...twin.slice(0,3),left,...bridge,right,...shape.slice(4)];
   }
+
+  const hold = 1000;
+  const pace = 1.2;
+  const turnEnd = hold + 780;
+  const shapeEnd = turnEnd + 990 / pace;
+  const sweepStart = shapeEnd - 150 / pace;
+  const lap = 2100 / pace;
+
   function frame(ms){
-    const turn=ease(ms,300,1080),wipe=ease(ms,1080,shapeEnd);
+    const turn = ease(ms, hold, turnEnd);
+    const wipe = ease(ms, turnEnd, shapeEnd);
     return outlines.map((part,i)=>{
       let curves=turn<1?positionTriangle(part,i,turn):sweepShape(part,i,wipe);
       if(i===1) curves=addExit(curves,wipe);
@@ -744,9 +753,8 @@ footer a{text-underline-offset:3px}
   const paths=art.querySelectorAll(':scope > path');
   const overlaps=art.querySelectorAll('mask path');
   const borders=el('borders').querySelectorAll('path');
-  const shapeEnd=2070;
   // Follow the broad base of the yellow arrowhead at the Žetev–Prebivajmo join.
-  // Begin 150 ms early so the leading edge is moving as the arrows settle.
+  // Begin 125 ms early so the leading edge is moving as the arrows settle.
   // Extend the rear edge of Prebivajmo to the notch at the yellow fork. The
   // slightly tilted cut keeps the fork's outer outline for the end of the lap.
   const rearInner=outlines[2][4][3],rearOuter=sl ? [133.4,301.3] : [137.6,335.9];
@@ -757,15 +765,16 @@ footer a{text-underline-offset:3px}
     return Math.atan2(y+dy*u,x+dx*u);
   }
   const outerOrigin=edgeAt(219),innerOrigin=edgeAt(95.35);
-  const sweepStart=shapeEnd-150;
-  const lap=2100;
-  // Preserve the original speed at the handoff. Integrating a smooth
+  // Match the faster arrows at the handoff. Integrating a smooth
   // velocity ramp avoids a jump when the reveal accelerates or slows.
   function sweepProgress(elapsed,ms){
     if(elapsed<=0)return 0;
     if(elapsed>=ms)return 1;
-    const lead=150, rampIn=480, rampOut=600;
-    const entry=1/4950, exit=0;
+    const lead = 150 / pace;
+    const rampIn = 480 / pace;
+    const rampOut = 600 / pace;
+    const entry = pace / 4950;
+    const exit = 0;
     const cruise=(1-entry*(lead+rampIn/2)-exit*rampOut/2)/
       (ms-lead-(rampIn+rampOut)/2);
     const ramp=(x,span)=>{
@@ -830,8 +839,30 @@ footer a{text-underline-offset:3px}
 
   // Keep the static image and its five links intact until the first frame is ready.
   let observer, previous, elapsed;
-  function fallback() {
+  function stopWatching() {
+    window.removeEventListener('resize', watchVisibility);
     observer?.disconnect();
+  }
+
+  function watchVisibility() {
+    try {
+      observer?.disconnect();
+      // On short screens, aim for most of the space below the sticky header.
+      const header = document.querySelector('.top').getBoundingClientRect().bottom;
+      const available = Math.max(1, window.innerHeight - header);
+      const height = svg.getBoundingClientRect().height;
+      const threshold = available >= height * 0.75 ? 0.75 : 0.9 * available / height;
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= threshold)) play();
+      }, { threshold, rootMargin: `-${header}px 0px 0px` });
+      observer.observe(svg);
+    } catch {
+      fallback();
+    }
+  }
+
+  function fallback() {
+    stopWatching();
     delete hero.dataset.journey;
     replay.hidden = true;
   }
@@ -858,7 +889,7 @@ footer a{text-underline-offset:3px}
   function play() {
     if (hero.dataset.journey === 'playing') return;
     try {
-      observer?.disconnect();
+      stopWatching();
       elapsed = 0;
       previous = null;
       render(0);
@@ -878,11 +909,9 @@ footer a{text-underline-offset:3px}
       complete();
     } else {
       render(0);
-      observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) play();
-      });
-      observer.observe(svg);
       hero.dataset.journey = 'waiting';
+      window.addEventListener('resize', watchVisibility);
+      watchVisibility();
     }
   } catch {
     fallback();
