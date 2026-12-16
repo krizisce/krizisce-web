@@ -1,0 +1,25 @@
+:is(.challenge-share,.section-share){
+  position:absolute;inset-block-start:5px;inset-inline-end:40px;
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  color:var(--navy);background:none;border:0;cursor:pointer
+}
+/* Match the 36px disclosure circle inside the 44px touch target. */
+:is(.challenge-share,.section-share)::before{content:"";position:absolute;inset:4px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor}
+:is(.challenge-share,.section-share) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:is(.challenge-share,.section-share):hover{color:var(--mid)}
+:is(.challenge-share,.section-share):focus-visible{outline-offset:-1px;border-radius:50%}
+:is(.challenge-feedback,.section-feedback){
+  position:fixed;inset-block-end:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
+  z-index:40;pointer-events:none;background:var(--navy);color:var(--ivory);border-radius:999px;
+  font:500 15px/1.3 var(--sans);width:max-content;max-width:90%
+}
+:is(.challenge-feedback,.section-feedback):not(:empty){padding:9px 16px}
+/* The button is a sibling of summary. Keep its space when the disclosure closes. */
+.pathway-role:has(> .section-share){position:relative}
+.pathway-role > .section-share{inset-block-start:0}
+.pathway-role:not([open]) > .section-share,.section-share[hidden]{display:none}
+.pathway-role > summary:has(+ .section-share:not([hidden])) .pm{
+  margin-inline-start:48px;align-self:start;margin-block-start:4px
+}
+.practice > summary:has(+ .section-share) .practice-preview{grid-column:1/-1}
+@media print{.pathway-role > .section-share,.section-feedback{display:none!important}}

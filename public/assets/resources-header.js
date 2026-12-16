@@ -16,8 +16,9 @@
 
   // Font swaps can move a fragment after the browser restores the scroll position.
   // Leave history traversal and specialized disclosures to their existing handlers.
+  const staticTargets = '.pathway-movements .overview-section, .hymnal-translation h2[id]';
   const target = document.getElementById(location.hash.slice(1));
-  if (target?.hasAttribute('data-tool-anchor') &&
+  if (target?.matches('[data-tool-anchor], ' + staticTargets) &&
       performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     window.addEventListener('pageshow', async () => {
       await document.fonts.ready;
@@ -37,6 +38,26 @@
     }
     window.addEventListener('scroll', updateHeader, { passive: true });
     updateHeader();
+
+    // Both editions use these same fragments, including each half of a song pair.
+    // The homepage and Scripture Sets already open and position their own targets.
+    const destinations = staticTargets + ', .movement[id], .scripture-category h2[id]';
+    function linkDestination(event) {
+      const link = event.target.closest('a[hreflang]:not([aria-current])');
+      if (!link) return;
+      const target = document.getElementById(location.hash.slice(1));
+      // Do not carry a stale fragment once the reader scrolls past it.
+      if (target?.matches(destinations) && target.getClientRects().length) {
+        const heading = target.querySelector('h2, .movement-title') || target;
+        const bounds = heading.getBoundingClientRect();
+        if (bounds.bottom > header.getBoundingClientRect().bottom && bounds.top < innerHeight &&
+            !target.querySelector('.movement-more:not([open])')) {
+          link.hash = target.id;
+          return;
+        }
+      }
+      if (document.getElementById(link.hash.slice(1))?.matches(destinations)) link.hash = '';
+    }
 
     // Carry a visible, bilingual heading across the language switch.
     const headings = [...document.querySelectorAll('h2[data-tool-anchor]')];
@@ -83,6 +104,8 @@
       language?.addEventListener('auxclick', linkResource);
     }
 
+    language?.addEventListener('click', linkDestination);
+    language?.addEventListener('auxclick', linkDestination);
     language?.addEventListener('click', event => {
       const link = event.target.closest('a[hreflang]:not([aria-current])');
       if (!link || event.defaultPrevented || event.button !== 0 ||

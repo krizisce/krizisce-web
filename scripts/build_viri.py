@@ -140,6 +140,7 @@ SL = dict(
     help_connect="Stopite v stik z nami",
     help_coaching="Pogovorimo se, kako vas lahko s coachingom podpremo pri delanju učencev.",
     contact_title="Spoznajmo se.", contact_form="Obrazec za stik",
+    contact_response="Nekdo iz naše ekipe vam bo v dveh delovnih dneh osebno odgovoril po e-pošti. Skupaj bomo razmislili, kaj bi vam najbolj pomagalo.",
     contact_intro="Bi želeli z nami raziskati ali preizkusiti katerega od teh virov? Vas zanima, kako začeti skupino? Oglasite se in povejte, kaj vas zanima.",
     diagram_label="Pot delanja učencev: pet gibanj in trije krogi služenja",
     index_diagram_label="Pot delanja učencev: pet gibanj",
@@ -186,6 +187,7 @@ EN = dict(
     help_connect="Connect with us",
     help_coaching="Talk with us about coaching as you learn to make disciples.",
     contact_title="Let’s meet.", contact_form="Contact form",
+    contact_response="Someone from our team will personally respond by email within two working days. Together, we'll explore what would be most helpful for you.",
     contact_intro="Would you like to explore or try one of these resources with us? Curious about starting a group? Get in touch and tell us what you’re interested in.",
     diagram_label="The Disciple-Making Pathway: five movements and three circles of service",
     index_diagram_label="The Disciple-Making Pathway: five movements",
@@ -526,6 +528,12 @@ ART_CSS = """
 .pathway-art a:focus-visible path{stroke:var(--ivory);stroke-width:6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px var(--navy))}
 """
 
+def contact_form(L):
+    # contact.js replaces the embed when the visitor chooses a different interest.
+    return f"""<p class="contact-response">{esc(L['contact_response'])}</p>
+        <div id="contact-form" data-title="{esc(L['contact_form'])}"></div>"""
+
+
 def page(L):
     sw = ('<nav class="lang" aria-label="Jezik / Language"><a href="/viri/" lang="sl" hreflang="sl"%s>SL</a><a href="/viri/en/" lang="en" hreflang="en"%s>EN</a></nav>'
           % (' aria-current="page"' if L["lang"] == "sl" else "", ' aria-current="page"' if L["lang"] == "en" else ""))
@@ -574,7 +582,9 @@ def page(L):
         <p>{esc(L['contact_intro'])}</p>
         <a href="mailto:info@krizisce.com" id="contact-email">info@krizisce.com</a>
       </div>
-      <div id="contact-form" data-title="{esc(L['contact_form'])}"></div>
+      <div>
+        {contact_form(L)}
+      </div>
     </div>
   </div>
 </section>

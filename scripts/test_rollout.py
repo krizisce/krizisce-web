@@ -1,5 +1,6 @@
 import copy
 from html import escape
+import json
 import re
 import unittest
 from unittest.mock import patch
@@ -67,8 +68,10 @@ class Rollout(unittest.TestCase):
                   ("gather", "discover", "celebrate", "commit"))
         self.assertEqual(list(PRACTICES), [key for group in groups for key in group])
         self.assertEqual([p["number"] for p in PRACTICES.values()], [None] * 3 + list(range(1, 9)))
+        challenge_source = json.loads((ROOT / "content/tools/izzivi.json").read_text(encoding="utf-8"))
         for lang in ("sl", "en"):
             expected = {}
+            practice_urls = {}
             scripture = local_file(TOOLS_BY_SLUG["svetopisemski-sklopi"]["url_" + lang]).read_text()
             for slug, keys in zip(MYFRIENDS_PAGES, groups):
                 route = TOOLS_BY_SLUG[slug]["url_" + lang]
@@ -79,6 +82,7 @@ class Rollout(unittest.TestCase):
                 for key, card in zip(keys, previews):
                     record = PRACTICES[key]
                     href = route + "#" + key
+                    practice_urls[slug + "#" + key] = href
                     self.assertEqual(record["parent"], slug)
                     self.assertEqual(record["url_" + lang], href)
                     title, desc = record["title_" + lang], record["card_" + lang]
@@ -93,12 +97,37 @@ class Rollout(unittest.TestCase):
 
             challenges = Page(local_file(TOOLS_BY_SLUG["izzivi"]["url_" + lang]))
             cards = [c for c in challenges.cards if c["href"] in expected]
-            self.assertEqual(len(cards), 22)
+            finder = next(b for b in challenge_source[lang]["blocks"] if b["type"] == "challenges")
+            practice_links = [
+                practice_urls[ref]
+                for group in finder["groups"] for item in group["items"] for ref in item["resources"]
+                if isinstance(ref, str) and ref in practice_urls
+            ]
+            self.assertEqual([c["href"] for c in cards], practice_links)
             for card in cards:
                 self.assertEqual((card["title"], card["desc"]), expected[card["href"]])
             home = local_file("/viri/en/" if lang == "en" else "/viri/").read_text()
             self.assertEqual(home.split('id="tool-library"')[1].count('class="tool-card"'), 36)
             self.assertFalse(any(f'href="{href}"' in home for href in expected))
+
+    def test_section_share_destinations(self):
+        counts = dict(zip(MYFRIENDS_PAGES, (3, 4, 4)))
+        counts.update({"pot-voditeljstva": 8, "prakse-mikrocerkve": 8})
+        for slug, tool in TOOLS_BY_SLUG.items():
+            fragments = []
+            for lang in ("sl", "en"):
+                path = tool["url_" + lang]
+                page = local_file(path).read_text()
+                buttons = re.findall(r'</summary><button type="button" class="section-share" hidden [^>]*data-url="([^"]+)"', page)
+                self.assertEqual(len(buttons), counts.get(slug, 0), path)
+                self.assertEqual(page.count('class="section-share"'), len(buttons), path)
+                ids = [url.split("#")[-1] for url in buttons]
+                self.assertEqual(len(ids), len(set(ids)), path)
+                for url, anchor in zip(buttons, ids):
+                    self.assertEqual(url, f"https://krizisce.com{path}#{anchor}")
+                    self.assertEqual(page.count(f'id="{anchor}"'), 1)
+                fragments.append(ids)
+            self.assertEqual(*fragments, slug)
 
     def test_practice_bulk_targets(self):
         from check_resources import local_file

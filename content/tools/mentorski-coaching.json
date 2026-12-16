@@ -110,6 +110,13 @@
      "Cilj ni nadzor ali upravljanje, temveč spodbuda, odgovornost, molitev, praktična podpora in razvoj. Dober coaching pomaga voditeljem, da ostajajo zdravi, prepoznajo, kdaj potrebujejo počitek, podporo ali prilagoditev, se učijo iz sadov in neuspehov, premagujejo ovire ter napredujejo v zvestobi in množenju.",
      "Coach naj se pripravi vnaprej in po potrebi vodi preproste zapiske, da skozi čas spremlja napredek, ovire, molitvene potrebe in naslednje korake. Zapiski naj mu pomagajo dobro služiti osebi, ne pa ustvarjati pritiska ali jo po nepotrebnem nadzirati."
     ],
+    "coaching_invitation": {
+     "heading": "Vas zanima mentorski coaching?",
+     "paragraphs": [
+      "Ni vam treba biti izkušen voditelj ali imeti vseh odgovorov. Lahko pridete z vprašanjem, izzivom ali preprosto z željo pomagati drugim slediti Jezusu.",
+      "Prisluhnili vam bomo, vas vprašali, kaj Bog dela v vašem življenju in kje se vam zatika, skupaj molili in vam pomagali prepoznati naslednji zvesti korak."
+     ]
+    },
     "record_responses": false
    }
   ],
@@ -217,6 +224,13 @@
      "The goal is not control or management, but encouragement, accountability, prayer, practical support, and development. Good coaching helps leaders remain healthy, recognize when rest, support, or adjustment is needed, learn from both fruit and failure, overcome obstacles, and keep moving toward greater faithfulness and multiplication.",
      "The coach should prepare beforehand and, when appropriate, take simple notes to track progress, obstacles, prayer needs, and next steps over time. These notes should be used to serve the person well, not to create pressure or monitor the person unnecessarily."
     ],
+    "coaching_invitation": {
+     "heading": "Interested in receiving coaching?",
+     "paragraphs": [
+      "You don't need to be an experienced leader or have everything figured out. Bring a question, a challenge, or simply a desire to help others follow Jesus.",
+      "We'll listen, ask questions about what God is doing in your life and where you feel stuck, pray together, and help you discern your next faithful step."
+     ]
+    },
     "record_responses": false
    }
   ],

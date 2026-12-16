@@ -10,8 +10,7 @@
   const results = document.createElement('div');
   categories[0].before(results);
 
-  const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const {normalize} = BibleReference;
   const compact = text => normalize(text).replaceAll(' ', '');
   const items = [...document.querySelectorAll('.set-item')].map(node => {
     const home = node.parentElement;

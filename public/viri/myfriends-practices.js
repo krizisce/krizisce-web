@@ -14,6 +14,7 @@
   }
 
   for (const practice of practices) {
+    practice.querySelector('.section-share')?.addEventListener('click', () => select(practice));
     // The native toggle event is queued. Update the language link before a
     // quick second activation can follow the previous section's URL.
     practice.querySelector('summary').addEventListener('click', () => {

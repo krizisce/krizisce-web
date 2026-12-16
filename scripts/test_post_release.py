@@ -14,6 +14,21 @@ def page(slug, lang):
 
 
 class PostRelease(unittest.TestCase):
+    def test_resource_contact_response(self):
+        from html import escape
+        from build_viri import EN, SL
+
+        for labels in (EN, SL):
+            paragraph = f'<p class="contact-response">{escape(labels["contact_response"])}</p>'
+            for slug in [None, *RELATED_TOOLS]:
+                with self.subTest(lang=labels["lang"], slug=slug):
+                    html = page(slug, labels["lang"]) if slug else local_file(labels["base"]).read_text()
+                    self.assertEqual(html.count('class="contact-response"'), 1)
+                    self.assertEqual(html.count('id="contact-form"'), 1)
+                    container = 'id="tool-contact" hidden>' if slug else 'class="contact-panel">'
+                    panel = html.split(container, 1)[1].split('</section>', 1)[0]
+                    self.assertRegex(panel, re.escape(paragraph) + r'\s*<div id="contact-form"')
+
     def test_library_actions(self):
         for lang, root, default_short, suffix in (("en", "/viri/en/", "View more", " resources"),
                                           ("sl", "/viri/", "Poglej več", " virov")):

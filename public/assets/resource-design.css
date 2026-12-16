@@ -76,9 +76,13 @@ body,.intro p,.head p,.step :is(p,ul),.list-closing,.arrow-list li,.myfriends-le
 .challenge-guidance p,.next-action .head p,.finder-intro p,.itgm .summary,.rlist p,
 .dbs-recap-body>p,#dbs-record-help,#dbs-first-help,.dbs-conversation li {font:var(--reading)}
 body {overflow-wrap:anywhere}
+.tool-breadcrumb a:first-child {flex:none;white-space:nowrap}
+.tool-breadcrumb a:last-child {min-width:0;overflow-wrap:normal}
 .finder-intro {margin-bottom:var(--block)}
 .resource-home .start-help h2 {font-family:var(--display);font-weight:700}
 .finder-panel h2,.dbs-intro h2,.tool-share h2 {font-size:var(--small)}
+.dbs-intro .dbs-coaching:has(>h2) {margin-block-start:var(--block)}
+.dbs-coaching p:last-of-type {margin-block-end:12px}
 @media(max-width:370px) {
   .training-page .top img {width:clamp(74px,26vw,96px);height:auto}
   .training-actions .btn {padding-inline:8px}
@@ -371,6 +375,7 @@ body:has(.myfriends-overview.unnumbered) .practice h2 {padding-inline-start:1.2e
     content:url('/viri/images/slovenia-regions.svg#dark');background:transparent
   }
 }
+.related-contact .contact-response {margin-bottom:16px}
 /* Transparent Tally embeds supply their own light-theme ink across origins. */
 @media screen {
   [data-theme=dark] :is(#contact-form,.training-page .formbox) iframe {

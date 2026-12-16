@@ -77,6 +77,17 @@
       "title": "Sejmo semena Božjega kraljestva",
       "items": [
        {
+        "id": "called-to-make-disciples",
+        "prompt": "Ali je vsak kristjan res poklican delati učence?",
+        "guidance": "Da. Jezus je svojim učencem naročil, naj delajo učence in jih učijo izpolnjevati vse, kar jim je zapovedal (Matej 28,18–20). Sem spada tudi zapoved, naj delajo učence. Čeprav imamo različne darove in vloge, je vsak od nas poklican pomagati drugim slediti Jezusu. Jezus nam obljublja, da bo pri tem z nami.",
+        "resources": [
+         "vizija",
+         "zemljevid-oikos"
+        ],
+        "action": "Preberite Matej 28,18–20. Kaj Jezus naroča svojim učencem? Kako bi to lahko izgledalo med ljudmi v vašem vsakdanjem življenju?",
+        "search_terms": "poklicanost delanje učencev veliko poslanstvo"
+       },
+       {
         "id": "getting-started",
         "prompt": "Želim delati učence, vendar ne vem, kako začeti.",
         "guidance": "Uporabite **[Vizijo](/viri/vizija)** in svoj **[Zemljevid oikos](/viri/zemljevid-oikos)**, da v molitvi prepoznate ljudi in kraje, ki vam jih je Bog zaupal. Začnite z **[Ljubeznijo](/viri/prebivajmo-myfriends#love) / [Molitvijo](/viri/prebivajmo-myfriends#pray) / [Skrbjo](/viri/prebivajmo-myfriends#care)**: prejemajte Očetovo ljubezen, molite za ljudi po imenu in si prizadevajte poskrbeti za njihove praktične potrebe.",
@@ -120,6 +131,17 @@
         ],
         "action": "Povabite prijatelja k nečemu, v čemer oba uživata. Vprašajte ga, kako je, in si vzemite čas, da ga poslušate.",
         "search_terms": "cerkev cerkveni dogodki povabilo Pot delanja učencev"
+       },
+       {
+        "id": "genuine-friendship",
+        "prompt": "Ne želim, da bi imeli moji prijatelji občutek, da se z njimi družim samo zato, da bi jih spreobrnil/-a.",
+        "guidance": "Mi ljubimo, ker nas je on prvi vzljubil (1 Janez 4,19). Iskreno uživamo v družbi svojih prijateljev, cenimo njihovo prijateljstvo in nam je mar zanje. Ker jih imamo radi, si želimo, da bi spoznali Jezusa. Tudi če se nikoli ne odločijo slediti Jezusu, jih bomo še naprej imeli radi in z njimi delili življenje.",
+        "resources": [
+         "prebivajmo-myfriends#love",
+         "prebivajmo-myfriends#care"
+        ],
+        "action": "Pomislite na prijatelja in se vprašajte: »Če bi vedel/-a, da se ta oseba nikoli ne bo odločila slediti Jezusu, ali bi še vedno vlagal/-a v najino prijateljstvo?« Ta teden si vzemite čas za nekaj, v čemer oba uživata.",
+        "search_terms": "pristno prijateljstvo iskrenost motivi namen spreobrnjenje"
        },
        {
         "id": "protecting-friendships",
@@ -415,15 +437,13 @@
       "invitation": "Ustavite se za molitev in razmišljanje:",
       "questions": "Kje vidite Božje delovanje? Kje se vam zdi, da ste obtičali?"
      },
-     "intro": "Presojanje in izvajanje naslednjega zvestega koraka z vsako osebo v vašem [oikosu](/viri/zemljevid-oikos) je bistvenega pomena za to, da delate učence, ki tudi sami delajo učence. Pridružujemo se Bogu pri delu, ki ga že opravlja v življenju naših prijateljev, in se zanašamo na Svetega Duha, da nas vodi in opolnomoči.",
+     "intro": "Če želite drugim pomagati slediti Jezusu, začnite pri ljudeh, ki jih že poznate. Bog deluje v njihovem življenju in vas vabi, da se mu pridružite. Prosite Svetega Duha, naj vam pokaže naslednji zvesti korak in vam da moč, da ga naredite.",
      "instructions": "Poiščite situacijo, ki ustreza vaši, izberite eno orodje ali prakso in izbrano preizkusite skupaj z nekom. Skupaj razmislite o tem, kaj ste se naučili, in naredite naslednji korak, da boste zvesto sledili Jezusu.",
      "coaching": "Vprašajte nas o coachingu",
      "card_descriptions": {
       "biti-napolnjen-s-svetim-duhom#spiritual-breathing": "Priznajte svoj greh, prepustite vodstvo Jezusu in se zanesite na Svetega Duha."
      },
-     "share": "Delite ta izziv",
-     "copied": "Povezava je kopirana",
-     "copy_failed": "Povezave ni bilo mogoče kopirati"
+     "share": "Delite ta izziv"
     }
    }
   ]
@@ -497,6 +517,17 @@
       "title": "Sow Seeds of the Kingdom",
       "items": [
        {
+        "id": "called-to-make-disciples",
+        "prompt": "Is making disciples really something every Christian is called to do?",
+        "guidance": "Yes. Jesus commanded His disciples to make disciples and teach them to obey everything He had commanded them (Matthew 28:18–20). That includes the command to make disciples. While our gifts and roles may differ, each of us is called to help others follow Jesus. He promises to be with us as we do.",
+        "resources": [
+         "vizija",
+         "zemljevid-oikos"
+        ],
+        "action": "Read Matthew 28:18–20. What does Jesus ask His disciples to do? What might that look like among the people in your everyday life?",
+        "search_terms": "calling disciple-making Great Commission"
+       },
+       {
         "id": "getting-started",
         "prompt": "I want to make disciples, but I don't know how to get started.",
         "guidance": "Use **[Vision](/viri/en/vision)** and your **[Oikos Map](/viri/en/oikos-map)** to prayerfully identify people and places God has entrusted to you. Begin with **[Love](/viri/en/abide-myfriends#love) / [Pray](/viri/en/abide-myfriends#pray) / [Care](/viri/en/abide-myfriends#care)**: receive the Father's love, pray for people by name, and seek to meet their practical needs.",
@@ -540,6 +571,17 @@
         ],
         "action": "Invite a friend to do something you both enjoy. Ask how they are doing and make time to listen.",
         "search_terms": "church events invitation Sow · MyFriends"
+       },
+       {
+        "id": "genuine-friendship",
+        "prompt": "I don't want my friends to feel like I'm only spending time with them to convert them.",
+        "guidance": "We love because He first loved us (1 John 4:19). We genuinely enjoy our friends, value their friendship, and care about their lives. Because we love them, we want them to know Jesus. Even if they never choose to follow Him, we will continue to love them and share life with them.",
+        "resources": [
+         "prebivajmo-myfriends#love",
+         "prebivajmo-myfriends#care"
+        ],
+        "action": "Think of a friend and ask yourself, “If I knew this person would never choose to follow Jesus, would I still invest in our friendship?” Make time this week to do something you both enjoy.",
+        "search_terms": "genuine friendship motives intentions conversion"
        },
        {
         "id": "protecting-friendships",
@@ -833,15 +875,13 @@
       "invitation": "Pause to pray and reflect:",
       "questions": "Where do you see God at work? Where do you feel stuck?"
      },
-     "intro": "Discerning and taking the next faithful step with each person in your [oikos](/viri/en/oikos-map) is central to becoming a multiplying disciple-maker. We join God in the work He is already doing in our friends' lives, depending on the Holy Spirit to guide and empower us.",
+     "intro": "Helping others follow Jesus begins with the people already in your life. God is at work in their lives, and He invites you to join Him. Ask the Holy Spirit to show you your next faithful step and give you the strength to take it.",
      "instructions": "Find a situation that fits, choose one tool or practice, and try it with someone. Reflect together on what you learn and take the next faithful step.",
      "coaching": "Ask us about coaching",
      "card_descriptions": {
       "biti-napolnjen-s-svetim-duhom#spiritual-breathing": "Confess your sin, surrender control to Jesus, and rely on the Holy Spirit."
      },
-     "share": "Share this challenge",
-     "copied": "Link copied",
-     "copy_failed": "Could not copy link"
+     "share": "Share this challenge"
     }
    }
   ]
@@ -875,7 +915,9 @@
   "sharing-responsibility": "b1-group-5-1",
   "starting-new-groups": "b1-group-5-2",
   "feeling-isolated": "b1-group-5-3",
-  "feeling-unable": "b1-group-5-4"
+  "feeling-unable": "b1-group-5-4",
+  "called-to-make-disciples": "called-to-make-disciples",
+  "genuine-friendship": "genuine-friendship"
  },
  "retired_challenge_ids": []
 }
