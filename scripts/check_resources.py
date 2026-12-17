@@ -79,6 +79,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.ids, self.links, self.languages = set(), [], {}
+        self.myfriends_training = path.name == "myfriends.html" and path.parent in (ROOT / "public", ROOT / "public/en")
         self.cards = []
         self._card = None
         self._field = None
@@ -105,7 +106,11 @@ class Page(HTMLParser):
 
         classes = a.get("class", "").split()
         # The unlinked "Try this first" panel is an application, not a resource.
-        if "tool-card" in classes and not (tag == "div" and "challenge-next" in classes):
+        if "mf-practice" in classes:
+            require(self.myfriends_training and tag == "div" and "tool-card" in classes
+                    and not {"href", "tabindex", "onclick", "role"}.intersection(a),
+                    "MyFriends training practices must be static cards")
+        elif "tool-card" in classes and not (tag == "div" and "challenge-next" in classes):
             require(tag == "a" and a.get("href"), "Toolcard without a destination")
             self._card = {"href": a["href"], "line": self.getpos()[0]}
             self.cards.append(self._card)

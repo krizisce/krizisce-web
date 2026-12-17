@@ -105,41 +105,8 @@ section{padding-block:clamp(44px,5.6vw,80px)}
   .practice-options summary{min-height:56px}
 }
 
-/* Disciple-making Pathway */
-.pathway-overview .head h2{margin-top:0}
-.pathway-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(20px,4vw,48px)}
-.pathway-artwork{display:block;width:100%;height:auto}
-.pathway-movements{display:grid;gap:14px;overflow:hidden}
-.pathway-controls[hidden]{display:none}
-.pathway-slider.is-cycling{display:flex;flex-direction:column;align-self:stretch}
-.pathway-slider.is-cycling .pathway-movements{flex:1;grid-template-columns:minmax(0,1fr);gap:0}
-.pathway-slider.is-cycling .pathway-movement{grid-area:1/1}
-.pathway-slider.is-cycling .pathway-movement[hidden]{display:block;visibility:hidden}
-.pathway-movement.abide{--movement-color:var(--navy)}
-.pathway-movement.sow{--movement-color:var(--blue)}
-.pathway-movement.root{--movement-color:var(--mid)}
-.pathway-movement.grow{--movement-color:var(--orange)}
-.pathway-movement.harvest{--movement-color:var(--ochre)}
-.pathway-movement h3{position:relative;display:grid;place-items:center;min-height:72px;padding:12px 20px;color:var(--ivory);font-size:clamp(19px,2vw,26px);line-height:1.2;text-align:center;text-wrap:balance}
-/* Bleed the arrow past both sides so the notch and tip only show in motion. */
-.pathway-arrow{position:absolute;inset-block:0;inset-inline-start:-10%;width:120%;height:100%;pointer-events:none}
-.pathway-arrow path{fill:var(--movement-color);stroke:var(--ivory);stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.pathway-movement h3 span{position:relative}
-.pathway-movement-copy{padding:16px 0 20px;font-size:16px;line-height:1.5}
-.pathway-steps{display:grid;gap:12px;list-style:none;padding:0;margin:16px 0 0}
-.pathway-steps li{display:grid;grid-template-columns:11px minmax(0,1fr);gap:10px}
-.pathway-steps .kz-s{width:11px;margin-top:.4em;color:var(--movement-color);transform:rotate(90deg)}
-.pathway-controls{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px solid var(--rule)}
-.pathway-controls button{min-height:44px;padding:8px 13px;border:1px solid var(--navy);border-radius:999px;background:transparent;color:var(--navy);font:500 14px/1.2 var(--sans);cursor:pointer}
-.pathway-controls button:hover{background:var(--navy);color:var(--ivory)}
-.pathway-controls .pathway-next{display:grid;place-items:center;width:44px;flex:none;padding:0}
-.pathway-next::before{content:"";width:8px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%,0 79%,60% 50%,0 21%)}
-.pathway-position{margin-inline-end:auto;font-size:15px}
-.pathway-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pathway-link{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding-block:6px;color:var(--navy);font-weight:600;line-height:1.3;text-decoration-color:var(--ochre);text-underline-offset:4px}
 .pathway-link:hover{color:var(--blue)}
-@media (max-width:860px){.pathway-layout{grid-template-columns:1fr}.pathway-artwork{max-width:560px;margin-inline:auto}}
-
 /* Weekly rhythm and practices */
 .how .head h2{margin-top:0}
 .how .head p{max-width:none}
@@ -244,7 +211,10 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
 }
 }</style>
 <script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/resource-cards.css">
 <link rel="stylesheet" href="/assets/resource-design.css">
+<link rel="stylesheet" href="/assets/myfriends-cycle.css">
+<script defer src="/assets/myfriends-cycle-sl.js"></script>
 </head>
 <body data-family="training" class="training-page myfriends-training">
 
@@ -400,105 +370,89 @@ footer a{text-underline-offset:3px;text-decoration-color:var(--orange)}
         <h2 id="pathway-heading">Vsakdanji koraki na Poti delanja učencev</h2>
         <p>MyFriends sledi zgledu Jezusa, ki je ljudem pomagal narediti naslednji korak k njemu. Učimo se prepoznavati, kako se ljudje odzivajo na Jezusa, in jim pomagati narediti naslednji zvesti korak h globljemu zaupanju, predanosti, poslušnosti, poslanstvu in rodovitnosti.</p>
       </div>
-      <div class="pathway-layout">
-        <div class="pathway-slider">
-          <div class="pathway-movements" id="pathway-movements">
-          <article class="pathway-movement abide">
-            <h3>
-              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
-              </svg>
-              <span>Prebivajmo v Očetu</span>
-            </h3>
-            <div class="pathway-movement-copy">
-              <p>Da bi lahko drugi <strong>»prišli in pogledali«</strong> Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha.</p>
-              <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Ljubezen:</strong> Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz vašega življenja z Jezusom.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Molitev:</strong> Prisluhnite, kje Bog deluje, in načrtno molite za svoj oikos. Vaš oikos so ljudje, ki jih je Bog postavil okoli vas.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Skrb:</strong> Opazite resnične potrebe in s preprostimi vsakdanjimi dejanji skrbi naredite Božjo ljubezen otipljivo.</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="pathway-movement sow">
-            <h3>
-              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
-              </svg>
-              <span>Sejmo semena Božjega kraljestva</span>
-            </h3>
-            <div class="pathway-movement-copy">
-              <p>Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej doživeti Jezusov način življenja in njegovo povabilo: <strong>»Hodite za menoj«.</strong></p>
-              <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Delimo:</strong> V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Doživimo:</strong> S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Povežimo:</strong> Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong><span>Pošljimo</span>:</strong> Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom.</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="pathway-movement root">
-            <h3>
-              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
-              </svg>
-              <span>Ukoreninimo se v Božji besedi</span>
-            </h3>
-            <div class="pathway-movement-copy">
-              <p>Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji odpiramo Sveto pismo tam, kjer so. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: <strong>»Spreobrnite se in verujte«.</strong></p>
-              <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Zbirajmo se:</strong> Opremite duhovno odprte prijatelje, da zberejo svoj oikos za Odkrivanje Svetega pisma.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Odkrivajmo:</strong> Raziskujte svetopisemsko zgodbo, da bi spoznali Jezusa; berite, udejanjajte in delite Božjo besedo.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Praznujmo:</strong> Tiste, ki so pripravljeni, povabite, naj se spreobrnejo in verujejo; skupaj z njihovim oikosom praznujte novo življenje.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Posvetimo se:</strong> Kot duhovna družina gradite skupno predanost Jezusu, drug drugemu in poslanstvu.</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="pathway-movement grow">
-            <h3>
-              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
-              </svg>
-              <span>Rastimo v duhovno družino</span>
-            </h3>
-            <div class="pathway-movement-copy">
-              <p>Ko ljudje postanejo novi učenci, začnejo skupaj rasti v duhovne družine in se odzivati na Jezusov klic, naj postanejo <strong>»ribiči ljudi«.</strong> Skupaj slavijo Boga, gradijo pristne odnose in živijo svoje poslanstvo v vsakdanjem življenju.</p>
-              <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Negujmo:</strong> Z molitvijo, spodbudo in opominjanjem spremljajte ljudi v vsakdanjem življenju ter jih vodite k zrelosti.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Bodimo zgled:</strong> Predajajte navade delanja učencev s POUK-om: Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Opremimo:</strong> Pripravite vsakega učenca, da bo še naprej delal učence v svojem oikosu.</span></li>
-              </ul>
-            </div>
-          </article>
-          <article class="pathway-movement harvest">
-            <h3>
-              <svg class="pathway-arrow" viewBox="0 0 480 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 4H448L480 40 448 76H0L32 40Z"/>
-              </svg>
-              <span>Pomnožimo žetev</span>
-            </h3>
-            <div class="pathway-movement-copy">
-              <p>Cilj ni samo rast, ampak množenje: <strong>»Pojdite in obrodite sad.«</strong></p>
-              <ul class="pathway-steps" role="list">
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Razvijajmo:</strong> Vzgajajte nove voditelje in jih pošiljajte naprej.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Pošljimo:</strong> Pošljite učence in voditelje, da dosežejo ljudi v svojih mrežah odnosov in začnejo nove skupine.</span></li>
-                <li><i class="kz-s kz-s-ochre" aria-hidden="true"></i><span><strong>Okrepimo:</strong> Povezujte voditelje v lokalne ekipe za molitev, coaching, skrb in skupno poslanstvo ter pri tem vključujte darove vseh petih služb.</span></li>
-              </ul>
-            </div>
-          </article>
-          </div>
-          <div class="pathway-controls" hidden>
-            <span class="pathway-position" aria-hidden="true"></span>
-            <button type="button" class="pathway-toggle" aria-controls="pathway-movements">
-              <span data-pathway-pause>Začasno ustavite</span>
-              <span data-pathway-resume hidden>Nadaljujte prikaz</span>
-            </button>
-            <button type="button" class="pathway-next" aria-controls="pathway-movements" aria-label="Naslednji korak na poti"></button>
-            <span class="pathway-announcement" role="status"></span>
+      <div class="mf-layout">
+        <div class="mf-visual">
+          <div class="mf-stage"><img src="/assets/myfriends-pathway-sl.svg" alt="Trije povezani krogi prikazujejo, kako ljubezen, molitev in skrb vodijo v pogovore o Jezusu in skupno odkrivanje Svetega pisma." width="600" height="600" loading="lazy" decoding="async"></div>
+          <div class="mf-controls" hidden>
+            <button type="button" data-replay title="Ponovi od začetka" aria-label="Ponovi od začetka"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg></button>
+            <button type="button" data-pause="Začasno ustavi" data-play="Nadaljuj" title="Začasno ustavi" aria-label="Začasno ustavi"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="mf-pause" stroke-width="3" d="M8 5v14m8-14v14"/><path class="mf-play" stroke="none" fill="currentColor" d="M7 4v16l13-8Z"/></svg></button>
+            <button type="button" data-next title="Naslednji korak na poti" aria-label="Naslednji korak na poti"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+            <span class="mf-announce" role="status"></span>
           </div>
         </div>
-        <img class="pathway-artwork" src="/assets/myfriends-pathway-sl.svg" alt="Trije povezani krogi prikazujejo, kako ljubezen, molitev in skrb vodijo v pogovore o Jezusu in skupno odkrivanje Svetega pisma." width="600" height="600" loading="lazy" decoding="async">
+        <div class="mf-panels">
+          <article class="mf-panel" data-intro>
+            <h3>MyFriends Lajfstajl</h3>
+            <div class="mf-body">
+              <p>MyFriends usposablja običajne Jezusove sledilce, da med ljudmi okoli sebe živijo lajfstajl delanja učencev.</p>
+              <ul class="tool-cards mf-principles" role="list">
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Odnosi</span><span class="tool-desc">Začnemo pri ljudeh, ki jih že poznamo.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Sveto pismo v središču</span><span class="tool-desc">Ostajamo globoko ukoreninjeni v Božji besedi.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Učenje v praksi</span><span class="tool-desc">Kar se naučimo, skupaj preizkusimo v vsakdanjem življenju.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Zanašanje na Svetega Duha</span><span class="tool-desc">Poslušamo, molimo in sledimo njegovemu vodstvu.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ponovljivost</span><span class="tool-desc">Vse ohranjamo dovolj preprosto, da lahko to predamo naprej.</span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="mf-panel" data-movement="abide">
+            <h3>Prebivajmo v Očetu</h3>
+            <div class="mf-body">
+              <p>Da bi lahko drugi <strong>»prišli in pogledali«</strong> Jezusovo življenje v nas, moramo najprej prebivati v Očetu: prejemati njegovo ljubezen, poslušati njegov glas in slediti vodstvu Svetega Duha.</p>
+              <ul class="tool-cards" role="list">
+                <li data-mf-practice="love"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Ljubezen</span><span class="tool-desc">Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz vašega življenja z Jezusom.</span></div></li>
+                <li data-mf-practice="pray"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Molitev</span><span class="tool-desc">Prisluhnite, kje Bog deluje, in načrtno molite za svoj oikos – ljudi, s katerimi ste v rednem stiku.</span></div></li>
+                <li data-mf-practice="care"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Skrb</span><span class="tool-desc">Opazite resnične potrebe in s preprostimi vsakdanjimi dejanji skrbi naredite Božjo ljubezen otipljivo.</span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="mf-panel" data-movement="sow">
+            <h3>Sejmo semena Božjega kraljestva</h3>
+            <div class="mf-body">
+              <p>Preden so ljudje pripravljeni na globljo predanost, morajo pogosto najprej doživeti Jezusov način življenja in njegovo povabilo: <strong>»Hodite za menoj«.</strong></p>
+              <ul class="tool-cards" role="list">
+                <li data-mf-practice="share"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>1. Delimo</span><span class="tool-desc">V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju.</span></div></li>
+                <li data-mf-practice="experience"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>2. Doživimo</span><span class="tool-desc">S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel.</span></div></li>
+                <li data-mf-practice="connect"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>3. Povežimo</span><span class="tool-desc">Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami.</span></div></li>
+                <li data-mf-practice="release"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>4. Pošljimo</span><span class="tool-desc">Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo.</span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="mf-panel" data-movement="root">
+            <h3>Ukoreninimo se v Božji besedi</h3>
+            <div class="mf-body">
+              <p>Ko nam Bog pokaže duhovno odprte ljudi, jim pomagamo, da se ukoreninijo v njegovi besedi: z njimi in njihovimi prijatelji odpiramo Sveto pismo tam, kjer so. Ko skupaj kot skupina odkrivanja berejo, udejanjajo in delijo Božjo besedo, se približujejo Jezusovemu klicu: <strong>»Spreobrnite se in verujte«.</strong></p>
+              <ul class="tool-cards" role="list">
+                <li data-mf-practice="gather"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>5. Zbirajmo se</span><span class="tool-desc">Opremite duhovno odprte prijatelje, da za Odkrivanje Svetega pisma zberejo svoj oikos – ljudi, ki jih že poznajo.</span></div></li>
+                <li data-mf-practice="discover"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>6. Odkrivajmo</span><span class="tool-desc">Raziskujte svetopisemsko zgodbo, da bi spoznali Jezusa. Berite, udejanjajte in delite Božjo besedo.</span></div></li>
+                <li data-mf-practice="celebrate"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>7. Praznujmo</span><span class="tool-desc">Tiste, ki so pripravljeni, povabite, naj se spreobrnejo in verujejo. Skupaj z njihovim oikosom praznujte novo življenje.</span></div></li>
+                <li data-mf-practice="commit"><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>8. Posvetimo se</span><span class="tool-desc">Kot duhovna družina gradite skupno predanost Jezusu, drug drugemu in poslanstvu.</span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="mf-panel" data-movement="grow">
+            <h3>Rastimo v duhovno družino</h3>
+            <div class="mf-body">
+              <p>Ko ljudje postanejo novi učenci, začnejo skupaj rasti v duhovne družine in se odzivati na Jezusov klic, naj postanejo <strong>»ribiči ljudi«.</strong> Skupaj slavijo Boga, gradijo pristne odnose in živijo svoje poslanstvo v vsakdanjem življenju.</p>
+              <ul class="tool-cards" role="list">
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Negujmo</span><span class="tool-desc">Z molitvijo, spodbudo in opominjanjem spremljajte ljudi v vsakdanjem življenju ter jih vodite k zrelosti.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Bodimo zgled</span><span class="tool-desc">Predajajte navade delanja učencev s POUK-om: Pokažite, Opazujte in pomagajte, Ugotovite, kaj manjka, Krenite naprej.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Opremimo</span><span class="tool-desc">Pripravite vsakega učenca, da bo še naprej delal učence v svojem oikosu.</span></div></li>
+              </ul>
+            </div>
+          </article>
+          <article class="mf-panel" data-movement="harvest">
+            <h3>Pomnožimo žetev</h3>
+            <div class="mf-body">
+              <p>Cilj ni samo rast, ampak množenje: <strong>»Pojdite in obrodite sad.«</strong></p>
+              <ul class="tool-cards" role="list">
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Razvijajmo</span><span class="tool-desc">Vzgajajte nove voditelje in jih pošiljajte naprej.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Pošljimo</span><span class="tool-desc">Pošljite učence in voditelje, da dosežejo ljudi v svojih mrežah odnosov in začnejo nove skupine.</span></div></li>
+                <li><div class="tool-card mf-practice"><span class="tool-title"><i class="kz-s kz-s-ochre" aria-hidden="true"></i>Okrepimo</span><span class="tool-desc">Povezujte voditelje v lokalne ekipe za molitev, coaching, skrb in skupno poslanstvo ter pri tem vključujte darove vseh petih služb.</span></div></li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
-      <a class="pathway-link" href="/viri/#start">Raziščite Pot delanja učencev</a>
     </div>
   </section>
 
@@ -769,89 +723,6 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.cpic animate, .cpic animateMotion').forEach(animation => animation.remove());
 }
 
-if (Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const slider = document.querySelector('.pathway-slider');
-  const controls = slider.querySelector('.pathway-controls');
-  const movements = document.getElementById('pathway-movements');
-  const cards = Array.from(movements.querySelectorAll('.pathway-movement'));
-  const position = controls.querySelector('.pathway-position');
-  const toggle = controls.querySelector('.pathway-toggle');
-  const next = controls.querySelector('.pathway-next');
-  const announcement = controls.querySelector('.pathway-announcement');
-  const pauseLabel = toggle.querySelector('[data-pathway-pause]');
-  const resumeLabel = toggle.querySelector('[data-pathway-resume]');
-  const canObserve = 'IntersectionObserver' in window;
-  let active = 0;
-  let timer;
-  let playing = true;
-  let inView = !canObserve;
-  let sliding = false;
-  const motion = {duration: 420, easing: 'ease-in-out'};
-  // The SVG is 120% wide and its arrow repeats every 448 of 480 units.
-  const arrowTravel = 112;
-
-  function updatePosition() {
-    position.textContent = `${active + 1} / ${cards.length}`;
-  }
-
-  function slideToNext(announce = false) {
-    if (sliding) return;
-    sliding = true;
-    const outgoing = cards[active];
-    active = (active + 1) % cards.length;
-    const incoming = cards[active];
-    outgoing.inert = true;
-    incoming.hidden = false;
-    updatePosition();
-
-    const slideOut = outgoing.animate([
-      {transform: 'translateX(0)'},
-      {transform: `translateX(${arrowTravel}%)`},
-    ], {...motion, fill: 'forwards'});
-    incoming.animate([
-      {transform: `translateX(-${arrowTravel}%)`},
-      {transform: 'translateX(0)'},
-    ], motion);
-    slideOut.onfinish = () => {
-      outgoing.hidden = true;
-      outgoing.inert = false;
-      slideOut.cancel();
-      sliding = false;
-    };
-    if (announce) {
-      announcement.textContent = incoming.querySelector('h3').textContent.trim();
-      updateTimer();
-    }
-  }
-
-  function updateTimer() {
-    clearInterval(timer);
-    if (playing && inView && !document.hidden) {
-      timer = setInterval(slideToNext, 7500);
-    }
-  }
-
-  toggle.addEventListener('click', () => {
-    playing = !playing;
-    pauseLabel.hidden = !playing;
-    resumeLabel.hidden = playing;
-    updateTimer();
-  });
-  next.addEventListener('click', () => slideToNext(true));
-  document.addEventListener('visibilitychange', updateTimer);
-  slider.classList.add('is-cycling');
-  cards.slice(1).forEach(card => { card.hidden = true; });
-  updatePosition();
-  controls.hidden = false;
-  if (canObserve) {
-    new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= 0.35;
-      updateTimer();
-    }, {threshold: 0.35}).observe(movements);
-  } else {
-    updateTimer();
-  }
-}
 </script>
 </body>
 </html>
