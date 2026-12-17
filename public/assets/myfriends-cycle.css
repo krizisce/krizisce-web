@@ -1,0 +1,61 @@
+/* Keep the reading panels stacked so the tallest one sets the height. */
+#ucenje .head h2 {margin-top:0}
+#ucenje .head p {max-width:90ch}
+#ucenje .mf-layout {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start}
+#ucenje .mf-visual {grid-column:2;grid-row:1;margin-top:calc(1.2 * var(--small) + 12px)}
+#ucenje .mf-stage {margin:auto;width:min(100%,max(330px,100svh - 215px));aspect-ratio:1}
+#ucenje .mf-stage :is(img,svg) {display:block;width:100%;height:auto}
+#ucenje .mf-panels {display:grid;grid-column:1;grid-row:1;gap:32px;min-width:0}
+#ucenje .mf-panel {min-width:0}
+#ucenje .mf-panel h3 {font:700 var(--small)/1.2 var(--display);letter-spacing:-.025em;margin:0 0 12px}
+#ucenje .mf-panel p {font:var(--reading);margin:0 0 clamp(16px,1.6vw,22px)}
+#ucenje .tool-cards {grid-template-columns:minmax(0,1fr)}
+#ucenje .tool-card {--card-accent:var(--accent)}
+#ucenje .mf-controls {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0}
+#ucenje .mf-controls[hidden] {display:none}
+#ucenje .mf-controls button {width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:transparent;color:var(--text);border-radius:50%;border:1px solid currentColor;padding:0}
+#ucenje .mf-controls button:hover {background:var(--tint)}
+#ucenje .mf-controls button svg {width:21px;height:21px}
+#ucenje .mf-controls [data-pause] {border:0;background:var(--text);color:var(--page)}
+#ucenje .mf-controls [data-pause]:hover {background:var(--sow)}
+#ucenje .mf-controls .is-paused .mf-pause,#ucenje .mf-controls button:not(.is-paused) .mf-play {display:none}
+#ucenje .mf-announce {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media screen {
+  #ucenje.mf-ready .mf-panels {gap:0;overflow:hidden}
+  #ucenje.mf-ready .mf-panel {grid-area:1/1;visibility:hidden;opacity:0}
+  #ucenje.mf-ready .mf-panel:is(.is-current,.is-leaving) {visibility:visible;opacity:1}
+  #ucenje .mf-panel.is-leaving {transform:translateX(calc(var(--swipe) * (100% + 24px)))}
+  #ucenje .mf-panel.is-entering {transform:translateX(calc((var(--swipe) - 1) * (100% + 24px)))}
+  /* Keep the same SVG nodes, masks and clock across theme changes. */
+  [data-theme=dark] #ucenje .mf-stage > img {
+    background:url('/assets/myfriends-outline.svg') center / contain no-repeat
+  }
+  /* The transition plates erase the previous artwork only inside the rings. */
+  [data-theme=dark] #ucenje .mf-stage .mf-plates {clip-path:url(#mf-silhouette)}
+  [data-theme=dark] #ucenje .mf-stage .mf-edge {display:inline}
+}
+/* Let the tallest title set a common start line for every description and the artwork. */
+@media screen and (min-width:861px) {
+  /* The ring is the visible top edge.
+     The square SVG has about 23 units of padding in a 624-unit viewBox. */
+  #ucenje .mf-stage > :is(img,svg) {transform:translateY(calc(.4 * var(--body-size) - 3.68%))}
+  @supports (grid-template-rows:subgrid) {
+    #ucenje.mf-ready .mf-layout {grid-template-rows:auto auto;row-gap:0}
+    #ucenje.mf-ready .mf-panels,
+    #ucenje.mf-ready .mf-panel {display:grid;grid-row:1/3;grid-template-rows:subgrid;align-self:stretch}
+    #ucenje.mf-ready .mf-panel h3 {align-self:end}
+    #ucenje.mf-ready .mf-visual {grid-row:2;margin-top:0}
+  }
+}
+@media (max-width:860px) {
+  #ucenje .mf-layout {grid-template-columns:1fr;gap:22px}
+  #ucenje .mf-visual {margin-top:0;grid-column:1;grid-row:1}
+  #ucenje .mf-stage {width:min(100%,44svh,420px)}
+  #ucenje .mf-controls {margin-top:6px}
+  #ucenje .mf-panels {grid-row:2}
+}
+@media print {
+  #ucenje .mf-layout {display:block}
+  #ucenje .mf-visual {display:none}
+  #ucenje .mf-panel {break-inside:avoid}
+}
