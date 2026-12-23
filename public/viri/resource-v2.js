@@ -37,27 +37,113 @@ let pending;
 for(const type of ['touchstart','wheel','pointerdown','keydown']){
   document.addEventListener(type,()=>pending=null,{capture:true,passive:true});
 }
-function reveal(trigger,body){
-  const host=trigger.closest('dialog')||(wide.matches&&trigger.closest('#library'))||window;
+function reveal(trigger,body,settled){
+  const host=trigger.closest('.dialog-body')||(wide.matches&&trigger.closest('#library'))||window;
   const scroll=()=>host===window?scrollY:host.scrollTop;
   const y=scroll(),token=pending={};
   requestAnimationFrame(async()=>{
-    await Promise.allSettled(body.getAnimations().map(a=>a.finished));
+    await (settled||Promise.allSettled(body.getAnimations().map(a=>a.finished)));
     if(pending!==token||Math.abs(y-scroll())>1||!body.getClientRects().length)return;
     const rect=trigger.getBoundingClientRect();
     const box=host===window?{top:sticky(),bottom:visualViewport?.height||innerHeight}:host.getBoundingClientRect();
-    const inset=host.tagName==='DIALOG'?$('.dialog-head',host).offsetHeight+($('.searchbar',host)?.offsetHeight||0):0;
-    const bar=host.id==='library'?$('#collection>.actions'):!wide.matches?$('.pages nav'):null;
-    const top=box.top+inset, bottom=box.bottom-(bar?.offsetHeight||0);
+    const bar=host.id==='library'?$('#collection>.actions'):host===window&&!wide.matches?$('.pages nav'):null;
+    const top=box.top,bottom=box.bottom-(bar?.offsetHeight||0);
     if(rect.top>=bottom||rect.bottom<=top||rect.top>=top-1&&body.getBoundingClientRect().bottom<=bottom+1)return;
     host.scrollBy({top:rect.top-top-6,behavior:reduce.matches?'instant':'smooth'});
   });
 }
-// Native modal semantics also keep nested category and confirmation sheets isolated.
+
+// Keep native summaries and keyboard activation. During a reversal start at the painted
+// height. The natural end height follows nested notes, font loading and text reflow.
+const folds=new Map();
+function disclose(el,opening,display){
+  const details=el.matches('details');
+  const from=el.getBoundingClientRect().height;
+  folds.get(el)?.finish();
+  const content=details?[...el.children].filter(c=>!c.matches('summary')):[el];
+  const setOpen=value=>{if(details)el.open=value;else display(value)};
+  const duration=opening?240:190;
+  if(reduce.matches){setOpen(opening);return Promise.resolve()}
+  setOpen(true);
+  el.classList.toggle('closing',!opening);
+  el.classList.add('folding');
+  for(const part of content)part.inert=!opening;
+  const easing=el.animate([{},{}],{duration,easing:'cubic-bezier(.22,.7,.25,1)'});
+  return new Promise(resolve=>{
+    const fold={finish(){
+      if(folds.get(el)!==fold)return;
+      folds.delete(el);
+      easing.cancel();
+      el.style.removeProperty('height');
+      el.classList.remove('closing','folding');
+      for(const part of content)part.inert=false;
+      setOpen(opening);
+      resolve();
+    }};
+    folds.set(el,fold);
+    function frame(){
+      if(folds.get(el)!==fold)return;
+      const progress=easing.effect.getComputedTiming().progress;
+      if(progress===null||progress===1||!el.isConnected||reduce.matches){fold.finish();return}
+      el.style.height='auto';
+      const target=opening?el.getBoundingClientRect().height:details?$('summary',el).getBoundingClientRect().height+el.clientTop:0;
+      el.style.height=from+(target-from)*progress+'px';
+      requestAnimationFrame(frame);
+    }
+    frame();
+  });
+}
+function toggleSection(el,opening,autoReveal=true){
+  const summary=$('summary',el);
+  const settled=disclose(el,opening);
+  if(opening&&autoReveal)reveal(summary,el,settled);
+  return settled;
+}
+
+// Reserve only a scrollbar that was already present. Keep the native modal in the
+// top layer through the reverse animation, including on browsers without allow-discrete.
 function showDialog(dialog,trigger=document.activeElement){
+  if(!$('dialog[open]')){
+    root.classList.toggle('reserve-scroll',innerWidth>root.clientWidth);
+    root.classList.add('locked');
+  }
+  dialog._exit?.cancel();
+  dialog._exit=null;
   dialog._return=trigger;
-  dialog.showModal();
-  dialog.scrollTop=0;
+  dialog._scroll=scrollY;
+  if(!dialog.open)dialog.showModal();
+  if(scrollY!==dialog._scroll)scrollTo({top:dialog._scroll,behavior:'instant'});
+  $('.dialog-body',dialog).scrollTop=0;
+  if(!reduce.matches){
+    dialog._entry?.cancel();
+    dialog._entry=dialog.animate(dialogFrames(),{duration:dialogTime(),easing:'ease-out'});
+  }
+}
+const sheet=matchMedia('(max-width:767px)');
+const dialogTime=()=>sheet.matches?240:210;
+const dialogFrames=()=>[sheet.matches?{transform:'translateY(100%)'}:{transform:'translateY(16px)',opacity:0},{transform:'translateY(0)',opacity:1}];
+function dismiss(dialog,value='',after){
+  if(!dialog.open){after?.();return}
+  if(dialog._exit)return;
+  const finish=()=>{
+    dialog._exit=null;
+    dialog.close(value);
+    if(!$('dialog[open]'))root.classList.remove('locked','reserve-scroll');
+    if(!after&&dialog._return?.isConnected){
+      dialog._return.focus({preventScroll:true});
+      if(scrollY!==dialog._scroll)scrollTo({top:dialog._scroll,behavior:'instant'});
+    }
+    after?.();
+  };
+  if(reduce.matches){finish();return}
+  const frames=dialogFrames().reverse();
+  if(dialog._entry?.playState==='running'){
+    const style=getComputedStyle(dialog);
+    frames[0]={transform:style.transform,opacity:style.opacity};
+    dialog._entry.cancel();
+  }
+  const exit=dialog._exit=dialog.animate(frames,{duration:dialogTime(),easing:'ease-in'});
+  exit.finished.then(()=>{if(dialog._exit===exit)finish()},()=>{});
 }
 for(const dialog of $$('dialog')){
   const outside=e=>{
@@ -66,9 +152,13 @@ for(const dialog of $$('dialog')){
   };
   let backdrop=false;
   dialog.addEventListener('pointerdown',e=>backdrop=outside(e));
-  dialog.addEventListener('click',e=>{if(backdrop&&outside(e))dialog.close();backdrop=false});
+  dialog.addEventListener('click',e=>{if(backdrop&&outside(e))dismiss(dialog);backdrop=false});
+  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss(dialog)});
+  dialog.addEventListener('submit',e=>{
+    if(e.target.method==='dialog'){e.preventDefault();dismiss(dialog,e.submitter?.value)}
+  });
   dialog.addEventListener('close',()=>{
-    if(!dialog.open&&dialog._return?.isConnected)dialog._return.focus({preventScroll:true});
+    if(!$('dialog[open]'))root.classList.remove('locked','reserve-scroll');
   });
 }
 document.addEventListener('keydown',e=>{
@@ -78,10 +168,14 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('click',e=>{
   const summary=e.target.closest('summary');
-  if(summary&&!summary.parentNode.open)reveal(summary,summary.parentNode);
+  if(summary&&!e.defaultPrevented&&!e.target.closest('a,button,input')){
+    e.preventDefault();
+    const section=summary.parentNode;
+    toggleSection(section,!section.open||section.classList.contains('closing'));
+  }
   if(e.target.closest('[data-collapse]')){
     const details=e.target.closest('details');
-    details.open=false;
+    toggleSection(details,false);
     $('summary',details).focus({preventScroll:true});
     details.scrollIntoView({block:'start'});
   }
@@ -109,7 +203,7 @@ function updateShare(fragment){
 }
 function openShare(trigger){
   const fragment=trigger.dataset.share;
-  $('#share-heading').textContent=fragment?$('summary b',document.getElementById(fragment)).textContent:labels['ui/share-page'];
+  $('#share-heading').textContent=fragment?$('summary b',document.getElementById(fragment)).textContent:$('.title h1')?.textContent||labels['ui/resources'];
   $('#selection').replaceChildren();
   $('p',shareDialog).textContent='';
   shareDialog.dispatchEvent(new Event('prepare'));
@@ -123,7 +217,7 @@ $('#copy').onclick=async()=>{
   catch{input.select();status='ui/copy-the-selected-link'}
   $('[role=status]',shareDialog).textContent=labels[status];
 };
-$('#print').onclick=()=>{shareDialog.close();window.print()};
+if($('#print'))$('#print').onclick=()=>dismiss(shareDialog,'',()=>window.print());
 clearButton.onclick=()=>{field.value='';field.dispatchEvent(new Event('input'));field.focus({preventScroll:true})};
 field.oninput=()=>clearButton.hidden=!field.value;
 function markedReading(){
@@ -200,12 +294,14 @@ if($('#sets')){
   select.value=visit?.category||'';
   for(const button of options)button.onclick=()=>{
     select.value=button.dataset.category;
-    $('#categories').close();
-    filter();
-    if($('.sets'))$('#sets').scrollIntoView({block:'start'});
-    else $('#picker').scrollTop=0;
+    dismiss($('#categories'),'',()=>{
+      filter();
+      select.focus({preventScroll:true});
+      if($('.sets'))$('#sets').scrollIntoView({block:'start'});
+    });
   };
   function filter(){
+    for(const [el,fold] of folds)if(el.closest('#sets,#suggested'))fold.finish();
     const query=field.value.trim();
     const active=query||select.value;
     if(active&&!before)before=$$('#sets details[open]');
@@ -256,7 +352,12 @@ if($('#sets')){
     }
     $('#count').textContent=labels['counts/set/'+plural.select(count)].replace('{n}',count);
     $('#empty').hidden=count>0;
-    if($('#suggested'))$('#suggested').hidden=!!active;
+    if($('#suggested')){
+      $('#suggested').hidden=$('.browse-label').hidden=!!active;
+      select.classList.toggle('filtered',!!select.value);
+      select.setAttribute('aria-label',$('span',select).textContent);
+      $('#picker .dialog-body').scrollTop=0;
+    }
     markedReading();
     document.dispatchEvent(new Event('filtered'));
   }
@@ -288,3 +389,15 @@ if($('#sets')){
     };
   }
 }
+
+// A wrapped heading uses the unused part of its first line, never a centered rule.
+const ruled=$$('.stage-title>span+span,.guide-subtitle,.browse-label');
+function rulePosition(el){
+  const range=document.createRange();
+  range.selectNodeContents(el);
+  const first=range.getClientRects()[0];
+  if(first)el.style.setProperty('--line-start',Math.min(el.clientWidth,first.right-el.getBoundingClientRect().left+11)+'px');
+}
+const ruledSize=new ResizeObserver(entries=>entries.forEach(e=>rulePosition(e.target)));
+for(const el of ruled)ruledSize.observe(el);
+document.fonts.ready.then(()=>ruled.forEach(rulePosition));

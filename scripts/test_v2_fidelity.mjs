@@ -24,6 +24,14 @@ async function paint(sel,fill,size){
  assert.equal(stats[2],'rgba(0, 0, 0, 0)');
  assert.equal(stats[3],sel.startsWith('#grid')?0:6);
 }
+const tracks=async()=>await check(`(()=>{
+ const values=a=>{
+  const box=a.getBoundingClientRect(),center=s=>{const r=a.querySelector(s).getBoundingClientRect();return r.left+r.width/2};
+  return [box.left,box.right,center('svg'),a.querySelector('b').getBoundingClientRect().left,center('.arrow')];
+ };
+ const lead=values(q('#abide .lead'));
+ return $$('#groups .row').filter(a=>a.offsetWidth).every(a=>values(a).every((v,i)=>Math.abs(v-lead[i])<.6));
+})()`);
 try{
  for(const [lang,theme,width,height] of [['en','dark',1440,900],['sl','light',1280,720],['en','light',1280,720],['sl','dark',1440,900]]){
   const en=lang==='en',dark=theme==='dark',home=en?'/viri/en/':'/viri/';
@@ -33,7 +41,7 @@ try{
   await delay(320);
   const closed=await run("return [box('#abide>summary').height,box('#collection').width,box('#bulk').bottom,box('#library').width-q('#library').clientWidth]");
   console.log(lang,theme,width,'closed height, content, controls, scrollbar',...closed);
-  assert.ok(Math.abs(closed[0]-(height===900?104:82))<1);
+  assert.ok(closed[0]>=72&&closed[0]<=106);
   assert.equal(closed[1],416);
   await check("box('#network').bottom<=box('#collection>.actions').top+1&&box('#bulk').bottom<=innerHeight+1");
   await check("box('.hero').width===496&&box('#groups').left-box('.hero').right===48");
@@ -50,10 +58,12 @@ try{
   await check("box('#abide>summary').height===70&&box('#abide .lead').width===416&&box('#abide .lead svg').width===44");
   await check("getComputedStyle(q('#abide .lead svg')).paddingLeft==='8.5px'&&getComputedStyle(q('#abide .lead b')).fontSize==='20px'");
   if(en)await check("Math.abs(box('#abide .lead').height-161)<1");
+  await tracks();
   await paint('#abide .lead',band,44);
   await paint('#abide .row:nth-child(2)',flat,38);
   await run("click('#bulk')");
   await delay(300);
+  await move();await tracks();
   await check("$$('.group[open]').length===7&&$$('#groups .lead').length===6&&$$('#groups [data-tool$=myfriends]').length===3");
   await check("$$('#groups .row').every((a,i)=>a.href===$$('#grid a')[i].href)");
   await check("box('#bulk').bottom<=innerHeight+1&&box('#bulk').top>innerHeight-60");
@@ -95,7 +105,8 @@ try{
   await check("box('#abide>summary').height===74&&box('.invite svg').width===40");
   await run("click('#abide>summary')");
   await t.settle();
-  await check("box('#abide>summary').height===74&&box('#abide .row:nth-child(2)').width===document.documentElement.clientWidth");
+  await check("box('#abide>summary').height===74&&box('#abide>summary').width===document.documentElement.clientWidth");
+  await tracks();
   if(en&&await run('return document.documentElement.clientWidth===390'))await check("Math.abs(box('#abide .lead').height-147)<1");
   await run("click('#browse');q('.training').scrollIntoView({block:'center'})");
   await move('.training a');

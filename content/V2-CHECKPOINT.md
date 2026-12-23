@@ -57,3 +57,14 @@ Compared with `62ff3de` and Resources V8 at the content viewport. Keep the 496 p
 * List and grid use the same 39 tools. Show each MyFriends parent once and keep all eleven practices in search, training and the original parent anchors. Challenges remains available from the invitation and search.
 * Run `node scripts/test_v2_fidelity.mjs` alongside the existing suites. It measures the settled fills, drawing sizes, column width, controls, language focus, keyboard interaction, coaching parameters, set sharing and phone prompts. It opens all eleven practice destinations per language with external requests blocked.
 * Leave ITGM and production pending review. Keep the existing phone hold, email fallback, form routes and indexing policy.
+
+### Checkpoint 1 shared components · Round 3
+
+Baseline `62f3ca5`. Visual sign-off is pending. No new screenshot baselines were approved. Leave ITGM and the other families on their existing templates.
+
+* `scripts/resource_v2.py` owns the bilingual shell, full footer, dialog slots, Share, stage headings, picker, settings and response actions. The library and picker resolve the same passage records. A selected passage shows the topic and reference. Share carries the set ID and reference. Never infer the set on a reference-only link.
+* `public/assets/resource-v2.css` owns the responsive surfaces, separators, controls, stage columns and shared Browse tracks. Jay’s Round 3 decision aligns compact Browse children with the lead. The phone parent headings, training and meeting prompts keep full-width targets.
+* `public/viri/resource-v2.js` owns modal entry, exit, focus and scroll lock, disclosure sizing, first-line rules and reveal in each scroll area. `finder.js` owns finder focus and Browse state. `meeting.js` owns passage selection, bookmarks, disclosure handoff, recording and stage visibility. Completed animations retire before later navigation can cancel them.
+* Keep the actual 500 face for questions pending a rulebook decision. DBS Desktop V2 and Meeting Guides V16 register only 400 and 600 for Schibsted Grotesk. A 500 request there renders like production 400. No global font registration changed.
+* Register each future migrated template, routes, variants and its own guide expectations in `scripts/resource_v2_templates.mjs`. Run `node scripts/test_v2_components.mjs` with native and overlay scrollbars and the fidelity, meeting, revision and journey suites. Keep the completed and interrupted slide regressions when onboarding a meeting guide.
+* Before release, migrate `/zasebnost` to the bilingual V2 shell. Keep the URL and legal text, land in the originating language, respect theme choice and offer a clear return to Resources. This checkpoint leaves the legal page untouched. The Web row 650 telephone decision and physical-device review remain open.

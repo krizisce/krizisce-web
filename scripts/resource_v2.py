@@ -119,10 +119,10 @@ def logo():
             '<img class="dark" src="/assets/resource-reversed.svg" alt="Križišče">')
 
 
-def dialog(key, title, body, lang):
+def dialog(key, title, body, lang, toolbar=""):
     return f'''<dialog id="{key}" aria-labelledby="{key}-heading"><div class="dialog-head">
     <h2 id="{key}-heading">{title}</h2><form method="dialog"><button aria-label="{label('ui/close',lang)}">×</button></form>
-    </div>{body}</dialog>'''
+    </div>{toolbar}<div class="dialog-body">{body}</div></dialog>'''
 
 
 def shell(lang, slug, body, page, extras=''):
@@ -139,10 +139,10 @@ def shell(lang, slug, body, page, extras=''):
     if slug == DBS:
         pdf = f'''<a href="{base.pdf_url(read('tools/'+slug),lang)}">{control('download-pdf')}{l('ui/download-pdf')}</a>'''
         bookmark = f'''<a class="download-bookmark" href="{home}pdf/{"dbs-bookmark" if lang=="en" else "dbs-zaznamek"}.pdf">{control('download-pdf')}{l('meeting/bookmark')}</a>'''
-    share = dialog('share',l('ui/share-page'),f'''
+    share = dialog('share',esc(tools[slug]['title_'+lang]) if slug else l('ui/resources'),f'''
     <div id="selection"></div><div id="qr"></div><input readonly type="url" aria-label="{l('ui/page-link')}">
     <div class="actions">{pdf or print_button}<button id="copy">{control('copy-link')}{l('ui/copy-link')}</button>
-    {bookmark}{print_button if pdf else ''}</div><p role="status"></p>''',lang)
+    {bookmark}</div><p role="status"></p>''',lang)
     labels = {key:value[lang] for key,value in LABELS.items() if key.startswith(('ui/','sets/','counts/','finder/','search/','izzivi/prompt/')) or
               (slug==DBS and key.startswith(('meeting/','dbs/recap/')))}
     scripts = ['assets/vendor/qrcode-2.0.4.js','viri/catalog.js','viri/search.js','viri/resource-v2.js']
@@ -185,7 +185,7 @@ def shell(lang, slug, body, page, extras=''):
 <main>{body}</main>
 <footer><div class="wrap"><a href="/">{logo()}</a>
 <a id="language" hreflang="{other}" lang="{other}" href="{alternate}">{control('language')}{other.upper()}</a>
-<a href="/zasebnost">{esc(u['priv'])}</a>{credit}</div></footer>
+</div><div class="wrap credits"><a href="/zasebnost">{esc(u['priv'])}</a>{credit}</div></footer>
 {share}{extras}</body></html>
 '''
 
@@ -313,6 +313,16 @@ def category_dialog(lang):
     return dialog('categories',label('sets/all',lang),buttons,lang)
 
 
+def library_toolbar(lang, picker):
+    l=lambda key:label(key,lang)
+    field=finder(lang)
+    if picker:
+        field=field.replace(l('sets/placeholder'),l('meeting/passage/search-sets-topics-or-passages'))
+    return f'''<div class="searchbar"><div class="wrap">{field}
+    <button id="category" data-open="categories" aria-haspopup="dialog" aria-label="{l('sets/all')}">{control('filter')}<span>{l('sets/all')}</span></button>
+    <output id="count"></output></div></div>'''
+
+
 def sets(lang,picker=False,before_sets=''):
     l=lambda key:label(key,lang)
     d=base.scripture_library(lang)
@@ -336,9 +346,8 @@ def sets(lang,picker=False,before_sets=''):
         cats+=f'''<details class="category" id="{cid}"><summary><b>{esc(cat['title'])}</b>
         <small>{l(SETS+'/guide/'+cid)}</small><span class="active-title"></span></summary>
         <div class="entries">{entries}</div></details>'''
-    return f'''<div class="searchbar"><div class="wrap">{finder(lang)}
-    <button id="category" data-open="categories" aria-haspopup="dialog">{control('filter')}<span>{l('sets/all')}</span></button>
-    <output id="count"></output></div></div>{before_sets}<div class="wrap" id="sets">
+    toolbar='' if picker else library_toolbar(lang,False)
+    return f'''{toolbar}{before_sets}<div class="wrap" id="sets">
     <button id="empty" hidden>{l('sets/empty')} {l('sets/reset')}</button>{cats}</div>'''
 
 
@@ -371,11 +380,14 @@ def questions(stage,number,lang):
             if i in stage.get('returning_prompts',[]):
                 first=f'''<button data-first>{label('dbs/first/activate',lang)}</button>'''
             html+=f'''<details class="question {"returning" if first else ""}" id="{anchor}">
-            <summary>{esc(prompt)}</summary><div class="note">{text}{first}{example(anchor[4:],lang)}</div></details>'''
+            <summary><span>{esc(prompt)}</span></summary><div class="note">{text}{first}{example(anchor[4:],lang)}</div></details>'''
         else:
             html+=f'<p class="question">{esc(prompt)}</p>'
         if (number,i)==(2,1):
-            html+=f'''<button id="b1-picker" data-open="picker" aria-haspopup="dialog">{control('choose-a-passage')}<span>{label('meeting/choose',lang)}</span><i class="arrow"></i></button>'''
+            html+=f'''<div id="passage"><button id="b1-picker" data-open="picker" aria-haspopup="dialog">{control('choose-a-passage')}<span>{label('meeting/choose',lang)}</span><i class="arrow"></i></button>
+            <div class="choice-actions" hidden><button id="save-choice">{control('save-for-later')}</button>
+            <button id="clear-choice">{label('meeting/clear',lang)}</button>
+            <button data-open="picker">{label('ui/change',lang)}<i class="arrow"></i></button></div><output id="save-status"></output></div>'''
     return html
 
 
@@ -391,9 +403,10 @@ def meeting(lang):
         short,mark=[('back','ui/recent-items'),('up','tool/'+DBS),('forward','ui/next')][i-1]
         heading=f'''<span class="tile">{icon(mark)}</span><span>{esc(s['title'])}</span>'''
         nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
-        record=f'''<button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>''' if i==3 else ''
+        record=f'''<div class="record-actions"><button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>
+        <button data-open="privacy-info" aria-haspopup="dialog" aria-label="{recap('info')}">{control('information')}</button></div>''' if i==3 else ''
         stages+=f'''<section class="stage" id="b1-stage-{i}"><div class="wrap columns">
-        <h2>{heading}</h2><div class="questions">{questions(s,i,lang)}{record}</div></div></section>'''
+        <h2 class="stage-title">{heading}</h2><div class="questions">{questions(s,i,lang)}{record}</div></div></section>'''
     tips=''.join('<li>'+base.rich(t)+'</li>' for t in d['tips'])
     group=''.join(f'''<li id="{t['id']}">{base.rich(t['t'])}</li>''' if isinstance(t,dict) else '<li>'+base.rich(t)+'</li>' for t in d['group_tips'])
     library=base.scripture_library(lang)
@@ -415,16 +428,18 @@ def meeting(lang):
     <button id="invitation">{l('dbs/guide/invitation')}<i class="arrow"></i></button></div>
     <div class="guide wrap" id="b1-passages"><h2>{esc(d['passages_title'])}</h2><p>{base.rich(d['passages_intro'])}</p>
     {recommended}<a href="{d['related']['url']}">{esc(d['related']['label'])}</a></div>'''
-    options=f'''<fieldset><legend>{settings('meeting-view')}</legend><button data-mode="facilitate">{settings('facilitate')}</button>
+    options=f'''<fieldset class="modes" aria-label="{settings('meeting-view')}"><button data-mode="facilitate">{settings('facilitate')}</button>
     <button data-mode="guide">{l('meeting/guide')}</button></fieldset>
-    <fieldset id="layouts"><legend>{settings('facilitate-view')}</legend><button data-layout="scroll">{settings('continuous-scroll')}</button>
-    <button data-layout="pages">{settings('three-pages')}</button></fieldset>
+    <fieldset id="layouts"><legend>{settings('facilitate-view')}</legend><button data-layout="scroll"><span class="sketch" aria-hidden="true"><i></i><i></i><i></i></span>{settings('continuous-scroll')}</button>
+    <button data-layout="pages"><span class="sketch" aria-hidden="true"><i></i><i></i><i></i></span>{settings('three-pages')}</button></fieldset>
     <label><input id="first" role="switch" type="checkbox">{l('meeting/first')}<small>{l('meeting/first_help')}</small></label>
     <label><input id="awake" role="switch" type="checkbox">{settings('keep-screen-awake')}<small id="wake-info"></small></label>'''
     extras=dialog('settings',settings('meeting-settings'),options,lang)
+    extras+=dialog('privacy-info',recap('info'),f"<p>{recap('explanation')}</p>",lang)
     suggested=f'''<button id="remove-ref">{l('meeting/clear')}</button>
     <div id="saved"></div><div id="suggested" data-ids="{' '.join(d['passage_ids'])}"></div>'''
-    extras+=dialog('picker',l('meeting/choose'),sets(lang,True,suggested),lang)
+    suggested+=f'''<h3 class="browse-label">{l('meeting/passage/browse-by-category')}</h3>'''
+    extras+=dialog('picker',l('meeting/choose'),sets(lang,True,suggested),lang,library_toolbar(lang,True))
     extras+=dialog('confirm',recap('switch-title'),f'''<p>{recap('switch-body')}</p><form method="dialog">
     <button value="keep">{recap('keep')}</button><button value="clear">{recap('reset')}</button><button>{recap('cancel')}</button></form>''',lang)
     extras+=f'<script type="application/json" class="dbs-reference-translations">{json.dumps(base.reference_translations(lang),ensure_ascii=False)}</script>'

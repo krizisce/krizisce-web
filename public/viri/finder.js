@@ -49,9 +49,17 @@ function sync(){
 }
 function start(){if(wide.matches)library.scrollTop=0;else library.scrollIntoView({block:'start'})}
 wide.addEventListener('change',sync);
-browse.onclick=()=>{browsing=!browsing;sync();if(browsing)reveal(browse,collection)};
+$('.hero').addEventListener('click',e=>{
+  if(!e.target.closest('input,button,a')&&getSelection().isCollapsed)field.focus({preventScroll:true});
+});
+browse.onclick=()=>{
+  const opening=!browsing||collection.classList.contains('closing');
+  const settled=disclose(collection,opening,visible=>{browsing=visible;sync()});
+  browse.setAttribute('aria-expanded',opening);
+  if(opening)reveal(browse,collection,settled);
+};
 groupList.forEach(d=>d.ontoggle=sync);
-bulk.onclick=()=>{const open=groupList.some(d=>!d.open);groupList.forEach(d=>d.open=open);sync();start()};
+bulk.onclick=()=>{const open=groupList.some(d=>!d.open);groupList.forEach(d=>toggleSection(d,open,false));sync();start()};
 view.onclick=()=>{tiles=!tiles;sync();start()};
 // Templates keep the small search symbols independent of the illustrated invitations.
 const symbol=id=>$('#icon-'+id).content.firstElementChild.cloneNode(true);
@@ -147,6 +155,7 @@ function render(){
   fitCards();
 }
 function refresh(reset=true){
+  folds.get(collection)?.finish();
   const next=!!field.value.trim();
   if(next&&!searching&&reset)prior=[scrollY,library.scrollTop];
   const restore=searching&&!next;
@@ -218,3 +227,4 @@ for(const title of $$('.movement-name b')){
   const subtitle=title.nextElementSibling;
   subtitle.replaceChildren(node('span',subtitle.textContent));
 }
+for(const subtitle of $$('.mark+span small'))subtitle.replaceChildren(node('span',subtitle.textContent));

@@ -58,7 +58,8 @@ async function journeys(){
     await run("q("+JSON.stringify(target)+").scrollIntoView({block:'center',behavior:'instant'})");
     await t.settle();
     if(path.includes('discovery-bible-study')){
-      await expect('passage',"q('#b1-picker span').textContent",'Life Principles · John 3:16–21');
+      await expect('passage title and reference',"[q('#b1-picker .primary').textContent,q('#b1-picker .reference').textContent]",['Eternal Life','John 3:16–21']);
+      await expect('Share retains parent set',"new URL(q('#language').href).searchParams.get('set')",'life-principles');
       await expect('response stays private',`![location.href,q('#language').href,JSON.stringify(history.state),
         JSON.stringify(localStorage)].some(value=>value.includes('DisposableDraft'))`);
     }
