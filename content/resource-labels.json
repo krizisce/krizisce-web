@@ -375,6 +375,10 @@
   "en": "Read less",
   "sl": "Prikaži manj"
  },
+ "ui/collapse-section": {
+  "en": "Collapse section",
+  "sl": "Strni razdelek"
+ },
  "ui/collapse": {
   "en": "Collapse",
   "sl": "Strni"
@@ -452,8 +456,8 @@
   "sl": "{n} sklopov"
  },
  "dbs/recap/help": {
-  "en": "Ask first. Notes last until you close this tab.",
-  "sl": "Prej vprašaj. Zapiski so tu do zaprtja zavihka."
+  "en": "Ask first. Notes stay in this tab only.",
+  "sl": "Prej vprašaj. Zapiski le v tem zavihku."
  },
  "dbs/notes/next-meeting": {
   "en": "Ask who else would like to lead the whole meeting next time. Offer to prepare together.",

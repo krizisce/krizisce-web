@@ -188,8 +188,9 @@ def shell(lang, slug, body, page, extras=''):
 <main>{body}</main>
 <footer><div class="wrap"><a class="footer-brand" href="/">{logo()}</a>
 <div class="footer-tools"><a id="language" hreflang="{other}" aria-label="{l('ui/switch-to-slovenian-sloven-ina')}" href="{alternate}">{control('language')}</a>
+<button id="theme-system" hidden>{control('system-theme')}</button>
 <button class="theme-choice" type="button" aria-label="{'Tema' if lang=='sl' else 'Theme'}"><span class="dark">{control('light-mode')}</span><span class="light">{control('dark-mode')}</span></button>
-<button id="theme-system" hidden></button></div>
+</div>
 {credit}<a class="privacy" href="/zasebnost">{esc(u['priv'])}</a></div></footer>
 {share}{extras}</body></html>
 '''
@@ -277,7 +278,7 @@ def title_row(lang,slug,end=''):
 def passages(section,lang,picker=False):
     key=section['id']
     data=base.library_set(section,lang)
-    html=''
+    html='<div class="passage-card">'
     labeled = False
     for g in data['groups']:
         if g.get('h'):
@@ -309,7 +310,34 @@ def passages(section,lang,picker=False):
                     action+='<span>'+links+'</span>'
             html+=f'''<div class="reading {"paired" if paired else ""}" data-ref="{esc(ref)}">{action}</div>'''
         html+='</div>'
-    return html
+    return html+'</div>'
+
+
+def collapse(lang,title,category=False):
+    text=label('ui/collapse-section' if category else 'ui/collapse',lang)
+    return f'<button data-collapse aria-label="{text} · {esc(title)}">{text}<i class="arrow"></i></button>'
+
+
+def passage_set(s,lang,picker=False,embedded=False):
+    key=s['id']
+    data=base.library_set(s,lang)
+    intro=[i for i in s.get('content',[]) if isinstance(i,str)]
+    lead=data.get('lead') or []
+    intro.extend([lead] if isinstance(lead,str) else lead)
+    description=esc(s.get('description',''))
+    body=''.join('<p>'+base.rich(p)+'</p>' for p in intro) or (f'<p>{description}</p>' if description else '')
+    attrs='class="passage-set"' if embedded else f'class="set {"long" if intro else ""}" id="{key}"'
+    heading=f'<b>{esc(s["title"])}</b>'
+    if not embedded:
+        heading=f'<span>{heading}<small>{description}</small></span>'
+    share=hint=''
+    if not picker and not embedded:
+        share=f'''<button data-share="{key}" aria-haspopup="dialog" aria-label="{label('ui/share-section',lang)} · {esc(s['title'])}">{control('share')}</button>'''
+        hint=f'''<small>{label('sets/passage-hint',lang)}</small>'''
+    return f'''<details {attrs}>
+        <summary>{heading}</summary>
+        {share}<div class="set-body">{body}{hint}{passages(s,lang,picker)}</div>
+        {collapse(lang,s['title'])}</details>'''
 
 
 def category_dialog(lang):
@@ -340,19 +368,10 @@ def sets(lang,picker=False,before_sets=''):
         for s in d['sections']:
             if s['category']!=cid:
                 continue
-            key=s['id']
-            data=base.library_set(s,lang)
-            intro=[i for i in s.get('content',[]) if isinstance(i,str)]+([data['lead']] if isinstance(data.get('lead'),str) else data.get('lead',[]))
-            long=''.join('<p>'+base.rich(p)+'</p>' for p in intro)
-            share='' if picker else f'''<button data-share="{key}" aria-haspopup="dialog" aria-label="{l('ui/share-section')} · {esc(s['title'])}">{control('share')}</button>'''
-            hint='' if picker else f'''<small>{l('sets/passage-hint')}</small>'''
-            entries+=f'''<details class="set {"long" if long else ""}" id="{key}">
-            <summary><span><b>{esc(s['title'])}</b><small>{esc(s.get('description',''))}</small></span></summary>
-            {share}<div class="set-body">{long}{hint}{passages(s,lang,picker)}
-            <button data-collapse>{l('ui/collapse')}<i class="arrow"></i></button></div></details>'''
+            entries+=passage_set(s,lang,picker)
         cats+=f'''<details class="category" id="{cid}"><summary><b>{esc(cat['title'])}</b>
         <small>{l(SETS+'/guide/'+cid)}</small><span class="active-title"></span></summary>
-        <div class="entries">{entries}</div></details>'''
+        <div class="entries">{entries}</div>{collapse(lang,cat['title'],True)}</details>'''
     toolbar='' if picker else library_toolbar(lang,False)
     return f'''{toolbar}{before_sets}<div class="wrap" id="sets">
     <button id="empty" hidden>{l('sets/empty')} {l('sets/reset')}</button>{cats}</div>'''
@@ -393,8 +412,8 @@ def questions(stage,number,lang):
         if (number,i)==(2,1):
             html+=f'''<div id="passage"><button id="b1-picker" data-open="picker" aria-haspopup="dialog">{control('choose-a-passage')}<span>{label('meeting/choose',lang)}</span><i class="arrow"></i></button>
             <div class="choice-actions" hidden><button id="save-choice">{control('save-for-later')}</button>
-            <button id="clear-choice">{label('meeting/clear',lang)}</button>
-            <button data-open="picker">{label('ui/change',lang)}<i class="arrow"></i></button></div><output id="save-status"></output></div>'''
+            <button id="clear-choice" aria-label="{label('meeting/clear',lang)}">×</button>
+            <button data-open="picker">{label('ui/change',lang)}<i class="arrow"></i></button></div><output id="save-status"></output></div><p class="guide" id="guide-selection" hidden></p>'''
     return html
 
 
@@ -410,8 +429,8 @@ def meeting(lang):
         short,mark=[('back','ui/recent-items'),('up','tool/'+DBS),('forward','extra/disciple-making-lifestyle')][i-1]
         heading=f'''<span class="tile">{icon(mark)}</span><span>{esc(s['title'])}</span>'''
         nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
-        record=f'''<div class="record-actions"><button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>
-        <button data-open="privacy-info" aria-haspopup="dialog" aria-label="{recap('info')}">{control('information')}</button></div>''' if i==3 else ''
+        record=f'''<div class="response-boundary"><div class="record-actions"><button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>
+        <button data-open="privacy-info" aria-haspopup="dialog" aria-label="{recap('info')}">{control('information')}</button></div></div>''' if i==3 else ''
         stages+=f'''<section class="stage" id="b1-stage-{i}"><div class="wrap columns">
         <h2 class="stage-title">{heading}</h2><div class="questions">{questions(s,i,lang)}{record}</div></div></section>'''
     tips=''.join('<li>'+base.rich(t)+'</li>' for t in d['tips'])
@@ -422,12 +441,11 @@ def meeting(lang):
         words = title.split()
         split = 2 if title.startswith('Tips for ') else 1
         return f'<h2 class="ruled">{esc(" ".join(words[:split]))} <span>{esc(" ".join(words[split:]))}</span></h2>'
-    recommended=''.join(f'''<details class="passage-set"><summary><b>{esc(s['title'])}</b></summary>
-        {passages(s,lang)}<button data-collapse>{l('ui/collapse')}<i class="arrow"></i></button></details>''' for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
+    recommended=''.join(passage_set(s,lang,embedded=True) for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
     editor=f'''<aside id="editor" hidden><div class="dialog-head"><h2>{recap('action')}</h2>
-    <button id="expand" aria-label="{rec('expand-recorder')}">{control('full-screen')}{control('collapse-all')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
+    <button id="expand" aria-expanded="false" aria-label="{rec('expand-recorder')}">{control('expand-all')}{control('collapse-all')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
     <details><summary>{recap('help')}</summary><p>{recap('explanation')}</p></details>
-    <div id="people"></div><button id="undo" hidden>{rec('entry-removed')} · {rec('undo')}</button>
+    <template id="remove-icon">{control('remove-a-person')}</template><div id="people"></div><button id="undo" hidden>{rec('entry-removed')} · {rec('undo')}</button>
     <button id="add">{control('add-a-person')}{recap('add')}</button>
     <label>{recap('meeting')}<textarea id="next" autocomplete="off"></textarea></label>
     <div class="actions"><button id="copy-recap">{control('copy-link')}{recap('copy')}</button><button id="send-recap" hidden>{control('share')}{recap('share')}</button>

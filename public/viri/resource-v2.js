@@ -40,14 +40,33 @@ for(const type of ['touchstart','wheel','pointerdown','keydown']){
 // Read expanded geometry before the first painted frame. The fold owns the clock.
 // A fresh gesture releases just the scroll axis, even while the body keeps growing.
 function reveal(trigger,body){
-  const host=trigger.closest('.dialog-body')||(wide.matches&&trigger.closest('#library'))||window;
+  const host=trigger.closest('.dialog-body')||(matchMedia('(max-width:767px)').matches&&trigger.closest('#editor'))||
+    (wide.matches&&trigger.closest('#library'))||window;
   const start=host===window?scrollY:host.scrollTop;
+  const viewport=window.visualViewport;
+  const offset=viewport?.offsetTop||0;
+  let top=offset,bottom=offset+(viewport?.height||innerHeight);
+  if(host===window){
+    top+=sticky();
+    const sheet=matchMedia('(max-width:767px)').matches&&$('.editing>#editor:not([hidden])');
+    const bar=!wide.matches&&$('.pages nav');
+    const obstruction=sheet||bar;
+    if(obstruction?.offsetHeight)bottom=Math.min(bottom,obstruction.getBoundingClientRect().top);
+    else bottom-=parseFloat(getComputedStyle(root).getPropertyValue('--safe-bottom'))||0;
+  }else{
+    const box=host.getBoundingClientRect();
+    top=Math.max(top,box.top);
+    bottom=Math.min(bottom,box.bottom);
+    if(host.id==='library')bottom-=$('#collection>.actions').offsetHeight;
+    if(host.id==='editor')top+=$('.dialog-head',host).offsetHeight;
+  }
   const rect=trigger.getBoundingClientRect();
-  const box=host===window?{top:sticky(),bottom:visualViewport?.height||innerHeight}:host.getBoundingClientRect();
-  const bar=host.id==='library'?$('#collection>.actions'):host===window&&!wide.matches?$('.pages nav'):null;
-  const bottom=box.bottom-(bar?.offsetHeight||0);
-  if(rect.top>=bottom||rect.bottom<=box.top||rect.top>=box.top-1&&body.getBoundingClientRect().bottom<=bottom+1)return;
-  const token=pending={},delta=rect.top-box.top-6;
+  if(rect.top>=bottom||rect.bottom<=top)return;
+  // Only nested help owns a question. Never promote a child to an entire stage or category.
+  const owner=body.parentElement.closest('.question')?.getBoundingClientRect();
+  const unit=owner&&owner.height+6<=bottom-top?owner:{top:rect.top,bottom:body.getBoundingClientRect().bottom};
+  if(unit.top>=top-1&&unit.bottom<=bottom+1)return;
+  const token=pending={},delta=unit.top-top-6;
   return progress=>{
     if(pending!==token)return;
     // The browser clamps the instant offset to the currently available range.
@@ -75,6 +94,23 @@ function disclose(el,opening,display,trigger){
     if(opening&&trigger)reveal(trigger,el)?.(1);
     return Promise.resolve();
   }
+  // A closed intro restores its short copy. Measure the final layout without
+  // closing the live disclosure (which can clamp scrolling or move focus).
+  let closedHeight;
+  if(!opening&&el.matches('.intro,.set,.category,.passage-set')){
+    const probe=el.cloneNode(false);
+    probe.open=false;
+    probe.inert=true;
+    probe.removeAttribute('id');
+    const parent=el.parentElement;
+    const style=getComputedStyle(parent);
+    const width=parent.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    probe.style.cssText='position:absolute;visibility:hidden;width:'+width+'px';
+    probe.append($('summary',el).cloneNode(true));
+    el.before(probe);
+    closedHeight=probe.getBoundingClientRect().height;
+    probe.remove();
+  }
   setOpen(true);
   el.style.height='auto';
   const align=opening&&trigger?reveal(trigger,el):null;
@@ -100,7 +136,7 @@ function disclose(el,opening,display,trigger){
       const progress=easing.effect.getComputedTiming().progress;
       if(progress===null||progress===1||!el.isConnected||reduce.matches){fold.finish();return}
       el.style.height='auto';
-      const target=opening?el.getBoundingClientRect().height:details?$('summary',el).getBoundingClientRect().height+el.clientTop:0;
+      const target=opening?el.getBoundingClientRect().height:details?closedHeight??($('summary',el).getBoundingClientRect().height+el.clientTop):0;
       el.style.height=from+(target-from)*progress+'px';
       align?.(progress);
       requestAnimationFrame(frame);
@@ -190,7 +226,7 @@ document.addEventListener('click',e=>{
     const details=e.target.closest('details');
     toggleSection(details,false);
     $('summary',details).focus({preventScroll:true});
-    details.scrollIntoView({block:'start'});
+    details.scrollIntoView({block:'start',behavior:'instant'});
   }
   const button=e.target.closest('[data-open]');
   if(button)showDialog(document.getElementById(button.dataset.open),button);
@@ -435,7 +471,7 @@ if($('#sets')){
   });
   filter();
   if($('.sets')){
-    getView=()=>({category:select.value,anchor:anchorRow()});
+    getView=()=>({category:select.value,anchor:anchorRow(),latest});
     document.addEventListener('restore-view',filter);
     function follow(){
       for(const cat of categories){
@@ -448,9 +484,29 @@ if($('#sets')){
     addEventListener('resize',follow);
     addEventListener('scroll',follow,{passive:true});
     document.addEventListener('toggle',follow,true);
+    const transfer=store('sessionStorage','sets-language');
+    store('sessionStorage','sets-language',null);
+    if(!visit&&transfer?.url===location.href){
+      for(const id of transfer.open){
+        const el=document.getElementById(id);
+        if(el?.matches('.set,.category'))el.open=true;
+      }
+    }
+    let latest=visit?.latest||location.hash.slice(1);
+    document.addEventListener('click',e=>{
+      const set=e.target.closest('.set');
+      if(set)latest=set.id;
+    },true);
     $('#language').onclick=e=>{
-      const open=$$('.set[open]').find(s=>s.getBoundingClientRect().bottom>sticky())||$('.set[open]')||$('.category[open]');
-      if(open)e.currentTarget.hash=open.id;
+      const open=$$('#sets details[open][id]').map(d=>d.id);
+      const visible=sets.filter(s=>s.open&&s.getClientRects().length);
+      const current=visible.find(s=>{
+        const r=s.getBoundingClientRect();
+        return r.bottom>sticky()&&r.top<innerHeight;
+      });
+      const target=current||visible.find(s=>s.id===latest)||visible.at(-1)||$('.category[open]');
+      e.currentTarget.hash=target?.id||'';
+      if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey)store('sessionStorage','sets-language',{url:e.currentTarget.href,open});
     };
   }
 }

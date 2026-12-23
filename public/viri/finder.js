@@ -8,6 +8,14 @@ if(selectedGroup?.matches('.group'))selectedGroup.open=true;
 let browsing=visit?.browsing||!!selectedGroup?.closest('#collection'), tiles=visit?.tiles||false, all=visit?.all||false, more=visit?.more||false;
 let category=visit?.category||'', searching=false, prior=visit?.prior||[0,0];
 getView=()=>({browsing,tiles,all,more,category,prior,library:library.scrollTop});
+const transfer=store('sessionStorage','finder-language');
+store('sessionStorage','finder-language',null);
+if(!visit&&transfer?.url===location.href){
+  browsing=transfer.browsing;
+  tiles=transfer.tiles;
+  for(const group of groupList)group.open=transfer.open.includes(group.id);
+  if(tiles)document.fonts.ready.then(()=>requestAnimationFrame(()=>library.scrollTop=transfer.library));
+}
 function fitCards(){
   for(const card of $$('.lead[data-tool],.lead[data-key]')){
     const copy=$('small',card);
@@ -20,10 +28,13 @@ function fitCards(){
 function fit(){
   fitCards();
   if(!grid.offsetWidth)return;
-  grid.classList.remove('two');
-  const wrap=$$('span',grid).some(el=>el.scrollWidth>el.clientWidth+1||
+  grid.classList.remove('two','tight');
+  const wraps=()=>$$('span',grid).some(el=>el.scrollWidth>el.clientWidth+1||
     el.offsetHeight>parseFloat(getComputedStyle(el).lineHeight)*2+1);
-  grid.classList.toggle('two',wrap);
+  if(wraps()){
+    grid.classList.add('tight');
+    if(wraps())grid.classList.replace('tight','two');
+  }
 }
 document.fonts.ready.then(fit);
 document.fonts.addEventListener('loadingdone',fit);
@@ -72,6 +83,7 @@ function row(x,featured,single=''){
   if(x.guide&&url.searchParams.has('mode'))url.searchParams.set('mode','guide');
   if(ref)url.searchParams.set('ref',ref);
   const el=node('a',null,'row result');
+  if(a.k==='set'&&!ref&&!single)el.classList.add('compact');
   el.dataset.key=a.key;el.href=url.pathname+url.search+url.hash;
   const original=$('[data-tool="'+a.p+'"]');
   if(a.k==='tool'||single){
@@ -199,7 +211,10 @@ setInterval(async()=>{
 
 $('#language').onclick=e=>{
   const group=groupList.find(d=>d.open&&d.getBoundingClientRect().bottom>sticky())||groupList.find(d=>d.open);
-  if(group)e.currentTarget.hash=group.id;
+  e.currentTarget.hash=!tiles&&group?group.id:'';
+  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey)store('sessionStorage','finder-language',{
+    url:e.currentTarget.href,browsing,tiles,library:library.scrollTop,open:groupList.filter(d=>d.open).map(d=>d.id)
+  });
 };
 
 // Both layers use the same title. Clip the contrasting ink to the moving arrow.

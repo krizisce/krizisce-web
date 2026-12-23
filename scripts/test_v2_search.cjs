@@ -84,13 +84,25 @@ for(const [i,lang] of ['en','sl'].entries()){
  assert.equal(god.list[0][0].a.id,'cas-z-bogom');
  assert.equal(engine.featuredTool(god),null);
  assert.deepEqual(god.list.slice(1).map(z=>z.length),[2,5,1,1]);
- for(const q of ['Acts 2','Apd 2','Acts 2:','Apostolska dela 2','Acts 2:42','Apd 2,42','Acts 2:42–47','John 3:16','Jn 3,16','Matt 6:25','John 3:']){
+ for(const q of ['Acts 2','Apd 2','Acts 2:','Apostolska dela 2','Acts 2:42','Apd 2,42','Acts 2:42–47','John 3:16','Janez 3,16','Jn 3,16','Matt 6:25','John 3:']){
    const sets=engine.find(q,'set');
    assert.ok(sets.length);
    assert.deepEqual(sets.map(x=>x.a.id),engine.find(q).filter(x=>x.a.k==='set').map(x=>x.a.id));
    if(['Acts 2','Apd 2','Acts 2:','Apostolska dela 2'].includes(q)){
      assert.equal(sets[0].a.id,'acts-2-scripture-set');assert.equal(sets.length,7);
    }else if(/^(Acts|Apd)/.test(q))assert.ok(!sets.some(x=>x.a.id==='acts-2-scripture-set'));
+ }
+ if(!i){
+   for(const query of ["I want to hear God's","I want to hear God’s","I want to hear God’s voice","hear god"]){
+     const rows=engine.find(query);
+     assert.equal(rows[0].a.id,'molitev-poslusanja');
+     assert.equal(rows.find(r=>r.a.k==='set').a.id,'hearing-god');
+     assert.deepEqual(engine.find(query,'set').map(r=>r.a.id),rows.filter(r=>r.a.k==='set').map(r=>r.a.id));
+   }
+   for(const query of ['I want to make a prayer calendar','I want to start using a prayer calendar']){
+     assert.equal(engine.find(query)[0].a.id,'molitveni-koledar');
+     assert.ok(engine.find(query,'set').every(r=>r.a.k==='set'));
+   }
  }
  if(!kit)continue;
  for(const request of fixture('reference/homepage-tool-requests').requests){

@@ -40,6 +40,27 @@ try{
    await t.visit(home,390);
    await t.run('sessionStorage.clear()');
    await evidence(language+'-finder');
+   await click('#browse');await click('#grow summary');await click('#view');
+   await type("I want to hear God's");
+   await check("!box('.invitations').height&&!q('.invitations').checkVisibility()");
+   if(!sl)await check("box('.result.compact').height===44&&q('.result.compact').href.includes('hearing-god')");
+   await t.resize(1280);await t.settle();await check("box('.invitations').height>0");
+   await type('zzzzzzzz');await t.resize(375);await t.settle();
+   await check("!box('.invitations').height&&q('body').classList.contains('searching')");
+   await click('#clear');
+   await check("box('.invitations').height&&!q('#grid').hidden&&q('#grow').open");
+   await navigation(()=>click('#language'));
+   await check("!q('#grid').hidden&&q('#grow').open");
+   await t.visit(library,390);
+   for(const id of ['seven-signs-of-john','acts-2-scripture-set','pressures-of-living-alone']){
+     await run(`q('#${id}').closest('.category').open=true;q('#${id} summary').click()`);
+   }
+   await run("scrollTo(0,document.documentElement.scrollHeight)");
+   await navigation(()=>click('#language'));
+   await check("location.hash==='#pressures-of-living-alone'&&q('#seven-signs-of-john').open&&q('#acts-2-scripture-set').open&&q('#pressures-of-living-alone').open");
+   await check("Math.abs(box('#pressures-of-living-alone').top-box('.searchbar').bottom-8)<2");
+   await t.visit(home,390);
+
    await type(sl?'Jn 3,16':'John 3:16');
    await check('q(".result").href.includes("ref=")');
    const backHome=await follow('.result');
@@ -119,6 +140,7 @@ try{
          assert.deepEqual(state[0],[]);assert.ok(state[1]<=width);
          if(route===home){
            console.log('grid',language,theme,width,...state[2]);
+           if([375,390].includes(width))assert.equal(state[2][0],3);
            assert.equal(state[2][1],width>=1000?14:13);assert.deepEqual(state[2][2],[]);
          }
          if(route===meeting){
