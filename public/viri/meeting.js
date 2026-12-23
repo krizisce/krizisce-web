@@ -293,19 +293,24 @@ function saved(){
     const button=node('button',describe(value));
     button.onclick=()=>choose(value);
     const remove=node('button','×');
-    remove.setAttribute('aria-label',bookmark('remove-bookmark'));remove.onclick=()=>save(p);
+    remove.setAttribute('aria-label',bookmark('remove-bookmark'));remove.onclick=()=>save(value);
     panel.append(button,remove);
   }
   for(const b of $$('.save',picker))markSaved(b,keyOf(b.parentNode));
   if(pick)markSaved($('#save-choice'),pick);
 }
+// Stored references may be in either language. Compare in the current locale
+// while keeping separate sets that happen to contain the same passage distinct.
+function savedMatch(stored,choice){
+  return stored.id===choice.id&&translate(stored,lang).ref===choice.ref;
+}
 function markSaved(b,p){
-  const on=bookmarks.some(v=>describe(translate(v,lang))===describe(p));
+  const on=bookmarks.some(v=>savedMatch(v,p));
   b.setAttribute('aria-pressed',on);
   b.setAttribute('aria-label',bookmark(on?'remove-bookmark':'save-passage-on-this-device'));
 }
 function save(p,b){
-  const rest=bookmarks.filter(v=>describe(translate(v,lang))!==describe(p));
+  const rest=bookmarks.filter(v=>!savedMatch(v,p));
   if(rest.length===bookmarks.length)rest.push(p);
   if(store('localStorage','dbs-passages',rest)){bookmarks=rest;saved()}
   else{

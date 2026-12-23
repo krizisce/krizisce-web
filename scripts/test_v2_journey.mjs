@@ -86,12 +86,19 @@ try{
    await navigation(()=>click('#life-principles .reading>a'));
    await check('document.body.dataset.stage==="2"&&box("#b1-stage-2 h2").height>0&&q("#b1-stage-2 h2 .tile svg")');
    const ref=await t.run('new URLSearchParams(location.search).get("ref")');
+   await click('#save-choice');
+   await check('q("#save-choice").getAttribute("aria-pressed")==="true"');
    await navigation(()=>click('#language'));
    await check('q("#b1-picker span").textContent.includes(new URLSearchParams(location.search).get("ref"))');
    assert.notEqual(await t.run('new URLSearchParams(location.search).get("ref")'),ref);
-   await click('#b1-picker');await click('#suggested summary');await click('#suggested .save');
+   await check('q("#save-choice").getAttribute("aria-pressed")==="true"');
+   await click('#clear-choice');
+   await check('!q("#b1-picker .primary")&&JSON.parse(localStorage.getItem("dbs-passages")).length===1');
+   await click('#b1-picker');await click('#saved button:last-child');
+   await check('!q("#saved button")&&JSON.parse(localStorage.getItem("dbs-passages")).length===0');
+   await click('#suggested summary');await click('#suggested .save');
    await check('JSON.parse(localStorage.getItem("dbs-passages")).length===1');
-   await click('#saved button:last-child');await click('#suggested .choose');
+   await click('#saved button:last-child');await check('JSON.parse(localStorage.getItem("dbs-passages")).length===0');await click('#suggested .choose');
    await check('!q("#picker").open');
    for(const theme of ['light','dark']){
      for(const route of [home,library,meeting]){
