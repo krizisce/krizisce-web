@@ -697,6 +697,7 @@ legend{font-weight:700}
 #picker .dialog-body{padding-top:0;scroll-padding-block:6px}
 #picker .set-body{padding:0 0 8px}
 #picker .set-body>p{margin:0 15px 15px}
+#picker .set-body>h4{margin-inline:15px}
 #picker .reading{gap:4px;margin-inline:6px}
 #picker .choose{padding-inline-start:15px}
 #picker .reading+.reading{border:0}
