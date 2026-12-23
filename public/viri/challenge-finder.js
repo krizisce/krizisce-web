@@ -29,7 +29,7 @@ function filterChallenges() {
   for (const { section, cards } of groups) {
     let matches = 0;
     for (const { details, text } of cards) {
-      const match = (!activeTopic || activeTopic === section.id) && words.every(word => text.includes(word));
+      const match = (!activeTopic || activeTopic === (section.dataset.parent || section.id)) && words.every(word => text.includes(word));
       details.hidden = !match;
       matches += Number(match);
     }
@@ -119,16 +119,19 @@ starter.addEventListener('click', event => {
   openChallenge(cards.find(({ details }) => details.id === starter.hash.slice(1)));
 });
 // Keep each visit on its own history entry. Shared links never inherit filters.
+const queries = new Map();
 function saveVisit() {
+  const entry = history.state?.visit?.entry ?? queries.size;
+  queries.set(entry, search.value);
   const visit = {
-    hash: location.hash, query: search.value, topic: activeTopic, y: window.scrollY,
+    hash: location.hash, entry, topic: activeTopic, y: window.scrollY,
     open: cards.filter(card => card.details.open).map(card => card.details.id),
   };
   history.replaceState({ ...history.state, visit }, '');
 }
 
 function restoreVisit(visit) {
-  search.value = visit.query;
+  search.value = queries.get(visit.entry) ?? search.value;
   activeTopic = visit.topic;
   for (const { details } of cards) details.open = visit.open.includes(details.id);
   filterChallenges();

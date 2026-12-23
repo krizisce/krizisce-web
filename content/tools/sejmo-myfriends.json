@@ -20,22 +20,30 @@
      {
       "id": "share",
       "h": "Delimo",
-      "t": "V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju."
+      "t": "V vsakdanjem jeziku pripovedujte kratke, sveže zgodbe o tem, kako Jezus deluje v vašem življenju.",
+      "grid": "1. Delimo",
+      "action": "Povejte, kako Jezus deluje v vas."
      },
      {
       "id": "experience",
       "h": "Doživimo",
-      "t": "S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel."
+      "t": "S prijatelji na kratko molite za njihove resnične potrebe in zaupajte Jezusu, da se jim bo razodel.",
+      "grid": "2. Doživimo",
+      "action": "Molite s prijateljem."
      },
      {
       "id": "connect",
       "h": "Povežimo",
-      "t": "Pomagajte prijateljem prepoznati Jezusovo delovanje in se mu odzvati s svojimi besedami."
+      "t": "Pomagajte prijateljem prepoznati, kako Jezus deluje, in se z njim pogovarjati neposredno, s svojimi besedami.",
+      "grid": "3. Povežimo",
+      "action": "Pomagajte prijatelju moliti."
      },
      {
       "id": "release",
       "h": "Pošljimo",
-      "t": "Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo."
+      "t": "Spodbujajte prijatelje, naj delijo, kako Jezus deluje, in molijo s svojim oikosom – ljudmi, ki jih že poznajo.",
+      "grid": "4. Pošljimo",
+      "action": "Spodbudite jih, naj povedo drugim."
      }
     ],
     "section_id": "sow",
@@ -231,22 +239,30 @@
      {
       "id": "share",
       "h": "Share",
-      "t": "Tell short, recent stories of how Jesus is at work in your life, using everyday language."
+      "t": "Tell short, recent stories of how Jesus is at work in your life, using everyday language.",
+      "grid": "1. Share",
+      "action": "Share how Jesus is at work in you."
      },
      {
       "id": "experience",
       "h": "Experience",
-      "t": "Pray briefly with friends about real needs, trusting Jesus to make Himself known."
+      "t": "Pray briefly with friends about real needs, trusting Jesus to make Himself known.",
+      "grid": "2. Experience",
+      "action": "Pray with a friend."
      },
      {
       "id": "connect",
       "h": "Connect",
-      "t": "Guide friends to recognize Jesus at work and respond to Him in their own words."
+      "t": "Help friends recognize Jesus at work and talk to Him directly, in their own words.",
+      "grid": "3. Connect",
+      "action": "Help a friend talk to Jesus."
      },
      {
       "id": "release",
       "h": "Release",
-      "t": "Encourage friends to share how Jesus is at work and pray with their own oikos, the people they already know."
+      "t": "Encourage friends to share how Jesus is at work and pray with their own oikos, the people they already know.",
+      "grid": "4. Release",
+      "action": "Help friends share with others."
      }
     ],
     "section_id": "sow",

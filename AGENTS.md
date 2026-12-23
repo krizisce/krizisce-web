@@ -1,5 +1,9 @@
 # AGENTS.md: krizisce.com website
 
+## V2 checkpoint 1
+
+Use the [V2 rulebook](content/Krizisce-Design-Rulebook-V2.md) and [ownership and release record](content/V2-CHECKPOINT.md) for Resources, Scripture Sets and Discovery Bible Study in both languages. These approved exceptions supersede older guidance for those pages. Keep the V1 guide for all other routes. Use informal Slovene inside meetings, formal Slovene for Resources and training, and retain Deli and Zapri. The public homepage's future V2 design uses informal Slovene, both themes and localized Resources links at launch. Leave the current homepage and legal pages alone. Keep the phone decision open, email fallback, noindex rules and review-only branch workflow. Do not merge or deploy without explicit approval.
+
 > **Every session, before anything else:** run `git status`, then `git checkout main && git pull --rebase origin main`. Choose a route (straight to `main` for small edits, branch and pull request for bigger ones; see "Working at the same time"). When you finish, say in plain words what changed, whether it is live or waiting on a PR, and what a human should check. The person does not have to remind you of this.
 
 Static website for Križišče (Krščansko društvo Novo življenje), live at https://krizisce.com.

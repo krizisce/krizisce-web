@@ -32,6 +32,7 @@ def practice_catalogue():
                     raise ValueError(f"Duplicate MyFriends practice: {slug}#{key} ({lang})")
                 record[f"title_{lang}"] = item["h"]
                 record[f"card_{lang}"] = item["t"]
+                record[f"action_{lang}"] = item.get("action", "")
                 record[f"url_{lang}"] = TOOLS_BY_SLUG[slug][f"url_{lang}"] + "#" + key
     return records
 

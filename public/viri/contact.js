@@ -77,7 +77,7 @@
       const opening = panel.hidden;
       panel.hidden = !opening;
       toggle.setAttribute('aria-expanded', String(opening));
-      if (opening) mountForm();
+      if (opening) mountForm(toggle.hasAttribute('data-inline-coach'));
     });
     toggle.hidden = false;
     return;

@@ -1,5 +1,9 @@
 # Creating a bilingual resource
 
+## V2 checkpoint 1
+
+Use the [V2 rulebook](Krizisce-Design-Rulebook-V2.md) and [ownership and release record](V2-CHECKPOINT.md) for Resources, Scripture Sets and Discovery Bible Study in both languages. These approved exceptions supersede older guidance for those pages. Keep the V1 guide for all other routes. Use informal Slovene inside meetings, formal Slovene for Resources and training, and retain Deli and Zapri. The public homepage's future V2 design uses informal Slovene, both themes and localized Resources links at launch. Leave the current homepage and legal pages alone. Keep the phone decision open, email fallback, noindex rules and review-only branch workflow. Do not merge or deploy without explicit approval.
+
 Read the [design rulebook](Krizisce-Design-Rulebook.md) and [editorial handoff](CODEX-HANDOFF-VIRI.md). Work on a preview branch. Keep the public homepage, Jordan’s proposal and service settings separate.
 
 ## Design at 390 px first
@@ -93,3 +97,19 @@ node scripts/compare_resource_layout.mjs public "$review/after" "$review/before"
 The mobile runner checks the four references in both themes and languages, the catalogue and training pages, 700 px landscape, breakpoint neighbors and representative expanded panels with doubled text. Use `--references` or `--sweep` to isolate failures. The journeys runner includes `scripts/test_resource_interactions.js`, history, safe-area simulation, focus, temporary feedback and replay. Use disposable responses only. Never submit live forms.
 
 Review phone PNGs and geometry side by side. The comparison fails on any changed desktop or print-media PNG or geometry record. Check real print preview too. Inspect differences before repeating a capture. Keep the starting commit fixed. Try the local interaction suite in Safari by running `python3 scripts/preview_resources.py`, opening a printed URL and running `scripts/test_resource_interactions.js` in the console of a disposable tab. Finish the [manual checklist](Krizisce-Design-Rulebook.md#review-before-extending-a-template), including actual phone keyboards, browser bars and orientation changes. Desktop browser frames and simulated insets cannot verify those behaviors.
+
+### Checkpoint 1 build additions
+
+Add the translated grid and action fields to tools.json and assign a licensed icon for each new visible tool. In V2, three columns are the default. Measure after fonts load and on resize at 13 px phone and 14 px desktop. Reflow to two columns when a title needs more than two lines. Keep enlarged text readable. Use stable IDs across languages. Never import handoff files into public/.
+
+Run all three generators in the order above. The index build also regenerates the local search data. In addition to the V1 suites, run the following from the root.
+
+```sh
+python3 scripts/kz_icons.py
+python3 scripts/preview_resources.py --check
+node scripts/test_v2_search.cjs
+node scripts/test_v2_journey.mjs
+node scripts/test_v2_meeting.mjs
+```
+
+With a private copy of the kit, pass the unpacked folder as the first argument of test_v2_search.cjs to include the 20 reviewed finder requests, paired intents and frozen comparisons. Keep the resulting report outside the repository. Use `python3 scripts/preview_resources.py --site 8765` for the actual site without temporary sample tools.

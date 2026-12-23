@@ -61,7 +61,7 @@ class Rollout(unittest.TestCase):
             paths = [TOOLS_BY_SLUG[k]["url_"+lang] for k in ("izzivi", "zemljevid-oikos")]
             for path in paths:
                 self.assertIn(canonical, local_file(path).read_text())
-            self.assertIn(canonical, local_file("/viri/en/" if lang == "en" else "/viri/").read_text())
+            self.assertIn(escape(TOOLS_BY_SLUG["molitveni-koledar"]["action_"+lang]), local_file("/viri/en/" if lang == "en" else "/viri/").read_text())
 
     def test_myfriends_practice_cards(self):
         groups = (("love", "pray", "care"), ("share", "experience", "connect", "release"),
@@ -93,22 +93,31 @@ class Rollout(unittest.TestCase):
                     prefix = f'<span class="n">{num}</span> ' if num else ""
                     self.assertIn(f'>{prefix}{escape(title)}</h2>', summary)
                     self.assertIn(f'<span class="practice-preview">{escape(desc)}</span>', summary)
-                    self.assertIn(f'href="{href}">MyFriends · {escape(title)}</a>', scripture)
+                    name = re.escape(f'MyFriends · {escape(title)}')
+                    self.assertRegex(scripture, rf'href="{re.escape(href)}" aria-label="[^"]+ · {name}"><span>{name}</span></a>')
 
             challenges = Page(local_file(TOOLS_BY_SLUG["izzivi"]["url_" + lang]))
             cards = [c for c in challenges.cards if c["href"] in expected]
             finder = next(b for b in challenge_source[lang]["blocks"] if b["type"] == "challenges")
             practice_links = [
                 practice_urls[ref]
-                for group in finder["groups"] for item in group["items"] for ref in item["resources"]
+                for item in sorted((i for g in finder["groups"] for i in g["items"]),
+                                   key=lambda i:i["id"]!="getting-started") for ref in item["resources"]
                 if isinstance(ref, str) and ref in practice_urls
             ]
             self.assertEqual([c["href"] for c in cards], practice_links)
             for card in cards:
                 self.assertEqual((card["title"], card["desc"]), expected[card["href"]])
             home = local_file("/viri/en/" if lang == "en" else "/viri/").read_text()
-            self.assertEqual(home.split('id="tool-library"')[1].count('class="tool-card"'), 36)
-            self.assertFalse(any(f'href="{href}"' in home for href in expected))
+            self.assertEqual(home.split('id="tool-library"')[1].count('data-tool='), 39)
+            # Practices remain searchable but Browse has one target per MyFriends parent.
+            browse = home.split('id="groups"')[1].split('id="grid"')[0]
+            self.assertFalse(any(f'href="{href}"' in browse for href in expected))
+            for parent in MYFRIENDS_PAGES:
+                self.assertEqual(browse.count(f'data-tool="{parent}"'), 1)
+            catalog = json.loads((ROOT/'public/viri/catalog.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+            practice_links = {r['href'][int(lang=='sl')] for r in catalog['records'] if r.get('practice')}
+            self.assertEqual(practice_links, set(expected))
 
     def test_section_share_destinations(self):
         counts = dict(zip(MYFRIENDS_PAGES, (3, 4, 4)))
@@ -169,7 +178,10 @@ class Rollout(unittest.TestCase):
                 path = local_file(guide["url_" + lang])
                 source = path.read_text()
                 if guide["slug_sl"] == "odkrivanje-svetega-pisma":
-                    self.assertIn('class="dbs-recap"', source)
+                    self.assertIn('id="editor" hidden',source)
+                    self.assertIn('id="record"',source)
+                    self.assertLess(source.index('id="editor"'),source.index('id="people"'))
+                    self.assertIn('<details><summary>',source.split('id="editor"')[1].split('id="people"')[0])
                 if 'class="dbs-recap"' not in source:
                     continue
                 controls = page(path).control_targets
@@ -183,6 +195,11 @@ class Rollout(unittest.TestCase):
                 if tool["family"] == "training":
                     continue
                 page = local_file(tool["url_" + lang]).read_text()
+                if tool['slug_sl'] in {'odkrivanje-svetega-pisma','svetopisemski-sklopi'}:
+                    self.assertIn('<button data-share ',page.split('</header>')[0])
+                    if tool['family']=='meeting':
+                        self.assertIn('dbs-bookmark.pdf' if lang=='en' else 'dbs-zaznamek.pdf',page.split('id="share"')[1])
+                    continue
                 actions = page.split('class="ctas">', 1)[1].split('</div>', 1)[0]
                 controls = re.findall(r'<(?:button|a) class="btn([^"]*)"', actions)
                 self.assertEqual(controls[-1].strip(), "tool-share-open", tool["slug_sl"])

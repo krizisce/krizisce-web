@@ -1,0 +1,2092 @@
+{
+  "version": 2,
+  "sources": {
+    "t": "Tabler Outline 3.59.0",
+    "l": "Lucide 1.94.0",
+    "p": "Phosphor Regular 2.1.1",
+    "k": "Križišče"
+  },
+  "assignments": {
+    "tool/izzivi": {
+      "name": "Take your next step",
+      "section": "home",
+      "group": "help",
+      "role": "neutral",
+      "icon": "t:directions",
+      "name_sl": "Naredimo naslednji korak"
+    },
+    "tool/kdo-smo": {
+      "name": "Who We Are",
+      "section": "home",
+      "group": "start",
+      "role": "neutral",
+      "icon": "t:circle-arrow-up-right",
+      "name_sl": "Kdo smo"
+    },
+    "tool/pot-delanja-ucencev": {
+      "name": "Explore the Pathway",
+      "section": "home",
+      "group": "start",
+      "role": "neutral",
+      "icon": "t:route",
+      "name_sl": "Raziščite pot"
+    },
+    "tool/pot-voditeljstva": {
+      "name": "Leadership Pathway",
+      "section": "home",
+      "group": "start",
+      "role": "neutral",
+      "icon": "t:map-2",
+      "name_sl": "Pot voditeljstva"
+    },
+    "movement/abide": {
+      "name": "Abide in the Father",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "l:hand-heart",
+      "name_sl": "Prebivajmo v Očetu"
+    },
+    "tool/cas-z-bogom": {
+      "name": "Time With God",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:sunset-2",
+      "name_sl": "Čas z Bogom"
+    },
+    "tool/prebivajmo-myfriends": {
+      "name": "Abide · MyFriends",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:users",
+      "name_sl": "Prebivajmo · MyFriends"
+    },
+    "practice/love": {
+      "name": "Love",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:heart",
+      "name_sl": "Ljubezen"
+    },
+    "practice/pray": {
+      "name": "Pray",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "l:hands-folded",
+      "name_sl": "Molitev"
+    },
+    "practice/care": {
+      "name": "Care",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:heart-handshake",
+      "name_sl": "Skrb"
+    },
+    "tool/zemljevid-oikos": {
+      "name": "Oikos Map",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "k:oikos-map",
+      "name_sl": "Zemljevid oikos"
+    },
+    "tool/biti-napolnjen-s-svetim-duhom": {
+      "name": "Being Filled with the Holy Spirit",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:flame",
+      "name_sl": "Biti napolnjen s Svetim Duhom"
+    },
+    "tool/molitev-poslusanja": {
+      "name": "Listening Prayer",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "t:ear",
+      "name_sl": "Molitev poslušanja"
+    },
+    "tool/molitveni-koledar": {
+      "name": "Prayer Calendar",
+      "section": "home",
+      "group": "abide",
+      "role": "abide",
+      "icon": "l:calendar-check",
+      "name_sl": "Molitveni koledar"
+    },
+    "movement/sow": {
+      "name": "Sow Seeds of the Kingdom",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:seeding",
+      "name_sl": "Sejmo semena Božjega kraljestva"
+    },
+    "tool/sejmo-myfriends": {
+      "name": "Sow · MyFriends",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:users",
+      "name_sl": "Sejmo · MyFriends"
+    },
+    "practice/share": {
+      "name": "1. Share",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:message-2",
+      "name_sl": "1. Delimo"
+    },
+    "practice/experience": {
+      "name": "2. Experience",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "l:users-collaboration",
+      "name_sl": "2. Doživimo"
+    },
+    "practice/connect": {
+      "name": "3. Connect",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:link",
+      "name_sl": "3. Povežimo"
+    },
+    "practice/release": {
+      "name": "4. Release",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:send",
+      "name_sl": "4. Pošljimo"
+    },
+    "tool/vizija": {
+      "name": "Vision",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "l:binoculars",
+      "name_sl": "Vizija"
+    },
+    "tool/molitev-za-svobodo": {
+      "name": "Freedom Prayer",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "k:bird-in-flight",
+      "name_sl": "Molitev za svobodo"
+    },
+    "tool/pouk": {
+      "name": "MAWL",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "l:stairs-arrow-up-right",
+      "name_sl": "POUK"
+    },
+    "tool/molitveni-sprehod": {
+      "name": "Prayer Walking",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:walk",
+      "name_sl": "Molitveni sprehod"
+    },
+    "tool/post": {
+      "name": "Fasting",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:hourglass",
+      "name_sl": "Post"
+    },
+    "tool/duhovniska-molitev": {
+      "name": "Priestly Prayer",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:shield-heart",
+      "name_sl": "Duhovniška molitev"
+    },
+    "tool/multiply-app": {
+      "name": "Multiply App",
+      "section": "home",
+      "group": "sow",
+      "role": "sow",
+      "icon": "t:device-mobile",
+      "name_sl": "Aplikacija Multiply"
+    },
+    "movement/root": {
+      "name": "Take Root in the Word",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "p:tree",
+      "name_sl": "Ukoreninimo se v Božji besedi"
+    },
+    "tool/odkrivanje-svetega-pisma": {
+      "name": "Discovery Bible Study",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:book",
+      "name_sl": "Odkrivanje Svetega pisma"
+    },
+    "tool/ukoreninimo-se-myfriends": {
+      "name": "Root · MyFriends",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:users",
+      "name_sl": "Ukoreninimo se · MyFriends"
+    },
+    "practice/gather": {
+      "name": "5. Gather",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:users-group",
+      "name_sl": "5. Zbirajmo se"
+    },
+    "practice/discover": {
+      "name": "6. Discover",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "l:book-search",
+      "name_sl": "6. Odkrivajmo"
+    },
+    "practice/celebrate": {
+      "name": "7. Celebrate",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:confetti",
+      "name_sl": "7. Praznujmo"
+    },
+    "practice/commit": {
+      "name": "8. Commit",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:link-heart",
+      "name_sl": "8. Posvetimo se"
+    },
+    "tool/diagram-treh-krogov": {
+      "name": "3 Circles Diagram",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:circles",
+      "name_sl": "Diagram treh krogov"
+    },
+    "tool/molitev-preobrazbe": {
+      "name": "Transformational Prayer",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "t:heartbeat",
+      "name_sl": "Molitev preobrazbe"
+    },
+    "tool/svetopisemski-sklopi": {
+      "name": "Scripture Sets",
+      "section": "home",
+      "group": "root",
+      "role": "root",
+      "icon": "l:book-marked",
+      "name_sl": "Svetopisemski sklopi"
+    },
+    "movement/grow": {
+      "name": "Grow into a Spiritual Family",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:trees",
+      "name_sl": "Rastimo v duhovno družino"
+    },
+    "tool/druzinska-miza": {
+      "name": "Family Table",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:home-heart",
+      "name_sl": "Družinska miza"
+    },
+    "tool/kaj-je-mikrocerkev": {
+      "name": "What is a Microchurch?",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:home",
+      "name_sl": "Kaj je mikrocerkev?"
+    },
+    "tool/ritem-222": {
+      "name": "2–2–2 Rhythm",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:activity-heartbeat",
+      "name_sl": "Ritem 2–2–2"
+    },
+    "tool/kako-postati-mikrocerkev": {
+      "name": "Becoming a Microchurch",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:home-plus",
+      "name_sl": "Kako postati mikrocerkev"
+    },
+    "tool/mnozenje-mikrocerkva": {
+      "name": "Multiplying Microchurches",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "t:git-fork",
+      "name_sl": "Množenje mikrocerkva"
+    },
+    "tool/prakse-mikrocerkve": {
+      "name": "Microchurch Practices",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "l:list-checks",
+      "name_sl": "Prakse mikrocerkve"
+    },
+    "tool/pesmarica": {
+      "name": "Hymnal",
+      "section": "home",
+      "group": "grow",
+      "role": "grow",
+      "icon": "l:music",
+      "name_sl": "Pesmarica"
+    },
+    "movement/harvest": {
+      "name": "Multiply the Harvest",
+      "section": "home",
+      "group": "harvest",
+      "role": "harvest",
+      "icon": "l:wheat",
+      "name_sl": "Pomnožimo žetev"
+    },
+    "tool/mentorski-coaching": {
+      "name": "Mentor Coaching",
+      "section": "home",
+      "group": "harvest",
+      "role": "harvest",
+      "icon": "t:sign-right",
+      "name_sl": "Mentorski coaching"
+    },
+    "tool/pet-sluzb": {
+      "name": "The Fivefold Ministry",
+      "section": "home",
+      "group": "harvest",
+      "role": "harvest",
+      "icon": "t:hand-stop",
+      "name_sl": "Pet služb"
+    },
+    "tool/pocitek-in-obnova": {
+      "name": "Rest and Renewal",
+      "section": "home",
+      "group": "harvest",
+      "role": "harvest",
+      "icon": "t:moon",
+      "name_sl": "Počitek in obnova"
+    },
+    "tool/mestna-cerkev": {
+      "name": "City Church",
+      "section": "home",
+      "group": "harvest",
+      "role": "harvest",
+      "icon": "k:city-church",
+      "name_sl": "Mestna cerkev"
+    },
+    "tool/zdrave-ekipe": {
+      "name": "Healthy Teams",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "t:users-check",
+      "name_sl": "Zdrave ekipe"
+    },
+    "tool/kolegialni-coaching": {
+      "name": "Peer Coaching",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "l:messages-square",
+      "name_sl": "Kolegialni coaching"
+    },
+    "tool/skupni-cas-molitve": {
+      "name": "Prayer Times",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "t:clock-heart",
+      "name_sl": "Skupni čas molitve"
+    },
+    "tool/srecanja": {
+      "name": "Gatherings",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "t:building-community",
+      "name_sl": "Srečanja"
+    },
+    "tool/spremljanje-gibanja": {
+      "name": "Movement Tracking",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "l:chart-line",
+      "name_sl": "Spremljanje gibanja"
+    },
+    "tool/zaveza-partnerstva": {
+      "name": "Covenant of Partnership",
+      "section": "home",
+      "group": "leaders",
+      "role": "neutral",
+      "icon": "l:handshake",
+      "name_sl": "Zaveza partnerstva"
+    },
+    "tool/myfriends": {
+      "name": "MyFriends Training",
+      "section": "home",
+      "group": "train",
+      "role": "neutral",
+      "icon": "t:chart-donut-3",
+      "name_sl": "Usposabljanje MyFriends"
+    },
+    "tool/itgm": {
+      "name": "Invitation to God’s Movement",
+      "section": "home",
+      "group": "train",
+      "role": "neutral",
+      "icon": "t:presentation",
+      "name_sl": "Povabilo v Božje gibanje"
+    },
+    "extra/spiritual-breathing": {
+      "name": "Spiritual Breathing",
+      "section": "more",
+      "group": "extra",
+      "role": "abide",
+      "icon": "t:wind",
+      "name_sl": "Duhovno dihanje"
+    },
+    "extra/dbs-everyone-shares": {
+      "name": "Facilitator's Notes",
+      "section": "more",
+      "group": "extra",
+      "role": "root",
+      "icon": "t:notes",
+      "name_sl": "Opombe za moderatorja"
+    },
+    "extra/baptism": {
+      "name": "Baptism",
+      "section": "more",
+      "group": "extra",
+      "role": "grow",
+      "icon": "t:droplet",
+      "name_sl": "Krst"
+    },
+    "extra/disciple-making-lifestyle": {
+      "name": "Disciple-Making Lifestyle",
+      "section": "more",
+      "group": "extra",
+      "role": "root",
+      "icon": "l:footprints",
+      "name_sl": "Lajfstajl delanja učencev"
+    },
+    "extra/genesis-to-jesus": {
+      "name": "Genesis to Jesus",
+      "section": "more",
+      "group": "extra",
+      "role": "root",
+      "icon": "t:bible",
+      "name_sl": "Od Geneze do Jezusa"
+    },
+    "extra/life-principles": {
+      "name": "Life Principles",
+      "section": "more",
+      "group": "extra",
+      "role": "root",
+      "icon": "t:compass",
+      "name_sl": "Življenjska načela"
+    },
+    "training/relational": {
+      "name": "Relational",
+      "section": "more",
+      "group": "values",
+      "role": "neutral",
+      "icon": "t:users",
+      "name_sl": "Odnosi"
+    },
+    "training/bible": {
+      "name": "Bible-Centered",
+      "section": "more",
+      "group": "values",
+      "role": "neutral",
+      "icon": "t:bible",
+      "name_sl": "Sveto pismo v središču"
+    },
+    "training/hands": {
+      "name": "Hands-on",
+      "section": "more",
+      "group": "values",
+      "role": "neutral",
+      "icon": "t:tools",
+      "name_sl": "Učenje v praksi"
+    },
+    "training/spirit": {
+      "name": "Spirit-Dependent",
+      "section": "more",
+      "group": "values",
+      "role": "neutral",
+      "icon": "t:wind",
+      "name_sl": "Zanašanje na Svetega Duha"
+    },
+    "training/reproduce": {
+      "name": "Reproducible",
+      "section": "more",
+      "group": "values",
+      "role": "neutral",
+      "icon": "t:arrows-split",
+      "name_sl": "Ponovljivost"
+    },
+    "training/carefriend": {
+      "name": "Pray for someone and show you care",
+      "section": "more",
+      "group": "practice",
+      "role": "neutral",
+      "icon": null,
+      "name_sl": "Molite za nekoga in mu izkažite skrb",
+      "related_practice": "practice/care"
+    },
+    "training/sharejesus": {
+      "name": "Share how Jesus has helped you",
+      "section": "more",
+      "group": "practice",
+      "role": "neutral",
+      "icon": null,
+      "name_sl": "Povejte, kako vam je Jezus pomagal",
+      "related_practice": "practice/share"
+    },
+    "training/prayfriend": {
+      "name": "Offer to pray with a friend",
+      "section": "more",
+      "group": "practice",
+      "role": "neutral",
+      "icon": null,
+      "name_sl": "Ponudite, da bi molili s prijateljem",
+      "related_practice": "practice/experience"
+    },
+    "ui/search": {
+      "name": "Search",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:search"
+    },
+    "ui/share": {
+      "name": "Share",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:share-2"
+    },
+    "ui/print": {
+      "name": "Print",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:printer"
+    },
+    "ui/download-pdf": {
+      "name": "Download PDF",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:download"
+    },
+    "ui/download-bookmark": {
+      "name": "Download bookmark",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:bookmarks"
+    },
+    "ui/copy-link": {
+      "name": "Copy link",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:copy"
+    },
+    "ui/link-copied": {
+      "name": "Link copied",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:check"
+    },
+    "ui/expand": {
+      "name": "Expand",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:plus"
+    },
+    "ui/collapse": {
+      "name": "Collapse",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:x"
+    },
+    "ui/expand-all": {
+      "name": "Expand all",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:arrows-maximize"
+    },
+    "ui/collapse-all": {
+      "name": "Collapse all",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:arrows-minimize"
+    },
+    "ui/close": {
+      "name": "Close",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:x"
+    },
+    "ui/clear-search": {
+      "name": "Clear search",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:x"
+    },
+    "ui/next": {
+      "name": "Next",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:chevron-right"
+    },
+    "ui/back": {
+      "name": "Back",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:chevron-left"
+    },
+    "ui/language": {
+      "name": "Language",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:language"
+    },
+    "ui/light-mode": {
+      "name": "Light mode",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:sun"
+    },
+    "ui/dark-mode": {
+      "name": "Dark mode",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:moon"
+    },
+    "ui/system-theme": {
+      "name": "System theme",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:devices"
+    },
+    "ui/replay": {
+      "name": "Replay",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:rotate"
+    },
+    "ui/information": {
+      "name": "Information",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:info-circle"
+    },
+    "ui/facilitate": {
+      "name": "Facilitate",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/full-guide": {
+      "name": "Full guide",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/record-responses": {
+      "name": "Record responses",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:pencil"
+    },
+    "ui/add-a-person": {
+      "name": "Add a person",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:user-plus"
+    },
+    "ui/remove-a-person": {
+      "name": "Remove a person",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:user-minus"
+    },
+    "ui/reset": {
+      "name": "Reset",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:rotate-2"
+    },
+    "ui/choose-a-passage": {
+      "name": "Choose a passage",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:list-search"
+    },
+    "ui/play-recording": {
+      "name": "Play recording",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:player-play"
+    },
+    "ui/email": {
+      "name": "Email",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:mail"
+    },
+    "ui/contact-us": {
+      "name": "Contact us",
+      "section": "controls",
+      "group": "controls",
+      "role": "ui",
+      "icon": "t:message"
+    },
+    "ui/grid-view": {
+      "name": "Grid view",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:layout-grid"
+    },
+    "ui/list-view": {
+      "name": "List view",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:list-details"
+    },
+    "ui/settings": {
+      "name": "Settings",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:settings"
+    },
+    "ui/home": {
+      "name": "Home",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:home"
+    },
+    "ui/menu": {
+      "name": "Menu",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:menu-2"
+    },
+    "ui/more-options": {
+      "name": "More options",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:dots"
+    },
+    "ui/filter": {
+      "name": "Filter",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:filter"
+    },
+    "ui/sort": {
+      "name": "Sort",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:arrows-sort"
+    },
+    "ui/external-link": {
+      "name": "External link",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:external-link"
+    },
+    "ui/open-in-app": {
+      "name": "Open in app",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:device-mobile-share"
+    },
+    "ui/jump-to-top": {
+      "name": "Jump to top",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:chevron-up"
+    },
+    "ui/map-view": {
+      "name": "Map view",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/location": {
+      "name": "Location",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/directions": {
+      "name": "Directions",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/library": {
+      "name": "Library",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/help": {
+      "name": "Help",
+      "section": "extras",
+      "group": "navigation",
+      "role": "ui",
+      "icon": "t:help-circle"
+    },
+    "ui/save-for-later": {
+      "name": "Save for later",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:bookmark"
+    },
+    "ui/saved": {
+      "name": "Saved",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:bookmark-check"
+    },
+    "ui/favorites": {
+      "name": "Favorites",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:star"
+    },
+    "ui/recent-items": {
+      "name": "Recent items",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:history"
+    },
+    "ui/profile": {
+      "name": "Profile",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:user-circle"
+    },
+    "ui/sign-in": {
+      "name": "Sign in",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:login-2"
+    },
+    "ui/sign-out": {
+      "name": "Sign out",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:logout-2"
+    },
+    "ui/notifications": {
+      "name": "Notifications",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:bell"
+    },
+    "ui/reminders": {
+      "name": "Reminders",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:alarm"
+    },
+    "ui/privacy": {
+      "name": "Privacy",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:shield-lock"
+    },
+    "ui/show": {
+      "name": "Show",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:eye"
+    },
+    "ui/hide": {
+      "name": "Hide",
+      "section": "extras",
+      "group": "personal",
+      "role": "ui",
+      "icon": "t:eye-off"
+    },
+    "ui/pray-for-me": {
+      "name": "Pray for me",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/pray-for-someone": {
+      "name": "Pray for someone",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/pray-with-a-friend": {
+      "name": "Pray with a friend",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/start-a-group": {
+      "name": "Start a group",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/i-prayed": {
+      "name": "I prayed",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": null
+    },
+    "ui/invite-a-friend": {
+      "name": "Invite a friend",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:user-plus"
+    },
+    "ui/events": {
+      "name": "Events",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:calendar"
+    },
+    "ui/add-to-calendar": {
+      "name": "Add to calendar",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:calendar-plus"
+    },
+    "ui/time": {
+      "name": "Time",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:clock"
+    },
+    "ui/online-gathering": {
+      "name": "Online gathering",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:device-desktop"
+    },
+    "ui/municipality": {
+      "name": "Municipality",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:map-pin"
+    },
+    "ui/coaching": {
+      "name": "Coaching",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:messages"
+    },
+    "ui/training": {
+      "name": "Training",
+      "section": "extras",
+      "group": "prayer",
+      "role": "ui",
+      "icon": "t:presentation"
+    },
+    "ui/edit": {
+      "name": "Edit",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:pencil"
+    },
+    "ui/save-changes": {
+      "name": "Save changes",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:device-floppy"
+    },
+    "ui/delete": {
+      "name": "Delete",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:trash"
+    },
+    "ui/confirm": {
+      "name": "Confirm",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:check"
+    },
+    "ui/cancel": {
+      "name": "Cancel",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:x"
+    },
+    "ui/undo": {
+      "name": "Undo",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:arrow-back-up"
+    },
+    "ui/upload": {
+      "name": "Upload",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:cloud-upload"
+    },
+    "ui/attachment": {
+      "name": "Attachment",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:paperclip"
+    },
+    "ui/send": {
+      "name": "Send",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:send"
+    },
+    "ui/qr-code": {
+      "name": "QR code",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:qrcode"
+    },
+    "ui/scan": {
+      "name": "Scan",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:scan"
+    },
+    "ui/text-size": {
+      "name": "Text size",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:text-size"
+    },
+    "ui/accessibility": {
+      "name": "Accessibility",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:accessible"
+    },
+    "ui/full-screen": {
+      "name": "Full screen",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:maximize"
+    },
+    "ui/pause": {
+      "name": "Pause",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:player-pause"
+    },
+    "ui/sound-on": {
+      "name": "Sound on",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:volume"
+    },
+    "ui/mute": {
+      "name": "Mute",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:volume-off"
+    },
+    "ui/warning": {
+      "name": "Warning",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:alert-circle"
+    },
+    "ui/error": {
+      "name": "Error",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:alert-triangle"
+    },
+    "ui/success": {
+      "name": "Success",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:circle-check"
+    },
+    "ui/offline": {
+      "name": "Offline",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:cloud-off"
+    },
+    "ui/refresh": {
+      "name": "Refresh",
+      "section": "extras",
+      "group": "actions",
+      "role": "ui",
+      "icon": "t:refresh"
+    }
+  },
+  "aliases": {
+    "extra/dbs-stay-in-the-passage": "extra/dbs-everyone-shares",
+    "extra/dbs-i-will-note": "extra/dbs-everyone-shares",
+    "browse/network": "practice/gather",
+    "search/tools": "training/hands"
+  },
+  "icons": {
+    "k:bird-in-flight": {
+      "file": "krizisce/bird-in-flight.svg",
+      "source": "Križišče · original",
+      "license": null,
+      "sha256": "5d3c3e7ca890bec41534aa7c821dcf202d82427bea50ade3ca1666a3775f07bc"
+    },
+    "k:city-church": {
+      "file": "krizisce/city-church.svg",
+      "source": "Križišče · adapted from Tabler users-group",
+      "license": "licenses/tabler.txt",
+      "sha256": "596793995fcd868f86c5c9406c224ed1df68289130b86ee89ece9a1683318aee"
+    },
+    "k:oikos-map": {
+      "file": "krizisce/oikos-map.svg",
+      "source": "Križišče · adapted from Phosphor Graph",
+      "license": "licenses/phosphor.txt",
+      "sha256": "a13b36fe39ecbb55ba1e36d172a5d77134a9cdcce1e2f757358d8422305661f1"
+    },
+    "l:binoculars": {
+      "file": "lucide/binoculars.svg",
+      "source": "Lucide 1.94.0 / binoculars",
+      "license": "licenses/lucide.txt",
+      "sha256": "57c8c062e2c996b976a9a03f8003d4588a20e1c110193fe070d3fa51910d9b41"
+    },
+    "l:book-marked": {
+      "file": "lucide/book-marked.svg",
+      "source": "Lucide 1.94.0 / book-marked",
+      "license": "licenses/lucide.txt",
+      "sha256": "c3a485a38cdfd079239844f4f7ca7cca187969ac816e3312c98aa2ec8afb8e57"
+    },
+    "l:book-search": {
+      "file": "lucide/book-search.svg",
+      "source": "Lucide 1.94.0 / book-search",
+      "license": "licenses/lucide.txt",
+      "sha256": "e0cc4d214c0310ebabf30eda32fbcd41baa898f4301788c2bfa21eb844a32c7a"
+    },
+    "l:calendar-check": {
+      "file": "lucide/calendar-check.svg",
+      "source": "Lucide 1.94.0 / calendar-check",
+      "license": "licenses/lucide.txt",
+      "sha256": "8a64cc19b5ef9c1b9c6bca6b957589eda659d002638b2e422ab5738d3422ded4"
+    },
+    "l:chart-line": {
+      "file": "lucide/chart-line.svg",
+      "source": "Lucide 1.94.0 / chart-line",
+      "license": "licenses/lucide.txt",
+      "sha256": "3466153bd9a2e7961c4dc11960228d26f43004508f10945866f9cf4d15a2418c"
+    },
+    "l:footprints": {
+      "file": "lucide/footprints.svg",
+      "source": "Lucide 1.94.0 / footprints",
+      "license": "licenses/lucide.txt",
+      "sha256": "5fb7d09cbcc80d4345d9392606b97a29f23ace96638e1942ad54b2ca07bfff1d"
+    },
+    "l:hand-heart": {
+      "file": "lucide/hand-heart.svg",
+      "source": "Lucide 1.94.0 / hand-heart",
+      "license": "licenses/lucide.txt",
+      "sha256": "be212cda87480c5cc6d32bb0e8dbbb33c7b63bec3776ff7f547f8d5d50ead999"
+    },
+    "l:hands-folded": {
+      "file": "lucide/hands-folded.svg",
+      "source": "Lucide 1.94.0 / hands-folded",
+      "license": "licenses/lucide.txt",
+      "sha256": "5c5c9d61d4057a30d0620b15c43a7c8a8ad840f49322683c04309503c68a1649"
+    },
+    "l:handshake": {
+      "file": "lucide/handshake.svg",
+      "source": "Lucide 1.94.0 / handshake",
+      "license": "licenses/lucide.txt",
+      "sha256": "81f385ea4bca34f707ba50f1e080d3d4d779eabda0cdfe621b4b3f78de87039c"
+    },
+    "l:list-checks": {
+      "file": "lucide/list-checks.svg",
+      "source": "Lucide 1.94.0 / list-checks",
+      "license": "licenses/lucide.txt",
+      "sha256": "f7845b6239320ec8e0d1e5b82cb03aed04b2ba9b7bf6d78063c4de047f9fbc34"
+    },
+    "l:messages-square": {
+      "file": "lucide/messages-square.svg",
+      "source": "Lucide 1.94.0 / messages-square",
+      "license": "licenses/lucide.txt",
+      "sha256": "600a3de95f934ef14310892ee335adbbc14f0ec68de799ca93978f86cfcba015"
+    },
+    "l:music": {
+      "file": "lucide/music.svg",
+      "source": "Lucide 1.94.0 / music",
+      "license": "licenses/lucide.txt",
+      "sha256": "8e4c9c968017adea1d172a09c1c35db98ec82b8f544eeae94f7a46e6f66c0b18"
+    },
+    "l:stairs-arrow-up-right": {
+      "file": "lucide/stairs-arrow-up-right.svg",
+      "source": "Lucide 1.94.0 / stairs-arrow-up-right",
+      "license": "licenses/lucide.txt",
+      "sha256": "fa23396dba91b496fb61d30b2e132afcf0c81b4b3b7e2189c8af633f3c1a1b5e"
+    },
+    "l:users-collaboration": {
+      "file": "lucide/users-collaboration.svg",
+      "source": "Lucide 1.94.0 / users-collaboration",
+      "license": "licenses/lucide.txt",
+      "sha256": "a37a349c6e359e9e2c89d749f5c965557fa794faf98cd78ba30728019220fc50"
+    },
+    "l:wheat": {
+      "file": "lucide/wheat.svg",
+      "source": "Lucide 1.94.0 / wheat",
+      "license": "licenses/lucide.txt",
+      "sha256": "936b1b40fd48299ba04c9b9cf14e2a00828f13d4febc6372446a7ef036d4cd7c"
+    },
+    "p:tree": {
+      "file": "phosphor/tree.svg",
+      "source": "Phosphor Regular 2.1.1 / tree",
+      "license": "licenses/phosphor.txt",
+      "sha256": "d5ab4b51f3d31c4f4c4f1e267000a1136db10232f2f70a92ba7244a19d84b043"
+    },
+    "t:accessible": {
+      "file": "tabler/accessible.svg",
+      "source": "Tabler Outline 3.59.0 / accessible",
+      "license": "licenses/tabler.txt",
+      "sha256": "c11c1e35fb1764bb6b3eb71478cb630ec8c81976014ec0b36ea42b6941715e3d"
+    },
+    "t:activity-heartbeat": {
+      "file": "tabler/activity-heartbeat.svg",
+      "source": "Tabler Outline 3.59.0 / activity-heartbeat",
+      "license": "licenses/tabler.txt",
+      "sha256": "172a2c8d662503f3df1af674d804768076dd3d9e723058036275a7c6eb7a673f"
+    },
+    "t:alarm": {
+      "file": "tabler/alarm.svg",
+      "source": "Tabler Outline 3.59.0 / alarm",
+      "license": "licenses/tabler.txt",
+      "sha256": "1faa48c8e385c64fdcfd8309f65efe8bc04ed34ed3f4ff0fae116b013adc5316"
+    },
+    "t:alert-circle": {
+      "file": "tabler/alert-circle.svg",
+      "source": "Tabler Outline 3.59.0 / alert-circle",
+      "license": "licenses/tabler.txt",
+      "sha256": "bfb1a832d5f27010fa7ff383ba0a69a5959f529538486b41b296c0c897ef38ec"
+    },
+    "t:alert-triangle": {
+      "file": "tabler/alert-triangle.svg",
+      "source": "Tabler Outline 3.59.0 / alert-triangle",
+      "license": "licenses/tabler.txt",
+      "sha256": "0a289640f30c0ea327a47b2d8c76b0eee8ce0d2e9257089a37451beee0f954af"
+    },
+    "t:arrow-back-up": {
+      "file": "tabler/arrow-back-up.svg",
+      "source": "Tabler Outline 3.59.0 / arrow-back-up",
+      "license": "licenses/tabler.txt",
+      "sha256": "93190866921f934e7ca4b9580091ac2e5edcd978ddb95c40674b0fd978862f65"
+    },
+    "t:arrows-maximize": {
+      "file": "tabler/arrows-maximize.svg",
+      "source": "Tabler Outline 3.59.0 / arrows-maximize",
+      "license": "licenses/tabler.txt",
+      "sha256": "acbb08c72bf4cbbd49945a07f2df58d44217a1cadc76861370447e03966406c9"
+    },
+    "t:arrows-minimize": {
+      "file": "tabler/arrows-minimize.svg",
+      "source": "Tabler Outline 3.59.0 / arrows-minimize",
+      "license": "licenses/tabler.txt",
+      "sha256": "84f188ba27f28c883e93b21d05bbc414bac45ceb8aecd809f0146dc46cfdf713"
+    },
+    "t:arrows-sort": {
+      "file": "tabler/arrows-sort.svg",
+      "source": "Tabler Outline 3.59.0 / arrows-sort",
+      "license": "licenses/tabler.txt",
+      "sha256": "3445901c478848c76960d9519796cb14c840a599c83660fcb3967cfd4e156446"
+    },
+    "t:arrows-split": {
+      "file": "tabler/arrows-split.svg",
+      "source": "Tabler Outline 3.59.0 / arrows-split",
+      "license": "licenses/tabler.txt",
+      "sha256": "ef17cc8faca888852934ba85b0f1ce29b1476c278f1bc1733464c85a8b87861a"
+    },
+    "t:bell": {
+      "file": "tabler/bell.svg",
+      "source": "Tabler Outline 3.59.0 / bell",
+      "license": "licenses/tabler.txt",
+      "sha256": "45e3124869be99c7d1983958b8624d8e0b6060ceb6d2c64aac7e9f82478aa271"
+    },
+    "t:bible": {
+      "file": "tabler/bible.svg",
+      "source": "Tabler Outline 3.59.0 / bible",
+      "license": "licenses/tabler.txt",
+      "sha256": "acf78dcad3f680c78447b529cf34d0c0a2d7f30d6ec878d9cb2536da98bf5583"
+    },
+    "t:book": {
+      "file": "tabler/book.svg",
+      "source": "Tabler Outline 3.59.0 / book",
+      "license": "licenses/tabler.txt",
+      "sha256": "e265554564f1cf3e91008c9fb3ad9840cc176d3654d853f3f79a35ddc1c2ff53"
+    },
+    "t:bookmark": {
+      "file": "tabler/bookmark.svg",
+      "source": "Tabler Outline 3.59.0 / bookmark",
+      "license": "licenses/tabler.txt",
+      "sha256": "deb37d27fac216acf0f374b2bc2d8f6c103b5d90aeb095e34a7e145c62f86ef4"
+    },
+    "t:bookmark-check": {
+      "file": "tabler/bookmark-check.svg",
+      "source": "Tabler Outline 3.59.0 / bookmark-check",
+      "license": "licenses/tabler.txt",
+      "sha256": "233009b14a1620d824bc964dcac0ba83381125fc77284fb918f4edfb9132c4c1"
+    },
+    "t:bookmarks": {
+      "file": "tabler/bookmarks.svg",
+      "source": "Tabler Outline 3.59.0 / bookmarks",
+      "license": "licenses/tabler.txt",
+      "sha256": "e13b31a280ca41e17e3c2cc043ace542e221fe92047ab2eff4f7035485cf4d31"
+    },
+    "t:building-community": {
+      "file": "tabler/building-community.svg",
+      "source": "Tabler Outline 3.59.0 / building-community",
+      "license": "licenses/tabler.txt",
+      "sha256": "af6976c18381abee46a13ad5fd2c26a5cfdd05c19d7a6b7cf035f5e64bb82548"
+    },
+    "t:calendar": {
+      "file": "tabler/calendar.svg",
+      "source": "Tabler Outline 3.59.0 / calendar",
+      "license": "licenses/tabler.txt",
+      "sha256": "894e06794bd5df70ace2953a1d41480a5096df10a842e843999f736a52bbf9e3"
+    },
+    "t:calendar-plus": {
+      "file": "tabler/calendar-plus.svg",
+      "source": "Tabler Outline 3.59.0 / calendar-plus",
+      "license": "licenses/tabler.txt",
+      "sha256": "d0b4204c0f2cfdd10c5a65620d390150c332fa05383f738186a44634faca4d78"
+    },
+    "t:chart-donut-3": {
+      "file": "tabler/chart-donut-3.svg",
+      "source": "Tabler Outline 3.59.0 / chart-donut-3",
+      "license": "licenses/tabler.txt",
+      "sha256": "369784fdfd6709814a96173009adcf37c5a326e867d2141b7e027641b290704f"
+    },
+    "t:check": {
+      "file": "tabler/check.svg",
+      "source": "Tabler Outline 3.59.0 / check",
+      "license": "licenses/tabler.txt",
+      "sha256": "27cc0a6897bdf037cab81454a1a8341e3100079f7dc12fd45b1854376f5d467c"
+    },
+    "t:chevron-left": {
+      "file": "tabler/chevron-left.svg",
+      "source": "Tabler Outline 3.59.0 / chevron-left",
+      "license": "licenses/tabler.txt",
+      "sha256": "a4a0c79f49913464f5f29213759a22f1d0dce8e52ed9a2f38d73ee441f575a30"
+    },
+    "t:chevron-right": {
+      "file": "tabler/chevron-right.svg",
+      "source": "Tabler Outline 3.59.0 / chevron-right",
+      "license": "licenses/tabler.txt",
+      "sha256": "1ca1493e26de51918ece37b633e7cbdd8b246e9c397fc2f57206efe7b04ff2be"
+    },
+    "t:chevron-up": {
+      "file": "tabler/chevron-up.svg",
+      "source": "Tabler Outline 3.59.0 / chevron-up",
+      "license": "licenses/tabler.txt",
+      "sha256": "b622c372636b9321c001fcb8f6390f07aab8392c06fbb669c6879b1a04fd82c7"
+    },
+    "t:circle-arrow-up-right": {
+      "file": "tabler/circle-arrow-up-right.svg",
+      "source": "Tabler Outline 3.59.0 / circle-arrow-up-right",
+      "license": "licenses/tabler.txt",
+      "sha256": "37c81476ed5890a3f24a5e70bb615b505792cae1d9608c2e3f31eeb1f85d1ee5"
+    },
+    "t:circle-check": {
+      "file": "tabler/circle-check.svg",
+      "source": "Tabler Outline 3.59.0 / circle-check",
+      "license": "licenses/tabler.txt",
+      "sha256": "b93f6c18dc4b67e2c799610ed20dfb79df889fed7ff875059a0319af109b3c54"
+    },
+    "t:circles": {
+      "file": "tabler/circles.svg",
+      "source": "Tabler Outline 3.59.0 / circles",
+      "license": "licenses/tabler.txt",
+      "sha256": "327409bf1f6179bc9cc050ab6965c490f3ee598c5c57c5b5ace4e520865a4439"
+    },
+    "t:clock": {
+      "file": "tabler/clock.svg",
+      "source": "Tabler Outline 3.59.0 / clock",
+      "license": "licenses/tabler.txt",
+      "sha256": "238ca0489498cbdc6ac8a1f6b6639422910d2e6f0dde737f76389ff78cb4b4e7"
+    },
+    "t:clock-heart": {
+      "file": "tabler/clock-heart.svg",
+      "source": "Tabler Outline 3.59.0 / clock-heart",
+      "license": "licenses/tabler.txt",
+      "sha256": "d3fe7d4b85f56a1e09f61b3bf9a1507123930b8d1ef950e12e242ada36205c50"
+    },
+    "t:cloud-off": {
+      "file": "tabler/cloud-off.svg",
+      "source": "Tabler Outline 3.59.0 / cloud-off",
+      "license": "licenses/tabler.txt",
+      "sha256": "72fd5d4d64fbcb5a962437cc01233b2d3b9b966f011371083e9b83c17c950c31"
+    },
+    "t:cloud-upload": {
+      "file": "tabler/cloud-upload.svg",
+      "source": "Tabler Outline 3.59.0 / cloud-upload",
+      "license": "licenses/tabler.txt",
+      "sha256": "72aff7e12821c6b7a90a1fc57d27798b912ad07ddc16a6f3ad48b3f89cc01dee"
+    },
+    "t:compass": {
+      "file": "tabler/compass.svg",
+      "source": "Tabler Outline 3.59.0 / compass",
+      "license": "licenses/tabler.txt",
+      "sha256": "e5209f357e41465a9df35b0559fc17ef0ed3a806c961ecbb7d7f26e4c6f8f2bc"
+    },
+    "t:confetti": {
+      "file": "tabler/confetti.svg",
+      "source": "Tabler Outline 3.59.0 / confetti",
+      "license": "licenses/tabler.txt",
+      "sha256": "888e9f80ce368e3be522166fe6228030f9930104962a2f5b6f154aff4567ed8c"
+    },
+    "t:copy": {
+      "file": "tabler/copy.svg",
+      "source": "Tabler Outline 3.59.0 / copy",
+      "license": "licenses/tabler.txt",
+      "sha256": "ec6c503b978befa76ed976175a1fd285f4e47863e30b11a7afc3bfcc9782dec8"
+    },
+    "t:device-desktop": {
+      "file": "tabler/device-desktop.svg",
+      "source": "Tabler Outline 3.59.0 / device-desktop",
+      "license": "licenses/tabler.txt",
+      "sha256": "c3d3b3e4d50c08ac73782d985d96a32e8b8646831b11ea60b33b43a393f6927b"
+    },
+    "t:device-floppy": {
+      "file": "tabler/device-floppy.svg",
+      "source": "Tabler Outline 3.59.0 / device-floppy",
+      "license": "licenses/tabler.txt",
+      "sha256": "fa8e8ac9aac6e5dd0c3ff39e58fde4e56970a883ec3b4485c5331196aa79738f"
+    },
+    "t:device-mobile": {
+      "file": "tabler/device-mobile.svg",
+      "source": "Tabler Outline 3.59.0 / device-mobile",
+      "license": "licenses/tabler.txt",
+      "sha256": "c2347117267e10c40a91fef2af1b10b1228d4f95db3c3d6c4f6431e17698c1ca"
+    },
+    "t:device-mobile-share": {
+      "file": "tabler/device-mobile-share.svg",
+      "source": "Tabler Outline 3.59.0 / device-mobile-share",
+      "license": "licenses/tabler.txt",
+      "sha256": "3f9eaf3e703fe8cd5b9fed476092688c63ed594cb67b722bbab603b4c94395a7"
+    },
+    "t:devices": {
+      "file": "tabler/devices.svg",
+      "source": "Tabler Outline 3.59.0 / devices",
+      "license": "licenses/tabler.txt",
+      "sha256": "e07cd3ac839607b84db25e9d6c345a94a024b857a058da42407e48cd4aa54219"
+    },
+    "t:directions": {
+      "file": "tabler/directions.svg",
+      "source": "Tabler Outline 3.59.0 / directions",
+      "license": "licenses/tabler.txt",
+      "sha256": "dd86d724eefbdd5e0cb6944b0c3020b42252abd70ef3df624e401e783876aa86"
+    },
+    "t:dots": {
+      "file": "tabler/dots.svg",
+      "source": "Tabler Outline 3.59.0 / dots",
+      "license": "licenses/tabler.txt",
+      "sha256": "ffc120e2fad1d7db5d9bb28413654fc305586d3f42893b8d23776cc7f82306f0"
+    },
+    "t:download": {
+      "file": "tabler/download.svg",
+      "source": "Tabler Outline 3.59.0 / download",
+      "license": "licenses/tabler.txt",
+      "sha256": "9cc590e14690371a6b4734bf71852f313d0594479b0bef37e9197999e1116a60"
+    },
+    "t:droplet": {
+      "file": "tabler/droplet.svg",
+      "source": "Tabler Outline 3.59.0 / droplet",
+      "license": "licenses/tabler.txt",
+      "sha256": "b99862d9698277a346877e625875ee5d85f21eddfe3415ef74bf30b59ed01b92"
+    },
+    "t:ear": {
+      "file": "tabler/ear.svg",
+      "source": "Tabler Outline 3.59.0 / ear",
+      "license": "licenses/tabler.txt",
+      "sha256": "05cb0a4d8c5cb8239e531fddfe523737dbb1a9c21227df477a48797d7cb18703"
+    },
+    "t:external-link": {
+      "file": "tabler/external-link.svg",
+      "source": "Tabler Outline 3.59.0 / external-link",
+      "license": "licenses/tabler.txt",
+      "sha256": "23db6c6c2b903db3edfbdf813f589fdaafe1ba64108f576326ce016e73e9360c"
+    },
+    "t:eye": {
+      "file": "tabler/eye.svg",
+      "source": "Tabler Outline 3.59.0 / eye",
+      "license": "licenses/tabler.txt",
+      "sha256": "72344b63beed827c4153261901dce1f080599bc20c09423edaff37b7ad6896ba"
+    },
+    "t:eye-off": {
+      "file": "tabler/eye-off.svg",
+      "source": "Tabler Outline 3.59.0 / eye-off",
+      "license": "licenses/tabler.txt",
+      "sha256": "6e971a9f012709a64528578b3a8e8d89be8264b9cd52e4b249f938993398d473"
+    },
+    "t:filter": {
+      "file": "tabler/filter.svg",
+      "source": "Tabler Outline 3.59.0 / filter",
+      "license": "licenses/tabler.txt",
+      "sha256": "f3b90ba746e910682c9f984ee5a0d7238e1c48226eb79518870954d12470d5f3"
+    },
+    "t:flame": {
+      "file": "tabler/flame.svg",
+      "source": "Tabler Outline 3.59.0 / flame",
+      "license": "licenses/tabler.txt",
+      "sha256": "26a19d3118890407c5ea314b155aaa34f85d9fea8ad0c7b7e6a3de664f5a41dc"
+    },
+    "t:git-fork": {
+      "file": "tabler/git-fork.svg",
+      "source": "Tabler Outline 3.59.0 / git-fork",
+      "license": "licenses/tabler.txt",
+      "sha256": "624163ae5b87d8a17e5d8a0c6d25d2fcc593bda2bc109c189ac009639c655829"
+    },
+    "t:hand-stop": {
+      "file": "tabler/hand-stop.svg",
+      "source": "Tabler Outline 3.59.0 / hand-stop",
+      "license": "licenses/tabler.txt",
+      "sha256": "06d911e1f40be86c8d2a010d5cd98eb8ad8177edacfbea795fa19caf7be1df0b"
+    },
+    "t:heart": {
+      "file": "tabler/heart.svg",
+      "source": "Tabler Outline 3.59.0 / heart",
+      "license": "licenses/tabler.txt",
+      "sha256": "fcd4620110cd1162beaa06f5dda1eca4db10f8749cc1c22424245e89f2c7dbaf"
+    },
+    "t:heart-handshake": {
+      "file": "tabler/heart-handshake.svg",
+      "source": "Tabler Outline 3.59.0 / heart-handshake",
+      "license": "licenses/tabler.txt",
+      "sha256": "01e674e4ef0c644ec66ad28f71e44a083c43cf3f00e094e908efe6687489ce2a"
+    },
+    "t:heartbeat": {
+      "file": "tabler/heartbeat.svg",
+      "source": "Tabler Outline 3.59.0 / heartbeat",
+      "license": "licenses/tabler.txt",
+      "sha256": "9a26c4d58932fb2414903687b1771857db0d74fc7d8e6cb334c0553f64144857"
+    },
+    "t:help-circle": {
+      "file": "tabler/help-circle.svg",
+      "source": "Tabler Outline 3.59.0 / help-circle",
+      "license": "licenses/tabler.txt",
+      "sha256": "470d83ee0a14a8c048f169e741a41f3937eddfe9a21fe4ee90b5ec23346cd81b"
+    },
+    "t:history": {
+      "file": "tabler/history.svg",
+      "source": "Tabler Outline 3.59.0 / history",
+      "license": "licenses/tabler.txt",
+      "sha256": "b774db43a458d90a340770fd1286f9fe065f13c1753d622e6685ff6b320a24dc"
+    },
+    "t:home": {
+      "file": "tabler/home.svg",
+      "source": "Tabler Outline 3.59.0 / home",
+      "license": "licenses/tabler.txt",
+      "sha256": "7be423fed086598b74f6facb75f2e84db53be16d299fae94ca907292614520b5"
+    },
+    "t:home-heart": {
+      "file": "tabler/home-heart.svg",
+      "source": "Tabler Outline 3.59.0 / home-heart",
+      "license": "licenses/tabler.txt",
+      "sha256": "dd8186777380d62bbc591f5afe10e599dd8d2d15e53069647973489ae773cce0"
+    },
+    "t:home-plus": {
+      "file": "tabler/home-plus.svg",
+      "source": "Tabler Outline 3.59.0 / home-plus",
+      "license": "licenses/tabler.txt",
+      "sha256": "723bd701c58251c29ca40c8c11ce0238b1578e33ccfe592a0ee6b4b5210c70d4"
+    },
+    "t:hourglass": {
+      "file": "tabler/hourglass.svg",
+      "source": "Tabler Outline 3.59.0 / hourglass",
+      "license": "licenses/tabler.txt",
+      "sha256": "f955d99e929c3ba693fd1dfccc438fee02f4e0925d91a96f97c0649194a9772e"
+    },
+    "t:info-circle": {
+      "file": "tabler/info-circle.svg",
+      "source": "Tabler Outline 3.59.0 / info-circle",
+      "license": "licenses/tabler.txt",
+      "sha256": "8c13c6d7544c58cb71998b41e6b21ad184cd08f7f678e18cfd5956fbf7f67fa4"
+    },
+    "t:language": {
+      "file": "tabler/language.svg",
+      "source": "Tabler Outline 3.59.0 / language",
+      "license": "licenses/tabler.txt",
+      "sha256": "8073216e136b188935ccf96ea71c6bf3916347c610352c1e682f932f565f0dca"
+    },
+    "t:layout-grid": {
+      "file": "tabler/layout-grid.svg",
+      "source": "Tabler Outline 3.59.0 / layout-grid",
+      "license": "licenses/tabler.txt",
+      "sha256": "328c3ab5235c07e1edc2a72d4f26ad2c46a3883b3bdeaf0d52fbde0d3a2fcf59"
+    },
+    "t:link": {
+      "file": "tabler/link.svg",
+      "source": "Tabler Outline 3.59.0 / link",
+      "license": "licenses/tabler.txt",
+      "sha256": "71409c1bf373a0103631e0f20afad35777b6fe1afedb356033de63baa9d475d0"
+    },
+    "t:link-heart": {
+      "file": "tabler/link-heart.svg",
+      "source": "Tabler Outline 3.59.0 / link-heart",
+      "license": "licenses/tabler.txt",
+      "sha256": "5cc449f9d481aa22da6f8e0b9e01bc1eb42c680fd9c5408871941b276a58ea1d"
+    },
+    "t:list-details": {
+      "file": "tabler/list-details.svg",
+      "source": "Tabler Outline 3.59.0 / list-details",
+      "license": "licenses/tabler.txt",
+      "sha256": "e6ef20ecf648baffb777e8a05a657aa2c403c839a5cfce29a3f2068c7fc7b2d2"
+    },
+    "t:list-search": {
+      "file": "tabler/list-search.svg",
+      "source": "Tabler Outline 3.59.0 / list-search",
+      "license": "licenses/tabler.txt",
+      "sha256": "f20b7904361b3916d92eecf6726d3494e4f9624a8f8eba1fed5842ecc61365b1"
+    },
+    "t:login-2": {
+      "file": "tabler/login-2.svg",
+      "source": "Tabler Outline 3.59.0 / login-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "7cb065b99ffe5ee0926adef1acf31b3ddb4cbdcb883637d4edf6640a4f93f6e7"
+    },
+    "t:logout-2": {
+      "file": "tabler/logout-2.svg",
+      "source": "Tabler Outline 3.59.0 / logout-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "dbc8aa84d117cf96690e64bb6bf706034cd7c0529bdf5730450f6f025b05e2e7"
+    },
+    "t:mail": {
+      "file": "tabler/mail.svg",
+      "source": "Tabler Outline 3.59.0 / mail",
+      "license": "licenses/tabler.txt",
+      "sha256": "1e59c4f77312d456a967165bba021832f968b34b5a54cd97a0eab4ff04dc78fa"
+    },
+    "t:map-2": {
+      "file": "tabler/map-2.svg",
+      "source": "Tabler Outline 3.59.0 / map-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "56fc8b95f1fede4b7d57ff152cc4ee1788d0fc0d920293399ebd48ce0b31846f"
+    },
+    "t:map-pin": {
+      "file": "tabler/map-pin.svg",
+      "source": "Tabler Outline 3.59.0 / map-pin",
+      "license": "licenses/tabler.txt",
+      "sha256": "0489b74a68980b9314ead8d3ff6f9ed6743404bef818c6f60b36e7872920cf62"
+    },
+    "t:maximize": {
+      "file": "tabler/maximize.svg",
+      "source": "Tabler Outline 3.59.0 / maximize",
+      "license": "licenses/tabler.txt",
+      "sha256": "ad725f17c4ad0f5e4e95ef17ac41eaff883685f49905e5c4648fd7077428a7e1"
+    },
+    "t:menu-2": {
+      "file": "tabler/menu-2.svg",
+      "source": "Tabler Outline 3.59.0 / menu-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "f85b6fb7631b2b9bcdb9c63d6cc7fa6dc270039ba185b30c2bafe5baab0e0684"
+    },
+    "t:message": {
+      "file": "tabler/message.svg",
+      "source": "Tabler Outline 3.59.0 / message",
+      "license": "licenses/tabler.txt",
+      "sha256": "6712efbaa0c04ba1b324182ed472b8bdd0a3149cb840fa269074c355d6d069dd"
+    },
+    "t:message-2": {
+      "file": "tabler/message-2.svg",
+      "source": "Tabler Outline 3.59.0 / message-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "12b44d54929ba7d9af30d6ff13aae5e06b34f71be36f2620864356d5c65b4155"
+    },
+    "t:messages": {
+      "file": "tabler/messages.svg",
+      "source": "Tabler Outline 3.59.0 / messages",
+      "license": "licenses/tabler.txt",
+      "sha256": "d0f2fdc2d4b7c7e58c3e139296f182a18aad0c2e503b9459e04e043e13555aa9"
+    },
+    "t:moon": {
+      "file": "tabler/moon.svg",
+      "source": "Tabler Outline 3.59.0 / moon",
+      "license": "licenses/tabler.txt",
+      "sha256": "e56d0b6bc56e0a68a2e77dd3f00a5423798892afd33f7bea6760ebb8aad522de"
+    },
+    "t:notes": {
+      "file": "tabler/notes.svg",
+      "source": "Tabler Outline 3.59.0 / notes",
+      "license": "licenses/tabler.txt",
+      "sha256": "6defd29df1cf7f99817008f2df0ef9bc08a04c69480b779643a968a416bf38d2"
+    },
+    "t:paperclip": {
+      "file": "tabler/paperclip.svg",
+      "source": "Tabler Outline 3.59.0 / paperclip",
+      "license": "licenses/tabler.txt",
+      "sha256": "47ff7229306c151ab457a1c56d47ef4093a99b5205657442ec10f8a6abcbac0d"
+    },
+    "t:pencil": {
+      "file": "tabler/pencil.svg",
+      "source": "Tabler Outline 3.59.0 / pencil",
+      "license": "licenses/tabler.txt",
+      "sha256": "a0e4e14640f5dcee38eb278e494475fbffbd92bdc1bed4267597390b3f1bc23d"
+    },
+    "t:player-pause": {
+      "file": "tabler/player-pause.svg",
+      "source": "Tabler Outline 3.59.0 / player-pause",
+      "license": "licenses/tabler.txt",
+      "sha256": "405c9f007af10c25c1dfd602075b181eb80bf2c65a66df2db20b5a25b54bea8a"
+    },
+    "t:player-play": {
+      "file": "tabler/player-play.svg",
+      "source": "Tabler Outline 3.59.0 / player-play",
+      "license": "licenses/tabler.txt",
+      "sha256": "ffb2914d9f74197b124753e120cdc2d8e773becde21f416daac5143027ea6c76"
+    },
+    "t:plus": {
+      "file": "tabler/plus.svg",
+      "source": "Tabler Outline 3.59.0 / plus",
+      "license": "licenses/tabler.txt",
+      "sha256": "1dc8077d37a1fe82f7dc4174246e61d9ac1c6e245819272231315443897c4836"
+    },
+    "t:presentation": {
+      "file": "tabler/presentation.svg",
+      "source": "Tabler Outline 3.59.0 / presentation",
+      "license": "licenses/tabler.txt",
+      "sha256": "2c4956f065b9a349c1cd760df1500aabe9b4470d2189a1451d95888f0203df07"
+    },
+    "t:printer": {
+      "file": "tabler/printer.svg",
+      "source": "Tabler Outline 3.59.0 / printer",
+      "license": "licenses/tabler.txt",
+      "sha256": "3a35dc67d2f309a67e4b56d1e949f9cf3b17123897b1fdd15064d9e415d4a936"
+    },
+    "t:qrcode": {
+      "file": "tabler/qrcode.svg",
+      "source": "Tabler Outline 3.59.0 / qrcode",
+      "license": "licenses/tabler.txt",
+      "sha256": "5204043cf1fd7b07c78949f0c9d85d4a5dfc6269d451be438e3abbf69c1a3521"
+    },
+    "t:refresh": {
+      "file": "tabler/refresh.svg",
+      "source": "Tabler Outline 3.59.0 / refresh",
+      "license": "licenses/tabler.txt",
+      "sha256": "dd74621c9460b6e1fd2559c75fcba8727315d5dbe802bffba7f6cee05870bed2"
+    },
+    "t:rotate": {
+      "file": "tabler/rotate.svg",
+      "source": "Tabler Outline 3.59.0 / rotate",
+      "license": "licenses/tabler.txt",
+      "sha256": "ced177cf76e8a5a1451e8633fcd1d24fda017402736289c97b1040b1e1dd23c6"
+    },
+    "t:rotate-2": {
+      "file": "tabler/rotate-2.svg",
+      "source": "Tabler Outline 3.59.0 / rotate-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "5caa0cba5ee2f44c5143d2e7dff6bd9263a0075226c312dc8f94e7cecc0ef5d4"
+    },
+    "t:route": {
+      "file": "tabler/route.svg",
+      "source": "Tabler Outline 3.59.0 / route",
+      "license": "licenses/tabler.txt",
+      "sha256": "e6e0a0726cf108fed86d440cc09dfcd2c72cc1b83b0f7f0047756c2a338e4cc3"
+    },
+    "t:scan": {
+      "file": "tabler/scan.svg",
+      "source": "Tabler Outline 3.59.0 / scan",
+      "license": "licenses/tabler.txt",
+      "sha256": "93d47c5ee2408244515b53bd5f37eec8380f4725c4547a25433fbdd4f4746adf"
+    },
+    "t:search": {
+      "file": "tabler/search.svg",
+      "source": "Tabler Outline 3.59.0 / search",
+      "license": "licenses/tabler.txt",
+      "sha256": "0f5e3bbd2826a9b40c56093a949b01b8dd3a552a248de6c3b516e1f7c525b265"
+    },
+    "t:seeding": {
+      "file": "tabler/seeding.svg",
+      "source": "Tabler Outline 3.59.0 / seeding",
+      "license": "licenses/tabler.txt",
+      "sha256": "9e15691c41dd5afac46f69dccdb35d584bcf9b214b7b3813c3235d3f2fbf826d"
+    },
+    "t:send": {
+      "file": "tabler/send.svg",
+      "source": "Tabler Outline 3.59.0 / send",
+      "license": "licenses/tabler.txt",
+      "sha256": "b51c38a0b03633e3aa7e8024ce2af022393b7e14ec84697fcd9accd09a49241b"
+    },
+    "t:settings": {
+      "file": "tabler/settings.svg",
+      "source": "Tabler Outline 3.59.0 / settings",
+      "license": "licenses/tabler.txt",
+      "sha256": "16991a5c616ef1086fc4721b1f3cb904bf8a21855199db168d17aa31b2f42715"
+    },
+    "t:share-2": {
+      "file": "tabler/share-2.svg",
+      "source": "Tabler Outline 3.59.0 / share-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "39bec5a5f153e4a4c8e0f738416e8c06a42537f74e7e04d89030c6e5720ee189"
+    },
+    "t:shield-heart": {
+      "file": "tabler/shield-heart.svg",
+      "source": "Tabler Outline 3.59.0 / shield-heart",
+      "license": "licenses/tabler.txt",
+      "sha256": "5b01295effb3b4ec5dc3dd3580dee7f680394fc28bb8a8ea3c7bf83d4ca8a2fb"
+    },
+    "t:shield-lock": {
+      "file": "tabler/shield-lock.svg",
+      "source": "Tabler Outline 3.59.0 / shield-lock",
+      "license": "licenses/tabler.txt",
+      "sha256": "3a0d8fb80296b7e337dac80973fcc8f65ecc96cb6870412b02e2eecfa6d1a1b1"
+    },
+    "t:sign-right": {
+      "file": "tabler/sign-right.svg",
+      "source": "Tabler Outline 3.59.0 / sign-right",
+      "license": "licenses/tabler.txt",
+      "sha256": "5e1052e6b269a54ed0c8fca5e5b65c29ce67ba7aa22c77ccb6a89f5e1a426880"
+    },
+    "t:star": {
+      "file": "tabler/star.svg",
+      "source": "Tabler Outline 3.59.0 / star",
+      "license": "licenses/tabler.txt",
+      "sha256": "c9417f6b25c8422fdc4e12dda9486c1b3d4bb867d8c119f786840f7e1cab8c0e"
+    },
+    "t:sun": {
+      "file": "tabler/sun.svg",
+      "source": "Tabler Outline 3.59.0 / sun",
+      "license": "licenses/tabler.txt",
+      "sha256": "3b441ad9c1f863a49a9cb8cbff54b27d901a94851b5cf3e34b57b1fc83810c4d"
+    },
+    "t:sunset-2": {
+      "file": "tabler/sunset-2.svg",
+      "source": "Tabler Outline 3.59.0 / sunset-2",
+      "license": "licenses/tabler.txt",
+      "sha256": "6809ae41689d33b326d167223c737d92ce8b331aef3822e4cc88e2bb639ed3ac"
+    },
+    "t:text-size": {
+      "file": "tabler/text-size.svg",
+      "source": "Tabler Outline 3.59.0 / text-size",
+      "license": "licenses/tabler.txt",
+      "sha256": "9f0f1ac390633e125e82daa76e90a9d334f16c992581d6424eda28805b49ce1a"
+    },
+    "t:tools": {
+      "file": "tabler/tools.svg",
+      "source": "Tabler Outline 3.59.0 / tools",
+      "license": "licenses/tabler.txt",
+      "sha256": "27e9261ae232a51bc09179834b4d2c4539e3a1e440db5b33fcdee830527137bd"
+    },
+    "t:trash": {
+      "file": "tabler/trash.svg",
+      "source": "Tabler Outline 3.59.0 / trash",
+      "license": "licenses/tabler.txt",
+      "sha256": "f8a0c8a93d1e0cf0d52d8e6d31fe86f159435bc6fe74432be104642a37e4be42"
+    },
+    "t:trees": {
+      "file": "tabler/trees.svg",
+      "source": "Tabler Outline 3.59.0 / trees",
+      "license": "licenses/tabler.txt",
+      "sha256": "f43184c3cb9ed25c2f174f8bd2384f137f8c1f9f488110de5a7d6d5e17bba574"
+    },
+    "t:user-circle": {
+      "file": "tabler/user-circle.svg",
+      "source": "Tabler Outline 3.59.0 / user-circle",
+      "license": "licenses/tabler.txt",
+      "sha256": "16aa57a71d6f349f4dd944958e74decb78d3eb3c55d0f7b0569f544375a61ff6"
+    },
+    "t:user-minus": {
+      "file": "tabler/user-minus.svg",
+      "source": "Tabler Outline 3.59.0 / user-minus",
+      "license": "licenses/tabler.txt",
+      "sha256": "5fe70152a23acea7d9554521f7d6b00141e0ed9bd8d2db818695913f46b6db81"
+    },
+    "t:user-plus": {
+      "file": "tabler/user-plus.svg",
+      "source": "Tabler Outline 3.59.0 / user-plus",
+      "license": "licenses/tabler.txt",
+      "sha256": "588e239a729aac330583b565163d30e347532f3b1854b518918e672281604efd"
+    },
+    "t:users": {
+      "file": "tabler/users.svg",
+      "source": "Tabler Outline 3.59.0 / users",
+      "license": "licenses/tabler.txt",
+      "sha256": "fe841f9d7c023de5df72ea6027f65028429d65bc3ddd2b03182ee1009a2b1343"
+    },
+    "t:users-check": {
+      "file": "tabler/users-check.svg",
+      "source": "Tabler Outline 3.59.0 / users-check",
+      "license": "licenses/tabler.txt",
+      "sha256": "a795bd67a976eb86645c12eef5dd94f9ae0f91f6210fd366fa7c8f409134c967"
+    },
+    "t:users-group": {
+      "file": "tabler/users-group.svg",
+      "source": "Tabler Outline 3.59.0 / users-group",
+      "license": "licenses/tabler.txt",
+      "sha256": "17c726f998a7a7a339265b7bcf7baf76b1109cd91cf251b8d18924f5cafa998f"
+    },
+    "t:volume": {
+      "file": "tabler/volume.svg",
+      "source": "Tabler Outline 3.59.0 / volume",
+      "license": "licenses/tabler.txt",
+      "sha256": "58d27a5a27b493257f8dc10f6289a42b9d1109aa59fea0438cd31d6a666dd0c5"
+    },
+    "t:volume-off": {
+      "file": "tabler/volume-off.svg",
+      "source": "Tabler Outline 3.59.0 / volume-off",
+      "license": "licenses/tabler.txt",
+      "sha256": "57f6bbc8a0c0955819d0634cc60c76af4b7a1d226c9d8fdc871470487bd13a1e"
+    },
+    "t:walk": {
+      "file": "tabler/walk.svg",
+      "source": "Tabler Outline 3.59.0 / walk",
+      "license": "licenses/tabler.txt",
+      "sha256": "d9635414656e576c344e2ea1a70eee0d2a39305c78025cdde48cf4bdbea52431"
+    },
+    "t:wind": {
+      "file": "tabler/wind.svg",
+      "source": "Tabler Outline 3.59.0 / wind",
+      "license": "licenses/tabler.txt",
+      "sha256": "87e2759075ee00a9ab20f78e682d098e53ddba125dd2fcce03d9a3a2afeca4e5"
+    },
+    "t:x": {
+      "file": "tabler/x.svg",
+      "source": "Tabler Outline 3.59.0 / x",
+      "license": "licenses/tabler.txt",
+      "sha256": "efa6d72fd106ddbf505cbcd8fc55e6fe0d11f1cd289180bbc9c83ecb7d3dd4e3"
+    }
+  },
+  "variants": {
+    "invitation/next-step": {
+      "file": "krizisce/invite-next-step.svg",
+      "source": "Križišče Resources V8 · Tabler invitation variant",
+      "license": "licenses/tabler.txt",
+      "sha256": "875d33b1d7839d9e7d0e29d1215806a89e377e2dcd73d13f98564e5919c70c6a"
+    },
+    "invitation/coaching": {
+      "file": "krizisce/invite-coaching.svg",
+      "source": "Križišče Resources V8 · Tabler invitation variant",
+      "license": "licenses/tabler.txt",
+      "sha256": "613c36d403db7886c2243756896c1958d0619f3ceb89e08a22a68e613d689cf8"
+    }
+  }
+}

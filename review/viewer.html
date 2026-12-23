@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Križišče · V2 checkpoint review</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:grid;grid-template-rows:auto minmax(0,1fr);background:#dce4ec;color:#162d45;font:500 14px/1.3 system-ui,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none;appearance:none}button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:33px;padding:0 10px;height:32px;border-radius:7px;white-space:nowrap}button:hover,.picker:hover{background:#e2ebf5}button:focus-visible,select:focus-visible{outline:3px solid #5084af;outline-offset:1px}button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #0f243f25;color:#0f243f;font-weight:650}button:disabled{opacity:.42;cursor:default}
+#tools{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 18px;background:#fafcfe;border-bottom:1px solid #c9d4e0;z-index:5;flex-wrap:wrap;font-size:13px;font-weight:550}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:-.3px;font-size:15px;margin-right:4px}.logo svg{width:30px;height:30px;stroke:none}.logo small{display:block;color:#567089;font-size:10px;font-weight:650;letter-spacing:1.4px;text-transform:uppercase}
+.seg,.pager,.inner{display:flex;align-items:center;gap:3px}.seg{background:#e9eff5;border-radius:10px;padding:3px;color:#4a6279}.picker{position:relative;background:#fff;border:1px solid #cbd6e0;border-radius:9px;display:flex;align-items:center}.picker svg{pointer-events:none;position:absolute;right:9px}.picker select{border-radius:8px;height:36px;padding:0 34px 0 11px;font-weight:650;width:225px;text-overflow:ellipsis}.pager>button,#reset{padding:0 5px}
+#meta{font-size:12px;color:#496783;display:flex;flex-direction:column;justify-content:center;min-width:78px;line-height:1.45}#kind{font-weight:650}#dim{font-size:11px;font-variant-numeric:tabular-nums}#kind.adapt{color:#94510f}#tools .inner{gap:9px}#state select{width:auto}#tools [hidden]{display:none}
+#stage{position:relative;overflow:auto;isolation:isolate;background-color:#e0e7ef;background-image:radial-gradient(#bac8d788 .8px,transparent 1px);background-size:16px 16px}
+#frameOuter{position:relative;transform-origin:top left;margin:auto}#holder{position:absolute;inset:0 auto auto 0;transform-origin:top left;overflow:hidden;background:#0f243f}iframe{display:block;width:100%;height:100%;border:0}
+#stage.phone #holder{border-radius:31px;box-shadow:0 0 0 6px #152b42,0 0 0 7px #7f94a9,0 15px 34px #162b4629}
+#message{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);border-radius:14px;padding:10px 18px;background:#fff;color:#0f243f;box-shadow:0 2px 6px #0f243f22}
+@media(max-width:1120px){#tools{gap:8px;padding:8px}.logo span{display:none}.seg button{padding:0 8px}}
+@media(max-width:955px){.logo{display:none}#tools{gap:6px}.hideSm{display:none}.picker select{width:192px}#tools .inner{gap:6px}}
+@media(max-width:765px){#tools{padding:6px;gap:5px}.pager{width:100%;justify-content:center}.pager .picker{flex:1;max-width:290px}.pager select{width:100%}#meta{min-width:72px}#tools{font-size:12px}#state select{max-width:134px}.seg button{min-width:28px;padding:0 6px}.inner{gap:4px!important}.picker select{height:32px}.seg{padding:2px}.seg button{height:29px}}
+#review{color:#162d45;background:#fff;border:0;border-radius:20px;padding:24px;width:min(460px,92vw);box-shadow:0 12px 70px #0f243f30;line-height:1.55}#review::backdrop{background:#0f243f88}#review h2{margin:0;line-height:1.22;font-size:23px}#review p{margin:14px 0 0}#noteOrigin{font-weight:650;font-size:12px;color:#496783;margin-bottom:8px}#review #noteAdapt{background:#fcf1d9;padding:12px;border-radius:10px;color:#774000}#review form{float:right}#review button{background:#e9eff5}#review small{display:block;color:#496783;border-top:1px solid #dce4ec;margin-top:18px;padding-top:14px;font-size:13px}#aboutView{padding:0 6px}
+</style></head>
+<body>
+<header id="tools">
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#8fb3d1" d="M5 6Q6 4 9 5L18 8Q20 9 19 12L17 18Q16 20 14 18L6 10Q4 8 5 6"/><path fill="#5c82a3" d="M25 5Q26 3 28 4L36 8Q38 9 36 11L25 18Q23 19 23 16Z"/><path fill="#c36f2d" d="M26 23Q24 21 27 20L37 19Q39 19 38 22L34 31Q33 33 31 30Z"/><path fill="#dea33a" d="M18 26Q19 23 21 26L27 36Q28 38 25 38L13 38Q11 38 12 36Z"/><path fill="#1f4064" d="M3 19Q4 17 7 18L14 21Q16 22 14 24L8 31Q6 33 5 30Z"/></svg><span>Križišče<small>V2 review</small></span></div>
+<div class="pager"><button id="prev" title="Previous page" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<label class="picker"><select id="pages" aria-label="Checkpoint page"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+<button id="next" title="Next page" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<div id="meta"><span id="kind"></span><span id="dim"></span></div></div>
+<div class="inner">
+<div class="seg" role="group" aria-label="Viewport"><button data-view="desktop" aria-label="Desktop" title="Desktop"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></svg><span class="hideSm">Desktop</span></button><button data-view="phone" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/></svg><span class="hideSm">Phone</span></button></div>
+<div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="sl">SL</button></div>
+<div class="seg" role="group" aria-label="Theme"><button data-theme="light" title="Light mode" aria-label="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button><button data-theme="dark" title="Dark mode" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20.5 14.2A9 9 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/></svg></button></div>
+<label id="state" class="picker" hidden><select id="variant" aria-label="Preview state"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+<button id="zoom" title="Switch between fit and actual size">100%</button>
+<button id="aboutView" aria-label="Review notes" title="Review notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button><button id="reset" title="Restart this preview" aria-label="Restart this preview"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button></div>
+</header>
+<dialog id="review" aria-labelledby="noteTitle">
+<form method="dialog"><button aria-label="Close notes" autofocus>✕</button></form>
+<div id="noteOrigin">Checkpoint 1 · Live review</div>
+<h2 id="noteTitle">Compare with the approved viewer</h2>
+<p>Open your local Križišče Rulebook Previews file in another tab. Append this fragment to its address to match the controls.</p>
+<code id="fragment" style="overflow-wrap:anywhere"></code>
+<p>Use equal window sizes for desktop. Phone always measures 390 × 844 before scaling. Use your browser’s Back button to retrace links in the frame.</p>
+<small>Only page, device, theme, language and DBS view travel in the review link. Forms on these live pages can send information. Leave them blank.</small>
+</dialog>
+<main id="stage"><div id="frameOuter"><div id="holder"></div></div><div role="status" id="message">Opening preview…</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const pages=[
+ ['Home','resources','Resources'],
+ ['Libraries','sets','Scripture Sets'],
+ ['Meetings','dbs','Discovery Bible Study'],
+];
+let group;
+for(let [g,id,label] of pages){if(!group||group.label!==g){group=document.createElement('optgroup');group.label=g;$('pages').append(group)}group.append(new Option(label,id))}
+const routes={
+ resources:{en:'/viri/en/',sl:'/viri/'},
+ sets:{en:'/viri/en/scripture-sets',sl:'/viri/svetopisemski-sklopi'},
+ dbs:{en:'/viri/en/discovery-bible-study',sl:'/viri/odkrivanje-svetega-pisma'}
+};
+const options={page:Object.keys(routes),view:['desktop','phone'],theme:['dark','light'],lang:['en','sl'],variant:['scroll','pages','guide']};
+const curr={page:'resources',view:innerWidth<740?'phone':'desktop',theme:'dark',lang:'en',variant:'default'};
+const params=new URLSearchParams(location.hash.slice(1));
+for(const [key,allowed] of Object.entries(options))if(allowed.includes(params.get(key)))curr[key]=params.get(key);
+const frame=document.createElement('iframe');
+frame.referrerPolicy='no-referrer';
+let actual=false,scale=1,observer;
+function size(){
+ const phone=curr.view==='phone',stage=$('stage'),outer=$('frameOuter'),el=$('holder'),pad=phone?17:0;
+ stage.classList.toggle('phone',phone);
+ let W=stage.clientWidth,H=stage.clientHeight,w=phone?390:Math.max(1080,W),fit=phone?Math.min(1,(W-2*pad)/w,(H-2*pad)/844):Math.min(1,W/w),h=phone?844:Math.round(H/fit);
+ scale=actual?1:fit;
+ Object.assign(outer.style,{width:w*scale+'px',height:h*scale+'px',marginTop:Math.max(pad,(H-h*scale)/2)+'px',marginBottom:pad+'px'});
+ Object.assign(el.style,{width:w+'px',height:h+'px',transform:'scale('+scale+')'});
+ $('dim').textContent=w+' × '+h;
+ $('zoom').textContent=actual?'Fit':Math.round(fit*100)+'%';
+ $('zoom').setAttribute('aria-label',actual?'Fit preview':'Actual size');
+ $('zoom').disabled=fit>=.999&&!actual;
+}
+new ResizeObserver(() => requestAnimationFrame(size)).observe($('stage'));
+$('variant').replaceChildren(new Option('Continuous scroll','scroll'),new Option('Three pages','pages'),new Option('Full guide','guide'));
+function reflect(){
+ const dbs=curr.page==='dbs';
+ const name=pages.find(p=>p[1]===curr.page)?.[2]||'Outside checkpoint';
+ frame.title=name;
+ document.title=name+' · Križišče V2 review';
+ $('kind').textContent='Live build';
+ $('pages').value=curr.page;
+ $('state').hidden=!dbs;
+ if(!dbs)curr.variant='default';
+ if(dbs&&curr.variant==='default')curr.variant='scroll';
+ $('variant').value=curr.variant;
+ for(const k of ['theme','view','lang'])for(const b of document.querySelectorAll('[data-'+k+']')){
+   b.setAttribute('aria-pressed',String(curr[k]===b.dataset[k]));
+ }
+ const hash='#'+new URLSearchParams(curr);
+ if(hash!==location.hash)history.replaceState(null,'',hash);
+ $('fragment').textContent=hash;
+ size();
+}
+function sync(){
+ const doc=frame.contentDocument;
+ if(!doc?.body)return;
+ const lang=doc.documentElement.lang;
+ const path=doc.location.pathname.replace(/\/$/,'');
+ const page=options.page.find(id=>routes[id][lang]?.replace(/\/$/,'')===path);
+ if(!page){
+   $('kind').textContent='Other page';
+   $('pages').selectedIndex=-1;
+   $('state').hidden=true;
+   return;
+ }
+ curr.page=page;
+ curr.lang=lang;
+ const theme=doc.documentElement.dataset.theme;
+ if(options.theme.includes(theme))curr.theme=theme;
+ if(page==='dbs')curr.variant=doc.body.classList.contains('full')?'guide':doc.body.classList.contains('pages')?'pages':'scroll';
+ reflect();
+}
+frame.onload=()=>{
+ observer?.disconnect();
+ $('message').hidden=true;
+ const doc=frame.contentDocument;
+ if(!doc?.body)return;
+ observer=new MutationObserver(sync);
+ observer.observe(doc.body,{attributeFilter:['class']});
+ observer.observe(doc.documentElement,{attributeFilter:['data-theme']});
+ frame.contentWindow.addEventListener('pageshow',sync);
+ sync();
+};
+function show(){
+ observer?.disconnect();
+ reflect();
+ const url=new URL(routes[curr.page][curr.lang],location.origin);
+ if(curr.page==='dbs')url.searchParams.set('mode',curr.variant==='guide'?'guide':'facilitate');
+ // These are the site's public preferences on the isolated viewer origin.
+ try{
+   localStorage.setItem('kz-resource-theme',curr.theme);
+   if(curr.page==='dbs')sessionStorage.setItem('dbs-v2-layout',JSON.stringify(curr.variant==='pages'?'pages':'scroll'));
+ }catch{}
+ $('message').hidden=false;
+ if(frame.isConnected)frame.contentWindow.location.replace(url.href);
+ else{frame.src=url.href;$('holder').append(frame)}
+}
+function jump(n){
+ curr.page=pages[(pages.findIndex(p=>p[1]===curr.page)+n+pages.length)%pages.length][1];
+ show();
+}
+$('prev').onclick=()=>jump(-1);
+$('next').onclick=()=>jump(1);
+$('pages').onchange=e=>{curr.page=e.target.value;show()};
+$('variant').onchange=e=>{
+ const doc=frame.contentDocument;
+ const desired=e.target.value;
+ if(!doc?.querySelector('#settings'))return;
+ // Use the settings controls to preserve passage and draft while changing views.
+ const settings=doc.querySelector('#settings');
+ if(settings.open)settings.close();
+ if(desired==='guide')doc.querySelector('[data-mode=guide]').click();
+ else{
+   doc.querySelector('[data-layout='+desired+']').click();
+   if(doc.body.classList.contains('full'))doc.querySelector('[data-mode=facilitate]').click();
+ }
+};
+$('reset').onclick=show;
+$('aboutView').onclick=()=>$('review').showModal();
+$('zoom').onclick=()=>{actual=!actual;size()};
+for(const k of ['theme','lang','view'])for(const b of document.querySelectorAll('[data-'+k+']'))b.onclick=()=>{
+ if(curr[k]===b.dataset[k])return;
+ if(k==='view'){curr.view=b.dataset.view;actual=false;reflect();return}
+ const control=frame.contentDocument?.querySelector(k==='theme'?'button.theme-choice':'#language');
+ if(control)control.click();
+ else{curr[k]=b.dataset[k];show()}
+};
+show();
+</script>
+</body></html>

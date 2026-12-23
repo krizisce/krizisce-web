@@ -29,7 +29,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/cas-z-bogom",
    "url_en": "/viri/en/time-with-god",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Time With God",
+   "action_en": "Read, pray and respond.",
+   "grid_sl": "Čas z Bogom",
+   "action_sl": "Berite, molite in se odzovite."
   },
   {
    "slug_sl": "prebivajmo-myfriends",
@@ -44,7 +48,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/prebivajmo-myfriends",
    "url_en": "/viri/en/abide-myfriends",
-   "family": "overview"
+   "family": "overview",
+   "grid_en": "Abide\nMyFriends",
+   "action_en": "Pray for and care for friends.",
+   "grid_sl": "Prebivajmo\nMyFriends",
+   "action_sl": "Molite in skrbite za prijatelje."
   },
   {
    "slug_sl": "zemljevid-oikos",
@@ -52,7 +60,7 @@
    "title_sl": "Zemljevid oikos",
    "file_sl": "Zemljevid oikos.pdf",
    "title_en": "Oikos Map",
-   "card_sl": "Na zemljevid vpišite ljudi, ki jih je Bog postavil v vaše življenje. Presodite, kateri je vaš naslednji zvesti korak z njimi.",
+   "card_sl": "Na zemljevid vpišite imena ljudi, ki jih je Bog postavil v vaše življenje. Kaj je vaš naslednji zvesti korak?",
    "card_en": "Map the people God has placed in your life and discern your next faithful step with them.",
    "file_en": "Oikos Map.pdf",
    "movement": "abide",
@@ -66,7 +74,11 @@
     "Oikos Map",
     "Relational Map",
     "Zemljevid odnosov"
-   ]
+   ],
+   "grid_en": "Oikos Map",
+   "action_en": "Map the people in your life.",
+   "grid_sl": "Zemljevid\noikos",
+   "action_sl": "Narišite mrežo svojih odnosov."
   },
   {
    "slug_sl": "biti-napolnjen-s-svetim-duhom",
@@ -74,7 +86,7 @@
    "file_sl": "Sveti duh & poslusanja.pdf",
    "title_en": "Being Filled with the Holy Spirit",
    "card_sl": "Spoznajte, kako vam Duhovno dihanje pomaga predati nadzor Jezusu in se ves dan zanašati na Svetega Duha.",
-   "card_en": "Discover how Spiritual Breathing can help you surrender control to Jesus and depend on the Holy Spirit throughout the day.",
+   "card_en": "Practice Spiritual Breathing to surrender control to Jesus and depend on the Holy Spirit throughout the day.",
    "file_en": "Holy Spirit & Listening.pdf",
    "movement": "abide",
    "ring": null,
@@ -83,7 +95,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/biti-napolnjen-s-svetim-duhom",
    "url_en": "/viri/en/being-filled-with-the-holy-spirit",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Filled with\nthe Spirit",
+   "action_en": "Let the Holy Spirit lead.",
+   "grid_sl": "Napolnjeni s\nSvetim Duhom",
+   "action_sl": "Prepustite vodstvo Svetemu Duhu."
   },
   {
    "slug_sl": "molitev-poslusanja",
@@ -100,7 +116,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-poslusanja",
    "url_en": "/viri/en/listening-prayer",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Listening\nPrayer",
+   "action_en": "Listen for God’s voice.",
+   "grid_sl": "Molitev\nposlušanja",
+   "action_sl": "Prisluhnite Božjemu glasu."
   },
   {
    "slug_sl": "molitveni-koledar",
@@ -108,7 +128,7 @@
    "file_sl": "Molitveni koledar.pdf",
    "title_en": "Prayer Calendar",
    "card_sl": "S pomočjo mesečnega koledarja molite za ljudi po imenu in vsakega vprašajte, kako lahko molite zanj.",
-   "card_en": "Use a monthly calendar to pray for people by name and ask each person how you can pray for them.",
+   "card_en": "Use a monthly calendar to pray for people by name. Ask each person how you can pray.",
    "file_en": "Prayer Calendar.pdf",
    "movement": "abide",
    "ring": null,
@@ -117,7 +137,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/molitveni-koledar",
    "url_en": "/viri/en/prayer-calendar",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Prayer\nCalendar",
+   "action_en": "Pray for friends by name.",
+   "grid_sl": "Molitveni\nkoledar",
+   "action_sl": "Molite za prijatelje po imenu."
   },
   {
    "slug_sl": "sejmo-myfriends",
@@ -125,21 +149,25 @@
    "title_sl": "Sejmo · MyFriends",
    "title_en": "Sow · MyFriends",
    "card_sl": "Povejte prijatelju, kako Jezus deluje v vašem življenju, in molite z njim za konkretno potrebo.",
-   "card_en": "Tell a friend how Jesus is at work in your life and pray with them about a real need.",
+   "card_en": "Tell a friend how Jesus is at work in your life and pray together about a real need.",
    "movement": "sow",
    "ring": null,
    "kind": null,
    "notes": "Adapted from Movement Translations, MyFriends rows 206–207 and 468–618, with context from the One-Page Preview in Facilitating MyFriends.",
    "status": "built (sl + en)",
    "url_sl": "/viri/sejmo-myfriends",
-   "url_en": "/viri/en/sow-myfriends"
+   "url_en": "/viri/en/sow-myfriends",
+   "grid_en": "Sow\nMyFriends",
+   "action_en": "Share a story and pray together.",
+   "grid_sl": "Sejmo\nMyFriends",
+   "action_sl": "Delite zgodbo in molite skupaj."
   },
   {
    "slug_sl": "vizija",
    "title_sl": "Vizija",
    "file_sl": "Vizija.pdf",
    "title_en": "Vision",
-   "card_sl": "V molitvi ubesedite, kaj si želite, da bi Bog storil med ljudmi in v krajih, ki vam jih je zaupal, ter prepoznajte naslednji zvesti korak.",
+   "card_sl": "V molitvi ubesedite, kaj si želite, da bi Bog storil v vašem okolju. Prepoznajte naslednji zvesti korak.",
    "card_en": "Prayerfully describe what you long to see God do around you and identify a faithful next step.",
    "file_en": "Vision.pdf",
    "movement": "sow",
@@ -149,7 +177,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/vizija",
    "url_en": "/viri/en/vision",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Vision",
+   "action_en": "Name what you hope God will do.",
+   "grid_sl": "Vizija",
+   "action_sl": "Ubesedite, kaj si želite od Boga."
   },
   {
    "slug_sl": "molitev-za-svobodo",
@@ -166,7 +198,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-za-svobodo",
    "url_en": "/viri/en/freedom-prayer",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Freedom\nPrayer",
+   "action_en": "Replace lies with God’s truth.",
+   "grid_sl": "Molitev za\nsvobodo",
+   "action_sl": "Zamenjajte laži z Božjo resnico."
   },
   {
    "slug_sl": "pouk",
@@ -183,7 +219,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/pouk",
    "url_en": "/viri/en/mawl",
-   "family": "general"
+   "family": "general",
+   "grid_en": "MAWL",
+   "action_en": "Help others learn by doing.",
+   "grid_sl": "POUK",
+   "action_sl": "Učite druge z zgledom in vajo."
   },
   {
    "slug_sl": "molitveni-sprehod",
@@ -200,15 +240,19 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/molitveni-sprehod",
    "url_en": "/viri/en/prayer-walking",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Prayer\nWalking",
+   "action_en": "Pray as you walk.",
+   "grid_sl": "Molitveni\nsprehod",
+   "action_sl": "Molite med sprehodom."
   },
   {
    "slug_sl": "post",
    "title_sl": "Post",
    "file_sl": "Molitveni sprehod & post.pdf",
    "title_en": "Fasting",
-   "card_sl": "Spoznajte, kako vam začasna odpoved hrani ali drugi vsakdanji dejavnosti pomaga, da se osredotočite na molitev in se zanašate na Boga.",
-   "card_en": "Learn how setting aside food or another daily activity for a time can help you focus on prayer and depend on God.",
+   "card_sl": "Za nekaj časa se odpovejte hrani ali drugi dejavnosti, da se posvetite molitvi in se zanašate na Boga.",
+   "card_en": "Set aside food or another daily activity for a time to focus on prayer and depend on God.",
    "file_en": "Prayer Walking & Fasting.pdf",
    "movement": "sow",
    "ring": null,
@@ -217,7 +261,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/post",
    "url_en": "/viri/en/fasting",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Fasting",
+   "action_en": "Make space for prayer.",
+   "grid_sl": "Post",
+   "action_sl": "Vzemite si čas za molitev."
   },
   {
    "slug_sl": "duhovniska-molitev",
@@ -234,7 +282,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/duhovniska-molitev",
    "url_en": "/viri/en/priestly-prayer",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Priestly\nPrayer",
+   "action_en": "Pray for people and places.",
+   "grid_sl": "Duhovniška\nmolitev",
+   "action_sl": "Molite za ljudi in kraje."
   },
   {
    "slug_sl": "multiply-app",
@@ -247,7 +299,11 @@
    "kind": null,
    "url_sl": "/viri/multiply-app",
    "url_en": "/viri/en/multiply-app",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Multiply App",
+   "action_en": "Note where God is at work.",
+   "grid_sl": "Aplikacija\nMultiply",
+   "action_sl": "Beležite, kje Bog deluje."
   },
   {
    "slug_sl": "odkrivanje-svetega-pisma",
@@ -255,7 +311,7 @@
    "title_sl": "Odkrivanje Svetega pisma",
    "file_sl": "Odkrivanje Svetega pisma.pdf",
    "title_en": "Discovery Bible Study",
-   "card_sl": "Ob preprostih vprašanjih skupaj berite, udejanjajte in delite Božjo besedo na način, ki ga lahko ponovijo tudi drugi.",
+   "card_sl": "Ob preprostih vprašanjih skupaj berite, udejanjajte in delite Božjo besedo. Enako lahko storijo tudi drugi.",
    "card_en": "Use simple questions to read, apply, and share God’s Word together in a way others can repeat.",
    "file_en": "Discovery Bible Study.pdf",
    "movement": "root",
@@ -272,13 +328,17 @@
     "Discovery Bible Study",
     "Odkrivanje Svetega pisma",
     "OSP"
-   ]
+   ],
+   "grid_en": "Discovery\nBible Study",
+   "action_en": "Read and apply Scripture together.",
+   "grid_sl": "Odkrivanje\nSvetega pisma",
+   "action_sl": "Skupaj odkrivajte Božjo besedo."
   },
   {
    "slug_sl": "ukoreninimo-se-myfriends",
    "title_sl": "Ukoreninimo se · MyFriends",
    "title_en": "Root · MyFriends",
-   "card_sl": "Pomagajte prijateljem zbrati ljudi, ki jih poznajo, da bodo skupaj odkrivali Jezusa in naredili naslednji korak vere.",
+   "card_sl": "Pomagajte prijateljem zbrati ljudi, ki jih poznajo, da skupaj odkrivajo Jezusa in naredijo korak vere.",
    "card_en": "Help friends gather people they know to discover Jesus and take their next step of faith together.",
    "movement": "root",
    "ring": null,
@@ -287,7 +347,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/ukoreninimo-se-myfriends",
    "url_en": "/viri/en/root-myfriends",
-   "family": "overview"
+   "family": "overview",
+   "grid_en": "Root\nMyFriends",
+   "action_en": "Start a Discovery Group together.",
+   "grid_sl": "Ukoreninimo se\nMyFriends",
+   "action_sl": "Skupaj začnite skupino odkrivanja."
   },
   {
    "slug_sl": "diagram-treh-krogov",
@@ -311,15 +375,19 @@
     "3 krogi",
     "Trije krogi"
    ],
-   "family": "general"
+   "family": "general",
+   "grid_en": "3 Circles",
+   "action_en": "Draw the gospel in three circles.",
+   "grid_sl": "Trije krogi",
+   "action_sl": "Narišite evangelij s tremi krogi."
   },
   {
    "slug_sl": "molitev-preobrazbe",
    "title_sl": "Molitev preobrazbe",
    "file_sl": "Molitev preobrazbe.pdf",
    "title_en": "Transformational Prayer",
-   "card_sl": "V molitvi prinesite pred Jezusa svojo bolečino ali ponavljajoče se stiske ter naredite korak k resnici, ozdravljenju, svobodi in poslušnosti.",
-   "card_en": "Bring pain or recurring struggles to Jesus in prayer and take a step toward truth, healing, freedom, and obedience.",
+   "card_sl": "V molitvi prinesite stiske pred Jezusa in naredite korak k resnici, ozdravljenju, svobodi in poslušnosti.",
+   "card_en": "Bring recurring struggles to Jesus in prayer. Take a step toward truth, healing, freedom, and obedience.",
    "file_en": "Transformational Prayer.pdf",
    "movement": "root",
    "ring": null,
@@ -328,7 +396,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/molitev-preobrazbe",
    "url_en": "/viri/en/transformational-prayer",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Transformational\nPrayer",
+   "action_en": "Bring your struggles to Jesus.",
+   "grid_sl": "Molitev\npreobrazbe",
+   "action_sl": "Zaupajte svoje stiske Jezusu."
   },
   {
    "slug_sl": "svetopisemski-sklopi",
@@ -343,7 +415,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/svetopisemski-sklopi",
    "url_en": "/viri/en/scripture-sets",
-   "family": "library"
+   "family": "library",
+   "grid_en": "Scripture\nSets",
+   "action_en": "Choose passages to explore.",
+   "grid_sl": "Svetopisemski\nsklopi",
+   "action_sl": "Izberite odlomke za odkrivanje."
   },
   {
    "slug_sl": "druzinska-miza",
@@ -351,8 +427,8 @@
    "title_sl": "Družinska miza",
    "file_sl": "Družinska miza.pdf",
    "title_en": "Family Table",
-   "card_sl": "Kot duhovna družina skupaj slavite Boga, molite, skrbite drug za drugega, udejanjajte Božjo besedo in sodelujte v Jezusovem poslanstvu.",
-   "card_en": "Gather as a Spiritual Family to worship, pray, care for one another, obey God’s Word, and share in Jesus’ mission.",
+   "card_sl": "Kot duhovna družina slavite, molite, skrbite drug za drugega, živite Božjo besedo in Jezusovo poslanstvo.",
+   "card_en": "As a Spiritual Family, worship, pray, care for each other, obey God’s Word, and share in Jesus’ mission.",
    "file_en": "Family Table.pdf",
    "movement": "grow",
    "ring": null,
@@ -360,7 +436,11 @@
    "notes": "Built from content/tools/druzinska-miza.json",
    "status": "built (sl + en)",
    "url_sl": "/viri/druzinska-miza",
-   "url_en": "/viri/en/family-table"
+   "url_en": "/viri/en/family-table",
+   "grid_en": "Family Table",
+   "action_en": "Gather as a Spiritual Family.",
+   "grid_sl": "Družinska\nmiza",
+   "action_sl": "Zberite se kot duhovna družina."
   },
   {
    "slug_sl": "kaj-je-mikrocerkev",
@@ -375,14 +455,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/kaj-je-mikrocerkev",
    "url_en": "/viri/en/what-is-a-microchurch",
-   "family": "general"
+   "family": "general",
+   "grid_en": "What is a\nMicrochurch?",
+   "action_en": "Explore life in a microchurch.",
+   "grid_sl": "Kaj je\nmikrocerkev?",
+   "action_sl": "Spoznajte življenje mikrocerkve."
   },
   {
    "slug_sl": "ritem-222",
    "title_sl": "Ritem 2–2–2",
    "title_en": "2–2–2 Rhythm",
-   "card_sl": "Vsak mesec se dvakrat zberite za slavljenje, dvakrat se povežite s širšim Kristusovim telesom ter načrtujte eno zabavo in eno dejanje služenja.",
-   "card_en": "Each month, gather twice for worship, connect twice with the wider body of Christ, and plan one party and one act of service.",
+   "card_sl": "Vsak mesec načrtujte dve slavljenji, dve srečanji s širšo skupnostjo, eno zabavo in eno dejanje služenja.",
+   "card_en": "Each month, worship twice and connect twice with the wider body of Christ. Plan a party and an act of service.",
    "movement": "grow",
    "ring": null,
    "kind": "handbook",
@@ -395,14 +479,18 @@
     "2-2-2",
     "2 2 2"
    ],
-   "family": "reference"
+   "family": "reference",
+   "grid_en": "2–2–2 Rhythm",
+   "action_en": "Plan your month together.",
+   "grid_sl": "Ritem 2–2–2",
+   "action_sl": "Skupaj načrtujte mesec."
   },
   {
    "slug_sl": "kako-postati-mikrocerkev",
    "title_sl": "Kako postati mikrocerkev",
    "title_en": "Becoming a Microchurch",
-   "card_sl": "Ob Apostolskih delih 2 presodite, ali je vaša duhovna družina pripravljena zaživeti kot mikrocerkev in kaj morate še okrepiti.",
-   "card_en": "Use Acts 2 to discern whether your Spiritual Family is ready to live as a microchurch and what to strengthen next.",
+   "card_sl": "Ob Apd 2 presodite, ali je vaša duhovna družina pripravljena zaživeti kot mikrocerkev in kaj še okrepiti.",
+   "card_en": "Use Acts 2 to see if your Spiritual Family is ready to live as a microchurch and what to strengthen.",
    "movement": "grow",
    "ring": null,
    "kind": "handbook",
@@ -410,14 +498,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/kako-postati-mikrocerkev",
    "url_en": "/viri/en/becoming-a-microchurch",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Becoming a\nMicrochurch",
+   "action_en": "Explore Acts 2 as a group.",
+   "grid_sl": "Kako postati\nmikrocerkev",
+   "action_sl": "Skupaj raziščite Apd 2."
   },
   {
    "slug_sl": "mnozenje-mikrocerkva",
    "title_sl": "Množenje mikrocerkva",
    "title_en": "Multiplying Microchurches",
-   "card_sl": "Prepoznajte, kdaj je vaša mikrocerkev pripravljena na množenje. Pripravite in pošljite voditelje, ki bodo skrbeli za nove duhovne družine.",
-   "card_en": "Recognize when your microchurch is ready to multiply. Prepare and send leaders to care for new Spiritual Families.",
+   "card_sl": "Presodite, kdaj je čas za množenje mikrocerkve. Pripravite in pošljite voditelje za nove duhovne družine.",
+   "card_en": "See when your microchurch is ready to multiply. Prepare and send leaders to care for new Spiritual Families.",
    "movement": "grow",
    "ring": null,
    "kind": "handbook",
@@ -425,14 +517,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/mnozenje-mikrocerkva",
    "url_en": "/viri/en/multiplying-microchurches",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Multiplying\nMicrochurches",
+   "action_en": "Prepare and send new leaders.",
+   "grid_sl": "Množenje\nmikrocerkva",
+   "action_sl": "Opremite in pošljite voditelje."
   },
   {
    "slug_sl": "prakse-mikrocerkve",
    "title_sl": "Prakse mikrocerkve",
    "title_en": "Microchurch Practices",
-   "card_sl": "Veroizpovedi, otroci v mikrocerkvi, Gospodova večerja, krst ter smernice za zaščito, skrb in radodarnost.",
-   "card_en": "Creeds, children in microchurch life, the Lord’s Supper, baptism, and guidelines for safeguarding, care, and generosity.",
+   "card_sl": "Poiščite smernice za veroizpovedi, vključevanje otrok, Gospodovo večerjo, krst, zaščito, skrb in radodarnost.",
+   "card_en": "Find guidance on creeds, children, the Lord’s Supper, baptism, safeguarding, care, and generosity.",
    "movement": "grow",
    "ring": null,
    "kind": "handbook",
@@ -440,14 +536,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/prakse-mikrocerkve",
    "url_en": "/viri/en/microchurch-practices",
-   "family": "reference"
+   "family": "reference",
+   "grid_en": "Microchurch\nPractices",
+   "action_en": "Learn how to care for one another.",
+   "grid_sl": "Prakse\nmikrocerkve",
+   "action_sl": "Učite se skrbeti drug za drugega."
   },
   {
    "slug_sl": "pesmarica",
    "title_sl": "Pesmarica",
    "title_en": "Hymnal",
-   "card_sl": "Pesmi za skupno slavljenje pri Družinski mizi in na drugih srečanjih.",
-   "card_en": "Songs for worship together at Family Table and other gatherings.",
+   "card_sl": "Izberite pesem za skupno slavljenje Boga pri Družinski mizi ali na drugem srečanju.",
+   "card_en": "Choose a song to worship God together at Family Table or another gathering.",
    "movement": "grow",
    "ring": null,
    "kind": "hymnal",
@@ -455,7 +555,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/pesmarica",
    "url_en": "/viri/en/hymnal",
-   "family": "library"
+   "family": "library",
+   "grid_en": "Hymnal",
+   "action_en": "Find a song to sing together.",
+   "grid_sl": "Pesmarica",
+   "action_sl": "Izberite pesem za skupno petje."
   },
   {
    "slug_sl": "mentorski-coaching",
@@ -464,7 +568,7 @@
    "file_sl": "Mentorski coaching.pdf",
    "title_en": "Mentor Coaching",
    "card_sl": "Z izkušenim mentorjem se posvetite konkretnemu izzivu, vadite veščino in izberite naslednji zvesti korak.",
-   "card_en": "Work through a real challenge with an experienced mentor, practice a skill, and choose your next faithful step.",
+   "card_en": "Work through a challenge with an experienced mentor, practice a skill, and choose your next faithful step.",
    "file_en": "Mentor Coaching.pdf",
    "movement": "harvest",
    "ring": null,
@@ -478,7 +582,11 @@
     "Mentorstvo",
     "Mentor Coaching",
     "Mentorski coaching"
-   ]
+   ],
+   "grid_en": "Mentor\nCoaching",
+   "action_en": "Face a challenge with a mentor.",
+   "grid_sl": "Mentorski\ncoaching",
+   "action_sl": "Z mentorjem se lotite izziva."
   },
   {
    "slug_sl": "pet-sluzb",
@@ -500,7 +608,11 @@
     "Fivefold Ministry",
     "Five Fold Ministry"
    ],
-   "family": "general"
+   "family": "general",
+   "grid_en": "Fivefold\nMinistry",
+   "action_en": "Recognize your team’s gifts.",
+   "grid_sl": "Pet služb",
+   "action_sl": "Prepoznajte darove v ekipi."
   },
   {
    "slug_sl": "pocitek-in-obnova",
@@ -518,7 +630,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/pocitek-in-obnova",
    "url_en": "/viri/en/rest-and-renewal",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Rest and\nRenewal",
+   "action_en": "Balance work and rest.",
+   "grid_sl": "Počitek in\nobnova",
+   "action_sl": "Uravnovesite delo in počitek."
   },
   {
    "slug_sl": "mestna-cerkev",
@@ -526,8 +642,8 @@
    "title_sl": "Mestna cerkev",
    "file_sl": "Mestna cerkev.pdf",
    "title_en": "City Church",
-   "card_sl": "Vsak mesec se z drugimi duhovnimi družinami in mikrocerkvami v svojem okolju zberite za slavljenje, deljenje zgodb, molitev, spodbudo in skupno poslanstvo.",
-   "card_en": "Gather monthly with other Spiritual Families and microchurches in your area for worship, stories, prayer, encouragement, and shared mission.",
+   "card_sl": "Vsak mesec se z duhovnimi družinami in mikrocerkvami v okolici zberite za slavljenje, molitev in poslanstvo.",
+   "card_en": "Join local Spiritual Families and microchurches monthly for worship, prayer, stories, and shared mission.",
    "file_en": "City Church.pdf",
    "movement": "harvest",
    "ring": null,
@@ -535,13 +651,17 @@
    "notes": "Built from content/tools/mestna-cerkev.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/mestna-cerkev",
-   "url_en": "/viri/en/city-church"
+   "url_en": "/viri/en/city-church",
+   "grid_en": "City Church",
+   "action_en": "Worship with other local groups.",
+   "grid_sl": "Mestna\ncerkev",
+   "action_sl": "Slavite z drugimi skupinami."
   },
   {
    "slug_sl": "itgm",
    "title_sl": "Povabilo v Božje gibanje",
    "title_en": "Invitation to God’s Movement",
-   "card_sl": "Pridruži se sam ali skupaj z drugimi in odkrij, kako lahko v tvojem kraju rastejo nove skupnosti in učenci pomagajo drugim slediti Jezusu.",
+   "card_sl": "Sami ali z drugimi raziskujte, kako se lahko v vašem kraju množijo učenci in nastajajo nove skupnosti vere.",
    "card_en": "Join on your own or with others to explore how disciples and new faith communities can multiply in your town.",
    "movement": null,
    "ring": null,
@@ -560,8 +680,8 @@
    "family": "training",
    "title_sl": "Usposabljanje MyFriends",
    "title_en": "MyFriends Training",
-   "card_sl": "Dvanajsttedensko skupinsko usposabljanje s tedenskimi srečanji in prakso med srečanji. Izvedite, kako se lahko pridružite skupini ali gostite usposabljanje.",
-   "card_en": "A 12-week group training with weekly sessions and hands-on practice between meetings. Learn how to join a group or host the training.",
+   "card_sl": "Gostite 12-tedensko usposabljanje ali se ga udeležite. Z ekipo se učite pomagati prijateljem slediti Jezusu.",
+   "card_en": "Join or host a 12-week training. Learn as a team to help your friends follow Jesus in everyday life.",
    "movement": null,
    "ring": null,
    "kind": "training",
@@ -580,8 +700,8 @@
    "title_sl": "Zdrave ekipe",
    "file_sl": "Zdrave ekipe.pdf",
    "title_en": "Healthy Teams",
-   "card_sl": "Razjasnite namen ekipe, odgovornosti, ritme, odnose in odločitve, da si lahko delite voditeljstvo in dobro sodelujete.",
-   "card_en": "Clarify your team’s purpose, responsibilities, rhythms, relationships, and decisions so you can share leadership and work together well.",
+   "card_sl": "Dogovorite se o namenu ekipe, vlogah in ritmu dela ter o tem, kako boste odločali in si delili vodenje.",
+   "card_en": "Agree on your team’s purpose, roles, rhythms, and how you’ll make decisions and share leadership.",
    "file_en": "Healthy Teams.pdf",
    "movement": null,
    "ring": "serve",
@@ -590,7 +710,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/zdrave-ekipe",
    "url_en": "/viri/en/healthy-teams",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Healthy Teams",
+   "action_en": "Share leadership in your team.",
+   "grid_sl": "Zdrave ekipe",
+   "action_sl": "V ekipi si razdelite vodenje."
   },
   {
    "slug_sl": "kolegialni-coaching",
@@ -598,8 +722,8 @@
    "title_sl": "Kolegialni coaching",
    "file_sl": "Kolegialni coaching.pdf",
    "title_en": "Peer Coaching",
-   "card_sl": "Z drugimi voditelji delite en izziv. Njihova vprašanja in opažanja naj vam pomagajo prepoznati naslednji zvesti korak.",
-   "card_en": "Bring one challenge to other leaders. Let their questions and observations help you discern your next faithful step.",
+   "card_sl": "Z voditelji delite izziv. Njihova vprašanja in opažanja naj vam pomagajo prepoznati naslednji zvesti korak.",
+   "card_en": "Tell other leaders about a challenge. Let their questions help you discern your next faithful step.",
    "file_en": "Peer Coaching.pdf",
    "movement": null,
    "ring": "serve",
@@ -607,14 +731,18 @@
    "notes": "Built from content/tools/kolegialni-coaching.json. Grouped according to the Movement Handbook.",
    "status": "built (sl + en)",
    "url_sl": "/viri/kolegialni-coaching",
-   "url_en": "/viri/en/peer-coaching"
+   "url_en": "/viri/en/peer-coaching",
+   "grid_en": "Peer Coaching",
+   "action_en": "Learn from other leaders.",
+   "grid_sl": "Kolegialni\ncoaching",
+   "action_sl": "Učite se od drugih voditeljev."
   },
   {
    "slug_sl": "skupni-cas-molitve",
    "title_sl": "Skupni čas molitve",
    "file_sl": "Skupni čas molitve.pdf",
    "title_en": "Prayer Times",
-   "card_sl": "Z voditelji in duhovnimi družinami iščite Boga, poslušajte Duha, posredujte v molitvi in se še naprej zanašajte nanj.",
+   "card_sl": "Z voditelji in duhovnimi družinami iščite Boga, poslušajte Duha, posredujte v molitvi in se zanašajte nanj.",
    "card_en": "Seek God with leaders and Spiritual Families, listen to the Spirit, intercede, and remain dependent on Him.",
    "file_en": "Prayer Times.pdf",
    "movement": null,
@@ -624,15 +752,19 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/skupni-cas-molitve",
    "url_en": "/viri/en/prayer-times",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Prayer Times",
+   "action_en": "Pray together for the movement.",
+   "grid_sl": "Skupni čas\nmolitve",
+   "action_sl": "Skupaj molite za gibanje."
   },
   {
    "slug_sl": "srecanja",
    "title_sl": "Srečanja",
    "file_sl": "Srečanja.pdf",
    "title_en": "Gatherings",
-   "card_sl": "Pripravite regionalno srečanje, na katerem lahko prijatelji in sosedje ob gostoljubju, Svetem pismu, molitvi ali služenju doživijo Božje kraljestvo.",
-   "card_en": "Plan a regional gathering where friends and neighbors can experience God’s Kingdom through hospitality, Scripture, prayer, or service.",
+   "card_sl": "Pripravite srečanje v regiji, kjer prijatelji ob gostoljubju, molitvi ali služenju doživijo Božje kraljestvo.",
+   "card_en": "Plan a regional gathering where friends can experience God’s Kingdom through hospitality, prayer, or service.",
    "file_en": "Gatherings.pdf",
    "movement": null,
    "ring": "serve",
@@ -641,14 +773,18 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/srecanja",
    "url_en": "/viri/en/gatherings",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Gatherings",
+   "action_en": "Plan a regional gathering.",
+   "grid_sl": "Srečanja",
+   "action_sl": "Pripravite regionalno srečanje."
   },
   {
    "slug_sl": "spremljanje-gibanja",
    "title_sl": "Spremljanje gibanja",
    "title_en": "Movement Tracking",
    "card_sl": "Prepoznajte, kje se učenci in skupine množijo, kje rast zastaja ter kje sta potrebni molitev in podpora.",
-   "card_en": "Notice where disciples and groups are multiplying, where growth is getting stuck, and where prayer and support are needed.",
+   "card_en": "See where disciples and groups are multiplying, where growth stalls, and where prayer or support is needed.",
    "movement": null,
    "ring": "steward",
    "kind": "handbook",
@@ -656,22 +792,30 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/spremljanje-gibanja",
    "url_en": "/viri/en/movement-tracking",
-   "family": "general"
+   "family": "general",
+   "grid_en": "Movement\nTracking",
+   "action_en": "See where groups are multiplying.",
+   "grid_sl": "Spremljanje\ngibanja",
+   "action_sl": "Opazujte, kje se množijo skupine."
   },
   {
    "slug_sl": "zaveza-partnerstva",
    "family": "reference",
    "title_sl": "Zaveza partnerstva",
    "title_en": "Covenant of Partnership",
-   "card_sl": "Spoznajte zaveze, ki partnerje povezujejo pri delanju učencev po Sloveniji in vsakemu dopuščajo, da služi na svoj način.",
-   "card_en": "Explore the commitments that unite partners in making disciples across Slovenia while leaving each free to serve in their own way.",
+   "card_sl": "Spoznajte, kaj partnerje povezuje pri delanju učencev po Sloveniji in kako lahko vsak služi na svoj način.",
+   "card_en": "Explore what unites partners as they make disciples across Slovenia and how each can serve freely.",
    "movement": null,
    "ring": "collaborate",
    "kind": "handbook",
    "notes": "Adapted from the Movement Handbook (Movement Translations), rows 1972–2065.",
    "status": "built (sl + en)",
    "url_sl": "/viri/zaveza-partnerstva",
-   "url_en": "/viri/en/covenant-of-partnership"
+   "url_en": "/viri/en/covenant-of-partnership",
+   "grid_en": "Covenant of\nPartnership",
+   "action_en": "Explore what partners commit to.",
+   "grid_sl": "Zaveza\npartnerstva",
+   "action_sl": "Spoznajte zaveze partnerjev."
   },
   {
    "slug_sl": "kdo-smo",
@@ -684,7 +828,11 @@
    "kind": null,
    "url_sl": "/viri/kdo-smo",
    "url_en": "/viri/en/who-we-are",
-   "family": "reference"
+   "family": "reference",
+   "grid_en": "Who We Are",
+   "action_en": "Discover our vision for Slovenia.",
+   "grid_sl": "Kdo smo",
+   "action_sl": "Spoznajte vizijo za Slovenijo."
   },
   {
    "slug_sl": "pot-delanja-ucencev",
@@ -708,7 +856,11 @@
     "Disciple-Making Pathway",
     "Pot delanja učencev"
    ],
-   "family": "overview"
+   "family": "overview",
+   "grid_en": "Explore the\nPathway",
+   "action_en": "Explore the five movements.",
+   "grid_sl": "Raziščite pot",
+   "action_sl": "Spoznajte pet gibanj."
   },
   {
    "slug_sl": "izzivi",
@@ -718,8 +870,8 @@
    "title_sl": "Naredimo naslednji korak (Izzivi)",
    "file_sl": "Izzivi.pdf",
    "title_en": "Challenges",
-   "card_sl": "Poiščite izziv pri delanju učencev, ki ga prepoznate, in izberite en praktičen korak za ta teden.",
-   "card_en": "Find a disciple-making challenge you recognize and choose one practical step to try this week.",
+   "card_sl": "Kaj vas ovira, ko drugim pomagate slediti Jezusu? Izberite en korak, ki ga lahko naredite ta teden.",
+   "card_en": "Find a challenge you face as you help others follow Jesus. Choose one practical step to try this week.",
    "file_en": "Challenges.pdf",
    "movement": null,
    "ring": null,
@@ -727,15 +879,19 @@
    "notes": "Built from content/tools/izzivi.json. Situation to tool finder; basis for the 'next best resource' survey",
    "status": "built (sl + en)",
    "url_sl": "/viri/izzivi",
-   "url_en": "/viri/en/challenges"
+   "url_en": "/viri/en/challenges",
+   "grid_en": "Your next step",
+   "action_en": "Find a tool for your challenge.",
+   "grid_sl": "Naslednji\nkorak",
+   "action_sl": "Poiščite orodje za svoj izziv."
   },
   {
    "slug_sl": "pot-voditeljstva",
    "title_sl": "Pot voditeljstva",
    "file_sl": "Pot voditeljstva.pdf",
    "title_en": "Leadership Pathway",
-   "card_sl": "Spoznajte naše vloge pri delanju učencev.",
-   "card_en": "Explore our roles in disciple-making.",
+   "card_sl": "Spoznajte, kako voditelji na vsaki stopnji poti pomagajo drugim rasti in delati učence.",
+   "card_en": "See how leaders help others grow and make disciples at each stage of the pathway.",
    "file_en": "Leadership Pathway.pdf",
    "movement": null,
    "ring": null,
@@ -744,7 +900,11 @@
    "status": "built (sl + en)",
    "url_sl": "/viri/pot-voditeljstva",
    "url_en": "/viri/en/leadership-pathway",
-   "family": "overview"
+   "family": "overview",
+   "grid_en": "Leadership\nPathway",
+   "action_en": "Explore leadership roles.",
+   "grid_sl": "Pot\nvoditeljstva",
+   "action_sl": "Spoznajte voditeljske vloge."
   }
  ],
  "start_here": {

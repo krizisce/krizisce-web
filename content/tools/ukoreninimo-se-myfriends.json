@@ -20,22 +20,30 @@
      {
       "id": "gather",
       "h": "Zbirajmo se",
-      "t": "Opremite duhovno odprte prijatelje, da za Odkrivanje Svetega pisma zberejo svoj oikos – ljudi, ki jih že poznajo."
+      "t": "Opremite duhovno odprte prijatelje, da za Odkrivanje Svetega pisma zberejo svoj oikos – ljudi, ki jih poznajo.",
+      "grid": "5. Zbirajmo se",
+      "action": "Pomagajte prijatelju zbrati druge."
      },
      {
       "id": "discover",
       "h": "Odkrivajmo",
-      "t": "Raziskujte svetopisemsko zgodbo, da bi spoznali Jezusa. Berite, udejanjajte in delite Božjo besedo."
+      "t": "Raziskujte svetopisemsko zgodbo, da bi spoznali Jezusa. Berite, udejanjajte in delite Božjo besedo.",
+      "grid": "6. Odkrivajmo",
+      "action": "Odkrivajte Jezusa v Svetem pismu."
      },
      {
       "id": "celebrate",
       "h": "Praznujmo",
-      "t": "Tiste, ki so pripravljeni, povabite, naj se spreobrnejo in verujejo. Skupaj z njihovim oikosom praznujte novo življenje."
+      "t": "Tiste, ki so pripravljeni, povabite k spreobrnjenju in veri. Z njihovim oikosom praznujte novo življenje.",
+      "grid": "7. Praznujmo",
+      "action": "Praznujte novo življenje v Jezusu."
      },
      {
       "id": "commit",
       "h": "Posvetimo se",
-      "t": "Kot duhovna družina gradite skupno predanost Jezusu, drug drugemu in poslanstvu."
+      "t": "Kot duhovna družina gradite skupno predanost Jezusu, drug drugemu in poslanstvu.",
+      "grid": "8. Posvetimo se",
+      "action": "Skupaj sledite Jezusu."
      }
     ],
     "section_id": "root",
@@ -168,22 +176,30 @@
      {
       "id": "gather",
       "h": "Gather",
-      "t": "Equip spiritually open friends to gather their oikos, the people they already know, for Discovery Bible Study (DBS)."
+      "t": "Equip spiritually open friends to gather their oikos, the people they know, for Discovery Bible Study.",
+      "grid": "5. Gather",
+      "action": "Help friends gather a group."
      },
      {
       "id": "discover",
       "h": "Discover",
-      "t": "Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word."
+      "t": "Explore Scripture’s story to know Jesus. Read, apply, and share God’s Word.",
+      "grid": "6. Discover",
+      "action": "Discover Jesus in Scripture."
      },
      {
       "id": "celebrate",
       "h": "Celebrate",
-      "t": "Invite those ready to repent and believe. Celebrate new life with their oikos."
+      "t": "Invite those ready to repent and believe. Celebrate new life with their oikos.",
+      "grid": "7. Celebrate",
+      "action": "Celebrate new life in Jesus."
      },
      {
       "id": "commit",
       "h": "Commit",
-      "t": "Build shared commitment to Jesus, one another, and mission as a Spiritual Family."
+      "t": "Build shared commitment to Jesus, one another, and mission as a Spiritual Family.",
+      "grid": "8. Commit",
+      "action": "Follow Jesus together."
      }
     ],
     "section_id": "root",

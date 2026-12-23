@@ -26,19 +26,39 @@ class SecondReview(unittest.TestCase):
             self.assertEqual([len(g["items"]) for g in groups], [24, 22])
             self.assertTrue(groups[1]["numbered"])
             self.assertTrue(any(row.get("first_meeting") for g in groups for row in g["items"]))
-            guide = page("odkrivanje-svetega-pisma", lang).split('<section class="dbs-library"')[1].split('</section>')[0]
+            guide = page("odkrivanje-svetega-pisma", lang).split('id="b1-passages"')[1].split('</section>')[0]
             library = page("svetopisemski-sklopi", lang)
             for group in groups:
                 title = group["h"]
-                self.assertEqual(guide.count(title + "</h3>"), 1)
-                self.assertIn('</i>' + title + '</h3>', guide)
-                section = library.split('<summary id="' + group["id"] + '"')[1].split('</details>')[0]
-                rows = re.findall(r'<em style="font-style:normal"[^>]+>(.*?)</em>', section)
-                self.assertEqual(rows, [rich(item["t"]) for item in group["items"]])
+                self.assertEqual(guide.count(title + "</b></summary>"), 1)
+                self.assertIn('<summary><b>' + title + '</b></summary>', guide)
+                section = library.split('id="' + group["id"] + '"')[1].split('</details>')[0]
+                rows = re.findall(r'<span>([^<]*)</span><u>', section)
+                self.assertEqual(rows, [(str(n)+'. ' if group.get('numbered') else '')+rich(item["t"]) for n,item in enumerate(group["items"],1)])
             for slug in ("mestna-cerkev", "druzinska-miza"):
                 link = source(slug)[lang]["blocks"][0]["passages_from"]
                 key = link.get("section") or link["id"]
                 self.assertEqual(meeting_scripture_set(link, lang), library_set(by_id[key], lang))
+
+    def test_dbs_reading_order_and_drawings(self):
+        from kz_icons import assignment, inline_icon
+        for lang in ("en", "sl"):
+            html = page("odkrivanje-svetega-pisma", lang)
+            order = ['id="b1-stage-3"', 'id="tips"', 'class="guide wrap columns group-tips"',
+                     'id="b1-passages"', 'id="related-heading"', '<footer>']
+            self.assertEqual(sorted(order, key=html.index), order)
+            self.assertNotIn('data-coaching', html)
+            self.assertEqual(html.count('class="passage-set"'), 2)
+            for tag in ('nav', 'h2 class="stage-title"'):
+                parts = re.findall('<'+tag+r'[^>]*>(.*?)</'+tag.split()[0]+'>', html, re.S)
+                ids = re.findall(r'<use href="#(drawing-\d+)"', ''.join(parts))
+                self.assertEqual(len(ids), 3)
+                names = ['ui/recent-items', 'tool/odkrivanje-svetega-pisma', 'extra/disciple-making-lifestyle']
+                self.assertEqual([assignment(key)['icon'] for key in names], ['t:history', 't:book', 'l:footprints'])
+                for drawing, key in zip(ids, names):
+                    symbol = inline_icon(key).replace('width="24" height="24"', '')
+                    symbol = symbol.replace('<svg ', f'<symbol id="{drawing}" ', 1).replace('</svg>', '</symbol>')
+                    self.assertIn(symbol, html)
 
     def test_short_step_headings(self):
         for lang in ("en", "sl"):

@@ -38,6 +38,14 @@ def generate(directory):
         copy = {lang: example(lang) for lang in ("sl", "en")}
         copy["en"]["slug"] = "example-" + family
         tool, entry = resource(key, family, "abide", copy)
+        for lang in copy:
+            entry["grid_"+lang] = entry["title_"+lang]
+            entry["action_"+lang] = entry["card_"+lang]
+        # Disposable examples use an existing drawing in this temporary tree only.
+        manifest = directory / "content/icons/manifest.json"
+        registry = json.loads(manifest.read_text())
+        registry["aliases"]["tool/"+key] = "ui/library"
+        manifest.write_text(json.dumps(registry))
         data["tools"].append(entry)
         links[key] = ["primer-meeting" if family == "general" else "primer-general", "post", "izzivi"]
         (directory / "content/tools" / (key+".json")).write_text(json.dumps(tool))
@@ -57,7 +65,13 @@ class Local(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Build and validate without serving")
+    parser.add_argument("--site", type=int, help="Serve only the generated website at this loopback port")
     args = parser.parse_args()
+    if args.site:
+        with ThreadingHTTPServer(("127.0.0.1", args.site), partial(Local, directory=str(ROOT / "public"))) as server:
+            print(f"http://127.0.0.1:{args.site}/viri/", flush=True)
+            server.serve_forever()
+        sys.exit()
     with tempfile.TemporaryDirectory() as temp:
         generate(Path(temp))
         if not args.check:

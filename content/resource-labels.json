@@ -1,0 +1,850 @@
+{
+ "finder/headline": {
+  "en": "What would\nhelp today?",
+  "sl": "Kaj bi vam\ndanes pomagalo?"
+ },
+ "finder/example-1": {
+  "en": "I want to hear God’s voice",
+  "sl": "Želim slišati Božji glas"
+ },
+ "finder/example-2": {
+  "en": "Discovery Bible Study",
+  "sl": "Odkrivanje Svetega pisma"
+ },
+ "finder/example-3": {
+  "en": "How do I share my faith?",
+  "sl": "Kako naj delim svojo vero?"
+ },
+ "finder/example-4": {
+  "en": "John 3:16",
+  "sl": "Jn 3,16"
+ },
+ "finder/example-5": {
+  "en": "I feel far from God",
+  "sl": "Bog se zdi daleč"
+ },
+ "finder/example-6": {
+  "en": "Prayer Calendar",
+  "sl": "Molitveni koledar"
+ },
+ "finder/example-7": {
+  "en": "I feel anxious",
+  "sl": "Čutim tesnobo"
+ },
+ "finder/example-9": {
+  "en": "Fear and Anxiety",
+  "sl": "Strah in tesnoba"
+ },
+ "finder/example-10": {
+  "en": "I want to talk about Jesus",
+  "sl": "Želim govoriti o Jezusu"
+ },
+ "heading/pathway": {
+  "en": "Disciple-Making Pathway",
+  "sl": "Pot delanja učencev"
+ },
+ "heading/pathway/subtitle": {
+  "en": "Explore the five movements.",
+  "sl": "Spoznajte vseh pet gibanj."
+ },
+ "heading/abide": {
+  "en": "Abide in the Father",
+  "sl": "Prebivajmo v Očetu"
+ },
+ "heading/abide/subtitle": {
+  "en": "Meet with God and hear His voice.",
+  "sl": "Bodite z Bogom in mu prisluhnite."
+ },
+ "heading/sow": {
+  "en": "Sow Seeds of the Kingdom",
+  "sl": "Sejmo semena Kraljestva"
+ },
+ "heading/sow/subtitle": {
+  "en": "Talk with friends about Jesus.",
+  "sl": "Govorite s prijatelji o Jezusu."
+ },
+ "heading/root": {
+  "en": "Take Root in the Word",
+  "sl": "Ukoreninimo se v Božji besedi"
+ },
+ "heading/root/subtitle": {
+  "en": "Discover Scripture together.",
+  "sl": "Skupaj odkrivajte Sveto pismo."
+ },
+ "heading/grow": {
+  "en": "Grow into a Spiritual Family",
+  "sl": "Rastimo v duhovno družino"
+ },
+ "heading/grow/subtitle": {
+  "en": "Follow Jesus together.",
+  "sl": "Skupaj sledite Jezusu."
+ },
+ "heading/harvest": {
+  "en": "Multiply the Harvest",
+  "sl": "Pomnožimo žetev"
+ },
+ "heading/harvest/subtitle": {
+  "en": "Equip others to make disciples.",
+  "sl": "Opremite druge za delanje učencev."
+ },
+ "heading/network": {
+  "en": "Disciple-Making Network",
+  "sl": "Mreža delanja učencev"
+ },
+ "heading/network/subtitle": {
+  "en": "Serve alongside other teams.",
+  "sl": "Služite skupaj z drugimi ekipami."
+ },
+ "search/dbs-facilitate": {
+  "en": "Lead a Discovery Bible Study.",
+  "sl": "Vodite Odkrivanje Svetega pisma."
+ },
+ "search/dbs-guide": {
+  "en": "Open the full guide.",
+  "sl": "Odprite celoten vodnik."
+ },
+ "ui/tools": {
+  "en": "Tools",
+  "sl": "Orodja"
+ },
+ "ui/tools-and-sections": {
+  "en": "Tools and sections",
+  "sl": "Orodja in razdelki"
+ },
+ "ui/category-scripture-sets": {
+  "en": "Scripture Sets",
+  "sl": "Sklopi"
+ },
+ "ui/songs": {
+  "en": "Songs",
+  "sl": "Pesmi"
+ },
+ "ui/filter-search-results": {
+  "en": "Filter search results",
+  "sl": "Filtrirajte zadetke"
+ },
+ "ui/challenges": {
+  "en": "Challenges",
+  "sl": "Izzivi"
+ },
+ "ui/challenge": {
+  "en": "Challenge",
+  "sl": "Izziv"
+ },
+ "ui/scripture-sets": {
+  "en": "Scripture Sets",
+  "sl": "Svetopisemski sklopi"
+ },
+ "ui/scripture-set": {
+  "en": "Scripture Set",
+  "sl": "Svetopisemski sklop"
+ },
+ "ui/top-results": {
+  "en": "Top results",
+  "sl": "Najboljši zadetki"
+ },
+ "ui/show-all": {
+  "en": "Show all",
+  "sl": "Prikaži vse"
+ },
+ "ui/show-n-more": {
+  "en": "Show {n} more",
+  "sl": "Prikaži še {n}"
+ },
+ "ui/show-less": {
+  "en": "Show less",
+  "sl": "Prikaži manj"
+ },
+ "ui/show-fewer-challenges": {
+  "en": "Show fewer challenges",
+  "sl": "Prikaži manj izzivov"
+ },
+ "ui/no-resources-found-try-a-different-word": {
+  "en": "No resources found. Try a different word.",
+  "sl": "Ni zadetkov. Poskusite z drugo besedo."
+ },
+ "ui/closest-matches": {
+  "en": "Closest matches",
+  "sl": "Najbližji zadetki"
+ },
+ "ui/showing-n-of-total": {
+  "en": "Showing {n} of {total}",
+  "sl": "Prikazano {n} od {total}"
+ },
+ "ui/n-of-total": {
+  "en": "{n} of {total}",
+  "sl": "{n} od {total}"
+ },
+ "ui/n-results": {
+  "en": "{n} results",
+  "sl": "Število zadetkov · {n}"
+ },
+ "ui/n-result": {
+  "en": "{n} result",
+  "sl": "Število zadetkov · {n}"
+ },
+ "ui/show-all-n-results": {
+  "en": "Show all results ({n})",
+  "sl": "Prikaži vse zadetke ({n})"
+ },
+ "ui/active-category-count": {
+  "en": "{category} · {n}",
+  "sl": "{category} · {n}"
+ },
+ "ui/challenge-count": {
+  "en": "{n} / {total}",
+  "sl": "{n} / {total}"
+ },
+ "ui/resources": {
+  "en": "Resources",
+  "sl": "Viri"
+ },
+ "ui/share-resources": {
+  "en": "Share resources",
+  "sl": "Deli vire"
+ },
+ "ui/search-resources": {
+  "en": "Search resources",
+  "sl": "Iščite po virih"
+ },
+ "ui/clear-search": {
+  "en": "Clear search",
+  "sl": "Počisti iskanje"
+ },
+ "ui/switch-to-slovenian-sloven-ina": {
+  "en": "Switch to Slovenian · Slovenščina",
+  "sl": "Preklopi na angleščino · English"
+ },
+ "ui/light-mode": {
+  "en": "Switch to light mode",
+  "sl": "Preklopi na svetli način"
+ },
+ "ui/dark-mode": {
+  "en": "Switch to dark mode",
+  "sl": "Preklopi na temni način"
+ },
+ "ui/switch-to-grid-view": {
+  "en": "Switch to grid view",
+  "sl": "Preklopi na mrežni prikaz"
+ },
+ "ui/switch-to-list-view": {
+  "en": "Switch to list view",
+  "sl": "Preklopi na prikaz seznama"
+ },
+ "ui/expand-all": {
+  "en": "Expand all",
+  "sl": "Razširi vse"
+ },
+ "ui/collapse-all": {
+  "en": "Collapse all",
+  "sl": "Strni vse"
+ },
+ "ui/copy-link": {
+  "en": "Copy link",
+  "sl": "Kopiraj povezavo"
+ },
+ "ui/print-this-page": {
+  "en": "Print this page",
+  "sl": "Natisni stran"
+ },
+ "ui/close": {
+  "en": "Close",
+  "sl": "Zapri"
+ },
+ "ui/link-copied": {
+  "en": "Link copied",
+  "sl": "Povezava kopirana"
+ },
+ "ui/copy-the-selected-link": {
+  "en": "Copy the selected link.",
+  "sl": "Kopirajte izbrano povezavo."
+ },
+ "share/url": {
+  "en": "URL",
+  "sl": "URL"
+ },
+ "brand/name": {
+  "en": "Križišče",
+  "sl": "Križišče"
+ },
+ "meta/title": {
+  "en": "Resources | Križišče",
+  "sl": "Viri | Križišče"
+ },
+ "meta/description": {
+  "en": "Practical resources for your next step on the Disciple-Making Pathway.",
+  "sl": "Praktični viri za naslednji korak na Poti delanja učencev."
+ },
+ "svetopisemski-sklopi/guide/sets-exploring-jesus": {
+  "en": "Start here with someone who’s new to the Bible or unsure about Jesus.",
+  "sl": "Začnite tukaj, če nekdo še ne pozna Svetega pisma ali ni prepričan, kaj naj si misli o Jezusu."
+ },
+ "svetopisemski-sklopi/guide/sets-discipleship-and-community": {
+  "en": "Explore how to follow Jesus, pray together and care for one another.",
+  "sl": "Odkrijte, kako slediti Jezusu, skupaj moliti in skrbeti drug za drugega."
+ },
+ "svetopisemski-sklopi/guide/sets-men": {
+  "en": "Talk with other men about pressure, faith and being honest with each other.",
+  "sl": "Z drugimi moškimi se pogovarjajte o pritiskih, veri in iskrenosti."
+ },
+ "svetopisemski-sklopi/guide/sets-women": {
+  "en": "Read about women of faith and talk about change, disappointment, and boundaries.",
+  "sl": "Spoznajte ženske vere iz Svetega pisma in se pogovorite o spremembah, razočaranjih in postavljanju meja."
+ },
+ "svetopisemski-sklopi/guide/sets-singles": {
+  "en": "Explore what it means to be single, to face loneliness or to look for a partner.",
+  "sl": "Pogovorite se o samskem življenju, osamljenosti in iskanju partnerja."
+ },
+ "svetopisemski-sklopi/guide/sets-marriage": {
+  "en": "Read as a couple about growing closer and working through conflict.",
+  "sl": "Z zakoncem preberite, kako se lahko zbližata in rešujeta nesoglasja."
+ },
+ "svetopisemski-sklopi/guide/sets-parenting": {
+  "en": "Find help with raising children, from the early years through the teens.",
+  "sl": "Poiščite pomoč pri vzgoji otrok od zgodnjega otroštva do najstništva."
+ },
+ "svetopisemski-sklopi/guide/sets-families-and-kids": {
+  "en": "Read stories about Jesus with children and talk about life at home.",
+  "sl": "Z otroki berite zgodbe o Jezusu in se pogovarjajte o življenju doma."
+ },
+ "svetopisemski-sklopi/guide/sets-youth": {
+  "en": "Talk with teens about fitting in, finding friends and making tough choices.",
+  "sl": "Z najstniki se pogovarjajte o pripadnosti, prijateljstvu in težkih odločitvah."
+ },
+ "svetopisemski-sklopi/guide/sets-marketplace": {
+  "en": "Explore how faith shapes your work, from everyday stress to hard decisions.",
+  "sl": "Odkrijte, kako vera vpliva na vaše delo, ko ste pod stresom ali pred težko odločitvijo."
+ },
+ "svetopisemski-sklopi/guide/sets-special-needs": {
+  "en": "Find passages for times of worry, illness, money trouble or change.",
+  "sl": "Poiščite odlomke za čas skrbi, bolezni, denarnih težav ali sprememb."
+ },
+ "svetopisemski-sklopi/guide/sets-recovery": {
+  "en": "Read with someone facing grief, healing from hurt or breaking a habit.",
+  "sl": "Berite z nekom, ki žaluje, okreva po težki izkušnji ali želi opustiti slabo navado."
+ },
+ "izzivi/prompt/read-together": {
+  "en": "How can I help friends read the Bible?",
+  "sl": "Kako s prijatelji brati Sveto pismo?"
+ },
+ "izzivi/prompt/read-together/short": {
+  "en": "Help friends read the Bible?",
+  "sl": "Brati Sveto pismo s prijatelji?"
+ },
+ "izzivi/prompt/read-together/narrow": {
+  "en": "How do we read the Bible?",
+  "sl": "Skupaj brati Sveto pismo?"
+ },
+ "izzivi/starter/title": {
+  "en": "Just getting started?",
+  "sl": "Ste šele na začetku?"
+ },
+ "izzivi/starter/subtitle": {
+  "en": "Try one small step",
+  "sl": "Poskusite z majhnim korakom"
+ },
+ "ui/choose-passage": {
+  "en": "Choose a passage",
+  "sl": "Izberite odlomek"
+ },
+ "ui/example": {
+  "en": "See an example",
+  "sl": "Poglejte primer"
+ },
+ "ui/select": {
+  "en": "Select",
+  "sl": "Izberi"
+ },
+ "ui/selected": {
+  "en": "Selected",
+  "sl": "Izbrano"
+ },
+ "ui/change": {
+  "en": "Change",
+  "sl": "Zamenjaj"
+ },
+ "ui/first-step": {
+  "en": "Your First Step",
+  "sl": "Vaš prvi korak"
+ },
+ "ui/read-more": {
+  "en": "Read more",
+  "sl": "Preberite več"
+ },
+ "ui/read-less": {
+  "en": "Read less",
+  "sl": "Prikaži manj"
+ },
+ "search/browse-again": {
+  "en": "Clear search and browse all resources",
+  "sl": "Počisti iskanje in prebrskaj vse vire"
+ },
+ "ui/collapse": {
+  "en": "Collapse",
+  "sl": "Strni"
+ },
+ "ui/back-to-top": {
+  "en": "Back to top",
+  "sl": "Na vrh"
+ },
+ "ui/next-steps": {
+  "en": "Next steps",
+  "sl": "Naslednji koraki"
+ },
+ "ui/connect": {
+  "en": "Connect with us",
+  "sl": "Stopite v stik z nami"
+ },
+ "ui/all-resources": {
+  "en": "All resources",
+  "sl": "Vsi viri"
+ },
+ "ui/share-page": {
+  "en": "Share this page",
+  "sl": "Deli stran"
+ },
+ "ui/share-section": {
+  "en": "Share",
+  "sl": "Deli"
+ },
+ "ui/page-link": {
+  "en": "Page link",
+  "sl": "Povezava do strani"
+ },
+ "ui/download-pdf": {
+  "en": "Download PDF",
+  "sl": "Prenesi PDF"
+ },
+ "sets/search": {
+  "en": "Search Scripture sets",
+  "sl": "Iščite po sklopih"
+ },
+ "sets/placeholder": {
+  "en": "Title, topic, or Bible reference",
+  "sl": "Naslov, tema ali svetopisemski sklic"
+ },
+ "sets/all": {
+  "en": "All categories",
+  "sl": "Vse kategorije"
+ },
+ "sets/empty": {
+  "en": "No Scripture sets match your search.",
+  "sl": "Noben sklop ne ustreza iskanju."
+ },
+ "sets/reset": {
+  "en": "Clear search and show all Scripture sets",
+  "sl": "Počistite iskanje in prikažite vse svetopisemske sklope"
+ },
+ "sets/passage-hint": {
+  "en": "Select a reference to open the DBS questions with that passage already selected.",
+  "sl": "Izberite svetopisemski sklic. Odprejo se vprašanja za Odkrivanje Svetega pisma z izbranim odlomkom."
+ },
+ "counts/set/one": {
+  "en": "{n} set",
+  "sl": "{n} sklop"
+ },
+ "counts/set/two": {
+  "en": "{n} sets",
+  "sl": "{n} sklopa"
+ },
+ "counts/set/few": {
+  "en": "{n} sets",
+  "sl": "{n} sklopi"
+ },
+ "counts/set/other": {
+  "en": "{n} sets",
+  "sl": "{n} sklopov"
+ },
+ "dbs/recap/help": {
+  "en": "Ask first. Notes stay in this tab only.",
+  "sl": "Prej vprašaj. Zapiski le v tem zavihku."
+ },
+ "dbs/notes/next-meeting": {
+  "en": "Ask who else would like to lead the whole meeting next time. Offer to prepare together.",
+  "sl": "Vprašaj, kdo drug bi želel naslednjič voditi celotno srečanje. Predlagaj, da se pripravita skupaj."
+ },
+ "dbs/first/activate": {
+  "en": "Turn on First meeting",
+  "sl": "Vklopi prvo srečanje"
+ },
+ "dbs/first/sharing": {
+  "en": "At your first meeting, skip this question and the one before it.",
+  "sl": "Na prvem srečanju preskoči to in prejšnje vprašanje."
+ },
+ "dbs/first/link": {
+  "en": "Start your first DBS",
+  "sl": "Začni prvo Odkrivanje Svetega pisma"
+ },
+ "dbs/recap/switch-title": {
+  "en": "Keep this recap?",
+  "sl": "Želiš obdržati povzetek?"
+ },
+ "dbs/recap/switch-body": {
+  "en": "If you’re starting a new meeting, clear all responses and next meeting details from this tab. If it’s the same meeting, keep the recap.",
+  "sl": "Če začenjaš novo srečanje, izbriši vse odgovore in podatke o naslednjem srečanju iz tega zavihka. Če nadaljuješ isto srečanje, obdrži povzetek."
+ },
+ "dbs/recap/keep": {
+  "en": "Keep recap",
+  "sl": "Obdrži povzetek"
+ },
+ "dbs/recap/reset": {
+  "en": "Clear recap and continue",
+  "sl": "Izbriši povzetek in nadaljuj"
+ },
+ "dbs/recap/cancel": {
+  "en": "Cancel",
+  "sl": "Prekliči"
+ },
+ "meeting/example": {
+  "en": "See an example",
+  "sl": "Poglej primer"
+ },
+ "meeting/speaker/friend": {
+  "en": "Friend",
+  "sl": "Prijatelj"
+ },
+ "meeting/speaker/you": {
+  "en": "You",
+  "sl": "Ti"
+ },
+ "dbs/examples/last-step/1": {
+  "en": "Honestly, I never called him.",
+  "sl": "Iskreno povedano, nisem ga poklical."
+ },
+ "dbs/examples/last-step/2": {
+  "en": "Thanks for sharing that. What got in the way?",
+  "sl": "Hvala, da si to povedal. Kaj te je zadržalo?"
+ },
+ "dbs/examples/last-step/3": {
+  "en": "I was nervous about how he’d respond.",
+  "sl": "Skrbelo me je, kako se bo odzval."
+ },
+ "dbs/examples/last-step/4": {
+  "en": "How could we help you take that step this week?",
+  "sl": "Kako ti lahko ta teden pomagamo narediti ta korak?"
+ },
+ "dbs/examples/stay-in-the-passage/scene": {
+  "en": "The group is reading Luke 15:11–32.",
+  "sl": "Skupina bere Lk 15,11–32."
+ },
+ "dbs/examples/stay-in-the-passage/1": {
+  "en": "I think the father was waiting for his son to apologize.",
+  "sl": "Mislim, da je oče čakal, da se mu sin opraviči."
+ },
+ "dbs/examples/stay-in-the-passage/2": {
+  "en": "Let’s read verse 20 again. What does the father do before his son says anything?",
+  "sl": "Še enkrat preberimo 20. vrstico. Kaj naredi oče, še preden sin kaj reče?"
+ },
+ "dbs/examples/i-will-note/1": {
+  "en": "I want to be more forgiving.",
+  "sl": "Rad bi večkrat odpustil drugim."
+ },
+ "dbs/examples/i-will-note/2": {
+  "en": "Who came to mind as we read this passage?",
+  "sl": "Na koga si pomislil, ko smo brali ta odlomek?"
+ },
+ "dbs/examples/i-will-note/3": {
+  "en": "My brother.",
+  "sl": "Na brata."
+ },
+ "dbs/examples/i-will-note/4": {
+  "en": "What could you do this week?",
+  "sl": "Kaj bi lahko naredil ta teden?"
+ },
+ "dbs/examples/i-will-note/5": {
+  "en": "I will call him on Tuesday and ask if we can talk.",
+  "sl": "V torek ga bom poklical in vprašal, ali se lahko pogovoriva."
+ },
+ "dbs/notes/last-step": {
+  "en": "At your first meeting, skip this question and the next one. After that, these questions help us grow and hold one another accountable. Give everyone a chance to share.",
+  "sl": "Na prvem srečanju preskoči to in naslednje vprašanje. Pozneje nam ti dve vprašanji pomagata rasti in biti odgovorni drug drugemu. Vsakemu daj priložnost, da pove, kako mu je šlo."
+ },
+ "dbs/notes/sharing": {
+  "en": "When appropriate, take time to pray for the people you’ve shared with, asking God to help them come to know Him.",
+  "sl": "Po potrebi si vzemi čas za molitev za ljudi, s katerimi deliš, da bi tudi oni spoznali Boga."
+ },
+ "meeting/guide": {
+  "en": "Full guide",
+  "sl": "Celoten vodnik"
+ },
+ "meeting/first": {
+  "en": "First meeting",
+  "sl": "Prvo srečanje"
+ },
+ "meeting/first_help": {
+  "en": "Hides questions about commitments and sharing from your previous meeting.",
+  "sl": "Skrije vprašanja o korakih in deljenju z zadnjega srečanja."
+ },
+ "meeting/mentor_help": {
+  "en": "Hides the question about the previous meeting’s “I will” step.",
+  "sl": "Skrije vprašanje o koraku »Jaz bom …« z zadnjega srečanja."
+ },
+ "meeting/suggestion": {
+  "en": "Suggested for your first meeting",
+  "sl": "Predlog za prvo srečanje"
+ },
+ "meeting/ask": {
+  "en": "Ask us about coaching",
+  "sl": "Vprašaj nas o coachingu"
+ },
+ "meeting/choose": {
+  "en": "Choose a passage",
+  "sl": "Izberi odlomek"
+ },
+ "meeting/other_search": {
+  "en": "Search by set, topic, or Scripture reference",
+  "sl": "Išči po sklopu, temi ali svetopisemskem sklicu"
+ },
+ "meeting/empty": {
+  "en": "No matching passages.",
+  "sl": "Ni zadetkov."
+ },
+ "meeting/use": {
+  "en": "Use passage",
+  "sl": "Uporabi odlomek"
+ },
+ "meeting/clear": {
+  "en": "Remove selection",
+  "sl": "Odstrani izbiro"
+ },
+ "meeting/bookmark": {
+  "en": "Download bookmark PDF",
+  "sl": "Prenesi zaznamek v obliki PDF"
+ },
+ "dbs/stage/back": {
+  "en": "Back",
+  "sl": "Nazaj"
+ },
+ "dbs/stage/up": {
+  "en": "Up",
+  "sl": "Navzgor"
+ },
+ "dbs/stage/forward": {
+  "en": "Forward",
+  "sl": "Naprej"
+ },
+ "meeting/settings/meeting-settings": {
+  "en": "Meeting settings",
+  "sl": "Nastavitve srečanja"
+ },
+ "meeting/settings/meeting-view": {
+  "en": "Meeting view",
+  "sl": "Pogled srečanja"
+ },
+ "meeting/settings/facilitate": {
+  "en": "Facilitate",
+  "sl": "Moderiraj"
+ },
+ "meeting/settings/facilitate-view": {
+  "en": "Facilitate view",
+  "sl": "Pogled za moderiranje"
+ },
+ "meeting/settings/continuous-scroll": {
+  "en": "Continuous scroll",
+  "sl": "Neprekinjeno pomikanje"
+ },
+ "meeting/settings/three-pages": {
+  "en": "Three pages",
+  "sl": "Tri strani"
+ },
+ "meeting/settings/meeting-stages": {
+  "en": "Meeting stages",
+  "sl": "Deli srečanja"
+ },
+ "meeting/settings/keep-screen-awake": {
+  "en": "Keep screen awake",
+  "sl": "Ohrani zaslon vklopljen"
+ },
+ "meeting/settings/unavailable-in-this-browser": {
+  "en": "Unavailable in this browser.",
+  "sl": "V tem brskalniku ni na voljo."
+ },
+ "meeting/settings/your-device-couldn-t-keep-the-scr": {
+  "en": "Your device couldn’t keep the screen awake.",
+  "sl": "Zaslon ne more ostati vklopljen."
+ },
+ "meeting/settings/your-screen-stays-on-while-this-t": {
+  "en": "Your screen stays on while this tab is active.",
+  "sl": "Zaslon ostane vklopljen, dokler je ta zavihek aktiven."
+ },
+ "meeting/passage/include-passage": {
+  "en": "Include passage",
+  "sl": "Vključi odlomek"
+ },
+ "meeting/passage/general-guide": {
+  "en": "General guide",
+  "sl": "Splošni vodnik"
+ },
+ "meeting/passage/search-sets-topics-or-passages": {
+  "en": "Search sets, topics or passages",
+  "sl": "Išči po sklopih, temah ali odlomkih"
+ },
+ "meeting/passage/browse-by-category": {
+  "en": "Browse by category",
+  "sl": "Po kategorijah"
+ },
+ "meeting/passage/save-passage-on-this-device": {
+  "en": "Save passage on this device",
+  "sl": "Shrani odlomek v tej napravi"
+ },
+ "meeting/passage/remove-bookmark": {
+  "en": "Remove bookmark",
+  "sl": "Odstrani zaznamek"
+ },
+ "meeting/passage/bookmarks-unavailable-in-this-bro": {
+  "en": "Bookmarks unavailable in this browser.",
+  "sl": "V tem brskalniku zaznamki niso na voljo."
+ },
+ "meeting/passage/saved-passages": {
+  "en": "Saved passages",
+  "sl": "Shranjeni odlomki"
+ },
+ "meeting/passage/copy-the-selected-link": {
+  "en": "Copy the selected link.",
+  "sl": "Kopiraj izbrano povezavo."
+ },
+ "dbs/recap/title": {
+  "en": "Group recap",
+  "sl": "Povzetek srečanja"
+ },
+ "dbs/recap/action": {
+  "en": "Record responses",
+  "sl": "Zapiši odgovore"
+ },
+ "dbs/recap/info": {
+  "en": "About recording responses",
+  "sl": "O zapisovanju odgovorov"
+ },
+ "dbs/recap/explanation": {
+  "en": "Record only what each person agrees to share. Use the recap to follow up and celebrate steps of faith together. Notes are stored temporarily in this tab on this device. Saving a passage never saves responses.",
+  "sl": "Zapiši le odgovore, ki jih smeš deliti s skupino. Ob povzetku se lahko pozneje pogovorite, kako vam je šlo, in se skupaj veselite korakov vere. Zapiski so začasno shranjeni le v tem zavihku na tej napravi. Ko shraniš odlomek, se odgovori ne shranijo z njim."
+ },
+ "dbs/recap/name": {
+  "en": "Name",
+  "sl": "Ime"
+ },
+ "dbs/recap/step": {
+  "en": "I will…",
+  "sl": "Jaz bom …"
+ },
+ "dbs/recap/person": {
+  "en": "Who I’ll share with",
+  "sl": "S kom bom delil/-a"
+ },
+ "dbs/recap/meeting": {
+  "en": "Next meeting",
+  "sl": "Naslednje srečanje"
+ },
+ "dbs/recap/clear": {
+  "en": "Clear recap",
+  "sl": "Izbriši povzetek"
+ },
+ "dbs/recap/confirm": {
+  "en": "Clear all responses, the selected passage, and the next meeting details from this tab?",
+  "sl": "Želiš izbrisati vse odgovore, izbrani odlomek in podatke o naslednjem srečanju v tem zavihku?"
+ },
+ "dbs/recap/unavailable": {
+  "en": "Temporary storage is unavailable. Copy your recap before leaving this page.",
+  "sl": "Začasno shranjevanje ni na voljo. Preden zapustiš stran, kopiraj povzetek."
+ },
+ "dbs/recap/add": {
+  "en": "Add a person",
+  "sl": "Dodaj osebo"
+ },
+ "dbs/recap/remove": {
+  "en": "Remove entry",
+  "sl": "Odstrani vnos"
+ },
+ "dbs/recap/copy": {
+  "en": "Copy recap",
+  "sl": "Kopiraj povzetek"
+ },
+ "dbs/recap/share": {
+  "en": "Share recap",
+  "sl": "Deli povzetek"
+ },
+ "dbs/recap/copied": {
+  "en": "Recap copied.",
+  "sl": "Povzetek je kopiran."
+ },
+ "dbs/recap/fallback": {
+  "en": "Select and copy the recap below.",
+  "sl": "Označi in kopiraj spodnji povzetek."
+ },
+ "meeting/recorder/responses": {
+  "en": "Responses",
+  "sl": "Odgovori"
+ },
+ "meeting/recorder/entry-removed": {
+  "en": "Entry removed",
+  "sl": "Vnos odstranjen"
+ },
+ "meeting/recorder/undo": {
+  "en": "Undo",
+  "sl": "Razveljavi"
+ },
+ "meeting/recorder/expand-recorder": {
+  "en": "Expand recorder",
+  "sl": "Razširi obrazec"
+ },
+ "meeting/recorder/show-guide": {
+  "en": "Show guide",
+  "sl": "Pokaži vodnik"
+ },
+ "meeting/recorder/add-a-response-first": {
+  "en": "Add a response first.",
+  "sl": "Najprej vnesi odgovor."
+ },
+ "dbs/guide/invitation": {
+  "en": "First time leading? Open the full guide",
+  "sl": "Prvič vodiš? Oglej si celoten vodnik"
+ },
+ "resources/next-step/title": {
+  "en": "Not sure where to start?",
+  "sl": "Ne veste, kje začeti?"
+ },
+ "resources/next-step/description": {
+  "en": "Find a situation you recognize and discover one practical step you can take this week.",
+  "sl": "Poiščite izziv, s katerim se srečujete, in izberite en konkreten korak, ki ga lahko naredite ta teden."
+ },
+ "resources/next-step/action": {
+  "en": "Find your next step",
+  "sl": "Poiščite svoj naslednji korak"
+ },
+ "resources/coaching/title": {
+  "en": "Become a disciple-maker",
+  "sl": "Postanite učenec, ki dela učence"
+ },
+ "resources/coaching/description": {
+  "en": "Talk with a coach about how to help a friend take the next step with Jesus.",
+  "sl": "S coachem se pogovorite, kako lahko prijatelju pomagate narediti naslednji korak z Jezusom."
+ },
+ "resources/coaching/mobile-action": {
+  "en": "Talk with a coach about helping a friend follow Jesus.",
+  "sl": "S coachem se pogovorite, kako prijatelju pomagati slediti Jezusu."
+ },
+ "resources/browse": {
+  "en": "Browse all resources",
+  "sl": "Prebrskajte vse vire"
+ },
+ "finder/example-11": {
+  "en": "I don’t feel qualified",
+  "sl": "Ali sem dovolj usposobljen/-a?"
+ },
+ "finder/example-12": {
+  "en": "Everything depends on me",
+  "sl": "Vse je odvisno od mene"
+ },
+ "resources/training/myfriends": {
+  "en": "Learn to pray with friends and help them discover Jesus for themselves.",
+  "sl": "Naučite se moliti s prijatelji in jim pomagati, da sami odkrivajo Jezusa."
+ },
+ "resources/training/itgm": {
+  "en": "Learn to gather a team and start a community of faith where you live.",
+  "sl": "Naučite se zbrati ekipo in v svojem kraju začeti novo skupnost vere."
+ },
+ "resources/next-step/mobile-action": {
+  "en": "Choose a challenge and find one step to try this week.",
+  "sl": "Izberite izziv in en korak, ki ga lahko naredite ta teden."
+ }
+}
