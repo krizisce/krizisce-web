@@ -1367,7 +1367,7 @@ def tool_ui(tool_id, lang):
     return UI[lang]
 
 
-def related_section(tool_id, lang, divider=False):
+def related_section(tool_id, lang, divider=False, *, all_resources=None):
     from build_viri import SL, EN, contact_form
 
     slugs = RELATED_TOOLS.get(tool_id, [])
@@ -1379,15 +1379,20 @@ def related_section(tool_id, lang, divider=False):
     u = tool_ui(tool_id, lang)
     suffix = u["more"].removeprefix(u["more_short"])
     library_label = f'<span>{esc(u["more_short"])}<span class="library-suffix">{esc(suffix)}</span></span>'
+    heading, more, disclosure = esc(u['related']), esc(u['more']), ''
+    if all_resources:
+        heading += '<span class="trio" aria-hidden="true"><i></i><i></i><i></i></span>'
+        more = library_label = all_resources
+        disclosure = '<i class="plus" aria-hidden="true"></i>'
     section_break = '      <div class="kz-break" aria-hidden="true"></div>\n' if divider else ""
     return f"""<section class="tool-related paper" aria-labelledby="related-heading">
     <div class="wrap">
-{section_break}      <h2 id="related-heading">{esc(u['related'])}</h2>
+{section_break}      <h2 id="related-heading">{heading}</h2>
       {tool_cards(tools, lang, guide=True)}
       <div class="related-actions">
-        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}</button>
+        <button class="btn related-connect" type="button" id="contact-toggle" aria-expanded="false" aria-controls="tool-contact" hidden>{esc(u['connect'])}{disclosure}</button>
         <noscript><a class="btn" href="mailto:info@krizisce.com">{esc(u['connect'])}</a></noscript>
-        <a class="btn related-more" href="{u['index']}#tool-library" aria-label="{esc(u['more'])}">{library_label}</a>
+        <a class="btn related-more" href="{u['index']}#tool-library" aria-label="{more}">{library_label}</a>
       </div>
       <div class="related-contact" id="tool-contact" hidden>
         {contact_form(SL if lang == "sl" else EN)}

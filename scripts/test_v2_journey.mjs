@@ -57,7 +57,7 @@ try{
    await click('[data-open=settings]');await click('[data-mode=facilitate]');
    await click('header button');
    await check('q("#qr svg")&&q("#share input[type=url]").value.includes("set=")&&!JSON.stringify([history.state,location.href,q("#language").href,q("#share input[type=url]").value,localStorage]).includes("DisposableDraft")');
-   await click('#include');await check('!q("#share input[type=url]").value.includes("ref=")');
+   await check('!q("#include")&&q("#selection p").textContent.includes(new URL(q("#share input[type=url]").value).searchParams.get("ref"))');
    await run('q("#share").close()');
    await check('!errors.length');
    await backSet();await backHome();

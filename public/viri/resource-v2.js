@@ -306,6 +306,14 @@ if($('#sets')){
   const select=$('#category'), sets=$$('.set'), categories=$$('.category');
   // Recommendations are the original nodes. Remember each category across promotion.
   const suggested=$('#suggested');
+  const resetResults=()=>{
+    const top=scrollY+$('#sets').getBoundingClientRect().top-$('.searchbar').getBoundingClientRect().height-$('header').offsetHeight;
+    scrollTo({top:Math.ceil(top),behavior:'instant'});
+  };
+  if(suggested){
+    const hint=field.placeholder;
+    new ResizeObserver(()=>{field.placeholder=field.clientWidth<280?labels['sets/search']:hint}).observe(field);
+  }
   const promoted=suggested?suggested.dataset.ids.split(' ').map(id=>document.getElementById(id)):[];
   const owners=new Map(sets.map(set=>[set,set.closest('.category')]));
   // A matched reading is either a search result or part of its open set. Move
@@ -328,7 +336,7 @@ if($('#sets')){
     dismiss($('#categories'),'',()=>{
       filter();
       select.focus({preventScroll:true});
-      if($('.sets'))$('#sets').scrollIntoView({block:'start'});
+      if(!suggested)resetResults();
     });
   };
   function filter(){
@@ -405,10 +413,10 @@ if($('#sets')){
     }
     $('#count').textContent=labels['counts/set/'+plural.select(count)].replace('{n}',count);
     $('#empty').hidden=count>0;
-    if($('#suggested')){
+    select.setAttribute('aria-label',$('span',select).textContent);
+    if(suggested){
       $('#suggested').hidden=$('.browse-label').hidden=!!active;
       select.classList.toggle('filtered',!!select.value);
-      select.setAttribute('aria-label',$('span',select).textContent);
       $('#picker .dialog-body').scrollTop=0;
     }
     markedReading();
@@ -417,10 +425,9 @@ if($('#sets')){
   if(suggested)document.addEventListener('toggle',e=>e.target.syncHits?.(),true);
   $('#empty').onclick=()=>{select.value='';clearButton.click()};
   field.addEventListener('input',()=>{
+    const pinned=!suggested&&$('.searchbar').getBoundingClientRect().top<=$('header').offsetHeight+1;
     filter();
-    if($('.sets')&&$('.searchbar').getBoundingClientRect().top<=sticky()-$('.searchbar').offsetHeight+1){
-      $('#sets').scrollIntoView();
-    }
+    if(pinned)resetResults();
   });
   filter();
   if($('.sets')){
@@ -445,12 +452,21 @@ if($('#sets')){
 }
 
 // A wrapped heading uses the unused part of its first line, never a centered rule.
-const ruled=$$('.stage-title>span+span,.guide-subtitle,.browse-label,#tips h2');
+const ruled=$$('.stage-title>span+span,.guide-subtitle,.browse-label,.ruled,#related-heading');
 function rulePosition(el){
   const range=document.createRange();
-  range.selectNodeContents(el);
-  const first=range.getClientRects()[0];
-  if(first)el.style.setProperty('--line-start',Math.min(el.clientWidth,first.right-el.getBoundingClientRect().left+11)+'px');
+  // Localized headings can have more than one inline run on the first line.
+  const text=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  let right=0,center;
+  while(text.nextNode()){
+    range.selectNodeContents(text.currentNode);
+    for(const rect of range.getClientRects()){
+      if(!rect.width)continue;
+      center??=rect.top+rect.height/2;
+      if(rect.top<=center&&rect.bottom>=center)right=Math.max(right,rect.right);
+    }
+  }
+  if(right)el.style.setProperty('--line-start',Math.min(el.clientWidth,right-el.getBoundingClientRect().left+11)+'px');
 }
 const ruledSize=new ResizeObserver(entries=>entries.forEach(e=>rulePosition(e.target)));
 for(const el of ruled)ruledSize.observe(el);

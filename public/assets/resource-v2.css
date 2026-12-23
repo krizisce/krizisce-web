@@ -31,7 +31,7 @@ summary:after,.plus:after,#browse:after,.intro strong:after{
 }
 details[open]>summary:after,[aria-expanded=true] .plus:after,#browse[aria-expanded=true]:after,.intro[open] strong:after{rotate:45deg;--weight:2.95px}
 :is(summary,#browse):is(:hover,:active,:focus-visible):after,:is(button,summary):is(:hover,:active,:focus-visible) :is(.plus,strong):after{scale:1.2}
-:is(.more,.show-all,.intro strong,.example summary,[data-collapse],#invitation,#b1-passages>a){
+:is(.more,.show-all,.intro strong,.example summary,[data-collapse],#invitation,.browse-sets){
  display:flex;width:fit-content;max-width:100%;margin-left:auto;padding:8px 12px;min-height:44px;
  align-items:center;gap:6px;border-radius:10px;font:600 .9375rem/1.35 "Schibsted Grotesk";color:var(--sub)
 }
@@ -43,16 +43,18 @@ header button,#language,.theme-choice,footer a,header a,[data-open=settings],#cl
 }
 header button{width:44px}
 :where(header button,header a,footer a,.theme-choice,[data-open=settings]):is(:hover,:active,:focus-visible){background-color:var(--flat)}
-footer .credits{margin-top:12px;border-top:1px solid var(--line);gap:2px}
-footer .credits small{line-height:1.5}
-#language,footer .credits a{padding-inline:9px}
-footer .footer-brand img{width:min(42vw,189px);height:auto;aspect-ratio:1681/356}
-footer .theme-choice{width:44px}
-footer .theme-choice span{display:flex}
-footer .credits small{display:block}
-#theme-system{padding-inline:10px;font-size:.875rem}
+footer .footer-brand{justify-self:start}
+footer .footer-brand:is(:hover,:active,:focus-visible){background:none;transform:none}
+footer .footer-brand img{height:27px;width:auto;max-width:100%}
+.footer-tools{display:flex;gap:1px;align-items:center;justify-content:end;position:relative}
+.footer-tools :is(#language,.theme-choice){width:44px;justify-content:center}
+.footer-tools .theme-choice span{display:flex}
+#theme-system{font-size:.875rem;order:-1;padding-inline:8px}
 #theme-system:is(:hover,:active,:focus-visible){background:var(--flat)}
-@media(max-width:370px){footer .wrap{gap:4px}footer .footer-brand img{max-width:38vw}}
+@media(max-width:379px){
+ .footer-tools{flex-wrap:wrap;max-width:90px}
+ #theme-system{order:1}
+}
 #clear:is(:hover,:active,:focus-visible){background-color:color-mix(in srgb,currentColor 14%,transparent)}
 #clear:focus-visible{outline-offset:-3px}
 .hero{cursor:text}
@@ -78,19 +80,19 @@ svg{width:24px;height:24px;flex-shrink:0;vertical-align:middle}
 .arrow:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-left:-10px}
 header,.searchbar,#filters{position:sticky;top:0;background:var(--page);z-index:5;border-bottom:1px solid var(--line)}
 header{padding-top:env(safe-area-inset-top);z-index:8}
-header .wrap,footer .wrap,.actions,.dialog-head,.title,.field,.row,.training b,#matches h3{display:flex;align-items:center;gap:12px}
+header .wrap,.actions,.dialog-head,.title,.field,.row,.training b,#matches h3{display:flex;align-items:center;gap:12px}
 header .wrap{min-height:51px;justify-content:space-between}
 header a{display:flex;align-items:center;gap:7px;text-decoration:none}
 header img,footer img{height:30px;width:auto;max-width:42vw;object-fit:contain}
 header em{font:italic clamp(1.35rem,7.6vw,1.8125rem)/1 Newsreader,serif;color:var(--sub);letter-spacing:-.05em;padding-top:6px}
 header button{min-width:44px;position:relative}
 header button:before{content:"";border-left:1px solid var(--line);height:24px;position:absolute;left:-10px}
-footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-footer .wrap,.actions{flex-wrap:wrap}
-footer .credits{display:block}
-footer a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
-footer a:first-child{margin-right:auto}
-footer small{font-size:.875rem;flex-basis:100%}
+footer{padding:20px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--sub)}
+footer .wrap{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 16px}
+footer a{display:inline-flex;align-items:center}
+footer .privacy{grid-column:1/-1;justify-self:start;font-size:.875rem;padding-inline:8px;margin-left:-8px}
+.actions{flex-wrap:wrap}
+footer small{grid-column:1/-1;max-width:640px;font:400 .8125rem/1.5 "Schibsted Grotesk"}
 select{color:var(--sub)}
 .title{padding-block:24px;gap:12px}
 .title button{margin-left:auto;min-width:44px;align-self:flex-end}
@@ -136,19 +138,23 @@ dialog h2{font-size:1.5rem}
 #share{text-align:center}
 #share .dialog-head{padding-bottom:12px}
 #share .dialog-body{padding-top:0}
-#share .dialog-head h2{padding-left:56px}
+#share .dialog-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+#share .dialog-head h2{grid-column:2}
 #share h2{flex:1;text-wrap:balance}
 #share .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-#share .actions>*{border:1px solid var(--sub);border-radius:24px;padding:8px 6px;gap:6px;text-align:center;text-decoration:none;color:var(--sub);min-height:44px;font-size:.875rem;transition:background .18s ease-out}
+#share .actions>*{border-radius:24px;padding:8px 6px;gap:6px;text-align:center;text-decoration:none;min-height:44px;font-size:.875rem;transition:background .18s ease-out}
 #share .actions svg{width:19px;height:19px}
 #share .actions .download-bookmark{grid-column:1/-1}
 #share:lang(sl) .actions{grid-template-columns:44fr 56fr}
-#share .actions :is(button,a):is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--sub) 9%,transparent)}
+#share .actions>:not(#copy),#send-recap,.related-more{border:1px solid currentColor;color:var(--ink);background:transparent}
+#share .actions>:not(#copy):is(:hover,:active,:focus-visible),#send-recap:is(:hover,:active,:focus-visible),.related-more:is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--ink) 9%,transparent)}
 #share .actions #copy,.related-connect{background:var(--ink);color:var(--page);border:0;border-radius:24px}
 #share .actions #copy:is(:hover,:focus-visible,:active),.related-connect:is(:hover,:focus-visible,:active){background:var(--blue)}
 [data-theme=dark] #share .actions #copy:is(:hover,:focus-visible,:active),[data-theme=dark] .related-connect:is(:hover,:focus-visible,:active){background:var(--sky)}
-#selection p{font-weight:600;margin-bottom:12px}
-#qr svg{width:min(100%,216px);height:auto}
+#selection p{color:var(--sub);font-size:1.0625rem;line-height:1.4;margin-bottom:16px}
+#qr:not(:empty){overflow:hidden;width:fit-content;max-width:100%;margin:auto;background:white;border-radius:var(--radius);padding:4px}
+#qr svg{display:block;shape-rendering:crispEdges}
+#qr svg{width:216px;max-width:100%;height:auto}
 #share input[type=url]{margin-top:16px}
 #categories button[data-category]{display:flex;width:100%;padding:10px 12px;justify-content:space-between}
 #categories [aria-pressed=true] small{color:inherit}
@@ -227,7 +233,8 @@ iframe{width:100%;border:0}
 }
 @media(max-width:379px){
  .invite svg{width:34px;height:34px}
- .invite>:first-child{padding-inline:10px 12px;gap:9px}
+ .invite>:first-child{padding:10px 8px;gap:6px}
+ .invite>:first-child>span{column-gap:4px}
 }
 @media(max-width:350px){
  .training a{display:flex;flex-wrap:wrap;justify-content:space-between}
@@ -366,7 +373,7 @@ iframe{width:100%;border:0}
  #grid a{padding-block:10px}
 }
 
-.category>summary b:before,#picker summary b:before,#tips li:before,.guide li:before{
+.trio i,.passage-set b:before,.category>summary b:before,#picker summary b:before,#tips li:before,.guide li:before{
  display:block;flex:none;content:"";background:var(--accent);width:13px;height:15px;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22' preserveAspectRatio='none'%3E%3Cpath d='M1 3Q1 0 4 1.5L18 9Q21 11 18 13L4 20.5Q1 22 1 19Z'/%3E%3C/svg%3E") center/100% 100% no-repeat
 }
@@ -401,21 +408,31 @@ iframe{width:100%;border:0}
  #library{margin-right:-16px}
  .group>summary:before{inset-inline:-4px}
 }
-/* Decorative only. A reserved native gutter keeps its own draggable thumb. */
+/* The custom thumb sits outside the native 416px scrollport. */
 #trail{display:none}
-@media screen and (min-width:1027px) and (forced-colors:none){
- #trail{display:block;position:sticky;grid-area:1/2/3/3;justify-self:end;top:var(--top);margin-right:-26px;width:17px;height:calc(100dvh - var(--top) - var(--gap));pointer-events:none;z-index:4}
+@media screen and (min-width:1000px){
+ #library.custom-scroll{scrollbar-width:none;scrollbar-gutter:auto}
+ .home-layout:has(.custom-scroll){max-width:calc(100% - 56px)}
+ #trail{display:block;position:sticky;grid-area:1/2/3/3;justify-self:end;top:var(--top);margin-right:-26px;width:17px;touch-action:none;cursor:pointer;z-index:5}
  #trail:before{content:"";position:absolute;inset:8px auto 8px 8px;width:1px;background:var(--line)}
- #trail svg{position:absolute;top:calc((100% - 17px)*var(--progress,0));width:17px;height:17px;transform:rotate(180deg);fill:var(--sub)}
+ #trail svg{cursor:grab;position:absolute;top:calc((100% - 17px)*var(--progress,0));width:17px;height:17px;transform:rotate(180deg);fill:var(--sub)}
 }
 /* Reading layout */
 .intro{margin-bottom:12px}
 .intro>summary{display:flex;flex-wrap:wrap;padding:0;gap:4px}
 .intro>summary:after,.intro[open] summary>span,.intro:not([open]) strong span+span,.intro[open] strong span:first-child{display:none}
-.intro summary>span{flex:1 1 270px;max-width:680px}
+.intro summary>span{flex:1 1 270px;max-width:640px}
+.intro .intro-body>div{max-width:640px}
+.intro-body>b{display:none}
 .intro strong{flex:none;max-width:100%}
 @media(max-width:767px){.intro summary>span{flex-basis:100%}}
 .intro[open]{display:flex;flex-direction:column-reverse}
+.intro-body p+p{margin-top:1em}
+@media(min-width:1000px){
+ .intro-body{display:grid;grid-template-columns:minmax(0,640px) 1fr;gap:48px}
+ .intro-body>b:not(:empty){display:flex;gap:12px;align-items:center;align-self:start;font-size:1.875rem}
+ .intro-body>b:before{content:"";height:1px;flex:1;background:var(--line)}
+}
 .searchbar{top:var(--top);padding:12px 0}
 .searchbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px}
 .searchbar .field{flex:1 1 340px}
@@ -441,13 +458,13 @@ iframe{width:100%;border:0}
 .sets .set>[data-share]{position:absolute;top:12px;right:46px;width:44px;height:44px}
 .sets .set-body{padding:0}
 .sets .set-body>:is(small,p,h4){margin-inline:16px}
-.sets .reading:not(.paired){margin:0;padding:0;border:0}
-.sets .reading:not(.paired)+.reading:not(.paired):after{content:"";position:absolute;inset:0 15px auto;height:1px;background:var(--line);pointer-events:none}
-.sets .reading:not(.paired).hit:before{left:3px;pointer-events:none}
-.sets .reading:not(.paired)>a{padding:11px 39px 11px 15px}
-.sets .reading:not(.paired)>a .arrow{right:15px}
-.sets .reading:not(.paired):first-child>a{border-radius:15px 15px 0 0}
-.sets .reading:not(.paired):last-child>a{border-bottom-right-radius:15px;border-bottom-left-radius:15px}
+:is(.sets,.set-area) .reading:not(.paired){margin:0;padding:0;border:0}
+:is(.sets,.set-area) .reading:not(.paired)+.reading:not(.paired):after{content:"";position:absolute;inset:0 15px auto;height:1px;background:var(--line);pointer-events:none}
+:is(.sets,.set-area) .reading:not(.paired).hit:before{left:3px;pointer-events:none}
+:is(.sets,.set-area) .reading:not(.paired)>a{padding:11px 39px 11px 15px}
+:is(.sets,.set-area) .reading:not(.paired)>a .arrow{right:15px}
+:is(.sets,.set-area) .reading:not(.paired):first-child>a{border-radius:15px 15px 0 0}
+:is(.sets,.set-area) .reading:not(.paired):last-child>a{border-bottom-right-radius:15px;border-bottom-left-radius:15px}
 .readings,.highlights{border-radius:15px;background:var(--card);clear:both}
 .highlights{margin-bottom:12px}
 h4{margin:20px 0 10px}
@@ -485,13 +502,13 @@ h4{margin:20px 0 10px}
  .title{padding-block:32px;gap:20px}h1{font-size:clamp(2.44rem,4vw,3.25rem)}
  .title .tile{width:66px;height:66px;border-radius:18px}.title .tile svg{width:34px;height:34px}
  .intro{font-size:1.125rem}
- .sets .reading>a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
- .sets .reading:not(.paired)>a{font-size:1.125rem}
- .sets .reading.paired>span{flex-basis:31%}
+ :is(.sets,.set-area) .reading>a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+ :is(.sets,.set-area) .reading:not(.paired)>a{font-size:1.125rem}
+ :is(.sets,.set-area) .reading.paired>span{flex-basis:31%}
  .practice-label{display:block;text-align:right;margin-right:15px}
  .reading.paired>:is(a,span){align-self:center}
  .reading.paired>a{padding-bottom:6px}
- .sets .reading u{font-size:1.0625rem}
+ :is(.sets,.set-area) .reading u{font-size:1.0625rem}
 }
 @media(min-width:1000px){
  .sets .category{position:relative}
@@ -510,8 +527,8 @@ h4{margin:20px 0 10px}
 /* Facilitator controls and prompts */
 .stage-title{display:flex;align-items:flex-start;gap:12px;margin:0 0 3px}
 .stage-title .tile{width:38px;height:38px;border-radius:11px 11px 11px 4px}
-.stage-title>span+span,.guide-subtitle,.browse-label,.pages #tips h2{position:relative;flex:1;align-self:center}
-.stage-title>span+span:after,.guide-subtitle:after,.browse-label:after,.pages #tips h2:after{
+.stage-title>span+span,.guide-subtitle,.browse-label,.ruled,#related-heading{position:relative;flex:1;align-self:center}
+.stage-title>span+span:after,.guide-subtitle:after,.browse-label:after,.ruled:after,#related-heading:after{
  content:"";position:absolute;left:var(--line-start,100%);right:0;top:.61em;height:1px;background:var(--line)
 }
 .stage-title>span+span:after{height:2px;background:var(--accent)}
@@ -565,7 +582,7 @@ h4{margin:20px 0 10px}
  .question>summary,p.question{padding-block:18px}
  .stage .question>summary{margin-inline:-14px;padding-inline:14px;border-radius:12px}
  #b1-picker,#record{min-height:60px;font-size:1.125rem}
- .guide h2,#tips h2{font-size:1.875rem}
+
  .stage-title{font-size:1.5rem;letter-spacing:-.032em}
  .stage-title .tile{width:44px;height:44px;border-radius:12px 12px 12px 4px}
  .stage-title .tile svg{width:27px;height:27px}
@@ -582,14 +599,47 @@ h4{margin:20px 0 10px}
 blockquote{border-left:2px solid var(--accent);padding-left:14px;font:1.1875rem/1.45 Newsreader,serif}
 blockquote b{display:block;color:var(--sub);font:600 .875rem "Schibsted Grotesk";margin-bottom:5px}
 #invitation{display:flex;margin:14px max(var(--gut),(100% - 960px)/2) 32px auto;max-width:calc(100% - 32px)}
-#tips,.guide{padding-block:20px}
-.guide h2,#tips h2{margin:14px 0}
-#tips ul,.guide ul{padding-left:21px}
+#tips,.guide{padding-block:24px}
+.guide h2,#tips h2{margin:0 0 16px}
+.title+.guide{padding-top:0}
+.guide .guide-subtitle{margin-bottom:0}
+.facilitator summary{font-size:.9375rem}
+.guide h2,#tips h2,#related-heading{font-size:1.375rem;line-height:1.22}
+#tips ul,.guide ul{padding-left:21px;margin:0}
 #tips li,.guide li{position:relative;list-style:none}
+#tips li+li,.guide li+li{margin-top:10px}
 #tips li:before,.guide li:before{position:absolute;left:-21px;top:.35em;width:11px;height:12px}
+.group-tips{border-top:1px solid var(--line)}
 .guide-subtitle{display:block}
-.facilitator summary{color:var(--sub);font-weight:600;justify-content:end}
+.guide-subtitle:before,.ruled:before{content:"";float:right;width:36px;height:1em}
+.facilitator{max-width:640px;margin-left:auto}
+.facilitator summary{color:var(--sub);font-weight:600;margin-left:auto;width:fit-content;padding:8px 10px}
 .facilitator summary:after{margin:0}
+.set-area{background:var(--band)}
+.set-area p{margin-bottom:18px}
+.set-area .ruled{max-width:100%}
+.passage-set+.passage-set{border-top:1px solid var(--line)}
+.passage-set[open]{background:var(--page);border-radius:var(--radius);padding:0 16px 8px;margin-inline:-16px}
+.passage-set[open] summary{border-radius:0;box-shadow:inset 0 -1px var(--line)}
+.passage-set[open] .readings{margin-top:16px}
+.passage-set[open] summary:is(:hover,:focus-visible,:active){border-radius:12px}
+.passage-set summary:is(:hover,:focus-visible,:active){background:var(--card)}
+.passage-set .reading:not(.paired)>a{display:flex;flex-direction:column;align-items:flex-start;font-weight:400;padding-block:14px}
+.passage-set summary{padding:16px 6px}
+.passage-set b{display:flex;gap:10px;align-items:baseline;font-size:1.125rem}
+.passage-set b:before{background:var(--sub);transition:rotate .24s ease}
+.passage-set[open]:not(.closing) b:before{rotate:90deg}
+.browse-sets{text-decoration:none;margin-top:12px}
+@media(min-width:768px){
+ .guide h2,#tips h2,#related-heading{font-size:1.875rem}
+ #tips,.guide{font-size:1.125rem;line-height:1.55;padding-block:32px}
+ .facilitator .note{font-size:inherit}
+}
+@media(min-width:1000px){
+ .meeting:not(.pages) :is(#tips,.group-tips) .ruled>span{display:block}
+ .guide .ruled,.meeting:not(.pages) #tips .ruled{align-self:start}
+ .guide ul{padding-left:0}
+}
 .reference,.reading u span{display:inline-block;max-width:100%;text-wrap:balance}
 .reference{white-space:normal}
 #b1-picker .reference{overflow-wrap:anywhere}
@@ -605,7 +655,6 @@ blockquote b{display:block;color:var(--sub);font:600 .875rem "Schibsted Grotesk"
 #stages{position:relative;touch-action:pan-y pinch-zoom}
 .pages #stages{overflow:clip}
 .outgoing{position:absolute;inset:0 0 auto;pointer-events:none}
-@media(max-width:999px){.pages #tips h2:after{display:none}}
 .pages nav{position:fixed;inset:auto 0 0;background:var(--page);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);z-index:6;border-top:1px solid var(--line)}
 .pages nav:before{content:"";position:absolute;top:0;left:0;width:33.333%;height:3px;background:var(--accent);transform:translateX(calc(var(--stage)*100%));transition:transform .34s cubic-bezier(.22,.7,.25,1)}
 .pages nav button{min-height:48px}
@@ -648,8 +697,15 @@ legend{font-weight:700}
 #picker .dialog-body{padding-top:0;scroll-padding-block:6px}
 #picker .set-body{padding:0 0 8px}
 #picker .set-body>p{margin:0 15px 15px}
-#picker .reading{gap:4px;margin-inline:12px 6px;padding-left:9px}
-#picker .hit:before{left:-9px}
+#picker .reading{gap:4px;margin-inline:6px}
+#picker .choose{padding-inline-start:15px}
+#picker .reading+.reading{border:0}
+#picker .reading+.reading:after{position:absolute;content:"";inset:0 9px auto;height:1px;background:var(--line);pointer-events:none}
+#remove-ref{width:100%;justify-content:space-between;font-size:.9375rem}
+#remove-ref span:last-child{text-align:right}
+#picker :is(.recommendation,.category){margin-inline:calc(-1 * var(--inset-x));padding-inline:var(--inset-x);border-radius:0}
+#picker :is(.recommendation,.category)[open]{background:var(--band)}
+#picker .hit:before{left:-3px}
 #picker :focus-visible{outline-offset:-3px}
 #picker .save:focus-visible{outline-offset:1px}
 #picker :is(.set,.category)>summary{padding:16px 4px 16px 0;align-items:flex-start;gap:10px}
@@ -662,11 +718,12 @@ legend{font-weight:700}
 #picker .set>summary b:before{background:var(--sub)}
 #picker .category>summary{row-gap:0}
 #picker .category>summary b{font-size:1.1875rem}
-#picker .category[open]{background:var(--band);border-radius:16px}
+#picker :is(.recommendation,.category)>summary{border-radius:0}
 #picker .category .set>summary{padding-inline:12px}
-#picker .category .reading{padding-left:21px}
+#picker .category .reading{margin-left:18px}
 #picker .category[open] .set[open],#picker .readings,#picker .highlights{background:var(--page)}
-#picker .category[open]>summary:is(:hover,:active,:focus-visible),
+#picker :is(.recommendation,.category)[open]>summary:is(:hover,:active,:focus-visible){background:color-mix(in srgb,var(--ink) 10%,var(--band))}
+
 #picker .category .set:not([open])>summary:is(:hover,:active,:focus-visible){background:var(--card)}
 #picker .category .set[open]>summary:is(:hover,:active,:focus-visible),
 #picker .choose:is(:hover,:focus-visible,:active),#picker .save:not([aria-pressed=true]):is(:hover,:focus-visible,:active){background:var(--flat)}
@@ -674,12 +731,13 @@ legend{font-weight:700}
 #picker .browse-label+.wrap>.category:first-of-type{border-top:0}
 #picker .set>.set-body{padding-top:8px}
 [data-theme=dark] #picker :is(.readings,.highlights,.category[open] .set[open]){--line:var(--slate)}
-#picker .dialog-body{scrollbar-color:color-mix(in srgb,var(--sub) 70%,transparent) transparent}
+@media(forced-colors:none) and (prefers-contrast:no-preference){#picker .dialog-body{scrollbar-width:none}}
+@media(forced-colors:active),(prefers-contrast:more){#picker .dialog-body,#library{scrollbar-width:auto;scrollbar-color:auto}}
 #picker #saved:not(:empty){display:grid;grid-template-columns:1fr 44px;gap:6px;margin-block:12px}
 #saved h3{grid-column:1/-1}
 #saved button:nth-child(even){justify-content:start}
 @media(min-width:560px){
- #picker .choose{grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:6px 0}
+ #picker .choose{grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding-block:6px}
 }
 @media(max-width:767px){
  #picker{--inset-x:var(--gut);max-height:calc(100dvh - 22px - env(safe-area-inset-top))}
@@ -689,6 +747,7 @@ legend{font-weight:700}
 #editor .dialog-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;background:var(--card);position:sticky;top:var(--top);z-index:2;border-bottom:1px solid var(--line);padding-block:6px;margin-top:-8px}
 #editor .dialog-head h2{margin:0;text-align:center;grid-column:2;grid-row:1}
 #expand{grid-area:1/1}
+#editor:not(.expanded) #expand svg+svg,#editor.expanded #expand svg:first-child{display:none}
 #done{grid-area:1/3}
 #editor summary{font-size:.9375rem;color:var(--sub);padding-inline:6px}
 #editor summary:is(:hover,:focus-visible,:active){background:var(--page)}
@@ -697,7 +756,7 @@ legend{font-weight:700}
 #editor .actions svg{width:19px;height:19px}
 #copy-recap{background:var(--ink);color:var(--page)}
 #copy-recap:is(:hover,:focus-visible,:active){background:var(--sub);color:var(--page)}
-#send-recap{border:1px solid var(--sub)}
+
 #erase{display:flex;margin:6px 0 0 auto;padding-inline:10px;font-size:.9375rem}
 @media(min-width:768px){#editor{overflow:clip;overflow-anchor:none}#editor .dialog-head{margin-inline:-8px;padding-inline:8px}}
 #editor legend{font-size:0}
@@ -729,7 +788,12 @@ legend{font-weight:700}
  .pages .editing.transitioning nav{display:grid;position:absolute;inset:0 auto auto 0;width:272px;pointer-events:none;z-index:0}
  .pages .editing #tips{grid-column:1;grid-row:2}
  .pages .editing #editor{grid-column:2;grid-row:1/3}
- .pages footer{padding-bottom:32px}
+ .pages footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+@media(min-width:1000px) and (prefers-reduced-motion:no-preference){
+ .pages nav svg{transition:transform .19s ease-out}
+ .pages nav button:is(:hover,:focus-visible) svg{transform:scale(1.13)}
+ .pages nav button:active svg{transform:scale(.94);transition-duration:.08s}
 }
 /* Flat targets follow the surface behind them. Keep IDs out of shared specificity. */
 :root{--flat:var(--card)}
@@ -741,7 +805,7 @@ legend{font-weight:700}
 .row.lead:is(:hover,:focus-visible,:active){background-color:var(--band)}
 .tool-card:is(:hover,:focus-visible,:active),#b1-picker:is(:hover,:focus-visible,:active),
 :where(.set[open]>summary,.set>[data-share],.recommendation[open]>summary,.note summary,[data-theme=dark] .stage summary):is(:hover,:focus-visible,:active){background-color:var(--page)}
-:where(.more,.show-all,.example summary,[data-collapse],#invitation,#b1-passages>a):is(:hover,:active,:focus-visible),
+:where(.more,.show-all,.example summary,[data-collapse],#invitation,.browse-sets):is(:hover,:active,:focus-visible),
 .intro summary:is(:hover,:focus-visible,:active) strong{background-color:color-mix(in srgb,var(--sub) 9%,transparent)}
 .intro summary:is(:hover,:focus-visible,:active){background:transparent}
 :is(a,button):is(:hover,:active,:focus-visible) .arrow{transform:translateX(6px)}
@@ -763,7 +827,21 @@ legend{font-weight:700}
  .stage,.reading,.row,.question{break-inside:avoid}
  #library{position:static;height:auto;max-height:none;overflow:visible}
 }
-.tool-related{margin-top:32px;padding:24px 0;background:var(--band)}
+.tool-related{padding:32px 0;background:var(--band)}
+.set-area+.tool-related{background:var(--page)}
+.sets .tool-related{margin-top:32px}
+#related-heading{padding-right:2.4em}
+#related-heading:after{right:2em}
+.trio{display:flex;gap:.12em;position:absolute;right:0;top:.35em}
+@media(min-width:1000px){
+ .tool-related .wrap{width:min(1200px,100% - 64px)}
+ .tool-related .wrap>:not(.tool-cards){max-width:960px;margin-inline:auto}
+ .tool-related .tool-cards{margin-block:28px 36px}
+}
+.trio i{width:.45em;height:.5em}
+.trio i:first-child{opacity:.5}
+.trio i:nth-child(2){opacity:.75}
+.related-connect .plus:after{color:inherit;width:20px;height:20px}
 .meeting:not(.full) .tool-related{display:none}
 .tool-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;padding:0;list-style:none}
 .tool-cards li{margin:0}
@@ -775,7 +853,11 @@ legend{font-weight:700}
 .link-navigation #sets details:focus{outline:none}
 .tool-card .arrow{grid-column:3;grid-row:1}
 .related-connect{padding:10px 18px}
-.related-more{display:flex;min-height:44px;align-items:center}
+.related-more{display:flex;margin-left:auto;min-height:44px;align-items:center;text-decoration:none;padding:8px 16px;border-radius:24px;font-weight:600}
+@media(max-width:550px){
+ .related-actions{gap:6px;font-size:.875rem}
+ .related-connect,.related-more{padding-inline:10px;gap:4px}
+}
 #sets .reading:focus{outline:none}
 #sets .reading a:focus-visible{outline-offset:1px}
 [data-movement=root]{--move:var(--root)}

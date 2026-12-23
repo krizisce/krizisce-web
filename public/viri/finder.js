@@ -228,15 +228,41 @@ for(const title of $$('.movement-name b')){
 }
 for(const subtitle of $$('.mark+span small'))subtitle.replaceChildren(node('span',subtitle.textContent));
 
-// Keep native scroll and drag. Only overlay-scrollbar desktops get the extra cue.
+// Keep native overflow for wheel, keyboard and touch. Replace just the thumb.
 const trail=$('#trail');
+const nativeScroll=matchMedia('(forced-colors:active),(prefers-contrast:more)');
 $('#trail path').setAttribute('d',KZ.runner);
 function scrollProgress(){
+  const custom=wide.matches&&!nativeScroll.matches&&CSS.supports('scrollbar-width','none');
+  library.classList.toggle('custom-scroll',custom);
   const range=library.scrollHeight-library.clientHeight;
-  trail.hidden=!wide.matches||range<=1||library.offsetWidth>library.clientWidth;
-  if(!trail.hidden)trail.style.setProperty('--progress',Math.max(0,Math.min(1,library.scrollTop/range)));
+  trail.hidden=!custom||range<=1;
+  if(!trail.hidden){
+    trail.style.height=library.clientHeight+'px';
+    trail.style.setProperty('--progress',Math.max(0,Math.min(1,library.scrollTop/range)));
+  }
 }
+let grab;
+function dragTrail(e){
+  const track=trail.getBoundingClientRect(),size=$('svg',trail).getBoundingClientRect().height;
+  library.scrollTop=(e.clientY-track.top-grab)/(track.height-size)*(library.scrollHeight-library.clientHeight);
+}
+trail.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary)return;
+  const thumb=$('svg',trail).getBoundingClientRect();
+  grab=e.clientY>=thumb.top&&e.clientY<=thumb.bottom?e.clientY-thumb.top:thumb.height/2;
+  trail.setPointerCapture(e.pointerId);
+  dragTrail(e);
+};
+trail.onpointermove=e=>{if(trail.hasPointerCapture(e.pointerId))dragTrail(e)};
+trail.addEventListener('wheel',e=>{
+  if(e.ctrlKey)return;
+  e.preventDefault();
+  library.scrollTop+=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?library.clientHeight:1);
+},{passive:false});
 const sizes=new ResizeObserver(scrollProgress);
-for(const el of [library,collection,$('#results')])sizes.observe(el);
+for(const el of [library,collection,$('#results'),$('#groups'),$('#grid')])sizes.observe(el);
+nativeScroll.addEventListener('change',scrollProgress);
+wide.addEventListener('change',scrollProgress);
 library.addEventListener('scroll',scrollProgress,{passive:true});
 scrollProgress();

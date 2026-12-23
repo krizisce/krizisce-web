@@ -37,26 +37,25 @@ const populated=p=>Object.values(p).some(x=>x.trim());
 const countPeople=()=>draft.people.filter(populated).length;
 const hasDraft=()=>!!(countPeople()||draft.next.trim());
 getView=()=>({mode,layout,current,first:first.checked,pick});
-function destination(url,include,l){
+function destination(url,l){
   url.search='';
   url.hash='';
   url.searchParams.set('mode',mode);
-  if(include){
-    if(first.checked)url.searchParams.set('first','1');
-    const p=l===lang?pick:translate(pick,l);
-    if(p?.id)url.searchParams.set('set',p.id);
-    if(p)url.searchParams.set('ref',p.ref);
-  }
+  if(first.checked)url.searchParams.set('first','1');
+  const p=l===lang?pick:translate(pick,l);
+  if(p?.id)url.searchParams.set('set',p.id);
+  if(p)url.searchParams.set('ref',p.ref);
   return url;
 }
-shareURL=()=>destination(new URL(location.href),$('#include')?.checked??true,lang);
+shareURL=()=>destination(new URL(location.href),lang);
+// Only explicit changes rewrite the address. Preserve clean arrivals and Back.
+function syncAddress(keepAnchor=false){
+  const url=shareURL();
+  if(keepAnchor)url.hash=location.hash;
+  history.replaceState(history.state,'',url);
+}
 shareDialog.addEventListener('prepare',()=>{
-  if(!pick)return;
-  const box=node('label',bookmark('include-passage')),input=node('input');
-  input.id='include';input.type='checkbox';input.checked=true;
-  const text=node('p',describe(pick));
-  input.onchange=()=>{text.hidden=!input.checked;updateShare('')};
-  box.prepend(input);$('#selection').append(box,text);
+  if(pick)$('#selection').append(node('p',describe(pick)));
 });
 // Use the very same localized passage row as the picker, never infer a set.
 function renderChoice(){
@@ -64,6 +63,7 @@ function renderChoice(){
   if(selected.dataset.selection===describe(pick))return;
   selected.dataset.selection=describe(pick);
   $('#remove-ref').hidden=$('.choice-actions').hidden=!pick;
+  $('#remove-ref').replaceChildren(node('span',describe(pick)),node('span',meetingLabel('clear')));
   $('#save-choice').hidden=!pick?.id;
   $('#passage').classList.toggle('picked',!!pick);
   if(!pick){selected.textContent=meetingLabel('choose');return}
@@ -88,7 +88,7 @@ function update(){
   }
   for(const el of $$('#stages>.stage'))if(!el.matches('.outgoing,.adjacent'))settleStage(el);
   renderChoice();
-  $('#language').href=destination(new URL($('#language').href),true,1-lang);
+  $('#language').href=destination(new URL($('#language').href),1-lang);
   $('#record span').textContent=countPeople()?recorder('responses')+' · '+countPeople():label('action');
   $('#meeting').classList.toggle('editing',!editor.hidden);
   $('#tips').hidden=pages()&&!wide.matches&&current!==2;
@@ -182,7 +182,7 @@ function alignStage(){
 }
 function changeMode(value){
   dismiss(settings,'',()=>{
-    stop();mode=value;
+    stop();mode=value;syncAddress();
     if(mode==='guide')closeEditor(true);
     update();alignStage();
   });
@@ -247,9 +247,7 @@ for(const event of ['touchend','touchcancel'])track.addEventListener(event,()=>{
   stage(current-(event==='touchend'&&Math.abs(dx)>55?Math.sign(dx):0),dx);
 });
 first.onchange=()=>{
-  const url=destination(new URL(location.href),true,lang);
-  url.hash=location.hash;
-  history.replaceState(history.state,'',url);
+  syncAddress(true);
   const previous=$$('.returning').map(d=>d.offsetHeight).reduce((a,b)=>a+b,0);
   if(first.checked)for(const d of $$('.returning'))d.open=false;
   update();
@@ -288,7 +286,7 @@ function protect(next){
 function choose(p){
   const changed=describe(pick)!==describe(p);
   const apply=()=>dismiss(picker,'',()=>{
-    stop();pick=p;current=2;update();
+    stop();pick=p;current=2;syncAddress();update();
     const trigger=$('#b1-picker'),rect=trigger.getBoundingClientRect();
     trigger.focus({preventScroll:true});
     const bottom=innerHeight-(pages()&&!wide.matches?$('nav').offsetHeight:0);
@@ -479,8 +477,15 @@ function moveEditor(opening){
     return a;
   };
   const top=scrollY;
-  const target=opening?(split?top:top+panel.getBoundingClientRect().top-sticky()-8):
+  let target=opening?(split?top:top+panel.getBoundingClientRect().top-sticky()-8):
     (pages()?position:mobile.matches?top:Math.min(top,top+$('#record').getBoundingClientRect().top-sticky()-12));
+  if(opening&&mobile.matches){
+    // Sacrifice the heading first, then let the guide scroll behind the sheet.
+    const prompts=$$('.question',panel);
+    const start=top+prompts[0].getBoundingClientRect().top-sticky();
+    const end=top+prompts[1].getBoundingClientRect().bottom-editor.getBoundingClientRect().top;
+    target=Math.min(start,Math.max(target,end+4));
+  }
   if(!opening)editor.inert=true;
   if(reduce.matches){
     finishEditorMotion();

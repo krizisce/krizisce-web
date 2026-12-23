@@ -124,7 +124,7 @@ export async function sharedMotion(tab,visit,templates){
   assert.ok(Math.abs(grow.at(-1)[2]-await run("return box('#library').top+6"))<2);
   await tab.settle();
   await check("q('#library').scrollTop==="+grow.at(-1)[1]+"&&box('#collection').width===416");
-  await check("q('#trail').hidden===(q('#library').offsetWidth>q('#library').clientWidth||q('#library').scrollHeight<=q('#library').clientHeight+1)");
+  await check("q('#trail').hidden===(q('#library').scrollHeight<=q('#library').clientHeight+1)");
   await run("click('#grow summary')");await delay(300);
   await run("q('#library').scrollTop=0;click('#grow summary')");await delay(70);
   const interrupted=await run("q('#library').dispatchEvent(new WheelEvent('wheel',{bubbles:true}));return q('#library').scrollTop");
@@ -175,10 +175,10 @@ export async function sharedMotion(tab,visit,templates){
     await run("click('#sets-exploring-jesus>summary');click('#stories-of-hope>summary')");
     await check("!q('#sets #life-principles')&&getComputedStyle(q('#stories-of-hope summary b'),':before').rotate==='90deg'");
     await check("getComputedStyle(q('#stories-of-hope')).backgroundColor===getComputedStyle(q('#stories-of-hope .readings')).backgroundColor");
-    const rows=await run("return all('#stories-of-hope .reading').slice(0,2).map(row=>[row.textContent,row.querySelector('.save').offsetWidth,row.querySelector('.choose').getBoundingClientRect().x-box('#stories-of-hope b').x])");
+    const rows=await run("return all('#stories-of-hope .reading').slice(0,2).map(row=>[row.textContent,row.querySelector('.save').offsetWidth,row.querySelector('.choose>span').getBoundingClientRect().x-row.querySelector('.choose').getBoundingClientRect().x])");
     console.log(theme,rows);
     assert.ok(rows[0][0].includes('At Levi’s Table')&&rows[1][0].includes('Nicodemus Comes at Night'));
-    assert.ok(rows.every(row=>row[1]>=44&&row[2]===21));
+    assert.ok(rows.every(row=>row[1]>=44&&row[2]===15));
     await run("click('#category');click('[data-category=sets-exploring-jesus]')");
     await check("q('#suggested').hidden&&q('#sets #life-principles')&&!q('#life-principles').hidden");
     await run("q('#query').value='Life Principles';q('#query').dispatchEvent(new Event('input'))");

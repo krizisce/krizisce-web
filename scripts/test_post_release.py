@@ -53,6 +53,11 @@ class PostRelease(unittest.TestCase):
                     actions = page(slug, lang).split('class="related-actions">')[1].split('</div>')[0]
                     self.assertIn('aria-controls="tool-contact"', actions)
                     self.assertIn('<noscript><a class="btn" href="mailto:info@krizisce.com">', actions)
+                    if slug in ("svetopisemski-sklopi", "odkrivanje-svetega-pisma"):
+                        label = "Vsi viri" if lang == "sl" else "All resources"
+                        self.assertIn(f'href="{root}#tool-library" aria-label="{label}">{label}</a>', actions)
+                        self.assertIn('<i class="plus"', actions)
+                        continue
                     self.assertIn(f'href="{root}#tool-library" aria-label="{short}{suffix}"', actions)
                     self.assertIn(f'{short}<span class="library-suffix">{suffix}</span>', actions)
 

@@ -36,9 +36,10 @@ const checks={
  async shell(){
   await check("box('header').height===52&&box('header a').height>=44");
   await check("$$('header img').some(e=>e.offsetHeight===30)&&box('header button').width===44&&getComputedStyle(q('header em')).fontSize==='29px'");
-  await check("box('#language').height>=44&&box('.theme-choice').height>=44&&box('footer .credits').top>=box('#language').bottom");
-  await check("q('footer .credits small').textContent.length>40&&q('footer .credits a').pathname==='/zasebnost'&&q('.footer-brand').pathname==='/'");
-  await check("$$('.footer-brand img').some(i=>i.offsetWidth&&Math.abs(i.offsetWidth/i.offsetHeight-1681/356)<.12)");
+  await check("box('#language').height>=44&&box('.theme-choice').height>=44&&box('footer small').top>=box('#language').bottom");
+  await check("q('footer small').textContent.length>40&&q('footer .privacy').pathname==='/zasebnost'&&q('.footer-brand').pathname==='/'");
+  await check("$$('.footer-brand img').some(i=>i.offsetHeight===27&&Math.abs(i.offsetWidth/i.offsetHeight-1681/356)<.12)");
+  await check("!q('#language').textContent.trim()&&q('#language').ariaLabel&&box('#language').width===44&&getComputedStyle(q('footer small')).fontSize==='13px'&&box('footer .privacy').y>box('footer small').bottom");
   await check("document.documentElement.scrollWidth<=innerWidth&&!window.componentErrors.length");
  },
  async finder({width}){
@@ -166,7 +167,7 @@ try{
  }
  for(const theme of ['dark','light']){
   await visit(templates[2].paths[0],1440,theme);
-  for(const sel of ['[data-open=settings]','#record','header button','#language','.theme-choice','footer .credits a'])await feedback(sel);
+  for(const sel of ['[data-open=settings]','#record','header button','#language','.theme-choice','footer .privacy'])await feedback(sel);
   await run("click('#record');click('#add')");
   for(const sel of ['#people button','#add'])await feedback(sel);
  }

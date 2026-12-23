@@ -120,9 +120,10 @@ def logo():
 
 
 def dialog(key, title, body, lang, toolbar=""):
+    focus = ' tabindex="0"' if key == 'picker' else ''
     return f'''<dialog id="{key}" aria-labelledby="{key}-heading"><div class="dialog-head">
     <h2 id="{key}-heading">{title}</h2><form method="dialog"><button aria-label="{label('ui/close',lang)}">×</button></form>
-    </div>{toolbar}<div class="dialog-body">{body}</div></dialog>'''
+    </div>{toolbar}<div class="dialog-body"{focus}>{body}</div></dialog>'''
 
 
 def shell(lang, slug, body, page, extras=''):
@@ -153,7 +154,7 @@ def shell(lang, slug, body, page, extras=''):
     scripts.extend(['assets/site.js','viri/contact.js'])
     family = ' data-family="'+tools[slug]['family']+'"' if slug else ''
     if slug:
-        related=base.related_section(slug,lang)
+        related=base.related_section(slug,lang,all_resources=l('ui/all-resources'))
         for key in base.RELATED_TOOLS[slug]:
             href=esc(guide_link(tools[key]['url_'+lang]))
             related=related.replace(f'class="tool-card" href="{href}"',f'class="tool-card" href="{href}" data-slug="{key}"')
@@ -186,9 +187,10 @@ def shell(lang, slug, body, page, extras=''):
 <button data-share aria-haspopup="dialog" aria-label="{l('ui/share-page')}">{control('share')}</button></div></header>
 <main>{body}</main>
 <footer><div class="wrap"><a class="footer-brand" href="/">{logo()}</a>
-<a id="language" hreflang="{other}" lang="{other}" href="{alternate}">{control('language')}{other.upper()}</a>
+<div class="footer-tools"><a id="language" hreflang="{other}" aria-label="{l('ui/switch-to-slovenian-sloven-ina')}" href="{alternate}">{control('language')}</a>
 <button class="theme-choice" type="button" aria-label="{'Tema' if lang=='sl' else 'Theme'}"><span class="dark">{control('light-mode')}</span><span class="light">{control('dark-mode')}</span></button>
-</div><div class="wrap credits"><a href="/zasebnost">{esc(u['priv'])}</a><button id="theme-system" hidden></button>{credit}</div></footer>
+<button id="theme-system" hidden></button></div>
+{credit}<a class="privacy" href="/zasebnost">{esc(u['priv'])}</a></div></footer>
 {share}{extras}</body></html>
 '''
 
@@ -262,9 +264,10 @@ def home_page(L):
 
 
 def introduction(lang,slug,long):
+    margin = ('Uvod' if lang == 'sl' else 'Introduction') if slug == DBS or len(long) > 1 else ''
     return f'''<details class="intro"><summary><span>{esc(tools[slug]['card_'+lang])}</span>
     <strong><span>{label('ui/read-more',lang)}</span><span>{label('ui/read-less',lang)}</span></strong></summary>
-    <div>{''.join('<p>'+base.rich(p)+'</p>' for p in long)}</div></details>'''
+    <div class="intro-body"><div>{''.join('<p>'+base.rich(p)+'</p>' for p in long)}</div><b>{margin}</b></div></details>'''
 
 
 def title_row(lang,slug,end=''):
@@ -404,7 +407,7 @@ def meeting(lang):
     title=title_row(lang,DBS,f'''<button data-open="settings" aria-haspopup="dialog" aria-label="{settings('meeting-settings')}">{control('settings')}</button>''')
     nav=stages=''
     for i,s in enumerate(d['stages'],1):
-        short,mark=[('back','ui/recent-items'),('up','tool/'+DBS),('forward','ui/next')][i-1]
+        short,mark=[('back','ui/recent-items'),('up','tool/'+DBS),('forward','extra/disciple-making-lifestyle')][i-1]
         heading=f'''<span class="tile">{icon(mark)}</span><span>{esc(s['title'])}</span>'''
         nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
         record=f'''<div class="record-actions"><button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>
@@ -414,9 +417,15 @@ def meeting(lang):
     tips=''.join('<li>'+base.rich(t)+'</li>' for t in d['tips'])
     group=''.join(f'''<li id="{t['id']}">{base.rich(t['t'])}</li>''' if isinstance(t,dict) else '<li>'+base.rich(t)+'</li>' for t in d['group_tips'])
     library=base.scripture_library(lang)
-    recommended=''.join(f'''<details><summary>{esc(s['title'])}</summary>{passages(s,lang)}</details>''' for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
+    def section_heading(title):
+        # Keep the second phrase together in the narrow desktop margin.
+        words = title.split()
+        split = 2 if title.startswith('Tips for ') else 1
+        return f'<h2 class="ruled">{esc(" ".join(words[:split]))} <span>{esc(" ".join(words[split:]))}</span></h2>'
+    recommended=''.join(f'''<details class="passage-set"><summary><b>{esc(s['title'])}</b></summary>
+        {passages(s,lang)}<button data-collapse>{l('ui/collapse')}<i class="arrow"></i></button></details>''' for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
     editor=f'''<aside id="editor" hidden><div class="dialog-head"><h2>{recap('action')}</h2>
-    <button id="expand" aria-label="{rec('expand-recorder')}">{control('full-screen')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
+    <button id="expand" aria-label="{rec('expand-recorder')}">{control('full-screen')}{control('collapse-all')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
     <details><summary>{recap('help')}</summary><p>{recap('explanation')}</p></details>
     <div id="people"></div><button id="undo" hidden>{rec('entry-removed')} · {rec('undo')}</button>
     <button id="add">{control('add-a-person')}{recap('add')}</button>
@@ -424,14 +433,14 @@ def meeting(lang):
     <div class="actions"><button id="copy-recap">{control('copy-link')}{recap('copy')}</button><button id="send-recap" hidden>{control('share')}{recap('share')}</button>
     </div><button id="erase">{recap('clear')}</button><output></output><textarea hidden readonly aria-label="{recap('title')}"></textarea></aside>'''
     body=f'''{title}<div class="guide wrap">{introduction(lang,DBS,[d['guide_intro']])}
-    <button data-coaching>{l('meeting/ask')}</button>
     <h2 class="guide-subtitle">{esc(d['guide_subtitle'])}</h2><details class="facilitator"><summary>{esc(d['notes_title'])}</summary><div class="note">{base.rich(d['notes_intro'])}</div></details></div>
     <div id="meeting"><nav aria-label="{settings('meeting-stages')}">{nav}</nav><div id="stages">{stages}</div>{editor}
-    <div class="guide wrap"><h2>{esc(d['group_tips_title'])}</h2><ul>{group}</ul></div>
-    <div class="wrap" id="tips"><h2>{esc(d['tips_title'])}</h2><ul>{tips}</ul></div>
+    <div class="wrap" id="tips">{section_heading(d['tips_title'])}<ul>{tips}</ul></div>
     <button id="invitation">{l('dbs/guide/invitation')}<i class="arrow"></i></button></div>
-    <div class="guide wrap" id="b1-passages"><h2>{esc(d['passages_title'])}</h2><p>{base.rich(d['passages_intro'])}</p>
-    {recommended}<a href="{d['related']['url']}">{esc(d['related']['label'])}</a></div>'''
+    <div class="guide wrap columns group-tips">{section_heading(d['group_tips_title'])}<ul>{group}</ul></div>
+    <section class="guide set-area" id="b1-passages"><div class="wrap columns">{section_heading(d['passages_title'])}
+    <div><p>{base.rich(d['passages_intro'])}</p>{recommended}
+    <a class="browse-sets" href="{d['related']['url']}">{esc(d['related']['label'])}<i class="arrow"></i></a></div></div></section>'''
     options=f'''<fieldset class="modes" aria-label="{settings('meeting-view')}"><button data-mode="facilitate">{settings('facilitate')}</button>
     <button data-mode="guide">{l('meeting/guide')}</button></fieldset>
     <fieldset id="layouts"><legend>{settings('facilitate-view')}</legend><button data-layout="scroll"><span class="sketch" aria-hidden="true"><i></i><i></i><i></i></span>{settings('continuous-scroll')}</button>

@@ -97,8 +97,7 @@ try{
   await check("!q('#picker').open&&document.activeElement.id==='b1-picker'");
   await run("click('[data-open=settings]');click('#first');q('#settings').close();click('header button')");
   await check("q('#share input[type=url]').value.includes('first=1')&&q('#share input[type=url]').value.includes('set=life-principles')");
-  await run("click('#include')");
-  await check("!/[?&](ref|set|first)=/.test(q('#share input[type=url]').value)");
+  await check("!q('#selection input')&&q('#selection p').textContent.includes(new URL(q('#share input[type=url]').value).searchParams.get('ref'))");
   await run("q('#share').close()");
   await check("errors.length===0");
   if(theme==='dark')await tab.resize(width===390?1280:390);
