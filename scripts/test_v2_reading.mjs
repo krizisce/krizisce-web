@@ -33,7 +33,8 @@ try{
     const invalid=sets.filter(el=>{
       const p=el.querySelector('.set-body>p'),hint=el.querySelector('.set-body>small');
       return !p||p.offsetWidth!==hint.offsetWidth||getComputedStyle(p).color!==getComputedStyle(document.body).color||
-       el.querySelector('summary small').offsetWidth||el.offsetWidth!==document.documentElement.clientWidth||
+       el.querySelector('summary small').offsetWidth||el.querySelector('summary').offsetWidth!==document.documentElement.clientWidth||
+       el.querySelector('.set-body').offsetWidth!==document.documentElement.clientWidth||
        !el.querySelector(':scope>[data-collapse]')||el.querySelectorAll('.passage-card').length!==1
     });
     return [all('.category>.category-end>[data-collapse]').length,sets.length,all('.long.set').length,invalid.map(el=>el.id),groups,
@@ -43,7 +44,7 @@ try{
       })]`);
    console.log(path,theme,audit);
    assert.deepEqual(audit,[12,78,14,[],{'seven-signs-of-john':2,'beginning-with-jesus':4,'foundations-of-faith':9,
-      'the-one-another-life':5,'acts-2-scripture-set':3,'disciple-making-lifestyle':5},[18,5],[16,3]]);
+      'the-one-another-life':5,'acts-2-scripture-set':3,'disciple-making-lifestyle':5},[18,5],[19,6]]);
    await check(`[...document.querySelectorAll('.category-end button')].every(b=>
      b.textContent===(document.documentElement.lang==='sl'?'Strni vse':'Collapse all')&&
      b.ariaLabel.includes(b.closest('.category').querySelector('summary b').textContent))`);

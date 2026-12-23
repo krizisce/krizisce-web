@@ -457,35 +457,38 @@ help.onclick=()=>{
 let position;
 const prompts=$$('#b1-stage-3 .question');
 const headerGap=6,sheetGap=8;
-// While writing, the sheet and the prompts share the question fold clock.
-// A manual scroll releases the guide until the recorder is opened again.
-let guideReleased=false;
-for(const type of ['wheel','touchmove','keydown']){
-  document.addEventListener(type,e=>{
-    if(editor.hidden||editor.contains(e.target)||e.target.closest('dialog'))return;
-    if(type==='keydown'&&!['PageDown','PageUp','Home','End','ArrowDown','ArrowUp'].includes(e.key))return;
-    guideReleased=true;
-  },{passive:true,capture:true});
+// Every disclosure owns only its current movement. The shared gesture listeners
+// cancel pending alignment immediately, without disabling a later recovery.
+for(const prompt of prompts){
+  for(const fold of [prompt,...$$('.example',prompt)]){
+    fold.alignFold=opening=>{
+      if(!mobile.matches||editor.hidden||editor.classList.contains('expanded'))return;
+      const start=scrollY;
+      const token=pending={};
+      const trigger=$('summary',fold);
+      return progress=>{
+        sizeEditor();
+        if(pending!==token)return;
+        const top=sticky()+headerGap;
+        const end=editor.getBoundingClientRect().top-sheetGap;
+        const first=prompts[0].getBoundingClientRect().top;
+        const last=prompts.at(-1).getBoundingClientRect().bottom;
+        // A long note may already be partway up the screen. On example close
+        // move back only as far as the bottom of the questions requires.
+        let delta=0;
+        if(last-first<=end-top+1)delta=first-top;
+        else if(opening){
+          const rect=fold.getBoundingClientRect();
+          if(rect.bottom>end)delta=Math.min(trigger.getBoundingClientRect().top-top,rect.bottom-end);
+        }
+        const target=scrollY+delta;
+        const desired=start+(target-start)*progress;
+        scrollTo({top:Math.min(desired,scrollY+last-end),behavior:'instant'});
+        if(progress===1)pending=null;
+      };
+    };
+  }
 }
-for(const prompt of prompts)prompt.alignFold=opening=>{
-  if(!mobile.matches||editor.hidden||editor.classList.contains('expanded'))return;
-  if(guideReleased)return ()=>{};
-  const start=scrollY;
-  const token=pending={};
-  return progress=>{
-    sizeEditor();
-    if(pending!==token||guideReleased)return;
-    const first=prompts[0].getBoundingClientRect().top;
-    const last=prompts.at(-1).getBoundingClientRect().bottom;
-    const top=sticky()+headerGap;
-    const end=editor.getBoundingClientRect().top-sheetGap;
-    const delta=last-first<=end-top+1?first-top:
-      Math.min(prompt.getBoundingClientRect().top-top,Math.max(first-top,last-end));
-    const target=scrollY+delta;
-    scrollTo({top:start+(target-start)*progress,behavior:'instant'});
-    if(progress===1)pending=null;
-  };
-};
 function sizeEditor(){
   if(!mobile.matches||editor.hidden)return;
   const viewport=window.visualViewport;
@@ -647,7 +650,6 @@ $('#record').onclick=()=>{
   stop();
   folds.get(guidance)?.finish();
   guidance.hidden=true;help.ariaExpanded='false';
-  guideReleased=false;
   position=scrollY;current=3;
   if(!draft.people.length)draft.people.push({});
   draw();place();editor.hidden=false;update();

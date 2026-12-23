@@ -47,8 +47,10 @@ class AudienceJourneys(unittest.TestCase):
             movement = catalog.split('id="disciple-making-lifestyle"')[1].split('</details>')[0]
             self.assertEqual(movement.count('class="readings"'), 5)
             self.assertEqual(movement.count('data-ref='), 19)
-            self.assertEqual(movement.count('<span></span>'), 3)
-            self.assertEqual(movement.count('class="reading "'), 3)
+            self.assertEqual(movement.count('<span></span>'), 6)
+            self.assertEqual(movement.count('class="reading paired"'), 19)
+            self.assertEqual(movement.count('class="practice-label"'), 1)
+            self.assertNotIn('class="arrow"', movement.split('data-collapse')[0])
             links = re.findall(r'<span><a href="([^"]+)"', movement)
             self.assertEqual(len(links), 13)
             for tool, anchors in (("prebivajmo-myfriends", ("love", "pray", "care")),

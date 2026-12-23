@@ -56,6 +56,28 @@ try{
    }
    const [head,gap]=await gaps();
    assert.ok(Math.abs(head-6)<1&&Math.abs(gap-8)<1,JSON.stringify({head,gap}));
+   const second='#b1-stage-3 .question:nth-child(2) summary';
+   await point(second);await wait(320);await point(second);await wait(310);
+   const ex=first+' .example summary';
+   await point(first+' summary');await wait(330);
+   const wheel=async deltaY=>{
+    await tab.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:106,y:166,deltaX:0,deltaY});
+    await wait(180);
+   };
+   await wheel(await run(`return Math.max(42,Math.round(box('${ex}').top-box('#editor').top+118))`));
+   await point(ex);await wait(330);
+   await check(`q('${first} .example').open&&box('${ex}').top>=box('header').bottom`);
+   await point(ex);await wait(310);
+   const recovered=await gaps();
+   console.log('After nested close',recovered);
+   await check(`q('${first}').open&&!q('${first} .example').open&&box('footer').top>=box('#editor').top&&box('${ex}').bottom<=box('#editor').top`);
+   assert.ok(Math.abs(recovered[1]-8)<1);
+   // Reverse a nested fold early. A new gesture releases only that movement.
+   await point(ex);await delay(60);
+   await run(`click('${ex}')`);await wait(340);
+   await check(`!q('${first} .example').open&&!q('.folding')`);
+   assert.ok(Math.abs((await gaps())[1]-8)<1);
+   await run(`click('${first} summary')`);await wait(310);
    await point('#expand');await wait(430);
    await run("q('#editor').scrollTop+=Math.max(0,box('#add').bottom-innerHeight+8)");
    await point('#add');await wait(90);
@@ -69,8 +91,11 @@ try{
    await tab.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:100,y:120,deltaX:0,deltaY:30});
    await wait(330);
    const before=await run('return scrollY');
+   await wait(120);
+   assert.equal(await run('return scrollY'),before);
    await point(last+' summary');await wait(300);
-   assert.ok(Math.abs(before-await run('return scrollY'))<2);
+   const restored=await gaps();
+   assert.ok(Math.abs(restored[1]-8)<1,JSON.stringify(restored));
   }else if(w>=1000){
    const gaps=[];
    for(let i=1;i<=4;i++){
