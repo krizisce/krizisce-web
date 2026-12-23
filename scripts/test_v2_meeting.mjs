@@ -45,6 +45,7 @@ try{
     await run("click('#b1-stage-2 summary');click('[data-open=settings]');click('[data-layout=pages]')");
     await delay(350);
     await tab.send('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowDown',code:'ArrowDown',windowsVirtualKeyCode:40});
+    assert.ok(await run("return document.activeElement===q('nav button:nth-child(3)')&&document.querySelectorAll('[aria-current=step]').length===1"));
     await delay(70);
     await tab.resize(999);await delay(400);
     assert.ok(await run(`return q('#b1-stage-3:not([hidden]):not([inert])')&&q('nav [aria-current=step]').dataset.stage==='3'&&

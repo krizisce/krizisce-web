@@ -6,7 +6,7 @@ const sets= catalogue.records.filter(r=>r.k==='set');
 const label=k=>labels['dbs/recap/'+k], meetingLabel=k=>labels['meeting/'+k];
 const setting=k=>meetingLabel('settings/'+k),recorder=k=>meetingLabel('recorder/'+k);
 const bookmark=k=>meetingLabel('passage/'+k);
-const first=$('#first');
+const first=$('#first'),stageButtons=$$('nav button[data-stage]');
 const readTab=k=>store('sessionStorage','dbs-v2-'+k);
 const writeTab=(k,v)=>store('sessionStorage','dbs-v2-'+k,v);
 let draft=readTab('draft')||{people:[],next:''},undo=null;
@@ -82,7 +82,7 @@ function update(){
   body.style.setProperty('--stage',current-1);
   $('#layouts').hidden=mode==='guide';
   for(const btn of $$('[data-mode],[data-layout]'))btn.setAttribute('aria-pressed',btn.dataset.mode===mode||btn.dataset.layout===layout);
-  for(const btn of $$('[data-stage]')){
+  for(const btn of stageButtons){
     if(+btn.dataset.stage===current)btn.setAttribute('aria-current','step');
     else btn.removeAttribute('aria-current');
   }
@@ -199,11 +199,11 @@ for(const b of $$('[data-layout]'))b.onclick=()=>dismiss(settings,'',()=>{
   if(!editor.hidden){current=3;place()}
   update();alignStage();
 });
-for(const b of $$('[data-stage]'))b.onclick=()=>stage(+b.dataset.stage);
+for(const b of stageButtons)b.onclick=()=>stage(+b.dataset.stage);
 document.addEventListener('keydown',e=>{
   if(!pages()||$('dialog[open]')||!editor.hidden||e.altKey||e.metaKey||e.ctrlKey)return;
   const keys=wide.matches?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight'];
-  if(keys.includes(e.key)){e.preventDefault();stage(current+(e.key===keys[0]?-1:1));$('[aria-current=step]').focus({preventScroll:true})}
+  if(keys.includes(e.key)){e.preventDefault();stage(current+(e.key===keys[0]?-1:1));stageButtons[current-1].focus({preventScroll:true})}
 });
 let touch;
 const track=$('#stages');
@@ -484,7 +484,8 @@ function moveEditor(opening){
     const prompts=$$('.question',panel);
     const start=top+prompts[0].getBoundingClientRect().top-sticky();
     const end=top+prompts[1].getBoundingClientRect().bottom-editor.getBoundingClientRect().top;
-    target=Math.min(start,Math.max(target,end+4));
+    const heading=top+$('.stage-title',panel).getBoundingClientRect().top-sticky();
+    target=end+4>heading?start:Math.max(target,end+4);
   }
   if(!opening)editor.inert=true;
   if(reduce.matches){
