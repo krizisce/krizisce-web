@@ -39,6 +39,9 @@
   "names": []
  },
  "cas-z-bogom": {
+  "intents": {
+   "brati Sveto pismo": 1
+  },
   "topics": [
    "how to pray",
    "learn to pray",
@@ -96,6 +99,9 @@
   "names": []
  },
  "molitev-poslusanja": {
+  "intents": {
+   "slišati Božji glas": 1
+  },
   "topics": [
    "hear god",
    "listen to god",
@@ -111,6 +117,9 @@
   "names": []
  },
  "molitveni-koledar": {
+  "intents": {
+   "moliti za prijatelje": 1
+  },
   "topics": [
    "praying for friends",
    "praying for my friends",
@@ -183,6 +192,9 @@
   "names": []
  },
  "duhovniska-molitev": {
+  "intents": {
+   "moliti za prijatelje": 2
+  },
   "topics": [
    "blessing",
    "bless others",
@@ -198,6 +210,11 @@
   "names": []
  },
  "odkrivanje-svetega-pisma": {
+  "intents": {
+   "brati Sveto pismo": 3,
+   "start Bible study": 1,
+   "ustanoviti skupino": 2
+  },
   "topics": [
    "dbs",
    "osp",
@@ -263,6 +280,9 @@
   ]
  },
  "svetopisemski-sklopi": {
+  "intents": {
+   "brati Sveto pismo": 2
+  },
   "topics": [
    "bible passages",
    "bible stories",
@@ -305,6 +325,9 @@
   ]
  },
  "kako-postati-mikrocerkev": {
+  "intents": {
+   "ustanoviti skupino": 1
+  },
   "topics": [
    "start a church",
    "plant a church",
@@ -460,6 +483,9 @@
   "names": []
  },
  "svetopisemski-sklopi|set|hearing-god": {
+  "intents": {
+   "slišati Božji glas": 2
+  },
   "topics": [
    "listen to god",
    "hearing from god",

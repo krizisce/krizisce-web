@@ -80,7 +80,7 @@ function parentIcon(id){
 function row(x,featured,single=''){
   const {a,ref}=x;
   const url=new URL(a.href[lang],location.origin);
-  if(x.guide&&url.searchParams.has('mode'))url.searchParams.set('mode','guide');
+  if(x.guide&&a.k==='tool'&&url.searchParams.has('mode'))url.searchParams.set('mode','guide');
   if(ref)url.searchParams.set('ref',ref);
   const el=node('a',null,'row result');
   if(a.k==='set'&&!ref&&!single)el.classList.add('compact');
@@ -124,7 +124,19 @@ function render(){
       filters.append(button);
     }
   }
-  if(!rows.length){matches.append(node('p',labels['ui/no-resources-found-try-a-different-word']));return}
+  if(!rows.length){
+    const empty=node('div',null,'no-results');
+    const reset=node('button',labels['search/browse-again']);
+    reset.onclick=()=>{
+      browsing=true;
+      clearButton.click();
+      start();
+      (wide.matches?library:browse).focus({preventScroll:true});
+    };
+    empty.append(node('p',labels['ui/no-resources-found-try-a-different-word']),reset);
+    matches.append(empty);
+    return;
+  }
   const toolbar=node('div',null,'actions');
   const count=labels[plan.large?'ui/showing-n-of-total':plan.total===1?'ui/n-result':'ui/n-results'];
   toolbar.append(node('small',(rows[0].rank<=40?labels['ui/closest-matches']+' · ':'')+count.replace('{n}',plan.shown).replace('{total}',plan.total)));

@@ -20,6 +20,11 @@ try{
  for(const path of templates[1].paths){
   for(const theme of ['dark','light']){
    await tab.visit(path,390,theme,'screen',844);
+   await check("box('.category>summary').left===0&&box('.category>summary').right===document.documentElement.clientWidth");
+   await check("getComputedStyle(q('.category')).borderTopWidth==='0px'");
+   await run("input('Acts 2')");
+   await check("getComputedStyle(q('.category:not([hidden])')).borderTopWidth==='0px'");
+   await run("click('#clear')");
    const audit=await run(`
     const all=s=>[...document.querySelectorAll(s)];
     const sets=all('.set');
@@ -31,7 +36,7 @@ try{
        el.querySelector('summary small').offsetWidth||el.offsetWidth!==document.documentElement.clientWidth||
        !el.querySelector(':scope>[data-collapse]')||el.querySelectorAll('.passage-card').length!==1
     });
-    return [all('.category>[data-collapse]').length,sets.length,all('.long.set').length,invalid.map(el=>el.id),groups,
+    return [all('.category>.category-end>[data-collapse]').length,sets.length,all('.long.set').length,invalid.map(el=>el.id),groups,
       ...['acts-2-scripture-set','disciple-making-lifestyle'].map(id=>{
         const paired=all('#'+id+' .paired');
         return [paired.length,paired.filter(r=>r.firstElementChild.offsetWidth===r.offsetWidth).length]
@@ -39,10 +44,15 @@ try{
    console.log(path,theme,audit);
    assert.deepEqual(audit,[12,78,14,[],{'seven-signs-of-john':2,'beginning-with-jesus':4,'foundations-of-faith':9,
       'the-one-another-life':5,'acts-2-scripture-set':3,'disciple-making-lifestyle':5},[18,5],[16,3]]);
+   await check(`[...document.querySelectorAll('.category-end button')].every(b=>
+     b.textContent===(document.documentElement.lang==='sl'?'Strni vse':'Collapse all')&&
+     b.ariaLabel.includes(b.closest('.category').querySelector('summary b').textContent))`);
+   await check("[...document.querySelectorAll('.paired>span a')].every(a=>a.offsetHeight>=44&&a.offsetLeft>=a.parentElement.previousElementSibling.offsetWidth)");
+   if(path.includes('/en/'))await check("[...document.querySelectorAll('#acts-2-scripture-set .paired>span a span')].filter(a=>/3 Circles Diagram|Spiritual Breathing/.test(a.textContent)).every(a=>a.getClientRects().length===1)");
    await run("click('#seven-signs-of-john>[data-collapse]')");
    await check("document.activeElement===q('#seven-signs-of-john summary')&&!q('#seven-signs-of-john').open&&box('#seven-signs-of-john').top>=box('.searchbar').bottom");
-   await run("q('#seven-signs-of-john').closest('.category').querySelector(':scope>[data-collapse]').click()");
-   await check("document.activeElement===q('#seven-signs-of-john').closest('.category').querySelector('summary')&&q('#acts-2-scripture-set').open");
+   await run("q('#seven-signs-of-john').closest('.category').querySelector(':scope>.category-end>[data-collapse]').click()");
+   await check("document.activeElement===q('#seven-signs-of-john').closest('.category').querySelector('summary')&&!q('#seven-signs-of-john').closest('.category').querySelector('.set[open]')&&q('#acts-2-scripture-set').open");
   }
  }
  for(const [language,path] of templates[2].paths.entries()){

@@ -228,6 +228,17 @@ function prepare(r,l){
  return {...r,titleChapters:r.k==='set'?lookupKit.titleKeys(both):[],infoKey:r.k==="challenge"?r.info[l].split("||")[0]:"",name,names,alias,both,info,parent,extra,full:[name,info,...alias,parent,extra].join(' '),passages:(r.refs?.[l]||[]).map(t=>[t,BibleReference.parse(t)||[]])};
 }
 const index=records.map(r=>prepare(r,lang));
+// Match short, localized intent phrases independently of conversational filler.
+function intentKey(q){
+ return words(q.replace(/\b(lahko|naj)\b/g,'').replace(/\b(zacnem|zaceti|zacnemo)\b/g,'')
+   .replace(/\bmolim\b/g,'moliti').replace(/\bslisim\b/g,'slisati')).join(' ');
+}
+const intents=new Map();
+for(const a of index)for(const [phrase,priority] of Object.entries(a.intents||{})){
+ const key=intentKey(normalize(phrase));
+ if(!intents.has(key))intents.set(key,new Map());
+ intents.get(key).set(a.key,priority);
+}
 
 function scriptureQuery(raw){
  const cut=raw.trim().replace(/[:.,–—-]+$/,'').trim();
@@ -251,6 +262,7 @@ function results(input){
  const category=index.some(a=>a.both.includes(raw))?null:/^(?:scripture sets?|bible sets?|svetopisemski sklopi?|challenges?|izzivi?) /.exec(raw)?.[0];
  const q=category?raw.slice(category.length):raw,terms=words(q),rs=scriptureQuery(input),idx=index;
  const tokens=terms.length?terms:q.split(' ');
+ const focused=rs||category?null:intents.get(intentKey(q));
  const namedInSentence=rs||category||idx.some(a=>a.both.includes(q))?[]:idx.filter(a=>a.k==='tool'&&a.both.some(name=>name.split(' ').length>=2&&(' '+q+' ').includes(' '+name+' ')));
  const {reading,collection}=requestKind(q);
  const guide=/\b(guide|learn|vodic|vodnik|navodil|nauc)/.test(q)&&/\b(dbs|osp|discovery bible|odkrivanje svetega)/.test(q);
@@ -282,6 +294,8 @@ function results(input){
    if(match.named)rank=115
    else if(ref)rank=107
   }
+  else if(focused?.has(a.key))rank=125-focused.get(a.key);
+  else if(focused&&a.k==='part'&&focused.get(a.p)===1&&a.p==='odkrivanje-svetega-pisma')rank=89;
   else if(a===intent)rank=reading?117:120;
   else if(a.k==='challenge'&&a.id===need)rank=116;
   else if(tool&&a.both.includes(q))rank=120;
@@ -317,7 +331,7 @@ function results(input){
  for(const x of out){
   const a=x.a;
   const shortcut=a.k==='tool'&&a.p==='cas-z-bogom'&&['god','bog'].includes(q);
-  const named=a.k==='tool'&&(a===intent||a.names.includes(q));
+  const named=a.k==='tool'&&(focused?.has(a.key)||a===intent||a.names.includes(q));
   x.band=named||shortcut?0:a.k==='challenge'?1:a.k==='set'?3:a.k==='song'?4:2;
   x.shortcut=shortcut;
   x.leading=a.k==='tool'&&x.rank===104&&a.name.startsWith(titlePhrase);
@@ -333,14 +347,18 @@ function results(input){
 }
 function arrange(rows,showAll=false,moreChallenges=false){
  const bins=Array.from({length:5},(_,band)=>rows.filter(r=>r.band===band));
- const total=rows.length,large=total>10;
+ const total=rows.length;
+ // Keep incidental set descriptions behind Show all when a tool and a set
+ // already match the request directly.
+ const focused=total<=10&&rows[0]?.a.k==='tool'&&rows[0].rank>=100&&bins[3][0]?.rank>=90&&bins[3].filter(x=>x.rank<=62).length>=4;
+ const large=total>10||focused;
  const caps=bins.map(b=>b.length);
  if(large&&!showAll&&bins.filter(b=>b.length).length===1){
   const only=bins.findIndex(b=>b.length);
   caps[only]=10;
  }
  else if(large&&!showAll){
-  caps[1]=Math.min(2,caps[1]);caps[3]=Math.min(1,caps[3]);caps[4]=Math.min(1,caps[4]);
+  caps[1]=Math.min(2,caps[1]);caps[3]=focused?bins[3].filter(x=>x.rank>62).length:Math.min(1,caps[3]);caps[4]=Math.min(1,caps[4]);
   caps[2]=Math.min(caps[2],Math.max(0,10-caps[0]-caps[1]-caps[3]-caps[4]));
   if(moreChallenges)caps[1]=bins[1].length;
  }
@@ -373,6 +391,10 @@ function featuredTool(plan){
        const eligible=collection?sets:suggested.map(id=>sets.find(a=>a.id===id)).filter(Boolean);
        return eligible.map(a=>({a,rank:38,hits:[]}));
      }
+   }
+   if(kind==='set'&&intents.has(intentKey(normalize(input)))){
+     if(/\bbrati\b/.test(normalize(input)))return suggested.map(id=>index.find(a=>a.k==='set'&&a.id===id)).filter(Boolean).map(a=>({a,rank:38,hits:[]}));
+     return rows;
    }
    const terms=lookupKit.clean(input);
    if(kind==='set'&&!scriptureQuery(input)){

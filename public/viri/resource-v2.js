@@ -33,9 +33,9 @@ new ResizeObserver(measure).observe($('header'));
 if($('.searchbar'))new ResizeObserver(measure).observe($('.searchbar'));
 measure();
 
-let pending;
+let pending,gesture=0;
 for(const type of ['touchstart','wheel','pointerdown','keydown']){
-  document.addEventListener(type,()=>pending=null,{capture:true,passive:true});
+  document.addEventListener(type,()=>{pending=null;gesture++},{capture:true,passive:true});
 }
 // Read expanded geometry before the first painted frame. The fold owns the clock.
 // A fresh gesture releases just the scroll axis, even while the body keeps growing.
@@ -78,10 +78,9 @@ function reveal(trigger,body){
 // Keep native summaries and keyboard activation. During a reversal start at the painted
 // height. The natural end height follows nested notes, font loading and text reflow.
 const folds=new Map();
-function disclose(el,opening,display,trigger){
+function disclose(el,opening,display,trigger,from=el.getBoundingClientRect().height){
   pending=null;
   const details=el.matches('details');
-  const from=el.getBoundingClientRect().height;
   folds.get(el)?.finish();
   const content=details?[...el.children].filter(c=>!c.matches('summary')):[el];
   const setOpen=value=>{
@@ -89,9 +88,10 @@ function disclose(el,opening,display,trigger){
     else display(value);
   };
   const duration=opening?240:190;
+  const alignment=()=>el.alignFold?.(opening)??(opening&&trigger?reveal(trigger,el):null);
   if(reduce.matches){
     setOpen(opening);
-    if(opening&&trigger)reveal(trigger,el)?.(1);
+    alignment()?.(1);
     return Promise.resolve();
   }
   // A closed intro restores its short copy. Measure the final layout without
@@ -113,7 +113,7 @@ function disclose(el,opening,display,trigger){
   }
   setOpen(true);
   el.style.height='auto';
-  const align=opening&&trigger?reveal(trigger,el):null;
+  const align=alignment();
   el.classList.toggle('closing',!opening);
   el.classList.add('folding');
   for(const part of content)part.inert=!opening;
@@ -224,7 +224,15 @@ document.addEventListener('click',e=>{
   }
   if(e.target.closest('[data-collapse]')){
     const details=e.target.closest('details');
-    toggleSection(details,false);
+    const children=details.matches('.category')?$$('.set[open]',details):[];
+    toggleSection(details,false).then(()=>{
+      if(details.open)return;
+      for(const child of children){
+        folds.get(child)?.finish();
+        child.open=false;
+        child.syncHits?.();
+      }
+    });
     $('summary',details).focus({preventScroll:true});
     details.scrollIntoView({block:'start',behavior:'instant'});
   }
@@ -236,10 +244,56 @@ document.addEventListener('click',e=>{
 document.addEventListener('toggle',e=>{
   if(e.target.matches('details:not([open])'))for(const child of $$('.example',e.target))child.open=false;
 },true);
-$('#contact-toggle')?.addEventListener('click',e=>{
-  const target=e.currentTarget,panel=document.getElementById(target.getAttribute('aria-controls'));
-  requestAnimationFrame(()=>{if(!panel.hidden)reveal(target,panel)?.(1)});
-});
+// The shared form handler mounts the iframe on the button. Read its final
+// layout on bubbling, preserving the existing frame through every toggle.
+for(const link of $$('.invite>:first-child')){
+  let timer;
+  link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')link.classList.remove('touch')});
+  link.addEventListener('pointerdown',event=>{
+    link.classList.toggle('touch',event.pointerType!=='mouse');
+    if(event.pointerType==='mouse')return;
+    link.classList.add('tapped');
+    clearTimeout(timer);
+    timer=setTimeout(()=>link.classList.remove('tapped'),240);
+  });
+}
+const contact=$('#contact-toggle');
+if(contact){
+  const panel=$('#contact-panel');
+  let height,watch;
+  contact.addEventListener('click',()=>{
+    watch?.disconnect();
+    height=panel.getBoundingClientRect().height;
+    folds.get(panel)?.finish();
+  },true);
+  document.addEventListener('click',e=>{
+    if(!contact.contains(e.target))return;
+    const opening=contact.ariaExpanded==='true';
+    const invitation=contact.closest('.invite');
+    const before=scrollY,initialGesture=gesture;
+    disclose(panel,opening,show=>panel.hidden=!show,invitation,height).then(()=>{
+      if(!opening||panel.hidden||scrollY!==before||initialGesture!==gesture)return;
+      // A late embed height can be the first time the invitation overflows.
+      // Only follow it if the reader has not already moved on.
+      const token=pending={};
+      watch=new ResizeObserver(()=>{
+        if(pending!==token||scrollY!==before||panel.hidden){watch.disconnect();return}
+        const align=reveal(invitation,panel);
+        if(!align)return;
+        watch.disconnect();
+        if(reduce.matches){align(1);return}
+        const clock=panel.animate([{},{}],{duration:240,easing:'cubic-bezier(.22,.7,.25,1)'});
+        function follow(){
+          const progress=clock.effect.getComputedTiming().progress??1;
+          align(progress);
+          if(progress<1)requestAnimationFrame(follow);
+        }
+        follow();
+      });
+      watch.observe(panel);
+    });
+  });
+}
 const shareDialog=$('#share');
 let shareURL=()=>new URL(location.pathname,location.origin);
 function updateShare(fragment){
@@ -280,9 +334,10 @@ function markedReading(){
   reading?.classList.add('hit');
   return reading;
 }
+let activateDestination;
 function direct(){
   const target=document.getElementById(location.hash.slice(1));
-  if(!target||target.closest('dialog'))return;
+  if(!target||target.closest('dialog')||activateDestination?.(target))return;
   for(let el=target;el;el=el.parentElement)if(el.matches('details'))el.open=true;
   const reading=markedReading();
   const group=target.matches('.group')?target:target.matches('#leaders,#start')?target.nextElementSibling:null;

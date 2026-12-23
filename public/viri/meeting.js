@@ -182,6 +182,25 @@ function alignStage(){
   if(pages())scrollTo(0,0);
   else $('#b1-stage-'+current).scrollIntoView({block:'start',behavior:'instant'});
 }
+// A section link can open a teaching stage or launch the facilitator's picker.
+// Accept earlier guide-mode links as well as current search destinations.
+activateDestination=target=>{
+  if(target.id!=='b1-picker')return false;
+  stop();
+  closeEditor(true);
+  mode='facilitate';current=2;
+  syncAddress(true);
+  update();
+  document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+    if(location.hash!=='#b1-picker'||$('dialog[open]'))return;
+    alignStage();
+    if(target.getBoundingClientRect().bottom>innerHeight-($('nav').offsetHeight||0))
+      target.scrollIntoView({block:'center'});
+    target.focus({preventScroll:true});
+    target.click();
+  }));
+  return true;
+};
 function changeMode(value){
   dismiss(settings,'',()=>{
     stop();mode=value;syncAddress();
@@ -429,9 +448,44 @@ $('#copy-recap').onclick=()=>recap(false);
 const sendRecap=$('#send-recap');
 sendRecap.hidden=typeof navigator.share!=='function';
 if(!sendRecap.hidden)sendRecap.onclick=()=>recap(true);
+const help=$('#record-help'),guidance=$('#record-guidance');
+help.onclick=()=>{
+  const opening=help.ariaExpanded!=='true';
+  help.ariaExpanded=String(opening);
+  disclose(guidance,opening,show=>guidance.hidden=!show,$('.record-actions'));
+};
 let position;
 const prompts=$$('#b1-stage-3 .question');
 const headerGap=6,sheetGap=8;
+// While writing, the sheet and the prompts share the question fold clock.
+// A manual scroll releases the guide until the recorder is opened again.
+let guideReleased=false;
+for(const type of ['wheel','touchmove','keydown']){
+  document.addEventListener(type,e=>{
+    if(editor.hidden||editor.contains(e.target)||e.target.closest('dialog'))return;
+    if(type==='keydown'&&!['PageDown','PageUp','Home','End','ArrowDown','ArrowUp'].includes(e.key))return;
+    guideReleased=true;
+  },{passive:true,capture:true});
+}
+for(const prompt of prompts)prompt.alignFold=opening=>{
+  if(!mobile.matches||editor.hidden||editor.classList.contains('expanded'))return;
+  if(guideReleased)return ()=>{};
+  const start=scrollY;
+  const token=pending={};
+  return progress=>{
+    sizeEditor();
+    if(pending!==token||guideReleased)return;
+    const first=prompts[0].getBoundingClientRect().top;
+    const last=prompts.at(-1).getBoundingClientRect().bottom;
+    const top=sticky()+headerGap;
+    const end=editor.getBoundingClientRect().top-sheetGap;
+    const delta=last-first<=end-top+1?first-top:
+      Math.min(prompt.getBoundingClientRect().top-top,Math.max(first-top,last-end));
+    const target=scrollY+delta;
+    scrollTo({top:start+(target-start)*progress,behavior:'instant'});
+    if(progress===1)pending=null;
+  };
+};
 function sizeEditor(){
   if(!mobile.matches||editor.hidden)return;
   const viewport=window.visualViewport;
@@ -446,7 +500,7 @@ function sizeEditor(){
   $('#meeting').style.setProperty('--keyboard-offset',keyboard+'px');
 }
 function place(){
-  const anchor=pages()&&wide.matches||mobile.matches?$('#stages'):$('.record-actions');
+  const anchor=pages()&&wide.matches||mobile.matches?$('.guide-flow'):$('.record-actions');
   if(anchor.nextElementSibling!==editor)anchor.after(editor);
   sizeEditor();
 }
@@ -454,7 +508,8 @@ const resizeSheet=new ResizeObserver(sizeEditor);
 for(const el of [$('header'),...prompts])resizeSheet.observe(el);
 let editorMotion;
 function hideEditor(){
-  editor.hidden=true;editor.classList.remove('expanded');
+  resizing++;
+  editor.hidden=true;editor.classList.remove('expanded','resizing');
   $('#expand').setAttribute('aria-label',recorder('expand-recorder'));
   $('#expand').setAttribute('aria-expanded','false');
   update();
@@ -557,19 +612,31 @@ let activeField;
 editor.addEventListener('focusin',e=>{
   if(e.target.matches('input,textarea'))activeField=e.target;
 });
+function keepEntryVisible(){
+  if(!mobile.matches||editor.hidden||editor.classList.contains('expanded')||!activeField?.isConnected)return;
+  const rect=activeField.getBoundingClientRect();
+  const bottom=editor.getBoundingClientRect().bottom-parseFloat(getComputedStyle(root).getPropertyValue('--safe-bottom')||0)-8;
+  const top=$('.dialog-head',editor).getBoundingClientRect().bottom+8;
+  if(rect.bottom>bottom)editor.scrollTop+=rect.bottom-bottom;
+  else if(rect.top<top)editor.scrollTop+=rect.top-top;
+}
+let resizing=0;
 $('#expand').onclick=e=>{
+  const ticket=++resizing;
   const scroll=editor.scrollTop;
+  editor.classList.add('resizing');
   const expanded=editor.classList.toggle('expanded');
   e.currentTarget.setAttribute('aria-label',recorder(expanded?'show-guide':'expand-recorder'));
   e.currentTarget.setAttribute('aria-expanded',expanded);
   editor.scrollTop=scroll;
-  if(!expanded&&activeField?.isConnected){
-    const rect=activeField.getBoundingClientRect();
-    const bottom=editor.getBoundingClientRect().bottom-8;
-    const top=$('.dialog-head',editor).getBoundingClientRect().bottom+8;
-    if(rect.bottom>bottom)editor.scrollTop+=rect.bottom-bottom;
-    else if(rect.top<top)editor.scrollTop+=rect.top-top;
+  function settle(){
+    if(ticket!==resizing)return;
+    keepEntryVisible();
+    if(editor.getAnimations().some(a=>a.transitionProperty==='height'&&a.playState==='running')){
+      requestAnimationFrame(settle);
+    }else editor.classList.remove('resizing');
   }
+  settle();
 };
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]'))closeEditor()});
 $('#record').onclick=()=>{
@@ -578,6 +645,9 @@ $('#record').onclick=()=>{
     return;
   }
   stop();
+  folds.get(guidance)?.finish();
+  guidance.hidden=true;help.ariaExpanded='false';
+  guideReleased=false;
   position=scrollY;current=3;
   if(!draft.people.length)draft.people.push({});
   draw();place();editor.hidden=false;update();
@@ -586,7 +656,10 @@ $('#record').onclick=()=>{
 };
 for(const media of [wide,mobile])media.onchange=()=>{finishEditorMotion();stop();place();update()};
 reduce.addEventListener('change',()=>{if(reduce.matches)finishEditorMotion()});
-for(const event of ['resize','scroll'])window.visualViewport?.addEventListener(event,sizeEditor);
+for(const event of ['resize','scroll'])window.visualViewport?.addEventListener(event,()=>{
+  sizeEditor();
+  if(editor.contains(document.activeElement))keepEntryVisible();
+});
 // A language switch carries only the explicit meeting URL, never response fields.
 const handoff=readTab('language');
 const languageVisit=handoff?.url===location.href;

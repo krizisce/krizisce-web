@@ -375,9 +375,9 @@
   "en": "Read less",
   "sl": "Prikaži manj"
  },
- "ui/collapse-section": {
-  "en": "Collapse section",
-  "sl": "Strni razdelek"
+ "search/browse-again": {
+  "en": "Clear search and browse all resources",
+  "sl": "Počisti iskanje in prebrskaj vse vire"
  },
  "ui/collapse": {
   "en": "Collapse",
