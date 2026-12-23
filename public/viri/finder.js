@@ -26,6 +26,7 @@ function fit(){
   grid.classList.toggle('two',wrap);
 }
 document.fonts.ready.then(fit);
+document.fonts.addEventListener('loadingdone',fit);
 let previousWidth;
 new ResizeObserver(([entry])=>{
   if(previousWidth===entry.contentRect.width)return;
@@ -35,7 +36,7 @@ function sync(){
   const expanded=groupList.every(d=>d.open);
   bulk.hidden=tiles;
   bulk.dataset.expanded=expanded;
-  $('span',bulk).textContent=labels[expanded?'ui/collapse-all':'ui/expand-all'];
+  bulk.setAttribute('aria-label',labels[expanded?'ui/collapse-all':'ui/expand-all']);
   view.setAttribute('aria-label',labels[tiles?'ui/switch-to-list-view':'ui/switch-to-grid-view']);
   view.dataset.grid=tiles;
   grid.hidden=!tiles;groups.hidden=tiles;
@@ -52,7 +53,13 @@ browse.onclick=()=>{browsing=!browsing;sync();if(browsing)reveal(browse,collecti
 groupList.forEach(d=>d.ontoggle=sync);
 bulk.onclick=()=>{const open=groupList.some(d=>!d.open);groupList.forEach(d=>d.open=open);sync();start()};
 view.onclick=()=>{tiles=!tiles;sync();start()};
-function row(x,featured){
+// Templates keep the small search symbols independent of the illustrated invitations.
+const symbol=id=>$('#icon-'+id).content.firstElementChild.cloneNode(true);
+function parentIcon(id){
+  const source=$('[data-tool="'+id+'"] svg');
+  return source?source.cloneNode(true):symbol('challenge');
+}
+function row(x,featured,single=''){
   const {a,ref}=x;
   const url=new URL(a.href[lang],location.origin);
   if(x.guide&&url.searchParams.has('mode'))url.searchParams.set('mode','guide');
@@ -60,13 +67,14 @@ function row(x,featured){
   const el=node('a',null,'row result');
   el.dataset.key=a.key;el.href=url.pathname+url.search+url.hash;
   const original=$('[data-tool="'+a.p+'"]');
-  if(a.k==='tool'){
-    if(original)el.append($('svg',original).cloneNode(true));
+  if(a.k==='tool'||single){
+    el.append(parentIcon(a.p));
     if(featured&&!x.guide)el.classList.add('lead');
     el.classList.add(original?.closest('details').id||'pathway');
   }else el.classList.add('child');
   const copy=node('span');
-  copy.append(node(a.k==='tool'?'b':'span',a.n[lang]));
+  if(single)copy.append(node('b',single),node('small',a.n[lang]));
+  else copy.append(node(a.k==='tool'?'b':'span',a.n[lang]));
   if(a.k==='tool')copy.append(node('small',x.guide?labels['search/dbs-guide']:featured?a.body[lang]:a.action[lang]));
   if(ref)copy.append(node('small',ref));
   el.append(copy,node('i',null,'arrow'));
@@ -87,14 +95,12 @@ function render(){
   const plan=engine.byType(engine.arrange(rows,all,more),category);
   filters.replaceChildren();matches.replaceChildren();
   const names={tools:'tools',challenge:'challenges',set:'category-scripture-sets',song:'songs'};
-  function symbol(id){
-    const tool={tools:'zemljevid-oikos',set:'svetopisemski-sklopi',song:'pesmarica'}[id];
-    return (tool?$('[data-tool="'+tool+'"] svg'):$('.invite svg')).cloneNode(true);
-  }
   if(plan.large&&plan.groups.length>1){
     for(const {id,count} of plan.groups){
       const button=action('',()=>{category=category===id?'':id;all=more=false;start()},'filter-'+id);
-      button.append(symbol(id),node('span',labels['ui/'+names[id]]),node('span',count,'total'));
+      const tally=node('span',null,'total');
+      tally.append(symbol(id),String(count));
+      button.append(tally,node('span',labels['ui/'+names[id]]));
       button.setAttribute('aria-pressed',category===id);
       filters.append(button);
     }
@@ -103,7 +109,14 @@ function render(){
   const toolbar=node('div',null,'actions');
   const count=labels[plan.large?'ui/showing-n-of-total':plan.total===1?'ui/n-result':'ui/n-results'];
   toolbar.append(node('small',(rows[0].rank<=40?labels['ui/closest-matches']+' · ':'')+count.replace('{n}',plan.shown).replace('{total}',plan.total)));
-  if(plan.large)toolbar.append(action(labels[all||category?'ui/top-results':'ui/show-all'],()=>{all=!(all||category);more=false;category='';start()},'show-all'));
+  if(plan.large){
+    const show=action(labels[all||category?'ui/top-results':'ui/show-all'],()=>{
+      all=!(all||category);more=false;category='';start();
+    },'show-all');
+    show.setAttribute('aria-expanded',Boolean(all||category));
+    show.append(node('i',null,'plus'));
+    toolbar.append(show);
+  }
   matches.append(toolbar);
   for(const [i,band] of plan.list.entries()){
     const parents=new Set();
@@ -112,13 +125,13 @@ function render(){
         const n=band.filter(r=>r.a.p===x.a.p).length;
         const kind=x.a.k,total=plan.bins[i].filter(r=>r.a.p===x.a.p).length;
         const type={challenge:total===1?'challenge':'challenges',set:total===1?'scripture-set':'scripture-sets',song:'songs'}[kind];
-        const heading=node('h3');
-        if(type)heading.append(symbol(kind));
-        else{
-          const svg=$('[data-tool="'+x.a.p+'"] svg');
-          if(svg)heading.append(svg.cloneNode(true));
+        const title=type?labels['ui/'+type]:records.get(x.a.p).n[lang];
+        if(total===1){
+          matches.append(row(x,false,title));
+          continue;
         }
-        heading.append(node('span',type?labels['ui/'+type]:records.get(x.a.p).n[lang]));
+        const heading=node('h3');
+        heading.append(parentIcon(x.a.p),node('span',title));
         const count=n===total?total:labels['ui/n-of-total'].replace('{n}',n).replace('{total}',total);
         heading.append(node('span',count,'total'));
         if(kind==='challenge')heading.id='challenge-heading';
@@ -184,7 +197,7 @@ $('#language').onclick=e=>{
 // Both layers use the same title. Clip the contrasting ink to the moving arrow.
 const ribbonSize=new ResizeObserver(entries=>{
   for(const {target} of entries){
-    const w=target.offsetWidth,h=target.offsetHeight+20;
+    const w=target.offsetWidth,h=target.offsetHeight+24;
     if(!w)continue;
     const path=(x,y,width,height,tip)=>{
       const end=x+width,base=end-tip,mid=y+height/2,bottom=y+height;
@@ -192,8 +205,8 @@ const ribbonSize=new ResizeObserver(entries=>{
         ' L '+base+' '+(y+1)+' L '+(end-2)+' '+(mid-2)+' Q '+end+' '+mid+' '+(end-2)+' '+(mid+2)+
         ' L '+base+' '+(bottom-1)+' L '+(x+3)+' '+(bottom-1)+' Q '+x+' '+bottom+' '+x+' '+(bottom-3)+' Z")';
     };
-    target.style.setProperty('--closed',path(3,h/2-9,16,18,13));
-    target.style.setProperty('--over',path(0,h/2-12,22,24,19));
+    target.style.setProperty('--closed',path(11,h/2-9,16,18,13));
+    target.style.setProperty('--over',path(8,h/2-12,22,24,19));
     target.style.setProperty('--open',path(0,0,w,h,20));
   }
 });

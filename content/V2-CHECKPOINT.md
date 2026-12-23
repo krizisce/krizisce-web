@@ -48,3 +48,12 @@ The comparison starts at `0dbff1e`. Recheck the six routes above before ITGM. Us
 * Search keeps the reviewed names and intents. A shared Bible-reading request leads to DBS in Facilitate. In a passage-only context it offers the two sets recommended by DBS. A general request for the Scripture Sets collection opens the catalogue. Explicit learning requests retain Full guide. The requested short **Show less** control uses a new `ui/show-less` label. The reviewed challenge-specific label stays in the source.
 * Chrome measured picker text at or above 4.83 to 1 in the two themes. At phone and desktop sizes check that the gold bar indicates a match, the check identifies the chosen passage and the bookmark is independent. Test the reading offset on a real phone with Safari's bars changing height.
 * The revised capture comparison against the first review branch flagged only the six migrated routes. Keep the older frozen search and visual expectations for reference. Review printed pages, real devices, Slovene wording and facilitator use before release. The existing telephone and indexing holds remain in effect.
+
+### Checkpoint 1 design review 2 · 23 December
+
+Compared with `62ff3de` and Resources V8 at the content viewport. Keep the 496 px finder, 48 px gap and 416 px library. Reserve scrollbar space outside the column. Closed rows share the space above the controls. Open headings and full cards grow with translations and text size.
+
+* Only the two Resources invitations use the alternate section surface at rest and the card surface on interaction. Their desktop actions align right. The larger two-color illustrations live in the icon manifest as variants. Other pages keep the standard small icons.
+* List and grid use the same 39 tools. Show each MyFriends parent once and keep all eleven practices in search, training and the original parent anchors. Challenges remains available from the invitation and search.
+* Run `node scripts/test_v2_fidelity.mjs` alongside the existing suites. It measures the settled fills, drawing sizes, column width, controls, language focus, keyboard interaction, coaching parameters, set sharing and phone prompts. It opens all eleven practice destinations per language with external requests blocked.
+* Leave ITGM and production pending review. Keep the existing phone hold, email fallback, form routes and indexing policy.

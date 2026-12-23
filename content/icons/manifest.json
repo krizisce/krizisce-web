@@ -1247,7 +1247,9 @@
   },
   "aliases": {
     "extra/dbs-stay-in-the-passage": "extra/dbs-everyone-shares",
-    "extra/dbs-i-will-note": "extra/dbs-everyone-shares"
+    "extra/dbs-i-will-note": "extra/dbs-everyone-shares",
+    "browse/network": "practice/gather",
+    "search/tools": "training/hands"
   },
   "icons": {
     "k:bird-in-flight": {
@@ -2071,6 +2073,20 @@
       "source": "Tabler Outline 3.59.0 / x",
       "license": "licenses/tabler.txt",
       "sha256": "efa6d72fd106ddbf505cbcd8fc55e6fe0d11f1cd289180bbc9c83ecb7d3dd4e3"
+    }
+  },
+  "variants": {
+    "invitation/next-step": {
+      "file": "krizisce/invite-next-step.svg",
+      "source": "Križišče Resources V8 · Tabler invitation variant",
+      "license": "licenses/tabler.txt",
+      "sha256": "875d33b1d7839d9e7d0e29d1215806a89e377e2dcd73d13f98564e5919c70c6a"
+    },
+    "invitation/coaching": {
+      "file": "krizisce/invite-coaching.svg",
+      "source": "Križišče Resources V8 · Tabler invitation variant",
+      "license": "licenses/tabler.txt",
+      "sha256": "613c36d403db7886c2243756896c1958d0619f3ceb89e08a22a68e613d689cf8"
     }
   }
 }

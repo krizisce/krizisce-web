@@ -47,7 +47,8 @@ function reveal(trigger,body){
     const rect=trigger.getBoundingClientRect();
     const box=host===window?{top:sticky(),bottom:visualViewport?.height||innerHeight}:host.getBoundingClientRect();
     const inset=host.tagName==='DIALOG'?$('.dialog-head',host).offsetHeight+($('.searchbar',host)?.offsetHeight||0):0;
-    const top=box.top+inset, bottom=box.bottom-($('.pages nav')&&!wide.matches?$('.pages nav').offsetHeight:0);
+    const bar=host.id==='library'?$('#collection>.actions'):!wide.matches?$('.pages nav'):null;
+    const top=box.top+inset, bottom=box.bottom-(bar?.offsetHeight||0);
     if(rect.top>=bottom||rect.bottom<=top||rect.top>=top-1&&body.getBoundingClientRect().bottom<=bottom+1)return;
     host.scrollBy({top:rect.top-top-6,behavior:reduce.matches?'instant':'smooth'});
   });
@@ -138,12 +139,13 @@ function direct(){
   if(!target||target.closest('dialog'))return;
   for(let el=target;el;el=el.parentElement)if(el.matches('details'))el.open=true;
   const reading=markedReading();
-  const place=reading||target;
+  const group=target.matches('.group')?target:target.matches('#leaders,#start')?target.nextElementSibling:null;
+  const place=group?$('summary',group):reading||target;
   document.fonts.ready.then(()=>requestAnimationFrame(()=>{
     measure();
     place.scrollIntoView({block:'start'});
     // The next Tab reaches the reference. Do not draw a focus ring on a non-control.
-    place.tabIndex=-1;
+    if(!place.matches('summary'))place.tabIndex=-1;
     place.focus({preventScroll:true});
   }));
 }

@@ -12,6 +12,9 @@ REGISTRY = json.loads((BASE / "manifest.json").read_text(encoding="utf-8"))
 ASSIGNMENTS = REGISTRY["assignments"]
 ALIASES = REGISTRY["aliases"]
 FILES = REGISTRY["icons"]
+# Full-size illustrations are scoped variants, separate from the frozen small icon assignments.
+VARIANTS = REGISTRY["variants"]
+ARTWORK = {**FILES, **VARIANTS}
 
 
 def assignment(item):
@@ -21,7 +24,7 @@ def assignment(item):
 
 @lru_cache(maxsize=None)
 def _load(key):
-    record = FILES[key]
+    record = ARTWORK[key]
     file = (BASE / record["file"]).resolve()
     if BASE.resolve() not in file.parents or file.suffix != ".svg":
         raise ValueError(f"Bad icon path for {key}")
@@ -33,7 +36,7 @@ def _load(key):
 
 def inline_icon(item):
     """Inline alongside visible text or inside a named button. CSS owns size and color."""
-    key = assignment(item)["icon"]
+    key = item if item in VARIANTS else assignment(item)["icon"]
     if key is None:
         return ""
     return _load(key).replace('<svg ', '<svg class="kz-icon" aria-hidden="true" focusable="false" ', 1)
@@ -47,10 +50,11 @@ def check():
     keys = [v["icon"] for v in ASSIGNMENTS.values()]
     require((len(keys), keys.count(None), len(FILES)) == (166, 14, 137), "Unexpected V2 totals")
     require(set(keys) - {None} == set(FILES), "Missing or unused artwork")
-    require(len({a['file'] for a in FILES.values()}) == len(FILES), "File collision")
+    require(set(VARIANTS) == {"invitation/next-step", "invitation/coaching"}, "Invitation variants")
+    require(len({a['file'] for a in ARTWORK.values()}) == len(ARTWORK), "File collision")
     require({p.relative_to(BASE).as_posix() for p in BASE.rglob("*.svg")} ==
-            {f["file"] for f in FILES.values()}, "SVG inventory differs from manifest")
-    for key, record in FILES.items():
+            {f["file"] for f in ARTWORK.values()}, "SVG inventory differs from manifest")
+    for key, record in ARTWORK.items():
         raw = _load(key)
         el = ET.fromstring(raw)
         require(el.tag == ns+"svg" and len(el) > 0 and 'currentColor' in raw, key)
@@ -81,7 +85,7 @@ def check():
         for tool in catalog:
             item = "tool/" + tool["slug_sl"]
             require(assignment(item)["role"] == (tool["movement"] or "neutral"), item)
-    print("Verified 166 assignments, 152 icon uses, 14 blanks, 137 SVGs and the rulebook.")
+    print("Verified 166 assignments, 152 icon uses, 14 blanks, 137 icons, two invitation illustrations and the rulebook.")
 
 
 if __name__ == "__main__":

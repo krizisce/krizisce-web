@@ -166,8 +166,6 @@ def shell(lang, slug, body, page, extras=''):
     symbols = {}
     def reuse(match):
         svg=match.group()
-        if svg in (icon('tool/izzivi'),control('coaching')):
-            svg=re.sub(r'<path ', '<path style="stroke:var(--second,currentColor)" ',svg,count=1)
         sid=symbols.setdefault(svg, 'drawing-'+str(len(symbols)))
         return f'<svg class="kz-icon" aria-hidden="true"><use href="#{sid}" width="100%" height="100%"></use></svg>'
     body,share,extras=[re.sub(r'<svg class="kz-icon".*?</svg>', reuse, s, flags=re.S) for s in (body,share,extras)]
@@ -201,8 +199,8 @@ def finder(lang, home=False):
 
 def contact(lang):
     from build_viri import contact_form,SL,EN
-    return f'''<div class="contact-panel" id="contact-panel" hidden>{contact_form(SL if lang=="sl" else EN)}
-    <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a></div>'''
+    return f'''<div class="contact-panel" id="contact-panel" hidden><div class="coach-content">{contact_form(SL if lang=="sl" else EN)}
+    <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a></div></div>'''
 
 
 def home_page(L):
@@ -210,7 +208,7 @@ def home_page(L):
     l=lambda key:label(key,lang)
     groups=grid=''
     for movement, slugs in GROUPS.items():
-        mark = {'pathway':icon('tool/pot-delanja-ucencev'), 'network':icon('tool/prebivajmo-myfriends')}.get(movement)
+        mark = {'pathway':icon('tool/pot-delanja-ucencev'), 'network':icon('browse/network')}.get(movement)
         cards=''
         for slug in slugs:
             t=tools[slug]
@@ -221,10 +219,6 @@ def home_page(L):
             drawing=icon('tool/'+slug)
             grid+=f'''<a href="{url}" class="{movement}" aria-label="{title}">{drawing}<span>{esc(t["grid_"+lang])}</span></a>'''
             cards+=f'''<a class="row {"lead" if lead else ""}" data-tool="{slug}" href="{url}">{drawing}<span><b>{title}</b><small>{text}</small></span><i class="arrow"></i></a>'''
-            for key,p in PRACTICES.items():
-                if p['parent']==slug:
-                    n=str(p['number'])+'. ' if p['number'] else ''
-                    cards+=f'''<a class="row practice" href="{p['url_'+lang]}">{icon('practice/'+key)}<span>{n}{esc(p['title_'+lang])}<small>{esc(p['action_'+lang])}</small></span><i class="arrow"></i></a>'''
         legacy={'network':'leaders','pathway':'start'}.get(movement)
         if legacy:
             groups+=f'<span id="{legacy}"></span>'
@@ -235,7 +229,8 @@ def home_page(L):
             heading = f'<span class="movement-name">{heading}</span>'
         groups+=f'''<details id="{movement}" class="group {movement}"><summary>{heading}</summary><div>{cards}</div></details>'''
     invites=''
-    for key, symbol in [('next-step',icon('tool/izzivi')),('coaching',control('coaching'))]:
+    for key in ('next-step','coaching'):
+        symbol=icon('invitation/'+key)
         prefix='resources/'+key+'/'
         tag='a' if key=='next-step' else 'button'
         attrs=('href="'+link('izzivi',lang)+'#getting-started"') if tag=='a' else 'id="contact-toggle" aria-controls="contact-panel" aria-expanded="false" data-inline-coach'
@@ -246,14 +241,19 @@ def home_page(L):
     training=''.join(f'''<a href="{link(key,lang)}"><b>{icon('tool/'+key)}{name}</b><small>{l('resources/training/'+key)}</small>
         <strong>{L["training"][key][1]}<i class="arrow"></i></strong></a>''' for key,name in [('myfriends','MyFriends'),('itgm','ITGM')])
     first,last=l('finder/headline').splitlines()
-    grid=f'''<a href="{link('izzivi',lang)}">{icon('tool/izzivi')}<span>{esc(tools['izzivi']['grid_'+lang])}</span></a>'''+grid
+    art='''<svg class="art" aria-hidden="true" viewBox="0 0 111 92">
+<path fill="var(--slate)" d="M-2 -10 L66 -10 L52 40 Q50 48 44 43 L1 5 Q-4 0 -2 -10Z"/>
+<path fill="var(--orange)" d="M68 -6 L119 -6 L119 56 L113 65 Q108 73 102 63 L65 5 Q60 -4 68 -6Z"/>
+<path fill="var(--gold)" d="M69 45 Q73 41 75 47 L82 72 Q84 78 78 76 L51 69 Q45 68 49 63Z"/></svg>'''
+    search_icons=''.join(f'<template id="icon-{kind}">{icon(key)}</template>' for kind,key in (
+        ('tools','search/tools'),('challenge','tool/izzivi'),('set','tool/'+SETS),('song','tool/pesmarica')))
     return shell(lang,None,f'''<div class="wrap home-layout">
-    <section class="hero"><div class="triangles" aria-hidden="true"><i></i><i></i><i></i></div><h1>{first}<em>{last}</em></h1>{finder(lang,True)}</section>
+    <section class="hero">{art}<h1>{first}<em>{last}</em></h1>{finder(lang,True)}</section>
     <section id="library"><button aria-controls="collection" class="narrow" id="browse" aria-expanded="false"><span>{l('resources/browse')}</span></button>
     <div id="collection"><div id="tool-library"><div id="groups">{groups}</div><div id="grid" hidden>{grid}</div></div>
     <div class="actions"><button id="view" aria-controls="tool-library">{control('grid-view')}{control('list-view')}</button>
-    <button id="bulk">{control('expand-all')}{control('collapse-all')}<span></span></button></div></div>
-    <div id="results" hidden><div id="filters"></div><div id="matches" aria-live="polite"></div></div></section>
+    <button id="bulk" aria-controls="groups" aria-label="{l('ui/expand-all')}">{control('expand-all')}{control('collapse-all')}</button></div></div>
+    {search_icons}<div id="results" hidden><div id="filters"></div><div id="matches" aria-live="polite"></div></div></section>
     <div class="invitations" id="starting-help">{invites}<h2>{esc(L['training_title'])}</h2><div class="training">{training}</div></div></div>''','finder')
 
 
@@ -327,11 +327,11 @@ def sets(lang,picker=False,before_sets=''):
             data=base.library_set(s,lang)
             intro=[i for i in s.get('content',[]) if isinstance(i,str)]+([data['lead']] if isinstance(data.get('lead'),str) else data.get('lead',[]))
             long=''.join('<p>'+base.rich(p)+'</p>' for p in intro)
-            share='' if picker else f'''<button data-share="{key}" aria-haspopup="dialog">{control('share')}{l('ui/share-section')}</button>'''
+            share='' if picker else f'''<button data-share="{key}" aria-haspopup="dialog" aria-label="{l('ui/share-section')} · {esc(s['title'])}">{control('share')}</button>'''
             hint='' if picker else f'''<small>{l('sets/passage-hint')}</small>'''
             entries+=f'''<details class="set {"long" if long else ""}" id="{key}">
             <summary><span><b>{esc(s['title'])}</b><small>{esc(s.get('description',''))}</small></span></summary>
-            <div class="set-body">{long}{share}{hint}{passages(s,lang,picker)}
+            {share}<div class="set-body">{long}{hint}{passages(s,lang,picker)}
             <button data-collapse>{l('ui/collapse')}<i class="arrow"></i></button></div></details>'''
         cats+=f'''<details class="category" id="{cid}"><summary><b>{esc(cat['title'])}</b>
         <small>{l(SETS+'/guide/'+cid)}</small><span class="active-title"></span></summary>

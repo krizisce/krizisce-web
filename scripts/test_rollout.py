@@ -110,7 +110,14 @@ class Rollout(unittest.TestCase):
                 self.assertEqual((card["title"], card["desc"]), expected[card["href"]])
             home = local_file("/viri/en/" if lang == "en" else "/viri/").read_text()
             self.assertEqual(home.split('id="tool-library"')[1].count('data-tool='), 39)
-            self.assertTrue(all(f'href="{href}"' in home for href in expected))
+            # Practices remain searchable but Browse has one target per MyFriends parent.
+            browse = home.split('id="groups"')[1].split('id="grid"')[0]
+            self.assertFalse(any(f'href="{href}"' in browse for href in expected))
+            for parent in MYFRIENDS_PAGES:
+                self.assertEqual(browse.count(f'data-tool="{parent}"'), 1)
+            catalog = json.loads((ROOT/'public/viri/catalog.js').read_text().split(' = ',1)[1].rstrip(';\n'))
+            practice_links = {r['href'][int(lang=='sl')] for r in catalog['records'] if r.get('practice')}
+            self.assertEqual(practice_links, set(expected))
 
     def test_section_share_destinations(self):
         counts = dict(zip(MYFRIENDS_PAGES, (3, 4, 4)))

@@ -43,7 +43,8 @@ for(const [i,lang] of ['en','sl'].entries()){
    if(r.k==='tool'){
      const t=inventory.find(t=>t.slug_sl===r.id);
      const escape=s=>s.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
-     assert.ok(home.includes('<span>'+escape(t['grid_'+lang])+'</span>'),r.id);
+     const tile='<span>'+escape(t['grid_'+lang])+'</span>';
+     assert.equal(home.includes(tile),r.id!=='izzivi',r.id);
      if(r.id!=='izzivi'){
        const row=home.split('data-tool="'+r.id+'"')[1].split('</a>')[0];
        assert.ok(row.includes('href="'+r.href[i]+'"'));
