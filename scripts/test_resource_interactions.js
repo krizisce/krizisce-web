@@ -10,7 +10,7 @@
   };
   const get = selector => frame.contentDocument.querySelector(selector);
   const all = selector => [...frame.contentDocument.querySelectorAll(selector)];
-  const language = () => get('.lang a:not([aria-current])');
+  const language = () => get('#language,.lang a:not([aria-current])');
   async function visit(path) {
     frame.remove();
     await new Promise(resolve => {
@@ -28,7 +28,7 @@
     for (const [path, cases] of [
       ['en/discovery-bible-study', [
         ['Matthew 6:30', 'Matthew 6:25–34'], ['Mt 6,25', 'Matthew 6:25–34'],
-        ['John 3:1', ''], ['Jn 3:17', 'John 3:16–21'],
+        ['John 3:1', 'John 3:1–21'], ['Jn 3:17', 'John 3:16–21'],
       ]],
       ['odkrivanje-svetega-pisma', [['Matej 6,30', 'Matej 6,25–34'], ['Jn 3,16', 'Janez 3,16–21']]],
       ['en/family-table', [['John 3:1', 'John 3:1–21'], ['Luke 19:5', 'Luke 19:1–10']]],
@@ -38,26 +38,24 @@
       const win = await visit(path + '?mode=facilitate&first=1#b1-stage-1');
       const length = win.history.length;
       for (const first of ['0', '1', '0']) {
-        get('.dbs-first input').click();
+        get('#first,.dbs-first input').click();
         for (const url of [new URL(win.location.href), new URL(language().href)]) {
-          check(url.searchParams.get('first') === first, 'first=' + first);
+          check((url.searchParams.get('first')||'0') === first, 'first=' + first);
           check(url.searchParams.get('mode') === 'facilitate', 'mode preserved');
         }
         check(win.location.hash === '#b1-stage-1' && win.history.length === length, 'replace in place');
-        check(all('[data-returning]').some(el => !el.hidden) === (first === '0'), 'returning prompts');
+        check(all('.returning,[data-returning]').some(el => el.getClientRects().length>0) === (first === '0'), 'returning prompts');
       }
       if (!cases.length) continue;
-      get('.dbs-choose').click();
-      const input = get('.dbs-results input');
+      get('#b1-picker[data-open],.dbs-choose').click();
+      const input = get('#query,.dbs-results input');
       for (const [query, expected] of cases) {
         input.value = query;
         input.dispatchEvent(new Event('input'));
-        check(all('.dbs-results strong').map(el => el.textContent).join() === expected, query);
+        const values=all('.dbs-results strong,#life-principles + .highlights u,#genesis-to-jesus + .highlights u').map(el=>el.textContent);
+        check(expected?values.includes(expected):!values.length,query);
       }
       if (path === 'en/discovery-bible-study') {
-        const source = get('.dbs-source-select');
-        source.value = 'other';
-        source.dispatchEvent(new Event('change'));
         for (const [query, passage, match] of [
           ['John 3:12', '1 John 3:11–24', false],
           ['1 John 3:12', '1 John 3:11–24', true],
@@ -68,7 +66,7 @@
         ]) {
           input.value = query;
           input.dispatchEvent(new Event('input'));
-          check(all('.dbs-results strong').some(el => el.textContent === passage) === match, query);
+          check(all('.highlights u').some(el => el.textContent === passage) === match, query);
         }
       }
     }
@@ -84,9 +82,9 @@
       check(language().hash === '#' + id, 'selected fragment');
       await visit(language().href.split('/viri/')[1]);
       const heading = get('#' + id + ' .movement-title') || get('#' + id);
-      const offset = heading.getBoundingClientRect().top - get('.top').getBoundingClientRect().bottom;
+      const offset = heading.getBoundingClientRect().top - (get('.searchbar')||get('header.top,.top,header')).getBoundingClientRect().bottom;
       check(offset >= -1 && offset < 50, 'translated heading below navigation');
-      if (id === 'root') check(get('#root-tools').open, 'Root expanded');
+      if (id === 'root') check(get('#root').open, 'Root expanded');
     }
 
     for (const [path, count] of [

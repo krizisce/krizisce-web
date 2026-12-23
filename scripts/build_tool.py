@@ -977,6 +977,14 @@ def b_challenges(b, k, lang, tool, page_url):
                 preview_title = f'<h3 data-key="{item_key}-heading">{esc(b["preview_title"])}</h3>'
                 cards.append(f'<details name="{k}-challenges" class="challenge">{prompt}'
                              f'<div class="challenge-preview">{preview_title}{guidance}{resources}</div></details>')
+            if finder and item_id == "getting-started":
+                from resource_v2 import label
+                # Move the original entry, keeping its ID, answer and links intact.
+                starter = (f'<section class="challenge-group" id="starter" data-parent="{esc(group["id"])}">'
+                           '<div class="wrap"><div class="challenge-group-card"><div class="head">'
+                           f'<p>{label("izzivi/starter/title",lang)}</p><h2>{label("izzivi/starter/subtitle",lang)}</h2></div>'
+                           f'<div class="challenge-list">{cards.pop()}</div></div></div></section>')
+                content = content.replace('<div id="challenge-results">','<div id="challenge-results">'+starter)
         section_body = head(dict(heading_html=esc(group["title"])), key) + "".join(cards)
         if finder:
             section_body = (f'<div class="challenge-group-card"><div class="head"><p>{esc(group["title"])}</p>'
@@ -1389,6 +1397,9 @@ def related_section(tool_id, lang, divider=False):
   </section>"""
 
 def build(tool, lang):
+    if tool['id'] in ('odkrivanje-svetega-pisma', 'svetopisemski-sklopi'):
+        from resource_v2 import tool_page
+        return tool_page(tool['id'], lang)
     c, u = tool[lang], tool_ui(tool["id"], lang)
     page_url = f"https://krizisce.com{url(tool, lang)}"
     share_url = page_url if tool["id"] in (*MYFRIENDS_PAGES, "pot-voditeljstva", "prakse-mikrocerkve") else None

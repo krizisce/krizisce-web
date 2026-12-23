@@ -1,0 +1,752 @@
+{
+ "biti-napolnjen-s-svetim-duhom|part|spiritual-breathing": {
+  "anchors": {
+   "en": "spiritual-breathing",
+   "sl": "spiritual-breathing"
+  },
+  "label": {
+   "en": "Spiritual Breathing",
+   "sl": "Duhovno dihanje"
+  }
+ },
+ "molitev-preobrazbe|part|unforgiveness": {
+  "anchors": {
+   "en": "unforgiveness",
+   "sl": "neodpuscanje"
+  },
+  "label": {
+   "en": "Unforgiveness",
+   "sl": "Neodpuščanje"
+  }
+ },
+ "molitev-preobrazbe|part|sin": {
+  "anchors": {
+   "en": "sin",
+   "sl": "greh"
+  },
+  "label": {
+   "en": "Sin",
+   "sl": "Greh"
+  }
+ },
+ "molitev-preobrazbe|part|lies": {
+  "anchors": {
+   "en": "lies",
+   "sl": "lazi"
+  },
+  "label": {
+   "en": "Lies",
+   "sl": "Laži"
+  }
+ },
+ "molitev-preobrazbe|part|idolatry": {
+  "anchors": {
+   "en": "idolatry",
+   "sl": "malikovanje"
+  },
+  "label": {
+   "en": "Idolatry",
+   "sl": "Malikovanje"
+  }
+ },
+ "molitev-preobrazbe|part|inner-vows": {
+  "anchors": {
+   "en": "inner-vows",
+   "sl": "notranje-zaobljube"
+  },
+  "label": {
+   "en": "Inner Vows",
+   "sl": "Notranje zaobljube"
+  }
+ },
+ "molitev-preobrazbe|part|wounds": {
+  "anchors": {
+   "en": "wounds",
+   "sl": "rane"
+  },
+  "label": {
+   "en": "Wounds",
+   "sl": "Rane"
+  }
+ },
+ "molitev-preobrazbe|part|spiritual-oppression": {
+  "anchors": {
+   "en": "spiritual-oppression",
+   "sl": "duhovno-zatiranje"
+  },
+  "label": {
+   "en": "Spiritual Oppression",
+   "sl": "Duhovno zatiranje"
+  }
+ },
+ "druzinska-miza|part|monthly-practices": {
+  "anchors": {
+   "en": "monthly-practices",
+   "sl": "monthly-practices"
+  },
+  "label": {
+   "en": "Monthly practices",
+   "sl": "Mesečne prakse"
+  }
+ },
+ "ritem-222|part|worship": {
+  "anchors": {
+   "en": "worship",
+   "sl": "worship"
+  },
+  "label": {
+   "en": "2 Worship",
+   "sl": "2 Slavljenje"
+  }
+ },
+ "ritem-222|part|wider-community": {
+  "anchors": {
+   "en": "wider-community",
+   "sl": "wider-community"
+  },
+  "label": {
+   "en": "2 Wider Community",
+   "sl": "2 Širša skupnost"
+  }
+ },
+ "ritem-222|part|mission": {
+  "anchors": {
+   "en": "mission",
+   "sl": "mission"
+  },
+  "label": {
+   "en": "2 Mission",
+   "sl": "2 Poslanstvo"
+  }
+ },
+ "ritem-222|part|shared-life": {
+  "anchors": {
+   "en": "shared-life",
+   "sl": "shared-life"
+  },
+  "label": {
+   "en": "Shared life and mission",
+   "sl": "Skupno življenje in poslanstvo"
+  }
+ },
+ "prakse-mikrocerkve|part|creeds": {
+  "anchors": {
+   "en": "creeds",
+   "sl": "creeds"
+  },
+  "label": {
+   "en": "The Apostles' and Nicene Creeds",
+   "sl": "Apostolska in Nicejsko-carigrajska veroizpoved"
+  }
+ },
+ "prakse-mikrocerkve|part|apostles-creed": {
+  "anchors": {
+   "en": "apostles-creed",
+   "sl": "apostles-creed"
+  },
+  "label": {
+   "en": "The Apostles' Creed",
+   "sl": "Apostolska veroizpoved"
+  }
+ },
+ "prakse-mikrocerkve|part|nicene-creed": {
+  "anchors": {
+   "en": "nicene-creed",
+   "sl": "nicene-creed"
+  },
+  "label": {
+   "en": "Nicene Creed",
+   "sl": "Nicejsko-carigrajska veroizpoved"
+  }
+ },
+ "prakse-mikrocerkve|part|children": {
+  "anchors": {
+   "en": "children",
+   "sl": "children"
+  },
+  "label": {
+   "en": "Children in Microchurch Life",
+   "sl": "Otroci v življenju mikrocerkve"
+  }
+ },
+ "prakse-mikrocerkve|part|including-children": {
+  "anchors": {
+   "en": "including-children",
+   "sl": "including-children"
+  },
+  "label": {
+   "en": "Practical ways to include children at Family Table",
+   "sl": "Praktični načini vključevanja otrok pri Družinski mizi"
+  }
+ },
+ "prakse-mikrocerkve|part|lords-supper": {
+  "anchors": {
+   "en": "lords-supper",
+   "sl": "lords-supper"
+  },
+  "label": {
+   "en": "The Lord's Supper",
+   "sl": "Gospodova večerja"
+  }
+ },
+ "prakse-mikrocerkve|part|who-the-lords-supper-is-for": {
+  "anchors": {
+   "en": "who-the-lords-supper-is-for",
+   "sl": "who-the-lords-supper-is-for"
+  },
+  "label": {
+   "en": "Who it is for",
+   "sl": "Komu je namenjena"
+  }
+ },
+ "prakse-mikrocerkve|part|self-examination": {
+  "anchors": {
+   "en": "self-examination",
+   "sl": "self-examination"
+  },
+  "label": {
+   "en": "A word about self-examination",
+   "sl": "Beseda o preizkušanju samega sebe"
+  }
+ },
+ "prakse-mikrocerkve|part|how-we-practice-the-lords-supper": {
+  "anchors": {
+   "en": "how-we-practice-the-lords-supper",
+   "sl": "how-we-practice-the-lords-supper"
+  },
+  "label": {
+   "en": "How we practice the Lord's Supper",
+   "sl": "Kako obhajamo Gospodovo večerjo"
+  }
+ },
+ "prakse-mikrocerkve|part|baptism": {
+  "anchors": {
+   "en": "baptism",
+   "sl": "baptism"
+  },
+  "label": {
+   "en": "Baptism",
+   "sl": "Krst"
+  }
+ },
+ "prakse-mikrocerkve|part|who-should-be-baptized": {
+  "anchors": {
+   "en": "who-should-be-baptized",
+   "sl": "who-should-be-baptized"
+  },
+  "label": {
+   "en": "Who should be baptized?",
+   "sl": "Kdo naj se krsti?"
+  }
+ },
+ "prakse-mikrocerkve|part|roman-catholic-context": {
+  "anchors": {
+   "en": "roman-catholic-context",
+   "sl": "roman-catholic-context"
+  },
+  "label": {
+   "en": "A note for our Roman Catholic context",
+   "sl": "Opomba za naše rimskokatoliško okolje"
+  }
+ },
+ "prakse-mikrocerkve|part|how-we-practice-baptism": {
+  "anchors": {
+   "en": "how-we-practice-baptism",
+   "sl": "how-we-practice-baptism"
+  },
+  "label": {
+   "en": "How we practice baptism",
+   "sl": "Kako obhajamo krst"
+  }
+ },
+ "prakse-mikrocerkve|part|safeguarding": {
+  "anchors": {
+   "en": "safeguarding",
+   "sl": "safeguarding"
+  },
+  "label": {
+   "en": "Safeguarding, Care, and Generosity Guidelines",
+   "sl": "Smernice za zaščito, skrb in radodarnost"
+  }
+ },
+ "prakse-mikrocerkve|part|confidentiality": {
+  "anchors": {
+   "en": "confidentiality",
+   "sl": "confidentiality"
+  },
+  "label": {
+   "en": "Care, Confession, and Confidentiality",
+   "sl": "Skrb, priznavanje grehov in zaupnost"
+  }
+ },
+ "prakse-mikrocerkve|part|safety": {
+  "anchors": {
+   "en": "safety",
+   "sl": "safety"
+  },
+  "label": {
+   "en": "Safety with Children and Vulnerable Adults",
+   "sl": "Varnost otrok in ranljivih odraslih"
+  }
+ },
+ "prakse-mikrocerkve|part|reconciliation": {
+  "anchors": {
+   "en": "reconciliation",
+   "sl": "reconciliation"
+  },
+  "label": {
+   "en": "Conflict and Reconciliation",
+   "sl": "Spor in sprava"
+  }
+ },
+ "prakse-mikrocerkve|part|generosity": {
+  "anchors": {
+   "en": "generosity",
+   "sl": "generosity"
+  },
+  "label": {
+   "en": "Generosity and Money Safeguards",
+   "sl": "Radodarnost in varovala pri ravnanju z denarjem"
+  }
+ },
+ "pet-sluzb|part|five-voices": {
+  "anchors": {
+   "en": "five-voices",
+   "sl": "five-voices"
+  },
+  "label": {
+   "en": "The Five Voices",
+   "sl": "Pet glasov"
+  }
+ },
+ "pocitek-in-obnova|part|design-your-sabbath": {
+  "anchors": {
+   "en": "design-your-sabbath",
+   "sl": "design-your-sabbath"
+  },
+  "label": {
+   "en": "Design Your Sabbath",
+   "sl": "Oblikujte svoj sobotni počitek"
+  }
+ },
+ "pocitek-in-obnova|part|whole-person-check-in": {
+  "anchors": {
+   "en": "whole-person-check-in",
+   "sl": "whole-person-check-in"
+  },
+  "label": {
+   "en": "A Whole-Person Check-In",
+   "sl": "Pogled na celotno življenje"
+  }
+ },
+ "kolegialni-coaching|part|ground-rules": {
+  "anchors": {
+   "en": "ground-rules",
+   "sl": "ground-rules"
+  },
+  "label": {
+   "en": "Ground Rules",
+   "sl": "Osnovna pravila"
+  }
+ },
+ "skupni-cas-molitve|part|prayer-wheel": {
+  "anchors": {
+   "en": "prayer-wheel",
+   "sl": "prayer-wheel"
+  },
+  "label": {
+   "en": "The Prayer Wheel",
+   "sl": "Molitveno kolo"
+  }
+ },
+ "srecanja|part|vision": {
+  "anchors": {
+   "en": "vision",
+   "sl": "vision"
+  },
+  "label": {
+   "en": "Vision Gathering",
+   "sl": "Srečanje za vizijo"
+  }
+ },
+ "srecanja|part|community": {
+  "anchors": {
+   "en": "community",
+   "sl": "community"
+  },
+  "label": {
+   "en": "Community Gathering",
+   "sl": "Srečanje za skupnost"
+  }
+ },
+ "srecanja|part|worship": {
+  "anchors": {
+   "en": "worship",
+   "sl": "worship"
+  },
+  "label": {
+   "en": "Worship Gathering",
+   "sl": "Srečanje za slavljenje"
+  }
+ },
+ "srecanja|part|nurture": {
+  "anchors": {
+   "en": "nurture",
+   "sl": "nurture"
+  },
+  "label": {
+   "en": "Nurture Gathering",
+   "sl": "Srečanje za negovanje"
+  }
+ },
+ "srecanja|part|mission": {
+  "anchors": {
+   "en": "mission",
+   "sl": "mission"
+  },
+  "label": {
+   "en": "Mission Gathering",
+   "sl": "Srečanje za poslanstvo"
+  }
+ },
+ "spremljanje-gibanja|part|geographic-framework": {
+  "anchors": {
+   "en": "geographic-framework",
+   "sl": "geographic-framework"
+  },
+  "label": {
+   "en": "Geographic Framework",
+   "sl": "Geografski okvir"
+  }
+ },
+ "spremljanje-gibanja|part|what-to-track": {
+  "anchors": {
+   "en": "what-to-track",
+   "sl": "what-to-track"
+  },
+  "label": {
+   "en": "What to Track",
+   "sl": "Kaj spremljamo"
+  }
+ },
+ "spremljanje-gibanja|part|review-and-respond": {
+  "anchors": {
+   "en": "review-and-respond",
+   "sl": "review-and-respond"
+  },
+  "label": {
+   "en": "Review and Respond",
+   "sl": "Preglejte in se odzovite"
+  }
+ },
+ "zaveza-partnerstva|part|shared-vision": {
+  "anchors": {
+   "en": "shared-vision",
+   "sl": "shared-vision"
+  },
+  "label": {
+   "en": "Our Shared Vision",
+   "sl": "Naša skupna vizija"
+  }
+ },
+ "zaveza-partnerstva|part|foundation": {
+  "anchors": {
+   "en": "foundation",
+   "sl": "foundation"
+  },
+  "label": {
+   "en": "Our Foundation",
+   "sl": "Naš temelj"
+  }
+ },
+ "zaveza-partnerstva|part|commitments": {
+  "anchors": {
+   "en": "commitments",
+   "sl": "commitments"
+  },
+  "label": {
+   "en": "Our Commitments to One Another",
+   "sl": "Naše medsebojne zaveze"
+  }
+ },
+ "zaveza-partnerstva|part|open-hands": {
+  "anchors": {
+   "en": "open-hands",
+   "sl": "open-hands"
+  },
+  "label": {
+   "en": "Our Open Hands",
+   "sl": "Naše odprte roke"
+  }
+ },
+ "zaveza-partnerstva|part|ongoing-relationship": {
+  "anchors": {
+   "en": "ongoing-relationship",
+   "sl": "ongoing-relationship"
+  },
+  "label": {
+   "en": "Our Ongoing Relationship",
+   "sl": "Naš trajni odnos"
+  }
+ },
+ "zaveza-partnerstva|part|joining-and-stepping-back": {
+  "anchors": {
+   "en": "joining-and-stepping-back",
+   "sl": "joining-and-stepping-back"
+  },
+  "label": {
+   "en": "Joining and Stepping Back from the Partnership",
+   "sl": "Pridružitev partnerstvu in umik iz njega"
+  }
+ },
+ "pot-delanja-ucencev|part|abide": {
+  "anchors": {
+   "en": "abide",
+   "sl": "abide"
+  },
+  "label": {
+   "en": "Abide in the Father",
+   "sl": "Prebivajmo v Očetu"
+  }
+ },
+ "pot-delanja-ucencev|part|sow": {
+  "anchors": {
+   "en": "sow",
+   "sl": "sow"
+  },
+  "label": {
+   "en": "Sow Seeds of the Kingdom",
+   "sl": "Sejmo semena Božjega kraljestva"
+  }
+ },
+ "pot-delanja-ucencev|part|root": {
+  "anchors": {
+   "en": "root",
+   "sl": "root"
+  },
+  "label": {
+   "en": "Take Root in the Word",
+   "sl": "Ukoreninimo se v Božji besedi"
+  }
+ },
+ "pot-delanja-ucencev|part|grow": {
+  "anchors": {
+   "en": "grow",
+   "sl": "grow"
+  },
+  "label": {
+   "en": "Grow into a Spiritual Family",
+   "sl": "Rastimo v duhovno družino"
+  }
+ },
+ "pot-delanja-ucencev|part|harvest": {
+  "anchors": {
+   "en": "harvest",
+   "sl": "harvest"
+  },
+  "label": {
+   "en": "Multiply the Harvest",
+   "sl": "Pomnožimo žetev"
+  }
+ },
+ "pot-voditeljstva|part|abide": {
+  "anchors": {
+   "en": "abide",
+   "sl": "abide"
+  },
+  "label": {
+   "en": "Abide — Participant",
+   "sl": "Prebivajmo – Udeleženec"
+  }
+ },
+ "pot-voditeljstva|part|sow": {
+  "anchors": {
+   "en": "sow",
+   "sl": "sow"
+  },
+  "label": {
+   "en": "Sow — Disciple-Maker",
+   "sl": "Sejmo – Učenec, ki dela učence"
+  }
+ },
+ "pot-voditeljstva|part|root": {
+  "anchors": {
+   "en": "root",
+   "sl": "root"
+  },
+  "label": {
+   "en": "Root — Discovery Guide",
+   "sl": "Ukoreninimo se – Vodič odkrivanja"
+  }
+ },
+ "pot-voditeljstva|part|grow": {
+  "anchors": {
+   "en": "grow",
+   "sl": "grow"
+  },
+  "label": {
+   "en": "Grow — Spiritual Parent",
+   "sl": "Rastimo – Duhovni starš"
+  }
+ },
+ "pot-voditeljstva|part|harvest": {
+  "anchors": {
+   "en": "harvest",
+   "sl": "harvest"
+  },
+  "label": {
+   "en": "Harvest — Local Team Leader",
+   "sl": "Žetev – Voditelj lokalne ekipe"
+  }
+ },
+ "pot-voditeljstva|part|serve": {
+  "anchors": {
+   "en": "serve",
+   "sl": "serve"
+  },
+  "label": {
+   "en": "Serve — Deacon",
+   "sl": "Služimo – Diakon"
+  }
+ },
+ "pot-voditeljstva|part|steward": {
+  "anchors": {
+   "en": "steward",
+   "sl": "steward"
+  },
+  "label": {
+   "en": "Steward — Elder",
+   "sl": "Oskrbujmo – Starešina"
+  }
+ },
+ "pot-voditeljstva|part|collaborate": {
+  "anchors": {
+   "en": "collaborate",
+   "sl": "collaborate"
+  },
+  "label": {
+   "en": "Collaborate — Network Partner",
+   "sl": "Sodelujmo – Partner mreže"
+  }
+ },
+ "odkrivanje-svetega-pisma|part|b1-stage-1": {
+  "anchors": {
+   "en": "b1-stage-1",
+   "sl": "b1-stage-1"
+  }
+ },
+ "odkrivanje-svetega-pisma|part|b1-stage-2": {
+  "anchors": {
+   "en": "b1-stage-2",
+   "sl": "b1-stage-2"
+  }
+ },
+ "odkrivanje-svetega-pisma|part|b1-stage-3": {
+  "anchors": {
+   "en": "b1-stage-3",
+   "sl": "b1-stage-3"
+  }
+ },
+ "druzinska-miza|part|b1-stage-1": {
+  "anchors": {
+   "en": "b1-stage-1",
+   "sl": "b1-stage-1"
+  }
+ },
+ "druzinska-miza|part|b1-stage-2": {
+  "anchors": {
+   "en": "b1-stage-2",
+   "sl": "b1-stage-2"
+  }
+ },
+ "druzinska-miza|part|b1-stage-3": {
+  "anchors": {
+   "en": "b1-stage-3",
+   "sl": "b1-stage-3"
+  }
+ },
+ "mentorski-coaching|part|b1-stage-1": {
+  "anchors": {
+   "en": "b1-stage-1",
+   "sl": "b1-stage-1"
+  }
+ },
+ "mentorski-coaching|part|b1-stage-2": {
+  "anchors": {
+   "en": "b1-stage-2",
+   "sl": "b1-stage-2"
+  }
+ },
+ "mentorski-coaching|part|b1-stage-3": {
+  "anchors": {
+   "en": "b1-stage-3",
+   "sl": "b1-stage-3"
+  }
+ },
+ "mestna-cerkev|part|b1-stage-1": {
+  "anchors": {
+   "en": "b1-stage-1",
+   "sl": "b1-stage-1"
+  }
+ },
+ "mestna-cerkev|part|b1-stage-2": {
+  "anchors": {
+   "en": "b1-stage-2",
+   "sl": "b1-stage-2"
+  }
+ },
+ "mestna-cerkev|part|b1-stage-3": {
+  "anchors": {
+   "en": "b1-stage-3",
+   "sl": "b1-stage-3"
+  }
+ },
+ "kolegialni-coaching|part|b1-stage-1": {
+  "anchors": {
+   "en": "b1-stage-1",
+   "sl": "b1-stage-1"
+  }
+ },
+ "kolegialni-coaching|part|b1-stage-2": {
+  "anchors": {
+   "en": "b1-stage-2",
+   "sl": "b1-stage-2"
+  }
+ },
+ "kolegialni-coaching|part|b1-stage-3": {
+  "anchors": {
+   "en": "b1-stage-3",
+   "sl": "b1-stage-3"
+  }
+ },
+ "odkrivanje-svetega-pisma|part|b1-picker": {
+  "anchors": {
+   "en": "b1-picker",
+   "sl": "b1-picker"
+  },
+  "label": {
+   "en": "Choose a Bible passage",
+   "sl": "Izberite svetopisemski odlomek"
+  }
+ },
+ "molitveni-sprehod|part|covering-prayer": {
+  "anchors": {
+   "en": "covering-prayer",
+   "sl": "covering-prayer"
+  },
+  "label": {
+   "en": "Sample Personal Covering Prayer",
+   "sl": "Primer molitve za osebno zaščito"
+  }
+ },
+ "zemljevid-oikos|part|example-map": {
+  "anchors": {
+   "en": "example-map",
+   "sl": "example-map"
+  },
+  "label": {
+   "en": "Example Oikos Map",
+   "sl": "Primer zemljevida oikos"
+  }
+ }
+}

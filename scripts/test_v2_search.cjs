@@ -1,0 +1,93 @@
+// Run with the private, unpacked reference directory's parent as optional argument.
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const read=f=>fs.readFileSync(f,'utf8');
+const kit=process.argv[2];
+const lib=Function(read('public/viri/catalog.js')+read('public/viri/search.js')+
+ ';return {catalogue,engines:[0,1].map(n=>resourceSearch(catalogue,n))}')();
+const records=lib.catalogue.records;
+const rows=JSON.parse(read('content/resource-labels.json'));
+const inventory=JSON.parse(read('content/tools.json')).tools;
+const fixture=f=>JSON.parse(read(kit+'/'+f+'.json'));
+const cases=kit?fixture('copy/finder-cases'):[];
+const report={inventory:{},examples:[],library:[],history:[],missing:[],passages:0};
+for(const r of records){
+ report.inventory[r.k]=(report.inventory[r.k]||0)+1;
+ for(const link of r.href){
+  const u=new URL(link,'http://localhost');
+  const html=read('public'+u.pathname+'.html');
+  if(u.hash&&!html.includes('id="'+u.hash.slice(1)+'"'))report.missing.push(link);
+ }
+}
+for(const [i,lang] of ['en','sl'].entries()){
+ const engine=lib.engines[i];
+ const path='public/viri/'+(i?'':'en/');
+ const home=read(path+'index.html');
+ const tests=[...cases.filter(x=>x.lang===lang),...Object.keys(rows).filter(k=>k.startsWith('finder/example')||k.startsWith('izzivi/prompt/read-together')).map(k=>({query:rows[k][lang]}))];
+ const links=xs=>xs.slice(0,3).map(({a,ref})=>[a.key,a.href[i],ref]);
+ for(const {query,target} of tests){
+   const results=engine.find(query);
+   report.examples.push({lang,query,target,results:links(results)});
+   if(target)assert.equal(results[0]?.a.key,target,query);
+   assert.ok(results.length,query);
+ }
+ for(const r of records){
+   if(['set','challenge','tool'].includes(r.k)){
+     const found=engine.find(r.n[i],r.k);
+     assert.equal(found[0]?.a.key,r.key,r.n[i]);
+     if(r.k==='set')for(const ref of r.refs[i]){
+       const alt=r.refs[1-i][r.refs[i].indexOf(ref)];
+       assert.ok(alt);
+       report.passages++;
+     }
+   }
+   if(r.k==='tool'){
+     const t=inventory.find(t=>t.slug_sl===r.id);
+     const escape=s=>s.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
+     assert.ok(home.includes('<span>'+escape(t['grid_'+lang])+'</span>'),r.id);
+     if(r.id!=='izzivi'){
+       const row=home.split('data-tool="'+r.id+'"')[1].split('</a>')[0];
+       assert.ok(row.includes('href="'+r.href[i]+'"'));
+       const lead=lib.catalogue.groups.slice(1).some(group=>group[0]===r.id);
+       assert.ok(row.includes(escape(t[(lead?'card_':'action_')+lang])),r.id);
+     }
+   }
+ }
+ for(const term of ['DBS','OSP','Discovery','Oikos']){
+   const plan=engine.arrange(engine.find(term));
+   assert.ok(engine.featuredTool(plan),term);
+   assert.equal(plan.list.flat().filter(x=>x.a.key===plan.list[0][0].a.key).length,1);
+ }
+ const god=engine.arrange(engine.find(i?'Bog':'God'));
+ assert.equal(god.list[0][0].a.id,'cas-z-bogom');
+ assert.equal(engine.featuredTool(god),null);
+ assert.deepEqual(god.list.slice(1).map(z=>z.length),[2,5,1,1]);
+ for(const q of ['Acts 2','Apd 2','Acts 2:','Apostolska dela 2','Acts 2:42','Apd 2,42','Acts 2:42–47','John 3:16','Jn 3,16','Matt 6:25','John 3:']){
+   const sets=engine.find(q,'set');
+   assert.ok(sets.length);
+   assert.deepEqual(sets.map(x=>x.a.id),engine.find(q).filter(x=>x.a.k==='set').map(x=>x.a.id));
+   if(['Acts 2','Apd 2','Acts 2:','Apostolska dela 2'].includes(q)){
+     assert.equal(sets[0].a.id,'acts-2-scripture-set');assert.equal(sets.length,7);
+   }else if(/^(Acts|Apd)/.test(q))assert.ok(!sets.some(x=>x.a.id==='acts-2-scripture-set'));
+ }
+ if(!kit)continue;
+ for(const request of fixture('reference/homepage-tool-requests').requests){
+   const hits=engine.find(request[lang]);
+   assert.equal(hits[0].a.id,'molitveni-koledar');
+   assert.equal(hits.filter(x=>x.a.id==='molitveni-koledar').length,1);
+ }
+ for(const item of fixture('reference/library-intents')){
+   const hits=engine.find(item[lang],item.target==='fear-and-anxiety'?'set':'challenge');
+   assert.equal(hits[0]?.a.id,item.target,item[lang]);
+   report.library.push({lang,q:item[lang],target:item.target,results:links(hits)});
+ }
+ for(const test of fixture('reference/search-cases').filter(x=>x.language===lang)){
+   const result=engine.find(test.query), plan=engine.byType(engine.arrange(result));
+   const keys=p=>p.list.flat().map(x=>x.a.key);
+   const filters=Object.fromEntries((plan.large&&plan.groups.length>1?plan.groups:[]).map(g=>[g.id,keys(engine.byType(plan,g.id))]));
+   const actual={all:result.map(x=>x.a.key),top:keys(plan),filters,featured:engine.featuredTool(plan)?.a.key||null};
+   const differences=Object.keys(actual).filter(k=>JSON.stringify(test[k])!==JSON.stringify(actual[k]));
+   report.history.push({lang,query:test.query,differences,actual});
+ }
+}
+console.log(JSON.stringify(report,null,2));
+assert.deepEqual(report.missing,[]);

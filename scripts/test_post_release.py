@@ -1,5 +1,6 @@
 """Contracts for the bilingual closing sections and shared resource cards."""
 import json
+from html import escape
 import re
 import unittest
 from collections import defaultdict
@@ -25,7 +26,7 @@ class PostRelease(unittest.TestCase):
                     html = page(slug, labels["lang"]) if slug else local_file(labels["base"]).read_text()
                     self.assertEqual(html.count('class="contact-response"'), 1)
                     self.assertEqual(html.count('id="contact-form"'), 1)
-                    container = 'id="tool-contact" hidden>' if slug else 'class="contact-panel">'
+                    container = 'id="tool-contact" hidden>' if slug else 'class="contact-panel" id="contact-panel" hidden>'
                     panel = html.split(container, 1)[1].split('</section>', 1)[0]
                     self.assertRegex(panel, re.escape(paragraph) + r'\s*<div id="contact-form"')
 
@@ -202,11 +203,14 @@ class PostRelease(unittest.TestCase):
         self.assertEqual(challenge_resource("pouk", "sl", {"pouk": "old"}), tool)
         for lang in ("sl", "en"):
             card = tool_card(tool, lang)
-            self.assertIn(card, local_file("/viri/" if lang == "sl" else "/viri/en/").read_text())
+            self.assertIn(escape(tool["action_"+lang]), local_file("/viri/" if lang == "sl" else "/viri/en/").read_text())
             self.assertEqual(page("izzivi", lang).count(card), 4)
             for slug, links in RELATED_TOOLS.items():
                 if "pouk" in links:
-                    self.assertIn(card, page(slug, lang))
+                    if slug == "odkrivanje-svetega-pisma":
+                        self.assertIn(escape(tool["card_"+lang]),page(slug,lang).split('data-slug="pouk"')[1].split('</a>')[0])
+                    else:
+                        self.assertIn(card, page(slug, lang))
 
     def test_vision_and_training(self):
         for lang in ("sl", "en"):

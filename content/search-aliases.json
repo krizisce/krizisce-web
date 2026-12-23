@@ -1,0 +1,931 @@
+{
+ "izzivi": {
+  "topics": [
+   "challenges",
+   "challenge",
+   "where to start",
+   "stuck",
+   "help me",
+   "next step",
+   "izziv",
+   "izzivi",
+   "kje začeti"
+  ],
+  "names": []
+ },
+ "kdo-smo": {
+  "topics": [
+   "about us",
+   "about krizisce",
+   "križišče",
+   "o nas"
+  ],
+  "names": []
+ },
+ "pot-delanja-ucencev": {
+  "topics": [
+   "pathway",
+   "five movements",
+   "pot delanja učencev"
+  ],
+  "names": []
+ },
+ "pot-voditeljstva": {
+  "topics": [
+   "leadership roles",
+   "leader development",
+   "vloge voditeljev"
+  ],
+  "names": []
+ },
+ "cas-z-bogom": {
+  "topics": [
+   "how to pray",
+   "learn to pray",
+   "how do i pray",
+   "how can i pray",
+   "prayer basics",
+   "kako moliti",
+   "daily devotions",
+   "quiet time",
+   "devotional",
+   "morning routine",
+   "daily bible reading",
+   "personal devotions",
+   "time alone with god",
+   "tihi čas",
+   "osebna pobožnost",
+   "jutranja molitev",
+   "God",
+   "Bog",
+   "spend time with god and listen to his voice",
+   "time with god and listen to his voice"
+  ],
+  "names": []
+ },
+ "prebivajmo-myfriends": {
+  "topics": [
+   "my friends",
+   "love pray care",
+   "ljubezen molitev skrb"
+  ],
+  "names": []
+ },
+ "zemljevid-oikos": {
+  "topics": [
+   "relationships",
+   "network map",
+   "friends map",
+   "map my friends",
+   "people in my life",
+   "krog prijateljev",
+   "zemljevid odnosov"
+  ],
+  "names": [
+   "oikos"
+  ]
+ },
+ "biti-napolnjen-s-svetim-duhom": {
+  "topics": [
+   "filled with the spirit",
+   "holy ghost",
+   "holy spirit",
+   "sveti duh",
+   "svetim duhom"
+  ],
+  "names": []
+ },
+ "molitev-poslusanja": {
+  "topics": [
+   "hear god",
+   "listen to god",
+   "gods voice",
+   "hear from god",
+   "hearing gods voice",
+   "božji glas",
+   "slišati boga",
+   "hear gods voice",
+   "slišati božji glas",
+   "želim slišati božji glas"
+  ],
+  "names": []
+ },
+ "molitveni-koledar": {
+  "topics": [
+   "praying for friends",
+   "praying for my friends",
+   "pray for my friends",
+   "pray for friends",
+   "prayer list",
+   "monthly prayer",
+   "prayer reminder",
+   "pray for someone",
+   "molitev za prijatelje",
+   "seznam za molitev"
+  ],
+  "names": []
+ },
+ "sejmo-myfriends": {
+  "topics": [
+   "my friends",
+   "share my faith",
+   "sharing my faith",
+   "share faith",
+   "tell others about jesus",
+   "deliti vero",
+   "share jesus",
+   "talk about jesus",
+   "evangelism",
+   "testimony",
+   "pričevanje",
+   "evangelizacija",
+   "share with my friends",
+   "share with friends",
+   "delim svojo vero",
+   "govoriti o jezusu"
+  ],
+  "names": []
+ },
+ "molitev-za-svobodo": {
+  "topics": [
+   "spiritual freedom",
+   "deliverance",
+   "osvoboditev",
+   "5 rs"
+  ],
+  "names": []
+ },
+ "pouk": {
+  "topics": [
+   "model assist watch leave",
+   "train leaders",
+   "leadership development"
+  ],
+  "names": []
+ },
+ "molitveni-sprehod": {
+  "topics": [
+   "prayer walk",
+   "walk and pray",
+   "pray for my neighborhood",
+   "molitev med hojo"
+  ],
+  "names": []
+ },
+ "post": {
+  "topics": [
+   "depend on god",
+   "zanesti se na Boga",
+   "fasting from food",
+   "skip meals",
+   "postenje"
+  ],
+  "names": []
+ },
+ "duhovniska-molitev": {
+  "topics": [
+   "blessing",
+   "bless others",
+   "blagoslov"
+  ],
+  "names": []
+ },
+ "multiply-app": {
+  "topics": [
+   "multiply app",
+   "aplikacija multiply"
+  ],
+  "names": []
+ },
+ "odkrivanje-svetega-pisma": {
+  "topics": [
+   "dbs",
+   "osp",
+   "bible study",
+   "lead a bible conversation",
+   "facilitate dbs",
+   "dbs facilitation",
+   "lead dbs",
+   "run dbs",
+   "dbs guide",
+   "dbs questions",
+   "discovery group",
+   "bible discussion",
+   "how to lead a bible study",
+   "bible study questions",
+   "svetopisemska skupina",
+   "voditi osp",
+   "vodenje osp",
+   "vprašanja osp"
+  ],
+  "names": [
+   "discovery",
+   "discovery bible",
+   "bible study",
+   "odkrivanje",
+   "odkrivanje svetega",
+   "dbs",
+   "osp"
+  ]
+ },
+ "ukoreninimo-se-myfriends": {
+  "topics": [
+   "my friends",
+   "start a discovery group",
+   "start a bible group",
+   "start a group",
+   "začeti skupino"
+  ],
+  "names": []
+ },
+ "diagram-treh-krogov": {
+  "topics": [
+   "what is the gospel",
+   "gospel diagram",
+   "explain the gospel",
+   "share the gospel",
+   "three circles",
+   "3 circles",
+   "evangelij",
+   "trije krogi"
+  ],
+  "names": []
+ },
+ "molitev-preobrazbe": {
+  "topics": [
+   "inner healing",
+   "healing prayer",
+   "prayer for healing",
+   "notranje ozdravljenje"
+  ],
+  "names": [
+   "transformational"
+  ]
+ },
+ "svetopisemski-sklopi": {
+  "topics": [
+   "bible passages",
+   "bible stories",
+   "scripture sets",
+   "reading plans",
+   "what to read",
+   "svetopisemski sklopi",
+   "svetopisemski odlomki",
+   "kaj brati"
+  ],
+  "names": []
+ },
+ "druzinska-miza": {
+  "topics": [
+   "family gathering",
+   "family table guide",
+   "house church meeting"
+  ],
+  "names": []
+ },
+ "kaj-je-mikrocerkev": {
+  "topics": [
+   "simple church",
+   "house church",
+   "home church",
+   "hišna cerkev"
+  ],
+  "names": []
+ },
+ "ritem-222": {
+  "topics": [
+   "222",
+   "2 2 2",
+   "church rhythm",
+   "weekly rhythm",
+   "ritem"
+  ],
+  "names": [
+   "222"
+  ]
+ },
+ "kako-postati-mikrocerkev": {
+  "topics": [
+   "start a church",
+   "plant a church",
+   "start a microchurch",
+   "ustanoviti mikrocerkev"
+  ],
+  "names": []
+ },
+ "mnozenje-mikrocerkva": {
+  "topics": [
+   "multiply churches",
+   "church planting"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve": {
+  "topics": [
+   "church practices",
+   "church traditions"
+  ],
+  "names": []
+ },
+ "pesmarica": {
+  "topics": [
+   "hymns",
+   "songs",
+   "worship songs",
+   "lyrics",
+   "music",
+   "petje",
+   "pesmi",
+   "slavljenje",
+   "glasba"
+  ],
+  "names": []
+ },
+ "mentorski-coaching": {
+  "topics": [
+   "find a mentor",
+   "mentoring",
+   "coach someone",
+   "mentorstvo"
+  ],
+  "names": []
+ },
+ "pet-sluzb": {
+  "topics": [
+   "apostle",
+   "prophet",
+   "evangelist",
+   "shepherd",
+   "teacher",
+   "five fold",
+   "apostol",
+   "prerok",
+   "evangelist",
+   "pastir",
+   "učitelj"
+  ],
+  "names": [
+   "fivefold",
+   "five fold"
+  ]
+ },
+ "pocitek-in-obnova": {
+  "topics": [
+   "burnout",
+   "burned out",
+   "burnt out",
+   "exhausted",
+   "tired",
+   "sabbath",
+   "overwhelmed",
+   "rest",
+   "izgorelost",
+   "utrujen",
+   "počitek"
+  ],
+  "names": []
+ },
+ "mestna-cerkev": {
+  "topics": [
+   "citywide church",
+   "church in my city"
+  ],
+  "names": []
+ },
+ "zdrave-ekipe": {
+  "topics": [
+   "teamwork",
+   "healthy team",
+   "team health",
+   "ekipa"
+  ],
+  "names": []
+ },
+ "kolegialni-coaching": {
+  "topics": [
+   "accountability partner",
+   "peer support",
+   "coaching partner"
+  ],
+  "names": []
+ },
+ "skupni-cas-molitve": {
+  "topics": [
+   "group prayer",
+   "prayer meeting",
+   "pray together",
+   "skupna molitev"
+  ],
+  "names": []
+ },
+ "srecanja": {
+  "topics": [
+   "gather together",
+   "network events"
+  ],
+  "names": []
+ },
+ "spremljanje-gibanja": {
+  "topics": [
+   "track progress",
+   "measure growth",
+   "municipalities",
+   "občine"
+  ],
+  "names": []
+ },
+ "zaveza-partnerstva": {
+  "topics": [
+   "join network",
+   "partnership",
+   "become a partner",
+   "partnerstvo"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|stories-of-hope": {
+  "topics": [
+   "hope",
+   "hopeless",
+   "upanje"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|faith-and-tradition": {
+  "topics": [
+   "catholic faith",
+   "religion",
+   "katoliška vera"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|hearing-god": {
+  "topics": [
+   "listen to god",
+   "hearing from god",
+   "gods voice",
+   "božji glas"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|giving-and-setting-limits": {
+  "topics": [
+   "boundaries",
+   "saying no",
+   "postavljanje meja"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|love-and-loneliness": {
+  "topics": [
+   "lonely",
+   "alone",
+   "isolation",
+   "feel alone",
+   "osamljenost",
+   "osamljen",
+   "samota"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|marriage-and-parenting": {
+  "topics": [
+   "spouse",
+   "husband",
+   "wife",
+   "married",
+   "zakon",
+   "zakonska zveza",
+   "starševstvo"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|communication-and-conflict": {
+  "topics": [
+   "arguing",
+   "fighting",
+   "disagreement",
+   "arguments",
+   "prepiri",
+   "spor"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|miscarriage": {
+  "topics": [
+   "pregnancy loss",
+   "spontani splav"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|learning-to-parent": {
+  "topics": [
+   "raising kids",
+   "parenting help",
+   "vzgoja otrok"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|parenting-teens": {
+  "topics": [
+   "teenager",
+   "teenagers",
+   "najstniki"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|stress-at-work": {
+  "topics": [
+   "job stress",
+   "work pressure",
+   "work stress",
+   "stres v službi"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|finding-the-right-job": {
+  "topics": [
+   "job search",
+   "unemployment",
+   "unemployed",
+   "brezposelnost"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|bored-and-burned-out": {
+  "topics": [
+   "burnout",
+   "burnt out",
+   "exhaustion",
+   "izgorelost"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|self-worth": {
+  "topics": [
+   "not good enough",
+   "low self esteem",
+   "insecure",
+   "samopodoba",
+   "manjvrednost"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|fear-and-anxiety": {
+  "topics": [
+   "anxiety",
+   "anxious",
+   "stressed",
+   "feel stressed",
+   "stressed out",
+   "feeling overwhelmed",
+   "cant stop worrying",
+   "skrbi me",
+   "tesnobo",
+   "feeling anxious",
+   "worry",
+   "worried",
+   "worries",
+   "worrying",
+   "panic",
+   "panic attacks",
+   "overthinking",
+   "afraid",
+   "scared",
+   "nervous",
+   "stress",
+   "tesnoba",
+   "tesnoben",
+   "strah",
+   "skrbi",
+   "zaskrbljen",
+   "panika",
+   "anksioznost",
+   "čutim tesnobo",
+   "strah in tesnoba"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|financial-stress": {
+  "topics": [
+   "finances",
+   "money worries",
+   "debt",
+   "bills",
+   "money problems",
+   "denar",
+   "dolgovi",
+   "finančne težave"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|living-with-pain": {
+  "topics": [
+   "chronic pain",
+   "suffering",
+   "trpljenje"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|healing-broken-relationships": {
+  "topics": [
+   "broken relationships",
+   "forgive",
+   "forgiveness",
+   "reconcile",
+   "odpuščanje",
+   "sprava"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|after-divorce": {
+  "topics": [
+   "separation",
+   "divorced",
+   "ločitev"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|grief-and-loss": {
+  "topics": [
+   "grieving",
+   "mourning",
+   "bereavement",
+   "death",
+   "lost someone",
+   "loss of a loved one",
+   "žalovanje",
+   "smrt",
+   "izguba"
+  ],
+  "names": []
+ },
+ "svetopisemski-sklopi|set|twelve-steps": {
+  "topics": [
+   "addiction",
+   "recovery",
+   "odvisnost"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|time-with-god": {
+  "topics": [
+   "connection with god",
+   "closer to god",
+   "grow closer to god",
+   "connect with god",
+   "feel far from god",
+   "god feels distant",
+   "distant from god",
+   "deeper relationship with god",
+   "relationship with god",
+   "be closer to god",
+   "closer to jesus",
+   "grow in faith",
+   "spend time with god",
+   "make time for god",
+   "no time for god",
+   "too busy for god",
+   "povezanost z bogom",
+   "bližje bogu",
+   "odnos z bogom",
+   "bog se zdi daleč"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|praying-regularly": {
+  "topics": [
+   "forget to pray",
+   "pray consistently",
+   "redna molitev",
+   "prayer",
+   "praying",
+   "pray",
+   "molitev",
+   "moliti"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|getting-started": {
+  "topics": [
+   "how to start making disciples",
+   "where do i begin",
+   "first steps",
+   "kako začeti"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|feeling-unqualified": {
+  "topics": [
+   "not ready",
+   "not qualified",
+   "unqualified",
+   "not good enough"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|making-time": {
+  "topics": [
+   "too busy",
+   "no time",
+   "busy schedule",
+   "nimam časa"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|genuine-friendship": {
+  "topics": [
+   "friendship agenda",
+   "friends feel used",
+   "convert my friends"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|talking-about-jesus": {
+  "topics": [
+   "talk about faith",
+   "talk to my friends about my faith",
+   "share my faith",
+   "how to talk about jesus",
+   "start a spiritual conversation",
+   "talk to my friends about jesus",
+   "pogovor o jezusu",
+   "share with my friends",
+   "share with friends",
+   "i want to share with my friends but i dont know how",
+   "delim svojo vero",
+   "govoriti o jezusu"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|meeting-new-people": {
+  "topics": [
+   "make new friends",
+   "meet new people",
+   "spoznati nove ljudi"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|feeling-discouraged": {
+  "topics": [
+   "nothing works",
+   "no results",
+   "discouragement",
+   "giving up",
+   "obup"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|sharing-the-conversation": {
+  "topics": [
+   "talks too much",
+   "one person dominates",
+   "dominates discussion",
+   "dominates the conversation",
+   "too much talking",
+   "preveč govori"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|sharing-responsibility": {
+  "topics": [
+   "doing everything myself",
+   "share responsibility",
+   "delegate",
+   "vse je na meni"
+  ],
+  "names": []
+ },
+ "izzivi|challenge|feeling-isolated": {
+  "topics": [
+   "lonely",
+   "alone",
+   "isolated",
+   "no support",
+   "osamljen",
+   "sam",
+   "počutim se osamljeno"
+  ],
+  "names": []
+ },
+ "biti-napolnjen-s-svetim-duhom|part|spiritual-breathing": {
+  "topics": [
+   "spiritual breathing",
+   "duhovno dihanje"
+  ],
+  "names": []
+ },
+ "molitev-preobrazbe|part|unforgiveness": {
+  "topics": [
+   "forgive",
+   "forgiveness",
+   "bitterness",
+   "resentment",
+   "odpuščanje",
+   "odpustiti",
+   "zamera",
+   "forgive someone",
+   "odpustiti nekomu"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve|part|children": {
+  "topics": [
+   "kids in church",
+   "children in church",
+   "otroci"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve|part|lords-supper": {
+  "topics": [
+   "communion",
+   "holy communion",
+   "eucharist",
+   "breaking bread",
+   "obhajilo",
+   "evharistija",
+   "lomljenje kruha"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve|part|baptism": {
+  "topics": [
+   "baptize",
+   "baptise",
+   "baptized",
+   "baptised",
+   "krstiti",
+   "krščen"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve|part|safety": {
+  "topics": [
+   "child protection",
+   "child safety",
+   "varnost otrok"
+  ],
+  "names": []
+ },
+ "prakse-mikrocerkve|part|reconciliation": {
+  "topics": [
+   "resolve conflict",
+   "resolving conflict",
+   "disputes",
+   "reševanje sporov"
+  ],
+  "names": []
+ },
+ "pet-sluzb|part|five-voices": {
+  "topics": [
+   "apostolic",
+   "prophetic gifts",
+   "spiritual gifts",
+   "duhovni darovi"
+  ],
+  "names": []
+ },
+ "pocitek-in-obnova|part|design-your-sabbath": {
+  "topics": [
+   "sabbath plan",
+   "day of rest",
+   "dan počitka"
+  ],
+  "names": []
+ },
+ "skupni-cas-molitve|part|prayer-wheel": {
+  "topics": [
+   "hour of prayer",
+   "one hour prayer",
+   "molitveno kolo"
+  ],
+  "names": []
+ },
+ "odkrivanje-svetega-pisma|part|b1-picker": {
+  "topics": [
+   "choose scripture",
+   "select a passage",
+   "pick a passage",
+   "izbira odlomka"
+  ],
+  "names": []
+ },
+ "sejmo-myfriends|part|share": {
+  "topics": [
+   "share my story",
+   "tell my story",
+   "personal testimony",
+   "pričevanje"
+  ],
+  "names": []
+ },
+ "sejmo-myfriends|part|experience": {
+  "topics": [
+   "offer to pray",
+   "pray with a friend",
+   "molitev s prijateljem"
+  ],
+  "names": []
+ }
+}

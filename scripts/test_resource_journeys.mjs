@@ -32,23 +32,23 @@ async function navigate(action){
   throw Error(old+' expected navigation after '+action+', actual timeout');
 }
 
-const language="q('.lang a:not([aria-current])').click()";
+const language="q('#language,.lang a:not([aria-current])').click()";
 const cases=[
-  ['/viri/en/',"q('#abide-tools').open=true","#abide-tools a","q('#abide-tools a').click()"],
-  ['/viri/en/',"input('.tool-search','Oikos')",".search-results a","q('.search-results a').click()"],
+  ['/viri/en/',"q('#browse').click();q('#abide').open=true","#abide a","q('#abide a').click()"],
+  ['/viri/en/',"input('#query','Oikos')","#matches a","q('#matches a').click()"],
   ['/viri/en/sow-myfriends#share',"","#share-section .practice-application",language],
   ['/viri/en/challenges',"input('#challenge-search','Jesus');q('.challenge:not([hidden])').open=true",".challenge[open]",language],
-  ['/viri/en/scripture-sets',"input('#scripture-search','Jesus');q('.set-item:not([hidden]) details').open=true",".set-item details[open]",language],
+  ['/viri/en/scripture-sets',"input('#query','Jesus');q('.set:not([hidden])').open=true",".set[open]",language],
   ['/viri/en/discovery-bible-study?mode=facilitate&first=1',`
-    q('.dbs-note summary').click();
-    q('.dbs-choose').click();
-    input('.dbs-results input','John 3:17');
-    q('.dbs-results li button').click();
-    q('.dbs-record').click();
-    q('.dbs-add').click();
-    input('.dbs-entries input','DisposableDraft');
+    q('.question summary').click();
+    q('#b1-picker').click();
+    input('#query','John 3:17');
+    q('#life-principles + .highlights .choose').click();
+    q('#record').click();
+    q('#add').click();
+    input('#people input','DisposableDraft');
     q('[data-mode=guide]').click();
-  `,".dbs-note[open]","q('a[href*=scripture-sets]').click()"]
+  `,".question[open]","q('a[href*=scripture-sets]').click()"]
 ];
 async function journeys(){
   for(const [path,action,target,link] of cases){
@@ -58,19 +58,19 @@ async function journeys(){
     await run("q("+JSON.stringify(target)+").scrollIntoView({block:'center',behavior:'instant'})");
     await t.settle();
     if(path.includes('discovery-bible-study')){
-      await expect('passage',"q('.dbs-reference').textContent",'John 3:16–21');
-      await expect('response stays private',`![location.href,q('.lang a').href,JSON.stringify(history.state),
+      await expect('passage',"q('#b1-picker span').textContent",'Life Principles · John 3:16–21');
+      await expect('response stays private',`![location.href,q('#language').href,JSON.stringify(history.state),
         JSON.stringify(localStorage)].some(value=>value.includes('DisposableDraft'))`);
     }
     const state=`[location.href,scrollY,[...document.querySelectorAll('details')].map(e=>e.open),
-      q('input[type=search]')?.value,q('.dbs-reference')?.textContent,q('.dbs-entries input')?.value,
-      q('.dbs-first input')?.checked,q('[data-mode=guide]')?.getAttribute('aria-pressed')]`;
+      q('input[type=search]')?.value,q('#b1-picker span')?.textContent,q('#people input')?.value,
+      q('#first')?.checked,q('[data-mode=guide]')?.getAttribute('aria-pressed')]`;
     const before=await run('return '+state);
     await navigate(link);
     const destination=await run('return location.href');
     if(link===language){
       await expect('translated anchor',`!!location.hash && document.documentElement.lang==='sl' &&
-        document.getElementById(location.hash.slice(1)).getBoundingClientRect().top>=box('.top').bottom-1`);
+        document.getElementById(location.hash.slice(1)).getBoundingClientRect().top>=box('.top,header').bottom-1`);
     }
     await navigate('history.back()');
     await expect('Back restores position, filters, panels and supported draft',state,before);
@@ -82,11 +82,12 @@ async function sticky(){
   await t.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:28,left:24,right:26,bottom:34}});
   for(const path of ['/viri/','/viri/en/hymnal','/viri/zemljevid-oikos']){
     await t.visit(path,390);
-    await expect('safe area counted once',`[box('.top').top,box('.top img').left,
-      box('.hero-label.tool-breadcrumb,.hero-links').top-box('.top').bottom]`,[28,24,12]);
+    if(path==='/viri/')await expect('safe area counted once',"[box('header').height,box('header img').left]",[80,26]);
+    else await expect('safe area counted once',`[box('.top,header').top,box('.top img').left,
+      box('.hero-label.tool-breadcrumb,.hero-links').top-box('.top,header').bottom]`,[28,24,12]);
     if(path.endsWith('hymnal')){
       await run("input('.hymnal-search input','Jesus');q('.hymnal-library').scrollIntoView()");
-      await expect('sticky search',"Math.round(box('.hymnal-navigation').top-box('.top').bottom)",0);
+      await expect('sticky search',"Math.round(box('.hymnal-navigation').top-box('.top,header').bottom)",0);
       await run("q('.hymnal-search input').focus()");
       await t.resize(390,370);
       await t.settle();
@@ -97,7 +98,7 @@ async function sticky(){
     await t.settle();
     await run("q('.theme-choice').focus({preventScroll:true});scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})");
     await t.settle();
-    await expect('footer reachable',"box('.theme-choice').bottom<=innerHeight-34 && box('.theme-choice').top>box('.top').bottom");
+    await expect('footer reachable',"box('.theme-choice').bottom<=innerHeight-34 && box('.theme-choice').top>box('.top,header').bottom");
   }
   await t.send('Emulation.setSafeAreaInsetsOverride',{insets:{}});
 }
@@ -105,10 +106,10 @@ async function controls(){
   await t.visit('/viri/en/',390);
   await t.send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
   await expect('keyboard focus',"document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle!=='none'");
-  await run("q('.jump-search').click()");
-  await expect('jump to search',"q('.tool-search')===document.activeElement && box('.tool-search').top>=box('.top').bottom-1");
-  await run("q('.toggle-movements').click();q('.toggle-movements').click()");
-  await expect('collapsed button visible',"box('.toggle-movements').top>=box('.top').bottom-1 && box('.toggle-movements').bottom<=innerHeight+1");
+  await run("q('#query').focus()");
+  await expect('jump to search',"q('#query')===document.activeElement && box('#query').top>=box('.top,header').bottom-1");
+  await run("q('#browse').click();q('#bulk').click();q('#bulk').click()");
+  await expect('collapsed button visible',"box('#browse').top>=box('.top,header').bottom-1 && box('#browse').bottom<=innerHeight+1");
   await run("input('.theme-choice','dark');q('.theme-choice').dispatchEvent(new Event('change'))");
   await expect('dark override',"document.documentElement.dataset.theme",'dark');
   await run("input('.theme-choice','system');q('.theme-choice').dispatchEvent(new Event('change'))");

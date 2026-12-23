@@ -1,0 +1,42 @@
+# V2 review · 23 December 2026
+
+Checkpoint 1 is a branch preview. Stop here for Jay's review. Next is ITGM, followed by representative resource families, then the existing bilingual public home. No release approval has been given.
+
+| Language | Resources | Scripture Sets | Discovery Bible Study |
+| --- | --- | --- | --- |
+| Slovene | /viri/ | /viri/svetopisemski-sklopi | /viri/odkrivanje-svetega-pisma |
+| English | /viri/en/ | /viri/en/scripture-sets | /viri/en/discovery-bible-study |
+
+Run `python3 scripts/preview_resources.py --site 8765` from the repository. Open [Viri](http://127.0.0.1:8765/viri/) or [Resources](http://127.0.0.1:8765/viri/en/). Try Jn 3,16 or John 3:16. Select the marked reading, switch to Three pages, visit Full guide and use Back twice. Use disposable responses only. Do not send forms.
+
+### Ownership
+
+| Source | Consumers |
+| --- | --- |
+| Krizisce-Design-Rulebook-V2.md, public/assets/resource-v2.css | Page, band, card, ink, secondary ink and accent roles, movement pairs, tap sizes, typography, two-column limits, safe areas, disclosure and reduced motion on the six pages |
+| icons/manifest.json, licensed SVGs and scripts/kz_icons.py | Inline symbols in the V2 shell, invitations, cards, meeting and picker controls |
+| tools.json | Localized catalogue titles, descriptions, grid names, short actions, family, movement and paths. List leads, featured search, repeated cards and introductions resolve these fields. Training actions and grid names are intentionally absent. |
+| tools/*-myfriends.json overview items and practice_numbers | Eleven practice links and previews, parent sections, Challenges, Scripture Sets, training practice cards and finder |
+| tools/izzivi.json, tools/pesmarica.json, section-links.json | Current prompts, song titles, section search labels and language anchor mappings. The first Challenges entry uses the original getting-started answer once. |
+| tools/svetopisemski-sklopi.json and its source_tool references | Categories, set IDs, passages, bilingual row pairs and practice links. build_tool.library_set resolves Time With God and Acts 2 before building the library, picker and search index. |
+| tools/odkrivanje-svetega-pisma.json and resource-labels.json | Stages, questions, guidance, examples, shared controls and meeting-only wording. Continuous scroll, Three pages and Full guide reuse one rendered set of questions. |
+| search-aliases.json and destination records | scripts/resource_v2.py builds public/viri/catalog.js. public/viri/search.js owns parsing, matching, caps and ordering. The finder, library and picker share it. |
+| scripts/resource_v2.py and public/viri/resource-v2.js | Header, footer, dialogs, contact, sharing, sticky offsets, disclosure, filtering and history hooks. finder.js owns library state. meeting.js owns meeting controls, tab drafts and optional bookmarks. |
+| public/assets/site.js, public/viri/contact.js and public/assets/resource-theme.js | Existing localized Tally routing, direct email and System, Light and Dark preferences. Preserve published interest values exactly. |
+| content/related-tools.json, scripts/build_tool.py, public/viri/pdf and public/viri/en/pdf | Next Steps, notices, translated references, print downloads and bookmarks. |
+
+### Boundaries
+
+Keep V1 on every other family until its review. Catalogue and practice edits propagate into generated V1 cards including MyFriends training. Keep existing legal content, public home, photos, stories, registration behavior, indexing and infrastructure unchanged. Challenges retains its V1 layout with the starter brought to the top. Keep searches out of navigation state, URLs, telemetry and web storage. Restore only safe state if a page is discarded. Responses stay in the tab and are shared only by an explicit recap action. Device bookmarks store only set ID and reference.
+
+Use formal Slovene vi for Resources and training. Use informal ti inside meetings and on the eventual public home. Preserve group plurals, dialogue, Scripture, Deli and Zapri. Check the facilitator wording with a Slovene reader. The eventual V2 homepage supports both themes and includes Viri or Resources in both navigation layouts at approved launch. Keep the existing public homepage untouched at this checkpoint.
+
+### Checks and remaining review
+
+* The baseline matches aa0939234dfdfa48ebc5777257a5593579c97374. The production build succeeded and seven sampled pages matched the tracked bytes. Resources and ITGM returned noindex, nofollow in metadata and HTTP headers in both languages.
+* A local archive branch and verified ZIP cover 366 tracked files. Use `git worktree add --detach ../v1-recovery archive/pre-viri-v2-20261223-044629` in the original clone or use the full SHA in another clone. Review any eventual revert separately. Never force-push main.
+* The private kit checks passed. The review inventory has 40 tools, 31 Challenges, 92 sections, 78 sets and 31 songs. The current finder uses revised descriptions, aliases and everyday needs. Compare the frozen 122 queries separately. Keep the originals unchanged.
+* Run the creation guide checks and V2 suites. The localized fixture rebuild, source checks, Chrome phone/desktop matrix, passage identity, first meeting precedence, double Back, grid and disclosure state, dummy responses, unsupported storage, wake failure, QR creation and keyboard and touch simulation have been exercised locally.
+* The exact layout comparator will report deliberate differences. Six routes changed design. Long descriptions and practice copy on preserved pages can change line breaks and move content below them. Compare print separately. No global screenshot replacement.
+* Open for review are natural Slovene, desktop and phone movement timing, real iPhone safe areas and keyboard, Safari, physical QR scanning, print/PDF output, successful device wake and bookmark use with facilitators. Confirm the live form appearance without submitting a test.
+* **Release hold** for Web row 650. Jay and Jordan's decision, allowed placements, date and verification are pending. Use email only on new pages. If declined, remove the phone from affected V2 output. If approved, check both languages and sizes, footer, map, contact panel and fallback links. No production change before separate approval.

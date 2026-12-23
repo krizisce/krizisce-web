@@ -20,17 +20,23 @@
      {
       "h": "Ljubezen",
       "t": "Prejemajte Očetovo ljubezen in naj delanje učencev izvira iz vašega življenja z Jezusom.",
-      "id": "love"
+      "id": "love",
+      "grid": "Ljubezen",
+      "action": "Prejmite Očetovo ljubezen."
      },
      {
       "h": "Molitev",
       "t": "Prisluhnite, kje Bog deluje, in načrtno molite za svoj oikos – ljudi, s katerimi ste v rednem stiku.",
-      "id": "pray"
+      "id": "pray",
+      "grid": "Molitev",
+      "action": "Molite za ljudi v svojem oikosu."
      },
      {
       "h": "Skrb",
       "t": "Opazite resnične potrebe in s preprostimi vsakdanjimi dejanji skrbi naredite Božjo ljubezen otipljivo.",
-      "id": "care"
+      "id": "care",
+      "grid": "Skrb",
+      "action": "Pomagajte pri konkretni potrebi."
      }
     ],
     "artwork": "/assets/myfriends-love-pray-care-sl.svg",
@@ -115,17 +121,23 @@
      {
       "h": "Love",
       "t": "Receive the Father’s love and let disciple-making overflow from life with Jesus.",
-      "id": "love"
+      "id": "love",
+      "grid": "Love",
+      "action": "Receive the Father’s love."
      },
      {
       "h": "Pray",
-      "t": "Listen for where God is at work and pray intentionally for your oikos — the people you regularly spend time with.",
-      "id": "pray"
+      "t": "Listen for where God is at work and pray intentionally for your oikos, the people you regularly see.",
+      "id": "pray",
+      "grid": "Pray",
+      "action": "Pray for people in your oikos."
      },
      {
       "h": "Care",
       "t": "Notice real needs and make God’s love tangible through simple, everyday acts of care.",
-      "id": "care"
+      "id": "care",
+      "grid": "Care",
+      "action": "Meet a practical need."
      }
     ],
     "artwork": "/assets/myfriends-love-pray-care-en.svg",

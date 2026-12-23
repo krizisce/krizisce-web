@@ -26,15 +26,15 @@ class SecondReview(unittest.TestCase):
             self.assertEqual([len(g["items"]) for g in groups], [24, 22])
             self.assertTrue(groups[1]["numbered"])
             self.assertTrue(any(row.get("first_meeting") for g in groups for row in g["items"]))
-            guide = page("odkrivanje-svetega-pisma", lang).split('<section class="dbs-library"')[1].split('</section>')[0]
+            guide = page("odkrivanje-svetega-pisma", lang).split('id="b1-passages"')[1].split('</section>')[0]
             library = page("svetopisemski-sklopi", lang)
             for group in groups:
                 title = group["h"]
-                self.assertEqual(guide.count(title + "</h3>"), 1)
-                self.assertIn('</i>' + title + '</h3>', guide)
-                section = library.split('<summary id="' + group["id"] + '"')[1].split('</details>')[0]
-                rows = re.findall(r'<em style="font-style:normal"[^>]+>(.*?)</em>', section)
-                self.assertEqual(rows, [rich(item["t"]) for item in group["items"]])
+                self.assertEqual(guide.count(title + "</summary>"), 1)
+                self.assertIn('<summary>' + title + '</summary>', guide)
+                section = library.split('id="' + group["id"] + '"')[1].split('</details>')[0]
+                rows = re.findall(r'<span>([^<]*)</span><u>', section)
+                self.assertEqual(rows, [(str(n)+'. ' if group.get('numbered') else '')+rich(item["t"]) for n,item in enumerate(group["items"],1)])
             for slug in ("mestna-cerkev", "druzinska-miza"):
                 link = source(slug)[lang]["blocks"][0]["passages_from"]
                 key = link.get("section") or link["id"]

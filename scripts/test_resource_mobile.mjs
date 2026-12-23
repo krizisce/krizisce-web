@@ -82,6 +82,23 @@ function audit(reference) {
     }
   }
   if(!reference)return issues;
+  if(one('body.finder,body.meeting')){
+    check('header',52,rect('header').height);
+    check('logo',30,rect('header img:not([style])').height||rect('header .dark').height);
+    check('language',location.pathname.includes('/en/')?'en':'sl',document.documentElement.lang);
+    check('title face',true,css('h1').fontFamily.includes('Poppins'));
+    tap('header button');
+    if(one('.hero')){
+      check('finder first',true,rect('.hero').bottom<=rect('#browse').top);
+      size('#query',16);
+      tap('#browse');
+    }else{
+      size('h1',30);size('.stage h2',19);size('.question',18);
+      tap('[data-open=settings]');
+      tap('.question summary');
+    }
+    return issues;
+  }
   check('loaded font',true,document.fonts.check('500 30px Newsreader'));
   check('language',location.pathname.includes('/en/')?'en':'sl',document.documentElement.lang);
   check('header',52,rect('.top').height);

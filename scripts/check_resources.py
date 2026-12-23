@@ -225,7 +225,12 @@ def check_pages():
             require(source.family == entry["family"] and source.lang == lang, f"{route}: family or language")
             assets = {urlsplit(link).path for link in source.links}
             required = {"resources-layout.css", "resource-design.css", "resources-header.js"}
-            if source.cards:
+            if route in {'/viri/','/viri/en/'} or entry.get('slug_sl') in {'svetopisemski-sklopi','odkrivanje-svetega-pisma'}:
+                required = {'resource-v2.css','resource-theme.js'}
+                for bundle in ('catalog','resource-v2','search'):
+                    require(f'/viri/{bundle}.js' in assets, f'{route}: missing {bundle}')
+                source.languages[lang]=route
+            elif source.cards:
                 required.add("resource-cards.css")
             for name in sorted(required):
                 if "/assets/" + name not in assets:

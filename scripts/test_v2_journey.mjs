@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import {browser} from './resource_browser.mjs';
+import {setTimeout as delay} from 'node:timers/promises';
+const b=await browser('public'), t=await b.tab();
+const run=s=>t.run('(()=>{const q=s=>document.querySelector(s),box=s=>q(s).getBoundingClientRect();'+s+'})()');
+const check=async(expr,label)=>assert.ok(await run('return '+expr),label||expr);
+const click=s=>run('q('+JSON.stringify(s)+').click()');
+const type=(text,s='#query')=>run('const input=q('+JSON.stringify(s)+');input.value='+JSON.stringify(text)+';input.dispatchEvent(new Event("input",{bubbles:true}))');
+async function navigation(action){
+  const before=await t.run('location.href');
+  await action();
+  for(let i=0;i<100;i++){
+    await delay(50);
+    try{
+      if(await t.run('location.href!=='+JSON.stringify(before)+'&&document.readyState==="complete"')){
+        await t.settle();await delay(60);return;
+      }
+    }catch{}
+  }
+  throw Error('Navigation stalled at '+before);
+}
+async function follow(selector){
+  await run('q('+JSON.stringify(selector)+').scrollIntoView({block:"center"})');
+  await t.settle();
+  const top=await run('return box('+JSON.stringify(selector)+').top');
+  await navigation(()=>click(selector));
+  return async()=>{
+    await navigation(()=>t.run('history.back()'));
+    const after=await run('return box('+JSON.stringify(selector)+').top');
+    assert.ok(Math.abs(after-top)<4,selector+' offset '+top+' -> '+after);
+  };
+}
+const evidence=async(name)=>{if(process.env.E)await t.screenshot(process.env.E+'/'+name+'.png')};
+try{
+ await t.send('Page.addScriptToEvaluateOnNewDocument',{source:'window.errors=[];addEventListener("error",e=>errors.push(e.message+" "+e.lineno))'});
+ for(const sl of [false,true]){
+   const home=sl?'/viri/':'/viri/en/',language=sl?'sl':'en';
+   const library=home+(sl?'svetopisemski-sklopi':'scripture-sets');
+   const meeting=home+(sl?'odkrivanje-svetega-pisma':'discovery-bible-study');
+   await t.visit(home,390);
+   await t.run('sessionStorage.clear()');
+   await evidence(language+'-finder');
+   await type(sl?'Jn 3,16':'John 3:16');
+   await check('q(".result").href.includes("ref=")');
+   const backHome=await follow('.result');
+   await check('q(".set[open] .hit") && box(".set[open] .hit").top>=box(".searchbar").bottom-2');
+   await evidence(language+'-reading');
+   const backSet=await follow('.set[open] .hit>a');
+   await check('q("#b1-picker span").textContent.includes(new URLSearchParams(location.search).get("ref"))');
+   await click('[data-open=settings]');await click('[data-layout=pages]');
+   await check('document.body.dataset.stage==="2"');
+   await click('[data-stage="3"]');await click('#record');await type('DisposableDraft','#people input');
+   await check('getComputedStyle(q("#editor")).position==="fixed"');
+   await click('#expand');await check('box("#editor").top>=box("header").bottom');await click('#done');
+   await click('[data-open=settings]');await click('[data-mode=guide]');
+   await check('q("#tips").compareDocumentPosition(q("#b1-passages"))&4');
+   await click('[data-open=settings]');await click('[data-mode=facilitate]');
+   await click('header button');
+   await check('q("#qr svg")&&q("#share input[type=url]").value.includes("set=")&&!JSON.stringify([history.state,location.href,q("#language").href,q("#share input[type=url]").value,localStorage]).includes("DisposableDraft")');
+   await click('#include');await check('!q("#share input[type=url]").value.includes("ref=")');
+   await run('q("#share").close()');
+   await check('!errors.length');
+   await backSet();await backHome();
+   console.log(language,'DBS → Back twice');
+   await t.run('sessionStorage.clear()');
+   await type(sl?'Bog':'God');
+   await click('.more');await check('q(".more").getAttribute("aria-expanded")==="true"');
+   await (await follow('.result.child'))();
+   await check('q(".more").getAttribute("aria-expanded")==="true"');
+   await click('.filter-set');await (await follow('.result'))();
+   await check('q(".filter-set").getAttribute("aria-pressed")==="true"');
+   await click('.show-all');await click('.show-all');await (await follow('.result:last-child'))();
+   await click('#clear');await click('#browse');await click('#view');
+   await (await follow('#grid a:nth-child(33)'))();
+   await check('!q("#grid").hidden');
+   await click('#contact-toggle');
+   await check('q("#contact-form iframe").dataset.tallySrc.includes("interes=")&&!q("#contact-panel").hidden');
+   console.log(language,'filtered, expanded, all, grid and coaching passed');
+   await t.visit(meeting+'?mode=facilitate&first=1&ref=John%203%3A16',390);
+   await click('[data-layout=pages]');
+   await check('q("#first").checked&&document.body.dataset.stage==="1"&&!q(".returning").getClientRects().length');
+   await check('!q("#language").href.includes("set=")');
+   await t.visit(meeting+'?mode=guide#dbs-last-step-example',390);
+   await check('q("#dbs-last-step-example").open&&q("#dbs-last-step").open');
+   await t.visit(library+'#life-principles',390);
+   await navigation(()=>click('#life-principles .reading>a'));
+   await check('document.body.dataset.stage==="2"');
+   const ref=await t.run('new URLSearchParams(location.search).get("ref")');
+   await navigation(()=>click('#language'));
+   await check('q("#b1-picker span").textContent.includes(new URLSearchParams(location.search).get("ref"))');
+   assert.notEqual(await t.run('new URLSearchParams(location.search).get("ref")'),ref);
+   await click('#b1-picker');await click('#suggested summary');await click('#suggested .save');
+   await check('JSON.parse(localStorage.getItem("dbs-passages")).length===1');
+   await click('#saved button:last-child');await click('#suggested .choose');
+   await check('!q("#picker").open');
+   for(const theme of ['light','dark']){
+     for(const route of [home,library,meeting]){
+       await t.visit(route,390,theme);
+       if(route===home){await click('#browse');await click('#view')}
+       if(route===library){
+         await type('Acts 2');
+         await check('q(".set:not([hidden])").id==="acts-2-scripture-set"');
+         await type('Acts 2:42');
+         await check('q(".highlights a").getClientRects().length&&q("#acts-2-scripture-set").hidden');
+       }
+       if(route===meeting){await click('[data-layout=pages]');await click('[data-stage="3"]');await click('#record')}
+       for(const width of [320,330,344,360,375,390,430,700,767,768,999,1000,1024,1280]){
+         await t.resize(width,width===1280?720:844);await t.settle();
+         const state=await run(`return [errors,document.documentElement.scrollWidth,
+          q('#grid')?[getComputedStyle(q('#grid')).gridTemplateColumns.split(' ').length,parseFloat(getComputedStyle(q('#grid span')).fontSize),
+          [...document.querySelectorAll('#grid span')].filter(s=>s.scrollWidth>s.clientWidth+1||s.offsetHeight>parseFloat(getComputedStyle(s).lineHeight)*2+1).map(s=>s.textContent)]:null]`);
+         assert.deepEqual(state[0],[]);assert.ok(state[1]<=width);
+         if(route===home){
+           console.log('grid',language,theme,width,...state[2]);
+           assert.equal(state[2][1],width>=1000?14:13);assert.deepEqual(state[2][2],[]);
+         }
+         if(route===meeting){
+           await check('(getComputedStyle(q("#editor")).position==="fixed")===(innerWidth<768)');
+           if(width>=1000)await check('Math.abs(box("#editor").width-box("#b1-stage-3").width)<1&&Math.abs(box("#editor").top-box("#b1-stage-3").top)<1');
+         }
+         if(width===1280)await evidence(language+theme+route.split('/').pop()+'-desktop');
+       }
+     }
+   }
+ }
+ console.log('Checkpoint browser matrix passed');
+}finally{await b.close()}

@@ -1,0 +1,419 @@
+"""Static V2 components. All destination data is resolved at build time."""
+from html import escape as esc
+import json
+import re
+from urllib.parse import urlencode
+
+import build_tool as base
+from resource_cards import TOOLS_BY_SLUG as tools, PRACTICES, START, guide_link
+from kz_icons import inline_icon as icon
+
+DBS = 'odkrivanje-svetega-pisma'
+SETS = 'svetopisemski-sklopi'
+LANGS = ('en', 'sl')
+ROOT = base.ROOT
+
+
+def read(key):
+    return json.loads((ROOT / 'content' / (key + '.json')).read_text(encoding='utf8'))
+
+
+def source(slug, lang):
+    return read('tools/' + slug)[lang]['blocks'][0]
+
+
+LABELS = read('resource-labels')
+for key, translations in LABELS.items():
+    if set(translations) != set(LANGS) or not all(translations.values()):
+        raise ValueError('Missing translation for ' + key)
+    if len({tuple(sorted(re.findall(r'\{\w+\}', text))) for text in translations.values()}) != 1:
+        raise ValueError('Different placeholders for ' + key)
+
+GROUPS = {'pathway': START}
+for movement in ('abide', 'sow', 'root', 'grow', 'harvest', 'network'):
+    GROUPS[movement] = [slug for slug, t in tools.items()
+                        if slug not in START and (t['movement'] == movement or
+                        (movement == 'network' and t['ring']))]
+
+
+def link(slug, lang, mode='facilitate', **params):
+    url = tools[slug]['url_' + lang]
+    if tools[slug]['family'] == 'meeting':
+        return url + '?' + urlencode(dict(mode=mode, **params))
+    return url
+
+
+def search_data():
+    aliases = read('search-aliases')
+    records = {}
+
+    def add(key, **data):
+        if key in records:
+            raise ValueError('Duplicate search destination ' + key)
+        parent, kind, anchor = key.split('|') if '|' in key else (key, 'tool', '')
+        hrefs = []
+        for lang in LANGS:
+            path = link(parent, lang, 'guide' if anchor else 'facilitate')
+            fragment = data.get('anchors', {}).get(lang, anchor)
+            hrefs.append(path + ('#' + fragment if fragment else ''))
+        records[key] = dict(key=key, p=parent, k=kind, id=anchor or parent,
+                            href=hrefs, **aliases.get(key, {}), **data)
+
+    def pair(fn):
+        return [fn(l) for l in LANGS]
+
+    for slug, t in tools.items():
+        if t['family'] == 'training':
+            continue
+        for lang in LANGS:
+            if not all(t.get(field+'_'+lang) for field in ('grid','action','card','url')):
+                raise ValueError(f'Incomplete V2 resource {slug} ({lang})')
+        add(slug, n=pair(lambda l: t.get('card_title_'+l) or t['title_'+l]),
+            short=pair(lambda l: t['grid_'+l]), action=pair(lambda l: t['action_'+l]),
+            body=pair(lambda l: t['card_'+l]), search=pair(lambda l: [t.get('aliases', []),
+                t.get('keywords_'+l, ''), t['card_'+l]]))
+    libraries = {l: {s['id']: s for s in base.scripture_library(l)['sections']} for l in LANGS}
+    for key in libraries['en']:
+        def readings(l):
+            return [r for g in base.library_set(libraries[l][key], l)['groups'] for r in g['items']]
+        add(SETS+'|set|'+key, n=pair(lambda l: libraries[l][key]['title']),
+            refs=pair(lambda l: [r['ref'] for r in readings(l)]),
+            info=pair(lambda l: ' '.join([libraries[l][key].get('description','')] +
+                [re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',r.get('t') or '') for r in readings(l)])))
+    challenges = {l: {r['id']: r for g in source('izzivi',l)['groups'] for r in g['items']} for l in LANGS}
+    for key in challenges['en']:
+        add('izzivi|challenge|'+key, n=pair(lambda l: challenges[l][key]['prompt']),
+            info=pair(lambda l: challenges[l][key]['search_terms']+'||'+challenges[l][key]['guidance']))
+    for key, part in read('section-links').items():
+        slug, _, anchor = key.split('|')
+        def title(l):
+            if anchor.startswith('b1-stage-'):
+                return source(slug,l)['stages'][int(anchor[-1])-1]['title']
+            return part['label'][l]
+        add(key, anchors=part['anchors'], n=pair(title), info=['',''])
+    for key, p in PRACTICES.items():
+        add(p['parent']+'|part|'+key, practice=True,
+            n=pair(lambda l: (str(p['number'])+'. ' if p['number'] else '')+p['title_'+l]),
+            info=pair(lambda l:p['card_'+l]))
+    songs = {l: {s['id']:s for s in source('pesmarica',l)['songs']} for l in LANGS}
+    for key in songs['en']:
+        add('pesmarica|song|'+key, n=pair(lambda l:songs[l][key]['title']),
+            anchors={l:key+'-'+l for l in LANGS}, info=['',''])
+    if aliases.keys() - records.keys():
+        raise ValueError(aliases.keys() - records.keys())
+    payload = dict(groups=list(GROUPS.values()), records=list(records.values()))
+    (ROOT/'public/viri/catalog.js').write_text('const catalogue = '+json.dumps(payload,ensure_ascii=False)+';\n')
+
+
+def label(key, lang):
+    return esc(LABELS[key][lang])
+
+
+def control(name):
+    return icon('ui/'+name)
+
+
+def logo():
+    return ('<img class="light" src="/assets/logo.svg" alt="Križišče">'
+            '<img class="dark" src="/assets/resource-reversed.svg" alt="Križišče">')
+
+
+def dialog(key, title, body, lang):
+    return f'''<dialog id="{key}" aria-labelledby="{key}-heading"><div class="dialog-head">
+    <h2 id="{key}-heading">{title}</h2><form method="dialog"><button aria-label="{label('ui/close',lang)}">×</button></form>
+    </div>{body}</dialog>'''
+
+
+def shell(lang, slug, body, page, extras=''):
+    l = lambda key: label(key,lang)
+    other = 'sl' if lang == 'en' else 'en'
+    u = base.UI[lang]
+    home = u['index']
+    alternate = tools[slug]['url_'+other] if slug else base.UI[other]['index']
+    title = esc(tools[slug]['title_'+lang])+' | Križišče' if slug else l('meta/title')
+    desc = esc(tools[slug]['card_'+lang]) if slug else l('meta/description')
+    credit = f'<small>{esc(u["credit"])}</small>' if slug else ''
+    pdf = ''
+    if slug == DBS:
+        pdf = f'''<a href="{base.pdf_url(read('tools/'+slug),lang)}">{control('download-pdf')}{l('ui/download-pdf')}</a>
+        <a href="{home}pdf/{"dbs-bookmark" if lang=="en" else "dbs-zaznamek"}.pdf">{control('download-bookmark')}{l('meeting/bookmark')}</a>'''
+    share = dialog('share',l('ui/share-page'),f'''
+    <div id="selection"></div><div id="qr"></div><input readonly type="url" aria-label="{l('ui/page-link')}">
+    <div class="actions"><button id="copy">{control('copy-link')}{l('ui/copy-link')}</button>{pdf}
+    <button id="print">{control('print')}{l('ui/print-this-page')}</button></div><p role="status"></p>''',lang)
+    labels = {key:value[lang] for key,value in LABELS.items() if key.startswith(('ui/','sets/','counts/','finder/','search/','izzivi/prompt/')) or
+              (slug==DBS and key.startswith(('meeting/','dbs/recap/')))}
+    scripts = ['assets/vendor/qrcode-2.0.4.js','viri/catalog.js','viri/search.js','viri/resource-v2.js']
+    if page!='sets':
+        scripts.append('viri/'+page+'.js')
+    scripts.extend(['assets/site.js','viri/contact.js'])
+    family = ' data-family="'+tools[slug]['family']+'"' if slug else ''
+    if slug:
+        related=base.related_section(slug,lang)
+        for key in base.RELATED_TOOLS[slug]:
+            href=esc(guide_link(tools[key]['url_'+lang]))
+            related=related.replace(f'class="tool-card" href="{href}"',f'class="tool-card" href="{href}" data-slug="{key}"')
+        body+=related
+    tags = ''.join(f'<script defer src="/{s}"></script>' for s in scripts)
+    # Embed each licensed icon once per document, including the 760 bookmark controls.
+    for key in base.RELATED_TOOLS.get(slug,[]):
+        body=re.sub(r'(<a class="tool-card" [^>]+data-slug="'+key+r'"[^>]*>)',lambda m:m[1]+icon('tool/'+key),body)
+    symbols = {}
+    def reuse(match):
+        svg=match.group()
+        if svg in (icon('tool/izzivi'),control('coaching')):
+            svg=re.sub(r'<path ', '<path style="stroke:var(--second,currentColor)" ',svg,count=1)
+        sid=symbols.setdefault(svg, 'drawing-'+str(len(symbols)))
+        return f'<svg class="kz-icon" aria-hidden="true"><use href="#{sid}" width="100%" height="100%"></use></svg>'
+    body,share,extras=[re.sub(r'<svg class="kz-icon".*?</svg>', reuse, s, flags=re.S) for s in (body,share,extras)]
+    sprites=''.join(svg.replace('width="24" height="24"', '').replace('<svg ',f'<symbol id="{sid}" ',1).replace('</svg>','</symbol>') for svg,sid in symbols.items())
+    return f'''<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="{desc}">
+<title>{title}</title><meta name="theme-color" content="#F8F3E8">
+<link rel="alternate" hreflang="{other}" href="{alternate}">
+<script src="/assets/resource-theme.js"></script>
+<link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/resource-v2.css">
+<script type="application/json" id="labels">{json.dumps(labels,ensure_ascii=False)}</script>{tags}
+</head><body class="{page}"{family}>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">{sprites}</svg><header><div class="wrap"><a href="{home}">{logo()}<em>{l('ui/resources')}</em></a>
+<button data-share aria-label="{l('ui/share-page')}">{control('share')}</button></div></header>
+<main>{body}</main>
+<footer><div class="wrap"><a href="/">{logo()}</a>
+<a id="language" hreflang="{other}" lang="{other}" href="{alternate}">{control('language')}{other.upper()}</a>
+<a href="/zasebnost">{esc(u['priv'])}</a>{credit}</div></footer>
+{share}{extras}</body></html>
+'''
+
+
+def finder(lang, home=False):
+    key = 'ui/search-resources' if home else 'sets/search'
+    return f'''<div class="field">{control('search')}<input type="search" id="query" aria-label="{label(key,lang)}"
+    placeholder="{label('finder/example-1' if home else 'sets/placeholder',lang)}" spellcheck="false">
+    <button id="clear" hidden aria-label="{label('ui/clear-search',lang)}">×</button></div>'''
+
+
+def contact(lang):
+    from build_viri import contact_form,SL,EN
+    return f'''<div class="contact-panel" id="contact-panel" hidden>{contact_form(SL if lang=="sl" else EN)}
+    <a id="contact-email" href="mailto:info@krizisce.com">info@krizisce.com</a></div>'''
+
+
+def home_page(L):
+    lang=L['lang']
+    l=lambda key:label(key,lang)
+    groups=grid=''
+    for movement, slugs in GROUPS.items():
+        mark = {'pathway':icon('tool/pot-delanja-ucencev'), 'network':icon('tool/prebivajmo-myfriends')}.get(movement,'<i></i>')
+        cards=''
+        for slug in slugs:
+            t=tools[slug]
+            title=esc(t.get('card_title_'+lang) or t['title_'+lang])
+            lead=movement!='pathway' and slug==slugs[0]
+            text=esc(t[('card_' if lead else 'action_')+lang])
+            url=link(slug,lang)
+            drawing=icon('tool/'+slug)
+            grid+=f'''<a href="{url}" class="{movement}" aria-label="{title}">{drawing}<span>{esc(t["grid_"+lang])}</span></a>'''
+            cards+=f'''<a class="row {"lead" if lead else ""}" data-tool="{slug}" href="{url}">{drawing}<span><b>{title}</b><small>{text}</small></span><i class="arrow"></i></a>'''
+            for key,p in PRACTICES.items():
+                if p['parent']==slug:
+                    n=str(p['number'])+'. ' if p['number'] else ''
+                    cards+=f'''<a class="row practice" href="{p['url_'+lang]}">{icon('practice/'+key)}<span>{n}{esc(p['title_'+lang])}<small>{esc(p['action_'+lang])}</small></span><i class="arrow"></i></a>'''
+        legacy={'network':'leaders','pathway':'start'}.get(movement)
+        if legacy:
+            groups+=f'<span id="{legacy}"></span>'
+        groups+=f'''<details id="{movement}" class="group {movement}"><summary><span class="mark">{mark}</span>
+        <span><b>{l('heading/'+movement)}</b><small>{l('heading/'+movement+'/subtitle')}</small></span></summary><div>{cards}</div></details>'''
+    invites=''
+    for key, symbol in [('next-step',icon('tool/izzivi')),('coaching',control('coaching'))]:
+        prefix='resources/'+key+'/'
+        tag='a' if key=='next-step' else 'button'
+        attrs=('href="'+link('izzivi',lang)+'#getting-started"') if tag=='a' else 'id="contact-toggle" aria-controls="contact-panel" aria-expanded="false" data-inline-coach'
+        action=l(prefix+'action') if tag=='a' else l('ui/connect')
+        invites+=f'''<section class="invite"><{tag} {attrs}>{symbol}<span><b>{l(prefix+'title')}</b>
+        <small class="wide">{l(prefix+'description')}</small><small class="narrow">{l(prefix+'mobile-action')}</small>
+        <strong>{action}<i class="{'arrow' if tag=='a' else 'plus'}"></i></strong></span></{tag}>{contact(lang) if tag=='button' else ''}</section>'''
+    training=''.join(f'''<a href="{link(key,lang)}"><b>{icon('tool/'+key)}{name}</b><small>{l('resources/training/'+key)}</small>
+        <strong>{L["training"][key][1]}<i class="arrow"></i></strong></a>''' for key,name in [('myfriends','MyFriends'),('itgm','ITGM')])
+    first,last=l('finder/headline').splitlines()
+    grid=f'''<a href="{link('izzivi',lang)}">{icon('tool/izzivi')}<span>{esc(tools['izzivi']['grid_'+lang])}</span></a>'''+grid
+    return shell(lang,None,f'''<div class="wrap home-layout">
+    <section class="hero"><h1>{first}<em>{last}</em></h1>{finder(lang,True)}</section>
+    <section id="library"><button aria-controls="collection" class="narrow" id="browse" aria-expanded="false">{l('resources/browse')}</button>
+    <div id="collection"><div id="tool-library"><div id="groups">{groups}</div><div id="grid" hidden>{grid}</div></div>
+    <div class="actions"><button id="view" aria-controls="tool-library">{control('grid-view')}{control('list-view')}</button>
+    <button id="bulk">{control('expand-all')}{control('collapse-all')}<span></span></button></div></div>
+    <div id="results" hidden><div id="filters"></div><div id="matches" aria-live="polite"></div></div></section>
+    <div class="invitations" id="starting-help">{invites}<h2>{esc(L['training_title'])}</h2><div class="training">{training}</div></div></div>''','finder')
+
+
+def introduction(lang,slug,long):
+    return f'''<details class="intro"><summary><span>{esc(tools[slug]['card_'+lang])}</span>
+    <strong><span>{label('ui/read-more',lang)}</span><span>{label('ui/read-less',lang)}</span></strong></summary>
+    <div>{''.join('<p>'+base.rich(p)+'</p>' for p in long)}</div></details>'''
+
+
+def title_row(lang,slug,end=''):
+    return f'''<div class="wrap title root"><span class="tile">{icon('tool/'+slug)}</span><h1>{esc(tools[slug]['title_'+lang])}</h1>{end}</div>'''
+
+
+def passages(section,lang,picker=False):
+    key=section['id']
+    data=base.library_set(section,lang)
+    html=''
+    for g in data['groups']:
+        if g.get('h'):
+            html+=f'<h4>{esc(g["h"])}</h4>'
+        paired=not picker and any(i.get('practice') or '](/viri/' in (i['t'] or '') for i in g['items'])
+        if paired:
+            html+=f'<small class="practice-label">{esc(data["practice_columns"][-1])}</small>'
+        html+='<div class="readings">'
+        for number,item in enumerate(g['items'],1):
+            ref=item['ref']
+            topic=item['t'] or ''
+            linked=re.fullmatch(r'\[(.+?)\]\((/viri/[^)]+)\)',topic)
+            practice=item.get('practice',[])
+            if linked:
+                topic=linked[1]
+                practice=[dict(title=topic,href=linked[2])]
+            if g.get('numbered'):
+                topic=str(number)+'. '+topic
+            body=f'''<span>{esc(topic)}</span><u>{esc(ref)}</u>'''
+            if picker:
+                action=f'''<button class="choose">{body}</button><button class="save" aria-label="{label('meeting/passage/save-passage-on-this-device',lang)}">{control('save-for-later')}</button>'''
+            else:
+                href=link(DBS,lang,set=key,ref=ref)
+                arrow='' if paired else '<i class="arrow"></i>'
+                action=f'<a href="{esc(href)}">{body}{arrow}</a>'
+                if paired:
+                    links=' '.join(f'''<a href="{esc(guide_link(t['href']))}">{esc(t['title'])}</a>''' for t in practice)
+                    action+='<span>'+links+'</span>'
+            html+=f'''<div class="reading {"paired" if paired else ""}" data-ref="{esc(ref)}">{action}</div>'''
+        html+='</div>'
+    return html
+
+
+def sets(lang,picker=False):
+    l=lambda key:label(key,lang)
+    d=base.scripture_library(lang)
+    cats=options=''
+    for cat in d['categories']:
+        cid=cat['id']
+        options+=f'''<option value="{cid}">{esc(cat['title'])}</option>'''
+        entries=''
+        for s in d['sections']:
+            if s['category']!=cid:
+                continue
+            key=s['id']
+            data=base.library_set(s,lang)
+            intro=[i for i in s.get('content',[]) if isinstance(i,str)]+([data['lead']] if isinstance(data.get('lead'),str) else data.get('lead',[]))
+            long=''.join('<p>'+base.rich(p)+'</p>' for p in intro)
+            share='' if picker else f'''<button data-share="{key}">{control('share')}{l('ui/share-section')}</button>'''
+            hint='' if picker else f'''<small>{l('sets/passage-hint')}</small>'''
+            entries+=f'''<details class="set {"long" if long else ""}" id="{key}">
+            <summary><span><b>{esc(s['title'])}</b><small>{esc(s.get('description',''))}</small></span></summary>
+            <div class="set-body">{long}{share}{hint}{passages(s,lang,picker)}
+            <button data-collapse>{l('ui/collapse')}</button></div></details>'''
+        cats+=f'''<details class="category" id="{cid}"><summary><b>{esc(cat['title'])}</b>
+        <small>{l(SETS+'/guide/'+cid)}</small><span class="active-title"></span></summary>
+        <div class="entries">{entries}</div></details>'''
+    return f'''<div class="searchbar"><div class="wrap">{finder(lang)}
+    <select id="category" aria-label="{l('sets/all')}"><option value="">{l('sets/all')}</option>{options}</select>
+    <output id="count"></output></div></div><div class="wrap" id="sets">
+    <button id="empty" hidden>{l('sets/empty')} {l('sets/reset')}</button>{cats}</div>'''
+
+
+def example(key,lang):
+    prefix='dbs/examples/'+key+'/'
+    if prefix+'1' not in LABELS:
+        return ''
+    scene='<p>'+label(prefix+'scene',lang)+'</p>' if prefix+'scene' in LABELS else ''
+    turns=''
+    for i in range(1,6):
+        if prefix+str(i) in LABELS:
+            speaker=label('meeting/speaker/'+('friend' if i%2 else 'you'),lang)
+            turns+=f'<p><b>{speaker}</b> {label(prefix+str(i),lang)}</p>'
+    return f'''<details id="dbs-{key}-example" class="example"><summary>{label("meeting/example",lang)}</summary>
+    <div>{scene}<blockquote>{turns}</blockquote></div></details>'''
+
+
+def questions(stage,number,lang):
+    notes={n.get('anchor_prompt') or stage['prompts'].index(n['prompt'])+1:n for n in stage['notes']}
+    html=''
+    for i,prompt in enumerate(stage['prompts'],1):
+        note=notes.get(i,{})
+        key={(1,4):'last-step',(1,5):'sharing',(3,3):'next-meeting'}.get((number,i))
+        text=label('dbs/notes/'+key,lang) if key else base.rich(note.get('text',''))
+        if key=='sharing':
+            text=label('dbs/first/sharing',lang)+' '+text
+        if text:
+            anchor=note.get('id','dbs-'+(key or f'q-{number}-{i}'))
+            first=''
+            if i in stage.get('returning_prompts',[]):
+                first=f'''<button data-first>{label('dbs/first/activate',lang)}</button>'''
+            html+=f'''<details class="question {"returning" if first else ""}" id="{anchor}">
+            <summary>{esc(prompt)}</summary><div class="note">{text}{first}{example(anchor[4:],lang)}</div></details>'''
+        else:
+            html+=f'<p class="question">{esc(prompt)}</p>'
+        if (number,i)==(2,1):
+            html+=f'''<button id="b1-picker" data-open="picker">{control('choose-a-passage')}<span>{label('meeting/choose',lang)}</span><i class="arrow"></i></button>'''
+    return html
+
+
+def meeting(lang):
+    l=lambda k:label(k,lang)
+    settings=lambda k:l('meeting/settings/'+k)
+    recap=lambda k:l('dbs/recap/'+k)
+    rec=lambda k:l('meeting/recorder/'+k)
+    d=source(DBS,lang)
+    title=title_row(lang,DBS,f'''<button data-open="settings" aria-label="{settings('meeting-settings')}">{control('settings')}</button>''')
+    nav=stages=''
+    for i,s in enumerate(d['stages'],1):
+        short,mark=[('back','recent-items'),('up','full-guide'),('forward','next')][i-1]
+        heading=f'''<span class="tile">{control(mark)}</span><span>{esc(s['title'])}</span>'''
+        nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
+        record=f'''<button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>''' if i==3 else ''
+        stages+=f'''<section class="stage" id="b1-stage-{i}"><div class="wrap columns">
+        <h2>{heading}</h2><div class="questions">{questions(s,i,lang)}{record}</div></div></section>'''
+    tips=''.join('<li>'+base.rich(t)+'</li>' for t in d['tips'])
+    group=''.join(f'''<li id="{t['id']}">{base.rich(t['t'])}</li>''' if isinstance(t,dict) else '<li>'+base.rich(t)+'</li>' for t in d['group_tips'])
+    library=base.scripture_library(lang)
+    recommended=''.join(f'''<details><summary>{esc(s['title'])}</summary>{passages(s,lang)}</details>''' for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
+    editor=f'''<aside id="editor" hidden><div class="dialog-head"><h2>{recap('action')}</h2>
+    <button id="expand" aria-label="{rec('expand-recorder')}">{control('full-screen')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
+    <small>{recap('help')}</small><details><summary>{recap('info')}</summary><p>{recap('explanation')}</p></details>
+    <div id="people"></div><button id="undo" hidden>{rec('entry-removed')} · {rec('undo')}</button>
+    <button id="add">{control('add-a-person')}{recap('add')}</button>
+    <label>{recap('meeting')}<textarea id="next" autocomplete="off"></textarea></label>
+    <div class="actions"><button id="copy-recap">{recap('copy')}</button><button id="send-recap">{recap('share')}</button>
+    <button id="erase">{recap('clear')}</button></div><output></output><textarea hidden readonly aria-label="{recap('title')}"></textarea></aside>'''
+    body=f'''{title}<div class="guide wrap">{introduction(lang,DBS,[d['guide_intro']])}
+    <button data-coaching>{l('meeting/ask')}</button>
+    <h2>{esc(d['nav_label'])}</h2><details><summary>{esc(d['notes_title'])}</summary><div class="note">{base.rich(d['notes_intro'])}</div></details></div>
+    <div id="meeting"><nav aria-label="{settings('meeting-stages')}">{nav}</nav><div id="stages">{stages}</div>{editor}
+    <div class="guide wrap"><h2>{esc(d['group_tips_title'])}</h2><ul>{group}</ul></div>
+    <div class="wrap" id="tips"><h2>{esc(d['tips_title'])}</h2><ul>{tips}</ul></div>
+    <button id="invitation">{l('dbs/guide/invitation')}<i class="arrow"></i></button></div>
+    <div class="guide wrap" id="b1-passages"><h2>{esc(d['passages_title'])}</h2><p>{base.rich(d['passages_intro'])}</p>
+    {recommended}<a href="{d['related']['url']}">{esc(d['related']['label'])}</a></div>'''
+    options=f'''<fieldset><legend>{settings('meeting-view')}</legend><button data-mode="facilitate">{settings('facilitate')}</button>
+    <button data-mode="guide">{l('meeting/guide')}</button></fieldset>
+    <fieldset id="layouts"><legend>{settings('facilitate-view')}</legend><button data-layout="scroll">{settings('continuous-scroll')}</button>
+    <button data-layout="pages">{settings('three-pages')}</button></fieldset>
+    <label><input id="first" type="checkbox">{l('meeting/first')}<small>{l('meeting/first_help')}</small></label>
+    <label><input id="awake" type="checkbox">{settings('keep-screen-awake')}<small id="wake-info"></small></label>'''
+    extras=dialog('settings',settings('meeting-settings'),options,lang)
+    extras+=dialog('picker',l('meeting/choose'),f'''<button id="remove-ref">{l('meeting/clear')}</button>
+    <div id="saved"></div><div id="suggested" data-ids="{' '.join(d['passage_ids'])}"></div>{sets(lang,True)}''',lang)
+    extras+=dialog('confirm',recap('switch-title'),f'''<p>{recap('switch-body')}</p><form method="dialog">
+    <button value="keep">{recap('keep')}</button><button value="clear">{recap('reset')}</button><button>{recap('cancel')}</button></form>''',lang)
+    extras+=f'<script type="application/json" class="dbs-reference-translations">{json.dumps(base.reference_translations(lang),ensure_ascii=False)}</script>'
+    return shell(lang,DBS,body,'meeting',extras)
+
+
+def tool_page(slug,lang):
+    if slug==DBS:
+        return meeting(lang)
+    body=title_row(lang,SETS)+'<div class="wrap">'+introduction(lang,SETS,base.scripture_library(lang)['nav_intro'])+'</div>'
+    return shell(lang,SETS,body+sets(lang),'sets')

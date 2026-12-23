@@ -5,7 +5,7 @@ import unittest
 from html import unescape
 from urllib.parse import parse_qs, quote, urlsplit
 
-from build_tool import ROOT, reference_translations, scripture_library, source_scripture_set
+from build_tool import library_set, ROOT, reference_translations, scripture_library, source_scripture_set
 from resource_cards import TOOLS_BY_SLUG
 from test_post_release import page
 
@@ -33,19 +33,23 @@ class AudienceJourneys(unittest.TestCase):
             self.assertEqual(len(library["sections"]), 78)
             catalog = page("svetopisemski-sklopi", lang)
             destination = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"]["url_" + lang]
-            refs = re.findall(r'<a class="scripture-ref" href="([^"]+)">([^<]+)</a>', catalog)
+            refs = re.findall(r'<a href="([^"]+\?mode=facilitate[^"]+)"><span>[^<]*</span><u>([^<]+)</u>(?:<i class="arrow"></i>)?</a>', catalog)
             self.assertEqual(len(refs), 760)
             translations = reference_translations(lang)
             for href, label in refs:
                 url = urlsplit(unescape(href))
                 self.assertEqual(url.path, destination)
-                self.assertEqual(parse_qs(url.query), {"mode": ["facilitate"], "ref": [unescape(label)]})
+                query=parse_qs(url.query)
+                section, = [s for s in library['sections'] if s['id']==query['set'][0]]
+                self.assertIn(unescape(label),[item['ref'] for g in library_set(section,lang)['groups'] for item in g['items']])
+                self.assertEqual(query, {"mode": ["facilitate"], "ref": [unescape(label)], "set":[section['id']]})
                 self.assertIn(unescape(label), translations)
-            movement = catalog.split('<summary id="disciple-making-lifestyle"')[1].split('</details>')[0]
-            self.assertEqual(movement.count('class="scripture-practice"'), 5)
-            self.assertEqual(movement.count('class="scripture-ref"'), 19)
-            self.assertEqual(movement.count('<td role="cell"></td>'), 6)
-            links = re.findall(r'<td role="cell"><a href="([^"]+)"', movement)
+            movement = catalog.split('id="disciple-making-lifestyle"')[1].split('</details>')[0]
+            self.assertEqual(movement.count('class="readings"'), 5)
+            self.assertEqual(movement.count('data-ref='), 19)
+            self.assertEqual(movement.count('<span></span>'), 3)
+            self.assertEqual(movement.count('class="reading "'), 3)
+            links = re.findall(r'<span><a href="([^"]+)"', movement)
             self.assertEqual(len(links), 13)
             for tool, anchors in (("prebivajmo-myfriends", ("love", "pray", "care")),
                                   ("sejmo-myfriends", ("share", "experience", "connect", "release")),
@@ -70,9 +74,9 @@ class AudienceJourneys(unittest.TestCase):
             self.assertTrue(before.endswith('</details></li></ol>'))
             self.assertIn('data-key="b1-stage-3-prompt-2"', before)
             self.assertIn('data-key="b1-stage-3-prompt-3"', after)
-            catalog = page("svetopisemski-sklopi", lang).split('<summary id="the-one-another-life"')[1].split('</details>')[0]
+            catalog = page("svetopisemski-sklopi", lang).split('id="the-one-another-life"')[1].split('</details>')[0]
             pattern = r'<a class="scripture-ref" href="([^"]+)">([^<]+)</a>'
-            readings = [label for _, label in re.findall(pattern, catalog)]
+            readings = re.findall(r'data-ref="([^"]+)"',catalog)
             self.assertEqual(len(readings), 17)
             self.assertEqual(readings[0], first)
             destination = TOOLS_BY_SLUG["mestna-cerkev"]["url_" + lang]
@@ -87,7 +91,7 @@ class AudienceJourneys(unittest.TestCase):
             acts = source_scripture_set("kako-postati-mikrocerkev", "acts-2-scripture-set", lang)
             readings = [item["ref"] for group in acts["groups"] for item in group["items"]]
             self.assertEqual(len(readings), 18)
-            catalog = page("svetopisemski-sklopi", lang).split('<summary id="acts-2-scripture-set"')[1].split('</details>')[0]
+            catalog = page("svetopisemski-sklopi", lang).split('id="acts-2-scripture-set"')[1].split('</details>')[0]
             self.assertNotIn(acts["meeting_hint"], catalog)
             for slug in ("druzinska-miza", "kako-postati-mikrocerkev", "svetopisemski-sklopi"):
                 with self.subTest(lang=lang, slug=slug):
@@ -96,6 +100,15 @@ class AudienceJourneys(unittest.TestCase):
                     if embedded:
                         self.assertEqual(body.count(acts["meeting_hint"]), 1)
                         self.assertLess(body.index(acts["meeting_hint"]), body.index('<table'))
+                    if not embedded:
+                        self.assertEqual(body.count('class="readings"'),3)
+                        self.assertEqual(re.findall(r'data-ref="([^"]+)"',body),readings)
+                        self.assertEqual(body.count(f'href="{dbs}?mode=facilitate&amp;set=acts-2-scripture-set&amp;ref='),18)
+                        self.assertIn(family+'?mode=guide',body)
+                        self.assertEqual(len(re.findall(r'<span><a href="',body)),13)
+                        for anchor in ('generosity','reconciliation'):
+                            self.assertIn('#'+anchor+'">',body)
+                        continue
                     tables = re.findall(r'<table class="scripture-practice".*?</table>', body, re.S)
                     self.assertEqual(len(tables), 3)
                     rows = "".join(tables)
@@ -130,8 +143,8 @@ class AudienceJourneys(unittest.TestCase):
         for lang, recovery in (("sl", "Počistite iskanje in prikažite vse svetopisemske sklope"),
                                ("en", "Clear search and show all Scripture sets")):
             library = page("svetopisemski-sklopi", lang)
-            self.assertIn('<summary id="fear-and-anxiety"', library)
-            self.assertIn(f'<a class="tlink" href="#scripture-search">{recovery}</a>', library)
+            self.assertIn('id="fear-and-anxiety"', library)
+            self.assertIn(f'{recovery}</button>', library)
             for anchor in ("protecting-friendships", "getting-started"):
                 self.assertIn(f'<details id="{anchor}"', page("izzivi", lang))
 
@@ -140,10 +153,9 @@ class AudienceJourneys(unittest.TestCase):
         for lang, prefix in (("sl", ""), ("en", "en/")):
             home = (ROOT / f"public/viri/{prefix}index.html").read_text()
             destination = TOOLS_BY_SLUG["izzivi"]["url_" + lang] + "#getting-started"
-            quiz, rest = home.split('<a class="finder-starter"')
-            self.assertEqual(quiz.split('class="finder-choices"')[-1].count("<a "), 5)
-            self.assertTrue(rest.startswith(f' href="{destination}">'))
-            self.assertIn('class="finder-browse"', rest)
+            self.assertLess(home.index('id="query"'),home.index('id="browse"'))
+            self.assertIn(f'href="{destination}"', home)
+            self.assertIn('id="browse" aria-expanded="false"',home)
             self.assertIn("https://krizisce.com" + destination, handoff)
             training = (ROOT / f"public/{prefix}myfriends.html").read_text()
             self.assertNotIn("#getting-started", training)
