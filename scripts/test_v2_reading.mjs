@@ -17,10 +17,38 @@ async function checkHint(){
  assert.ok(used>0&&used<=available,[used,available].join('/'));
 }
 try{
+ for(const path of templates[1].paths){
+  for(const theme of ['dark','light']){
+   await tab.visit(path,390,theme,'screen',844);
+   const audit=await run(`
+    const all=s=>[...document.querySelectorAll(s)];
+    const sets=all('.set');
+    for(const el of all('.category,.set'))el.open=true;
+    const groups=Object.fromEntries(sets.map(el=>[el.id,el.querySelectorAll('.passage-card h4').length]).filter(([,n])=>n));
+    const invalid=sets.filter(el=>{
+      const p=el.querySelector('.set-body>p'),hint=el.querySelector('.set-body>small');
+      return !p||p.offsetWidth!==hint.offsetWidth||getComputedStyle(p).color!==getComputedStyle(document.body).color||
+       el.querySelector('summary small').offsetWidth||el.offsetWidth!==document.documentElement.clientWidth||
+       !el.querySelector(':scope>[data-collapse]')||el.querySelectorAll('.passage-card').length!==1
+    });
+    return [all('.category>[data-collapse]').length,sets.length,all('.long.set').length,invalid.map(el=>el.id),groups,
+      ...['acts-2-scripture-set','disciple-making-lifestyle'].map(id=>{
+        const paired=all('#'+id+' .paired');
+        return [paired.length,paired.filter(r=>r.firstElementChild.offsetWidth===r.offsetWidth).length]
+      })]`);
+   console.log(path,theme,audit);
+   assert.deepEqual(audit,[12,78,14,[],{'seven-signs-of-john':2,'beginning-with-jesus':4,'foundations-of-faith':9,
+      'the-one-another-life':5,'acts-2-scripture-set':3,'disciple-making-lifestyle':5},[18,5],[16,3]]);
+   await run("click('#seven-signs-of-john>[data-collapse]')");
+   await check("document.activeElement===q('#seven-signs-of-john summary')&&!q('#seven-signs-of-john').open&&box('#seven-signs-of-john').top>=box('.searchbar').bottom");
+   await run("q('#seven-signs-of-john').closest('.category').querySelector(':scope>[data-collapse]').click()");
+   await check("document.activeElement===q('#seven-signs-of-john').closest('.category').querySelector('summary')&&q('#acts-2-scripture-set').open");
+  }
+ }
  for(const [language,path] of templates[2].paths.entries()){
-  for(const [width,height] of [[320,640],[320,680],[375,812],[390,844],[844,390],[999,800],[1000,800],[1440,900]]){
+  for(const [width,height] of [[320,640],[320,680],[375,812],[375,844],[768,900],[390,844],[844,390],[999,800],[1000,800],[1440,900]]){
    const theme=language?'light':'dark';
-   await tab.visit(path,width,theme,'screen',height);
+   await run("sessionStorage.clear()");   await tab.visit(path,width,theme,'screen',height);
    await check('!location.search');
    await run("click('#invitation');click('.intro summary');click('.facilitator summary')");
    await tab.settle();
@@ -45,10 +73,27 @@ try{
    await check("!q('.passage-set').open");
    await run("click('[data-open=settings]');click('[data-mode=facilitate]');click('#record')");
    await tab.settle();
-   if(width===320){
-    await check("box('#b1-stage-3 .question:nth-child(2)').bottom<=box('#editor').top");
-    await run("click('#expand')");
-    await check("!box('#expand svg').width&&box('#expand svg+svg').width>0");
+   if(width<768){
+    const geometry=await run(`return [box('header').bottom,...[1,2,3].map(i=>{
+      const r=box('#b1-stage-3 .question:nth-child('+i+')');return [r.top,r.bottom]
+    }),box('#editor').top,box('#editor summary').height]`);
+    console.log(path,width,height,'header, prompts, sheet, reminder',geometry);
+    const [bar,first,,last,sheet,reminder]=geometry;
+    assert.ok(Math.abs(first[0]-bar-6)<1&&reminder===48);
+    if(height-last[1]>=224)assert.ok(Math.abs(sheet-last[1]-8)<1);
+    const glyphs=await run(`return [...document.querySelectorAll('#expand svg,#people button svg,#add svg')].map(svg=>{
+      const drawing=q(svg.querySelector('use').getAttribute('href'));
+      return drawing.querySelector('path')&&svg.getBoundingClientRect().width?drawing.innerHTML.split(' / ')[1].split(' ')[0]:null;
+    })`);
+    assert.deepEqual(glyphs,['arrows-maximize',null,'user-minus','user-plus']);
+    await run("click('#expand');click('#add')");
+    await check("!box('#expand svg').width&&box('#expand svg+svg').width>0&&q('#expand').ariaExpanded==='true'");
+    await check("q(q('#expand svg+svg use').getAttribute('href')).innerHTML.includes(' / arrows-minimize ')");
+    await run("const name=q('#people fieldset:last-child input');name.focus();name.scrollIntoView({block:'center'});click('#expand')");
+    await check("q('#expand').ariaExpanded==='false'&&box('#people fieldset:last-child input').top>=box('#editor .dialog-head').bottom&&box('#people fieldset:last-child input').bottom<=box('#editor').bottom");
+    await check("Math.abs(box('#editor').top-"+sheet+")<1");
+   }else{
+    await check("box('#editor').top-box('#b1-stage-3 .question:nth-child(3)').bottom>=16&&getComputedStyle(q('.response-boundary')).borderTopWidth==='1px'");
    }
    await run("click('#done');click('#b1-picker');click('#life-principles summary')");
    await tab.settle();
@@ -56,6 +101,7 @@ try{
    await check("box('#life-principles').left===box('#picker').left&&box('#life-principles').right===box('#picker').right");
    await check("box('#life-principles .choose>span').x-box('#life-principles .choose').x===15");
    await run("click('#life-principles .choose');click('#invitation');click('header button')");
+   await check("box('#guide-selection').height>0&&q('#guide-selection').textContent===q('#selection p').textContent");
    await check("q('#share input[type=url]').value===location.href&&location.search.includes('mode=guide&set=life-principles&ref=')");
    await check("!q('#share input[type=checkbox]')&&q('#selection p').textContent.includes(new URL(location.href).searchParams.get('ref'))");
    await tab.visit(templates[1].paths[language],width,theme,'screen',height);

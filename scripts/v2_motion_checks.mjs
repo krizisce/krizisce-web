@@ -112,6 +112,62 @@ export async function meetingMotion(tab,visit,path){
 export async function sharedMotion(tab,visit,templates){
   const {run,check,frames}=helpers(tab);
   const [home,library,meeting]=templates.map(t=>t.paths[0]);
+  for(const path of templates.flatMap(t=>t.paths)){
+    for(const theme of ['dark','light']){
+      await visit(path,320,theme);
+      const next=theme==='dark'?'light':'dark';
+      const height=await run("const h=box('.footer-tools').height;click('.theme-choice');return h");
+      await check(`document.documentElement.dataset.theme==='${next}'&&box('.footer-tools').height===${height}&&
+        q('#language').nextElementSibling===q('#theme-system')&&q('#theme-system').nextElementSibling===q('.theme-choice')&&
+        box('#language').right<=box('#theme-system').left&&box('#theme-system').right<=box('.theme-choice').left&&
+        box('#language').top===box('.theme-choice').top&&box('#theme-system').top===box('#language').top&&
+        q('#theme-system').ariaLabel===q('#theme-system').title&&box('#theme-system svg').width>0&&
+        q('#theme-system svg').getBBox().width>0&&q('#theme-system svg').innerHTML.includes(' / devices ')`);
+      await run("click('#theme-system')");
+      await check(`document.documentElement.dataset.theme==='${theme}'&&q('#theme-system').hidden`);
+      await tab.send('Emulation.setEmulatedMedia',{media:'screen',features:[{name:'prefers-color-scheme',value:next}]});
+      await tab.settle();
+      await check(`document.documentElement.dataset.theme==='${next}'&&q('#theme-system').hidden`);
+      console.log(path,theme,'reset devices, row height, system change',height,next);
+    }
+  }
+  const pointer=async selector=>{
+    const [x,y]=await run(`const r=box('${selector}');return [r.x+r.width/2,r.y+r.height/2]`);
+    for(const type of ['mousePressed','mouseReleased'])await tab.send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:1});
+  };
+  for(const path of templates[1].paths){
+    await visit(path,390,'light','no-preference');
+    const before=await run("return box('#query').top");
+    for(const reverse of [false,true]){
+      await pointer('.intro strong');
+      await delay(reverse?100:320);
+      await run(`cancelAnimationFrame(window.tracking);window.positions=[];q('.intro summary').focus({preventScroll:true});
+        window.track=()=>{positions.push(box('#query').top);if(positions.length<90)window.tracking=requestAnimationFrame(track)};track()`);
+      for(const type of ['keyDown','keyUp'])await tab.send('Input.dispatchKeyEvent',{type,key:'Enter',code:'Enter',windowsVirtualKeyCode:13,text:type==='keyDown'?'\r':''});
+      await delay(350);
+      const samples=await run('return positions');
+      console.log(path,reverse?'reverse':'close','query y',samples.map(Math.round));
+      assert.ok(Math.abs(samples.at(-1)-before)<1&&Math.min(...samples)>=before-1);
+      await check("!q('.intro').open&&!q('.folding')");
+    }
+  }
+  for(const motion of ['no-preference','reduce']){
+    await visit(meeting,1280,'dark',motion,760);
+    const question='#dbs-stay-in-the-passage',example=question+'-example summary';
+    await run("q('#dbs-stay-in-the-passage').open=true");
+    for(const start of [360,90]){
+      await run(`scrollBy(0,box('${question}').top-${start})`);
+      await tab.settle();
+      const bounds=()=>run(`return [box('${question}').top,box('${example}').top,box('${question}').bottom]`);
+      const before=await bounds();
+      await pointer(example);await delay(320);
+      const after=await bounds();
+      console.log(motion,'direct example',before,after);
+      assert.ok(Math.abs(after[0]-(start===360?58:start))<1&&after[2]<760);
+      await check("q('#dbs-stay-in-the-passage-example').open");
+      await pointer(example);await delay(235);
+    }
+  }
   await visit(home,1440,'dark','no-preference');
   await run("click('.theme-choice')");
   await check("document.documentElement.dataset.theme==='light'&&!q('#theme-system').hidden");
@@ -174,7 +230,7 @@ export async function sharedMotion(tab,visit,templates){
     await check("all('#suggested .set').length===2&&box('#suggested summary').width===q('#picker .dialog-body').clientWidth");
     await run("click('#sets-exploring-jesus>summary');click('#stories-of-hope>summary')");
     await check("!q('#sets #life-principles')&&getComputedStyle(q('#stories-of-hope summary b'),':before').rotate==='90deg'");
-    await check("getComputedStyle(q('#stories-of-hope')).backgroundColor===getComputedStyle(q('#stories-of-hope .readings')).backgroundColor");
+    await check("getComputedStyle(q('#stories-of-hope')).backgroundColor===getComputedStyle(q('#stories-of-hope .passage-card')).backgroundColor");
     const rows=await run("return all('#stories-of-hope .reading').slice(0,2).map(row=>[row.textContent,row.querySelector('.save').offsetWidth,row.querySelector('.choose>span').getBoundingClientRect().x-row.querySelector('.choose').getBoundingClientRect().x])");
     console.log(theme,rows);
     assert.ok(rows[0][0].includes('At Levi’s Table')&&rows[1][0].includes('Nicodemus Comes at Night'));

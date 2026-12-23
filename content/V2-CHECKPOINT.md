@@ -75,12 +75,18 @@ Baseline `f3d0a59`. Review branch only. Visual sign-off remains open.
 
 * `scripts/resource_v2.py` generates the shared notices, home link, theme controls and localized recorder. `resource-theme.js` keeps device preferences and the direct V2 switch with a System reset. Older templates retain their own selector.
 * `resource-v2.css` owns the scoped question weight, block-axis disclosure clipping, picker surfaces, rail and sticky recorder. `resource-v2.js` coordinates alignment with disclosure height and moves original picker nodes between recommended sets, categories and search results.
-* `finder.js` measures the desktop library range for the decorative `KZ.runner` trial. `meeting.js` owns the shared stage travel distance, clipped window, reversible editor movement, focus and draft handling.
+* `finder.js` measures the desktop library range for the draggable indicator. `meeting.js` owns the shared stage travel distance, clipped window, reversible editor movement, focus and draft handling.
 * `scripts/v2_motion_checks.mjs` extends the component and meeting suites with geometry, hit tests, font checks, interruption and localized navigation. Check a physical iPhone and review the arrow before wider reuse. Privacy remains the separate prelaunch follow-up above.
 
-### Checkpoint 1 · Round 5
+### Checkpoint 1 · Round 6
 
-Reviewed baseline `0aeb540`. Keep this checkpoint open. The Round 5 rules supersede the earlier library indicator trial and optional passage sharing. Retain the 400 meeting face.
+Reviewed baseline `8468ca6`. Keep Checkpoint 1 open for Jay’s visual sign-off. Retain the 400 meeting face and automatic selection sharing.
+
+* Measure the real phone document after font loading. Check 375 and 390 usable pixels, 320, enlarged type and the viewer’s 390 × 844 phone. Hide ordinary mobile and sheet rails while retaining keyboard scrolling and contrast fallbacks. Verify Language, devices reset and sun/moon in one row on all six routes.
+* Verify near-edge nested help from the visible trigger and preserve the owning question when it fits. Read less returns directly to the measured short summary. Test pointer, keyboard, reduced motion and reversal.
+* On phones hide invitations during any search. Restore Browse state on clear and the selected view on language change. Keep three 13 px columns where they fit and fall back after reclaiming decorative space. Test title matches, possessives, prayer-calendar requests and localized references. Loose “joh 3 16” matching remains a follow-up pending false-positive checks.
+* The shared passage renderer covers 78 sets per language, including 14 longer introductions and 28 subgroup headings. Show a single primary description on open, keep the hint secondary and give unpaired phone readings the free width. Test scoped end controls, the sticky category, independent bookmarks, language continuity and Back.
+* On phones measure all three prompts before sizing the recorder. Keep the permission disclosure on one line at default size and retain entry position across expansion. Verify the 768–999 px stacked layout, Continuous divider and 1000 px Three pages split. Review the compact selection and read-only Full guide reference.
 
 * The six generated pages share the three-row footer, closing heading, contact disclosure and outlined actions. Full guide uses the shared reading layout. Its ending is Conversation Tips, Tips for groups, Scripture Sets and Next steps. Keep the two Facilitate layouts distinct.
 * The picker keeps original nodes and native scrolling. The draggable library indicator uses the measured scroll range. Forced colors and increased contrast retain native scrollbars. Only explicit public DBS changes replace the address. Verify reload, language handoff, first meeting and Back with a selected reading.

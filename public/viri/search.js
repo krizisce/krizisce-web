@@ -244,7 +244,10 @@ function requestKind(q){
  return {reading,collection};
 }
 function results(input){
- const raw=normalize(input);
+ const literal=normalize(input);
+ // Keep exact catalogue titles intact, including possessives.
+ const raw=lang||index.some(a=>a.both.includes(literal))?literal:
+   normalize(input.replace(/['’‘ʼ]s\b/gi,'')).replace(/\bhear god voice\b/,'hear god');
  const category=index.some(a=>a.both.includes(raw))?null:/^(?:scripture sets?|bible sets?|svetopisemski sklopi?|challenges?|izzivi?) /.exec(raw)?.[0];
  const q=category?raw.slice(category.length):raw,terms=words(q),rs=scriptureQuery(input),idx=index;
  const tokens=terms.length?terms:q.split(' ');

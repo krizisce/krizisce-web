@@ -62,6 +62,8 @@ function renderChoice(){
   const selected=$('#b1-picker span');
   if(selected.dataset.selection===describe(pick))return;
   selected.dataset.selection=describe(pick);
+  $('#guide-selection').hidden=!pick;
+  $('#guide-selection').textContent=describe(pick);
   $('#remove-ref').hidden=$('.choice-actions').hidden=!pick;
   $('#remove-ref').replaceChildren(node('span',describe(pick)),node('span',meetingLabel('clear')));
   $('#save-choice').hidden=!pick?.id;
@@ -388,6 +390,7 @@ function draw(){
       group.append(input);row.append(group);
     }
     const remove=node('button',label('remove'));
+    remove.prepend($('#remove-icon').content.cloneNode(true));
     remove.onclick=()=>{
       draft.people.splice(index,1);
       if(populated(person)){
@@ -427,15 +430,33 @@ const sendRecap=$('#send-recap');
 sendRecap.hidden=typeof navigator.share!=='function';
 if(!sendRecap.hidden)sendRecap.onclick=()=>recap(true);
 let position;
-function place(){
-  const split=pages()&&wide.matches;
-  if(split||mobile.matches)$('#stages').after(editor);else $('.record-actions').after(editor);
-  root.style.setProperty('--available',Math.max(120,(visualViewport?.height||innerHeight)-sticky()-8)+'px');
+const prompts=$$('#b1-stage-3 .question');
+const headerGap=6,sheetGap=8;
+function sizeEditor(){
+  if(!mobile.matches||editor.hidden)return;
+  const viewport=window.visualViewport;
+  const height=viewport?.height||innerHeight;
+  const keyboard=Math.max(0,innerHeight-height-(viewport?.offsetTop||0));
+  const available=Math.max(0,height-sticky()-sheetGap);
+  const block=prompts.at(-1).getBoundingClientRect().bottom-prompts[0].getBoundingClientRect().top;
+  // Reserve the prompt block first, then give the form the remaining height.
+  const normal=Math.min(available,Math.max(216,available-headerGap-block));
+  $('#meeting').style.setProperty('--sheet-height',normal+'px');
+  editor.style.setProperty('--available',available+'px');
+  $('#meeting').style.setProperty('--keyboard-offset',keyboard+'px');
 }
+function place(){
+  const anchor=pages()&&wide.matches||mobile.matches?$('#stages'):$('.record-actions');
+  if(anchor.nextElementSibling!==editor)anchor.after(editor);
+  sizeEditor();
+}
+const resizeSheet=new ResizeObserver(sizeEditor);
+for(const el of [$('header'),...prompts])resizeSheet.observe(el);
 let editorMotion;
 function hideEditor(){
   editor.hidden=true;editor.classList.remove('expanded');
   $('#expand').setAttribute('aria-label',recorder('expand-recorder'));
+  $('#expand').setAttribute('aria-expanded','false');
   update();
   if(!$('dialog[open]'))$('#record').focus({preventScroll:true});
 }
@@ -480,12 +501,8 @@ function moveEditor(opening){
   let target=opening?(split?top:top+panel.getBoundingClientRect().top-sticky()-8):
     (pages()?position:mobile.matches?top:Math.min(top,top+$('#record').getBoundingClientRect().top-sticky()-12));
   if(opening&&mobile.matches){
-    // Sacrifice the heading first, then let the guide scroll behind the sheet.
-    const prompts=$$('.question',panel);
-    const start=top+prompts[0].getBoundingClientRect().top-sticky();
-    const end=top+prompts[1].getBoundingClientRect().bottom-editor.getBoundingClientRect().top;
-    const heading=top+$('.stage-title',panel).getBoundingClientRect().top-sticky();
-    target=end+4>heading?start:Math.max(target,end+4);
+    sizeEditor();
+    target=top+prompts[0].getBoundingClientRect().top-sticky()-headerGap;
   }
   if(!opening)editor.inert=true;
   if(reduce.matches){
@@ -536,7 +553,24 @@ function closeEditor(instant=false){
   }else if(!editorMotion||editorMotion.opening)moveEditor(false);
 }
 $('#done').onclick=()=>closeEditor();
-$('#expand').onclick=e=>e.currentTarget.setAttribute('aria-label',recorder(editor.classList.toggle('expanded')?'show-guide':'expand-recorder'));
+let activeField;
+editor.addEventListener('focusin',e=>{
+  if(e.target.matches('input,textarea'))activeField=e.target;
+});
+$('#expand').onclick=e=>{
+  const scroll=editor.scrollTop;
+  const expanded=editor.classList.toggle('expanded');
+  e.currentTarget.setAttribute('aria-label',recorder(expanded?'show-guide':'expand-recorder'));
+  e.currentTarget.setAttribute('aria-expanded',expanded);
+  editor.scrollTop=scroll;
+  if(!expanded&&activeField?.isConnected){
+    const rect=activeField.getBoundingClientRect();
+    const bottom=editor.getBoundingClientRect().bottom-8;
+    const top=$('.dialog-head',editor).getBoundingClientRect().bottom+8;
+    if(rect.bottom>bottom)editor.scrollTop+=rect.bottom-bottom;
+    else if(rect.top<top)editor.scrollTop+=rect.top-top;
+  }
+};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]'))closeEditor()});
 $('#record').onclick=()=>{
   if(!editor.hidden){
@@ -552,7 +586,7 @@ $('#record').onclick=()=>{
 };
 for(const media of [wide,mobile])media.onchange=()=>{finishEditorMotion();stop();place();update()};
 reduce.addEventListener('change',()=>{if(reduce.matches)finishEditorMotion()});
-visualViewport?.addEventListener('resize',()=>root.style.setProperty('--available',Math.max(120,visualViewport.height-sticky()-8)+'px'));
+for(const event of ['resize','scroll'])window.visualViewport?.addEventListener(event,sizeEditor);
 // A language switch carries only the explicit meeting URL, never response fields.
 const handoff=readTab('language');
 const languageVisit=handoff?.url===location.href;

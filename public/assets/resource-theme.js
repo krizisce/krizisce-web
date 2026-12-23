@@ -41,7 +41,7 @@
         control.value = value;
         control.dispatchEvent(new Event('change'));
       };
-      reset.textContent = labels[1];
+      reset.title = labels[0] + ' · ' + labels[1];
       reset.setAttribute('aria-label', labels[0] + ' · ' + labels[1]);
       reset.onclick = () => { select('system'); control.focus({preventScroll:true}); };
       control.onclick = () => select(root.dataset.theme === 'dark' ? 'light' : 'dark');
