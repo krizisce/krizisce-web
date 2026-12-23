@@ -54,9 +54,8 @@ $('.hero').addEventListener('click',e=>{
 });
 browse.onclick=()=>{
   const opening=!browsing||collection.classList.contains('closing');
-  const settled=disclose(collection,opening,visible=>{browsing=visible;sync()});
+  disclose(collection,opening,visible=>{browsing=visible;sync()},browse);
   browse.setAttribute('aria-expanded',opening);
-  if(opening)reveal(browse,collection,settled);
 };
 groupList.forEach(d=>d.ontoggle=sync);
 bulk.onclick=()=>{const open=groupList.some(d=>!d.open);groupList.forEach(d=>toggleSection(d,open,false));sync();start()};
@@ -228,3 +227,16 @@ for(const title of $$('.movement-name b')){
   subtitle.replaceChildren(node('span',subtitle.textContent));
 }
 for(const subtitle of $$('.mark+span small'))subtitle.replaceChildren(node('span',subtitle.textContent));
+
+// Keep native scroll and drag. Only overlay-scrollbar desktops get the extra cue.
+const trail=$('#trail');
+$('#trail path').setAttribute('d',KZ.runner);
+function scrollProgress(){
+  const range=library.scrollHeight-library.clientHeight;
+  trail.hidden=!wide.matches||range<=1||library.offsetWidth>library.clientWidth;
+  if(!trail.hidden)trail.style.setProperty('--progress',Math.max(0,Math.min(1,library.scrollTop/range)));
+}
+const sizes=new ResizeObserver(scrollProgress);
+for(const el of [library,collection,$('#results')])sizes.observe(el);
+library.addEventListener('scroll',scrollProgress,{passive:true});
+scrollProgress();

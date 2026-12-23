@@ -1,4 +1,5 @@
 // Register template variants here. Each component owns its checks, including interaction setup.
+import {sharedMotion} from './v2_motion_checks.mjs';
 import assert from 'node:assert/strict';
 import {browser} from './resource_browser.mjs';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -36,6 +37,8 @@ const checks={
   await check("box('header').height===52&&box('header a').height>=44");
   await check("$$('header img').some(e=>e.offsetHeight===30)&&box('header button').width===44&&getComputedStyle(q('header em')).fontSize==='29px'");
   await check("box('#language').height>=44&&box('.theme-choice').height>=44&&box('footer .credits').top>=box('#language').bottom");
+  await check("q('footer .credits small').textContent.length>40&&q('footer .credits a').pathname==='/zasebnost'&&q('.footer-brand').pathname==='/'");
+  await check("$$('.footer-brand img').some(i=>i.offsetWidth&&Math.abs(i.offsetWidth/i.offsetHeight-1681/356)<.12)");
   await check("document.documentElement.scrollWidth<=innerWidth&&!window.componentErrors.length");
  },
  async finder({width}){
@@ -205,5 +208,6 @@ try{
    console.log(scope,dark?'dark':'light',count,'hover fills and drawing contrast passed');
   }
  }
+ await sharedMotion(t,visit,templates);
  console.log('Component matrix passed');
 }finally{await b.close()}

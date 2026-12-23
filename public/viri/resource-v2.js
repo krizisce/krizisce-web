@@ -37,34 +37,47 @@ let pending;
 for(const type of ['touchstart','wheel','pointerdown','keydown']){
   document.addEventListener(type,()=>pending=null,{capture:true,passive:true});
 }
-function reveal(trigger,body,settled){
+// Read expanded geometry before the first painted frame. The fold owns the clock.
+// A fresh gesture releases just the scroll axis, even while the body keeps growing.
+function reveal(trigger,body){
   const host=trigger.closest('.dialog-body')||(wide.matches&&trigger.closest('#library'))||window;
-  const scroll=()=>host===window?scrollY:host.scrollTop;
-  const y=scroll(),token=pending={};
-  requestAnimationFrame(async()=>{
-    await (settled||Promise.allSettled(body.getAnimations().map(a=>a.finished)));
-    if(pending!==token||Math.abs(y-scroll())>1||!body.getClientRects().length)return;
-    const rect=trigger.getBoundingClientRect();
-    const box=host===window?{top:sticky(),bottom:visualViewport?.height||innerHeight}:host.getBoundingClientRect();
-    const bar=host.id==='library'?$('#collection>.actions'):host===window&&!wide.matches?$('.pages nav'):null;
-    const top=box.top,bottom=box.bottom-(bar?.offsetHeight||0);
-    if(rect.top>=bottom||rect.bottom<=top||rect.top>=top-1&&body.getBoundingClientRect().bottom<=bottom+1)return;
-    host.scrollBy({top:rect.top-top-6,behavior:reduce.matches?'instant':'smooth'});
-  });
+  const start=host===window?scrollY:host.scrollTop;
+  const rect=trigger.getBoundingClientRect();
+  const box=host===window?{top:sticky(),bottom:visualViewport?.height||innerHeight}:host.getBoundingClientRect();
+  const bar=host.id==='library'?$('#collection>.actions'):host===window&&!wide.matches?$('.pages nav'):null;
+  const bottom=box.bottom-(bar?.offsetHeight||0);
+  if(rect.top>=bottom||rect.bottom<=box.top||rect.top>=box.top-1&&body.getBoundingClientRect().bottom<=bottom+1)return;
+  const token=pending={},delta=rect.top-box.top-6;
+  return progress=>{
+    if(pending!==token)return;
+    // The browser clamps the instant offset to the currently available range.
+    host.scrollTo({top:start+delta*progress,behavior:'instant'});
+    if(progress===1)pending=null;
+  };
 }
 
 // Keep native summaries and keyboard activation. During a reversal start at the painted
 // height. The natural end height follows nested notes, font loading and text reflow.
 const folds=new Map();
-function disclose(el,opening,display){
+function disclose(el,opening,display,trigger){
+  pending=null;
   const details=el.matches('details');
   const from=el.getBoundingClientRect().height;
   folds.get(el)?.finish();
   const content=details?[...el.children].filter(c=>!c.matches('summary')):[el];
-  const setOpen=value=>{if(details)el.open=value;else display(value)};
+  const setOpen=value=>{
+    if(details){el.open=value;el.syncHits?.()}
+    else display(value);
+  };
   const duration=opening?240:190;
-  if(reduce.matches){setOpen(opening);return Promise.resolve()}
+  if(reduce.matches){
+    setOpen(opening);
+    if(opening&&trigger)reveal(trigger,el)?.(1);
+    return Promise.resolve();
+  }
   setOpen(true);
+  el.style.height='auto';
+  const align=opening&&trigger?reveal(trigger,el):null;
   el.classList.toggle('closing',!opening);
   el.classList.add('folding');
   for(const part of content)part.inert=!opening;
@@ -78,6 +91,7 @@ function disclose(el,opening,display){
       el.classList.remove('closing','folding');
       for(const part of content)part.inert=false;
       setOpen(opening);
+      align?.(1);
       resolve();
     }};
     folds.set(el,fold);
@@ -88,21 +102,20 @@ function disclose(el,opening,display){
       el.style.height='auto';
       const target=opening?el.getBoundingClientRect().height:details?$('summary',el).getBoundingClientRect().height+el.clientTop:0;
       el.style.height=from+(target-from)*progress+'px';
+      align?.(progress);
       requestAnimationFrame(frame);
     }
     frame();
   });
 }
 function toggleSection(el,opening,autoReveal=true){
-  const summary=$('summary',el);
-  const settled=disclose(el,opening);
-  if(opening&&autoReveal)reveal(summary,el,settled);
-  return settled;
+  return disclose(el,opening,null,autoReveal?$('summary',el):null);
 }
 
 // Reserve only a scrollbar that was already present. Keep the native modal in the
 // top layer through the reverse animation, including on browsers without allow-discrete.
 function showDialog(dialog,trigger=document.activeElement){
+  pending=null;
   if(!$('dialog[open]')){
     root.classList.toggle('reserve-scroll',innerWidth>root.clientWidth);
     root.classList.add('locked');
@@ -187,7 +200,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('toggle',e=>{
   if(e.target.matches('details:not([open])'))for(const child of $$('.example',e.target))child.open=false;
 },true);
-$('#contact-toggle')?.addEventListener('click',e=>reveal(e.currentTarget,document.getElementById(e.currentTarget.getAttribute('aria-controls'))));
+$('#contact-toggle')?.addEventListener('click',e=>{
+  const target=e.currentTarget,panel=document.getElementById(target.getAttribute('aria-controls'));
+  requestAnimationFrame(()=>{if(!panel.hidden)reveal(target,panel)?.(1)});
+});
 const shareDialog=$('#share');
 let shareURL=()=>new URL(location.pathname,location.origin);
 function updateShare(fragment){
@@ -288,6 +304,21 @@ window.addEventListener('pageshow',async e=>{
 // The full library and meeting picker use the same search and passage rows.
 if($('#sets')){
   const select=$('#category'), sets=$$('.set'), categories=$$('.category');
+  // Recommendations are the original nodes. Remember each category across promotion.
+  const suggested=$('#suggested');
+  const promoted=suggested?suggested.dataset.ids.split(' ').map(id=>document.getElementById(id)):[];
+  const owners=new Map(sets.map(set=>[set,set.closest('.category')]));
+  // A matched reading is either a search result or part of its open set. Move
+  // the actual buttons so that a bookmark and its focus target exist only once.
+  const resultRows=new Map();
+  function restoreHits(){
+    for(const [set,rows] of resultRows){
+      for(const [row,slot] of rows)slot.replaceWith(row);
+      if(set.nextElementSibling?.matches('.highlights'))set.nextElementSibling.remove();
+      delete set.syncHits;
+    }
+    resultRows.clear();
+  }
   const plural=new Intl.PluralRules(root.lang);
   const options=$$('[data-category]');
   let before;
@@ -302,14 +333,20 @@ if($('#sets')){
   };
   function filter(){
     for(const [el,fold] of folds)if(el.closest('#sets,#suggested'))fold.finish();
+    restoreHits();
     const query=field.value.trim();
     const active=query||select.value;
-    if(active&&!before)before=$$('#sets details[open]');
+    if(active&&!before)before=[...categories,...sets].filter(d=>d.open);
+    for(const set of promoted){
+      set.classList.toggle('recommendation',!active);
+      if(!active)suggested.append(set);
+      else $('.entries',owners.get(set)).append(set);
+    }
     const matches=new Map(engine.find(query,'set').map((x,order)=>[x.a.id,{...x,order}]));
     const rank=set=>matches.get(set.id)?.order??Infinity;
     for(const button of options){
       const id=button.dataset.category,active=id===select.value;
-      const count=sets.filter(s=>(!id||s.closest('.category').id===id)&&(!query||matches.has(s.id))).length;
+      const count=sets.filter(s=>(!id||owners.get(s).id===id)&&(!query||matches.has(s.id))).length;
       button.setAttribute('aria-pressed',active);
       $('small',button).textContent=count;
       if(active)$('span',select).textContent=$('span',button).textContent;
@@ -317,16 +354,32 @@ if($('#sets')){
     let count=0;
     for(const set of sets){
       const match=matches.get(set.id);
-      set.hidden=!!(query&&!match||select.value&&set.closest('.category').id!==select.value);
+      set.hidden=!!(query&&!match||select.value&&owners.get(set).id!==select.value);
       if(!set.hidden)count++;
       if(set.nextElementSibling?.matches('.highlights'))set.nextElementSibling.remove();
       const hits=node('div',null,'highlights');
+      const rows=new Map();
       if(match||!set.hidden){
         for(const row of $$('.reading',set)){
           const hit=match?.hits?.includes(row.dataset.ref);
           row.classList.toggle('hit',!!hit);
-          if(hit)hits.append(row.cloneNode(true));
+          if(!hit)continue;
+          if(!suggested){hits.append(row.cloneNode(true));continue}
+          const slot=document.createComment('passage');
+          row.before(slot);
+          rows.set(row,slot);
         }
+      }
+      if(rows.size){
+        set.open=false;
+        resultRows.set(set,rows);
+        set.syncHits=()=>{
+          for(const [row,slot] of rows){
+            if(set.open&&row.parentNode===hits)slot.after(row);
+            if(!set.open&&row.parentNode!==hits)hits.append(row);
+          }
+        };
+        set.syncHits();
       }
       set.classList.toggle('matched',!!hits.childElementCount);
       if(hits.childElementCount){
@@ -344,7 +397,7 @@ if($('#sets')){
       cat.hidden=!$('.set:not([hidden])',cat);
       if(active)cat.open=!cat.hidden;
     }
-    const best=cat=>rank($('.set',cat));
+    const best=cat=>rank($('.set',cat)||{});
     for(const cat of [...categories].sort((a,b)=>best(a)-best(b)))$('#sets').append(cat);
     if(!active&&before){
       for(const d of [...sets,...categories])d.open=before.includes(d);
@@ -361,6 +414,7 @@ if($('#sets')){
     markedReading();
     document.dispatchEvent(new Event('filtered'));
   }
+  if(suggested)document.addEventListener('toggle',e=>e.target.syncHits?.(),true);
   $('#empty').onclick=()=>{select.value='';clearButton.click()};
   field.addEventListener('input',()=>{
     filter();
@@ -391,7 +445,7 @@ if($('#sets')){
 }
 
 // A wrapped heading uses the unused part of its first line, never a centered rule.
-const ruled=$$('.stage-title>span+span,.guide-subtitle,.browse-label');
+const ruled=$$('.stage-title>span+span,.guide-subtitle,.browse-label,#tips h2');
 function rulePosition(el){
   const range=document.createRange();
   range.selectNodeContents(el);

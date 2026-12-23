@@ -111,9 +111,9 @@ async function controls(){
   await expect('jump to search',"q('#query')===document.activeElement && box('#query').top>=box('.top,header').bottom-1");
   await run("q('#browse').click();q('#bulk').click();q('#bulk').click()");
   await expect('collapsed button visible',"box('#browse').top>=box('.top,header').bottom-1 && box('#browse').bottom<=innerHeight+1");
-  await run("input('.theme-choice','dark');q('.theme-choice').dispatchEvent(new Event('change'))");
+  await run("q('button.theme-choice').click()");
   await expect('dark override',"document.documentElement.dataset.theme",'dark');
-  await run("input('.theme-choice','system');q('.theme-choice').dispatchEvent(new Event('change'))");
+  await run("q('#theme-system').click()");
   await expect('system theme',"localStorage.getItem('kz-resource-theme')",null);
   await t.visit('/viri/en/sow-myfriends#share',320,'dark');
   await run(`Object.defineProperty(navigator,'share',{value:undefined});

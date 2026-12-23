@@ -46,9 +46,13 @@ header button{width:44px}
 footer .credits{margin-top:12px;border-top:1px solid var(--line);gap:2px}
 footer .credits small{line-height:1.5}
 #language,footer .credits a{padding-inline:9px}
-.theme-pill{position:relative;order:1}
-.theme-choice{appearance:none;padding:0 24px 0 9px;field-sizing:content;max-width:100%}
-.theme-pill:after{content:"";position:absolute;right:9px;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+footer .footer-brand img{width:min(42vw,189px);height:auto;aspect-ratio:1681/356}
+footer .theme-choice{width:44px}
+footer .theme-choice span{display:flex}
+footer .credits small{display:block}
+#theme-system{padding-inline:10px;font-size:.875rem}
+#theme-system:is(:hover,:active,:focus-visible){background:var(--flat)}
+@media(max-width:370px){footer .wrap{gap:4px}footer .footer-brand img{max-width:38vw}}
 #clear:is(:hover,:active,:focus-visible){background-color:color-mix(in srgb,currentColor 14%,transparent)}
 #clear:focus-visible{outline-offset:-3px}
 .hero{cursor:text}
@@ -56,7 +60,8 @@ footer .credits small{line-height:1.5}
  --line:rgb(248 243 232/.24)
 }
 :root[data-theme=dark] #picker .searchbar{--line:rgb(248 243 232/.24)}
-.folding{overflow:clip;overflow-anchor:none}
+/* A disclosure only clips the growing block axis. Summary hit areas can bleed. */
+.folding{overflow:visible clip;overflow-anchor:none}
 .folding>summary small{animation:subtitle-in .19s ease-out}
 @keyframes subtitle-in{from{opacity:0}}
 .folding>.set-body,.folding>.entries{animation:subtitle-in .19s ease-out}
@@ -83,10 +88,10 @@ header button:before{content:"";border-left:1px solid var(--line);height:24px;po
 footer{padding:24px 0 calc(32px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 footer .wrap,.actions{flex-wrap:wrap}
 footer .credits{display:block}
-footer a,.theme-pill{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+footer a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
 footer a:first-child{margin-right:auto}
 footer small{font-size:.875rem;flex-basis:100%}
-.theme-pill,select{color:var(--sub)}
+select{color:var(--sub)}
 .title{padding-block:24px;gap:12px}
 .title button{margin-left:auto;min-width:44px;align-self:flex-end}
 .tile,.mark{display:grid;place-items:center;flex:none}
@@ -95,7 +100,7 @@ footer small{font-size:.875rem;flex-basis:100%}
 [data-theme=dark] .sow{--move:var(--sky)}
 .pathway,.network{--move:var(--ink)}
 .field{gap:8px;padding:0 12px;border:1px solid var(--sub);border-radius:14px;background:var(--band)}
-.field svg{width:20px;color:var(--accent)}
+.field svg{width:20px;color:var(--sub)}
 .field input{flex:1;outline:none;font-size:1rem;width:100%}
 .field:focus-within{outline:2px solid var(--sub)}
 .field input::-webkit-search-cancel-button{display:none}
@@ -240,7 +245,7 @@ iframe{width:100%;border:0}
 .movement-name b,.movement-name .ribbon{display:block;position:relative;padding-inline:47px 12px;text-wrap:balance;transition:padding var(--wipe) ease}
 .movement-name .ribbon{
  position:absolute;inset:-12px 0;padding-block:12px;background:var(--move);color:var(--stroke,var(--page));
- clip-path:var(--closed,inset(0 100% 0 0));transition:padding var(--wipe) ease,clip-path var(--wipe) cubic-bezier(.27,.75,.22,1)
+ clip-path:var(--closed,inset(0 100% 0 0));transition:padding var(--wipe) ease,clip-path var(--wipe) cubic-bezier(.22,.7,.25,1)
 }
 .group[open]:not(.closing) .movement-name :is(b,.ribbon){padding-inline:15px 26px}
 .group[open]:not(.closing) .ribbon{clip-path:var(--open)}
@@ -396,6 +401,13 @@ iframe{width:100%;border:0}
  #library{margin-right:-16px}
  .group>summary:before{inset-inline:-4px}
 }
+/* Decorative only. A reserved native gutter keeps its own draggable thumb. */
+#trail{display:none}
+@media screen and (min-width:1027px) and (forced-colors:none){
+ #trail{display:block;position:sticky;grid-area:1/2/3/3;justify-self:end;top:var(--top);margin-right:-26px;width:17px;height:calc(100dvh - var(--top) - var(--gap));pointer-events:none;z-index:4}
+ #trail:before{content:"";position:absolute;inset:8px auto 8px 8px;width:1px;background:var(--line)}
+ #trail svg{position:absolute;top:calc((100% - 17px)*var(--progress,0));width:17px;height:17px;transform:rotate(180deg);fill:var(--sub)}
+}
 /* Reading layout */
 .intro{margin-bottom:12px}
 .intro>summary{display:flex;flex-wrap:wrap;padding:0;gap:4px}
@@ -498,15 +510,16 @@ h4{margin:20px 0 10px}
 /* Facilitator controls and prompts */
 .stage-title{display:flex;align-items:flex-start;gap:12px;margin:0 0 3px}
 .stage-title .tile{width:38px;height:38px;border-radius:11px 11px 11px 4px}
-.stage-title>span+span,.guide-subtitle,.browse-label{position:relative;flex:1;align-self:center}
-.stage-title>span+span:after,.guide-subtitle:after,.browse-label:after{
+.stage-title>span+span,.guide-subtitle,.browse-label,.pages #tips h2{position:relative;flex:1;align-self:center}
+.stage-title>span+span:after,.guide-subtitle:after,.browse-label:after,.pages #tips h2:after{
  content:"";position:absolute;left:var(--line-start,100%);right:0;top:.61em;height:1px;background:var(--line)
 }
 .stage-title>span+span:after{height:2px;background:var(--accent)}
 .meeting .title{padding-block:18px 16px}
 .meeting .title h1{line-height:1.12}
 .stage{background:var(--band);padding-block:21px 9px;margin-bottom:12px}
-.question{font-size:1.125rem;font-weight:var(--question-weight,500);line-height:1.43;letter-spacing:-.008em;margin:0;font-synthesis:none}
+.meeting{--question-weight:400}
+.question{font-size:1.125rem;font-weight:var(--question-weight,400);line-height:1.43;letter-spacing:-.008em;margin:0;font-synthesis:none}
 .question>summary,p.question{padding-block:15px;align-items:flex-start;text-wrap:pretty}
 .stage .question>summary{margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);gap:9px;border-radius:0;outline-offset:-3px}
 .question>summary:after{width:44px;height:1.43em;background-size:17px var(--weight),var(--weight) 17px}
@@ -581,7 +594,8 @@ blockquote b{display:block;color:var(--sub);font:600 .875rem "Schibsted Grotesk"
 .reference{white-space:normal}
 #b1-picker .reference{overflow-wrap:anywhere}
 #b1-picker>span{overflow-wrap:anywhere}
-#meeting #editor{transition:height .33s cubic-bezier(.22,.7,.25,1)}
+@media(max-width:767px){#meeting #editor{transition:height .33s cubic-bezier(.22,.7,.25,1)}
+}
 .pages.dragging nav:before{transition:none}
 .dragging .stage{transform:translateX(var(--drag))}
 .dragging .adjacent{position:absolute;inset:0 0 auto;transform:translateX(calc(var(--side)*100% + var(--drag)))}
@@ -591,6 +605,7 @@ blockquote b{display:block;color:var(--sub);font:600 .875rem "Schibsted Grotesk"
 #stages{position:relative;touch-action:pan-y pinch-zoom}
 .pages #stages{overflow:clip}
 .outgoing{position:absolute;inset:0 0 auto;pointer-events:none}
+@media(max-width:999px){.pages #tips h2:after{display:none}}
 .pages nav{position:fixed;inset:auto 0 0;background:var(--page);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);z-index:6;border-top:1px solid var(--line)}
 .pages nav:before{content:"";position:absolute;top:0;left:0;width:33.333%;height:3px;background:var(--accent);transform:translateX(calc(var(--stage)*100%));transition:transform .34s cubic-bezier(.22,.7,.25,1)}
 .pages nav button{min-height:48px}
@@ -633,55 +648,63 @@ legend{font-weight:700}
 #picker .dialog-body{padding-top:0;scroll-padding-block:6px}
 #picker .set-body{padding:0 0 8px}
 #picker .set-body>p{margin:0 15px 15px}
-#picker .reading{gap:4px;margin-inline:12px}
+#picker .reading{gap:4px;margin-inline:12px 6px;padding-left:9px}
 #picker .hit:before{left:-9px}
 #picker :focus-visible{outline-offset:-3px}
 #picker .save:focus-visible{outline-offset:1px}
-#picker :is(.recommendation,.set,.category)>summary{padding:16px 4px 16px 0;align-items:flex-start;gap:10px}
-#picker :is(.recommendation,.set,.category)[open]:not(.closing)>summary{padding-inline:12px}
-#picker :is(.recommendation,.set,.category)>summary:after{margin-top:1px}
+#picker :is(.set,.category)>summary{padding:16px 4px 16px 0;align-items:flex-start;gap:10px}
+#picker :is(.recommendation,.category)>summary{margin-inline:calc(-1 * var(--inset-x));padding-inline:var(--inset-x) calc(var(--inset-x) + 4px)}
+#picker :is(.set,.category)>summary:after{margin-top:1px}
 #picker summary b{display:flex;align-items:flex-start;gap:10px;font-size:1.125rem}
 #picker summary small{margin:4px 0 0 21px}
-#picker summary b:before{width:11px;height:12px;margin-top:5px;flex:none}
-#picker :is(.recommendation,.set)>summary b:before{background:var(--sub)}
-#picker .recommendation+.recommendation{border-top:1px solid var(--line)}
-#picker .recommendation.long[open]:not(.closing) summary small{display:none}
+#picker summary b:before{width:11px;height:12px;margin-top:5px;flex:none;transition:rotate .24s cubic-bezier(.22,.7,.25,1)}
+#picker details[open]:not(.closing)>summary b:before{rotate:90deg}
+#picker .set>summary b:before{background:var(--sub)}
 #picker .category>summary{row-gap:0}
 #picker .category>summary b{font-size:1.1875rem}
 #picker .category[open]{background:var(--band);border-radius:16px}
-#picker .category[open] .set:not([open])>summary{padding-left:12px}
-#picker .category[open] .set[open]{background:var(--page)}
-#picker .category[open] .set[open]>summary:is(:hover,:active,:focus-visible){background:var(--flat)}
+#picker .category .set>summary{padding-inline:12px}
+#picker .category .reading{padding-left:21px}
+#picker .category[open] .set[open],#picker .readings,#picker .highlights{background:var(--page)}
+#picker .category[open]>summary:is(:hover,:active,:focus-visible),
+#picker .category .set:not([open])>summary:is(:hover,:active,:focus-visible){background:var(--card)}
+#picker .category .set[open]>summary:is(:hover,:active,:focus-visible),
+#picker .choose:is(:hover,:focus-visible,:active),#picker .save:not([aria-pressed=true]):is(:hover,:focus-visible,:active){background:var(--flat)}
 #picker .browse-label{margin-top:23px;margin-bottom:6px}
 #picker .browse-label+.wrap>.category:first-of-type{border-top:0}
-#picker .readings,#picker .highlights{background:var(--card)}
-#picker .recommendation>.set-body,#picker .set>.set-body{padding-top:8px}
-#picker .highlights{background:var(--band)}
-#picker .highlights .choose:is(:hover,:focus-visible,:active){background:var(--page)}
-#picker .highlights .save:not([aria-pressed=true]):is(:hover,:focus-visible,:active){background:var(--page)}
-#picker .recommendation>.set-body .readings{background:var(--page)}
-[data-theme=dark] #picker :is(.recommendation>.set-body .readings,.category[open] .set[open]){--line:var(--slate)}
-[data-theme=dark] #picker .category[open] .set[open] .readings{--line:rgb(248 243 232/.24)}
-#picker .recommendation>.set-body .choose:is(:hover,:focus-visible,:active),
-#picker .recommendation>.set-body .save:not([aria-pressed=true]):is(:hover,:focus-visible,:active){background:var(--card)}
+#picker .set>.set-body{padding-top:8px}
+[data-theme=dark] #picker :is(.readings,.highlights,.category[open] .set[open]){--line:var(--slate)}
+#picker .dialog-body{scrollbar-color:color-mix(in srgb,var(--sub) 70%,transparent) transparent}
 #picker #saved:not(:empty){display:grid;grid-template-columns:1fr 44px;gap:6px;margin-block:12px}
 #saved h3{grid-column:1/-1}
 #saved button:nth-child(even){justify-content:start}
 @media(min-width:560px){
- #picker .choose{grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding-inline:6px}
+ #picker .choose{grid-template-columns:1fr 1fr;gap:10px;align-items:center;padding:6px 0}
 }
 @media(max-width:767px){
  #picker{--inset-x:var(--gut);max-height:calc(100dvh - 22px - env(safe-area-inset-top))}
 }
 #editor{padding:16px;background:var(--card);border-radius:var(--radius)}
 #add+label{margin-top:22px}
-#editor .dialog-head{background:var(--card);position:sticky;top:0;z-index:1}
-#editor .dialog-head h2{margin:0;flex:1}
-#editor small{font-size:.875rem}
+#editor .dialog-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;background:var(--card);position:sticky;top:var(--top);z-index:2;border-bottom:1px solid var(--line);padding-block:6px;margin-top:-8px}
+#editor .dialog-head h2{margin:0;text-align:center;grid-column:2;grid-row:1}
+#expand{grid-area:1/1}
+#done{grid-area:1/3}
+#editor summary{font-size:.9375rem;color:var(--sub);padding-inline:6px}
+#editor summary:is(:hover,:focus-visible,:active){background:var(--page)}
+#editor .actions{gap:8px;margin-top:16px}
+#editor .actions button{flex:1 1 124px;padding:8px 10px;border-radius:24px;font-size:.875rem;text-align:center}
+#editor .actions svg{width:19px;height:19px}
+#copy-recap{background:var(--ink);color:var(--page)}
+#copy-recap:is(:hover,:focus-visible,:active){background:var(--sub);color:var(--page)}
+#send-recap{border:1px solid var(--sub)}
+#erase{display:flex;margin:6px 0 0 auto;padding-inline:10px;font-size:.9375rem}
+@media(min-width:768px){#editor{overflow:clip;overflow-anchor:none}#editor .dialog-head{margin-inline:-8px;padding-inline:8px}}
 #editor legend{font-size:0}
 #expand{display:none}
 @media(max-width:767px){
  #editor{position:fixed;bottom:env(keyboard-inset-height,0);inset-inline:0;z-index:7;border-bottom-left-radius:0;border-bottom-right-radius:0;height:min(46dvh,var(--available));overflow:auto;overscroll-behavior:contain;box-shadow:0 -4px 18px #0f243f33;padding:0 16px calc(22px + env(safe-area-inset-bottom))}
+ #editor .dialog-head{top:0;margin-top:0}
  #editor.expanded{height:var(--available)}
  #expand{display:flex}
  .pages .editing nav{display:none}
@@ -689,8 +712,10 @@ legend{font-weight:700}
 }
 @media(min-width:1000px){
  .columns,.pages #meeting{display:grid;grid-template-columns:272px minmax(0,1fr);gap:48px}
- .pages #meeting{width:min(960px,100% - 32px);margin:auto;align-content:start;align-items:start;row-gap:12px;overflow:clip}
- .pages nav{position:relative;display:grid;grid-template-columns:1fr;border:0;padding:0;z-index:1}
+ .pages #meeting{position:relative;width:min(960px,100% - 32px);margin:auto;align-content:start;align-items:start;row-gap:12px;overflow:clip}
+ .pages nav{position:relative;display:grid;grid-template-columns:1fr;border:0;padding:0;z-index:1;grid-auto-rows:1fr;box-shadow:inset 1px 0 var(--line)}
+ .pages nav button:not([aria-current]) .tile{background:var(--sub);color:var(--page)}
+ .pages nav .tile,#meeting nav button{transition:color .34s cubic-bezier(.22,.7,.25,1),background-color .34s cubic-bezier(.22,.7,.25,1)}
  .pages nav:before{width:3px;height:33.333%;transform:translateY(calc(var(--stage)*100%))}
  .pages .stage-title{display:none}
  .pages nav span{display:inline-grid}.pages nav strong{display:none}
@@ -701,6 +726,7 @@ legend{font-weight:700}
  .pages #invitation{justify-content:flex-end}
  .pages #meeting.editing{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
  .pages .editing nav{display:none}
+ .pages .editing.transitioning nav{display:grid;position:absolute;inset:0 auto auto 0;width:272px;pointer-events:none;z-index:0}
  .pages .editing #tips{grid-column:1;grid-row:2}
  .pages .editing #editor{grid-column:2;grid-row:1/3}
  .pages footer{padding-bottom:32px}

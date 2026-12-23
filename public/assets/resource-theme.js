@@ -11,11 +11,12 @@
   }, true);
   const device = matchMedia('(prefers-color-scheme: dark)');
   let choice = 'system';
-  let control;
+  let control, refresh;
   function paint() {
     const dark = choice === 'system' ? device.matches : choice === 'dark';
     root.dataset.theme = dark ? 'dark' : 'light';
     if (control) control.value = choice;
+    refresh?.(dark);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta && control) meta.content = getComputedStyle(root).getPropertyValue('--page').trim();
   }
@@ -33,14 +34,33 @@
   document.addEventListener('DOMContentLoaded', () => {
     const labels = root.lang === 'sl' ? ['Tema', 'Sistemska', 'Svetla', 'Temna']
                                      : ['Theme', 'System', 'Light', 'Dark'];
-    control = document.createElement('select');
-    control.className = 'theme-choice';
-    control.setAttribute('aria-label', labels[0]);
-    ['system', 'light', 'dark'].forEach((value, i) => control.add(new Option(labels[i+1], value)));
-    const pill = document.createElement('span');
-    pill.className = 'theme-pill';
-    pill.append(control);
-    document.querySelector('footer .wrap a').after(pill);
+    control = document.querySelector('footer button.theme-choice');
+    if (control) {
+      const reset = document.getElementById('theme-system');
+      const select = value => {
+        control.value = value;
+        control.dispatchEvent(new Event('change'));
+      };
+      reset.textContent = labels[1];
+      reset.setAttribute('aria-label', labels[0] + ' · ' + labels[1]);
+      reset.onclick = () => { select('system'); control.focus({preventScroll:true}); };
+      control.onclick = () => select(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      refresh = dark => {
+        reset.hidden = choice === 'system';
+        const text = labels[0] + ' · ' + labels[dark ? 2 : 3];
+        control.title = text;
+        control.setAttribute('aria-label', text);
+      };
+    } else {
+      control = document.createElement('select');
+      control.className = 'theme-choice';
+      control.setAttribute('aria-label', labels[0]);
+      ['system', 'light', 'dark'].forEach((value, i) => control.add(new Option(labels[i+1], value)));
+      const pill = document.createElement('span');
+      pill.className = 'theme-pill';
+      pill.append(control);
+      document.querySelector('footer .wrap a').after(pill);
+    }
     control.addEventListener('change', () => {
       choice = control.value;
       paint();

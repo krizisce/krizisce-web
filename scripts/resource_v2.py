@@ -133,7 +133,7 @@ def shell(lang, slug, body, page, extras=''):
     alternate = tools[slug]['url_'+other] if slug else base.UI[other]['index']
     title = esc(tools[slug]['title_'+lang])+' | Križišče' if slug else l('meta/title')
     desc = esc(tools[slug]['card_'+lang]) if slug else l('meta/description')
-    credit = f'<small>{esc(u["credit"])}</small>' if slug else ''
+    credit = f'<small>{esc(u["credit"])}</small>'
     print_button = f'<button id="print">{control("print")}{l("ui/print-this-page")}</button>'
     pdf, bookmark = '', ''
     if slug == DBS:
@@ -146,6 +146,8 @@ def shell(lang, slug, body, page, extras=''):
     labels = {key:value[lang] for key,value in LABELS.items() if key.startswith(('ui/','sets/','counts/','finder/','search/','izzivi/prompt/')) or
               (slug==DBS and key.startswith(('meeting/','dbs/recap/')))}
     scripts = ['assets/vendor/qrcode-2.0.4.js','viri/catalog.js','viri/search.js','viri/resource-v2.js']
+    if page=='finder':
+        scripts.append('assets/brand.js')
     if page!='sets':
         scripts.append('viri/'+page+'.js')
     scripts.extend(['assets/site.js','viri/contact.js'])
@@ -183,9 +185,10 @@ def shell(lang, slug, body, page, extras=''):
 <svg style="position:absolute;width:0;height:0" aria-hidden="true">{sprites}</svg><header><div class="wrap"><a href="{home}">{logo()}<em>{l('ui/resources')}</em></a>
 <button data-share aria-haspopup="dialog" aria-label="{l('ui/share-page')}">{control('share')}</button></div></header>
 <main>{body}</main>
-<footer><div class="wrap"><a href="/">{logo()}</a>
+<footer><div class="wrap"><a class="footer-brand" href="/">{logo()}</a>
 <a id="language" hreflang="{other}" lang="{other}" href="{alternate}">{control('language')}{other.upper()}</a>
-</div><div class="wrap credits"><a href="/zasebnost">{esc(u['priv'])}</a>{credit}</div></footer>
+<button class="theme-choice" type="button" aria-label="{'Tema' if lang=='sl' else 'Theme'}"><span class="dark">{control('light-mode')}</span><span class="light">{control('dark-mode')}</span></button>
+</div><div class="wrap credits"><a href="/zasebnost">{esc(u['priv'])}</a><button id="theme-system" hidden></button>{credit}</div></footer>
 {share}{extras}</body></html>
 '''
 
@@ -249,7 +252,8 @@ def home_page(L):
         ('tools','search/tools'),('challenge','tool/izzivi'),('set','tool/'+SETS),('song','tool/pesmarica')))
     return shell(lang,None,f'''<div class="wrap home-layout">
     <section class="hero">{art}<h1>{first}<em>{last}</em></h1>{finder(lang,True)}</section>
-    <section id="library"><button aria-controls="collection" class="narrow" id="browse" aria-expanded="false"><span>{l('resources/browse')}</span></button>
+    <div id="trail" aria-hidden="true" hidden><svg viewBox="-80 -80 160 160"><path/></svg></div>
+    <section id="library" tabindex="0" aria-label="{l('resources/browse')}"><button aria-controls="collection" class="narrow" id="browse" aria-expanded="false"><span>{l('resources/browse')}</span></button>
     <div id="collection"><div id="tool-library"><div id="groups">{groups}</div><div id="grid" hidden>{grid}</div></div>
     <div class="actions"><button id="view" aria-controls="tool-library">{control('grid-view')}{control('list-view')}</button>
     <button id="bulk" aria-controls="groups" aria-label="{l('ui/expand-all')}">{control('expand-all')}{control('collapse-all')}</button></div></div>
@@ -413,12 +417,12 @@ def meeting(lang):
     recommended=''.join(f'''<details><summary>{esc(s['title'])}</summary>{passages(s,lang)}</details>''' for key in d['passage_ids'] for s in library['sections'] if s['id']==key)
     editor=f'''<aside id="editor" hidden><div class="dialog-head"><h2>{recap('action')}</h2>
     <button id="expand" aria-label="{rec('expand-recorder')}">{control('full-screen')}</button><button id="done" aria-label="{l('ui/close')}">×</button></div>
-    <small>{recap('help')}</small><details><summary>{recap('info')}</summary><p>{recap('explanation')}</p></details>
+    <details><summary>{recap('help')}</summary><p>{recap('explanation')}</p></details>
     <div id="people"></div><button id="undo" hidden>{rec('entry-removed')} · {rec('undo')}</button>
     <button id="add">{control('add-a-person')}{recap('add')}</button>
     <label>{recap('meeting')}<textarea id="next" autocomplete="off"></textarea></label>
-    <div class="actions"><button id="copy-recap">{recap('copy')}</button><button id="send-recap">{recap('share')}</button>
-    <button id="erase">{recap('clear')}</button></div><output></output><textarea hidden readonly aria-label="{recap('title')}"></textarea></aside>'''
+    <div class="actions"><button id="copy-recap">{control('copy-link')}{recap('copy')}</button><button id="send-recap" hidden>{control('share')}{recap('share')}</button>
+    </div><button id="erase">{recap('clear')}</button><output></output><textarea hidden readonly aria-label="{recap('title')}"></textarea></aside>'''
     body=f'''{title}<div class="guide wrap">{introduction(lang,DBS,[d['guide_intro']])}
     <button data-coaching>{l('meeting/ask')}</button>
     <h2 class="guide-subtitle">{esc(d['guide_subtitle'])}</h2><details class="facilitator"><summary>{esc(d['notes_title'])}</summary><div class="note">{base.rich(d['notes_intro'])}</div></details></div>

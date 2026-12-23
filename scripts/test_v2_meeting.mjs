@@ -1,3 +1,4 @@
+import {meetingMotion} from './v2_motion_checks.mjs';
 import {templates} from './resource_v2_templates.mjs';
 import assert from 'node:assert/strict';
 import {browser} from './resource_browser.mjs';
@@ -6,6 +7,7 @@ const b=await browser('public'),tab=await b.tab();
 const url='/viri/en/discovery-bible-study?mode=facilitate';
 const run=s=>tab.run('(()=>{const q=s=>document.querySelector(s),click=s=>q(s).click();'+s+'})()');
 try{
+  await meetingMotion(tab,(path,width,theme,motion)=>tab.visit(path,width,theme,'screen',width===1440?900:844,motion),url);
   // Check again after queued animation callbacks, including a completed outgoing slide.
   for(const guide of templates.filter(t=>t.components.includes('stages')))
   for(const [width,to,wait,view,sl] of [[1440,2,450,'scroll'],[999,1,95,'guide'],[390,2,450,'scroll'],[390,3,450,'scroll',true],[1000,1,450,'guide']]){
