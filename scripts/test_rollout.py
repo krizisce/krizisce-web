@@ -93,7 +93,8 @@ class Rollout(unittest.TestCase):
                     prefix = f'<span class="n">{num}</span> ' if num else ""
                     self.assertIn(f'>{prefix}{escape(title)}</h2>', summary)
                     self.assertIn(f'<span class="practice-preview">{escape(desc)}</span>', summary)
-                    self.assertIn(f'href="{href}">MyFriends · {escape(title)}</a>', scripture)
+                    name = re.escape(f'MyFriends · {escape(title)}')
+                    self.assertRegex(scripture, rf'href="{re.escape(href)}" aria-label="[^"]+ · {name}"><span>{name}</span></a>')
 
             challenges = Page(local_file(TOOLS_BY_SLUG["izzivi"]["url_" + lang]))
             cards = [c for c in challenges.cards if c["href"] in expected]

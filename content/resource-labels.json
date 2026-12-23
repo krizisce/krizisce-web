@@ -151,6 +151,10 @@
   "en": "Show {n} more",
   "sl": "Prikaži še {n}"
  },
+ "ui/show-less": {
+  "en": "Show less",
+  "sl": "Prikaži manj"
+ },
  "ui/show-fewer-challenges": {
   "en": "Show fewer challenges",
   "sl": "Prikaži manj izzivov"

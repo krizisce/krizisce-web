@@ -74,19 +74,27 @@ function row(x,featured){
 }
 function action(text,run,cls=''){
   const b=node('button',text,cls);
-  b.onclick=()=>{run();render();$('.'+cls)?.focus({preventScroll:true})};
+  b.onclick=()=>{
+    run();render();
+    const target=$('.'+cls);
+    target?.focus({preventScroll:true});
+    if(cls==='more'&&!more)$('#challenge-heading')?.scrollIntoView({block:'start'});
+  };
   return b;
 }
 function render(){
   const rows=engine.find(field.value);
   const plan=engine.byType(engine.arrange(rows,all,more),category);
   filters.replaceChildren();matches.replaceChildren();
-  const names={tools:'tools',challenge:'challenges',set:'scripture-sets',song:'songs'};
+  const names={tools:'tools',challenge:'challenges',set:'category-scripture-sets',song:'songs'};
+  function symbol(id){
+    const tool={tools:'zemljevid-oikos',set:'svetopisemski-sklopi',song:'pesmarica'}[id];
+    return (tool?$('[data-tool="'+tool+'"] svg'):$('.invite svg')).cloneNode(true);
+  }
   if(plan.large&&plan.groups.length>1){
     for(const {id,count} of plan.groups){
-      const button=action(labels['ui/'+names[id]]+' · '+count,()=>{category=category===id?'':id;all=more=false;start()},'filter-'+id);
-      const symbol=$('[data-tool="'+({tools:'zemljevid-oikos',set:'svetopisemski-sklopi',song:'pesmarica'})[id]+'"] svg')||$('.invite svg');
-      button.prepend(symbol.cloneNode(true));
+      const button=action('',()=>{category=category===id?'':id;all=more=false;start()},'filter-'+id);
+      button.append(symbol(id),node('span',labels['ui/'+names[id]]),node('span',count,'total'));
       button.setAttribute('aria-pressed',category===id);
       filters.append(button);
     }
@@ -102,16 +110,25 @@ function render(){
     for(const x of band){
       if(x.a.k!=='tool'&&!parents.has(x.a.p)){
         const n=band.filter(r=>r.a.p===x.a.p).length;
-        const heading=node('h3',records.get(x.a.p).n[lang]+(n>1?' · '+n:''));
-        const svg=$('[data-tool="'+x.a.p+'"] svg');
-        if(svg)heading.prepend(svg.cloneNode(true));
+        const kind=x.a.k,total=plan.bins[i].filter(r=>r.a.p===x.a.p).length;
+        const type={challenge:total===1?'challenge':'challenges',set:total===1?'scripture-set':'scripture-sets',song:'songs'}[kind];
+        const heading=node('h3');
+        if(type)heading.append(symbol(kind));
+        else{
+          const svg=$('[data-tool="'+x.a.p+'"] svg');
+          if(svg)heading.append(svg.cloneNode(true));
+        }
+        heading.append(node('span',type?labels['ui/'+type]:records.get(x.a.p).n[lang]));
+        const count=n===total?total:labels['ui/n-of-total'].replace('{n}',n).replace('{total}',total);
+        heading.append(node('span',count,'total'));
+        if(kind==='challenge')heading.id='challenge-heading';
         matches.append(heading);parents.add(x.a.p);
       }
       matches.append(row(x,x===engine.featuredTool(plan)));
     }
     if(i===1&&!all&&!category&&(plan.more||more)){
-      const b=action(more?labels['ui/show-fewer-challenges']:labels['ui/show-n-more'].replace('{n}',plan.more),()=>more=!more,'more');
-      b.setAttribute('aria-expanded',more);matches.append(b);
+      const b=action(more?labels['ui/show-less']:labels['ui/show-n-more'].replace('{n}',plan.more),()=>more=!more,'more');
+      b.setAttribute('aria-expanded',more);b.append(node('i',null,'plus'));matches.append(b);
     }
   }
   fitCards();
@@ -129,16 +146,62 @@ function refresh(reset=true){
 field.addEventListener('input',()=>refresh());
 document.addEventListener('restore-view',()=>{refresh(false);library.scrollTop=visit.library});
 refresh(false);
+// Measure the actual hint font, including the short and narrow reviewed variants.
+const probe=node('span',null,'measure-hint');
+probe.ariaHidden=true;
+field.after(probe);
 let example=0;
-setInterval(()=>{
-  if(document.hidden||field.value||document.activeElement===field||reduce.matches)return;
-  example=example%12+1;
-  const width=field.clientWidth;
-  const suffix=width<235?'/narrow':width<300?'/short':'';
-  field.placeholder=labels[example===8?'izzivi/prompt/read-together'+suffix:'finder/example-'+example];
-},4500);
+function hint(advance){
+  const first=advance?example+1:example||1;
+  for(let i=0;i<12;i++){
+    const n=(first+i-1)%12+1;
+    const variants=n===8?['','/short','/narrow'].map(s=>labels['izzivi/prompt/read-together'+s]):[labels['finder/example-'+n]];
+    for(const text of variants){
+      probe.textContent=text;
+      if(text&&probe.offsetWidth<=field.clientWidth-4){
+        field.placeholder=text;example=n;return;
+      }
+    }
+  }
+  field.placeholder='';
+}
+new ResizeObserver(()=>hint(false)).observe(field);
+document.fonts.ready.then(()=>hint(false));
+const idle=()=>!document.hidden&&!field.value&&document.activeElement!==field&&!reduce.matches&&!$('dialog[open]');
+setInterval(async()=>{
+  if(!idle())return;
+  field.classList.add('fading');
+  await new Promise(resolve=>setTimeout(resolve,375));
+  if(idle())hint(true);
+  field.classList.remove('fading');
+},6750);
 
 $('#language').onclick=e=>{
   const group=groupList.find(d=>d.open&&d.getBoundingClientRect().bottom>sticky())||groupList.find(d=>d.open);
   if(group)e.currentTarget.hash=group.id;
 };
+
+// Both layers use the same title. Clip the contrasting ink to the moving arrow.
+const ribbonSize=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+    const w=target.offsetWidth,h=target.offsetHeight+20;
+    if(!w)continue;
+    const path=(x,y,width,height,tip)=>{
+      const end=x+width,base=end-tip,mid=y+height/2,bottom=y+height;
+      return 'path("M '+x+' '+(y+3)+' Q '+x+' '+y+' '+(x+3)+' '+(y+1)+
+        ' L '+base+' '+(y+1)+' L '+(end-2)+' '+(mid-2)+' Q '+end+' '+mid+' '+(end-2)+' '+(mid+2)+
+        ' L '+base+' '+(bottom-1)+' L '+(x+3)+' '+(bottom-1)+' Q '+x+' '+bottom+' '+x+' '+(bottom-3)+' Z")';
+    };
+    target.style.setProperty('--closed',path(3,h/2-9,16,18,13));
+    target.style.setProperty('--over',path(0,h/2-12,22,24,19));
+    target.style.setProperty('--open',path(0,0,w,h,20));
+  }
+});
+for(const title of $$('.movement-name b')){
+  const copy=node('span',title.textContent,'ribbon');
+  copy.ariaHidden=true;
+  title.append(copy);
+  ribbonSize.observe(title);
+  const subtitle=title.nextElementSibling;
+  subtitle.replaceChildren(node('span',subtitle.textContent));
+}

@@ -33,7 +33,7 @@ class AudienceJourneys(unittest.TestCase):
             self.assertEqual(len(library["sections"]), 78)
             catalog = page("svetopisemski-sklopi", lang)
             destination = TOOLS_BY_SLUG["odkrivanje-svetega-pisma"]["url_" + lang]
-            refs = re.findall(r'<a href="([^"]+\?mode=facilitate[^"]+)"><span>[^<]*</span><u>([^<]+)</u>(?:<i class="arrow"></i>)?</a>', catalog)
+            refs = re.findall(r'<a href="([^"]+\?mode=facilitate[^"]+)"><span>[^<]*</span><u><span>([^<]+)</span></u>(?:<i class="arrow"></i>)?</a>', catalog)
             self.assertEqual(len(refs), 760)
             translations = reference_translations(lang)
             for href, label in refs:
@@ -107,7 +107,7 @@ class AudienceJourneys(unittest.TestCase):
                         self.assertIn(family+'?mode=guide',body)
                         self.assertEqual(len(re.findall(r'<span><a href="',body)),13)
                         for anchor in ('generosity','reconciliation'):
-                            self.assertIn('#'+anchor+'">',body)
+                            self.assertRegex(body,rf'<a href="[^"]+#{anchor}" aria-label="[^"]+"><span>[^<]+</span></a>')
                         continue
                     tables = re.findall(r'<table class="scripture-practice".*?</table>', body, re.S)
                     self.assertEqual(len(tables), 3)

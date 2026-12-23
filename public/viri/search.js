@@ -196,7 +196,7 @@ const lookupKit=meetingSearchKit(BibleReference)
 // END shared matching
 
 // Display-independent ranking. Records are keyed by destination, never by slot.
-function resourceSearch({groups, records}, lang) {
+function resourceSearch({groups, records, suggested=[]}, lang) {
  const normalize=lookupKit.norm;
  const data=Object.fromEntries(records.filter(r=>r.k==='tool').map(r=>[r.p,r]));
 
@@ -236,15 +236,22 @@ function scriptureQuery(raw){
  const parsed=lookupKit.reference(cut);
  return parsed?.length?parsed:null
 }
+function requestKind(q){
+ const reading=/\b(friend|prijatelj|we\b|skupaj)/.test(q)&&/\b(bible|scripture|svet\w* pism)/.test(q)&&/\b(read|stud(?:y|ies|ied)|bra(?:t|l)|ber|preuc)/.test(q);
+ // A collection request can name an inflected plural, even with no topic.
+ const collection=/\bsvetopisemsk(?:i|e|ih|im|imi) sklop(?:i|e|ov|ih|om)?\b/.test(q)
+   && !/^(?:svetopisemsk\w* sklop\w*) .+/.test(q);
+ return {reading,collection};
+}
 function results(input){
  const raw=normalize(input);
  const category=index.some(a=>a.both.includes(raw))?null:/^(?:scripture sets?|bible sets?|svetopisemski sklopi?|challenges?|izzivi?) /.exec(raw)?.[0];
  const q=category?raw.slice(category.length):raw,terms=words(q),rs=scriptureQuery(input),idx=index;
  const tokens=terms.length?terms:q.split(' ');
  const namedInSentence=rs||category||idx.some(a=>a.both.includes(q))?[]:idx.filter(a=>a.k==='tool'&&a.both.some(name=>name.split(' ').length>=2&&(' '+q+' ').includes(' '+name+' ')));
- const reading=/\b(friend|prijatelj|we\b|skupaj)/.test(q)&&/\b(bible|scripture|svet\w* pism)/.test(q)&&/\b(read|brat|ber)/.test(q);
+ const {reading,collection}=requestKind(q);
  const guide=/\b(guide|learn|vodic|vodnik|navodil|nauc)/.test(q)&&/\b(dbs|osp|discovery bible|odkrivanje svetega)/.test(q);
- const intent=reading||guide?idx.find(a=>a.key==='odkrivanje-svetega-pisma'):namedInSentence.length===1?namedInSentence[0]:null;
+ const intent=collection?idx.find(a=>a.key==='svetopisemski-sklopi'):reading||guide?idx.find(a=>a.key==='odkrivanje-svetega-pisma'):namedInSentence.length===1?namedInSentence[0]:null;
  const need=reading?'open-to-jesus':
   /\b(time|cas[au]?)\b/.test(q)&&/\b(god|boga)\b/.test(q)&&/\b(find|busy|najd|nimam|cant|never|enough)\w*/.test(q)?'time-with-god':
   /^(i feel anxious|cutim tesnobo|im anxious|tesnoben sem|anxious)$/.test(q)?'fear-and-shame':
@@ -356,6 +363,14 @@ function featuredTool(plan){
 
    if(!normalize(input))return [];
    const rows=results(input).filter(x=>!kind||x.a.k===kind);
+   if(kind==='set'&&!rows.some(x=>x.a.both.includes(normalize(input)))){
+     const {reading,collection}=requestKind(normalize(input));
+     if(reading||collection){
+       const sets=index.filter(a=>a.k==='set'&&a.passages.length);
+       const eligible=collection?sets:suggested.map(id=>sets.find(a=>a.id===id)).filter(Boolean);
+       return eligible.map(a=>({a,rank:38,hits:[]}));
+     }
+   }
    const terms=lookupKit.clean(input);
    if(kind==='set'&&!scriptureQuery(input)){
      for(const a of index){

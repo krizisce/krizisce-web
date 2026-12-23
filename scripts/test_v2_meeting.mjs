@@ -13,6 +13,16 @@ try{
   await delay(440);
   assert.equal(await run('return document.body.dataset.stage'),'2');
   await tab.send('Emulation.setTouchEmulationEnabled',{enabled:true});
+  const swipe=(type,x)=>tab.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:410}]:[]});
+  await swipe('touchStart',270);
+  await swipe('touchMove',230);
+  await tab.settle();
+  assert.ok(await run(`const outgoing=q('#b1-stage-2').getBoundingClientRect(),incoming=q('#b1-stage-3').getBoundingClientRect();
+    const marker=new DOMMatrix(getComputedStyle(q('nav'),':before').transform).m41;
+    return outgoing.x<0&&Math.abs(outgoing.right-incoming.left)<1&&Math.abs(marker-130+outgoing.x/3)<1`));
+  await swipe('touchCancel');
+  await delay(410);
+  assert.ok(await run("return document.body.dataset.stage==='2'&&q('#b1-stage-3').hidden&&!q('.adjacent,.outgoing')"));
   for(const [type,x] of [['touchStart',320],['touchMove',210],['touchMove',86],['touchEnd',null]]){
     await tab.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:410}]:[]});
   }
@@ -20,6 +30,14 @@ try{
   assert.equal(await run('return document.body.dataset.stage'),'3');
   await run("click('#record');let f=q('#people input');f.value='Private entry';f.dispatchEvent(new Event('input'));click('#people button');click('#undo')");
   assert.equal(await run('return q("#people input").value'),'Private entry');
+  await delay(350);
+  const height=await run("return q('#editor').offsetHeight");
+  await run("click('#expand')");
+  await delay(370);
+  assert.ok(await run("return q('#editor').offsetHeight>"+height+"&&q('#editor').getBoundingClientRect().top>=q('header').getBoundingClientRect().bottom"));
+  await run("click('#expand')");
+  await delay(370);
+  assert.equal(await run("return q('#editor').offsetHeight"),height);
   await run("click('#done');click('[data-stage=\"2\"]');click('#b1-picker');click('#suggested summary');click('#suggested .choose')");
   assert.equal(await run("return q('#confirm').open"),true);
   await run("click('#confirm form:last-child button:last-child')");

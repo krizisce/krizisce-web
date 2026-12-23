@@ -9,7 +9,7 @@ const rows=JSON.parse(read('content/resource-labels.json'));
 const inventory=JSON.parse(read('content/tools.json')).tools;
 const fixture=f=>JSON.parse(read(kit+'/'+f+'.json'));
 const cases=kit?fixture('copy/finder-cases'):[];
-const report={inventory:{},examples:[],library:[],history:[],missing:[],passages:0};
+const report={revision:[],inventory:{},examples:[],library:[],history:[],missing:[],passages:0};
 for(const r of records){
  report.inventory[r.k]=(report.inventory[r.k]||0)+1;
  for(const link of r.href){
@@ -56,6 +56,28 @@ for(const [i,lang] of ['en','sl'].entries()){
    const plan=engine.arrange(engine.find(term));
    assert.ok(engine.featuredTool(plan),term);
    assert.equal(plan.list.flat().filter(x=>x.a.key===plan.list[0][0].a.key).length,1);
+ }
+ const dbs='odkrivanje-svetega-pisma', collection='svetopisemski-sklopi';
+ for(const [query,target,guide=false] of [
+   ['I want to study the Bible with my friends',dbs],
+   ['I want to do a Bible study with friends',dbs],
+   ['Rad bi s prijatelji bral Sveto pismo',dbs],
+   ['Želim brati Sveto pismo s prijatelji',dbs],
+   ['Kje lahko najdem svetopisemske sklope?',collection],
+   ['Želim najti svetopisemske sklope',collection],
+   ['DBS',dbs],['OSP',dbs],['Learn DBS',dbs,true],['Nauči me OSP',dbs,true]
+ ]){
+   const first=engine.find(query)[0];
+   assert.equal(first?.a.key,target,query);
+   assert.equal(first.guide,guide,query);
+   const scoped=engine.find(query,'set');
+   if(/friends|prijatelji|sklope/.test(query))assert.equal(scoped.length,
+     target===collection?records.filter(a=>a.k==='set').length:lib.catalogue.suggested.length);
+   assert.ok(scoped.every(r=>r.a.k==='set'&&r.a.refs[i].length));
+   report.revision.push({lang,query,target,guide,eligibleSets:scoped.length});
+ }
+ for(const r of records.filter(r=>['tool','set'].includes(r.k))){
+   for(const name of r.n)assert.equal(engine.find(name,r.k==='set'?'set':'')[0]?.a.key,r.key,name);
  }
  const god=engine.arrange(engine.find(i?'Bog':'God'));
  assert.equal(god.list[0][0].a.id,'cas-z-bogom');
