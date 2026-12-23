@@ -230,7 +230,7 @@ export async function sharedMotion(tab,visit,templates){
     await check("all('#suggested .set').length===2&&box('#suggested summary').width===q('#picker .dialog-body').clientWidth");
     await run("click('#sets-exploring-jesus>summary');click('#stories-of-hope>summary')");
     await check("!q('#sets #life-principles')&&getComputedStyle(q('#stories-of-hope summary b'),':before').rotate==='90deg'");
-    await check("getComputedStyle(q('#stories-of-hope')).backgroundColor===getComputedStyle(q('#stories-of-hope .passage-card')).backgroundColor");
+    await check("getComputedStyle(q('#stories-of-hope')).backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(q('#stories-of-hope .set-body')).backgroundColor===getComputedStyle(q('#stories-of-hope .passage-card')).backgroundColor");
     const rows=await run("return all('#stories-of-hope .reading').slice(0,2).map(row=>[row.textContent,row.querySelector('.save').offsetWidth,row.querySelector('.choose>span').getBoundingClientRect().x-row.querySelector('.choose').getBoundingClientRect().x])");
     console.log(theme,rows);
     assert.ok(rows[0][0].includes('At Levi’s Table')&&rows[1][0].includes('Nicodemus Comes at Night'));

@@ -37,6 +37,42 @@ try{
    const home=sl?'/viri/':'/viri/en/',language=sl?'sl':'en';
    const library=home+(sl?'svetopisemski-sklopi':'scripture-sets');
    const meeting=home+(sl?'odkrivanje-svetega-pisma':'discovery-bible-study');
+   for(const layout of ['pages','scroll']){
+     await t.visit(home,390);
+     await run(`sessionStorage.clear();sessionStorage['dbs-v2-layout']=JSON.stringify('${layout}')`);
+     await type('I want to start a Bible study');
+     await check("q('.result').href.endsWith('?mode=facilitate')");
+     const back=await follow('a[href$="#b1-picker"]');
+     await check(`q('#picker').open&&box('#b1-picker').height>=44&&box('#suggested summary').height>0&&q('body').matches('.pages')===${layout==='pages'}`);
+     await click('#suggested summary');
+     await check("box('#suggested .choose').height>=44");
+     await back();
+     await check("q('#query').value==='I want to start a Bible study'");
+   }
+   await t.visit(meeting+'?mode=guide#b1-picker',375);
+   await delay(120);
+   await check("location.search==='?mode=facilitate'&&q('#picker').open&&box('#b1-stage-2').height>0");
+   await run('sessionStorage.clear()');
+   for(const stage of [1,2,3]){
+     await t.visit(home,375);
+     await t.visit(meeting+'?mode=guide#b1-stage-'+stage,375);
+     await check(`q('body').matches('.full')&&box('#b1-stage-${stage} .question summary').height>0`);
+   }
+   await t.visit(library,390);
+   const destinations=await run(`return (async()=>{
+    const targets=catalogue.records.filter(r=>r.k==='set');
+    for(const entry of targets){
+     const u=new URL(entry.href[${Number(sl)}],location.origin);
+     if(u.pathname!==location.pathname)return entry.key;
+     history.replaceState(null,'',u);direct();
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     const set=document.getElementById(entry.id),title=set?.querySelector('summary');
+     if(!set?.open||!title.offsetHeight||title.getBoundingClientRect().top>=innerHeight||
+        title.getBoundingClientRect().bottom<=box('.searchbar').bottom||!set.querySelector('.reading>a[href]')?.offsetHeight)return entry.key;
+    }
+    return targets.length;
+   })()`);
+   assert.equal(destinations,78);
    await t.visit(home,390);
    await t.run('sessionStorage.clear()');
    await evidence(language+'-finder');
@@ -47,7 +83,8 @@ try{
    await t.resize(1280);await t.settle();await check("box('.invitations').height>0");
    await type('zzzzzzzz');await t.resize(375);await t.settle();
    await check("!box('.invitations').height&&q('body').classList.contains('searching')");
-   await click('#clear');
+   await click('.no-results button');
+   await check("!q('#query').value&&q('#browse').ariaExpanded==='true'&&document.activeElement===q('#browse')");
    await check("box('.invitations').height&&!q('#grid').hidden&&q('#grow').open");
    await navigation(()=>click('#language'));
    await check("!q('#grid').hidden&&q('#grow').open");

@@ -53,7 +53,8 @@ def search_data():
         parent, kind, anchor = key.split('|') if '|' in key else (key, 'tool', '')
         hrefs = []
         for lang in LANGS:
-            path = link(parent, lang, 'guide' if anchor else 'facilitate')
+            teaching = anchor and not (parent == DBS and anchor == 'b1-picker')
+            path = link(parent, lang, 'guide' if teaching else 'facilitate')
             fragment = data.get('anchors', {}).get(lang, anchor)
             hrefs.append(path + ('#' + fragment if fragment else ''))
         records[key] = dict(key=key, p=parent, k=kind, id=anchor or parent,
@@ -281,13 +282,12 @@ def passages(section,lang,picker=False):
     html='<div class="passage-card">'
     labeled = False
     for g in data['groups']:
-        if g.get('h'):
-            html+=f'<h4>{esc(g["h"])}</h4>'
+        heading=f'<h4>{esc(g["h"])}</h4>' if g.get('h') else ''
         paired=not picker and any(i.get('practice') or '](/viri/' in (i['t'] or '') for i in g['items'])
         if paired and not labeled:
             labeled = True
-            html+=f'<small class="practice-label">{esc(data["practice_columns"][-1])}</small>'
-        html+='<div class="readings">'
+            heading=f'<div class="practice-heading">{heading}<small class="practice-label">{esc(data["practice_columns"][-1])}</small></div>'
+        html+=heading+'<div class="readings">'
         for number,item in enumerate(g['items'],1):
             ref=item['ref']
             topic=item['t'] or ''
@@ -314,7 +314,7 @@ def passages(section,lang,picker=False):
 
 
 def collapse(lang,title,category=False):
-    text=label('ui/collapse-section' if category else 'ui/collapse',lang)
+    text=label('ui/collapse-all' if category else 'ui/collapse',lang)
     return f'<button data-collapse aria-label="{text} · {esc(title)}">{text}<i class="arrow"></i></button>'
 
 
@@ -371,7 +371,7 @@ def sets(lang,picker=False,before_sets=''):
             entries+=passage_set(s,lang,picker)
         cats+=f'''<details class="category" id="{cid}"><summary><b>{esc(cat['title'])}</b>
         <small>{l(SETS+'/guide/'+cid)}</small><span class="active-title"></span></summary>
-        <div class="entries">{entries}</div>{collapse(lang,cat['title'],True)}</details>'''
+        <div class="entries">{entries}</div><div class="category-end">{collapse(lang,cat['title'],True)}</div></details>'''
     toolbar='' if picker else library_toolbar(lang,False)
     return f'''{toolbar}{before_sets}<div class="wrap" id="sets">
     <button id="empty" hidden>{l('sets/empty')} {l('sets/reset')}</button>{cats}</div>'''
@@ -430,7 +430,8 @@ def meeting(lang):
         heading=f'''<span class="tile">{icon(mark)}</span><span>{esc(s['title'])}</span>'''
         nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
         record=f'''<div class="response-boundary"><div class="record-actions"><button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>
-        <button data-open="privacy-info" aria-haspopup="dialog" aria-label="{recap('info')}">{control('information')}</button></div></div>''' if i==3 else ''
+        <button id="record-help" aria-controls="record-guidance" aria-expanded="false" aria-label="{recap('info')}"><i class="plus"></i></button></div>
+        <div id="record-guidance" hidden><div class="note">{recap('explanation')}</div></div></div>''' if i==3 else ''
         stages+=f'''<section class="stage" id="b1-stage-{i}"><div class="wrap columns">
         <h2 class="stage-title">{heading}</h2><div class="questions">{questions(s,i,lang)}{record}</div></div></section>'''
     tips=''.join('<li>'+base.rich(t)+'</li>' for t in d['tips'])
@@ -452,8 +453,8 @@ def meeting(lang):
     </div><button id="erase">{recap('clear')}</button><output></output><textarea hidden readonly aria-label="{recap('title')}"></textarea></aside>'''
     body=f'''{title}<div class="guide wrap">{introduction(lang,DBS,[d['guide_intro']])}
     <h2 class="guide-subtitle">{esc(d['guide_subtitle'])}</h2><details class="facilitator"><summary>{esc(d['notes_title'])}</summary><div class="note">{base.rich(d['notes_intro'])}</div></details></div>
-    <div id="meeting"><nav aria-label="{settings('meeting-stages')}">{nav}</nav><div id="stages">{stages}</div>{editor}
-    <div class="wrap" id="tips">{section_heading(d['tips_title'])}<ul>{tips}</ul></div>
+    <div id="meeting"><nav aria-label="{settings('meeting-stages')}">{nav}</nav><div class="guide-flow"><div id="stages">{stages}</div>
+    <div class="wrap" id="tips">{section_heading(d['tips_title'])}<ul>{tips}</ul></div></div>{editor}
     <button id="invitation">{l('dbs/guide/invitation')}<i class="arrow"></i></button></div>
     <div class="guide wrap columns group-tips">{section_heading(d['group_tips_title'])}<ul>{group}</ul></div>
     <section class="guide set-area" id="b1-passages"><div class="wrap columns">{section_heading(d['passages_title'])}
@@ -466,7 +467,6 @@ def meeting(lang):
     <label><input id="first" role="switch" type="checkbox">{l('meeting/first')}<small>{l('meeting/first_help')}</small></label>
     <label><input id="awake" role="switch" type="checkbox">{settings('keep-screen-awake')}<small id="wake-info"></small></label>'''
     extras=dialog('settings',settings('meeting-settings'),options,lang)
-    extras+=dialog('privacy-info',recap('info'),f"<p>{recap('explanation')}</p>",lang)
     suggested=f'''<button id="remove-ref">{l('meeting/clear')}</button>
     <div id="saved"></div><div id="suggested" data-ids="{' '.join(d['passage_ids'])}"></div>'''
     suggested+=f'''<h3 class="browse-label">{l('meeting/passage/browse-by-category')}</h3>'''

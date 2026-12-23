@@ -50,7 +50,7 @@ try{
   await move('.hero');
   await check("$$('.art path').every(p=>getComputedStyle(p).transform!=='none')");
   await move('#contact-toggle');
-  await check("Math.abs(box('#contact-toggle svg').width/q('#contact-toggle svg').clientWidth-1.09)<.01");
+  await check("Math.abs(box('#contact-toggle svg').width/q('#contact-toggle svg').clientWidth-1.16)<.01");
   await move();
   await run("click('#abide>summary')");
   await delay(780);
@@ -114,7 +114,7 @@ try{
   await snapshot(lang+'-'+theme+'-training');
   await t.visit(home+(en?'scripture-sets':'svetopisemski-sklopi')+'#life-principles',width,theme);
   await t.settle();
-  await check("box('#life-principles .readings').width===640&&box('#life-principles .reading>a').width===640");
+  await check("box('#life-principles').width===640&&box('#life-principles .readings').left===box('#life-principles').left+16&&box('#life-principles .readings').width===608&&box('#life-principles .reading>a').width===608");
   await check("box('#life-principles [data-share]').width===44&&box('#life-principles [data-share]').height===44&&box('#life-principles [data-share]').left-box('#life-principles summary>span').right===12");
   await move('#life-principles .reading>a');
   await snapshot(lang+'-'+theme+'-sets');

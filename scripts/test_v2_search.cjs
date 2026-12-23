@@ -5,6 +5,21 @@ const kit=process.argv[2];
 const lib=Function(read('public/viri/catalog.js')+read('public/viri/search.js')+
  ';return {catalogue,engines:[0,1].map(n=>resourceSearch(catalogue,n))}')();
 const records=lib.catalogue.records;
+for(const [lang,query,...ids] of [
+ [0,'I want to start a Bible study','odkrivanje-svetega-pisma'],
+ [0,'I want to hear God’s voice','molitev-poslusanja','hearing-god'],
+ ...['Kako naj začnem brati Sveto pismo?','Kako začeti brati Sveto pismo'].map(q=>[1,q,'cas-z-bogom','svetopisemski-sklopi','odkrivanje-svetega-pisma']),
+ [1,'Želim ustanoviti skupino','kako-postati-mikrocerkev','odkrivanje-svetega-pisma'],
+ [1,'Kako lahko molim za prijatelje?','molitveni-koledar'],
+ [1,'Kako lahko slišim Božji glas?','molitev-poslusanja','hearing-god'],
+ [1,'Želim slišati Božji glas','molitev-poslusanja','hearing-god']
+]){
+ const found=lib.engines[lang].find(query).map(x=>x.a.id);
+ assert.deepEqual(found.slice(0,ids.length),ids,query);
+ if(ids.includes('hearing-god'))assert.ok(!found.slice(0,6).some(id=>['miscarriage','when-the-kids-leave-home'].includes(id)));
+ if(!lang&&ids.length===1)assert.ok(['b1-stage-2','b1-picker'].every(id=>found.includes(id)));
+}
+for(const href of records.find(r=>r.id==='b1-picker').href)assert.ok(href.endsWith('?mode=facilitate#b1-picker'));
 const rows=JSON.parse(read('content/resource-labels.json'));
 const inventory=JSON.parse(read('content/tools.json')).tools;
 const fixture=f=>JSON.parse(read(kit+'/'+f+'.json'));

@@ -162,14 +162,24 @@ try{
   await check("JSON.parse(localStorage['dbs-passages']).length===1&&!q('#b1-picker .primary')");
   await run("click('#b1-picker');click('#saved button:last-child');localStorage.clear()");
   await key('Escape',27);await delay(300);
-  await run("q('[data-open=privacy-info]').scrollIntoView({block:'center'})");
-  await stationary('privacy-info','[data-open=privacy-info]',true);
+  await run("q('#record-help').scrollIntoView({block:'end'})");
+  const divider=await run("return box('.record-actions').top+scrollY");
+  await pointer('#record-help');await delay(320);
+  await check("q('#record-help').ariaExpanded==='true'&&box('#record-guidance').height>0&&!q('dialog[open]')&&q('#editor').hidden");
+  await check("q('#record-guidance .note').textContent===q('#editor details p').textContent");
+  assert.equal(await run("return box('.record-actions').top+scrollY"),divider);
+  await pointer('#record');await delay(420);
+  await check("q('#record-guidance').hidden&&q('#record-help').ariaExpanded==='false'&&!q('#editor').hidden");
+  await run("click('#done')");await delay(420);
  }
  for(const theme of ['dark','light']){
   await visit(templates[2].paths[0],1440,theme);
   for(const sel of ['[data-open=settings]','#record','header button','#language','.theme-choice','footer .privacy'])await feedback(sel);
   await run("click('#record');click('#add')");
-  for(const sel of ['#people button','#add'])await feedback(sel);
+  for(const sel of ['#people button','#add']){
+   await feedback(sel);
+   await check(`Math.abs(box('${sel}').right-box('#people').right)<2`);
+  }
  }
  for(const width of [320,767,768,999,1000])for(const route of templates){
   await visit(route.paths[1],width,'light');
