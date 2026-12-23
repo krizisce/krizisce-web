@@ -434,6 +434,8 @@ iframe{width:100%;border:0}
  .intro-body>b:before{content:"";height:1px;flex:1;background:var(--line)}
 }
 .searchbar{top:var(--top);padding:12px 0}
+/* The caret is inside the pinned bar. Only the site header sits above it. */
+:root:has(.sets .searchbar #query:focus){scroll-padding-top:var(--top)}
 .searchbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 14px}
 .searchbar .field{flex:1 1 340px}
 #category{max-width:65%;font-size:.9375rem}#category svg{width:19px}
