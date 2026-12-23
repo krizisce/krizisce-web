@@ -310,10 +310,14 @@ if($('#sets')){
     const top=scrollY+$('#sets').getBoundingClientRect().top-$('.searchbar').getBoundingClientRect().height-$('header').offsetHeight;
     scrollTo({top:Math.ceil(top),behavior:'instant'});
   };
-  if(suggested){
-    const hint=field.placeholder;
-    new ResizeObserver(()=>{field.placeholder=field.clientWidth<280?labels['sets/search']:hint}).observe(field);
+  const hint=field.placeholder,measureHint=document.createElement('canvas').getContext('2d');
+  function fitHint(){
+    if(!field.clientWidth)return;
+    measureHint.font=getComputedStyle(field).font;
+    field.placeholder=measureHint.measureText(hint).width+4>field.clientWidth?labels['sets/search']:hint;
   }
+  new ResizeObserver(fitHint).observe(field);
+  document.fonts.ready.then(fitHint);
   const promoted=suggested?suggested.dataset.ids.split(' ').map(id=>document.getElementById(id)):[];
   const owners=new Map(sets.map(set=>[set,set.closest('.category')]));
   // A matched reading is either a search result or part of its open set. Move
