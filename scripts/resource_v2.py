@@ -280,12 +280,14 @@ def passages(section,lang,picker=False):
     key=section['id']
     data=base.library_set(section,lang)
     html='<div class="passage-card">'
-    labeled = False
+    # A missing destination leaves a blank tool cell, even for an entire group.
+    first_tools=next((group for group in data['groups']
+                      if any(i.get('practice') or '](/viri/' in (i['t'] or '')
+                             for i in group['items'])),None)
+    paired=not picker and first_tools is not None
     for g in data['groups']:
         heading=f'<h4>{esc(g["h"])}</h4>' if g.get('h') else ''
-        paired=not picker and any(i.get('practice') or '](/viri/' in (i['t'] or '') for i in g['items'])
-        if paired and not labeled:
-            labeled = True
+        if paired and g is first_tools:
             heading=f'<div class="practice-heading">{heading}<small class="practice-label">{esc(data["practice_columns"][-1])}</small></div>'
         html+=heading+'<div class="readings">'
         for number,item in enumerate(g['items'],1):

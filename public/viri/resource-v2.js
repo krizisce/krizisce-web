@@ -325,7 +325,9 @@ $('#copy').onclick=async()=>{
 };
 if($('#print'))$('#print').onclick=()=>dismiss(shareDialog,'',()=>window.print());
 clearButton.onclick=()=>{field.value='';field.dispatchEvent(new Event('input'));field.focus({preventScroll:true})};
-field.oninput=()=>clearButton.hidden=!field.value;
+function syncClear(){clearButton.hidden=!field.value}
+field.addEventListener('input',syncClear);
+syncClear();
 function markedReading(){
   const target=document.getElementById(location.hash.slice(1));
   const ref=new URLSearchParams(location.search).get('ref');
@@ -377,6 +379,9 @@ window.addEventListener('pagehide',()=>{
   history.replaceState({view:{open,y:scrollY,...getView()}},'');
 });
 window.addEventListener('pageshow',async e=>{
+  // The browser can restore the field without dispatching input, even after pageshow.
+  syncClear();
+  requestAnimationFrame(syncClear);
   const view=e.persisted?history.state?.view:visit;
   if(!view){if(!e.persisted)direct();return}
   if(!e.persisted)for(const id of view.open){
@@ -384,6 +389,7 @@ window.addEventListener('pageshow',async e=>{
     if(details)details.open=true;
   }
   await document.fonts.ready;
+  syncClear();
   if(!e.persisted)document.dispatchEvent(new Event('restore-view'));
   if($('.sets')){
     markedReading();
@@ -391,6 +397,54 @@ window.addEventListener('pageshow',async e=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>restorePosition(view)));
   }else if(!e.persisted)scrollTo(0,view.y);
 });
+
+// Measure a whole set in the active face, including numbered topics across groups.
+// A filtered preview uses the same source rows, even while the set is closed.
+function passageTracks(){
+  const columns=matchMedia('(min-width:768px)');
+  const cards=$$('.sets .passage-card');
+  const observed=new Set();
+  function layout(card){
+    const link=$('.reading>a',card);
+    if(!columns.matches||!link?.offsetWidth)return;
+    const set=card.closest('.set')||document.getElementById(card.dataset.id);
+    const links=$$('.reading>a',set);
+    function widest(tag,selector){
+      const probe=node(tag,links.map(a=>$(selector,a).textContent).join('\n'),'track-measure');
+      probe.ariaHidden=true;
+      link.append(probe);
+      const width=Math.ceil(probe.getBoundingClientRect().width);
+      probe.remove();
+      return width;
+    }
+    const topic=widest('span','span'),reference=widest('u','u');
+    const style=getComputedStyle(link);
+    const space=link.getBoundingClientRect().width-parseFloat(style.paddingLeft)-
+      parseFloat(style.paddingRight)-parseFloat(style.columnGap);
+    // Keep an equal split when possible. Share the wrapping if both cannot fit.
+    const split=topic+reference<=space
+      ?Math.max(topic,Math.min(space/2,space-reference)):space/2;
+    card.style.setProperty('--topic-track',split+'px');
+  }
+  const resize=new ResizeObserver(entries=>{
+    for(const entry of entries)if(entry.contentRect.width)layout(entry.target);
+  });
+  function refresh(){
+    for(const card of observed)if(!card.isConnected){
+      resize.unobserve(card);
+      observed.delete(card);
+    }
+    for(const card of [...cards,...$$('.sets .highlights')]){
+      if(!observed.has(card)){resize.observe(card);observed.add(card)}
+      layout(card);
+    }
+  }
+  document.addEventListener('filtered',refresh);
+  document.fonts.addEventListener('loadingdone',refresh);
+  columns.addEventListener('change',refresh);
+  refresh();
+}
+if($('.sets'))passageTracks();
 
 // The full library and meeting picker use the same search and passage rows.
 if($('#sets')){
@@ -526,8 +580,12 @@ if($('#sets')){
   });
   filter();
   if($('.sets')){
-    getView=()=>({category:select.value,anchor:anchorRow(),latest});
-    document.addEventListener('restore-view',filter);
+    getView=()=>({category:select.value,anchor:anchorRow(),latest,priorOpen:before?.map(d=>d.id)});
+    document.addEventListener('restore-view',()=>{
+      // Clearing after a reconstructed Back should recover the pre-search library.
+      if(visit.priorOpen)before=[...categories,...sets].filter(d=>visit.priorOpen.includes(d.id));
+      filter();
+    });
     function follow(){
       for(const cat of categories){
         const current=$$('.set[open]:not([hidden])',cat).find(el=>{

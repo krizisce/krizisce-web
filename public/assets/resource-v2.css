@@ -412,6 +412,11 @@ iframe{width:100%;border:0}
 .group:not(:is(.abide,.sow,.root,.grow,.harvest))>summary{transition:background-color .18s}
 @media(min-width:1000px){
  #groups{--edge:19px;--slot:44px}
+ /* Keep the whole row interactive. The divider sits at its original top edge. */
+ .row:not(.lead){border-block:solid transparent;border-block-width:5px 4px;background-clip:padding-box;padding-block:9px 10px}
+ #groups .row:not(.lead){padding-block:7px 8px}
+ .row:not(.lead)+.row:not(.lead):before{top:-5px}
+ #matches .row.compact{min-height:50px;padding-block:7px 8px}
  .group>summary{position:relative;isolation:isolate}
  .group>summary:is(:hover,:focus-visible,:active){background:none}
  .group>summary:before{content:"";position:absolute;z-index:-1;inset-block: max(4px, (100% - 72px)/2);inset-inline:-10px;border-radius:14px;transition:background-color .18s}
@@ -481,14 +486,20 @@ iframe{width:100%;border:0}
 .set>[data-collapse],.passage-set>[data-collapse]{margin-block:4px}
 .sets .category>summary{border-block:4px solid transparent;background-clip:padding-box;padding-block:16px}
 @media(max-width:999px){
+ .sets #sets{width:auto;margin-inline:var(--gut)}
  .sets .category>summary{margin-inline:calc(-1 * var(--gut));padding-inline:var(--gut);border-radius:0;outline-offset:-3px}
- .sets .set[open]{margin-inline:calc(-1 * var(--gut))}
- .sets .set[open]>summary,.sets .set-body{border-radius:0;padding-inline:var(--gut)}
- .sets .set[open]>summary:focus-visible{outline-offset:-3px}
- .sets .set[open]>summary>span{margin-right:53px}
- .sets .set>[data-share]{right:calc(var(--gut) + 32px)}
+ /* The summary owns the bleed in both states. Keep dividers on the inset set. */
+ .sets .set>summary,.sets .set[open]>summary{
+  position:relative;margin-inline:calc(-1 * var(--gut));padding:20px var(--gut) 16px;
+  min-height:68px;align-items:flex-start;border-radius:0;outline-offset:-3px
+ }
+ .sets .set>summary>span,.sets .set[open]>summary>span{flex:1;margin:0}
+ .sets .set>summary b{display:block;padding-right:88px}
+ .sets .set>summary:after,.sets .set[open]>summary:after{position:absolute;right:var(--gut);top:20px;margin:0}
+ .sets .set>[data-share]{top:10px;right:32px}
+ .sets .set-body{margin-inline:calc(-1 * var(--gut));border-radius:0;padding-inline:var(--gut)}
  .sets .set-body>:is(small,p){margin-inline:0}
- .sets .set>[data-collapse]{margin-right:var(--gut)}
+ .sets .set>[data-collapse]{margin-right:0}
 }
 :is(.sets,.set-area) .reading:not(.paired){margin:0;padding:0;border:0}
 :is(.sets,.set-area) .reading:not(.paired)+.reading:not(.paired):after{content:"";position:absolute;inset:0 15px auto;height:1px;background:var(--line);pointer-events:none}
@@ -514,7 +525,7 @@ iframe{width:100%;border:0}
 .reading .choose u{color:var(--sub)}
 .reading.paired>a,.reading.paired>span{align-self:end}
 .reading.paired>span{text-align:right}
-.reading.paired>span a{display:block;align-content:center}
+.reading.paired>span a{display:block;align-content:center;min-width:44px}
 .reading.paired>span a span{display:inline}
 .reading.paired a span{border-radius:3px}
 .reading.paired a:focus-visible{outline:none}
@@ -531,6 +542,7 @@ iframe{width:100%;border:0}
 .reading.paired>span{flex:0 0 auto;max-width:52%}
 
 .practice-label{display:none}
+.reading>a>.track-measure{position:absolute;visibility:hidden;pointer-events:none;white-space:pre;width:max-content;max-width:none}
 @media(max-width:767px){
  .reading.paired{padding-block:2px}
  .reading.paired>span:empty{display:none}
@@ -540,6 +552,7 @@ iframe{width:100%;border:0}
  .title .tile{width:66px;height:66px;border-radius:18px}.title .tile svg{width:34px;height:34px}
  .intro{font-size:1.125rem}
  :is(.sets,.set-area) .reading>a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+ .sets .reading>a{grid-template-columns:minmax(0,var(--topic-track,1fr)) minmax(0,1fr)}
  :is(.sets,.set-area) .reading:not(.paired)>a{font-size:1.125rem}
  :is(.sets,.set-area) .reading.paired>span{flex-basis:31%}
  .practice-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
@@ -557,6 +570,7 @@ iframe{width:100%;border:0}
  .sets .category[open]:not(.closing)>summary{width:296px;position:sticky;top:var(--inset);z-index:2;float:left;grid-template-columns:238px 20px}
  .sets .category[open]{display:flow-root}
  .sets .entries{margin-left:320px}
+ .sets .highlights{margin-inline:16px}
  .sets .set[open]{padding-top:8px}
  .sets .set>[data-share]{top:20px}
  .sets .set-body{padding:0 16px 16px}
