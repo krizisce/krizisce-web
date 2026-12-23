@@ -421,9 +421,12 @@ function passageTracks(){
     const style=getComputedStyle(link);
     const space=link.getBoundingClientRect().width-parseFloat(style.paddingLeft)-
       parseFloat(style.paddingRight)-parseFloat(style.columnGap);
-    // Keep an equal split when possible. Share the wrapping if both cannot fit.
-    const split=topic+reference<=space
-      ?Math.max(topic,Math.min(space/2,space-reference)):space/2;
+    // Borrow only unused width from the other track. Keep an even split
+    // when both tracks fit or both need to wrap.
+    const half=space/2;
+    const split=topic>half
+      ?Math.max(half,Math.min(topic,space-reference))
+      :Math.max(topic,Math.min(half,space-reference));
     card.style.setProperty('--topic-track',split+'px');
   }
   const resize=new ResizeObserver(entries=>{

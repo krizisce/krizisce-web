@@ -58,7 +58,10 @@ try{
        a.filter(e=>wraps(e.firstChild)||wraps(e.querySelector('u span'))).length,
        all('#${id} .reading .arrow').length,all('#${id} .practice-label').length]`);
     assert.equal(tracks,1,id);
-    if(!lang&&id==='book-of-acts'&&width>=1000)assert.deepEqual([count,wrapped],[52,0]);
+    if(id==='book-of-acts'&&width>=1000){
+     assert.equal(count,52);
+     assert.ok(wrapped<=(lang?1:0),lang+' Acts rows wrapping '+wrapped);
+    }
     const paired=ids.slice(-2).includes(id);
     assert.deepEqual([arrows,tools],paired?[0,1]:[count,0]);
    }
