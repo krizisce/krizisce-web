@@ -370,8 +370,8 @@ def meeting(lang):
     title=title_row(lang,DBS,f'''<button data-open="settings" aria-label="{settings('meeting-settings')}">{control('settings')}</button>''')
     nav=stages=''
     for i,s in enumerate(d['stages'],1):
-        short,mark=[('back','recent-items'),('up','full-guide'),('forward','next')][i-1]
-        heading=f'''<span class="tile">{control(mark)}</span><span>{esc(s['title'])}</span>'''
+        short,mark=[('back','ui/recent-items'),('up','tool/'+DBS),('forward','ui/next')][i-1]
+        heading=f'''<span class="tile">{icon(mark)}</span><span>{esc(s['title'])}</span>'''
         nav+=f'''<button data-stage="{i}" aria-label="{esc(s['title'])}">{heading}<strong>{l('dbs/stage/'+short)}</strong></button>'''
         record=f'''<button id="record" aria-controls="editor">{control('record-responses')}<span>{recap('action')}</span></button>''' if i==3 else ''
         stages+=f'''<section class="stage" id="b1-stage-{i}"><div class="wrap columns">

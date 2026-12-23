@@ -48,7 +48,7 @@ try{
    const backSet=await follow('.set[open] .hit>a');
    await check('q("#b1-picker span").textContent.includes(new URLSearchParams(location.search).get("ref"))');
    await click('[data-open=settings]');await click('[data-layout=pages]');
-   await check('document.body.dataset.stage==="2"');
+   await check('document.body.dataset.stage==="2"&&box("#b1-stage-2 h2").height>0&&q("#b1-stage-2 h2 .tile svg")');
    await click('[data-stage="3"]');await click('#record');await type('DisposableDraft','#people input');
    await check('getComputedStyle(q("#editor")).position==="fixed"');
    await click('#expand');await check('box("#editor").top>=box("header").bottom');await click('#done');
@@ -84,7 +84,7 @@ try{
    await check('q("#dbs-last-step-example").open&&q("#dbs-last-step").open');
    await t.visit(library+'#life-principles',390);
    await navigation(()=>click('#life-principles .reading>a'));
-   await check('document.body.dataset.stage==="2"');
+   await check('document.body.dataset.stage==="2"&&box("#b1-stage-2 h2").height>0&&q("#b1-stage-2 h2 .tile svg")');
    const ref=await t.run('new URLSearchParams(location.search).get("ref")');
    await navigation(()=>click('#language'));
    await check('q("#b1-picker span").textContent.includes(new URLSearchParams(location.search).get("ref"))');
@@ -116,6 +116,7 @@ try{
          }
          if(route===meeting){
            await check('(getComputedStyle(q("#editor")).position==="fixed")===(innerWidth<768)');
+           if(width<1000)await check('box("#b1-stage-3 h2").height>0&&q("#b1-stage-3 h2 .tile svg")');
            if(width>=1000)await check('Math.abs(box("#editor").width-box("#b1-stage-3").width)<1&&Math.abs(box("#editor").top-box("#b1-stage-3").top)<1');
          }
          if(width===1280)await evidence(language+theme+route.split('/').pop()+'-desktop');

@@ -78,7 +78,25 @@ function update(){
   $('#meeting').classList.toggle('editing',!editor.hidden);
   $('#tips').hidden=pages()&&!wide.matches&&current!==2;
   $('#invitation').hidden=mode==='guide'||pages()&&current!==1;
+  reserveReading();
 }
+// Size the desktop question column against Looking Up with guidance closed.
+// Use an inert copy so measuring never closes the facilitator's actual notes.
+function reserveReading(){
+  if(!wide.matches||!pages()||!editor.hidden)return;
+  const sample=$('#b1-stage-2').cloneNode(true);
+  sample.hidden=false;sample.inert=true;
+  sample.classList.remove('outgoing');
+  sample.style.cssText='position:absolute;inset:0 0 auto;visibility:hidden';
+  sample.removeAttribute('id');
+
+  for(const note of $$('details',sample))note.removeAttribute('open');
+  $('#stages').append(sample);
+  body.style.setProperty('--stage-min',sample.offsetHeight+'px');
+  sample.remove();
+}
+document.fonts.ready.then(reserveReading);
+addEventListener('resize',reserveReading);
 let motion=[];
 function stop(){
   motion.forEach(a=>a.cancel());motion=[];

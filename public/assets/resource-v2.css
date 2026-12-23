@@ -202,7 +202,7 @@ h4{margin:20px 0 10px}
  .sets .set>summary,.sets .set-body{padding:18px 16px}
 }
 /* Meeting */
-.meeting:not(.full) .guide,.full :is(#record,#b1-picker),.first .returning,.meeting:not(.pages) nav,.pages .stage h2,.editing #record{display:none}
+.meeting:not(.full) .guide,.full :is(#record,#b1-picker),.first .returning,.meeting:not(.pages) nav,.editing #record{display:none}
 .stage{background:var(--band);padding-block:20px;margin-bottom:16px}
 .stage h2{margin:0 0 10px}.stage h2:after{background:var(--accent);height:2px;min-width:16px}
 .question{font-size:1.125rem;font-weight:500;line-height:1.45;margin:0}
@@ -258,7 +258,8 @@ legend{font-weight:700}
  .pages #meeting{width:min(960px,100% - 32px);margin:auto;align-content:start;align-items:start;row-gap:12px;overflow:clip}
  .pages nav{position:relative;display:grid;grid-template-columns:1fr;border:0;padding:0;z-index:1}
  .pages nav:before{width:3px;height:33.333%;transform:translateY(calc(var(--stage)*100%))}
- .pages nav span{display:inline-flex}.pages nav strong{display:none}
+ .pages .stage h2{display:none}
+ .pages nav span{display:inline-grid}.pages nav strong{display:none}
  .pages nav button{font:700 1.25rem/1.2 var(--display);justify-content:start;padding:12px;gap:12px}
  .pages .columns{display:block;width:auto}
  .pages .stage{padding:16px 22px;border-radius:var(--radius);margin:0}
@@ -312,7 +313,7 @@ legend{font-weight:700}
 .reading:not(.paired)>a{position:relative;padding-right:24px}
 .reading>a .arrow{position:absolute;right:0;top:50%}
 @media(min-width:1000px){
- .pages #stages{min-height:320px}
+ .pages #stages{min-height:var(--stage-min,320px)}
  .pages .editing #stages{min-height:0}
 }
 @media print{
