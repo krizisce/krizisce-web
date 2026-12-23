@@ -76,7 +76,7 @@ function size(){
  $('zoom').setAttribute('aria-label',actual?'Fit preview':'Actual size');
  $('zoom').disabled=fit>=.999&&!actual;
 }
-new ResizeObserver(size).observe($('stage'));
+new ResizeObserver(() => requestAnimationFrame(size)).observe($('stage'));
 $('variant').replaceChildren(new Option('Continuous scroll','scroll'),new Option('Three pages','pages'),new Option('Full guide','guide'));
 function reflect(){
  const dbs=curr.page==='dbs';
