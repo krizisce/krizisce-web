@@ -10,6 +10,12 @@ const run=s=>tab.run(`(()=>{
  ${s}
 })()`);
 const check=async expression=>assert.ok(await run('return '+expression),expression);
+async function checkHint(){
+ await tab.settle();
+ const [used,available]=await run(`const field=q('#query'),ctx=document.createElement('canvas').getContext('2d');
+  ctx.font=getComputedStyle(field).font;return [ctx.measureText(field.placeholder).width,field.clientWidth]`);
+ assert.ok(used>0&&used<=available,[used,available].join('/'));
+}
 try{
  for(const [language,path] of templates[2].paths.entries()){
   for(const [width,height] of [[320,640],[320,680],[375,812],[390,844],[844,390],[999,800],[1000,800],[1440,900]]){
@@ -46,12 +52,14 @@ try{
    }
    await run("click('#done');click('#b1-picker');click('#life-principles summary')");
    await tab.settle();
+   await checkHint();
    await check("box('#life-principles').left===box('#picker').left&&box('#life-principles').right===box('#picker').right");
    await check("box('#life-principles .choose>span').x-box('#life-principles .choose').x===15");
    await run("click('#life-principles .choose');click('#invitation');click('header button')");
    await check("q('#share input[type=url]').value===location.href&&location.search.includes('mode=guide&set=life-principles&ref=')");
    await check("!q('#share input[type=checkbox]')&&q('#selection p').textContent.includes(new URL(location.href).searchParams.get('ref'))");
    await tab.visit(templates[1].paths[language],width,theme,'screen',height);
+   await checkHint();
    await run("click('#category');click('[data-category=sets-men]');input('moskost');q('#masculinity').open=true");
    await check("q('#category').ariaLabel===q('#category span').textContent");
    if(language){
