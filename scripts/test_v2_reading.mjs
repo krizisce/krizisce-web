@@ -12,7 +12,7 @@ const run=s=>tab.run(`(()=>{
 const check=async expression=>assert.ok(await run('return '+expression),expression);
 try{
  for(const [language,path] of templates[2].paths.entries()){
-  for(const [width,height] of [[320,640],[375,812],[390,844],[844,390],[999,800],[1000,800],[1440,900]]){
+  for(const [width,height] of [[320,640],[320,680],[375,812],[390,844],[844,390],[999,800],[1000,800],[1440,900]]){
    const theme=language?'light':'dark';
    await tab.visit(path,width,theme,'screen',height);
    await check('!location.search');
@@ -55,10 +55,20 @@ try{
    await run("click('#category');click('[data-category=sets-men]');input('moskost');q('#masculinity').open=true");
    await check("q('#category').ariaLabel===q('#category span').textContent");
    if(language){
-    await run("q('#masculinity .reading:nth-child(6) a').scrollIntoView();q('#query').focus({preventScroll:true})");
-    const y=await run("return box('#query').y");
+    await run("q('#masculinity .reading:nth-child(6) a').scrollIntoView()");
+    const [x,y]=await run("return [box('#query').x+32,box('#query').y]");
+    for(const type of ['mousePressed','mouseReleased']){
+     await tab.send('Input.dispatchMouseEvent',{type,x,y:y+22,button:'left',clickCount:1});
+    }
+    await run("q('#query').setSelectionRange(7,7)");
+    // Native edits reveal the caret after the input handler. Synthetic input skips that scroll.
     for(const text of ['moskos','moskost','']){
-     await run("input('"+text+"')");await tab.settle();
+     if(text==='moskos'){
+      for(const type of ['keyDown','keyUp'])await tab.send('Input.dispatchKeyEvent',{type,key:'Backspace',code:'Backspace',windowsVirtualKeyCode:8});
+     }else if(text)await tab.send('Input.insertText',{text:'t'});
+     else await run("click('#clear')");
+     await tab.settle();
+     await check("q('#query').value==='"+text+"'");
      await check("document.activeElement===q('#query')&&Math.abs(box('#query').y-"+y+")<1");
      await check("Math.abs(box('#sets').top-box('.searchbar').bottom)<1");
     }
