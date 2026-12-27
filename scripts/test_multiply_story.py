@@ -31,6 +31,19 @@ class MultiplyStory(unittest.TestCase):
                 self.assertIn('class="btn tool-share-open"', page)
                 self.assertIn("window.print()", page)
 
+    def test_explanation_privacy_and_direct_links(self):
+        for lang, terms in (("en", ("web app", "any device", "steps of faith", "Jesus")),
+                            ("sl", ("spletna aplikacija", "vseh napravah", "koraki vere", "Jezusa"))):
+            with self.subTest(lang=lang):
+                page = build(self.tool, lang)
+                intro = page.split('id="overview"')[1].split('id="how"')[0]
+                for term in terms:
+                    self.assertIn(term, intro)
+                privacy = page.split('class="multiply-privacy">')[1].split("</div>")[0]
+                self.assertIn("never shares it with Križišče" if lang == "en" else
+                              "nikoli ne posreduje Križišču", privacy)
+                self.assertNotIn("usemultiply.krizisce.com", page)
+
     def test_single_friend_in_story_and_invitation(self):
         # The resource cards below the story also speak about groups.
         story, closing = self.tool["en"]["blocks"]

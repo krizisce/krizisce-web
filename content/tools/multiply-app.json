@@ -7,7 +7,7 @@
  "sl": {
   "title_plain": "Aplikacija Multiply",
   "title_html": "Bog je na delu. <em>Multiply vam pomaga, da se mu pridružite.</em>",
-  "desc": "Ko drugim pomagamo izkusiti Jezusa, začnemo z odprtimi očmi in majhnimi koraki vere.",
+  "desc": "Multiply je spletna aplikacija, ki deluje na vseh napravah. Pomaga vam, da z majhnimi, premišljenimi koraki vere približate Jezusa ljudem okoli sebe.",
   "og_desc": "Bog je na delu. Multiply vam pomaga, da se mu pridružite.",
   "kicker": "Aplikacija",
   "category": "Sejmo",
@@ -20,17 +20,15 @@
      "follow": "Spremljajte Sarino zgodbo",
      "turn": "Zdaj ste na vrsti vi",
      "skip": "Preskočite na prvi korak",
-     "free": "Brezplačno · Brez računa",
-     "more": "Več o aplikaciji Multiply",
+     "free": "Brezplačno · Zasebno · Brez računa",
      "enlarge": "Povečajte posnetek zaslona",
      "back": "Prejšnji prizor",
      "next": "Naslednji prizor"
     },
-    "more_url": "https://usemultiply.krizisce.com/sl/#start",
     "scenes": {
      "overview": {
       "day": "Aplikacija Multiply",
-      "text": "Ko drugim pomagamo izkusiti Jezusa, začnemo z odprtimi očmi in **majhnimi koraki vere.**",
+      "text": "Multiply je spletna aplikacija, ki deluje na vseh napravah. Pomaga vam, da z majhnimi, premišljenimi **koraki vere** približate Jezusa ljudem okoli sebe.",
       "src": "/assets/multiply/story-sl-today.webp",
       "alt": "Na zavihku Danes je označena Sara. Pod njo je vaš naslednji korak »Prinesi ji juho«."
      },
@@ -83,7 +81,9 @@
     "type": "callout",
     "action": true,
     "label": "Začnite z eno osebo",
-    "text": "Pomislite na prijateljico, ki jo boste srečali ta teden. Vprašajte jo, kako lahko molite zanjo. Zapišite si, kaj vam je zaupala, in izberite dan, ko se ji boste spet oglasili."
+    "text": "Pomislite na prijateljico, ki jo boste srečali ta teden. Vprašajte jo, kako lahko molite zanjo. Zapišite si, kaj vam je zaupala, in izberite dan, ko se ji boste spet oglasili.",
+    "privacy_heading": "Vaši podatki so zasebni",
+    "privacy_text": "Vse, kar vnesete, je na vaši napravi shranjeno v šifrirani obliki. Multiply teh podatkov nikoli ne posreduje Križišču."
    }
   ],
   "app_url": "https://multiply.krizisce.com/?lang=sl"
@@ -91,7 +91,7 @@
  "en": {
   "title_plain": "Multiply App",
   "title_html": "God is at work. <em>Multiply helps you join him.</em>",
-  "desc": "Helping others experience Jesus begins with open eyes and small steps of faith.",
+  "desc": "Multiply is a web app that works on any device. It helps you bring Jesus near to the people around you by taking small, intentional steps of faith.",
   "og_desc": "God is at work. Multiply helps you join him.",
   "kicker": "App",
   "category": "Sow",
@@ -104,17 +104,15 @@
      "follow": "Follow Sara’s story",
      "turn": "Your turn",
      "skip": "Skip to getting started",
-     "free": "Free · No account needed",
-     "more": "More about Multiply",
+     "free": "Free · Private · No account needed",
      "enlarge": "Enlarge screen",
      "back": "Previous scene",
      "next": "Next scene"
     },
-    "more_url": "https://usemultiply.krizisce.com/#start",
     "scenes": {
      "overview": {
       "day": "Multiply App",
-      "text": "Helping others experience Jesus begins with open eyes and **small steps of faith.**",
+      "text": "Multiply is a web app that works on any device. It helps you bring Jesus near to the people around you by taking small, intentional **steps of faith.**",
       "src": "/assets/multiply/story-today.webp",
       "alt": "Today in Multiply. Sara is highlighted above your next step to bring her soup."
      },
@@ -167,7 +165,9 @@
     "type": "callout",
     "action": true,
     "label": "Start with one person",
-    "text": "Think of a friend you’ll see this week. Ask how you can pray for her. Write down what she shares and choose a day to check in."
+    "text": "Think of a friend you’ll see this week. Ask how you can pray for her. Write down what she shares and choose a day to check in.",
+    "privacy_heading": "Your data is private",
+    "privacy_text": "Everything you enter is encrypted on your device. Multiply never shares it with Križišče."
    }
   ],
   "app_url": "https://multiply.krizisce.com/?lang=en"

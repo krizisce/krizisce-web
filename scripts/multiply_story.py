@@ -17,6 +17,9 @@ def arrow(d):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>')
 
 
+LOCK = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
+        '<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>')
 DOWN = arrow("M12 4v16m-7-7 7 7 7-7")
 EXTERNAL = arrow("M6 18 18 6 M6 6h12v12")
 PREV = arrow("M20 12H4 M11 5l-7 7 7 7")
@@ -114,10 +117,12 @@ def render(copy, breadcrumb, title, utilities, close):
       <h2 data-key="b2-h">{esc(closing['label'])}</h2>
       <p class="leadtext" data-key="b2">{esc(closing['text'])}</p>
       {app_link("open")}
-      {free}
+      <div class="multiply-privacy">
+        <h3>{LOCK} {esc(closing['privacy_heading'])}</h3>
+        <p>{esc(closing['privacy_text'])}</p>
+      </div>
     </div>
-    <div class="more">
-      <a class="under" href="{esc(story['more_url'])}">{esc(ui['more'])} {EXTERNAL}</a>
+    <div class="multiply-actions">
       {utilities.strip()}
     </div>
   </section>
