@@ -43,7 +43,7 @@ class QuestionGuides(unittest.TestCase):
     def test_question_index_and_practices(self):
         for folder in DIRS.values():
             index = self.pages[folder]
-            self.assertGreaterEqual(index.count('class="item"'), 6)
+            self.assertGreaterEqual(index.count('class="item"'), 9)
             for path, doc in self.pages.items():
                 if path == folder or not path.startswith(folder):
                     continue
@@ -75,7 +75,7 @@ class QuestionGuides(unittest.TestCase):
             read = folder + READING[lang]
             reader = self.pages[read]
             refs = dict(re.findall(r'<option value="([^"]+)" data-url="([^"]+)"', reader))
-            self.assertGreaterEqual(len(refs), 8)
+            self.assertGreaterEqual(len(refs), 10)
             self.assertEqual(set(refs), set(re.findall(r'data-example="([^"]+)"', reader)))
             for path, doc in self.pages.items():
                 if path in (folder, read) or not path.startswith(folder):
@@ -83,5 +83,36 @@ class QuestionGuides(unittest.TestCase):
                 with self.subTest(path=path):
                     targets = re.findall(f'href="{read}#([^"]+)"', doc)
                     self.assertTrue(targets)
-                    for key in targets:
+                    for fragment in targets:
+                        key, _, mode = fragment.partition("/")
+                        self.assertEqual(mode, "together")
                         self.assertIn(f'href="{refs[key]}"', doc)
+
+    def test_invite_opens_andrews_story_for_two(self):
+        for lang, folder in DIRS.items():
+            slug = "kako-spoznati-boga" if lang == "sl" else "how-to-know-god"
+            doc = self.pages[folder + slug]
+            link = folder + READING[lang] + "#john-1/together"
+            self.assertIn(f'data-copy="url" data-guide="{link}"', doc)
+            self.assertIn(f'href="{link}"', doc)
+            self.assertIn(f'href="{folder}{READING[lang]}#john-1-43/together"', doc)
+            self.assertIn('href="#again"', doc)
+
+    def test_bedtime_story_and_prayer_link_both_ways(self):
+        for lang, folder in DIRS.items():
+            prayer_path = folder + ("kako-moliti-z-otroki-pred-spanjem" if lang == "sl"
+                                    else "how-to-pray-with-children-at-bedtime")
+            story_path = folder + ("kratka-zgodba-za-lahko-noc" if lang == "sl" else "a-short-bedtime-story")
+            prayer, story = self.pages[prayer_path], self.pages[story_path]
+            self.assertIn(f'href="{story_path}"', prayer.split('id="practice"')[0])
+            self.assertIn(f'href="{prayer_path}"', story.split('id="prayer"')[1].split('</section>')[0])
+            self.assertIn('#mark-10/together', prayer)
+            self.assertIn('#ecclesiastes-4/together', story)
+            self.assertEqual(story.count('class="book-question"'), 2)
+            self.assertGreaterEqual(story.count('href="#tale"'), 2)
+            aloud = story.split('id="tale"')[1].split('</article>')[0]
+            self.assertIn('Brina', aloud)
+            self.assertNotIn('data-interest', aloud)
+            for doc in (prayer, story):
+                self.assertNotIn('data-interest="zacenjam"', doc)
+                self.assertIn('class="btn compact" href="#contact"', doc)

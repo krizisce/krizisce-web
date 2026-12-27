@@ -20,9 +20,11 @@
 
   if (window.KZ?.header) KZ.header(document.querySelector('.top'));
   if (window.KZ?.breaks) KZ.breaks();
+  const worksheet = document.querySelector('.worksheet');
+  if (!worksheet) return; // Question index
+  const passage = document.querySelector('#passage');
   const page = document.querySelector('.choices');
-  if (!page) return; // Question index
-  const choices = [...page.querySelectorAll('.choice')];
+  const choices = [...document.querySelectorAll('.choice')];
   const options = [...document.querySelectorAll('.option')];
 
   function display(index) {
@@ -31,33 +33,38 @@
       choices[i].setAttribute('aria-pressed', String(i === index));
     });
   }
-  choices.forEach((choice, index) => {
-    choice.addEventListener('click', () => display(index));
-  });
-  page.hidden = false;
-  page.classList.add('ready');
-  page.closest('.paper').classList.add('enhanced');
-  display(0);
-
-  const together = document.querySelector('a[href="#option2"]');
-  if (together) {
-    together.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      display(1);
-      document.getElementById('practice').scrollIntoView();
-      choices[1].focus({preventScroll:true});
+  if (page) {
+    choices.forEach((choice, index) => {
+      choice.addEventListener('click', () => display(index));
     });
-    if (location.hash === '#option2') display(1);
+    page.hidden = false;
+    page.classList.add('ready');
+    page.closest('.paper').classList.add('enhanced');
+    display(0);
+
+    const together = document.querySelector('a[href="#option2"]');
+    if (together) {
+      together.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        display(1);
+        document.getElementById('practice').scrollIntoView();
+        choices[1].focus({preventScroll:true});
+      });
+      if (location.hash === '#option2') display(1);
+    }
   }
 
-  // A passage identifier is the only part of the exercise carried between pages.
-  const passage = document.querySelector('#passage');
-  const worksheet = document.querySelector('.worksheet');
+  // Share only the selected passage and reading mode, never the worksheet.
   const parts = [...worksheet.querySelectorAll('[data-part]')];
   const step = worksheet.querySelector('[data-part="will"]');
   const langLinks = [...document.querySelectorAll('.languages a')];
-  const shareUrl = () => location.origin + location.pathname + (passage ? '#' + passage.value : '');
+  const readingHash = () => {
+    if (!passage) return '';
+    const paired = choices[1].getAttribute('aria-pressed') === 'true';
+    return '#' + passage.value + (paired ? '/together' : '');
+  };
+  const shareUrl = () => location.origin + location.pathname + readingHash();
 
   function setReading() {
     const option = passage.selectedOptions[0];
@@ -65,7 +72,7 @@
       link.href = option.dataset.url;
       link.querySelector('.book-name').textContent = (english ? 'Read ' : 'Preberite ') + option.dataset.ref;
     });
-    langLinks.forEach(link => { link.hash = option.value; });
+    langLinks.forEach(link => { link.hash = readingHash(); });
     const opener = document.querySelector('.hero .btn');
     opener.firstChild.textContent = option.dataset.ref + ' ';
     document.querySelectorAll('[data-example]').forEach(example => {
@@ -76,20 +83,25 @@
   if (passage) {
     passage.closest('.reader').hidden = false;
     const initial = () => {
-      const match = [...passage.options].find(opt => opt.value === location.hash.slice(1));
+      const [id, mode] = location.hash.slice(1).split('/');
+      const match = [...passage.options].find(opt => opt.value === id);
       if (!match) return;
       passage.value = match.value;
+      display(mode === 'together' ? 1 : 0);
       setReading();
     };
     setReading();
     initial();
-    passage.addEventListener('change', () => {
+    const syncReading = () => {
       setReading();
-      history.replaceState(null, '', '#' + passage.value);
-    });
+      history.replaceState(null, '', readingHash());
+      document.querySelectorAll('[data-clip]').forEach(resetNotice);
+    };
+    passage.addEventListener('change', syncReading);
+    choices.forEach(choice => choice.addEventListener('click', syncReading));
     window.addEventListener('hashchange', () => {
       initial();
-      if (location.hash === '#' + passage.value) document.querySelector('#start').scrollIntoView();
+      if (location.hash === readingHash()) document.querySelector('#start').scrollIntoView();
     });
   }
 
@@ -117,7 +129,6 @@
     fallback.value = '';
   }
   worksheet.addEventListener('input', () => resetNotice(worksheet));
-  passage?.addEventListener('change', () => document.querySelectorAll('[data-clip]').forEach(resetNotice));
   const clear = worksheet.querySelector('[data-clear]');
   clear.hidden = false;
   clear.addEventListener('click', () => {
@@ -138,7 +149,8 @@
         step.focus();
         return;
       }
-      const text = kind === 'step' ? buildStep() : kind === 'url' ? shareUrl() : document.getElementById('words').innerText;
+      const link = button.dataset.guide ? new URL(button.dataset.guide, location.href).href : shareUrl();
+      const text = kind === 'step' ? buildStep() : kind === 'url' ? link : document.getElementById('words').innerText;
       try {
         await navigator.clipboard.writeText(text);
         const messages = english
