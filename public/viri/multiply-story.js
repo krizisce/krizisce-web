@@ -26,7 +26,7 @@
     queued = false,
     measurePending = false,
     flight = null;
-  const swash = one('.question .swash'),
+  const swash = one('#overview .swash'),
     trace = one('.flight path'),
     ring = one('.landing circle');
   function cancelTrace() {
@@ -192,8 +192,8 @@
       const h = spread.clientHeight;
       const cw = Math.max(...words.map((w) => w.offsetHeight));
       const width = mobile
-        ? Math.floor(Math.min(innerWidth * 0.59, 286, ((h - cw - 58) * 390) / 760))
-        : Math.floor(Math.min(innerWidth * 0.22, 314, ((h - 42) * 390) / 760));
+        ? Math.floor(Math.min(innerWidth * 0.59, 286, ((h - cw - 48) * 390) / 760))
+        : Math.floor(Math.min(innerWidth * 0.23, 314, ((h - 42) * 390) / 760));
       const diameter = Math.min(mobile ? innerWidth * 0.851 : spread.offsetWidth * 0.405, width * 1.63);
       const css = story.style;
       css.setProperty('--framewidth', Math.max(1, width) + 'px');

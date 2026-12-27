@@ -31,12 +31,12 @@ class MultiplyStory(unittest.TestCase):
                 self.assertIn('class="btn tool-share-open"', page)
                 self.assertIn("window.print()", page)
 
-    def test_single_friend_in_intro_and_invitation(self):
+    def test_single_friend_in_story_and_invitation(self):
         # The resource cards below the story also speak about groups.
         story, closing = self.tool["en"]["blocks"]
-        for text in (story["scenes"]["overview"]["text"], closing["text"]):
+        for text in (story["scenes"]["how"]["text"], closing["text"]):
             self.assertRegex(text, r"\bher\b")
             self.assertNotRegex(text, r"(?i)\b(they|them|their)\b")
         story, closing = self.tool["sl"]["blocks"]
-        self.assertIn("Prijateljica Sara", story["scenes"]["overview"]["text"])
+        self.assertIn("Prijateljica Sara", story["scenes"]["how"]["text"])
         self.assertIn("zanjo", closing["text"])

@@ -59,7 +59,10 @@ def render(copy, breadcrumb, title, utilities, close):
     items = story["scenes"]
     if tuple(items) != SCENES:
         raise ValueError("Multiply needs the same six scenes in order in each language")
-    app = f'<a class="open" href="{esc(copy["app_url"])}">{esc(copy["app_label"])} {EXTERNAL}</a>'
+
+    def app_link(style):
+        return f'<a class="app-link {style}" href="{esc(copy["app_url"])}">{esc(copy["app_label"])} {EXTERNAL}</a>'
+
     free = f'<p class="assure">{esc(ui["free"])}</p>'
     chapters = []
     dots = []
@@ -68,9 +71,8 @@ def render(copy, breadcrumb, title, utilities, close):
         if key == "overview":
             words = f"""{breadcrumb}
         {title}
-        <p class="question" data-key="question">{accent(story['question'])}</p>
-        <p class="leadtext" data-key="lead">{esc(item['text'])}</p>
-        <div class="acts">{app}<a class="under follow" href="#how">{esc(ui['follow'])} {DOWN}</a></div>
+        <p class="leadtext" data-key="lead">{accent(item['text'])}</p>
+        <div class="acts"><a class="open follow" href="#how">{esc(ui['follow'])} {DOWN}</a>{app_link('under')}</div>
         {free}"""
         else:
             words = f"""<p class="moment"><img src="/assets/multiply/dots.svg" alt="" width="42" height="42"><span>{esc(ui['story'])}</span><i></i>{day}</p>
@@ -111,7 +113,7 @@ def render(copy, breadcrumb, title, utilities, close):
       {CIRCLES}
       <h2 data-key="b2-h">{esc(closing['label'])}</h2>
       <p class="leadtext" data-key="b2">{esc(closing['text'])}</p>
-      {app}
+      {app_link("open")}
       {free}
     </div>
     <div class="more">

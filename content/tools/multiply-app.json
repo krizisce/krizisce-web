@@ -6,9 +6,9 @@
  },
  "sl": {
   "title_plain": "Aplikacija Multiply",
-  "title_html": "Aplikacija <em>Multiply</em>",
-  "desc": "Spremljajte Sarino zgodbo in spoznajte, kako vas Multiply spomni na molitveno prošnjo prijateljice in na to, kar ste ji obljubili.",
-  "og_desc": "Molite za prijateljico in se spomnite, kaj vam je zaupala.",
+  "title_html": "Bog je na delu. <em>Multiply vam pomaga, da se mu pridružite.</em>",
+  "desc": "Ko drugim pomagamo izkusiti Jezusa, začnemo z odprtimi očmi in majhnimi koraki vere.",
+  "og_desc": "Bog je na delu. Multiply vam pomaga, da se mu pridružite.",
   "kicker": "Aplikacija",
   "category": "Sejmo",
   "app_label": "Odprite Multiply",
@@ -17,7 +17,7 @@
     "type": "multiply_story",
     "labels": {
      "story": "Sarina zgodba",
-     "follow": "Sledite Sarini zgodbi",
+     "follow": "Spremljajte Sarino zgodbo",
      "turn": "Zdaj ste na vrsti vi",
      "skip": "Preskočite na prvi korak",
      "free": "Brezplačno · Brez računa",
@@ -26,18 +26,17 @@
      "back": "Prejšnji prizor",
      "next": "Naslednji prizor"
     },
-    "question": "Na koga ste **pomislili?**",
     "more_url": "https://usemultiply.krizisce.com/sl/#start",
     "scenes": {
      "overview": {
       "day": "Aplikacija Multiply",
-      "text": "Prijateljica Sara vas prosi, da molite za njenega očeta. Multiply vas spomni, kaj vam je zaupala in kdaj se ji želite oglasiti.",
+      "text": "Ko drugim pomagamo izkusiti Jezusa, začnemo z odprtimi očmi in **majhnimi koraki vere.**",
       "src": "/assets/multiply/story-sl-today.webp",
       "alt": "Na zavihku Danes je označena Sara. Pod njo je vaš naslednji korak »Prinesi ji juho«."
      },
      "how": {
       "day": "Sreda",
-      "text": "Sarin oče je v bolnišnici. Obljubite ji, da ji v petek prinesete juho. Iz zapisa Multiply razbere molitveno prošnjo in predlaga naslednji korak. Sami izberete, kaj boste shranili.",
+      "text": "Prijateljica Sara vas prosi za molitev za očeta, ki je v bolnišnici. Obljubite ji, da ji v petek prinesete juho. Multiply iz zapisa razbere molitveno prošnjo in predlaga naslednji korak. Sami izberete, kaj boste shranili.",
       "src": "/assets/multiply/story-sl-note.webp",
       "alt": "Zapišete, da vas je Sara prosila za molitev za očeta in da ji v petek prinesete juho. Multiply prepozna Saro in petek ter predlaga, da dodate naslednji korak in molitveno prošnjo.",
       "heading": "»Prinesem ti **juho.**«",
@@ -91,9 +90,9 @@
  },
  "en": {
   "title_plain": "Multiply App",
-  "title_html": "Multiply <em>App</em>",
-  "desc": "Follow Sara’s story and see how Multiply helps you remember a friend’s prayer request and follow through on a promise.",
-  "og_desc": "Pray for a friend and remember what she shared.",
+  "title_html": "God is at work. <em>Multiply helps you join him.</em>",
+  "desc": "Helping others experience Jesus begins with open eyes and small steps of faith.",
+  "og_desc": "God is at work. Multiply helps you join him.",
   "kicker": "App",
   "category": "Sow",
   "app_label": "Open Multiply",
@@ -111,18 +110,17 @@
      "back": "Previous scene",
      "next": "Next scene"
     },
-    "question": "Who comes to **mind?**",
     "more_url": "https://usemultiply.krizisce.com/#start",
     "scenes": {
      "overview": {
       "day": "Multiply App",
-      "text": "Your friend Sara asks you to pray for her dad. Multiply helps you remember what she shared and follow up.",
+      "text": "Helping others experience Jesus begins with open eyes and **small steps of faith.**",
       "src": "/assets/multiply/story-today.webp",
       "alt": "Today in Multiply. Sara is highlighted above your next step to bring her soup."
      },
      "how": {
       "day": "Wednesday",
-      "text": "Sara’s dad is in the hospital. You promise to bring her soup on Friday. From one note, Multiply suggests a prayer and a next step. You choose what to save.",
+      "text": "Your friend Sara asks you to pray for her dad in the hospital. You promise to bring her soup on Friday. From one note, Multiply suggests a prayer and a next step. You choose what to save.",
       "src": "/assets/multiply/story-note.webp",
       "alt": "You write that Sara asked for prayer for her dad and you’ll bring soup on Friday. Multiply recognizes Sara and Friday, then offers to add a next step and a prayer request.",
       "heading": "“I’ll bring **soup.**”",

@@ -20,16 +20,7 @@ body:not(.training-page) .finish .ctas {
 body:not(.training-page) .finish .ctas .btn {
   min-height: 44px;
 }
-#overview h1 em {
-  font-style: inherit;
-}
-#overview:lang(sl) h1 {
-  font-size: clamp(46px, 5.25vw, 76px);
-}
 @media (max-width: 819px) {
-  #overview:lang(sl) h1 {
-    font-size: clamp(31px, 9vw, 54px);
-  }
   .journey:lang(sl) .acts {
     gap: 4px 11px;
   }
@@ -40,7 +31,12 @@ body:not(.training-page) .finish .ctas .btn {
     font-size: 14px;
   }
 }
-@media (max-width: 390px) {
+@media (max-width: 380px) {
+  .journey:lang(sl) .acts .app-link svg {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
   .journey:lang(sl) .acts :is(.open, .under) {
     font-size: 13px;
   }
@@ -79,8 +75,20 @@ footer :focus-visible {
 }
 
 #overview h1 {
-  font: 500 clamp(54px, 6.1vw, 84px)/1 var(--serif);
+  font: 500 clamp(43px, 5.6vw, 78px)/1.04 var(--serif);
   letter-spacing: -0.043em;
+  margin-bottom: 22px;
+}
+#overview h1 em {
+  display: block;
+  font: italic 400 0.79em/1.05 var(--serif);
+  color: var(--blue);
+  letter-spacing: -0.039em;
+  margin-top: 0.08em;
+  text-wrap: balance;
+}
+#overview:lang(sl) h1 em {
+  font-size: 0.67em;
 }
 .words h2,
 .finish h2 {
@@ -213,15 +221,6 @@ footer :focus-visible {
   z-index: 2;
   position: relative;
 }
-#overview h1 {
-  font-size: clamp(58px, 6.85vw, 98px);
-}
-.question {
-  font: italic 400 clamp(34px, 3.55vw, 51px)/1.12 var(--serif);
-  letter-spacing: -0.039em;
-  margin: 12px 0 25px;
-  color: var(--blue);
-}
 .stroke {
   display: inline-block;
   position: relative;
@@ -235,7 +234,8 @@ footer :focus-visible {
   stroke: var(--honey);
   stroke-width: 2;
 }
-.question .swash {
+#overview .swash {
+  bottom: -0.44em;
   fill: var(--ochre);
   stroke: var(--ochre);
 }
@@ -687,10 +687,7 @@ html:has(.zoom[open]) {
   }
   #overview h1 {
     font-size: clamp(40px, 12.25vw, 62px);
-  }
-  .question {
-    font-size: clamp(27px, 7.7vw, 37px);
-    margin: 7px 0 14px;
+    margin-bottom: 15px;
   }
   .leadtext {
     font-size: 1rem;
@@ -783,10 +780,7 @@ html:has(.zoom[open]) {
   }
   #overview h1 {
     font-size: clamp(38px, 11.8vw, 46px);
-  }
-  .question {
-    font-size: 26px;
-    margin-block: 4px 11px;
+    margin-bottom: 12px;
   }
   .leadtext {
     line-height: 1.4;
@@ -871,7 +865,7 @@ html:has(.zoom[open]) {
     display: block;
   }
   .tracing .landing,
-  .tracing .question .swash {
+  .tracing #overview .swash {
     visibility: hidden;
   }
   .finish.seen .circles circle {
@@ -946,7 +940,7 @@ html:has(.zoom[open]) {
     display: none;
   }
   .tracing .landing,
-  .tracing .question .swash {
+  .tracing #overview .swash {
     visibility: visible;
   }
 }
