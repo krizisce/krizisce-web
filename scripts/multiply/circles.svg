@@ -1,0 +1,9 @@
+<svg class="circles" viewBox="0 0 320 100" aria-hidden="true">
+    <g stroke="currentColor" fill="none"><path d="M12 70Q66 9 160 50T308 30M10 31Q68 70 160 50T310 68"/>
+      <circle cx="80" cy="40" r="31" stroke-dasharray="3 5"/><circle cx="245" cy="60" r="33" stroke-dasharray="3 5"/></g>
+    <circle cx="80" cy="40" r="15" fill="#df8682"/><circle cx="245" cy="60" r="15" fill="#81b7cf"/>
+    <circle cx="160" cy="50" r="22" fill="#23614a"/><circle cx="160" cy="50" r="8" fill="#ffda83"/>
+    <circle cx="51" cy="51" r="6" fill="#85b998"/><circle cx="100" cy="16" r="6" fill="#e4af47"/>
+    <circle cx="221" cy="83" r="7" fill="#bcade5"/><circle cx="272" cy="41" r="7" fill="#e4af47"/>
+    <circle cx="74" cy="10" r="5" fill="#81b7cf"/><circle cx="253" cy="92" r="5" fill="#df8682"/>
+  </svg>

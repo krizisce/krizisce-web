@@ -1497,7 +1497,11 @@ def build(tool, lang):
     hero_class, hero_start, hero_end = "", "", ""
     final_paper = ends_on_paper(c["blocks"], practices)
     meeting_guide_divider = False
-    if has_meeting_modes:
+    is_multiply = tool["id"] == "multiply-app"
+    if is_multiply:
+        # The opening is also the first scene. Render it with the shared actions below.
+        body = ""
+    elif has_meeting_modes:
         meeting, *guide_blocks = c["blocks"]
         if ids := meeting.get("passage_ids"):
             meeting = {**meeting, "passages": list(curated_passages(ids, lang))}
@@ -1647,6 +1651,25 @@ def build(tool, lang):
     css = "@layer base {\n" + css + "\n}"
     design = ('<script src="/assets/resource-theme.js"></script>\n'
               '<link rel="stylesheet" href="/assets/resource-design.css">\n')
+    breadcrumb = f"""<p class="hero-label tool-breadcrumb">
+        <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
+        <span aria-hidden="true">/</span>
+        <a href="{u['index']}#{library_section(tool['id'])}"><span>{esc(c['category'])}</span></a>
+      </p>"""
+    if is_multiply:
+        from multiply_story import render as multiply_story
+        design += (f'<link rel="stylesheet" href="{versioned_asset("/viri/multiply-story.css")}">\n'
+                   f'<script src="{versioned_asset("/viri/multiply-story.js")}" defer></script>\n')
+        main_content = multiply_story(c, breadcrumb, title, hero_content, u["close"])
+    else:
+        main_content = f"""  <section class="hero{hero_class}">
+    <div class="wrap">
+      {hero_start}{breadcrumb}
+      {title}
+{hero_content}{hero_lead}{verse}{hero_end}    </div>
+  </section>
+
+  {body}"""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1686,18 +1709,7 @@ def build(tool, lang):
 </header>
 
 <main>
-  <section class="hero{hero_class}">
-    <div class="wrap">
-      {hero_start}<p class="hero-label tool-breadcrumb">
-        <a href="{u['index']}">{KZ}<span>{esc(u['index_name'])}</span></a>
-        <span aria-hidden="true">/</span>
-        <a href="{u['index']}#{library_section(tool['id'])}"><span>{esc(c['category'])}</span></a>
-      </p>
-      {title}
-{hero_content}{hero_lead}{verse}{hero_end}    </div>
-  </section>
-
-  {body}
+{main_content}
 
   {training}{related}
 </main>

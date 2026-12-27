@@ -4,93 +4,174 @@
   "sl": "multiply-app",
   "en": "multiply-app"
  },
- "app_url": "https://multiply.krizisce.com/",
  "sl": {
   "title_plain": "Aplikacija Multiply",
   "title_html": "Aplikacija <em>Multiply</em>",
-  "desc": "Multiply vam pomaga, da se spomnite ljudi v svojem življenju, molite zanje in opazite, kako Bog deluje v vsakdanjih odnosih.",
-  "og_desc": "Ohranite ljudi v mislih, molite zanje in zabeležite trenutke, ki jih ne želite pozabiti.",
+  "desc": "Spremljajte Sarino zgodbo in spoznajte, kako vas Multiply spomni na molitveno prošnjo prijateljice in na to, kar ste ji obljubili.",
+  "og_desc": "Molite za prijateljico in se spomnite, kaj vam je zaupala.",
   "kicker": "Aplikacija",
   "category": "Sejmo",
   "app_label": "Odprite Multiply",
   "blocks": [
    {
-    "type": "screenshots",
-    "heading_html": "Kako vam Multiply pomaga",
-    "paper": true,
-    "width": 390,
-    "height": 700,
-    "items": [
-     {
-      "src": "/assets/multiply/oikos.jpg",
-      "alt": "Odprt obrazec za dodajanje osebe v razdelku My Oikos.",
-      "title": "Spomnite se ljudi okoli sebe",
-      "caption": "V svoj oikos dodajte ljudi, s katerimi ste redno v stiku, na primer prijatelje, sosede ali sodelavce. Za začetek je dovolj ime."
+    "type": "multiply_story",
+    "labels": {
+     "story": "Sarina zgodba",
+     "follow": "Sledite Sarini zgodbi",
+     "turn": "Zdaj ste na vrsti vi",
+     "skip": "Preskočite na prvi korak",
+     "free": "Brezplačno · Brez računa",
+     "more": "Več o aplikaciji Multiply",
+     "enlarge": "Povečajte posnetek zaslona",
+     "back": "Prejšnji prizor",
+     "next": "Naslednji prizor"
+    },
+    "question": "Na koga ste **pomislili?**",
+    "more_url": "https://usemultiply.krizisce.com/sl/#start",
+    "scenes": {
+     "overview": {
+      "day": "Aplikacija Multiply",
+      "text": "Prijateljica Sara vas prosi, da molite za njenega očeta. Multiply vas spomni, kaj vam je zaupala in kdaj se ji želite oglasiti.",
+      "src": "/assets/multiply/story-sl-today.webp",
+      "alt": "Na zavihku Danes je označena Sara. Pod njo je vaš naslednji korak »Prinesi ji juho«."
      },
-     {
-      "src": "/assets/multiply/prayer.jpg",
-      "alt": "Obrazec za molitveno prošnjo z izbiro osebe in časa molitve.",
-      "title": "Redno molite za ljudi",
-      "caption": "Zapišite konkretno molitveno prošnjo, jo povežite z osebo in izberite, kdaj boste zanjo molili."
+     "how": {
+      "day": "Sreda",
+      "text": "Sarin oče je v bolnišnici. Obljubite ji, da ji v petek prinesete juho. Iz zapisa Multiply razbere molitveno prošnjo in predlaga naslednji korak. Sami izberete, kaj boste shranili.",
+      "src": "/assets/multiply/story-sl-note.webp",
+      "alt": "Zapišete, da vas je Sara prosila za molitev za očeta in da ji v petek prinesete juho. Multiply prepozna Saro in petek ter predlaga, da dodate naslednji korak in molitveno prošnjo.",
+      "heading": "»Prinesem ti **juho.**«",
+      "crop": "20 414 264 148",
+      "top": 63.0
      },
-     {
-      "src": "/assets/multiply/moment.jpg",
-      "alt": "Obrazec za zapis trenutka z vprašanjem, kaj se je zgodilo.",
-      "title": "Zabeležite, kaj ste opazili",
-      "caption": "Zapišite si nekaj o pogovoru, odgovoru na molitev ali trenutku, ko ste opazili Božje delovanje. Zapis lahko pozneje poiščete v razdelku Zgodovina."
+     "friday": {
+      "day": "Petek",
+      "text": "Ob Sarini molitveni prošnji vidite, kaj ste ji obljubili. Odnesete ji juho. Ko sedeta za mizo, jo vprašate, ali lahko molite z njo.",
+      "src": "/assets/multiply/story-sl-soup.webp",
+      "alt": "Na zavihku Danes ob koraku »Prinesi ji juho« vidite sredin zapis in Sarino molitveno prošnjo.",
+      "heading": "»Lahko molim s tabo?«",
+      "crop": "20 264 350 148",
+      "top": 44.47
+     },
+     "invitation": {
+      "day": "Čez dva tedna",
+      "text": "Saro zanima, kaj je Jezus rekel o skrbeh. Povabite jo na kavo. V četrtek skupaj odpreta Sveto pismo in prebereta njegove besede.",
+      "src": "/assets/multiply/story-sl-invite.webp",
+      "alt": "Na časovnici v Zgodovini sta Sarino vprašanje in vaše povabilo, da ob kavi skupaj prebereta odlomek.",
+      "heading": "»Prebereva skupaj?«",
+      "crop": "24 290 342 122",
+      "top": 46.18
+     },
+     "table": {
+      "day": "Četrtki pri Sari",
+      "text": "Pridruži se vama Maja, nato še soseda Eva. Zdaj za Sarino mizo v štirih berete o Jezusu in poskušate uresničiti, kar je učil.",
+      "src": "/assets/multiply/story-sl-circle.webp",
+      "alt": "Na zemljevidu so poudarjene Sara, Maja in Eva, članice nove skupine Četrtki pri Sari.",
+      "heading": "»Lahko pride še moja sestra?«"
+     },
+     "multiply": {
+      "day": "Zdaj vpraša Sara",
+      "text": "Sari pomagate izbrati zgodbo iz Lukovega evangelija. Skupaj vadita, kako zastaviti prvo vprašanje. Čez teden dni Sara pri kosilu pristavi še dva stola za prijatelja iz službe.",
+      "src": "/assets/multiply/story-sl-group.webp",
+      "alt": "V zapisu srečanja so odlomek iz 10. poglavja Lukovega evangelija in dva načrta. Maja bo Nini odnesla večerjo. Sara bo zgodbo prebrala s prijatelji v službi.",
+      "heading": "»Bi lahko to počela tudi v službi?«",
+      "crop": "2 557 264 116",
+      "top": 80.86
      }
-    ]
+    }
    },
    {
     "type": "callout",
     "action": true,
     "label": "Začnite z eno osebo",
-    "text": "Pomislite na nekoga, ki ga redno srečujete. Dodajte ga v svoj oikos, zapišite eno stvar, za katero bi radi molili, in se ta teden oglasite pri njem."
+    "text": "Pomislite na prijateljico, ki jo boste srečali ta teden. Vprašajte jo, kako lahko molite zanjo. Zapišite si, kaj vam je zaupala, in izberite dan, ko se ji boste spet oglasili."
    }
-  ]
+  ],
+  "app_url": "https://multiply.krizisce.com/?lang=sl"
  },
  "en": {
   "title_plain": "Multiply App",
   "title_html": "Multiply <em>App</em>",
-  "desc": "Multiply helps you keep the people in your life in mind, pray for them, and notice where God is at work in everyday relationships.",
-  "og_desc": "Keep people in mind, pray for them, and record moments you want to remember.",
+  "desc": "Follow Sara’s story and see how Multiply helps you remember a friend’s prayer request and follow through on a promise.",
+  "og_desc": "Pray for a friend and remember what she shared.",
   "kicker": "App",
   "category": "Sow",
   "app_label": "Open Multiply",
   "blocks": [
    {
-    "type": "screenshots",
-    "heading_html": "How Multiply can help",
-    "paper": true,
-    "width": 390,
-    "height": 700,
-    "items": [
-     {
-      "src": "/assets/multiply/oikos.jpg",
-      "alt": "The add-a-person form open in the My Oikos screen.",
-      "title": "Keep people in mind",
-      "caption": "Add friends, neighbors, or coworkers to your oikos, the people you regularly spend time with. A name is enough to get started."
+    "type": "multiply_story",
+    "labels": {
+     "story": "Sara’s story",
+     "follow": "Follow Sara’s story",
+     "turn": "Your turn",
+     "skip": "Skip to getting started",
+     "free": "Free · No account needed",
+     "more": "More about Multiply",
+     "enlarge": "Enlarge screen",
+     "back": "Previous scene",
+     "next": "Next scene"
+    },
+    "question": "Who comes to **mind?**",
+    "more_url": "https://usemultiply.krizisce.com/#start",
+    "scenes": {
+     "overview": {
+      "day": "Multiply App",
+      "text": "Your friend Sara asks you to pray for her dad. Multiply helps you remember what she shared and follow up.",
+      "src": "/assets/multiply/story-today.webp",
+      "alt": "Today in Multiply. Sara is highlighted above your next step to bring her soup."
      },
-     {
-      "src": "/assets/multiply/prayer.jpg",
-      "alt": "The prayer request form with options to choose a person and when to pray.",
-      "title": "Pray for people regularly",
-      "caption": "Write down a specific prayer request, connect it to someone, and choose when you’ll pray for it."
+     "how": {
+      "day": "Wednesday",
+      "text": "Sara’s dad is in the hospital. You promise to bring her soup on Friday. From one note, Multiply suggests a prayer and a next step. You choose what to save.",
+      "src": "/assets/multiply/story-note.webp",
+      "alt": "You write that Sara asked for prayer for her dad and you’ll bring soup on Friday. Multiply recognizes Sara and Friday, then offers to add a next step and a prayer request.",
+      "heading": "“I’ll bring **soup.**”",
+      "crop": "20 411 264 138",
+      "top": 60.59
      },
-     {
-      "src": "/assets/multiply/moment.jpg",
-      "alt": "The moment form open with the prompt ‘What happened?’",
-      "title": "Record what you notice",
-      "caption": "Make a note about a conversation, an answer to prayer, or a moment when you noticed God at work. You can revisit it in History."
+     "friday": {
+      "day": "Friday",
+      "text": "There’s your promise, right beside Sara’s prayer request. You take the soup next door. As you sit down together, you ask if you can pray with her.",
+      "src": "/assets/multiply/story-soup.webp",
+      "alt": "On Today, Sara’s step “Bring her soup” appears with Wednesday’s note and her prayer request.",
+      "heading": "“Can I pray with you?”",
+      "crop": "20 264 350 148",
+      "top": 44.47
+     },
+     "invitation": {
+      "day": "Two weeks later",
+      "text": "Sara asks what Jesus said about worry. You invite her to read his words over coffee. On Thursday, you open the Bible together.",
+      "src": "/assets/multiply/story-invite.webp",
+      "alt": "History brings Sara’s question and your invitation to read over coffee together on one timeline.",
+      "heading": "“Want to read it together?”",
+      "crop": "24 290 342 122",
+      "top": 46.18
+     },
+     "table": {
+      "day": "Thursdays at Sara’s",
+      "text": "Maja joins you. So does Eva from down the street. Now four of you gather around Sara’s table to read about Jesus and try out what he taught.",
+      "src": "/assets/multiply/story-circle.webp",
+      "alt": "The Multiply map highlights Sara, Maja and Eva in a new group called Thursdays at Sara’s.",
+      "heading": "“Can my sister come?”"
+     },
+     "multiply": {
+      "day": "Now Sara asks",
+      "text": "You help Sara choose a story from Luke and practice her first question. A week later, she pulls up two chairs for friends at lunch.",
+      "src": "/assets/multiply/story-group.webp",
+      "alt": "The group remembers Luke 10 and two plans. Maja will take dinner to Nina. Sara will read the story with friends at work.",
+      "heading": "“Could I do this at work?”",
+      "crop": "2 557 275 116",
+      "top": 80.86
      }
-    ]
+    }
    },
    {
     "type": "callout",
     "action": true,
     "label": "Start with one person",
-    "text": "Think of someone you already see regularly. Add them to your oikos, write down one thing you’d like to pray for, and check in with them this week."
+    "text": "Think of a friend you’ll see this week. Ask how you can pray for her. Write down what she shares and choose a day to check in."
    }
-  ]
+  ],
+  "app_url": "https://multiply.krizisce.com/?lang=en"
  }
 }
