@@ -1,0 +1,24 @@
+<svg viewBox="-500 -500 1000 1000" fill="none">
+          <defs><symbol id="spark" viewBox="-16 -16 32 32"><path d="M0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0Q-1-1 0-16"/></symbol></defs>
+          <g class="orbits">
+            <g stroke="currentColor">
+              <circle r="325"/>
+              <circle r="407" stroke-dasharray="3 9"/>
+              <ellipse rx="536" ry="206" transform="rotate(-43)"/>
+              <ellipse rx="423" ry="196" transform="rotate(32)"/>
+            </g>
+            <circle cx="-279" cy="-167" r="10" fill="#ff9674"/>
+            <circle cx="289" cy="149" r="14" fill="#97e1bd"/>
+            <circle cx="257" cy="-316" r="8" fill="#f596bc"/>
+            <circle cx="-345" cy="216" r="11" fill="#8dcefc"/>
+            <circle cx="-213" cy="246" r="5" fill="#ffd16a"/>
+            <circle cx="396" cy="93" r="6" fill="#c3b3fa"/>
+            <circle cx="-281" cy="-294" r="3" fill="#fff8e9"/>
+            <use href="#spark" x="257" y="-132" width="36" height="36" fill="#ffda83"/>
+            <use href="#spark" x="-256" y="106" width="24" height="24" fill="#fff1ba"/>
+          </g>
+          <circle class="trail" r="325" pathLength="1" stroke="#ffda83" stroke-width="2" transform="rotate(150)"/>
+          <g class="light" fill="#ffda83">
+            <circle cx="325" r="9"/><circle cx="325" r="17" opacity=".22"/>
+          </g>
+        </svg>
